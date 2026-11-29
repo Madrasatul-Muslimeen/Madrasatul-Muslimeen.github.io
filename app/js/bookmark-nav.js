@@ -66,8 +66,17 @@ import { placeInDock } from "./back-dock.js";
 import {
   getBookmarks, rootFolders, childFolders, bookmarksInFolder, unfiledBookmarks, groupBookmarksByPerson,
   groupBookmarksByModule, livePresets, renameFolder, saveFolderOrder, lastPlaceOf, lastActOf, markBookmarkUsed,
-  setSavedBookmarkRemoved, setFolderRemoved,
+  setSavedBookmarkRemoved, setFolderRemoved, setBuiltInHidden,
 } from "./bookmarks.js";
+import {
+  overlayBuiltIn, builtInFromTenantDoc, withFolderBuiltIn, withBookmarkBuiltIn, withBuiltInRetired, isMadeBuiltIn,
+  hiddenBuiltInOf, withBuiltInHidden, removedBuiltIn, saveBuiltInSettings, isBuiltInId, builtInIdFor, BUILT_IN_FIELD,
+} from "./built-in-bookmarks.js";
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { TENANT } from "./collections.js";
+import { updateDocument } from "./envelope.js";
+import { auth } from "./firebase-init.js";
+import { getActiveContext, effectiveRoles } from "./session-context.js";
 import { MODULE_PAGES, MODULE_LABELS, resumePageFor } from "./continue-strip.js";
 import {
   getBookmarkMenuExpanded, setBookmarkMenuExpanded,
@@ -134,7 +143,20 @@ async function paintCaptions(listEl, doc) {
     if (cap && span.isConnected) { span.title = b.name ?? ""; span.textContent = cap; }
   }
 }
-let linkCtx = { doc: null, times: true }; // set by renderBookmarkList() for the rows it renders
+let linkCtx = { doc: null, times: true, editor: false, made: new Set() }; // set by renderBookmarkList() for the rows it renders
+
+/** Built-in bookmarks (the Owner, 30 Nov 2026): the little buttons a row carries. A built-in row (everyone's, read-only) says so and offers "Remove" (from MY list only);
+ *  an owner/prime also gets the 🏷 toggle that makes a folder/bookmark built-in for everyone, or stops it. */
+function builtInBadge() { return `<span class="nav-bm-builtin-badge" data-bm-builtin-badge>${escapeHtml(t("Built-in"))}</span>`; }
+function builtInToggleHtml(kind, id, name, builtIn) {
+  const made = builtIn || linkCtx.made.has(id);
+  const label = made ? t("Stop being built-in for everyone") : t("Make built-in for everyone");
+  return `<button type="button" class="nav-bm-pin" data-bm-builtin-toggle="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-pressed="${made ? "true" : "false"}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🏷</button>`;
+}
+function builtInHideHtml(id, name, kind) {
+  const label = t("Remove from my list");
+  return `<button type="button" class="nav-bm-del" data-bm-builtin-hide="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🗑</button>`;
+}
 function bookmarkLinkHtml(b) {
   const href = bookmarkHref(b);
   if (!href) return "";
@@ -143,8 +165,12 @@ function bookmarkLinkHtml(b) {
   // The Owner, 7 Oct 2026 (a screenshot of this list): "Enable bookmark n folder delete here (handy)". A 🗑 on every
   // bookmark: it is only marked removed (I4, D6), Undo is offered at once, and Manage bookmarks can restore it later.
   const name = escapeHtml(b.name);
+  const controls = b.builtIn
+    ? builtInBadge() + (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, true) : "") + builtInHideHtml(b.id, name, "bookmark")
+    : `<button type="button" class="nav-bm-del" data-bm-remove-bookmark="${escapeHtml(b.id)}" aria-label="${escapeHtml(t("Remove bookmark"))}: ${name}" title="${escapeHtml(t("Remove bookmark"))}">🗑</button>` +
+      (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, false) : "");
   return `<div class="nav-bm-row" data-bm-row-id="${escapeHtml(b.id)}"><a class="nav-bm-link nav-bm-item" data-bm-open-id="${escapeHtml(b.id)}" href="${href}"><span class="nav-bm-mark" aria-hidden="true">🔖</span><span class="nav-bm-name"${b.moduleId === "quranrevival" ? ` data-bm-cap="${escapeHtml(b.id)}"` : ""}>${name}</span>${when}</a>` +
-    `<button type="button" class="nav-bm-del" data-bm-remove-bookmark="${escapeHtml(b.id)}" aria-label="${escapeHtml(t("Remove bookmark"))}: ${name}" title="${escapeHtml(t("Remove bookmark"))}">🗑</button></div>`;
+    controls + `</div>`;
 }
 
 // The Owner, 5 Oct 2026: "Place a back button to go where bookmark is clicked
@@ -368,8 +394,12 @@ function folderNodeHtml(bookmarksDoc, folder, depth, expanded) {
     items.map(bookmarkLinkHtml).join("") +
     children.map((f) => folderNodeHtml(bookmarksDoc, f, depth + 1, expanded)).join("");
   const name = escapeHtml(folder.name);
-  return `<details class="nav-bm-folder" data-bm-folder-id="${escapeHtml(folder.id)}" data-bm-parent-id="${escapeHtml(folder.parentId ?? "")}"${expanded ? " open" : ""} style="margin-left:${depth * 0.6}rem;">
-    <summary><span class="nav-bm-folder-head"><button type="button" class="nav-bm-handle" data-bm-folder-handle aria-label="${escapeHtml(t("Move folder"))}: ${name}" title="${escapeHtml(t("Move folder"))}">⠿</button><span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span><button type="button" class="nav-bm-rename" data-bm-folder-rename aria-label="${escapeHtml(t("Rename folder"))}: ${name}" title="${escapeHtml(t("Rename folder"))}">✎</button><button type="button" class="nav-bm-del" data-bm-remove-folder="${escapeHtml(folder.id)}" aria-label="${escapeHtml(t("Remove folder"))}: ${name}" title="${escapeHtml(t("Remove folder"))}">🗑</button></span></summary>
+  // A built-in folder (everyone's, read-only, 30 Nov 2026) has no move handle and no rename; it can be removed from MY list. An owner/prime also gets 🏷.
+  const head = folder.builtIn
+    ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>${builtInBadge()}${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, true) : ""}${builtInHideHtml(folder.id, name, "folder")}`
+    : `<button type="button" class="nav-bm-handle" data-bm-folder-handle aria-label="${escapeHtml(t("Move folder"))}: ${name}" title="${escapeHtml(t("Move folder"))}">⠿</button><span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span><button type="button" class="nav-bm-rename" data-bm-folder-rename aria-label="${escapeHtml(t("Rename folder"))}: ${name}" title="${escapeHtml(t("Rename folder"))}">✎</button><button type="button" class="nav-bm-del" data-bm-remove-folder="${escapeHtml(folder.id)}" aria-label="${escapeHtml(t("Remove folder"))}: ${name}" title="${escapeHtml(t("Remove folder"))}">🗑</button>${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, false) : ""}`;
+  return `<details class="nav-bm-folder" data-bm-folder-id="${escapeHtml(folder.id)}" data-bm-parent-id="${escapeHtml(folder.parentId ?? "")}"${folder.builtIn ? " data-bm-builtin" : ""}${expanded ? " open" : ""} style="margin-left:${depth * 0.6}rem;">
+    <summary><span class="nav-bm-folder-head">${head}</span></summary>
     ${inner}
   </details>`;
 }
@@ -391,8 +421,8 @@ function personName(roster, personTagId) {
   return p ? langText(p.name, getAppLang(), p.id) : personTagId;
 }
 
-function renderBookmarkList(bookmarksDoc, { expanded, groupBy, roster }) {
-  linkCtx = { doc: bookmarksDoc, times: getBookmarkTimesShown() };
+function renderBookmarkList(bookmarksDoc, { expanded, groupBy, roster, editor = false, made = new Set() }) {
+  linkCtx = { doc: bookmarksDoc, times: getBookmarkTimesShown(), editor, made };
   if ((bookmarksDoc?.saved ?? []).filter((b) => !b.removed).length === 0) {
     return `<p class="nav-bm-empty">${t("No bookmarks yet.")}</p>`;
   }
@@ -493,6 +523,26 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
   let loading = false;
   let fetchedRoster = null; // only ever populated on the fallback path below
 
+  // Built-in bookmarks (the Owner, 30 Nov 2026; built-in-bookmarks.js): the tenant's built-ins, read ONCE when the menu is first opened (not at startup).
+  let builtInSettings = { folders: [], items: [] };
+  let builtInTenantId = null;
+  async function loadBuiltIn(tenantId) {
+    if (builtInTenantId === tenantId) return;
+    try {
+      const snap = await getDoc(doc(db, TENANT.TENANTS, tenantId));
+      builtInSettings = builtInFromTenantDoc(snap.exists() ? snap.data() : null);
+    } catch { builtInSettings = { folders: [], items: [] }; } // no built-ins is a safe answer; the person's own bookmarks still show
+    builtInTenantId = tenantId;
+  }
+  /** Only an owner or prime may make something built-in (the tenant document's Rules say the same; this only decides whether to OFFER it). */
+  function canMakeBuiltIn() {
+    try {
+      const c = getActiveContext();
+      if (!c || c.tenantId !== getTenantId()) return false;
+      return effectiveRoles(c.roles ?? [], c.viewAsRole ?? null).some((r) => r === "owner" || r === "prime");
+    } catch { return false; }
+  }
+
   async function rosterNow(tenantId) {
     if (getRoster) return getRoster() ?? [];
     if (getBookmarkMenuGroupBy() !== "person") return []; // folder mode never needs names -- don't spend a read on it
@@ -537,20 +587,30 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     // A removal or its Undo (7 Oct 2026) must not shut the folder the reader opened: read which are open off the
     // DOM one line before it is replaced, and open them again (CLAUDE.md: "Re-render wipes UI state").
     const openIds = keepOpen ? new Set([...listEl.querySelectorAll("details[data-bm-folder-id][open]")].map((d) => d.dataset.bmFolderId)) : null;
+    const hiddenIds = hiddenBuiltInOf(bookmarksDoc);
+    const shown = overlayBuiltIn(bookmarksDoc, builtInSettings, hiddenIds); // a copy for DRAWING; every write below still goes to the person's own document
+    const editor = canMakeBuiltIn();
+    const made = new Set([...builtInSettings.folders, ...builtInSettings.items].filter((x) => !x.retired).map((x) => x.id.slice(3)));
+    const removed = removedBuiltIn(builtInSettings, hiddenIds);
     listEl.innerHTML =
       lastPlacesHtml(bookmarksDoc, onLastPlace) +
       controlsHtml() +
       `<p class="nav-bm-error" data-bm-nav-error role="alert" hidden></p>` +
       (undo ? `<div class="nav-bm-undo" data-bm-undo role="status"><span>${escapeHtml(undo.text)}</span><button type="button" data-bm-undo-btn>${escapeHtml(t("Undo"))}</button></div>` : "") +
       presetsHtml(bookmarksDoc, getBookmarkMenuExpanded()) +
-      renderBookmarkList(bookmarksDoc, {
+      renderBookmarkList(shown, {
         expanded: getBookmarkMenuExpanded(),
         groupBy: getBookmarkMenuGroupBy(),
         roster,
-      });
+        editor,
+        made,
+      }) +
+      (removed.length
+        ? `<details class="nav-bm-removed" data-bm-builtin-removed><summary>${escapeHtml(t("Removed built-in"))} (${removed.length})</summary>${removed.map((r) => `<div class="nav-bm-row"><span class="nav-bm-name">${r.kind === "folder" ? "\u{1F4C1}" : "🔖"} ${escapeHtml(r.name)}</span><button type="button" class="nav-bm-restore" data-bm-builtin-restore="${escapeHtml(r.id)}">${escapeHtml(t("Restore"))}</button></div>`).join("")}</details>`
+        : "");
     if (openIds?.size) listEl.querySelectorAll("details[data-bm-folder-id]").forEach((d) => { if (openIds.has(d.dataset.bmFolderId)) d.open = true; });
     wireControls(bookmarksDoc, roster);
-    paintCaptions(listEl, bookmarksDoc);
+    paintCaptions(listEl, shown);
   }
 
   // Changing either option re-renders from the SAME document already in
@@ -592,9 +652,9 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; // a new tab: the browser's own way
         e.preventDefault();
         const id = a.dataset.bmOpenId;
-        const problem = await noteBookmarkOpened(db, { tenantId: getTenantId(), personId: getPersonId(), bookmarkId: id, href: a.href });
+        const problem = await noteBookmarkOpened(db, { tenantId: getTenantId(), personId: getPersonId(), bookmarkId: isBuiltInId(id) ? null : id, href: a.href });
         const at = new Date().toISOString();
-        if (!problem && bookmarksDoc) bookmarksDoc.usedAt = { ...(bookmarksDoc.usedAt ?? {}), [id]: at };
+        if (!problem && bookmarksDoc && !isBuiltInId(id)) bookmarksDoc.usedAt = { ...(bookmarksDoc.usedAt ?? {}), [id]: at };
         if (problem) {
           const el = listEl.querySelector("[data-bm-nav-error]");
           if (el) { el.textContent = problem; el.hidden = false; }
@@ -610,6 +670,7 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     });
     wireFolderEdits(bookmarksDoc);
     wireRemovals(bookmarksDoc, roster);
+    wireBuiltIn(bookmarksDoc, roster);
     listEl.querySelector("[data-bm-nav-groupby]")?.addEventListener("change", async (e) => {
       e.stopPropagation();
       setBookmarkMenuGroupBy(e.target.value);
@@ -652,6 +713,61 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     });
   }
 
+  // Built-in bookmarks (the Owner, 30 Nov 2026). Three things: a person REMOVES a built-in from THEIR list (and can restore it); an owner/prime MAKES a folder or
+  // bookmark built-in for everyone, or stops it. Nothing is deleted (I4/D6). A failed write is shown where the reader is (I15).
+  async function saveBuiltIn(change) {
+    const tenantId = getTenantId();
+    if (!tenantId || !canMakeBuiltIn()) throw new Error(t("Only an owner or prime can change the built-in bookmarks."));
+    let fresh = null;
+    try { const snap = await getDoc(doc(db, TENANT.TENANTS, tenantId)); fresh = snap.exists() ? snap.data() : null; } catch { /* the copy in the menu is used */ }
+    const next = change(fresh ? builtInFromTenantDoc(fresh) : builtInSettings);
+    builtInSettings = await saveBuiltInSettings(db, tenantId, next, updateDocument);
+    builtInTenantId = tenantId;
+    return builtInSettings;
+  }
+  function wireBuiltIn(bookmarksDoc, roster) {
+    const nameOf = (id) => {
+      const own = [...(bookmarksDoc?.saved ?? []), ...(bookmarksDoc?.folders ?? [])].find((x) => x.id === id);
+      return own?.name ?? [...builtInSettings.folders, ...builtInSettings.items].find((x) => x.id === builtInIdFor(id))?.name ?? "";
+    };
+    const setHidden = async (id, hide) => {
+      let uid = null; try { uid = auth.currentUser?.uid ?? null; } catch { /* no uid: the stamp stays empty */ }
+      const next = await setBuiltInHidden(db, { tenantId: getTenantId(), personId: getPersonId(), change: (cur) => withBuiltInHidden(cur, id, hide), uid });
+      if (bookmarksDoc) bookmarksDoc.hiddenBuiltIn = next; // the page's own copy (the stub never mutates its data)
+    };
+    listEl.querySelectorAll("[data-bm-builtin-hide]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const id = btn.dataset.bmBuiltinHide;
+        try {
+          await setHidden(id, true);
+          offerUndo(t("Removed “{name}” from your list", { name: nameOf(id) }), async () => {
+            try { await setHidden(id, false); undo = null; render(bookmarksDoc, roster, { keepOpen: true }); } catch (err) { showError(err, true); }
+          }, bookmarksDoc, roster);
+        } catch (err) { showError(err, true); }
+      });
+    });
+    listEl.querySelectorAll("[data-bm-builtin-restore]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        try { await setHidden(btn.dataset.bmBuiltinRestore, false); render(bookmarksDoc, roster, { keepOpen: true }); } catch (err) { showError(err, true); }
+      });
+    });
+    listEl.querySelectorAll("[data-bm-builtin-toggle]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const id = btn.dataset.bmBuiltinToggle, kind = btn.dataset.bmBuiltinKind;
+        const before = builtInSettings, wasMade = isMadeBuiltIn(before, id), name = nameOf(id);
+        try {
+          await saveBuiltIn((cur) => (wasMade ? withBuiltInRetired(cur, id) : kind === "folder" ? withFolderBuiltIn(cur, bookmarksDoc, id) : withBookmarkBuiltIn(cur, bookmarksDoc, id)));
+          offerUndo(t(wasMade ? "“{name}” is no longer built-in" : "“{name}” is now built-in for everyone", { name }), async () => {
+            try { await saveBuiltIn(() => before); undo = null; render(bookmarksDoc, roster, { keepOpen: true }); } catch (err) { showError(err, true); }
+          }, bookmarksDoc, roster);
+        } catch (err) { showError(err, true); }
+      });
+    });
+  }
+
   // I15 -- a failed write must reach the reader, in words, where they are.
   function showError(err, general = false) {
     const el = listEl.querySelector("[data-bm-nav-error]");
@@ -666,7 +782,7 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
   // under the finger is never detached mid-gesture (see the stopPropagation
   // note above).
   function wireFolderEdits(bookmarksDoc) {
-    const siblingsOf = (row) => [...row.parentElement.children].filter((x) => x.matches?.("details[data-bm-folder-id]"));
+    const siblingsOf = (row) => [...row.parentElement.children].filter((x) => x.matches?.("details[data-bm-folder-id]:not([data-bm-builtin])"));
     const save = async (row, before) => {
       const parentId = row.dataset.bmParentId || null;
       const order = siblingsOf(row).map((x) => x.dataset.bmFolderId);
@@ -779,7 +895,7 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     loading = true;
     listEl.innerHTML = `<p class="nav-bm-empty">${t("Loading…")}</p>`;
     try {
-      const liveDoc = getBookmarksDoc ? await getBookmarksDoc() : null;
+      const [liveDoc] = await Promise.all([getBookmarksDoc ? getBookmarksDoc() : null, loadBuiltIn(tenantId)]);
       const bookmarksDoc = liveDoc ?? (await getBookmarks(db, tenantId, personId));
       render(bookmarksDoc, await rosterNow(tenantId));
     } catch (err) {
