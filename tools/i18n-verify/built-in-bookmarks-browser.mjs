@@ -16,7 +16,7 @@ const MUT = {
   oldescape: [NAV, 'import { escapeHtml } from "./html-escape.js";', 'const escapeHtml = (s) => (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");'],
   emptyhide: [NAV, ' && (bookmarksDoc?.folders ?? []).filter((f) => !f.removed).length === 0) {', ') {'],
   noqropen: [QR, "if (!bookmark && /^bi-[A-Za-z0-9_-]+$/.test(bookmarkId)) {", "if (false) {"],
-  noretry: [NAV, "} catch { builtInSettings = { folders: [], items: [] }; } // no built-ins", "} catch { builtInSettings = { folders: [], items: [] }; builtInTenantId = tenantId; } // no built-ins"],
+  noretry: [NAV, "} catch { builtInSettings = { folders: [], items: [] }; builtInTenantId = null; } // no built-ins", "} catch { builtInSettings = { folders: [], items: [] }; builtInTenantId = tenantId; } // no built-ins"],
   noeditor: [NAV, "const editor = canMakeBuiltIn();", "const editor = true;"],
   nohidew: [NAV, "const next = await setBuiltInHidden(db, {", "const next = await (async () => [])({"],
   norestore: [NAV, "data-bm-builtin-removed>", "data-bm-builtin-removed-x hidden>"],
