@@ -86,9 +86,8 @@ import { langText } from "./lang.js";
 import { t, surahName, num } from "./i18n.js";
 import { plainMessageFor } from "./errors.js";
 
-function escapeHtml(s) {
-  return (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+// Escapes quotes too: names go inside attributes (aria-label), and a built-in's name is shown to the whole tenant (Codex review of #1821).
+import { escapeHtml } from "./html-escape.js";
 
 function bookmarkHref(b) {
   const page = resumePageFor(b.moduleId, b.position);
@@ -423,7 +422,7 @@ function personName(roster, personTagId) {
 
 function renderBookmarkList(bookmarksDoc, { expanded, groupBy, roster, editor = false, made = new Set() }) {
   linkCtx = { doc: bookmarksDoc, times: getBookmarkTimesShown(), editor, made };
-  if ((bookmarksDoc?.saved ?? []).filter((b) => !b.removed).length === 0) {
+  if ((bookmarksDoc?.saved ?? []).filter((b) => !b.removed).length === 0 && (bookmarksDoc?.folders ?? []).filter((f) => !f.removed).length === 0) {
     return `<p class="nav-bm-empty">${t("No bookmarks yet.")}</p>`;
   }
   if (groupBy === "person") {

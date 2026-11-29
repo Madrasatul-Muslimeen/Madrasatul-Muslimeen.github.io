@@ -1,5 +1,8 @@
 // Built-in bookmark folders and bookmarks in the Bookmarks sheet (the Owner, 30 Nov 2026). Run from the repo root with serve.js on :8080:
 //   node tools/i18n-verify/built-in-bookmarks-browser.mjs [--mutate=NAME]
+//   --mutate=oldescape  a quote in a built-in name is not escaped               -> "a quote in a built-in name cannot break out of its attribute" FAILS
+//   --mutate=emptyhide  built-in folders with no bookmarks are not drawn        -> "built-in folders show even when the person has no bookmarks" FAILS
+//   --mutate=noqropen   a Quran built-in is looked up only in the person's list -> "a Quran built-in opens" FAILS
 //   --mutate=noeditor   everyone sees the 🏷 make-built-in toggle              -> "a student sees built-ins but no 🏷" FAILS
 //   --mutate=nohidew    removing a built-in writes nothing                      -> "removing a built-in is stored on the person's own document" FAILS
 //   --mutate=norestore  the Removed built-in block is never drawn               -> "a removed built-in can be restored" FAILS
@@ -7,8 +10,11 @@
 import fs from "node:fs";
 import { chromium, newContext, openPage } from "./harness.mjs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
-const NAV = "app/js/bookmark-nav.js";
+const NAV = "app/js/bookmark-nav.js", QR = "app/quranrevival.html";
 const MUT = {
+  oldescape: [NAV, 'import { escapeHtml } from "./html-escape.js";', 'const escapeHtml = (s) => (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");'],
+  emptyhide: [NAV, ' && (bookmarksDoc?.folders ?? []).filter((f) => !f.removed).length === 0) {', ') {'],
+  noqropen: [QR, "if (!bookmark && /^bi-[A-Za-z0-9_-]+$/.test(bookmarkId)) {", "if (false) {"],
   noeditor: [NAV, "const editor = canMakeBuiltIn();", "const editor = true;"],
   nohidew: [NAV, "const next = await setBuiltInHidden(db, {", "const next = await (async () => [])({"],
   norestore: [NAV, "data-bm-builtin-removed>", "data-bm-builtin-removed-x hidden>"],
@@ -70,6 +76,27 @@ try {
     check("a student sees the built-ins", /Start here/.test(await txt(page)));
     check("a student sees built-ins but no 🏷", (await page.locator("[data-bm-builtin-toggle]").count()) === 0);
     check("a student can still remove a built-in from their own list", (await page.locator("[data-bm-builtin-hide]").count()) >= 2);
+    await ctx.close();
+  });
+  await scenario("built-in folders only, no own bookmarks, a quote in a name", async () => {
+    const seed = `window.__tenantDoc = () => DATA.tenants[0]; const bm = DATA.bookmarks[0]; bm.folders = []; bm.saved = [];
+DATA.tenants[0].builtInBookmarks = { folders: [{ id: "bi-f1", name: 'Say "hi" x" onfocus="window.__pwn=1', parentId: null }], items: [] };`;
+    const { ctx, page } = await open(browser, { seed: seed + AS_STUDENT });
+    check("built-in folders show even when the person has no bookmarks", (await page.locator("details[data-bm-builtin]").count()) === 1 && !/No bookmarks yet/.test(await txt(page)));
+    const attrs = await page.evaluate(() => { const b = document.querySelector("[data-bm-builtin-hide]"); return b ? [...b.attributes].map((a) => a.name) : null; });
+    check("a quote in a built-in name cannot break out of its attribute", !!attrs && !attrs.includes("onfocus"), JSON.stringify(attrs));
+    await ctx.close();
+  });
+  await scenario("a Quran built-in opens", async () => {
+    const seed = `window.__tenantDoc = () => DATA.tenants[0]; DATA.bookmarks[0].saved = []; DATA.bookmarks[0].folders = [];
+DATA.tenants[0].builtInBookmarks = { folders: [], items: [{ id: "bi-q1", name: "Quran built-in", moduleId: "quranrevival", subjectId: "quran", position: "ayah:2:255", programId: "none", folderId: null, settings: null }] };`;
+    const ctx = await newContext(browser, { banner: false, viewport: { width: 1280, height: 900 }, extraSeedJs: seed });
+    ctx.setDefaultTimeout(6000);
+    if (MUTATE) { const [f, a, b] = MUT[MUTATE]; await ctx.route(`**/${f.replace(/^app\//, "")}*`, (r) => r.fulfill({ status: 200, contentType: f.endsWith(".html") ? "text/html; charset=utf-8" : "text/javascript; charset=utf-8", body: fs.readFileSync(f, "utf8").split(a).join(b) })); }
+    const { page } = await openPage(ctx, "/app/quranrevival.html?bookmark=bi-q1");
+    await page.waitForTimeout(3500);
+    const body = await page.evaluate(() => document.body.innerText);
+    check("a Quran built-in opens", !/could not be found/i.test(body), body.slice(0, 120));
     await ctx.close();
   });
   for (const w of [390, 320]) await scenario(`width ${w}`, async () => {
