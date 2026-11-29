@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.26 on `main`** (20 Nov 2026 Sydney, shown as "v15.26 - 20.Nov.2026"). **Bewley: a failed file is reported, and each pull refreshes the offline list.** #1817 (QR Lead 47L, three Codex findings on #1814): a published sūrah whose Bewley file cannot be fetched (offline, 5xx, or a 404 on a file the index names) is reported in the picker's note while Saheeh shows, and choosing again retries; `pull-bewley.mjs` re-runs the offline-list build after a real write so each new sūrah file can be read offline. Checks: see the CHANGELOG entry.
+**Current milestone: v15.27 on `main`** (29 Nov 2026 Sydney, shown as "v15.27 - 29.Nov.2026"). **The Arabic Language page has a Resources button.** #1819 (the Owner's 29 Nov ask, built by the Architect): a "📚 Resources ▾" button at the top of the page opens named links to videos, audio and PDFs; the first is the Owner's "ALS - Why Learning Arabic?" (built in, for every reader). An owner or prime can add, edit and hide links (nothing deleted), stored in ONE additive tenant-document field `moduleResources` (no Rules change). Opt-in per page: only Arabic uses it so far. Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
