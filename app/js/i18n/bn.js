@@ -5296,4 +5296,19 @@ export const BN = {
   "Some Bewley verses could not be loaded just now (offline?) and show Saheeh International; choose it again to retry.": "কিছু বিউলির আয়াত এই মুহূর্তে লোড করা যায়নি (অফলাইন?), তাই সহীহ ইন্টারন্যাশনাল দেখানো হচ্ছে; আবার চেষ্টা করতে ফের বেছে নিন।", // ?
   "Nothing published yet; every verse shows Saheeh International.": "এখনও কিছু প্রকাশিত হয়নি; সব আয়াতে সহীহ ইন্টারন্যাশনাল দেখানো হয়।", // ?
   "{n} of 6,236 verses so far; the rest show Saheeh International. The Noble Qur'an: A New Rendering of its Meaning in English, by Abdalhaqq and Aisha Bewley (aishabewley.org); one hizb is added each month. Search still looks through Saheeh International's wording.": "এ পর্যন্ত ৬,২৩৬টির মধ্যে {n}টি আয়াত; বাকিগুলোতে সহীহ ইন্টারন্যাশনাল দেখানো হয়। দ্য নোবল কুরআন: এ নিউ রেন্ডারিং অব ইটস মিনিং ইন ইংলিশ, আবদুলহাক ও আয়েশা বিউলি (aishabewley.org); প্রতি মাসে একটি হিযব যোগ হয়। অনুসন্ধান এখনও সহীহ ইন্টারন্যাশনালের শব্দে খোঁজে।", // ?
+  "Video": "ভিডিও", // ?
+  "Audio": "অডিও", // ?
+  "PDF": "পিডিএফ", // ?
+  "Hide?": "লুকাবেন?", // ?
+  "Hidden": "লুকানো", // ?
+  "Show again": "আবার দেখান", // ?
+  "Add link": "লিঙ্ক যোগ করুন", // ?
+  "Save changes": "পরিবর্তন সংরক্ষণ করুন", // ?
+  "Detect from the link": "লিঙ্ক দেখে ঠিক করুন", // ?
+  "Link (PDF, video or audio address)": "লিঙ্ক (পিডিএফ, ভিডিও বা অডিওর ঠিকানা)", // ?
+  "No resources yet. Add the first link below.": "এখনও কোনো রিসোর্স নেই। নিচে প্রথম লিঙ্কটি যোগ করুন।", // ?
+  "Could not save: {why}": "সংরক্ষণ করা যায়নি: {why}", // ?
+  "Please give the link a name.": "অনুগ্রহ করে লিঙ্কটির একটি নাম দিন।", // ?
+  "Please paste a full link that starts with http:// or https://": "অনুগ্রহ করে http:// বা https:// দিয়ে শুরু হওয়া পূর্ণ লিঙ্ক বসান।", // ?
+  "Only an owner or prime can change the resources.": "শুধু মালিক বা প্রাইম রিসোর্স পরিবর্তন করতে পারেন।", // ?
 };

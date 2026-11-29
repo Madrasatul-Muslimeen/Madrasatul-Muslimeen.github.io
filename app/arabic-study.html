@@ -151,6 +151,7 @@
   </nav>
 
   <div id="app" style="display:none;">
+    <div id="moduleToolbar"></div>
     <div id="continueStrip"></div>
     <div id="contextBar" style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin:1rem 0; font-size:0.9rem;">
       <label style="margin:0;">Tenant
@@ -180,7 +181,7 @@
     translateStatic();
     registerServiceWorker();
     armScreensaver();
-    initTopicStudyPage({ moduleId: "arabic", trackableId: "studied_arabic", rootSubjectId: "arabic_language" });
+    initTopicStudyPage({ moduleId: "arabic", trackableId: "studied_arabic", rootSubjectId: "arabic_language", resources: true }); // the Resources button (the Owner, 29 Nov 2026)
   </script>
   <script type="module">
     import { auth } from "./js/firebase-init.js";
