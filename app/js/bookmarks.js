@@ -103,6 +103,22 @@ export async function setLastPlace(db, { tenantId, personId, kind, place, uid })
   }
 }
 /**
+ * Built-in bookmark folders/bookmarks (built-in-bookmarks.js; the Owner, 30 Nov 2026): a person REMOVES a built-in from THEIR list by adding its id to
+ * `hiddenBuiltIn` on their own bookmarks document (restore = take it out again). `change(currentList)` is applied to the list found in the stored
+ * document at write time, so two devices removing different built-ins do not undo each other. Same create-or-update shape as setLastPlace(); the
+ * bookmarks Rules allow the person's own update with no field list, so no Rules change.
+ */
+export async function setBuiltInHidden(db, { tenantId, personId, change, uid }) {
+  const docId = bookmarksDocId(tenantId, personId);
+  const snap = await getDoc(doc(db, TENANT.BOOKMARKS, docId));
+  const current = snap.exists() && Array.isArray(snap.data().hiddenBuiltIn) ? snap.data().hiddenBuiltIn : [];
+  const next = change(current);
+  if (snap.exists()) await updateDocument(db, TENANT.BOOKMARKS, docId, { hiddenBuiltIn: next, tenantId, personId });
+  else await createDocument(db, TENANT.BOOKMARKS, docId, { tenantId, personId, resume: {}, saved: [], hiddenBuiltIn: next }, uid);
+  return next;
+}
+
+/**
  * The Owner, 5 Oct 2026: "put the date and time of the last act after each
  * bookmark". Opening a bookmark stamps `usedAt.<bookmarkId>` (an ISO time) on
  * the person's bookmarks document -- a map kept beside saved[] so the stamp is

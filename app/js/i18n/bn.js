@@ -5311,4 +5311,13 @@ export const BN = {
   "Please give the link a name.": "অনুগ্রহ করে লিঙ্কটির একটি নাম দিন।", // ?
   "Please paste a full link that starts with http:// or https://": "অনুগ্রহ করে http:// বা https:// দিয়ে শুরু হওয়া পূর্ণ লিঙ্ক বসান।", // ?
   "Only an owner or prime can change the resources.": "শুধু মালিক বা প্রাইম রিসোর্স পরিবর্তন করতে পারেন।", // ?
+  "Built-in": "বিল্ট-ইন", // ?
+  "Make built-in for everyone": "সবার জন্য বিল্ট-ইন করুন", // ?
+  "Stop being built-in for everyone": "সবার জন্য বিল্ট-ইন থাকা বন্ধ করুন", // ?
+  "Remove from my list": "আমার তালিকা থেকে সরান", // ?
+  "Removed built-in": "সরানো বিল্ট-ইন", // ?
+  "Removed “{name}” from your list": "“{name}” আপনার তালিকা থেকে সরানো হয়েছে", // ?
+  "“{name}” is now built-in for everyone": "“{name}” এখন সবার জন্য বিল্ট-ইন", // ?
+  "“{name}” is no longer built-in": "“{name}” আর বিল্ট-ইন নয়", // ?
+  "Only an owner or prime can change the built-in bookmarks.": "শুধু মালিক বা প্রাইম বিল্ট-ইন বুকমার্ক পরিবর্তন করতে পারেন।", // ?
 };

@@ -351,6 +351,13 @@ button.nav-bm-preset { background: none; border: 0; font: inherit; font-size: 0.
 .nav-bm-folder .nav-bm-row { margin-left: 1.1rem; }
 .nav-bm-row > .nav-bm-link.nav-bm-item { flex: 1 1 auto; min-width: 0; margin-left: 0; }
 .nav-bm-undo { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0 0 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.6rem; background: #1F3A6E; color: #fff; font-size: 0.86rem; }
+/* Built-in bookmarks (the Owner, 30 Nov 2026): the "Built-in" badge, the owner's 🏷 toggle and the "Removed built-in" list. Same 40px tap size as the other row buttons. */
+.nav-bm-builtin-badge { flex: 0 0 auto; align-self: center; padding: 0.1rem 0.5rem; border-radius: 0.8rem; background: #eef3fb; color: #1F3A6E; border: 1px solid #c9d6ee; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
+.nav-bm-pin { flex: 0 0 auto; width: 40px; height: 40px; padding: 0; border-radius: 0.4rem; border: 1px solid #ddd; background: white; color: #8a8a8a; font-size: 1rem; line-height: 1; cursor: pointer; filter: grayscale(1); }
+.nav-bm-pin[aria-pressed="true"] { border-color: #c9a24b; background: #fbf3df; color: #8a6212; filter: none; }
+.nav-bm-removed { margin-top: 0.6rem; font-size: 0.9rem; }
+.nav-bm-removed summary { cursor: pointer; padding: 0.4rem 0; color: #555; }
+.nav-bm-restore { flex: 0 0 auto; min-height: 40px; padding: 0 0.8rem; border: 1px solid #1F3A6E; border-radius: 0.5rem; background: white; color: #1F3A6E; font: inherit; font-weight: 600; cursor: pointer; }
 .nav-bm-undo button { flex: 0 0 auto; min-height: 40px; padding: 0 0.9rem; border: 1px solid rgba(255,255,255,0.6); border-radius: 0.5rem; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .nav-bm-rename-input { flex: 1 1 auto; min-width: 0; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid #1F3A6E; border-radius: 0.3rem; }
 .nav-bm-dragging > summary { background: #eef3fb; border-radius: 0.4rem; box-shadow: 0 2px 10px rgba(20,30,55,0.18); }

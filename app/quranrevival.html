@@ -27727,12 +27727,19 @@
       } else {
         bookmark = (bookmarksDoc.saved ?? []).find((b) => b.id === bookmarkId && !b.removed);
       }
+      // A BUILT-IN bookmark (bi-..., made built-in by an owner/prime, 30 Nov 2026) lives on the tenant document, not in the person's list.
+      if (!bookmark && /^bi-[A-Za-z0-9_-]+$/.test(bookmarkId)) {
+        try {
+          const tsnap = await getDoc(doc(db, TENANT.TENANTS, activeTenantId));
+          bookmark = ((tsnap.exists() ? tsnap.data().builtInBookmarks?.items : null) ?? []).find((b) => b.id === bookmarkId);
+        } catch (error) { console.warn("Built-in bookmark read failed", error); }
+      }
       if (!bookmark || bookmark.moduleId !== "quranrevival") { bookmarkNotFound(); return; }
       // Bookmark creation/update round -- only a bookmark actually living in
       // the CURRENTLY SELECTED person's own document can later be updated
       // from here (a cross-document "tagged for" open must never let this
       // screen write into someone else's document).
-      openedBookmarkId = ownerPersonId && ownerPersonId !== selectedPersonId ? null : bookmark.id;
+      openedBookmarkId = (ownerPersonId && ownerPersonId !== selectedPersonId) || /^bi-/.test(bookmark.id) ? null : bookmark.id;
       await applyQuranBookmarkSettings(bookmark.settings, bookmark.position);
     }
 
