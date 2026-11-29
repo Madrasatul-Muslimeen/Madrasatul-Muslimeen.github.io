@@ -86,7 +86,9 @@ export function withFolderBuiltIn(settings, bookmarksDoc, folderId) {
   let { folders, items } = s;
   for (const id of ids) {
     const f = bookmarksDoc.folders.find((x) => x.id === id);
-    const parent = id !== folderId && ids.includes(f.parentId) ? builtInIdFor(f.parentId) : null;
+    // inside the selected tree the parent is the copy of its parent; the selected folder itself keeps a built-in parent that is still active
+    const parent = id !== folderId && ids.includes(f.parentId) ? builtInIdFor(f.parentId)
+      : id === folderId && f.parentId && s.folders.some((x) => x.id === builtInIdFor(f.parentId) && !x.retired) ? builtInIdFor(f.parentId) : null;
     const c = cleanFolder({ id: builtInIdFor(id), name: f.name, parentId: parent });
     if (c) folders = upsert(folders, c);
   }

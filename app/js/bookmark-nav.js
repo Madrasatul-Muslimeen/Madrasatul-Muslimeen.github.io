@@ -530,8 +530,8 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     try {
       const snap = await getDoc(doc(db, TENANT.TENANTS, tenantId));
       builtInSettings = builtInFromTenantDoc(snap.exists() ? snap.data() : null);
+      builtInTenantId = tenantId; // marked read only on success, so a failed read (offline) is tried again the next time the menu opens
     } catch { builtInSettings = { folders: [], items: [] }; } // no built-ins is a safe answer; the person's own bookmarks still show
-    builtInTenantId = tenantId;
   }
   /** Only an owner or prime may make something built-in (the tenant document's Rules say the same; this only decides whether to OFFER it). */
   function canMakeBuiltIn() {

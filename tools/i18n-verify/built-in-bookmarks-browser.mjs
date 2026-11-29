@@ -3,6 +3,7 @@
 //   --mutate=oldescape  a quote in a built-in name is not escaped               -> "a quote in a built-in name cannot break out of its attribute" FAILS
 //   --mutate=emptyhide  built-in folders with no bookmarks are not drawn        -> "built-in folders show even when the person has no bookmarks" FAILS
 //   --mutate=noqropen   a Quran built-in is looked up only in the person's list -> "a Quran built-in opens" FAILS
+//   --mutate=noretry    a failed tenant read is never tried again                   -> "after a failed read the built-ins appear when the menu is opened again" FAILS
 //   --mutate=noeditor   everyone sees the 🏷 make-built-in toggle              -> "a student sees built-ins but no 🏷" FAILS
 //   --mutate=nohidew    removing a built-in writes nothing                      -> "removing a built-in is stored on the person's own document" FAILS
 //   --mutate=norestore  the Removed built-in block is never drawn               -> "a removed built-in can be restored" FAILS
@@ -15,6 +16,7 @@ const MUT = {
   oldescape: [NAV, 'import { escapeHtml } from "./html-escape.js";', 'const escapeHtml = (s) => (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");'],
   emptyhide: [NAV, ' && (bookmarksDoc?.folders ?? []).filter((f) => !f.removed).length === 0) {', ') {'],
   noqropen: [QR, "if (!bookmark && /^bi-[A-Za-z0-9_-]+$/.test(bookmarkId)) {", "if (false) {"],
+  noretry: [NAV, "} catch { builtInSettings = { folders: [], items: [] }; } // no built-ins", "} catch { builtInSettings = { folders: [], items: [] }; builtInTenantId = tenantId; } // no built-ins"],
   noeditor: [NAV, "const editor = canMakeBuiltIn();", "const editor = true;"],
   nohidew: [NAV, "const next = await setBuiltInHidden(db, {", "const next = await (async () => [])({"],
   norestore: [NAV, "data-bm-builtin-removed>", "data-bm-builtin-removed-x hidden>"],
@@ -85,6 +87,24 @@ DATA.tenants[0].builtInBookmarks = { folders: [{ id: "bi-f1", name: 'Say "hi" x"
     check("built-in folders show even when the person has no bookmarks", (await page.locator("details[data-bm-builtin]").count()) === 1 && !/No bookmarks yet/.test(await txt(page)));
     const attrs = await page.evaluate(() => { const b = document.querySelector("[data-bm-builtin-hide]"); return b ? [...b.attributes].map((a) => a.name) : null; });
     check("a quote in a built-in name cannot break out of its attribute", !!attrs && !attrs.includes("onfocus"), JSON.stringify(attrs));
+    await ctx.close();
+  });
+  await scenario("a failed read is tried again", async () => {
+    const ctx = await newContext(browser, { banner: false, viewport: { width: 1280, height: 900 }, extraSeedJs: SEED });
+    ctx.setDefaultTimeout(5000);
+    if (MUTATE) { const [f, a, b] = MUT[MUTATE]; await ctx.route(`**/${f.replace(/^app\//, "")}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(f, "utf8").split(a).join(b) })); }
+    const { page } = await openPage(ctx, "/app/arabic-study.html");
+    await page.waitForSelector(".nav-cat-bookmark > summary", { timeout: 8000 });
+    await page.evaluate(() => { window.__stubFailReads = ["tenants"]; });
+    await page.click(".nav-cat-bookmark > summary");
+    await page.waitForSelector("#navBookmarkList .nav-bm-row, #navBookmarkList .nav-bm-folder", { timeout: 5000 });
+    const first = await txt(page);
+    check("with the read failing, the person's own bookmarks still show and no built-ins do", /My own bookmark|My own folder/.test(first) && !/Start here/.test(first));
+    await page.evaluate(() => { window.__stubFailReads = []; });
+    await page.evaluate(() => { document.querySelector(".nav-cat-bookmark").open = false; }); await page.waitForTimeout(300);
+    await page.evaluate(() => { document.querySelector(".nav-cat-bookmark").open = true; });
+    await page.waitForFunction(() => /Start here/.test(document.querySelector("#navBookmarkList")?.innerText ?? ""), null, { timeout: 5000 }).catch(() => {});
+    check("after a failed read the built-ins appear when the menu is opened again", /Start here/.test(await txt(page)));
     await ctx.close();
   });
   await scenario("a Quran built-in opens", async () => {

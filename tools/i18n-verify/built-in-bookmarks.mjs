@@ -6,6 +6,7 @@
 //   --mutate=showretired a retired built-in is still shown                          -> "a retired built-in is shown to no one" FAILS
 //   --mutate=nohidefold  removing a built-in folder leaves what is in it            -> "removing a built-in folder removes what is in it" FAILS
 //   --mutate=mutates     the overlay writes into the person's own document          -> "the overlay does not change the person's own document" FAILS
+//   --mutate=flatparent  re-enabling a nested folder puts it at the top level        -> "a nested folder keeps its built-in parent when made built-in again" FAILS
 //   --mutate=dupeown     the owner sees a second copy of what they made built-in    -> "the owner sees their own folder, not a second copy" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -17,6 +18,7 @@ const MUT = {
   showretired: [F, "const liveF = s.folders.filter((f) => !f.retired);\n  const hiddenF", "const liveF = s.folders;\n  const hiddenF"],
   nohidefold: [F, "for (let grew = true; grew; ) { grew = false; for (const f of liveF) if (f.parentId && hiddenF.has(f.parentId) && !hiddenF.has(f.id)) { hiddenF.add(f.id); grew = true; } }\n  const folders = liveF.filter((f) => !hiddenF.has(f.id));\n  const items = s.items.filter((i) => !i.retired && !hidden.has(i.id) && !hiddenF.has(i.folderId));", "const folders = liveF.filter((f) => !hiddenF.has(f.id));\n  const items = s.items.filter((i) => !i.retired && !hidden.has(i.id));"],
   mutates: [F, "  return { ...(bookmarksDoc ?? {}), folders: [...(bookmarksDoc?.folders ?? []), ...folders], saved: [...(bookmarksDoc?.saved ?? []), ...saved] };", "  if (bookmarksDoc) { bookmarksDoc.folders = [...(bookmarksDoc.folders ?? []), ...folders]; bookmarksDoc.saved = [...(bookmarksDoc.saved ?? []), ...saved]; return bookmarksDoc; }\n  return { folders, saved };"],
+  flatparent: [F, "      : id === folderId && f.parentId && s.folders.some((x) => x.id === builtInIdFor(f.parentId) && !x.retired) ? builtInIdFor(f.parentId) : null;", "      : null;"],
   dupeown: [F, "const v = { folders: v0.folders.filter((f) => !skippedF.has(f.id)), items: v0.items.filter((i) => !own.has(i.id) && !skippedF.has(i.folderId)) };", "const v = { folders: v0.folders, items: v0.items };"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -71,6 +73,11 @@ const one = M.withBookmarkBuiltIn(undefined, own(), "b4");
 check("one bookmark can be made built-in, unfiled", one.items.length === 1 && one.items[0].id === "bi-b4" && one.items[0].folderId === null && one.folders.length === 0, J(one));
 check("a bookmark whose folder is built-in joins that folder; otherwise it is unfiled", M.withBookmarkBuiltIn(M.withFolderBuiltIn(undefined, own(), "f1"), { ...own(), saved: [...own().saved, { id: "b5", name: "New", moduleId: "arabic", subjectId: "y", position: "y", programId: "none", folderId: "f1" }] }, "b5").items.find((i) => i.id === "bi-b5").folderId === "bi-f1" && M.withBookmarkBuiltIn(undefined, own(), "b1").items[0].folderId === null);
 check("a removed or unknown bookmark is not captured", M.withBookmarkBuiltIn(undefined, own(), "b3").items.length === 0 && M.withBookmarkBuiltIn(undefined, own(), "zzz").items.length === 0);
+
+const par = M.withFolderBuiltIn(undefined, own(), "f1");
+const kid = M.withFolderBuiltIn(M.withBuiltInRetired(par, "f2"), own(), "f2");
+check("a nested folder keeps its built-in parent when made built-in again", kid.folders.find((f) => f.id === "bi-f2").parentId === "bi-f1" && !kid.folders.find((f) => f.id === "bi-f2").retired, J(kid.folders));
+check("a nested folder made built-in while its parent is not goes to the top", M.withFolderBuiltIn(undefined, own(), "f2").folders.find((f) => f.id === "bi-f2").parentId === null);
 
 // --- stopping a built-in ---
 const full = M.withBookmarkBuiltIn(M.withFolderBuiltIn(undefined, own(), "f1"), own(), "b4");
