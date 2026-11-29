@@ -3374,3 +3374,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.25** (2026-11-20): the Bewley translation (#1814).
 - **v15.26** (2026-11-20): the Bewley follow-up (#1817).
 - **v15.27** (2026-11-29): the Arabic Resources button (#1819).
+- **v15.28** (2026-11-29): built-in bookmark folders and bookmarks (#1821).

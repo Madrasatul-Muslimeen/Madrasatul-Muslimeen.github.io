@@ -1173,3 +1173,4 @@ total). Allocated by the MMSA Architect.
 15.25: the Bewley translation (#1814). Allocated by the MMSA Architect.
 15.26: the Bewley follow-up (#1817). Allocated by the MMSA Architect.
 15.27: the Arabic Resources button (#1819). Allocated by the MMSA Architect.
+15.28: built-in bookmark folders and bookmarks (#1821). Allocated by the MMSA Architect.
