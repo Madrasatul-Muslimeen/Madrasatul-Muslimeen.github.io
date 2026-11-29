@@ -59,6 +59,9 @@ import { getBookmarks, touchResume, recentResumeEntries, saveBookmark, removeSav
 import { openBookmarkNamePopover, announceBookmarkSaved, openBookmarkExistsChoice } from "./bookmark-popover.js";
 import { saveBookmarkForAssignees, patchSelectedDoc } from "./bookmark-assign.js";
 import { renderContinueStrip } from "./continue-strip.js";
+import { updateDocument } from "./envelope.js";
+import { mountModuleResources } from "./module-resources-ui.js";
+import { MODULE_RESOURCES_FIELD, moduleResourcesFromTenantDoc, saveModuleResources } from "./module-resources.js";
 
 /**
  * Wires up a topic-renderer study page. Expects the page to already contain
@@ -78,8 +81,11 @@ import { renderContinueStrip } from "./continue-strip.js";
  * two real top-level nodes Firestore happened to return first, which isn't
  * guaranteed or stable. Anchoring on a known id sidesteps that whole bug
  * class rather than just fixing this one instance of it.
+ *
+ * `resources: true` (the Owner, 29 Nov 2026: the Arabic page first) adds a "Resources" menu button into `#moduleToolbar` -- named links to videos,
+ * audio and PDFs, added by the owner/prime (module-resources.js). A page without that element, or without the option, is unchanged.
  */
-export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId }) {
+export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId, resources = false }) {
   const whoEl = document.getElementById("who");
   const signInBtn = document.getElementById("signInBtn");
   const signOutBtn = document.getElementById("signOutBtn");
@@ -101,6 +107,29 @@ export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId }) {
   const detailContainer = document.getElementById("detailContainer");
   const wayModalOverlay = document.getElementById("wayModalOverlay");
   const wayModalMount = document.getElementById("wayModalMount");
+  // The "Resources" button (module-resources-ui.js): only where the page asks for it AND has the element. `save(change)` re-reads the tenant
+  // document, applies `change` to the settings found THERE (so two owners editing at once do not undo each other), and stores the result.
+  const resourcesBox = resources ? document.getElementById("moduleToolbar") : null;
+  let resourcesUi = null;
+  let currentTenantData = null;
+  const resourcesCanEdit = () => !!myMemberships.find((m) => m.tenantId === activeTenantId) && currentPreview().effRoles.some((r) => r === "owner" || r === "prime");
+  function updateResources() {
+    resourcesUi?.update({ moduleId, settings: moduleResourcesFromTenantDoc(currentTenantData), canEdit: resourcesCanEdit() });
+  }
+  if (resourcesBox) {
+    resourcesUi = mountModuleResources({
+      container: resourcesBox,
+      save: async (change) => {
+        if (!activeTenantId || !resourcesCanEdit()) throw new Error(t("Only an owner or prime can change the resources."));
+        let fresh = currentTenantData;
+        try { const snap = await getDoc(doc(db, TENANT.TENANTS, activeTenantId)); if (snap.exists()) fresh = snap.data(); } catch { /* the copy in the page is used */ }
+        const next = change(moduleResourcesFromTenantDoc(fresh));
+        const clean = await saveModuleResources(db, activeTenantId, next, updateDocument);
+        currentTenantData = { ...(currentTenantData ?? {}), ...(fresh ?? {}), [MODULE_RESOURCES_FIELD]: clean };
+        return clean;
+      },
+    });
+  }
   const continueStripContainer = document.getElementById("continueStrip"); // optional -- Phase 7; older shells without this id just skip the strip
 
   // LOAD SPEED part 4 (issue #280): the tenant picker's real names come from
@@ -232,9 +261,11 @@ export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId }) {
       tenantData = tenantDataResult;
     }
     tenantWeekStartsOn = tenantData?.weekStartsOn ?? 6;
+    currentTenantData = tenantData;
 
     const { viewAsRole, effRoles, myPersonId } = currentPreview();
     renderNav(myMemberships.find((m) => m.tenantId === activeTenantId)?.roles ?? [], viewAsRole);
+    updateResources();
 
     const visibleRoster = (viewAsRole ? scopedRoster(roster, effRoles, myPersonId) : roster).filter((p) => p.status !== "archived");
     personSelect.innerHTML = visibleRoster
