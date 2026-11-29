@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.27",
+    "version": "15.28",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7529,8 +7529,20 @@
     {
       "version": "15.27",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "v15.27 allocated to the Arabic page's Resources button (the Owner, 29 Nov 2026, #1819).",
+      "integration": {
+        "authorizedOn": "2026-11-29",
+        "integratedOn": "2026-11-29",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.28",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "v15.28 released the Owner's 30 Nov ask: an owner or prime can make a bookmark folder or a single bookmark built-in for everyone, and any user can remove one from their own list.",
       "integration": {
         "authorizedOn": "2026-11-29",
         "integratedOn": "2026-11-29",
@@ -7539,8 +7551,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.28",
+  "nextUnallocated": "15.29",
   "nextUnallocatedNote": [
+    "v15.28 was allocated to built-in bookmark folders and bookmarks (#1821), 2026-11-29.",
     "v15.27 was allocated to the Arabic Resources button (#1819), 2026-11-29.",
     "v15.26 was allocated to the Bewley follow-up (#1817), 2026-11-20.",
     "v15.25 was allocated to the Bewley translation (#1814), 2026-11-20.",
