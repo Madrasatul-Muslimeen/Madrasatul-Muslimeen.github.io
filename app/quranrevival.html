@@ -784,6 +784,9 @@
   .wheel-unit-line > #wheelUnitAyahRow { flex: 1 1 5.5rem; }
   .wheel-unit-line > #wheelUnitRangeRow { flex: 2 1 9rem; }
   .wheel-unit-line .wheel-unit-row select { min-width: 3rem; }
+  /* A phone: Range puts Surah on a line wide enough for its longest name (53 of 114 names were cut at 360px when it shared the line with From and To); a single Ayah keeps the shared line. */
+  @media (max-width: 440px) { .wheel-unit-line:has(> #wheelUnitRangeRow:not([hidden])) > #wheelUnitSurahRow { flex: 1 1 100%; } }
+  @media (max-width: 340px) { .wheel-unit-line > #wheelUnitSurahRow { flex: 1 1 100%; } } /* 28 of 114 names were cut beside a single Ayah at 320px */
   #wheelUnitNowLine { margin: 0.15rem 0 0; }
   /* Decision 64: the next step after choosing a unit -- Read or Play it. */
   .wheel-unit-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5rem 0 0.4rem; }
