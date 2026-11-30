@@ -37,6 +37,7 @@ async function open({ failAudhu = false } = {}) {
   await ctx.route("**/archive.org/**", (r) => r.fulfill({ status: 200, contentType: "audio/wav", body: silent, headers: { "access-control-allow-origin": "*" } }));
   if (failAudhu) await ctx.route("**/audhu.mp3", (r) => r.abort("failed"));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: "application/javascript", body: src.split(a).join(b) }); }); }
+  await ctx.addInitScript(() => { window.__aud = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) window.__aud.push(this); return pl.apply(this, arguments); }; });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
   await sleep(page, 600);
@@ -47,7 +48,7 @@ async function open({ failAudhu = false } = {}) {
 const run = (page, args, { loop = false, stopAfterSecondFirstAyah = false } = {}) => page.evaluate(async ({ args, loop, stopAfterSecondFirstAyah }) => {
   const m = await import("/app/js/audio-player.js");
   window.__log = [];
-  m.setOpeningStepHandler((s, id) => window.__log.push(`open:${id}`));
+  m.setOpeningStepHandler((s, id) => { window.__log.push(`open:${id}`); if (id === null) { const a = window.__aud[window.__aud.length - 1]; window.__atEnd = a ? { src: a.currentSrc || a.src, t: a.currentTime } : null; } });
   m.setAyahChangeHandler((s, a) => { window.__log.push(`ayah:${s}:${a}`); });
   m.setLoop(loop);
   m.unlockAudio();
@@ -88,8 +89,8 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 {
   const { ctx, page, requests } = await open();
   const log = await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["waqiah"] });
-  const t = await page.evaluate(() => { const a = [...document.querySelectorAll("audio")]; return null; });
-  check("F: the al-Wāqiʿah recording: the shared Aʿūdhu, then ITS OWN Basmalah from its file (no 1:1 from another reciter), then the āyāt", requests[0] === "audhu" && requests.includes("waqiah") && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]), JSON.stringify({ requests, log }));
+  const atEnd = await page.evaluate(() => window.__atEnd);
+  check("F: the al-Wāqiʿah recording: the shared Aʿūdhu, then ITS OWN Basmalah played from its file up to āyah 1 (8.57 s), no 1:1 from another reciter, then the āyāt", requests[0] === "audhu" && requests.includes("waqiah") && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 8.3 && atEnd.t <= 9.3, JSON.stringify({ requests, log, atEnd }));
   await ctx.close();
 }
 {
