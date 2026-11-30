@@ -7,6 +7,7 @@
 //   --mutate=notr        the blocks ignore the translation choice                           -> "the blocks follow the translation choice" FAILS
 //   --mutate=nowbw       the blocks never draw word tiles                                   -> "the blocks draw word tiles and roots" FAILS
 //   --mutate=later       the blocks are drawn before every āyah, not only āyah 1             -> "an āyah after the first has no blocks" FAILS
+//   --mutate=endmarker   the Basmalah block shows 1:1's āyah-end number with Tajweed on  -> "with Tajweed on the Basmalah block carries no āyah-end number" FAILS
 //   --mutate=mushaf      the Mushaf draws no opening line                                   -> "the Mushaf's opening line" FAILS
 //   --mutate=nowide      the Mushaf's wide layout is removed                                -> "side by side on a wide page" FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -19,6 +20,7 @@ const MUT = {
   notr: ["app/quranrevival.html", "{ tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs", "{ tajweedOn: view.tajweedOn, langs: [], wbwLangs"],
   nowbw: ["app/quranrevival.html", "...(view.panels.includes(\"wordByWord\") ? [\"wordByWord\"] : [])", "...[]"],
   later: ["app/quranrevival.html", "      if (ayahNum !== 1) return \"\";\n      const blocks", "      const blocks"],
+  endmarker: ["app/js/opening-blocks.js", "مِ\",\n \"translations\"", "مِ <span class=end>١</span>\",\n \"translations\""],
   mushaf: ["app/js/opening-blocks.js", "export function withOpeningMushafLines(lines) {", "export function withOpeningMushafLines(lines) {\n  return lines;"],
   nowide: ["app/quranrevival.html", "@container (min-width: 500px) { .hifz-opening.both {", "@container (min-width: 5000px) { .hifz-opening.both {"],
 };
@@ -76,6 +78,12 @@ for (const width of [390, 1280]) {
   await setTick(page, "trEnToggle", true);
   const word = await page.evaluate(() => { const t = document.querySelector("[data-opening-block=taawwudh] .wbw-word"); return t ? { clickable: t.classList.contains("wbw-word-clickable"), tag: t.tagName } : null; });
   check(`${tag} a block's word tiles are plain (a word card needs a real āyah's key)`, !!word && word.clickable === false, JSON.stringify(word));
+  // with Tajweed on, the unnumbered Basmalah block must not carry 1:1's āyah-end number (Codex P2 on #1823)
+  await setTick(page, "tajweedToggle", true); await sleep(page, 600);
+  const taj = await page.evaluate(() => { const bl = document.querySelector("#ayahPanels [data-opening-block=basmalah]"); const own = document.querySelector("#ayahPanels .ayah-arabic:not([data-opening-block] .ayah-arabic)");
+    return { blockEnd: bl ? bl.querySelectorAll(".tajweed-end").length : -1, blockDigits: bl ? /[\u0660-\u0669]/.test(bl.querySelector(".ayah-arabic")?.textContent ?? "") : null, ownEnd: own ? own.querySelectorAll(".tajweed-end").length : -1, coloured: !!bl?.querySelector(".ayah-arabic [class*=tajweed], .ayah-arabic [class*=ham_wasl], .ayah-arabic span[class]") }; });
+  check(`${tag} with Tajweed on the Basmalah block carries no āyah-end number (and the āyah itself still does: positive control)`, taj.blockEnd === 0 && taj.blockDigits === false && taj.ownEnd >= 1, JSON.stringify(taj));
+  await setTick(page, "tajweedToggle", false); await sleep(page, 300);
   await goAyah(page, 2, 2);
   b = await blocks(page);
   check(`${tag} an āyah after the first has no blocks`, b.length === 0, JSON.stringify(b.map((x) => x.id)));

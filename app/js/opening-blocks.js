@@ -3,7 +3,8 @@
 // Pure data and two pure helpers; nothing here reads the network or the page, so a sūrah's start never waits on a fetch.
 //   - AUDHU_AYAH / BASMALAH_AYAH are shaped like a stored āyah, so the page draws them with the SAME renderer as any āyah (Arabic, the translations
 //     chosen, word tiles, roots). `ayah: 0` and `displayAyah: null`: no number is printed, and they never collide with a real āyah's key.
-//     The Basmalah is a copy of Al-Fātiḥah 1:1 (its words, roots and counts come from tools/quran-data-pull/output/surahs/surah_001.json).
+//     The Basmalah is a copy of Al-Fātiḥah 1:1 (its words, roots and counts come from tools/quran-data-pull/output/surahs/surah_001.json), WITHOUT the
+//     āyah-end marker that 1:1's Tajweed text ends with: the block is unnumbered, so with Tajweed on it must not look like āyah 1 (Codex P2 on #1823).
 //     The Aʿūdhu words, roots and counts: counts are the corpus' own (عوذ 17, شطن 88, رجم 14, اله 2851); the English and Bangla meanings and the
 //     Bangla line are drafts the Owner checked on 30 Nov 2026.
 //   - Al-Fātiḥah's own āyah 1 IS the Basmalah (shown unnumbered), so there only Aʿūdhu is added; At-Tawbah has no Basmalah, so only Aʿūdhu too.
@@ -98,7 +99,7 @@ export const BASMALAH_AYAH = {
  "ayah": 0,
  "displayAyah": null,
  "uthmaniText": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
- "tajweedText": "بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّح<tajweed class=madda_permissible>ِي</tajweed>مِ <span class=end>١</span>",
+ "tajweedText": "بِسْمِ <tajweed class=ham_wasl>ٱ</tajweed>للَّهِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّحْمَ<tajweed class=madda_normal>ـٰ</tajweed>نِ <tajweed class=ham_wasl>ٱ</tajweed><tajweed class=laam_shamsiyah>ل</tajweed>رَّح<tajweed class=madda_permissible>ِي</tajweed>مِ",
  "translations": {
   "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
   "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।"

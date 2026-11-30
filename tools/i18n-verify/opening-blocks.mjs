@@ -5,6 +5,7 @@
 //   --mutate=fatiha     Al-Fātiḥah is given a Basmalah block                              -> "Al-Fātiḥah has Aʿūdhu alone" FAILS
 //   --mutate=copy       the Basmalah block's first translation drifts from 1:1            -> "the Basmalah block is a faithful copy of 1:1" FAILS
 //   --mutate=count      an Aʿūdhu root count drifts from the corpus                       -> "the Aʿūdhu root counts are the corpus' own" FAILS
+//   --mutate=endmarker  the Basmalah block's Tajweed text gets 1:1's āyah-end marker back  -> "the Basmalah block ... no āyah-end marker" FAILS
 //   --mutate=lines      the Mushaf transform leaves the lines as they were                -> "a banner + Basmalah line becomes ONE opening line" FAILS
 //   --mutate=solo       a sūrah with no Basmalah line gets no Aʿūdhu line                  -> "a sūrah with no Basmalah line gets an Aʿūdhu-only line" FAILS
 import fs from "node:fs";
@@ -15,6 +16,7 @@ const MUT = {
   fatiha: ["return n === 1 || n === 9 ?", "return n === 9 ?"],
   copy: ["\"en\": \"In the name of Allah, the Entirely Merciful, the Especially Merciful.\"", "\"en\": \"In the name of Allah, the Entirely Merciful, the Especially Merciful!\""],
   count: ["\"rootCount\": 88", "\"rootCount\": 89"],
+  endmarker: ["مِ\",\n \"translations\"", "مِ <span class=end>١</span>\",\n \"translations\""],
   lines: ["    if (next?.type === \"basmallah\") { out.push({ type: \"opening\", audhu: true, basmalah: true, surah: line.surah }); i++; }", "    if (false) { i++; }"],
   solo: ["    else out.push({ type: \"opening\", audhu: true, basmalah: false, surah: line.surah });", "    else {}"],
 };
@@ -35,10 +37,11 @@ check("Al-Fātiḥah has Aʿūdhu alone (its own āyah 1 is the Basmalah)", same
 const s1 = JSON.parse(fs.readFileSync("tools/quran-data-pull/output/surahs/surah_001.json", "utf8")).ayahs[0];
 const B = M.BASMALAH_AYAH;
 check("the Basmalah block is a faithful copy of 1:1 (text, Tajweed text, both translations, every word with its root and count)",
-  B.uthmaniText === s1.uthmaniText.replace(/^﻿/, "") && B.tajweedText === s1.tajweedText && B.translations.en === s1.translations.en && B.translations.bn === s1.translations.bn
+  B.uthmaniText === s1.uthmaniText.replace(/^﻿/, "") && B.tajweedText === s1.tajweedText.replace(/\s*<span class=end>[^<]*<\/span>$/, "") && B.translations.en === s1.translations.en && B.translations.bn === s1.translations.bn
   && B.words.length === s1.words.length && s1.words.every((w, i) => B.words[i].arabic === w.arabic && B.words[i].translation.en === w.translation.en && B.words[i].translation.bn === w.translation.bn
     && B.words[i].morphology.root === w.morphology.root && B.words[i].morphology.rootCount === w.morphology.rootCount),
   "differs from surah_001.json ayah 1");
+check("the Basmalah block's Tajweed text has no āyah-end marker (the block is unnumbered, so Tajweed must not number it), and 1:1 itself does end with one (positive control)", !/class=end/.test(B.tajweedText) && /class=end/.test(s1.tajweedText), JSON.stringify(B.tajweedText.slice(-60)));
 check("neither block carries a number (they are not āyāt of the sūrah)", M.AUDHU_AYAH.displayAyah === null && M.BASMALAH_AYAH.displayAyah === null && M.AUDHU_AYAH.ayah === 0 && M.BASMALAH_AYAH.ayah === 0);
 check("the Arabic constants are the blocks' own text, and the Mushaf's Basmalah is the data's own spelling", M.AUDHU_AYAH.uthmaniText === M.AUDHU_AR && M.BASMALAH_AR === B.uthmaniText && M.BASMALAH_AR === s1.uthmaniText.replace(/^\ufeff/, ""));
 
