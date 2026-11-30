@@ -3368,6 +3368,15 @@
      traditionally carries none), on both the Read and Note screens --
      previously it only ever appeared inside the landing wheel's own hub. */
   .ayah-bismillah { font-family: var(--quran-font); direction: rtl; text-align: center; font-size: calc(1.5rem * var(--qr-ar-scale, 1)); line-height: 1.8; color: #1b1b16; margin: 0.2rem 0 0.9rem; }
+  /* The Owner, 30 Nov 2026: Aʿūdhu billāh and the Basmalah as blocks before every sūrah's first āyah (they replace the one centred Basmalah line above). */
+  .opening-block { border: 1px solid #e3d9b6; border-inline-start: 4px solid #c8a227; border-radius: 0.6rem; background: #fffaf0; padding: 0.4rem 0.7rem 0.6rem; margin: 0.4rem 0 0.8rem; }
+  .opening-block-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7a5f1e; }
+  .opening-block .wbw-strip, .opening-block .root-deriv-strip { margin-top: 0.3rem; }
+  /* The Mushaf's opening line (hifz-renderer.js): Aʿūdhu and the Basmalah in ONE line's height. Narrow page: one above the other; wide page: side by side, Aʿūdhu on the right as Arabic reads. */
+  .hifz-opening { flex-direction: column; justify-content: center; align-items: center; height: 14.26cqw; padding: 0; gap: 0; line-height: 1.45; font-size: 4cqw; }
+  .hifz-opening > span { display: block; white-space: nowrap; }
+  .hifz-opening.solo { font-size: 5.6cqw; line-height: 1; flex-direction: row; }
+  @container (min-width: 500px) { .hifz-opening.both { flex-direction: row; gap: 3cqw; font-size: 3.3cqw; line-height: 1; } }
   .ayah-translation { font-size: calc(0.95rem * var(--qr-en-scale, 1)); color: #333; margin: 0.3rem 0; }
   .ayah-translation-bn { font-family: 'Noto Sans Bengali', sans-serif; color: #555; font-size: calc(0.95rem * var(--qr-bn-scale, 1)); }
   /* Shell round 24 -- the words of an ayah run RIGHT TO LEFT. The owner spotted
@@ -8286,6 +8295,7 @@
     // nothing at load: it fetches its index only when a search actually runs.
     import { searchQuran, searchTransliteration } from "./js/quran-search.js";
     import { renderLayoutA, renderArabicPanel, renderWordByWordPanel, renderRootPanel, renderDerivativesPanel, renderTranslationPanel, tajweedRawToSafeHtml, digitsForLang, stripLeadingBismillah, splitPlainArabicWords, arabicWordButtonHtml, tajweedWordButtonsHtml } from "./js/ayah-renderer.js";
+    import { openingBlockIds, openingBlockAyah } from "./js/opening-blocks.js"; // the Owner, 30 Nov 2026: Aʿūdhu and the Basmalah as blocks at every sūrah start
     import { parseQuranWordOccurrenceId } from "./js/quran-word-identity.js";
     import { loadLemmaDictionary, loadBanglaLemmaDictionary, lemmaDictionaryEntry } from "./js/lemma-dictionary.js";
     import { loadLemmaMeaningGroups, sameMeaningLemmas, meaningGroupOf } from "./js/lemma-meaning-groups.js";
@@ -19006,10 +19016,23 @@
         Fatiha's ayah 1 literally reads "In the name of Allah..."). On both
         the Read screen (single-ayah and flow) and the Note view. One place
         decides this so all three call sites can never disagree. */
-    function bismillahHtmlFor(surahNum, ayahNum) {
-      if (ayahNum === 1 && surahNum === 1) return openingBandHtml();
-      if (ayahNum !== 1 || surahNum === 9 || surahNum === 1) return "";
-      return `<div class="ayah-bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+    /** The Owner, 30 Nov 2026 (demo ticks 1A to 6): every sūrah's first āyah is preceded by the Aʿūdhu billāh block and the Basmalah block, each drawn
+        like any āyah (Arabic, the translations chosen, word tiles, roots) from the SAME toggles the āyah below it follows. Al-Fātiḥah: the study-items band, then
+        the Aʿūdhu block (its own āyah 1 is the Basmalah, unnumbered); At-Tawbah: the Aʿūdhu block alone (no Basmalah). `view` is what the caller is drawing
+        with: { panels, langs, wbwLangs, tajweedOn }. Blocks have no notes, no number and no word cards (a word card needs a real āyah's key). */
+    function openingBlocksHtml(surahNum, view) {
+      const panels = ["text", ...(view.panels.includes("wordByWord") ? ["wordByWord"] : []), ...(view.panels.includes("root") ? ["root"] : [])];
+      return openingBlockIds(surahNum).map((id) => {
+        const title = id === "taawwudh" ? t("Aʿūdhu billāh") : t("Bismillah");
+        const body = renderLayoutA(openingBlockAyah(id), panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: false, surahNumber: null });
+        return `<section class="opening-block" data-opening-block="${id}"><div class="opening-block-title">${escapeHtml(title)}</div>${body}</section>`;
+      }).join("");
+    }
+    function bismillahHtmlFor(surahNum, ayahNum, view) {
+      if (ayahNum !== 1) return "";
+      const blocks = view ? openingBlocksHtml(surahNum, view) : "";
+      if (surahNum === 1) return openingBandHtml() + blocks;
+      return blocks;
     }
 
     // -----------------------------------------------------------------------
@@ -22440,7 +22463,7 @@
           }));
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
             <div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
-            ${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah)}${lifted.parts}</article>`;
+            ${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}${lifted.parts}</article>`;
         }
       }
       return html;
@@ -22890,7 +22913,7 @@
             sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
             showTextTools: true,
             isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
-          })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah)}${liftedFlow.parts}</div>${afterHtml}</div>`;
+          })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
         })
         .join("");
       attachAyahQuickMenus(pageViewContainer);
@@ -28089,7 +28112,7 @@
         syncAyahSelect();
         prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== "b";
         nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== "a";
-        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum) + layoutAParts(ayah, panels, {
+        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {
           tajweedOn: tajweedToggle.checked,
           langs: translationLangs(),
           wbwLangs: wbwLangs(),

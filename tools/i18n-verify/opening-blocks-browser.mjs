@@ -1,0 +1,121 @@
+// The Owner, 30 Nov 2026 (QR Lead 47L): Aʿūdhu billāh and the Basmalah as blocks at the start of every sūrah, in the Reading view (one āyah and a whole
+// sūrah) and in the Mushaf. Real pages, the real renderer, the real Mushaf layout and fonts. Run from the repository root with the dev server up.
+//   node tools/i18n-verify/opening-blocks-browser.mjs [--mutate=NAME]
+//   --mutate=noblocks    the Reading view draws no opening blocks                           -> "2:1 has both blocks" FAILS
+//   --mutate=tawbah      At-Tawbah is given the Basmalah block                              -> "9:1 has Aʿūdhu alone" FAILS
+//   --mutate=fatiha      Al-Fātiḥah is given a second Basmalah block                        -> "1:1 ... not twice" FAILS
+//   --mutate=notr        the blocks ignore the translation choice                           -> "the blocks follow the translation choice" FAILS
+//   --mutate=nowbw       the blocks never draw word tiles                                   -> "the blocks draw word tiles and roots" FAILS
+//   --mutate=later       the blocks are drawn before every āyah, not only āyah 1             -> "an āyah after the first has no blocks" FAILS
+//   --mutate=mushaf      the Mushaf draws no opening line                                   -> "the Mushaf's opening line" FAILS
+//   --mutate=nowide      the Mushaf's wide layout is removed                                -> "side by side on a wide page" FAILS
+import { chromium, newContext, openPage } from "./harness.mjs";
+import fs from "node:fs";
+const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
+const MUT = {
+  noblocks: ["app/quranrevival.html", "      const blocks = view ? openingBlocksHtml(surahNum, view) : \"\";", "      const blocks = \"\";"],
+  tawbah: ["app/js/opening-blocks.js", "return n === 1 || n === 9 ?", "return n === 1 ?"],
+  fatiha: ["app/js/opening-blocks.js", "return n === 1 || n === 9 ?", "return n === 9 ?"],
+  notr: ["app/quranrevival.html", "{ tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs", "{ tajweedOn: view.tajweedOn, langs: [], wbwLangs"],
+  nowbw: ["app/quranrevival.html", "...(view.panels.includes(\"wordByWord\") ? [\"wordByWord\"] : [])", "...[]"],
+  later: ["app/quranrevival.html", "      if (ayahNum !== 1) return \"\";\n      const blocks", "      const blocks"],
+  mushaf: ["app/js/opening-blocks.js", "export function withOpeningMushafLines(lines) {", "export function withOpeningMushafLines(lines) {\n  return lines;"],
+  nowide: ["app/quranrevival.html", "@container (min-width: 500px) { .hifz-opening.both {", "@container (min-width: 5000px) { .hifz-opening.both {"],
+};
+if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
+let pass = 0, fail = 0;
+const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
+const sleep = (p, ms) => p.waitForTimeout(ms);
+const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
+const MUSHAF_JSON_URL = "https://raw.githubusercontent.com/Madrasatul-Muslimeen/Madrasatul-Muslimeen.github.io/main/mushaf/mushaf-madani-v2.json";
+const MUSHAF_FONT_BASE = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/";
+const SURAH_HEADER_FONT_URL = "https://raw.githubusercontent.com/Madrasatul-Muslimeen/Madrasatul-Muslimeen.github.io/main/mushaf/QCF_SurahHeader_COLOR-Regular.woff2";
+const setSel = (page, id, v) => page.evaluate(([i, val]) => { const s = document.getElementById(i); s.value = val; s.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
+const setTick = (page, id, on) => page.evaluate(([i, v]) => { const c = document.getElementById(i); if (c.checked !== v) { c.checked = v; c.dispatchEvent(new Event("change", { bubbles: true })); } }, [id, on]);
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+
+async function open(width, withMushaf = false) {
+  const ctx = await newContext(browser, { banner: false, viewport: { width, height: 1000 } });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  if (withMushaf) {
+    await ctx.route(MUSHAF_JSON_URL, (r) => r.fulfill({ status: 200, contentType: "application/json", body: REAL }));
+    await ctx.route(`${MUSHAF_FONT_BASE}**`, (r) => { const f = r.request().url().split("/").pop(); r.fulfill({ status: 200, contentType: "font/woff2", body: fs.readFileSync("mushaf/fonts/" + f) }); });
+    await ctx.route(SURAH_HEADER_FONT_URL, (r) => r.fulfill({ status: 200, contentType: "font/woff2", body: fs.readFileSync("mushaf/QCF_SurahHeader_COLOR-Regular.woff2") }));
+  }
+  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html" : "application/javascript", body: src.split(a).join(b) }); }); }
+  const { page } = await openPage(ctx, "/app/quranrevival.html");
+  const errs = []; page.on("pageerror", (e) => errs.push(e.message));
+  await sleep(page, 500);
+  if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await sleep(page, 150); }
+  await page.click("#tabReadBtn"); await sleep(page, 500);
+  return { ctx, page, errs };
+}
+const goAyah = async (page, s, a) => { await setSel(page, "surahSelect", String(s)); await sleep(page, 1200); await setSel(page, "unitTypeSelect", "ayah"); await sleep(page, 600); await setSel(page, "ayahSelect", String(a)); await sleep(page, 900); };
+const blocks = (page) => page.evaluate(() => [...document.querySelectorAll("#readView [data-opening-block], #ayahPanels [data-opening-block]")].map((b) => ({
+  id: b.dataset.openingBlock, title: b.querySelector(".opening-block-title")?.textContent.trim(), arabic: b.querySelector(".ayah-arabic")?.textContent.trim(),
+  en: !!b.querySelector(".ayah-translation:not(.ayah-translation-bn)"), bn: !!b.querySelector(".ayah-translation-bn"), tiles: b.querySelectorAll(".wbw-word").length, roots: b.querySelectorAll(".root-row").length,
+  before: !!(b.compareDocumentPosition(document.querySelector("#readView .ayah-arabic:not([data-opening-block] .ayah-arabic), #ayahPanels .ayah-arabic:not([data-opening-block] .ayah-arabic)")) & Node.DOCUMENT_POSITION_FOLLOWING),
+})));
+
+for (const width of [390, 1280]) {
+  const tag = `[${width}]`;
+  const { ctx, page, errs } = await open(width);
+  await setTick(page, "trEnToggle", true); await setTick(page, "trBnToggle", true); await setTick(page, "wbwShowToggle", true); await setTick(page, "rootsToggle", true);
+  await goAyah(page, 2, 1);
+  let b = await blocks(page);
+  check(`${tag} 2:1 has both blocks, Aʿūdhu first, before the āyah`, b.length === 2 && b[0].id === "taawwudh" && b[1].id === "basmalah" && b.every((x) => x.before), JSON.stringify(b.map((x) => [x.id, x.before])));
+  check(`${tag} each block has its Arabic and its title`, b.length === 2 && b[0].arabic.includes("أَعُوذُ") && b[1].arabic.includes("بِسْمِ") && /Aʿūdhu/.test(b[0].title) && /Bismillah/.test(b[1].title), JSON.stringify(b.map((x) => [x.title, x.arabic?.slice(0, 12)])));
+  check(`${tag} the blocks follow the translation choice: both on`, b.length === 2 && b.every((x) => x.en && x.bn), JSON.stringify(b.map((x) => [x.en, x.bn])));
+  check(`${tag} the blocks draw word tiles and roots`, b.length === 2 && b[0].tiles === 5 && b[1].tiles === 4 && b[0].roots === 4 && b[1].roots === 4, JSON.stringify(b.map((x) => [x.tiles, x.roots])));
+  await setTick(page, "trBnToggle", false); await sleep(page, 500);
+  b = await blocks(page);
+  check(`${tag} the blocks follow the translation choice: English only`, b.length === 2 && b.every((x) => x.en && !x.bn), JSON.stringify(b.map((x) => [x.en, x.bn])));
+  await setTick(page, "trEnToggle", false); await setTick(page, "trBnToggle", true); await sleep(page, 500);
+  b = await blocks(page);
+  check(`${tag} the blocks follow the translation choice: Bangla only`, b.length === 2 && b.every((x) => !x.en && x.bn), JSON.stringify(b.map((x) => [x.en, x.bn])));
+  await setTick(page, "trEnToggle", true);
+  const word = await page.evaluate(() => { const t = document.querySelector("[data-opening-block=taawwudh] .wbw-word"); return t ? { clickable: t.classList.contains("wbw-word-clickable"), tag: t.tagName } : null; });
+  check(`${tag} a block's word tiles are plain (a word card needs a real āyah's key)`, !!word && word.clickable === false, JSON.stringify(word));
+  await goAyah(page, 2, 2);
+  b = await blocks(page);
+  check(`${tag} an āyah after the first has no blocks`, b.length === 0, JSON.stringify(b.map((x) => x.id)));
+  await goAyah(page, 9, 1);
+  b = await blocks(page);
+  check(`${tag} 9:1 has Aʿūdhu alone (At-Tawbah has no Basmalah)`, b.length === 1 && b[0].id === "taawwudh", JSON.stringify(b.map((x) => x.id)));
+  await goAyah(page, 1, 1);
+  b = await blocks(page);
+  const fat = await page.evaluate(() => { const t = document.querySelector("#readView, #ayahPanels")?.textContent ?? ""; return { band: !!document.querySelector("[data-opening-band]"), bismillahWords: (t.match(/In the name of Allah/g) ?? []).length }; });
+  check(`${tag} 1:1: the study-items band, Aʿūdhu as a block, and the Basmalah once (its own āyah), not twice`, b.length === 1 && b[0].id === "taawwudh" && fat.band && fat.bismillahWords === 1, JSON.stringify({ ids: b.map((x) => x.id), ...fat }));
+  // a whole sūrah, drawn as a flow
+  await setSel(page, "surahSelect", "2"); await sleep(page, 1200); await setSel(page, "unitTypeSelect", "surah"); await sleep(page, 1500);
+  const fl = await page.evaluate(() => ({ n: document.querySelectorAll("#pageViewContainer [data-opening-block]").length, ids: [...document.querySelectorAll("#pageViewContainer [data-opening-block]")].map((x) => x.dataset.openingBlock), firstAyahAfter: (() => { const blk = document.querySelector("#pageViewContainer [data-opening-block]"); const a = document.querySelector("#readView .page-flow-ayah[data-ayah='1'] .ayah-arabic:not([data-opening-block] .ayah-arabic), #readView .meaning-ayah[data-meaning-key='2:1'] .ayah-arabic:not([data-opening-block] .ayah-arabic)"); return !!(blk && a && (blk.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)); })() }));
+  check(`${tag} a whole sūrah drawn as a flow: the two blocks once, before āyah 1`, fl.n === 2 && fl.ids.join() === "taawwudh,basmalah" && fl.firstAyahAfter, JSON.stringify(fl));
+  check(`${tag} no page errors in the Reading view`, errs.length === 0, errs.join(" | "));
+  await ctx.close();
+}
+
+// the Mushaf
+for (const [width, wide] of [[430, false], [1100, true]]) {
+  const tag = `[mushaf ${width}]`;
+  const { ctx, page, errs } = await open(width, true);
+  const state = {};
+  for (const s of [2, 9, 1]) {
+    await setSel(page, "surahSelect", String(s)); await sleep(page, 1200); await setSel(page, "unitTypeSelect", "surah"); await sleep(page, 400);
+    await page.evaluate(() => { const m = document.getElementById("mushafToggle"); if (m && !m.checked) { m.checked = true; m.dispatchEvent(new Event("change", { bubbles: true })); } });
+    await page.waitForFunction(() => !!document.querySelector("#pageViewContainer .hifz-page .hifz-opening"), null, { timeout: 8000 }).catch(() => {});
+    await sleep(page, 1200);
+    state[s] = await page.evaluate(() => { const o = document.querySelector("#pageViewContainer .hifz-opening"); if (!o) return null;
+      const spans = [...o.querySelectorAll("span")].map((x) => ({ k: x.dataset.openingLine, l: Math.round(x.getBoundingClientRect().left), r: Math.round(x.getBoundingClientRect().right), t: Math.round(x.getBoundingClientRect().top) }));
+      const prev = o.previousElementSibling, next = o.nextElementSibling;
+      return { cls: o.className, spans, dir: getComputedStyle(o).flexDirection, within: spans.every((x) => x.l >= o.getBoundingClientRect().left - 1 && x.r <= o.getBoundingClientRect().right + 1), afterBanner: !!prev?.classList.contains("hifz-surah-header"), hasPlainBasmalah: !!document.querySelector("#pageViewContainer .hifz-basmallah"), nextIsText: !!next && !next.classList.contains("hifz-opening") }; });
+  }
+  check(`${tag} the Mushaf's opening line: sūrah 2 has Aʿūdhu and the Basmalah in one line, right after the banner, and no separate Basmalah line`, !!state[2] && state[2].spans.map((x) => x.k).join() === "taawwudh,basmalah" && state[2].afterBanner && !state[2].hasPlainBasmalah, JSON.stringify(state[2]));
+  check(`${tag} sūrah 9 and sūrah 1 get Aʿūdhu alone`, !!state[9] && !!state[1] && state[9].spans.length === 1 && state[1].spans.length === 1 && state[9].afterBanner && state[1].afterBanner, JSON.stringify([state[9], state[1]]));
+  if (wide) check(`${tag} side by side on a wide page, Aʿūdhu on the right as Arabic reads`, !!state[2] && state[2].dir === "row" && state[2].spans[0].l > state[2].spans[1].l && Math.abs(state[2].spans[0].t - state[2].spans[1].t) < 6 && state[2].within, JSON.stringify(state[2]));
+  else check(`${tag} one above the other on a narrow page, inside the line`, !!state[2] && state[2].dir === "column" && state[2].spans[1].t > state[2].spans[0].t && state[2].within, JSON.stringify(state[2]));
+  check(`${tag} no page errors in the Mushaf`, errs.length === 0, errs.join(" | "));
+  await ctx.close();
+}
+await browser.close();
+console.log(`\n==== Aʿūdhu and Basmalah blocks (browser)${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
+process.exit(fail ? 1 : 0);

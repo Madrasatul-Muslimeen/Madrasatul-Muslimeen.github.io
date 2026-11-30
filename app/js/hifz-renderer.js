@@ -30,6 +30,8 @@ import { t, num } from "./i18n.js";
 import { buildUnitKey } from "./unit-keys.js";
 import { FATIHA_SPLIT_AFTER_WORD } from "./fatiha-count.js";
 
+import { withOpeningMushafLines, AUDHU_AR, BASMALAH_AR } from "./opening-blocks.js"; // the Owner, 30 Nov 2026: Aʿūdhu and the Basmalah as blocks at each sūrah start
+
 const MUSHAF_JSON_URL = "https://raw.githubusercontent.com/Madrasatul-Muslimeen/Madrasatul-Muslimeen.github.io/main/mushaf/mushaf-madani-v2.json";
 // Issue #332 Part A -- was raw.githubusercontent.com/.../mushaf/fonts/ (the
 // files this repo committed under mushaf/fonts/, kept for legacy-v07/ only).
@@ -597,7 +599,7 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
     container.appendChild(pageEl);
     return;
   }
-  const drawLines = fatihaCount && pageNum === 1 ? fatihaPageLines(pageData) : pageData;
+  const drawLines = withOpeningMushafLines(fatihaCount && pageNum === 1 ? fatihaPageLines(pageData) : pageData);
   drawLines.forEach((line) => {
     // Issue #348 -- the surah banner is a real <button> now (spec: "The
     // Mushaf's surah banner becomes tappable"), not a plain <div>, so it
@@ -621,6 +623,16 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
       } else {
         lineEl.textContent = name; // real print glyph didn't load -- plain name, still correct and readable
       }
+    } else if (line.type === "opening") {
+      // The Owner, 30 Nov 2026 (demo ticks 5A and 5C; the printed-page pictures are a different renderer and stay as printed): Aʿūdhu billāh and the Basmalah,
+      // two blocks of ONE line's height. Side by side where the page is wide, one above the other where it is narrow (CSS container query on the page);
+      // a sūrah with no Basmalah line here (Al-Fātiḥah, At-Tawbah) gets Aʿūdhu alone, at the Basmalah's size.
+      lineEl.classList.add("hifz-opening", "centered", line.basmalah ? "both" : "solo");
+      lineEl.style.fontFamily = "'Amiri','Traditional Arabic',serif";
+      lineEl.dataset.openingSurah = String(line.surah);
+      const mk = (cls, text, label) => { const sp = document.createElement("span"); sp.className = cls; sp.lang = "ar"; sp.dir = "rtl"; sp.dataset.openingLine = label; sp.textContent = text; return sp; };
+      lineEl.appendChild(mk("hifz-opening-audhu", AUDHU_AR, "taawwudh"));
+      if (line.basmalah) lineEl.appendChild(mk("hifz-opening-basmalah", BASMALAH_AR, "basmalah"));
     } else if (line.type === "basmallah") {
       // The dedicated Basmala glyph font isn't wired up here yet (separate
       // QUL resource from the per-page QCF V2 fonts) -- plain Unicode
