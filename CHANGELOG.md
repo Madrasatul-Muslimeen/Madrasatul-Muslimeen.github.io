@@ -24310,3 +24310,15 @@ Built by the QR Lead 47L from the Owner's 30 Nov 2026 ask ("Enable all Surah rea
 - **QR:** counted edits 7j and 7q re-anchored in `apps/qr/edits.json` (never deleted); `offline-files.json` regenerated. Four suites updated in place with reasons. Audio half (Aʿūdhu first, then each reciter's own Basmalah) is a separate PR.
 - **Checks (Architect 118L, on 0c7a875):** `opening-blocks` 13/0 with its mutations caught; `opening-blocks-browser` 34/0 with all 9 mutations caught by name (at 390, 1280 and the Mushaf at 430 and 1100); `fatiha-count-browser` 140/0, `mushaf-even-lines-browser` 48/0, `apps-build-check` 59/0, CI green. The Lead reports `behaviour.mjs` 963/12 identical by name to clean main. **keep1116:** display only, no stored data touched. Bangla strings are drafts the Owner checked.
 - No Rules change.
+
+## v15.30 — 30 Nov 2026 (Sydney) — Aʿūdhu billāh and the Basmalah in the audio, audio half (#1825)
+
+Built by the QR Lead 47L from the Owner's 30 Nov 2026 ask; demo ticks 1A 2A 3A. Reviewed, merged and released by the Architect 118L. The display half was v15.29.
+
+- **What plays:** `audio-player.js` `openingStepsFor()` and `playOpening()`: a run that starts a sūrah from āyah 1 and plays more than one āyah says Aʿūdhu billāh (`tools/quran-data-pull/output/audio/audhu.mp3`, 15 KB, cut from the Owner's own Sūrah al-Wāqiʿah recording, one clip for every reciter), then the reciter's own Basmalah: the Wāqiʿah recording plays its own span (3.44 s to 8.57 s, `openingSpan`), any other reciter that offers Al-Fātiḥah plays its 1:1 (announced as no āyah of the sūrah being read). At-Tawbah: Aʿūdhu alone. Al-Fātiḥah: Aʿūdhu, then its own āyah 1. Once per run: a Loop's next pass does not say it again. A single āyah, or a run that starts further in, gets no opening.
+- **Never ends the run:** a clip that cannot load or play is told to the reader by the existing handlers and the run goes on with the next step; only a stop (AbortError) ends it.
+- **The page:** `setOpeningStepHandler()` marks the block that is sounding (the Reading view's block or the Mushaf's opening line) and scrolls it into view; a reader further down the sūrah in the one-āyah view is shown the start first.
+- **Offline:** `build-offline-files.mjs` includes `audio/audhu.mp3` (15 KB) in the app's offline set; `offline-files.json` regenerated.
+- **Owner to listen once:** the Aʿūdhu cut (3.44 s) was found from the energy dip in the Owner's recording; the sandbox cannot listen.
+- **Checks (Architect 118L, on ed20c91):** `opening-audio-browser` 9/0 with all 7 mutations caught by name; existing play suites `ayah-play-options` 42/0, `qr-play-run-gap` 21/0, `study-options-play-read` 73/0, `bn-audio-clip` 24/0, `dua-quran-play` 7/0, `bn-audio-note` 45/0; `apps-build-check` 59/0; CI green. The Lead reports `qr-listening-large-text` 165/11 identical by name on main. Codex was at its usage limit, so this round had no bot review. **keep1116:** playback only, no stored data touched.
+- No Rules change.
