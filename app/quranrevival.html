@@ -3372,11 +3372,6 @@
   .opening-block { border: 1px solid #e3d9b6; border-inline-start: 4px solid #c8a227; border-radius: 0.6rem; background: #fffaf0; padding: 0.4rem 0.7rem 0.6rem; margin: 0.4rem 0 0.8rem; }
   .opening-block-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7a5f1e; }
   .opening-block .wbw-strip, .opening-block .root-deriv-strip { margin-top: 0.3rem; }
-  /* The Mushaf's opening line (hifz-renderer.js): Aʿūdhu and the Basmalah in ONE line's height. Narrow page: one above the other; wide page: side by side, Aʿūdhu on the right as Arabic reads. */
-  .hifz-opening { flex-direction: column; justify-content: center; align-items: center; height: 14.26cqw; padding: 0; gap: 0; line-height: 1.45; font-size: 4cqw; }
-  .hifz-opening > span { display: block; white-space: nowrap; }
-  .hifz-opening.solo { font-size: 5.6cqw; line-height: 1; flex-direction: row; }
-  @container (min-width: 500px) { .hifz-opening.both { flex-direction: row; gap: 3cqw; font-size: 3.3cqw; line-height: 1; } }
   .ayah-translation { font-size: calc(0.95rem * var(--qr-en-scale, 1)); color: #333; margin: 0.3rem 0; }
   .ayah-translation-bn { font-family: 'Noto Sans Bengali', sans-serif; color: #555; font-size: calc(0.95rem * var(--qr-bn-scale, 1)); }
   /* Shell round 24 -- the words of an ayah run RIGHT TO LEFT. The owner spotted
@@ -5833,6 +5828,11 @@
      4px of room keep the focus ring visible. */
   .hifz-surah-header.glyph-loaded { clip-path: inset(-4px); }
   .hifz-basmallah { height: 14.26cqw; padding: 0; line-height: 1; align-items: center; font-size: 5.6cqw; }
+  /* The Mushaf's opening line (hifz-renderer.js); placed AFTER the .hifz-line base rule so its size and padding win: Aʿūdhu and the Basmalah in ONE line's height. Narrow page: one above the other; wide page: side by side, Aʿūdhu on the right as Arabic reads. */
+  .hifz-opening { flex-direction: column; justify-content: center; align-items: center; height: 14.26cqw; padding: 0; gap: 0; line-height: 1.3; font-size: 4.4cqw; }
+  .hifz-opening > span { display: block; white-space: nowrap; }
+  .hifz-opening.solo { font-size: 5.6cqw; line-height: 1; flex-direction: row; }
+  @container (min-width: 500px) { .hifz-opening.both { flex-direction: row; gap: 3cqw; font-size: 3.3cqw; line-height: 1; } }
   .hifz-line-error { font-size: 13px; color: #a33; text-align: center; }
   .page-flow-ayah { border-bottom: 1px solid #eee; padding-bottom: 0.6rem; margin-bottom: 0.6rem; }
   /* Round 27 -- the ayah that is sounding. A tinted band and a coloured edge
