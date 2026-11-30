@@ -146,9 +146,9 @@
  {
   "id": "app/quranrevival.html#7j",
   "file": "app/quranrevival.html",
-  "why": "(7) bismillahHtmlFor() takes {single} and keeps the band above Al-Fātiḥah's āyah 1 in the Single Ayah view (QR J09).",
-  "from": "    function bismillahHtmlFor(surahNum, ayahNum) {\n      if (ayahNum === 1 && surahNum === 1) return openingBandHtml();",
-  "to": "    function bismillahHtmlFor(surahNum, ayahNum, { single = false } = {}) {\n      if (ayahNum === 1 && surahNum === 1) return openingBandHtml(single);\n      // QR J09: in the Single Ayah view the band stays above Al-Fātiḥah's āyah 1, its door to the Bismillah and Aʿūdhu billāh.\n      if (single && surahNum === 1 && ayahNum === 2 && fatihaCountApplies(1, fatihaOn())) return openingBandHtml(true);",
+  "why": "(7) bismillahHtmlFor() takes a {single} option after the opening-blocks `view` and keeps the band above Al-Fātiḥah's āyah 1 in the Single Ayah view (QR J09); re-anchored 30 Nov 2026 for the Aʿūdhu and Basmalah blocks.",
+  "from": "    function bismillahHtmlFor(surahNum, ayahNum, view) {\n      if (ayahNum !== 1) return \"\";\n      const blocks = view ? openingBlocksHtml(surahNum, view) : \"\";\n      if (surahNum === 1) return openingBandHtml() + blocks;",
+  "to": "    function bismillahHtmlFor(surahNum, ayahNum, view, { single = false } = {}) {\n      // QR J09: in the Single Ayah view the band stays above Al-Fātiḥah's āyah 1, its door to the Bismillah and Aʿūdhu billāh.\n      if (single && surahNum === 1 && ayahNum === 2 && fatihaCountApplies(1, fatihaOn())) return openingBandHtml(true);\n      if (ayahNum !== 1) return \"\";\n      const blocks = view ? openingBlocksHtml(surahNum, view) : \"\";\n      if (surahNum === 1) return openingBandHtml(single) + blocks;",
   "exact": 1
  },
  {
@@ -202,9 +202,9 @@
  {
   "id": "app/quranrevival.html#7q",
   "file": "app/quranrevival.html",
-  "why": "(7) ⏮ from the Bismillah goes back to Aʿūdhu billāh; the band is drawn single (QR J09).",
-  "from": "        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\";\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum) + layoutAParts(ayah, panels, {",
-  "to": "        // QR J09: from the Bismillah, ⏮ goes back to Aʿūdhu billāh.\n        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\" && !(currentSurahNum === 1 && fatihaCountApplies(1, fatihaOn()));\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { single: true }) + layoutAParts(ayah, panels, {",
+  "why": "(7) ⏮ from the Bismillah goes back to Aʿūdhu billāh; the band is drawn single (QR J09); re-anchored 30 Nov 2026 for the opening blocks' `view` argument.",
+  "from": "        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\";\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {",
+  "to": "        // QR J09: from the Bismillah, ⏮ goes back to Aʿūdhu billāh.\n        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\" && !(currentSurahNum === 1 && fatihaCountApplies(1, fatihaOn()));\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }, { single: true }) + layoutAParts(ayah, panels, {",
   "exact": 1
  },
  {
