@@ -24333,3 +24333,12 @@ Built and released by the Architect 118L, from the Owner's 30 Nov 2026 question 
 - **Same Firebase project (D1):** one invite token works on either site; QuranRevival already signs in at its own address. No Rules change, no new stored field.
 - **Checks (Architect 118L):** `invite-link` 9/0 with 6 mutations caught by name; `invite-link-browser` 9/0 with 3 mutations caught by name (390 px English and 320 px Bangla); QR's own checks on a freshly rebuilt build: `pages-browser` 80/0, `links-browser` 52/0, `strip-comments-check` 34/0, `student-browser` 503/0, `student-tools-browser` 1900/0 and the rest green (`upgrade-browser` needs QR_REPO, as always); `apps-build-check` 59/0, `stub-parity` 4/0, `audit-part64-people-backup-browser` 620/0 on `main` and on the branch; CI green. Codex was at its usage limit. **keep1116:** link text only, nothing stored changes.
 - No Rules change.
+
+## v15.32 — 1 Dec 2026 (Sydney) — Waqiah: each joined pair of āyāt has its own timing (#1829)
+
+Built by the QR Lead 47L from the Owner's 30 Nov 2026 report of mistimed āyāt in the Owner's Sūrah al-Wāqiʿah recording. Reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `tools/quran-data-pull/output/waqiah-timestamps.json`, eight rows only (56:22, 23, 28, 29, 30, 31, 93, 94). Each pair used to share ONE window (up to 19 s for 10 letters), so either āyah played both; each is now split at the quietest point of its window nearest the letter-proportional split (new starts: 56:23 at 162.37 s, 56:29 at 212.20 s, 56:31 at 229.50 s, 56:94 at 738.33 s; every window's outer ends are unchanged). Data plus a check only, no app code; `offline-files.json` regenerated.
+- **Owner to listen:** the splits are the quietest points found in the audio, not heard; please listen to those four joins.
+- **Checks (Architect 118L, on 7b08932):** `waqiah-reciter` 9/0 (the joined-pairs check was updated in place with its reason; the OLD data makes 3 checks fail by name: contiguous spans, the four split points, no implausibly long window); `waqiah-reciter-browser` 20/0; `apps-build-check` 59/0; CI green. Codex was at its usage limit. **keep1116:** timing data only, nothing stored changes.
+- No Rules change.
