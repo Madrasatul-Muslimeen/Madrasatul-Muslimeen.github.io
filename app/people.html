@@ -153,6 +153,12 @@
         <option value="prime">Prime</option>
       </select>
 
+      <label for="inviteApp">Open the invite in</label>
+      <select id="inviteApp">
+        <option value="msa">MMSA (the full Madrasah)</option>
+        <option value="qr">QuranRevival</option>
+      </select>
+
       <button id="inviteBtn" style="margin-top:1.2rem;">Invite</button>
       <div id="inviteResult" style="margin-top:0.8rem;"></div>
 
@@ -219,6 +225,7 @@
 import { mountBookmarkMenu } from "./js/bookmark-nav.js";
     import { translateStatic, t, num } from "./js/i18n.js";
     import { registerServiceWorker } from "./js/sw-register.js";
+    import { buildInviteLink, inviteAppOf } from "./js/invite-link.js";
     import { armScreensaver } from "./js/screensaver-idle.js";
 
     // Phase 1 of the full translation: turn this page's own static markup
@@ -254,6 +261,10 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
     const inviteBtn = document.getElementById("inviteBtn");
     const inviteResultEl = document.getElementById("inviteResult");
     const inviteBody = document.getElementById("inviteBody");
+    // Which app the copied invite link opens (invite-link.js); remembered on this device only, MMSA unless the person chose QuranRevival.
+    const inviteAppEl = document.getElementById("inviteApp");
+    try { inviteAppEl.value = inviteAppOf(localStorage.getItem("mmsa.inviteApp")); } catch { /* private mode: MMSA */ }
+    inviteAppEl.addEventListener("change", () => { try { localStorage.setItem("mmsa.inviteApp", inviteAppEl.value); } catch { /* not remembered */ } });
     const tenantSelect = document.getElementById("tenantSelect");
     const viewAsWrap = document.getElementById("viewAsWrap");
     const viewAsSelect = document.getElementById("viewAsSelect");
@@ -537,7 +548,7 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
             btn.textContent = t("Link not found");
             return;
           }
-          const link = new URL(`accept-invite.html?token=${token}`, location.href).href;
+          const link = buildInviteLink(token, inviteAppEl.value, location.href); // the app the person chose to open it in (invite-link.js)
           await navigator.clipboard.writeText(link);
           btn.textContent = t("Copied!");
           btn.disabled = false;

@@ -1599,6 +1599,8 @@ export const BN = {
   "Added. Person ID: {personId}": "যোগ করা হয়েছে। ব্যক্তি আইডি: {personId}",
   "Invite someone (they sign in themselves)": "কাউকে আমন্ত্রণ জানান (তিনি নিজেই সাইন ইন করবেন)",
   "Their email": "তাঁর ইমেইল",
+  "Open the invite in": "আমন্ত্রণটি যে অ্যাপে খুলবে", // ?
+  "MMSA (the full Madrasah)": "MMSA (পূর্ণ মাদরাসা)", // ?
   "Email": "ইমেইল",
   "Invite": "আমন্ত্রণ জানান",
   "Invite created — use \"Copy link\" below to get the link.":
