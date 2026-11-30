@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.32 on `main`** (1 Dec 2026 Sydney, shown as "v15.32 - 01.Dec.2026"). **Waqiah recording: each joined pair of āyāt has its own timing.** #1829 (the Owner's 30 Nov report of mistimed āyāt, built by the QR Lead 47L): 56:22/23, 28/29, 30/31 and 93/94 used to share one window of up to 19 s, so either āyah played both; each pair is now split at the quietest point of its window nearest the letter-proportional split (`waqiah-timestamps.json`, eight rows, data only). **The Owner should listen to those four joins** (the sandbox cannot listen). Checks: see the CHANGELOG entry.
+**Current milestone: v15.33 on `main`** (1 Dec 2026 Sydney, shown as "v15.33 - 01.Dec.2026"). **Quran Study: the Choose a Unit panel is in two rows.** #1831 (built by the QR Lead 47L): below 440 px Range puts Surah on its own line with From and To sharing the next; below 340 px Surah is alone for every unit; a single Ayah keeps the shared line at 360/390 px. A new check measures every sūrah option's text against the closed select's inner width at 320/360/390 px (English and Bangla). Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

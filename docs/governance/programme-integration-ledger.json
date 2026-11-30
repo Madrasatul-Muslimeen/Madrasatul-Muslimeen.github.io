@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.32",
+    "version": "15.33",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7589,8 +7589,20 @@
     {
       "version": "15.32",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "v15.32 released the QR Lead's fix for the Owner's report of mistimed āyāt in the Wāqiʿah recording: each of the four joined pairs now has its own timing.",
+      "integration": {
+        "authorizedOn": "2026-11-30",
+        "integratedOn": "2026-11-30",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.33",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study's Choose a Unit panel is laid out in two rows; no surah name is cut on a phone.",
       "integration": {
         "authorizedOn": "2026-11-30",
         "integratedOn": "2026-11-30",
@@ -7599,8 +7611,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.33",
+  "nextUnallocated": "15.34",
   "nextUnallocatedNote": [
+    "v15.33 was allocated to Choose a Unit panel in two rows (#1831), 2026-11-30.",
     "v15.32 was allocated to Waqiah's four joined pairs get their own timing (#1829), 2026-11-30.",
     "v15.31 was allocated to invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827), 2026-11-30.",
     "v15.30 was allocated to Aʿūdhu billāh and the reciter's Basmalah before every run that starts a sūrah, audio half (#1825), 2026-11-30.",
