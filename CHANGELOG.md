@@ -24322,3 +24322,14 @@ Built by the QR Lead 47L from the Owner's 30 Nov 2026 ask; demo ticks 1A 2A 3A. 
 - **Owner to listen once:** the Aʿūdhu cut (3.44 s) was found from the energy dip in the Owner's recording; the sandbox cannot listen.
 - **Checks (Architect 118L, on ed20c91):** `opening-audio-browser` 9/0 with all 7 mutations caught by name; existing play suites `ayah-play-options` 42/0, `qr-play-run-gap` 21/0, `study-options-play-read` 73/0, `bn-audio-clip` 24/0, `dua-quran-play` 7/0, `bn-audio-note` 45/0; `apps-build-check` 59/0; CI green. The Lead reports `qr-listening-large-text` 165/11 identical by name on main. Codex was at its usage limit, so this round had no bot review. **keep1116:** playback only, no stored data touched.
 - No Rules change.
+
+## v15.31 — 30 Nov 2026 (Sydney) — Invites can open in QuranRevival (#1827)
+
+Built and released by the Architect 118L, from the Owner's 30 Nov 2026 question (an invite link shared from the QR side opened the MMSA site and was titled "MMSA — Accept invite"; "It should show QR site") and their answer "A, do it".
+
+- **Why it showed MMSA:** invites are created on the People page, which builds the link from the site it is opened on, and QuranRevival's build held no invite page at all (its address gave 404), so every invite opened MMSA's.
+- **QuranRevival now holds the accept-invite page:** `app/apps/qr.json` pages; built title "QuranRevival — Accept invite (F-014)" and QuranRevival's theme colour; QR's `qr-links.js` moves `accept-invite.html` from the pages MMSA owns to the pages QR holds, so a link to it inside QR stays in QR.
+- **The People page:** a new "Open the invite in" choice, MMSA (default) or QuranRevival, remembered on this device (`mmsa.inviteApp`); the copied link follows it (`app/js/invite-link.js`, pure, bound to `qr.json`'s address by a check). Bangla strings are drafts marked `// ?`.
+- **Same Firebase project (D1):** one invite token works on either site; QuranRevival already signs in at its own address. No Rules change, no new stored field.
+- **Checks (Architect 118L):** `invite-link` 9/0 with 6 mutations caught by name; `invite-link-browser` 9/0 with 3 mutations caught by name (390 px English and 320 px Bangla); QR's own checks on a freshly rebuilt build: `pages-browser` 80/0, `links-browser` 52/0, `strip-comments-check` 34/0, `student-browser` 503/0, `student-tools-browser` 1900/0 and the rest green (`upgrade-browser` needs QR_REPO, as always); `apps-build-check` 59/0, `stub-parity` 4/0, `audit-part64-people-backup-browser` 620/0 on `main` and on the branch; CI green. Codex was at its usage limit. **keep1116:** link text only, nothing stored changes.
+- No Rules change.

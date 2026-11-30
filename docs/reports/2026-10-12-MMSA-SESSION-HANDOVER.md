@@ -3377,3 +3377,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.28** (2026-11-29): built-in bookmark folders and bookmarks (#1821).
 - **v15.29** (2026-11-30): Aʿūdhu and Basmalah blocks at every sūrah start, display half (#1823).
 - **v15.30** (2026-11-30): Aʿūdhu billāh and the reciter's Basmalah before every run that starts a sūrah, audio half (#1825).
+- **v15.31** (2026-11-30): invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827).
