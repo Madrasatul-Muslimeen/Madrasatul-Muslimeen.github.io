@@ -22,7 +22,9 @@ if (MUTATE) {
   body = fs.readFileSync("app/quranrevival.html", "utf8");
   const swap = (a, b) => { const n = body.split(a).length - 1; if (!n) throw new Error(`mutation anchor missing: ${a.slice(0, 70)}`); console.log(`(mutation ${MUTATE}: ${n} replaced)`); body = body.split(a).join(b); };
   if (MUTATE === "old-banner") swap("  .hifz-surah-header.glyph-loaded { height: 14.26cqw; padding: 0; line-height: 1; align-items: center; overflow: visible; }\n", "");
-  else if (MUTATE === "old-bism") swap("  .hifz-basmallah { height: 14.26cqw; padding: 0; line-height: 1; align-items: center; font-size: 5.6cqw; }\n", "");
+  // 30 Nov 2026 (the Owner's Aʿūdhu + Basmalah blocks): the Basmalah's line is now the Mushaf's OPENING line (`.hifz-opening`, Aʿūdhu and the Basmalah in one
+  // line's height), so this mutation removes ITS height rule; the old `.hifz-basmallah` rule no longer draws on a page with the opening.
+  else if (MUTATE === "old-bism") swap("height: 14.26cqw; padding: 0; gap: 0; line-height: 1.3; font-size: 4.4cqw; }", "gap: 0; line-height: 1.3; font-size: 4.4cqw; }");
   else throw new Error(`unknown mutation ${MUTATE}`);
 }
 const local = (file, type) => (r) => r.fulfill({ status: 200, contentType: type, body: fs.readFileSync(file), headers: { "access-control-allow-origin": "*" } });
@@ -51,8 +53,9 @@ for (const width of [390, 820, 1280]) for (const [pageNum, label] of [[586, "At-
     const pageEl = host.querySelector(".hifz-page");
     const rect = (e) => e.getBoundingClientRect();
     const lines = [...host.querySelectorAll(".hifz-line")];
-    const text = lines.filter((l) => !l.classList.contains("hifz-surah-header") && !l.classList.contains("hifz-basmallah")).map((l) => rect(l).height);
-    const banner = host.querySelector(".hifz-surah-header"), bism = host.querySelector(".hifz-basmallah");
+    // 30 Nov 2026: the Basmalah's line is the opening line now (Aʿūdhu and the Basmalah together, the same one-line height): it is the "Bismillah's line" measured below.
+    const text = lines.filter((l) => !l.classList.contains("hifz-surah-header") && !l.classList.contains("hifz-basmallah") && !l.classList.contains("hifz-opening")).map((l) => rect(l).height);
+    const banner = host.querySelector(".hifz-surah-header"), bism = host.querySelector(".hifz-opening") || host.querySelector(".hifz-basmallah");
     const inner = pageEl ? rect(pageEl).width - parseFloat(getComputedStyle(pageEl).paddingLeft) - parseFloat(getComputedStyle(pageEl).paddingRight) : 0;
     // The banner's drawing: one glyph, measured as a text range so the measure is the glyph's own box, not its line's.
     let ink = null;

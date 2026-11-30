@@ -48,7 +48,8 @@ async function run(width) {
   const state = () => page.evaluate(() => {
     const chips = [...document.querySelectorAll("#ayahPanels [data-opening-open]")].map((c) => { const r = c.getBoundingClientRect(); return { key: c.dataset.openingOpen, x: Math.round(r.left), cur: c.getAttribute("aria-current") === "true" }; });
     const sel = document.getElementById("ayahSelect");
-    const ar = document.querySelector("#ayahPanels .ayah-arabic");
+    // 30 Nov 2026 (the Owner's Aʿūdhu + Basmalah blocks): the reading space can now carry the opening blocks ABOVE the āyah; these checks are about the āyah's OWN Arabic and translation, so the blocks are skipped.
+    const ar = document.querySelector("#ayahPanels .ayah-arabic:not([data-opening-block] .ayah-arabic)");
     return {
       pos: document.getElementById("ayahPosition")?.textContent.trim(),
       value: sel.value,
@@ -56,7 +57,7 @@ async function run(width) {
       listed: [...sel.options].filter((o) => !o.hidden).map((o) => o.textContent.trim()),
       chips,
       ar: ar?.textContent.trim() ?? "", arSize: ar ? parseFloat(getComputedStyle(ar).fontSize) : 0,
-      tr: [...document.querySelectorAll("#ayahPanels .ayah-translation")].map((e) => e.textContent.trim()).join(" | "),
+      tr: [...document.querySelectorAll("#ayahPanels .ayah-translation:not([data-opening-block] .ayah-translation)")].map((e) => e.textContent.trim()).join(" | "),
       chip: document.querySelector("#readUnitChip .read-unit-chip-text")?.textContent.trim(),
       prevOff: document.getElementById("prevAyahBtn")?.disabled, nextOff: document.getElementById("nextAyahBtn")?.disabled,
       sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,

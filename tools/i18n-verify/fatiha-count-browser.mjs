@@ -73,10 +73,13 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
   await openSurahOne(page, "surah");
   await page.waitForFunction(() => document.querySelectorAll("#pageViewContainer .ayah-arabic").length >= 8, null, { timeout: 8000 }).catch(() => {});
   const read = await page.evaluate(() => {
-    const arabic = [...document.querySelectorAll("#pageViewContainer .ayah-arabic")];
+    // 30 Nov 2026 (the Owner's Aʿūdhu + Basmalah blocks): Al-Fātiḥah's Read view now opens with ONE Aʿūdhu billāh block above the Bismillah, so the Arabic blocks of
+    // the sūrah itself are counted without it, and the opening block is asserted on its own below.
+    const arabic = [...document.querySelectorAll("#pageViewContainer .ayah-arabic:not([data-opening-block] .ayah-arabic)")];
+    const audhuBlocks = document.querySelectorAll("#pageViewContainer [data-opening-block]").length;
     const badges = [...document.querySelectorAll("#pageViewContainer button.ayah-num-badge")].map((b) => b.textContent.trim());
     return {
-      count: arabic.length, badges,
+      count: arabic.length, audhuBlocks, badges,
       firstBadgeInBismillah: !!arabic[0]?.previousElementSibling?.querySelector?.(".ayah-num-badge"),
       seventh: arabic[arabic.length - 1]?.textContent.trim(), sixth: arabic[arabic.length - 2]?.textContent.trim(),
       splitAttr: [...document.querySelectorAll("[data-ayah-split-half]")].map((b) => b.dataset.ayahNumBadge + b.dataset.ayahSplitHalf),
@@ -86,6 +89,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
   const arabicNums = [1, 2, 3, 4, 5, 6, 7].map((n) => [...String(n)].map((c) => D[c]).join(""));
   check(`${tag} Read view badges read 1–7 in order (Arabic-Indic beside the Arabic)`, JSON.stringify(read.badges) === JSON.stringify(arabicNums), JSON.stringify(read));
   check(`${tag} Read view draws 8 Arabic blocks: Bismillah + 7 āyāt`, read.count === 8, JSON.stringify(read));
+  check(`${tag} Read view opens with ONE Aʿūdhu billāh block (the Bismillah is its own āyah, never a second block)`, read.audhuBlocks === 1, JSON.stringify(read));
   check(`${tag} Bismillah has no badge`, !read.firstBadgeInBismillah, JSON.stringify(read));
   check(`${tag} āyah 7's line starts with غَيْرِ`, nfc(read.seventh).startsWith(nfc("غَيْرِ")), read.seventh);
   check(`${tag} āyah 6's line is صِرَٰطَ ... عَلَيْهِمْ (4 words)`, nfc(read.sixth).startsWith(nfc("صِرَٰطَ")) && read.sixth.split(/\s+/).length === 4, read.sixth);
