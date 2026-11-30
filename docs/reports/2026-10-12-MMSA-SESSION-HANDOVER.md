@@ -3375,3 +3375,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.26** (2026-11-20): the Bewley follow-up (#1817).
 - **v15.27** (2026-11-29): the Arabic Resources button (#1819).
 - **v15.28** (2026-11-29): built-in bookmark folders and bookmarks (#1821).
+- **v15.29** (2026-11-30): Aʿūdhu and Basmalah blocks at every sūrah start, display half (#1823).
