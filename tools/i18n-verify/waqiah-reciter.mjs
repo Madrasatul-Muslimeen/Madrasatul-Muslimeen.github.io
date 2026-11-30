@@ -22,18 +22,22 @@ check("96 rows, in order, 56:1..56:96", () => {
 check("every āyah has from < to, inside the 776.85 s recording", () => {
   for (const r of rows) { assert.ok(r.timestamp_from >= 0 && r.timestamp_to > r.timestamp_from, r.verse_key); assert.ok(r.timestamp_to <= 776850, r.verse_key); }
 });
-check("starts never go backwards (only joined pairs share a span)", () => {
-  for (let i = 1; i < rows.length; i++) assert.ok(rows[i].timestamp_from >= rows[i - 1].timestamp_from, rows[i].verse_key);
-});
-check("the four joined pairs share ONE span, so either āyah plays both", () => {
-  for (const [a, b] of [[22, 23], [28, 29], [30, 31], [93, 94]]) {
-    assert.equal(rows[a - 1].timestamp_from, rows[b - 1].timestamp_from, `${a}/${b} from`);
-    assert.equal(rows[a - 1].timestamp_to, rows[b - 1].timestamp_to, `${a}/${b} to`);
+check("every āyah has its OWN span: starts strictly increase and each āyah ends where the next begins", () => {
+  // Updated in place: this used to pin four joined pairs (22/23, 28/29, 30/31, 93/94) sharing one span, so
+  // either āyah played both. The Owner reported mistimed āyāt (30 Nov 2026) and each pair was split at the
+  // quietest point of its window nearest the letter-proportional split.
+  for (let i = 1; i < rows.length; i++) {
+    assert.ok(rows[i].timestamp_from > rows[i - 1].timestamp_from, `${rows[i].verse_key} shares or precedes its neighbour's start`);
+    assert.equal(rows[i].timestamp_from, rows[i - 1].timestamp_to, `${rows[i].verse_key} is not contiguous with the one before`);
   }
 });
-check("no other neighbours share a span", () => {
-  const joined = new Set([23, 29, 31, 94]);
-  for (let i = 1; i < rows.length; i++) if (!joined.has(i + 1)) assert.notEqual(rows[i].timestamp_from, rows[i - 1].timestamp_from, rows[i].verse_key);
+check("the four former pairs are split where the recitation pauses (22|23, 28|29, 30|31, 93|94)", () => {
+  const at = { 23: 162370, 29: 212200, 31: 229500, 94: 738330 };
+  for (const [n, ms] of Object.entries(at)) assert.equal(rows[n - 1].timestamp_from, ms, `56:${n} start`);
+});
+check("no āyah window is implausibly long for its letters (pairs once made 19 s for 10 letters)", () => {
+  const long = rows.filter(r => (r.timestamp_to - r.timestamp_from) / 1000 > 12.5).map(r => r.verse_key);
+  assert.deepEqual(long, [], `windows over 12.5 s: ${long.join(", ")}`);
 });
 check("the reciter covers sūrah 56 only", () => {
   assert.equal(reciterOffersSurah("waqiah", 56), true);

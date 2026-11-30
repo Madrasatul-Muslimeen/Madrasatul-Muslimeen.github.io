@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.31 on `main`** (30 Nov 2026 Sydney, shown as "v15.31 - 30.Nov.2026"). **Invites can open in QuranRevival.** #1827 (the Owner's 30 Nov ask, choice A, built by the Architect): QuranRevival's build now holds the accept-invite page (title "QuranRevival — Accept invite"; QR's links to it stay in QR), and the People page has an "Open the invite in" choice (MMSA or QuranRevival, remembered on the device, MMSA by default) that decides which address the copied link has (`app/js/invite-link.js`). Same Firebase project, so one invite token works on either site; no Rules change, no new stored field. Checks: see the CHANGELOG entry.
+**Current milestone: v15.32 on `main`** (1 Dec 2026 Sydney, shown as "v15.32 - 01.Dec.2026"). **Waqiah recording: each joined pair of āyāt has its own timing.** #1829 (the Owner's 30 Nov report of mistimed āyāt, built by the QR Lead 47L): 56:22/23, 28/29, 30/31 and 93/94 used to share one window of up to 19 s, so either āyah played both; each pair is now split at the quietest point of its window nearest the letter-proportional split (`waqiah-timestamps.json`, eight rows, data only). **The Owner should listen to those four joins** (the sandbox cannot listen). Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
