@@ -162,6 +162,9 @@ const BANGLA_TIMESTAMPS_URL =
 
 const WAQIAH_AUDIO_URL = "/tools/quran-data-pull/output/audio/waqiah.webm";
 const WAQIAH_TIMESTAMPS_URL = "/tools/quran-data-pull/output/waqiah-timestamps.json";
+// The Owner, 30 Nov 2026 (demo tick 1A): every run that starts a sūrah opens with Aʿūdhu billāh, ONE clip for every reciter, cut from the Owner's own
+// Sūrah al-Wāqiʿah recording (its first 3.1 s); the Basmalah that follows is the reciter's own.
+export const AUDHU_AUDIO_URL = "/tools/quran-data-pull/output/audio/audhu.mp3";
 const WAQIAH_READY = true; // the Owner chose A (this repository) for MSA · QR J121; the file is tools/quran-data-pull/output/audio/waqiah.webm
 
 export const RECITERS = {
@@ -231,6 +234,8 @@ export const RECITERS = {
     label: "Owner's recording (Sūrah al-Wāqiʿah only)",
     kind: "segmented",
     onlySurahs: [56],
+    // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
+    openingSpan: { fromMs: 3440, toMs: 8570 },
     ready: WAQIAH_READY,
     surahUrl: (surah) => (surah === 56 ? WAQIAH_AUDIO_URL : null),
     timestampsUrl: WAQIAH_TIMESTAMPS_URL,
@@ -283,6 +288,7 @@ let segToken = 0; // J95: bumped by every new play or stop, so a clip that arriv
 let onPlaybackError = null;
 let onTimingNote = null; // J95 E -- see setTimingNoteHandler()
 let onAyahChange = null;
+let onOpeningStep = null; // the Owner, 30 Nov 2026 -- see setOpeningStepHandler()
 let onPlaybackState = null; // shell round 21 -- see setPlaybackStateHandler()
 let oneShotActive = false; // true only while playOneAndWait() owns the shared <audio> element -- see handleEnded() below
 let atEndOfRun = false; // shell round 26 -- see isPaused()
@@ -304,6 +310,14 @@ let pendingFailure = null; // shell round 27 -- a failure held back long enough 
  */
 export function setAyahChangeHandler(fn) {
   onAyahChange = fn;
+}
+
+/**
+ * The Owner, 30 Nov 2026: a run that starts a sūrah says Aʿūdhu billāh, then the Basmalah, before its first āyah. This callback is told which one is
+ * sounding -- (surahNum, "taawwudh" | "basmalah") when a step starts and (surahNum, null) when the opening is over -- so the page can mark that block.
+ */
+export function setOpeningStepHandler(fn) {
+  onOpeningStep = fn;
 }
 
 /**
@@ -1084,7 +1098,7 @@ export function isPaused() {
  * it's done." Rejects (AbortError) if `signal` fires before playback ends,
  * or on a real playback error. Used only by the drill sequencer below.
  */
-export function playOneAndWait(surahNum, ayahNum, reciterId, { signal } = {}) {
+export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce = true } = {}) {
   const reciter = RECITERS[reciterId];
   if (!reciter) return Promise.reject(new Error(`Unknown reciter "${reciterId}".`));
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
@@ -1093,7 +1107,7 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal } = {}) {
   currentRange = null;
   atEndOfRun = false;
   clearBoundaryListener();
-  if (onAyahChange) onAyahChange(surahNum, ayahNum);
+  if (onAyahChange && announce) onAyahChange(surahNum, ayahNum); // the opening's Basmalah (1:1, heard before another sūrah) is not an āyah of the sūrah being read
   nowPlaying = { surahNum, ayahNum, reciterId };
   const el = ensureAudioEl();
   if (reciter.kind !== "segmented") timingNote(null);
@@ -1161,6 +1175,96 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal } = {}) {
   });
 }
 
+/**
+ * The opening steps a run owes before its first āyah (the Owner, 30 Nov 2026; demo ticks 1A 2A 3A): only a run that starts the sūrah (from āyah 1) and plays
+ * more than that one āyah; Aʿūdhu billāh, then the Basmalah, except At-Tawbah (no Basmalah) and Al-Fātiḥah (its own āyah 1 is the Basmalah): Aʿūdhu alone.
+ * Pure. A run on one āyah, or one that starts further in, gets no opening.
+ */
+export function openingStepsFor(surahNum, fromAyah, toAyah) {
+  if (Number(fromAyah) !== 1 || !(Number(toAyah) > 1)) return [];
+  const n = Number(surahNum);
+  return n === 1 || n === 9 ? ["taawwudh"] : ["taawwudh", "basmalah"];
+}
+
+/** Plays one whole file and resolves when it ends. The same one-shot contract as playOneAndWait(): no auto-advance, AbortError if `signal` fires. */
+function playClipAndWait(url, signal) {
+  if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+  currentPlaylist = null;
+  currentRange = null;
+  atEndOfRun = false;
+  clearBoundaryListener();
+  segToken++;
+  timingNote(null);
+  const el = ensureAudioEl();
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    oneShotActive = true;
+    const finish = (fn, arg) => { if (settled) return; settled = true; cleanup(); fn(arg); };
+    const onEnded = () => finish(resolve);
+    const onAbort = () => { el.pause(); finish(reject, new DOMException("Aborted", "AbortError")); };
+    function cleanup() { oneShotActive = false; el.removeEventListener("ended", onEnded); signal?.removeEventListener("abort", onAbort); }
+    signal?.addEventListener("abort", onAbort);
+    el.addEventListener("ended", onEnded);
+    playUrl(el, url).catch((err) => finish(reject, err));
+  });
+}
+
+/** Plays one stretch of a longer file, from fromMs to toMs, and resolves at the end of it (seek + boundary, as a segmented reciter's āyah plays). */
+function playSpanAndWait(url, fromMs, toMs, signal) {
+  if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+  currentPlaylist = null;
+  currentRange = null;
+  atEndOfRun = false;
+  clearBoundaryListener();
+  segToken++;
+  timingNote(null);
+  const el = ensureAudioEl();
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    oneShotActive = true;
+    const finish = (fn, arg) => { if (settled) return; settled = true; cleanup(); fn(arg); };
+    const onEnded = () => finish(resolve);
+    const onAbort = () => { el.pause(); finish(reject, new DOMException("Aborted", "AbortError")); };
+    function cleanup() { oneShotActive = false; el.removeEventListener("ended", onEnded); clearBoundaryListener(); signal?.removeEventListener("abort", onAbort); }
+    signal?.addEventListener("abort", onAbort);
+    el.addEventListener("ended", onEnded);
+    seekTo(el, url, fromMs / 1000).then(() => {
+      const stopAtBoundary = () => { if (el.currentTime * 1000 < toMs) return; el.pause(); finish(resolve); };
+      currentBoundaryListener = stopAtBoundary;
+      el.addEventListener("timeupdate", stopAtBoundary);
+      return startPlayback(el);
+    }).catch((err) => finish(reject, err));
+  });
+}
+
+/**
+ * The opening of a run (see openingStepsFor): Aʿūdhu billāh is the shared clip; the Basmalah is the first ticked reciter's OWN (a recording with its own
+ * opening span plays that, any other reciter that offers Al-Fātiḥah plays its 1:1). A step that cannot play never ends the run: playUrl/startPlayback
+ * already told the reader why, and the run carries on with the next step. Only a stop (AbortError) ends it.
+ */
+async function playOpening(surahNum, steps, reciterIds, signal) {
+  const emit = (id) => { if (onOpeningStep) onOpeningStep(surahNum, id); };
+  const basmalahReciter = (reciterIds ?? []).find((id) => RECITERS[id]?.openingSpan && reciterIsReady(id) && reciterOffersSurah(id, surahNum))
+    ?? (reciterIds ?? []).find((id) => reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id));
+  try {
+    for (const id of steps) {
+      emit(id);
+      try {
+        if (id === "taawwudh") await playClipAndWait(AUDHU_AUDIO_URL, signal);
+        else if (basmalahReciter) {
+          const r = RECITERS[basmalahReciter];
+          if (r.openingSpan) await playSpanAndWait(r.surahUrl(surahNum), r.openingSpan.fromMs, r.openingSpan.toMs, signal);
+          else await playOneAndWait(1, 1, basmalahReciter, { signal, announce: false });
+        }
+      } catch (err) {
+        if (err?.name === "AbortError") throw err;
+      }
+    }
+  } finally {
+    emit(null);
+  }
+}
+
 let drillAbortController = null;
 
 /**
@@ -1219,6 +1323,9 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
     // ticked Loop has to mean the same thing here as it did in the old
     // single-reciter range player it replaces: when the whole selection has
     // been through, start it again.
+    // The Owner, 30 Nov 2026: a run that starts a sūrah says Aʿūdhu billāh and the Basmalah first, once (a Loop's next pass does not say them again).
+    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);
+    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);
     do {
       covered.clear(); // a Loop's next pass plays every stretch again
       if (mode === "each") {
