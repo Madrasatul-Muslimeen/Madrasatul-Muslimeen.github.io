@@ -11,7 +11,7 @@ export const MMSA_ORIGIN = "https://madrasatul-muslimeen.github.io";
 
 /** Every page QR holds under app/ (tools/qr-verify/links-browser.mjs checks this list against the files). */
 export const QR_PAGES = Object.freeze([
-  "asma-about.html", "asma.html", "ayah-poster.html", "index.html", "journey-map.html", "ldog-study.html", "quranrevival.html",
+  "accept-invite.html", "asma-about.html", "asma.html", "ayah-poster.html", "index.html", "journey-map.html", "ldog-study.html", "quranrevival.html",
 ]);
 
 // J02 S1e (PCA J71, one home for every app part): Notes and the other pages Quran Study opens live in MMSA. A link to
@@ -19,7 +19,7 @@ export const QR_PAGES = Object.freeze([
 // subjects), marked with a small ↗ and a title saying sign-in may be asked once; the first time, a calm note first
 // (qr-away-note.js). Sign-in is per site address, so MMSA may ask the reader to sign in once.
 export const MMSA_HOME_PAGES = Object.freeze([
-  "about.html", "accept-invite.html", "bookmarks.html", "import-notes.html", "monitor.html", "notes.html", "onboarding.html", "records.html",
+  "about.html", "bookmarks.html", "import-notes.html", "monitor.html", "notes.html", "onboarding.html", "records.html",
 ]);
 
 /** True for an address on this site naming one of MMSA_HOME_PAGES. */
