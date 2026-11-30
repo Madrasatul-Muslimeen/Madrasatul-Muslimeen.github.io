@@ -1175,3 +1175,4 @@ total). Allocated by the MMSA Architect.
 15.27: the Arabic Resources button (#1819). Allocated by the MMSA Architect.
 15.28: built-in bookmark folders and bookmarks (#1821). Allocated by the MMSA Architect.
 15.29: Aʿūdhu and Basmalah blocks at every sūrah start, display half (#1823). Allocated by the MMSA Architect.
+15.30: Aʿūdhu billāh and the reciter's Basmalah before every run that starts a sūrah, audio half (#1825). Allocated by the MMSA Architect.
