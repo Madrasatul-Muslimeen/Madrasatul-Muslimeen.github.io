@@ -24342,3 +24342,11 @@ Built by the QR Lead 47L from the Owner's 30 Nov 2026 report of mistimed āyāt 
 - **Owner to listen:** the splits are the quietest points found in the audio, not heard; please listen to those four joins.
 - **Checks (Architect 118L, on 7b08932):** `waqiah-reciter` 9/0 (the joined-pairs check was updated in place with its reason; the OLD data makes 3 checks fail by name: contiguous spans, the four split points, no implausibly long window); `waqiah-reciter-browser` 20/0; `apps-build-check` 59/0; CI green. Codex was at its usage limit. **keep1116:** timing data only, nothing stored changes.
 - No Rules change.
+
+## v15.33 — 1 Dec 2026 (Sydney) — Quran Study: Choose a Unit panel in two rows (#1831)
+
+Built by the QR Lead 47L; reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `app/quranrevival.html` (CSS and a `#wheelUnitLine` wrapper) and `tools/i18n-verify/unit-two-rows-browser.mjs`; `offline-files.json` regenerated. The panel is in two rows; below 440 px Range puts Surah on its own line, below 340 px Surah is alone for every unit.
+- **Architect found, Lead fixed:** the first head cut long sūrah names (such as 26. Ash-Shu'araa) in the Surah select at 360/390 px; the fix was re-measured on the final head.
+- **Checks (Architect 118L, on 512b4de):** `unit-two-rows-browser` 34/0; mutations `narrow` (5 fail), `narrow320` (1 fail), `stack` (7 fail), `nowrap` (8 fail) each fail by name; `apps-build-check` 59/0; CI green. **keep1116:** layout only, nothing stored changes.
