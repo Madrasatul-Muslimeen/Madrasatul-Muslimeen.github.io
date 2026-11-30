@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.30",
+    "version": "15.31",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7565,8 +7565,20 @@
     {
       "version": "15.30",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "v15.30 released the QR Lead's audio half of the Owner's 30 Nov ask: a run that starts a sūrah says Aʿūdhu billāh, then the reciter's own Basmalah.",
+      "integration": {
+        "authorizedOn": "2026-11-30",
+        "integratedOn": "2026-11-30",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.31",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "v15.31 released the Owner's 30 Nov ask (choice A): an invite link can open in QuranRevival with its own name and look.",
       "integration": {
         "authorizedOn": "2026-11-30",
         "integratedOn": "2026-11-30",
@@ -7575,8 +7587,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.31",
+  "nextUnallocated": "15.32",
   "nextUnallocatedNote": [
+    "v15.31 was allocated to invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827), 2026-11-30.",
     "v15.30 was allocated to Aʿūdhu billāh and the reciter's Basmalah before every run that starts a sūrah, audio half (#1825), 2026-11-30.",
     "v15.29 was allocated to Aʿūdhu and Basmalah blocks at every sūrah start, display half (#1823), 2026-11-30.",
     "v15.28 was allocated to built-in bookmark folders and bookmarks (#1821), 2026-11-29.",
