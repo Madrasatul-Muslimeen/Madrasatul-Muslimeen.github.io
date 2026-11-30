@@ -5838,6 +5838,8 @@
   /* Round 27 -- the ayah that is sounding. A tinted band and a coloured edge
      rather than a colour change on the words themselves: the Arabic already
      carries Tajweed colouring, which must not be competed with. */
+  /* The Owner, 30 Nov 2026: the Aʿūdhu billāh / Basmalah that is sounding at the start of a run (the Reading view's block, or the Mushaf's opening line). */
+  .opening-now-playing { background: #fff8e1; box-shadow: 0 0 0 2px #e6c65a; border-radius: 0.4rem; }
   .page-flow-ayah.now-playing {
     background: #fff8e1; border-left: 3px solid #c8a227;
     padding-left: 0.5rem; margin-left: -0.5rem; border-radius: 3px;
@@ -8454,7 +8456,7 @@
       RECITERS, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
       setLoop, setPlaybackErrorHandler, setAyahChangeHandler, stop as stopAudio, playDrill, stopDrill,
       warmSegmentedTimestamps, pause as pauseAudio, resume as resumeAudio, isPlaying, isPaused, isRunContinuing, unlockAudio,
-      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler,
+      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler,
     } from "./js/audio-player.js";
     import { translateStatic, t, num, parseNum, surahName, ensureCatalogueReady } from "./js/i18n.js";
     import { registerServiceWorker } from "./js/sw-register.js";
@@ -8523,6 +8525,20 @@
       // the study panels do. Cheap: an SVG string rebuild, no font loads or
       // page re-justification, so it doesn't carry the round-7 jank risk.
       renderWheel();
+    });
+
+    // The Owner, 30 Nov 2026: a run that starts a sūrah says Aʿūdhu billāh, then the Basmalah, before āyah 1. Mark the block that is sounding (the Reading view's
+    // blocks, or the Mushaf's opening line) and scroll it into view; when the reader is further down the sūrah in the one-āyah view, show the start first so
+    // the blocks are on screen, with the translations the reader chose. (surahNum, null) ends the opening.
+    setOpeningStepHandler((surahNum, id) => {
+      document.querySelectorAll(".opening-now-playing").forEach((e) => e.classList.remove("opening-now-playing"));
+      if (!id || surahNum !== currentSurahNum || !currentSurahData) return;
+      if (!mushafToggle.checked && !document.querySelector("[data-opening-block]")) {
+        if (currentAyahNum !== 1) setAyahNum(1);
+        if (!markPlayingAyah(1)) renderStudyScreen();
+      }
+      const el = document.querySelector(`[data-opening-block="${id}"]`) || document.querySelector(`.hifz-opening [data-opening-line="${id}"]`);
+      if (el) { el.classList.add("opening-now-playing"); el.scrollIntoView?.({ block: "center", behavior: "smooth" }); }
     });
 
     // J95 E (the Owner, 25 Oct 2026): what the Bangla reciter is playing when its timing is not checked yet.

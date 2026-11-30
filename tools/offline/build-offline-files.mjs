@@ -52,7 +52,8 @@ const json = (rel) => walk(rel).filter((f) => /\.json$/i.test(f));
 
 const appFiles = walk("app").filter((f) => CACHEABLE.test(f) && !SKIP_APP.some((re) => re.test(f)));
 // The printed-Mushaf page pictures (604 PNG, 51 MB) are the reader's own choice to keep: never part of "Get ready for offline".
-const quranFiles = walk("tools/quran-data-pull/output").filter((f) => CACHEABLE.test(f) && !/\/mushaf-printed\//.test(f));
+// The Owner, 30 Nov 2026: the Aʿūdhu billāh clip (15 KB) that opens every run is part of the app, so it is cached with it (the 13 MB al-Wāqiʿah recording is not).
+const quranFiles = walk("tools/quran-data-pull/output").filter((f) => (CACHEABLE.test(f) || /\/audio\/audhu\.mp3$/.test(f)) && !/\/mushaf-printed\//.test(f));
 
 const sdk = [...new Set(walk("app").filter((f) => /\.(?:js|html)$/.test(f))
   .flatMap((f) => [...fs.readFileSync(path.join(ROOT, f), "utf8").matchAll(/https:\/\/www\.gstatic\.com\/firebasejs\/[\d.]+\/[a-z-]+\.js/g)].map((m) => m[0])))].sort();
