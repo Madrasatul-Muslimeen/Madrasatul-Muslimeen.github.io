@@ -1177,3 +1177,4 @@ total). Allocated by the MMSA Architect.
 15.29: Aʿūdhu and Basmalah blocks at every sūrah start, display half (#1823). Allocated by the MMSA Architect.
 15.30: Aʿūdhu billāh and the reciter's Basmalah before every run that starts a sūrah, audio half (#1825). Allocated by the MMSA Architect.
 15.31: invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827). Allocated by the MMSA Architect.
+15.32: Waqiah's four joined pairs get their own timing (#1829). Allocated by the MMSA Architect.
