@@ -776,6 +776,14 @@
      .wheel-unit-row's own `display:flex` outranks the UA's [hidden] rule
      outright, the trap this page has hit at least six times. */
   .wheel-unit-row[hidden] { display: none; }
+  /* The Owner, 30 Nov 2026: Surah and its Ayah / From and To share ONE line under Study Unit. The Surah cell takes the most room; the number
+     cells (Ayah, From, To) are short. A line that is too narrow for them (320px) wraps whole rather than cutting a control. */
+  .wheel-unit-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-width: 0; margin: 0 0 0.4rem; }
+  .wheel-unit-line > .wheel-unit-row { margin: 0; min-width: 0; }
+  .wheel-unit-line > #wheelUnitSurahRow { flex: 3 1 9rem; }
+  .wheel-unit-line > #wheelUnitAyahRow { flex: 1 1 5.5rem; }
+  .wheel-unit-line > #wheelUnitRangeRow { flex: 2 1 9rem; }
+  .wheel-unit-line .wheel-unit-row select { min-width: 3rem; }
   #wheelUnitNowLine { margin: 0.15rem 0 0; }
   /* Decision 64: the next step after choosing a unit -- Read or Play it. */
   .wheel-unit-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5rem 0 0.4rem; }
@@ -6793,6 +6801,9 @@
                   <label for="wheelUnitNumSelect" id="wheelUnitNumLabel">Number</label>
                   <select id="wheelUnitNumSelect"></select>
                 </div>
+                <!-- The Owner, 30 Nov 2026 (a marked-up screenshot): the unit pickers sit in TWO rows, "Study Unit" and then ONE line holding
+                     Surah and, by the unit chosen, its Ayah or its From and To. -->
+                <div class="wheel-unit-line" id="wheelUnitLine">
                 <div class="wheel-unit-row" id="wheelUnitSurahRow">
                   <label for="wheelUnitSurahSelect">Surah</label>
                   <select id="wheelUnitSurahSelect"></select>
@@ -6806,6 +6817,7 @@
                   <select id="wheelUnitFromSelect"></select>
                   <label for="wheelUnitToSelect">To</label>
                   <select id="wheelUnitToSelect"></select>
+                </div>
                 </div>
                 <p class="bar-palette-note" id="wheelUnitNowLine"></p>
                 <!-- Decision 64: the next action after choosing. Both reuse
