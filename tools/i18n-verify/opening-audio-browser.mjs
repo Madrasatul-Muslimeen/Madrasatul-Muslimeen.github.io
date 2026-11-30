@@ -7,6 +7,7 @@
 //   --mutate=tawbah      At-Tawbah is given a Basmalah too                           -> B FAILS
 //   --mutate=repeat      a Loop's next pass says the opening again                   -> E FAILS
 //   --mutate=nospan      the al-Wāqiʿah recording has no own Basmalah span           -> F FAILS
+//   --mutate=nomark      the page never marks the sounding block                       -> H "the sounding block is marked" FAILS (needs the opening blocks on the tree)
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -18,6 +19,7 @@ const MUT = {
   tawbah: [FILE, "  return n === 1 || n === 9 ? [\"taawwudh\"] : [\"taawwudh\", \"basmalah\"];", "  return n === 1 ? [\"taawwudh\"] : [\"taawwudh\", \"basmalah\"];"],
   repeat: [FILE, "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n    do {\n      covered.clear();", "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    do {\n      if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n      covered.clear();"],
   nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
+  nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -36,7 +38,7 @@ async function open({ failAudhu = false } = {}) {
   ctx.on("request", (rq) => { const u = rq.url(); const m = /archive\.org\/download\/[^/]+\/(\d{3})(\d{3})\.mp3/.exec(u); if (m) requests.push(`${Number(m[1])}:${Number(m[2])}`); else if (/audhu\.mp3/.test(u)) requests.push("audhu"); else if (/waqiah\.webm/.test(u) && !requests.includes("waqiah")) requests.push("waqiah"); });
   await ctx.route("**/archive.org/**", (r) => r.fulfill({ status: 200, contentType: "audio/wav", body: silent, headers: { "access-control-allow-origin": "*" } }));
   if (failAudhu) await ctx.route("**/audhu.mp3", (r) => r.abort("failed"));
-  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: "application/javascript", body: src.split(a).join(b) }); }); }
+  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript", body: src.split(a).join(b) }); }); }
   await ctx.addInitScript(() => { window.__aud = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) window.__aud.push(this); return pl.apply(this, arguments); }; });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
