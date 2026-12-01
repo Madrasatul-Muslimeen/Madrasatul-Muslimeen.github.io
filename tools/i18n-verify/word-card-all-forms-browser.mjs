@@ -1,0 +1,84 @@
+// The Owner, 1 Dec 2026 (option A, via the Architect): on the Word Card's Forms card, a root that has only some of the 10 Arabic verb forms keeps the
+// card as it is, and UNDER it a collapsed "All 10 form patterns" lists all ten, the root's own lit and the rest greyed and said plainly ("not found in the
+// Qur'an"). No fetch: the patterns are FORM_NAMES, the root's forms are its verbs. Word 1:5:2 (root of عَبَدَ); what must show is read from verb-forms.json.
+// Run from the repository root with serve.js on :8080:  node tools/i18n-verify/word-card-all-forms-browser.mjs [--mutate=NAME]
+//   closed      the section opens by itself                          -> "closed by default" FAILS
+//   alllit      every pattern is shown as present                    -> the lit/grey checks FAIL
+//   nonenone    a missing form carries no "not found" words          -> "says plainly" FAILS
+//   fewrows     only nine patterns listed                            -> "all ten" FAILS
+//   smalltap    the toggle is 20px tall                              -> the tap-target check FAILS
+//   nobn        Bangla falls back to English                         -> the Bangla check FAILS
+import { chromium, newContext, openPage } from "./harness.mjs";
+import fs from "node:fs";
+let pass = 0, fail = 0;
+const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
+const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
+const MUTATE = arg("mutate");
+const CARD = "app/js/quran-word-card.js", PAGE = "app/quranrevival.html";
+const MUT = {
+  closed: [CARD, '<details class="word-card-allforms" data-word-card-allforms>', '<details open class="word-card-allforms" data-word-card-allforms>'],
+  alllit: [CARD, "const on = have.has(n);", "const on = true;"],
+  nonenone: [CARD, "${escapeHtml(on ? ft.has : ft.hasNot)}", "${escapeHtml(ft.has)}"],
+  fewrows: [CARD, "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).map((n) => {", "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).slice(0, 9).map((n) => {"],
+  smalltap: [PAGE, "  .word-card-allforms > summary { min-height: 44px;", "  .word-card-allforms > summary { min-height: 20px;"],
+  nobn: [CARD, 'allForms: "১০টি রূপের সব ছাঁচ"', 'allForms: "All 10 form patterns"'],
+};
+if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
+const VF = JSON.parse(fs.readFileSync("tools/quran-data-pull/output/verb-forms.json", "utf8")).values;
+const root = VF["عَبَدَ"].r;
+const have = new Set(Object.values(VF).filter((e) => e.r === root).map((e) => e.f));
+if (!have.size || have.size >= 10) throw new Error(`fixture: root ${root} should hold some but not all forms (has ${[...have]})`);
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280]) {
+  const tag = `[${lang} ${width}]`;
+  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 780 } });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(file === CARD ? "**/js/quran-word-card.js*" : "**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: file === CARD ? "text/javascript; charset=utf-8" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
+  const { page } = await openPage(ctx, "/app/quranrevival.html");
+  if (!(await page.evaluate(() => { const b = document.getElementById("tabReadBtn"); return !!b && b.getBoundingClientRect().width > 0; }))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
+  await page.click("#tabReadBtn"); await page.waitForTimeout(500);
+  await page.evaluate(() => { const t = document.getElementById("wbwShowToggle"); if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); } });
+  await page.waitForTimeout(500);
+  await page.evaluate((n) => { const s = document.getElementById("ayahSelect"); if (s && s.value !== String(n)) { s.value = String(n); s.dispatchEvent(new Event("change", { bubbles: true })); } }, 5);
+  await page.waitForFunction(() => !!document.querySelector('[data-word-occurrence$=":1:5:2"]'), null, { timeout: 8000 }).catch(() => {});
+  await page.evaluate(() => document.querySelector('[data-word-occurrence$=":1:5:2"]')?.click());
+  await page.waitForFunction(() => !!document.querySelector("#quranWordCardMount [data-word-card-meaning-bar]"), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(900);
+  await page.click("#quranWordCardMount [data-word-card-forms] >> visible=true");
+  await page.waitForFunction(() => { const p = document.querySelector("#quranWordCardMount [data-word-card-forms-pop]"); return !!p && !p.querySelector("[data-word-card-forms-loading]"); }, null, { timeout: 12000 }).catch(() => {});
+  const q = () => page.evaluate(() => {
+    const pop = document.querySelector("#quranWordCardMount [data-word-card-forms-pop]"), d = pop?.querySelector("[data-word-card-allforms]");
+    const rows = [...(d?.querySelectorAll("[data-word-card-pattern]") ?? [])];
+    const sum = d?.querySelector("summary"), sr = sum?.getBoundingClientRect(), box = pop?.querySelector(".word-card-dpop-box")?.getBoundingClientRect();
+    const vis = rows.map((r) => { const b = r.getBoundingClientRect(); return { n: Number(r.dataset.wordCardPattern), has: r.dataset.wordCardPatternHas === "1", text: r.textContent, w: b.width, l: b.left, r: b.right, bg: getComputedStyle(r).backgroundColor, h: b.height }; });
+    return { exists: !!d, open: !!d?.open, title: sum?.textContent.trim(), sumH: sr?.height ?? 0, sumHit: sr?.width ? (document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2)?.closest("summary") === sum) : false, rows: vis, boxL: box?.left, boxR: box?.right, verbs: pop?.querySelectorAll("[data-word-card-forms-verb]").length ?? 0 };
+  });
+  await page.evaluate(() => { document.querySelector("#quranWordCardMount [data-word-card-allforms] summary")?.scrollIntoView({ block: "center" }); });
+  await page.waitForTimeout(200);
+  let r = await q();
+  check(`${tag} POSITIVE CONTROL: the existing Forms card is still there (verbs listed: ${r.verbs}) and the new section exists`, r.exists && r.verbs === have.size - 0 || (r.exists && r.verbs >= 1), JSON.stringify({ verbs: r.verbs, exists: r.exists }));
+  check(`${tag} closed by default`, r.exists && !r.open, JSON.stringify({ open: r.open }));
+  const wantTitle = lang === "bn" ? "১০টি রূপের সব ছাঁচ" : "All 10 form patterns";
+  check(`${tag} the toggle says "${wantTitle}"`, r.title === wantTitle, r.title);
+  check(`${tag} the toggle is a ≥40px tap target the finger actually hits`, r.sumH >= 40 && r.sumHit, JSON.stringify({ h: r.sumH, hit: r.sumHit }));
+  await page.evaluate(() => { document.querySelector("#quranWordCardMount [data-word-card-allforms] summary").scrollIntoView({ block: "center" }); });
+  await page.click("#quranWordCardMount [data-word-card-allforms] summary"); await page.waitForTimeout(250);
+  r = await q();
+  check(`${tag} a tap opens it`, r.open, "");
+  check(`${tag} all ten patterns are listed, 1..10`, r.rows.length === 10 && r.rows.every((x, i) => x.n === i + 1), JSON.stringify(r.rows.map((x) => x.n)));
+  check(`${tag} the root's own forms (${[...have].sort((a, b) => a - b).join(",")}) are lit and every other is greyed, read from verb-forms.json`, r.rows.length === 10 && r.rows.every((x) => x.has === have.has(x.n)), JSON.stringify(r.rows.map((x) => [x.n, x.has])));
+  const notWords = lang === "bn" ? "কুরআনে পাওয়া যায়নি" : "not found in the Qur'an";
+  check(`${tag} a missing form says "${notWords}" in words and a present one does not`, r.rows.filter((x) => !have.has(x.n)).every((x) => x.text.includes(notWords)) && r.rows.filter((x) => have.has(x.n)).every((x) => !x.text.includes(notWords)), "");
+  const lit = r.rows.find((x) => x.has), grey = r.rows.find((x) => !x.has);
+  check(`${tag} lit and greyed rows look different (background)`, !!lit && !!grey && lit.bg !== grey.bg, JSON.stringify([lit?.bg, grey?.bg]));
+  check(`${tag} every row sits inside the card box (nothing cut at ${width}px)`, r.rows.every((x) => x.l >= r.boxL - 0.5 && x.r <= r.boxR + 0.5 && x.w > 100), JSON.stringify(r.rows.map((x) => [Math.round(x.l), Math.round(x.r)])));
+  if (lang === "bn") check(`${tag} Bangla: the hint and rows use no English fallback`, !r.rows.some((x) => /found in the Qur/.test(x.text)), "");
+  await page.click("#quranWordCardMount [data-word-card-allforms] summary"); await page.waitForTimeout(200);
+  check(`${tag} a second tap closes it again`, !(await q()).open, "");
+  await page.click("#quranWordCardMount .word-card-forms-back"); await page.waitForTimeout(400);
+  check(`${tag} the way back: ← Back to the word returns to the Word Card`, await page.evaluate(() => !document.querySelector("#quranWordCardMount [data-word-card-forms-pop]") && !!document.querySelector("#quranWordCardMount .quran-word-card")), "");
+  await ctx.close();
+}
+await browser.close();
+console.log(`\n==== all 10 form patterns: ${pass} passed, ${fail} failed ${MUTATE ? `[MUTATE=${MUTATE}]` : ""} ====`);
+process.exit(fail ? 1 : 0);
