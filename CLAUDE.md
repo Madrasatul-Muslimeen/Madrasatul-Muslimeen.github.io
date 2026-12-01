@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.37 on `main`** (1 Dec 2026 Sydney, shown as "v15.37 - 01.Dec.2026"). **The back button is the arrow alone at every width, and the invite page has a clean title.** #1838 (the Owner's 1 Dec asks, relayed by the QR Lead 47L): the shared "← Back" chip shows only the arrow on phone, tablet and computer (the words stay as its screen-reader name and tooltip); the invite page title is "MMSA — Accept invite" (QuranRevival's copy "QuranRevival — Accept invite"), without the internal "(F-014)". Checks: see the CHANGELOG entry.
+**Current milestone: v15.38 on `main`** (2 Dec 2026 Sydney, shown as "v15.38 - 02.Dec.2026"). **Quran Study: the āyah's ⋮ and the Āyah card, from the Owner's 2 Dec screenshots.** #1841 (built by the QR Lead 47L): in the Reading View the āyah number sits beside the ⋮ with the status stripe and translation switch to its left; the āyah's ⋮ gains Word by Word and Ayah Card tiles; a 🏠 Home sits on the bar's second line on phones under 600 px; on the Āyah card the Approach block comes first under the two top bars, a 🏠 sits beside ×, and the Word by Word section has an on/off switch (kept per device). Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
