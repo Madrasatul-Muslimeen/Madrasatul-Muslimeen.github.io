@@ -310,8 +310,9 @@ body:has(.nav-cat-bookmark[open]) { overflow: hidden; }
 .bm-back-row.bm-back-docked .bm-back-x { width: 40px; height: 40px; }
 .bm-back-x { flex: 0 0 auto; width: 40px; height: 40px; padding: 0; border: 1px solid #ddd; border-radius: 0.4rem; background: white; color: #1F3A6E; cursor: pointer; }
 /* The Owner, 25 Oct 2026: on a phone the way back is the arrow alone (the words cut the Read bar onto a line of its own);
-   the words stay as aria-label and title. Tablet and desktop keep the words. Same rule as J63's Āyah-card pill. */
-@media (max-width: 599.98px) {
+   the words stay as aria-label and title. 1 Dec 2026 (the Owner: "Back button always indicates by arrow, no text is needed"):
+   now at EVERY width, not only on a phone. Same rule as J63's Āyah-card pill. */
+@media all {
   .bm-back-text { display: none; }
   .bm-back-row .bm-back { min-width: 44px; min-height: 44px; padding: 0 0.6rem; justify-content: center; line-height: 1; }
   .bm-back-arrow { font-size: 1.5rem; line-height: 1; }
