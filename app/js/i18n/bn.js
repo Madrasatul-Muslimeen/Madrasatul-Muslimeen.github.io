@@ -243,7 +243,7 @@ export const BN = {
   // --- Accepting an invite ----------------------------------------------
   // Often the FIRST screen a new person ever sees, and the one place a
   // Bangla-only reader is most likely to give up if it is in English.
-  "MMSA — Accept invite (F-014)": "MMSA — আমন্ত্রণ গ্রহণ",
+  "MMSA — Accept invite": "MMSA — আমন্ত্রণ গ্রহণ",
   "Accept invite": "আমন্ত্রণ গ্রহণ করুন",
   "Accept": "গ্রহণ করুন",
   "Checking your invite link…": "আপনার আমন্ত্রণ লিংক যাচাই করা হচ্ছে…",
