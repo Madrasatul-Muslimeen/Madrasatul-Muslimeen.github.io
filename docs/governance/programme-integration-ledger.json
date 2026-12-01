@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.36",
+    "version": "15.37",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7637,8 +7637,20 @@
     {
       "version": "15.36",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study wheel-bar order, per-ayah and global translation tiles, Waqiah label.",
+      "integration": {
+        "authorizedOn": "2026-12-01",
+        "integratedOn": "2026-12-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.37",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The shared back chip is the arrow alone at every width and the invite page title is clean.",
       "integration": {
         "authorizedOn": "2026-12-01",
         "integratedOn": "2026-12-01",
@@ -7647,8 +7659,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.37",
+  "nextUnallocated": "15.38",
   "nextUnallocatedNote": [
+    "v15.37 was allocated to Back is the arrow alone; clean invite title (#1838), 2026-12-01.",
     "v15.36 was allocated to Quran Study bar order, translation tiles, Waqiah label (#1837), 2026-12-01.",
     "v15.35 was allocated to Word Card Forms: All 10 form patterns (#1833), 2026-12-01.",
     "v15.34 was allocated to Continue strip: one chip per other module (#1834), 2026-12-01.",

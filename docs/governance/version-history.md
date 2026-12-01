@@ -1182,3 +1182,4 @@ total). Allocated by the MMSA Architect.
 15.34: Continue strip: one chip per other module (#1834). Allocated by the MMSA Architect.
 15.35: Word Card Forms: All 10 form patterns (#1833). Allocated by the MMSA Architect.
 15.36: Quran Study bar order, translation tiles, Waqiah label (#1837). Allocated by the MMSA Architect.
+15.37: Back is the arrow alone; clean invite title (#1838). Allocated by the MMSA Architect.
