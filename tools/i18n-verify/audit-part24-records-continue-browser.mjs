@@ -156,9 +156,10 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     await page.waitForSelector("#continueStrip .continue-chip", { timeout: 20000 });
     const chips = await ev(page, () => [...document.querySelectorAll("#continueStrip .continue-chip")].map((a) => ({ href: a.getAttribute("href"), text: a.innerText.trim(), h: Math.round(a.getBoundingClientRect().height) })));
     check(`${tag}: positive control: the strip is drawn with chips`, chips.length > 0, JSON.stringify(chips));
-    check(`${tag}: the newest visible places come first (hadith, deen, quranrevival)`, chips.map((c) => c.href.split("?")[0]).join(",") === "hadith-study.html,deen-study.html,quranrevival.html,arabic-study.html", chips.map((c) => c.href).join(" "));
+    // 1 Dec 2026 (Continue strip option A): ONE chip per OTHER module, so on Deen Study the deen entries are left out and each remaining module shows once.
+    check(`${tag}: the newest visible places come first, one chip per other module (hadith, quranrevival, arabic)`, chips.map((c) => c.href.split("?")[0]).join(",") === "hadith-study.html,quranrevival.html,arabic-study.html", chips.map((c) => c.href).join(" "));
     check(`${tag}: the four hidden modules never appear`, chips.every((c) => !HIDDEN.includes(c.href.split("?")[0])), chips.map((c) => c.href).join(" "));
-    check(`${tag}: each chip opens its module page carrying the subject to resume`, chips.every((c) => /\?resume=[A-Za-z_]+&back=1$/.test(c.href)) && chips[1].href === "deen-study.html?resume=deen_ethics&back=1", chips.map((c) => c.href).join(" "));
+    check(`${tag}: each chip opens its module page carrying the subject to resume`, chips.every((c) => /\?resume=[A-Za-z_]+&back=1$/.test(c.href)) && chips[1].href === "quranrevival.html?resume=quran&back=1", chips.map((c) => c.href).join(" "));
     check(`${tag}: hidden modules no longer use up places (arabic, the fourth visible, is drawn; audit part 25)`, chips.some((c) => c.href.startsWith("arabic-study")));
     check(`${tag}: every chip is 40px or taller`, chips.every((c) => c.h >= 39.5), chips.map((c) => c.h).join(","));
     // The page's own topic chunk (records) is the page's, not the strip's; the strip's single source is the bookmarks document.

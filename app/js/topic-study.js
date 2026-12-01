@@ -319,11 +319,12 @@ export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId, resou
     if (!selectedPersonId) return;
     bookmarksDoc = await getBookmarks(db, activeTenantId, selectedPersonId);
     if (!continueStripContainer) return;
-    const entries = recentResumeEntries(bookmarksDoc, 5).map((e) => {
+    const entries = recentResumeEntries(bookmarksDoc, 50).map((e) => {
       const node = e.moduleId === moduleId ? moduleSubjects.find((n) => n.id === e.subjectId) : null;
-      return { ...e, subjectLabel: node ? langText(node.name, getAppLang(), node.id) : null };
+      // Another module's place name is the one stored with its entry (touchResume `label`); older entries have none.
+      return { ...e, subjectLabel: node ? langText(node.name, getAppLang(), node.id) : (e.label || null) };
     });
-    continueStripContainer.innerHTML = renderContinueStrip(entries);
+    continueStripContainer.innerHTML = renderContinueStrip(entries, { currentModuleId: moduleId });
   }
 
   /** Follow-up round: which of this person's actively-enrolled course offers cover which subject, so touchResume()/logActivity() below can tag a real programId instead of always "none". Best-effort, same risk tolerance as refreshContinueStrip -- a lookup failure here shouldn't block studying. */
@@ -452,6 +453,7 @@ export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId, resou
           tenantId: activeTenantId, personId: selectedPersonId, moduleId,
           programId: programBySubjectId.get(node.id) ?? NO_PROGRAM,
           subjectId: node.id, position: node.id, uid: auth.currentUser.uid,
+          label: langText(node.name, getAppLang(), node.id),
         });
         await refreshContinueStrip();
       } catch (err) {
