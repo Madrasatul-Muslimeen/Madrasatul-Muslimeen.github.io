@@ -2724,8 +2724,14 @@
   }
   /* The Owner, 15 Nov 2026 (a phone photo of the Mushaf bar, the surah name circled): in the Mushaf view the surah name that does not fit gives way to
      🏠 Home and 📍 Location, side by side at the bar's left; the page's own reference stays on the ⋮ / unit card. From 600px the name stays. */
-  .read-bar-home { min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
-  .read-bar-home[hidden] { display: none; }
+  /* The Owner, 2 Dec 2026: 🏠 Home on the Reading View's bar, only where the bar has a second line (a phone, under 600px), in the gap beside the way-back chip.
+     36px wide and a tighter group gap keep the chip and the whole group on that line at 390px; a wide docked pill (Back to Āyah card) has no room for it. */
+  #readBar #readBarHomeBtn { display: none; min-width: 36px; width: 36px; height: 40px; box-sizing: border-box; padding: 0; }
+  @media (max-width: 599.98px) {
+    #readBar #readBarHomeBtn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
+    #readBar:has(#readBarHomeBtn:not([hidden])) #readBarEnd { gap: 5px; }
+    #readBar:has(#readBackSlot .ayah-card-back-pill) #readBarHomeBtn:not([hidden]) { display: none; }
+  }
   .read-home-btn { display: none; min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
   #readBar:has(#mushafPageRef:not([hidden])) .read-home-btn { display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 599.98px) {

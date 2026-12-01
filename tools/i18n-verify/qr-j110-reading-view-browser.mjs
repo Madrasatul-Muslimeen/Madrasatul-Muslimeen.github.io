@@ -169,7 +169,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 360], ["en", 768],
     }, key);
   };
   const m3 = await openMenu("1:3");
-  check(`${tag} C: one tap opens 1:3's ⋮ with Copy, Share, Play, Bookmark, Note and QCR (no WbW/Root rows: the view has its own switches)`, !!m3 && m3.open && m3.inView && ["data-qm-play", "data-qm-bookmark", "data-qm-note", "data-qm-qcr"].every((x) => m3.items.includes(x)) && !m3.items.includes("data-qm-wbw"), JSON.stringify(m3));
+  check(`${tag} C: one tap opens 1:3's ⋮ with Copy, Share, Play, Bookmark, Note and QCR and, since 2 Dec 2026 (the Owner: "Where's WbW in the Ayah menu card?"), Word by Word and Ayah Card tiles; still no Root/Derivatives rows: the view has its own switches. UPDATED IN PLACE`, !!m3 && m3.open && m3.inView && ["data-qm-play", "data-qm-bookmark", "data-qm-note", "data-qm-qcr", "data-qm-wbw", "data-qm-ayahcard"].every((x) => m3.items.includes(x)) && !m3.items.includes("data-qm-roots") && !m3.items.includes("data-qm-derivatives"), JSON.stringify(m3));
   if (width === 390 && lang === "en") await page.screenshot({ path: `${SHOT_DIR}/j110-qm-${lang}-${width}.png` });
   await page.evaluate(() => document.querySelector('#pageViewContainer [data-meaning-key="1:3"] .meaning-ayah-ref')?.click()); await page.waitForTimeout(200);
 

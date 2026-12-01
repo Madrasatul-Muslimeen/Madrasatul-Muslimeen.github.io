@@ -5,7 +5,7 @@
 //   oldorder    the number goes back between the stripe and the switch      -> "number beside the ⋮" FAILS
 //   nowbwtile   no Word by Word tile in the āyah's ⋮                          -> the tile checks FAIL
 //   noaycard    no Ayah Card tile                                            -> the tile checks FAIL
-//   nobarhome   no 🏠 on the Reading View bar                                -> the bar-home checks FAIL
+//   nobarhome   no 🏠 on the Reading View bar (phones, under 600px)           -> the bar-home checks FAIL
 //   cardorder   the Approach block is back below the status blocks            -> "Approach first" FAILS
 //   nocardhome  no 🏠 on the card's header                                   -> the card-home checks FAIL
 //   nowbwswitch the section has no switch                                    -> the switch checks FAIL
@@ -49,7 +49,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   check(`${tag} the whole header is inside the screen`, !!hdr.menu && hdr.menu.r <= hdr.vw + 0.5 && hdr.sw.l >= 0, JSON.stringify(hdr));
   // the bar's Home
   const home = await page.evaluate(() => { const h = document.getElementById("readBarHomeBtn"); if (!h) return null; const r = h.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { w: r.width, h: r.height, l: r.left, r: r.right, hit: !!e && (e === h || h.contains(e)), vw: innerWidth }; });
-  check(`${tag} the Reading View's bar has 🏠 Home (≥40px, inside the screen, hit by a finger)`, !!home && home.w >= 40 && home.h >= 40 && home.l >= 0 && home.r <= home.vw + 0.5 && home.hit, JSON.stringify(home));
+  if (width < 600) check(`${tag} the Reading View's bar has 🏠 Home (a 36px-wide, 40px-tall target inside the screen, hit by a finger)`, !!home && home.w >= 36 && home.h >= 40 && home.l >= 0 && home.r <= home.vw + 0.5 && home.hit, JSON.stringify(home));
+  else check(`${tag} from 600px the bar is one line and carries no extra Home (the Mushaf and the card have their own)`, !!home && home.w === 0, JSON.stringify(home));
   check(`${tag} Home is not on the ONE Ayah view's bar (it was asked for the Reading View)`, homeVisiblePlain === false, String(homeVisiblePlain));
   // the ⋮ tiles
   await page.evaluate(() => document.querySelector('.meaning-ayah[data-meaning-key="1:3"] .ayah-quick-btn').click()); await page.waitForTimeout(500);
