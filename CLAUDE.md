@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.34 on `main`** (1 Dec 2026 Sydney, shown as "v15.34 - 01.Dec.2026"). **Continue strip: one chip per OTHER module, named with its place.** #1834 (the Owner chose option A on 1 Dec 2026, answering the 30 Nov Image 2 question): the strip on a module page shows one chip for each other module, the newest place in it, e.g. "Continue: Hadith — Fiqh"; the page you are on no longer offers a chip back to itself. `touchResume` stores an optional `label` with each resume entry (additive; no Rules change); older entries show the module name alone until that place is opened again. Checks: see the CHANGELOG entry.
+**Current milestone: v15.35 on `main`** (1 Dec 2026 Sydney, shown as "v15.35 - 01.Dec.2026"). **Word Card Forms: a collapsed "All 10 form patterns" under the card.** #1833 (the Owner chose option A on 1 Dec 2026, answering the 30 Nov Image 1 question; built by the QR Lead 47L): the Forms card is unchanged; under it a closed "All 10 form patterns" lists patterns I to X, the forms this root has in the Qur'an lit and the others greyed and labelled "not found in the Qur'an" (English and Bangla); nothing is fetched. Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

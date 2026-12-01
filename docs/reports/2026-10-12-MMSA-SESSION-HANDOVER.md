@@ -3381,3 +3381,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.32** (2026-11-30): Waqiah's four joined pairs get their own timing (#1829).
 - **v15.33** (2026-11-30): Choose a Unit panel in two rows (#1831).
 - **v15.34** (2026-12-01): Continue strip: one chip per other module (#1834).
+- **v15.35** (2026-12-01): Word Card Forms: All 10 form patterns (#1833).
