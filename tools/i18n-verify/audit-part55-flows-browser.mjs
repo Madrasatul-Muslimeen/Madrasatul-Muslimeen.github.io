@@ -180,7 +180,8 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   }
 
   // 4: Continue strip: tap it, land on that topic, with ← Back.
-  await flow("continue", lang, width, "/app/deen-study.html", async (t, page, ctx, errors) => {
+  // 1 Dec 2026 (Continue strip option A: one chip per OTHER module): the seeded place is a Deen Study place, so the strip is read from Arabic and the chip crosses into Deen Study.
+  await flow("continue", lang, width, "/app/arabic-study.html", async (t, page, ctx, errors) => {
     await page.waitForSelector("#continueStrip .continue-chip", { timeout: 20000 });
     const home = page.url().split("#")[0];
     const href = await ev(page, () => document.querySelector("#continueStrip .continue-chip").getAttribute("href"));
@@ -194,7 +195,7 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     const b = await ev(page, () => { const a = document.querySelector("[data-bm-back-link]"); if (!a) return null; const r = a.getBoundingClientRect(); return { text: a.textContent.trim(), h: Math.round(r.height), inside: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight }; });
     check(`${t}: a visible ← Back is on screen, 40px or more`, !!b && /^←/.test(b.text) && b.inside && b.h >= 39, JSON.stringify(b));
     if (bn) check(`${t}: and it is in Bangla`, !!b && BN.test(b.text), JSON.stringify(b));
-    if (b) { await page.click("[data-bm-back-link]"); await page.waitForURL(/deen-study\.html(?!\?resume)/, { timeout: 15000 }).catch(() => {}); }
+    if (b) { await page.click("[data-bm-back-link]"); await page.waitForURL(/arabic-study\.html(?!\?resume)/, { timeout: 15000 }).catch(() => {}); }
     check(`${t}: ← Back returns to the page the Continue chip was on`, page.url().split("#")[0] === home, page.url());
     check(`${t}: no page errors`, noErr(errors).length === 0, noErr(errors).slice(0, 2).join(" | "));
   }, { seed: BOOKMARK });
