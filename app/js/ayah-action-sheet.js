@@ -483,6 +483,12 @@ function connectedInfoHtml(connected) {
  *  arrives) keep them as the reader left them; a new āyah (‹ ›), a close, or an action puts both away. */
 const uiOpen = { loc: false, menu: false, key: null };
 
+/** The Owner, 2 Dec 2026 ("Enable the WbW section toggle on/off"): the Āyah card's Word by Word section can be switched off and on.
+    Kept on this device (a per-reader convenience, nothing saved to the record); on unless switched off. */
+const WBW_SECTION_KEY = "qr.ayahSheet.wbwSection";
+function wbwSectionOn() { try { return localStorage.getItem(WBW_SECTION_KEY) !== "0"; } catch { return true; } }
+function setWbwSection(on) { try { localStorage.setItem(WBW_SECTION_KEY, on ? "1" : "0"); } catch { /* per device only */ } }
+
 export function renderAyahActionSheetHtml({
   unitKey, ref = "", hasNote = false, isBookmarked = false, isSelf = true,
   approachOptionsHtml = "", selectedApproachId = null, selectedApproachStatusId = "not_started", hasPosterNote = null, approachSummary = null, canConfirm = false,
@@ -508,9 +514,10 @@ export function renderAyahActionSheetHtml({
         <p class="ayah-sheet-intro-tr">${escapeHtml(intro.translation)}</p>
       </div>` : "";
   const statusBlocksHtml = intro?.opening ? "" : `
-        <div class="ayah-status-block">
-          <h4 class="ayah-status-heading">${escapeHtml(t("Word by Word"))}</h4>
-          ${wordByWordStatusHtml(wordStatus)}
+        <div class="ayah-status-block" data-ayah-sheet-wbwblock>
+          <div class="ayah-wbw-head"><h4 class="ayah-status-heading">${escapeHtml(t("Word by Word"))}</h4>
+            <button type="button" class="ayah-wbw-switch${wbwSectionOn() ? " is-on" : ""}" data-ayah-sheet-wbw-switch role="switch" aria-checked="${wbwSectionOn() ? "true" : "false"}" aria-label="${escapeHtml(t("Show the Word by Word section"))}" title="${escapeHtml(t("Show the Word by Word section"))}"><span aria-hidden="true"></span></button></div>
+          <div data-ayah-sheet-wbwbody${wbwSectionOn() ? "" : " hidden"}>${wordByWordStatusHtml(wordStatus)}</div>
         </div>
         <div class="ayah-status-block">
           <h4 class="ayah-status-heading">${escapeHtml(t("Status of Hifz:"))}</h4>
@@ -533,6 +540,7 @@ export function renderAyahActionSheetHtml({
           <button type="button" class="ayah-sheet-more" data-ayah-sheet-more aria-expanded="${uiOpen.menu ? "true" : "false"}" aria-controls="ayahSheetMenu" aria-label="${escapeHtml(t("More"))}" title="${escapeHtml(t("More"))}">⋮</button>
         </span>
         ${intro ? "" : `<button type="button" class="ayah-sheet-homeback" data-ayah-sheet-close data-ayah-sheet-homeback aria-label="${escapeHtml(t("Back"))}" title="${escapeHtml(t("Back"))}">←</button>`}<!-- PCF MSA J72: a way back to where the card was opened -->
+        ${intro?.opening ? "" : `<button type="button" class="ayah-sheet-homebtn" data-ayah-sheet-home aria-label="${escapeHtml(t("Home"))}" title="${escapeHtml(t("Home"))}">🏠</button>`}<!-- the Owner, 2 Dec 2026: 🏠 Home beside × -->
         <button type="button" class="ayah-sheet-close" data-ayah-sheet-close aria-label="${escapeHtml(t("Close"))}">×</button>
       </div>
       ${introHtml}
@@ -548,6 +556,7 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-splitter" data-ayah-sheet-splitter role="separator" aria-orientation="vertical" tabindex="0" aria-label="${escapeHtml(t("Drag to resize the two halves"))}" title="${escapeHtml(t("Drag to resize the two halves"))}"></div>
       <div class="ayah-sheet-pane-info" data-ayah-sheet-paneinfo>
       <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="info"><span aria-hidden="true">🎯</span> ${escapeHtml(t("Status, Approach and Info"))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
+      <div class="ayah-sheet-body">${pickerHtml}</div>
       <div class="ayah-sheet-status" data-ayah-sheet-status>
         ${intro?.opening ? `<h3 class="ayah-sheet-section-title">${escapeHtml(t("Status"))}</h3>` : ""}
         ${marksHtml && !intro?.opening ? `<div class="ayah-status-block" data-ayah-sheet-marks>
@@ -560,7 +569,6 @@ export function renderAyahActionSheetHtml({
           ${intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel>${escapeHtml(t("See on the wheel"))}</button>`}
         </div>${statusBlocksHtml}
       </div>
-      <div class="ayah-sheet-body">${pickerHtml}</div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
         <h3 class="ayah-sheet-section-title">${escapeHtml(t("Info"))}</h3>
         <div class="ayah-status-block" data-ayah-sheet-related>
@@ -686,6 +694,14 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
     });
   };
   sheet.querySelectorAll("[data-ayah-sheet-close]").forEach((b) => b.addEventListener("click", () => { putAway(); callbacks.onClose?.(); }));
+  // The Owner, 2 Dec 2026: 🏠 Home beside ×: the card goes away and the reader is on the landing page.
+  sheet.querySelector("[data-ayah-sheet-home]")?.addEventListener("click", () => { putAway(); callbacks.onClose?.(); callbacks.onHome?.(); });
+  // The Word by Word section's on/off switch (kept per device); the section's body is hidden or shown in place.
+  sheet.querySelector("[data-ayah-sheet-wbw-switch]")?.addEventListener("click", (e) => {
+    const on = !wbwSectionOn(); setWbwSection(on);
+    e.currentTarget.classList.toggle("is-on", on); e.currentTarget.setAttribute("aria-checked", on ? "true" : "false");
+    const body = sheet.querySelector("[data-ayah-sheet-wbwbody]"); if (body) body.hidden = !on;
+  });
   // The Location card (the six unit buttons) and the ⋮ menu: each opens under the row; opening one puts the other away.
   const locBtn = sheet.querySelector("[data-ayah-sheet-location-btn]"), locBox = sheet.querySelector("[data-ayah-sheet-location]");
   const moreBtn = sheet.querySelector("[data-ayah-sheet-more]"), menuBox = sheet.querySelector("[data-ayah-sheet-menu]");

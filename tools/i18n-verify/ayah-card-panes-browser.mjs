@@ -159,7 +159,7 @@ for (const lang of ["en", "bn"]) {
   const { ctx, P, errors } = await open(lang, "night", 390, 844);
   await openCard(P);
   const s = await state(P);
-  check(`${tag} the phone card is as before: no full-text pane, no handle, no bars, Status above Take an Approach`, !s.text?.shown && !s.split?.shown && !s.barInfo?.shown && s.status.y < s.body.y && near(s.status.x, s.body.x, 30), JSON.stringify({ t: s.text, sp: s.split, st: s.status?.y, b: s.body?.y }));
+  check(`${tag} the phone card is as before: no full-text pane, no handle, no bars; Take an Approach first, Status below it (UPDATED IN PLACE 2 Dec 2026: the Owner moved the Approach block to the top, under the two bars)`, !s.text?.shown && !s.split?.shown && !s.barInfo?.shown && s.body.y < s.status.y && near(s.status.x, s.body.x, 30), JSON.stringify({ t: s.text, sp: s.split, st: s.status?.y, b: s.body?.y }));
   check(`${tag} no page errors`, errors.length === 0, errors.slice(0, 2).join(" | "));
   await ctx.close();
 }

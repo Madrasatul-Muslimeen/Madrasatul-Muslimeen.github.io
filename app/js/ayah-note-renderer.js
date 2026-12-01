@@ -132,7 +132,7 @@ export function renderQuickMenu(unitKey, {
   hasNote = false, isBookmarked = false, showBookmark = true,
   showTextTools = false, isWbwOn = false, isRootsOn = false, isDerivativesOn = false,
   sheet = false, showWriting = false, showAsma = false, unitBookmark = null, extraTiles = "",
-  studyBlock = "", studyOnly = false, trTools = null,
+  studyBlock = "", studyOnly = false, trTools = null, wbwTile = null, ayahCardTile = false,
 } = {}) {
   // PCF MSA J114 (the Owner, 6 Nov 2026, option B): Quran Study's ONE ⋮ beside the āyah. Four round tiles for what is done most
   // (Play, Notes, Bookmark, QCR), then a tidy list (Copy, Share, Writing sheet, Attach to Asma), then the reading chips. Every
@@ -143,6 +143,8 @@ export function renderQuickMenu(unitKey, {
     // (Text size, Mark complete, and on a phone the three study buttons), already drawn as tiles by the caller.
     const tile = (attrs, glyph, label, { on = null, cls = "", title = "" } = {}) => `<button type="button" class="qm-item qm-tile${on ? " is-on" : ""}${cls ? ` ${cls}` : ""}" ${attrs}${title ? ` title="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"` : ""}${on === null ? "" : ` aria-pressed="${on ? "true" : "false"}"`}><span class="qm-glyph" aria-hidden="true">${glyph}</span><span class="qm-label">${label}</span></button>`;
     // The Owner, 1 Dec 2026: English / Bangla translation on-off tiles. The page decides what they mean (the bar's ⋮: every āyah; an āyah's own ⋮: that āyah only).
+    // The Owner, 2 Dec 2026 ("Where's WbW in the Ayah menu card?"): the Reading View's āyah menu carries Word by Word alone (its other reading choices are the view's own switches).
+    const wbwTileHtml = wbwTile && !showTextTools ? tile("data-qm-wbw", "🔤", t("Word by Word"), { on: !!wbwTile.on }) : "";
     const trTilesHtml = trTools ? `${tile('data-qm-tr="en"', "En", t("English"), { on: !!trTools.en, title: t("English translation") })}${tile('data-qm-tr="bn"', "বা", "বাংলা", { on: !!trTools.bn, title: t("Bangla translation") })}` : "";
     return `
     <div class="ayah-quick-wrap" data-unit-key="${escapeHtml(unitKey)}">
@@ -157,6 +159,7 @@ export function renderQuickMenu(unitKey, {
           ${hasNote ? tile("data-qm-note-add", "＋", t("New Note")) : ""}
           ${showBookmark ? tile("data-qm-bookmark", isBookmarked ? "★" : "🔖", isBookmarked ? t("Remove bookmark") : t("Bookmark"), { on: isBookmarked }) : ""}
           ${unitBookmark ? tile("data-qm-unit-bookmark", unitBookmark.on ? "★" : "🔖", `${unitBookmark.on ? t("Remove bookmark") : t("Bookmark")} · ${escapeHtml(unitBookmark.label)}`, { on: !!unitBookmark.on }) : ""}
+          ${ayahCardTile ? tile("data-qm-ayahcard", "🎴", t("Ayah Card"), { title: t("Open this āyah's card") }) : ""}
           ${tile("data-qm-qcr", "📚", t("QCR"))}
           ${tile('data-qm-sub-toggle="copy"', "📋", t("Copy"))}
           ${tile('data-qm-sub-toggle="share"', "📤", t("Share"))}
@@ -166,7 +169,7 @@ export function renderQuickMenu(unitKey, {
           ${tile("data-qm-roots", "🌱", t("Root"), { on: isRootsOn })}
           ${tile("data-qm-derivatives", "🌿", t("Derivatives"), { on: isDerivativesOn })}
           ${tile("data-qm-collapse", "⇕", t("Collapse"), { title: t("Collapse āyah text") })}` : ""}
-          ${trTilesHtml}${extraTiles}
+          ${wbwTileHtml}${trTilesHtml}${extraTiles}
         </div>
         <div class="qm-subs">
           <div class="qm-sub" data-qm-sub="copy">${langCheckboxRows("qm-lang-copy", hasNote)}
@@ -227,7 +230,7 @@ function closeAllQuickMenus(container) {
  * listeners below are cheap to re-attach to fresh nodes; only the outside-
  * click listener is guarded against being bound twice on the same container.
  */
-export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra }) {
+export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra }) {
   container.querySelectorAll(".ayah-quick-wrap").forEach((wrap) => {
     const unitKey = wrap.dataset.unitKey;
     const btn = wrap.querySelector("[data-qm-toggle]");
@@ -315,6 +318,7 @@ export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNo
       closeAllQuickMenus(container);
       onToggleDerivatives?.();
     });
+    wrap.querySelector("[data-qm-ayahcard]")?.addEventListener("click", () => { closeAllQuickMenus(container); onAyahCard?.(unitKey); });
     // The Owner, 1 Dec 2026: translation tiles -> onToggleTranslation(lang, unitKey, wrap); the page owns what the tick means.
     wrap.querySelectorAll("[data-qm-tr]").forEach((b) => b.addEventListener("click", () => {
       closeAllQuickMenus(container);

@@ -211,12 +211,13 @@ for (const viewport of [
         const pane = box(sheet?.querySelector("[data-ayah-sheet-paneinfo]")), info = box(sheet?.querySelector("[data-ayah-sheet-info]")), body = box(sheet?.querySelector(".ayah-sheet-body"));
         return header && status && play && tb ? {
           windowed, inRightHalf: windowed ? !!pane && status.left >= pane.left - 1 && !!body && body.top < status.top && !!info && status.bottom <= info.top + 1 : null,
-          gapUnderHeader: Math.round(status.top - header.bottom), statusAbovePlay: play.bottom <= status.top + 1,
+          gapUnderHeader: Math.round(status.top - header.bottom), bodyGapUnderHeader: body ? Math.round(body.top - header.bottom) : null, statusUnderBody: !!body && status.top >= body.bottom - 1, statusAbovePlay: play.bottom <= status.top + 1,
           titleVisible: tb.top >= sb.top && tb.bottom <= Math.min(sb.bottom, innerHeight), titleText: title.textContent.trim(),
         } : null;
       });
       if (order?.windowed) check(`${lang} ${viewport.label} (the card as a window, J70) the difficulty line (was "Status of this āyah") is in the right half, under Take an Approach, above Info`, order.inRightHalf === true, JSON.stringify(order));
-      else check(`${lang} ${viewport.label} the difficulty line (was "Status of this āyah") sits straight under the header row (gap ${order?.gapUnderHeader}px)`, !!order && order.gapUnderHeader >= 0 && order.gapUnderHeader <= 12, JSON.stringify(order));
+      // UPDATED IN PLACE 2 Dec 2026 (the Owner, "Move the Approach block on top of the Card below the top 2 bars"): the Approach block now comes first, straight under the header, and the difficulty line follows it.
+      else check(`${lang} ${viewport.label} the Approach block sits straight under the header row (gap ${order?.bodyGapUnderHeader}px) and the difficulty line (was "Status of this āyah") follows it`, !!order && order.bodyGapUnderHeader >= 0 && order.bodyGapUnderHeader <= 12 && order.statusUnderBody === true, JSON.stringify(order));
       check(`${lang} ${viewport.label} ...with Play this āyah in the row above it`, !!order && order.statusAbovePlay, JSON.stringify(order));
       check(`${lang} ${viewport.label} ...and its heading is in view the moment the card opens (the difficulty line)`,
         !!order && order.titleVisible && (lang !== "en" || /Mustawa al-Ṣuʿūbah/.test(order.titleText) && /Level of Difficulty/.test(order.titleText)), JSON.stringify(order));
