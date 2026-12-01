@@ -231,7 +231,7 @@ export const RECITERS = {
   // `ready` stays false until the audio file itself is in place (MSA · QR J121 n121i), so nothing offers a dead reciter.
   waqiah: {
     id: "waqiah",
-    label: "Owner's recording (Sūrah al-Wāqiʿah only)",
+    label: "ZikrullahTV Studio (Sūrah al-Wāqiʿah only)",
     kind: "segmented",
     onlySurahs: [56],
     // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
