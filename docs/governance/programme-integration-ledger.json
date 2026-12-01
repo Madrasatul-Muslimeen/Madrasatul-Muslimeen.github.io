@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.33",
+    "version": "15.35",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7601,7 +7601,7 @@
     {
       "version": "15.33",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study's Choose a Unit panel is laid out in two rows; no surah name is cut on a phone.",
       "integration": {
         "authorizedOn": "2026-11-30",
@@ -7609,10 +7609,36 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "15.34",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "The Continue strip shows one chip per other module, named with its place.",
+      "integration": {
+        "authorizedOn": "2026-12-01",
+        "integratedOn": "2026-12-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.35",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Word Card Forms card gets a collapsed All 10 form patterns list.",
+      "integration": {
+        "authorizedOn": "2026-12-01",
+        "integratedOn": "2026-12-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "15.34",
+  "nextUnallocated": "15.36",
   "nextUnallocatedNote": [
+    "v15.35 was allocated to Word Card Forms: All 10 form patterns (#1833), 2026-12-01.",
+    "v15.34 was allocated to Continue strip: one chip per other module (#1834), 2026-12-01.",
     "v15.33 was allocated to Choose a Unit panel in two rows (#1831), 2026-11-30.",
     "v15.32 was allocated to Waqiah's four joined pairs get their own timing (#1829), 2026-11-30.",
     "v15.31 was allocated to invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827), 2026-11-30.",

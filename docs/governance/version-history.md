@@ -1179,3 +1179,5 @@ total). Allocated by the MMSA Architect.
 15.31: invites can open in QuranRevival: QR holds the accept-invite page, the People page chooses the app (#1827). Allocated by the MMSA Architect.
 15.32: Waqiah's four joined pairs get their own timing (#1829). Allocated by the MMSA Architect.
 15.33: Choose a Unit panel in two rows (#1831). Allocated by the MMSA Architect.
+15.34: Continue strip: one chip per other module (#1834). Allocated by the MMSA Architect.
+15.35: Word Card Forms: All 10 form patterns (#1833). Allocated by the MMSA Architect.

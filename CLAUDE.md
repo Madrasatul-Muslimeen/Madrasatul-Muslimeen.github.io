@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.33 on `main`** (1 Dec 2026 Sydney, shown as "v15.33 - 01.Dec.2026"). **Quran Study: the Choose a Unit panel is in two rows.** #1831 (built by the QR Lead 47L): below 440 px Range puts Surah on its own line with From and To sharing the next; below 340 px Surah is alone for every unit; a single Ayah keeps the shared line at 360/390 px. A new check measures every sūrah option's text against the closed select's inner width at 320/360/390 px (English and Bangla). Checks: see the CHANGELOG entry.
+**Current milestone: v15.35 on `main`** (1 Dec 2026 Sydney, shown as "v15.35 - 01.Dec.2026"). **Word Card Forms: a collapsed "All 10 form patterns" under the card.** #1833 (the Owner chose option A on 1 Dec 2026, answering the 30 Nov Image 1 question; built by the QR Lead 47L): the Forms card is unchanged; under it a closed "All 10 form patterns" lists patterns I to X, the forms this root has in the Qur'an lit and the others greyed and labelled "not found in the Qur'an" (English and Bangla); nothing is fetched. Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -1603,6 +1603,7 @@ const FORMS_TEXT = Object.freeze({
     note: "Every person (I, you, they…) is in the Taṣrīf tab; the root's other words are in Family.",
     weak: "This root has a weak letter, so only the past form that occurs in the Qur'an is written out; the others are not written out yet.",
     groups: { masdar: "Verbal noun", doer: "Doer", done: "Done to", intens: "Intensive", elative: "Comparative" },
+    allForms: "All 10 form patterns", allFormsHint: "The ten ways Arabic builds a verb on a root. Lit up: this root has it in the Qur'an.", has: "in the Qur'an", hasNot: "not found in the Qur'an",
   },
   bn: {
     button: "রূপ", title: "{root} মূলের রূপ", back: "← শব্দে ফিরে যান", close: "বন্ধ করুন",
@@ -1613,6 +1614,7 @@ const FORMS_TEXT = Object.freeze({
     note: "প্রতিটি পুরুষ (আমি, তুমি, তারা…) তাসরীফ ট্যাবে; মূলের অন্য শব্দ পরিবার ট্যাবে।",
     weak: "এই মূলে একটি দুর্বল বর্ণ আছে, তাই কুরআনে যে অতীত রূপ আছে কেবল সেটিই লেখা হয়েছে; বাকিগুলো এখনো লেখা হয়নি।",
     groups: { masdar: "ক্রিয়াবাচক বিশেষ্য", doer: "কর্তাবাচক বিশেষ্য", done: "কর্মবাচক বিশেষ্য", intens: "আধিক্যবাচক", elative: "তুলনাবাচক" },
+    allForms: "১০টি রূপের সব ছাঁচ", allFormsHint: "মূল অক্ষরের ওপর আরবি যে দশ উপায়ে ক্রিয়া গড়ে। উজ্জ্বল: কুরআনে এই মূলে এটি আছে।", has: "কুরআনে আছে", hasNot: "কুরআনে পাওয়া যায়নি",
   },
 });
 function formsText(context) { return FORMS_TEXT[context.meaningLang === "bn" ? "bn" : "en"]; }
@@ -1691,10 +1693,23 @@ function formsBodyHtml(word, forms, lf, vf, context, ft, lang, formatNumber) {
   }).join("");
   const weakShown = verbs.some((f) => !conjugate({ root: vf[f.lemma].r, form: vf[f.lemma].f, pastVowel: vf[f.lemma].pv ?? null, presentVowel: vf[f.lemma].sv ?? null }).supported);
   if (!verbItems && !nounItems) return `<p role="status" data-word-card-forms-none>${escapeHtml(ft.none)}</p>`;
+  // The Owner, 1 Dec 2026 (option A): under the card, a collapsed "All 10 form patterns" -- every pattern, the ones this root has lit,
+  // the others greyed and said plainly. Nothing is fetched: the patterns are FORM_NAMES, the forms the root has are the verbs above.
+  const have = new Set(verbs.map((f) => vf[f.lemma].f));
+  const patternRows = Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).map((n) => {
+    const on = have.has(n);
+    const fn = FORM_NAMES[n];
+    return `<li class="word-card-pat ${on ? "word-card-pat-has" : "word-card-pat-not"}" data-word-card-pattern="${n}" data-word-card-pattern-has="${on ? "1" : "0"}">` +
+      `<span class="word-card-pat-no">${escapeHtml(lang === "bn" ? formatNumber(n) : fn.roman)}</span>` +
+      `<span class="word-card-pat-ar" dir="rtl" lang="ar">${escapeHtml(fn.past)} · ${escapeHtml(fn.present)}</span>` +
+      `<span class="word-card-pat-s">${escapeHtml(on ? ft.has : ft.hasNot)}</span></li>`;
+  }).join("");
+  const allForms = `<details class="word-card-allforms" data-word-card-allforms><summary>${escapeHtml(ft.allForms)}</summary>` +
+    `<p class="word-card-forms-note">${escapeHtml(ft.allFormsHint)}</p><ol class="word-card-pat-list">${patternRows}</ol></details>`;
   return (verbItems ? `<h4>${escapeHtml(ft.verbs)}</h4><ol class="word-card-fv-list">${verbItems}</ol>` : "") +
     (nounItems ? `<h4>${escapeHtml(ft.nouns)}</h4><ul class="word-card-fn-list">${nounItems}</ul>` : "") +
     (weakShown ? `<p class="word-card-forms-note" data-word-card-forms-weak>${escapeHtml(ft.weak)}</p>` : "") +
-    `<p class="word-card-forms-note">${escapeHtml(ft.note)}</p>`;
+    `<p class="word-card-forms-note">${escapeHtml(ft.note)}</p>` + allForms;
 }
 
 /**

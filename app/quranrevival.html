@@ -3550,6 +3550,16 @@
   .word-card-fc-n { font-size: 0.72rem; color: #5b6d66; font-variant-numeric: tabular-nums; }
   .word-card-fc.word-card-fc-here { border: 2px solid #1d6b4a; background: #e8f4ee; }
   .word-card-forms-pop .word-card-forms-note { font-size: 0.78rem; color: #5b6d66; margin: 0.7rem 0 0; }
+  /* "All 10 form patterns" (1 Dec 2026): a native <details>, closed; the summary is a 44px tap target. */
+  .word-card-allforms { margin: 0.7rem 0 0; border-top: 1px solid #d6dfdb; }
+  .word-card-allforms > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; font-size: 0.86rem; color: var(--card-text, #1d2b27); }
+  .word-card-pat-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+  .word-card-pat { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 0.5rem; align-items: baseline; padding: 0.35rem 0.5rem; border-radius: 8px; min-width: 0; }
+  .word-card-pat-no { grid-row: span 2; font-weight: 700; }
+  .word-card-pat-ar { font-size: 1.1rem; overflow-wrap: anywhere; }
+  .word-card-pat-s { font-size: 0.78rem; }
+  .word-card-pat-has { background: #e4f3ea; border: 1px solid #7ab48f; color: #17382a; }
+  .word-card-pat-not { background: #f1f2f1; border: 1px dashed #b9c0bd; color: #5f6b66; }
   .word-card-dpop .word-card-occurrence-link:hover { background: #e8f1ec; }
   @media (max-width: 520px) { .word-card-dcards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; } .word-card-dcard-ar { font-size: 2.7rem; } }
   .word-card-forms-note { margin: 0.35rem 0 0; font-size: 0.74rem; line-height: 1.35; color: var(--card-text-muted); }
