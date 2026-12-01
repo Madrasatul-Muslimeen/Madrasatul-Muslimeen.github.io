@@ -274,9 +274,9 @@ for (const lang of ["en", "bn"]) for (const width of (process.env.WIDTHS ? proce
         // Updated in place 25 Oct 2026 (the Owner: "For back button show only the back arrow"): below 600px the chip is its
         // ← alone, so "room to read" there means the arrow is a whole 40px target and the words are its spoken name and
         // tooltip, hidden on screen; from 600px the words show and keep the old 60px rule.
-        visibleChars: innerWidth < 600
-          ? A.width >= 40 && !!row.querySelector(".bm-back-arrow") && getComputedStyle(row.querySelector(".bm-back-text") ?? a).display === "none" && (a.getAttribute("aria-label") || "").length > 3 && a.title === a.getAttribute("aria-label")
-          : A.width >= 60,
+        // Updated in place 1 Dec 2026 (the Owner: "Back button always indicates by arrow, no text is needed"): the arrow alone at
+        // EVERY width, so the old "from 600px the words show and keep the 60px rule" branch is gone.
+        visibleChars: A.width >= 40 && !!row.querySelector(".bm-back-arrow") && getComputedStyle(row.querySelector(".bm-back-text") ?? a).display === "none" && (a.getAttribute("aria-label") || "").length > 3 && a.title === a.getAttribute("aria-label"),
         lines: tops.size, backMid: Math.round(mid(R)), endMids: ends, playMid: lineOf("readPlayBtn") === null ? null : Math.round(lineOf("readPlayBtn")),
         endOneLine: ends.length > 0 && ends.every((t) => Math.abs(t - ends[0]) <= 4),
         sharesLine: [lineOf("readPlayBtn"), lineOf("readBarEnd") ?? ends[0]].some((l) => l !== null && Math.abs(l - mid(R)) < 30),
