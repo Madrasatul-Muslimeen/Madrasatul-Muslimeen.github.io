@@ -60,14 +60,30 @@ function escapeHtml(s) {
 }
 
 /**
+ * The Owner, 1 Dec 2026 (option A): ONE chip per OTHER module -- the newest place in each -- with that place's name.
+ * Pure. `entries` newest first. The module the reader is on is left out (the page they are on IS that place); a page that
+ * does not say which module it is keeps its own chip, still one per module.
+ */
+export function onePerModule(entries, currentModuleId = null) {
+  const seen = new Set();
+  const out = [];
+  for (const e of entries ?? []) {
+    if (!e || !e.moduleId || e.moduleId === currentModuleId || seen.has(e.moduleId)) continue;
+    seen.add(e.moduleId);
+    out.push(e);
+  }
+  return out;
+}
+
+/**
  * entries: [{moduleId, subjectId, subjectLabel?}], newest first -- caller
  * (each page's own controller) has already sorted/capped these from
  * bookmarks.recentResumeEntries() and resolved subjectLabel via its own
  * already-loaded subject tree, if it wants one. moduleLabel comes from
  * MODULE_LABELS above, not the caller.
  */
-export function renderContinueStrip(entries) {
-  const chips = entries
+export function renderContinueStrip(entries, { currentModuleId = null, max = 5 } = {}) {
+  const chips = onePerModule(entries, currentModuleId)
     .map((e) => {
       if (isHiddenFromQr(e.moduleId)) return ""; // QR Stage 1, PCF J30
       const href = MODULE_PAGES[e.moduleId];
@@ -80,7 +96,8 @@ export function renderContinueStrip(entries) {
         <span class="continue-chip-label">${escapeHtml(t("Continue: {what}", { what: label }))}</span>
       </a>`;
     })
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, max);
   if (!chips.length) return "";
   return `<div class="continue-strip">${chips.join("")}</div>`;
 }

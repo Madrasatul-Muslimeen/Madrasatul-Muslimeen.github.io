@@ -298,7 +298,8 @@ async function topic(t, p, m) {
   await waitFor(p, "#listContainer .topic-row-leaf", 25000);
   await state(t, p, "topic list", "#listContainer .topic-row-leaf");
   // Health is one of the four modules hidden from every entry point (hidden-modules.js): its chip is held back on purpose
-  if (m.id !== "health") check(`${t}: the Continue strip offers the topic that was left`, await ev(p, () => /Short topic|ছোট বিষয়|Continue|চালিয়ে/.test(document.querySelector(".continue-strip")?.textContent || "")));
+  // 1 Dec 2026 (Continue strip option A: one chip per OTHER module): the page you are on no longer offers a chip back to itself.
+  if (m.id !== "health") check(`${t}: the Continue strip leaves out this page's own module`, await ev(p, (mod) => !document.querySelector(`.continue-strip a[href^="${mod}"]`), m.page));
   await jsClick(p, "#listContainer .topic-row-leaf"); await waitFor(p, "#trackTopicBtn"); await settle(p, 600);
   await state(t, p, "topic detail", "#trackTopicBtn");
   await ev(p, () => { window.__stubWriteData = []; });
@@ -364,7 +365,8 @@ for (const lang of LANGS) for (const look of LOOKS) for (const width of WIDTHS) 
   await flow("bookmarks", lang, look, width, "/app/bookmarks.html", BM_SEED, wrap(bookmarksPage));
   // Updated in place 14 Nov 2026 (PCF MSA J106 S2): the Hadith page hides the SHARED card list by default; this audit measures that list, so the Hadith row opens it with ?topicTree=1.
   for (const m of Object.values(TOPICS)) await flow(`topic-${m.id}`, lang, look, width, `/app/${m.page}${m.id === "hadith" ? "?topicTree=1" : ""}`, topicSeed(m), wrap((t, p) => topic(t, p, m)));
-  await flow("continue", lang, look, width, `/app/${TOPICS.deen.page}`, topicSeed(TOPICS.deen), wrap(async (t, p) => { await continueChip(t, p, TOPICS.deen); check(`${t}: the chip opened the topic itself`, await ev(p, () => !!document.getElementById("trackTopicBtn"))); }));
+  // 1 Dec 2026: the chip is read from ANOTHER module (Arabic), because a module's own page leaves its own place out.
+  await flow("continue", lang, look, width, `/app/${TOPICS.arabic.page}`, topicSeed(TOPICS.deen), wrap(async (t, p) => { await continueChip(t, p, TOPICS.deen); check(`${t}: the chip opened the topic itself`, await ev(p, () => !!document.getElementById("trackTopicBtn"))); }));
 }
 // the same pages opened from the Qur'an page's menu as a J74 page window
 for (const lang of LANGS) for (const look of LOOKS) if (!WONLY || WONLY === 1280) {

@@ -85,7 +85,8 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     await page.waitForSelector("#continueStrip .continue-chip", { timeout: 20000 });
     const hrefs = await ev(page, () => [...document.querySelectorAll("#continueStrip .continue-chip")].map((a) => a.getAttribute("href")));
     check(`${tag}: positive control: the strip is drawn`, hrefs.length > 0, JSON.stringify(hrefs));
-    check(`${tag}: five visible chips, newest first, though four hidden entries are newer`, hrefs.map((h) => h.split("?")[0] + "?" + h.split("resume=")[1].split("&")[0]).join(",") === "hadith-study.html?hsub,deen-study.html?deen_ethics,arabic-study.html?asub,quranrevival.html?quran,deen-study.html?deen_other", hrefs.join(" "));
+    // 1 Dec 2026 (Continue strip option A): one chip per OTHER module (Deen Study's own entries are left out), newest first, hidden modules still skipped.
+    check(`${tag}: one chip per other visible module, newest first, though four hidden entries are newer`, hrefs.map((h) => h.split("?")[0] + "?" + h.split("resume=")[1].split("&")[0]).join(",") === "hadith-study.html?hsub,arabic-study.html?asub,quranrevival.html?quran", hrefs.join(" "));
     check(`${tag}: no error on the page`, errors.length === 0, errors.join(" | ").slice(0, 200));
   });
   await flow("empty", lang, width, "/app/deen-study.html", ONLYHIDDEN, async (tag, page, errors) => {

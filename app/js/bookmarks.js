@@ -65,11 +65,15 @@ export async function getBookmarks(db, tenantId, personId) {
 
 /** Auto-resume: overwrites this module's one "where was I" position. Never a log. */
 export async function touchResume(db, {
-  tenantId, personId, moduleId, programId = NO_PROGRAM, subjectId, position = null, settings = null, uid,
+  tenantId, personId, moduleId, programId = NO_PROGRAM, subjectId, position = null, settings = null, label = null, uid,
 }) {
   const docId = bookmarksDocId(tenantId, personId);
   const key = resumeKey(moduleId, subjectId, programId);
   const entry = { position, settings, updatedAt: new Date().toISOString() };
+  // The Owner, 1 Dec 2026 (Continue strip, option A): the place's own name travels with the entry, so ANOTHER module's page
+  // can say "Continue: Hadith -- Fiqh" instead of only "Continue: Hadith". Additive and optional: an entry without one
+  // (every older entry) still works and shows the module name alone. The bookmarks owner-update Rules allow any field.
+  if (typeof label === "string" && label.trim()) entry.label = label.trim().slice(0, 80);
 
   const existingSnap = await getDoc(doc(db, TENANT.BOOKMARKS, docId));
   if (existingSnap.exists()) {
