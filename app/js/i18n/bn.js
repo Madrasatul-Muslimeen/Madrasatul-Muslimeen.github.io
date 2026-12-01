@@ -771,6 +771,9 @@ export const BN = {
   "Bookmark, play & language options": "বুকমার্ক, চালান ও ভাষা অপশন",
   "Bookmark, copy & share": "বুকমার্ক, কপি ও শেয়ার",
   "Collapse āyah text": "আয়াতের লেখা সংক্ষিপ্ত করুন",
+  "Bangla translation": "বাংলা অনুবাদ",
+  "Show the translation for this āyah": "এই আয়াতের অনুবাদ দেখান",
+  "Hide the translation for this āyah": "এই আয়াতের অনুবাদ লুকান",
   "Expand āyah text": "আয়াতের লেখা বড় করুন",
   "Show ayah by ayah": "আয়াত অনুযায়ী দেখান", // ?
   "Notes always stays open": "নোট সবসময় খোলা থাকে",
