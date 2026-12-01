@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.36 on `main`** (1 Dec 2026 Sydney, shown as "v15.36 - 01.Dec.2026"). **Quran Study: bar order, translation tiles and the Waqiah label.** #1837 (the Owner's 1 Dec answers, built by the QR Lead 47L): the wheel bar reads Read | Choose a Unit | Take an Approach; translation tiles (English, Bangla) sit in the bar's ⋮ (global, every āyah) and in an āyah's own ⋮ and a tiny switch beside its number (that āyah only, held for the visit and cleared by a global change); the Waqiah recording is labelled "ZikrullahTV Studio (Sūrah al-Wāqiʿah only)". Checks: see the CHANGELOG entry.
+**Current milestone: v15.37 on `main`** (1 Dec 2026 Sydney, shown as "v15.37 - 01.Dec.2026"). **The back button is the arrow alone at every width, and the invite page has a clean title.** #1838 (the Owner's 1 Dec asks, relayed by the QR Lead 47L): the shared "← Back" chip shows only the arrow on phone, tablet and computer (the words stay as its screen-reader name and tooltip); the invite page title is "MMSA — Accept invite" (QuranRevival's copy "QuranRevival — Accept invite"), without the internal "(F-014)". Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
