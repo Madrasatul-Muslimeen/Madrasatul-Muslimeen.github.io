@@ -24365,3 +24365,10 @@ Built by the QR Lead 47L on the Owner's choice A (1 Dec 2026) for the 30 Nov Ima
 
 - **What changed:** `quran-word-card.js` and a little CSS in `quranrevival.html`. Under the Forms card, a closed native `<details>` "All 10 form patterns" (Bangla: ১০টি রূপের সব ছাঁচ) lists patterns I–X from the existing `FORM_NAMES`; this root's forms are lit, the rest greyed and labelled "not found in the Qur'an" (কুরআনে পাওয়া যায়নি). The toggle is 44 px; no fetch.
 - **Checks (Architect 118L, on 63551a5 merged with main):** `word-card-all-forms-browser` 125/0 at 320/360/390/768/1280, English and Bangla; the six mutations `closed`, `alllit`, `nonenone`, `fewrows`, `smalltap`, `nobn` each fail by name; `word-card-j101-top-browser` 194/6 with the SAME six failures on clean main (not this change); `quran-word-card-lemma-occurrences` 50/0; CI green. **keep1116:** display only, nothing stored changes.
+
+## v15.36 — 1 Dec 2026 (Sydney) — Quran Study: bar order, translation tiles, Waqiah label (#1837)
+
+Built by the QR Lead 47L from the Owner's 1 Dec 2026 answers; reviewed, merged and released by the Architect 118L.
+
+- **What changed:** (1) the wheel bar order is Read | Choose a Unit | Take an Approach. (2) English and Bangla translation tiles: the bar's ⋮ is global (every āyah, the Study-options tick follows); an āyah's own ⋮ and a tiny 40px switch beside its number change that āyah only, held for the visit and cleared by a global change; `ayah-note-renderer.js` gains an opt-in `trTools` tile row and `onToggleTranslation` callback (the Notes page menu is unchanged). (3) The Waqiah recording is labelled "ZikrullahTV Studio (Sūrah al-Wāqiʿah only)" in English and Bangla. QR's counted edit 7q was re-anchored with its reason in `apps/qr/edits.json`.
+- **Checks (Architect 118L, on 49aa486):** new `ayah-translation-toggles-browser` 54/0 with six mutations (`noover`, `barlocal`, `leaky`, `noclear`, `smalltap`, `noswitch`) each failing by name; `wheel-bar-browser` 152/0; `apps-build-check` 59/0; QR builds; CI green. **keep1116:** display state only, held for the visit, nothing stored changes.

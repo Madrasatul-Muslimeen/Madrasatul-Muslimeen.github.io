@@ -667,7 +667,7 @@ export const BN = {
   "Ibraheem Walk (English)": "Ibraheem Walk (ইংরেজি)",
   "Kevan Brighting (English, whole surah only)": "Kevan Brighting (ইংরেজি, শুধু সম্পূর্ণ সূরা)",
   "Shareef Bayezid Mahmud (Bangla)": "শরীফ বায়েজিদ মাহমুদ (বাংলা)",
-  "Owner's recording (Sūrah al-Wāqiʿah only)": "মালিকের রেকর্ডিং (শুধু সূরা আল-ওয়াক্বিআহ)", // ? MSA · QR J121
+  "ZikrullahTV Studio (Sūrah al-Wāqiʿah only)": "ZikrullahTV Studio (শুধু সূরা আল-ওয়াক্বিআহ)", // ? MSA · QR J121
 
   // --- The wheel's own one-time intro button + settled caption -----------
   "Study Quran": "কুরআন অধ্যয়ন করুন", // ?
@@ -771,6 +771,9 @@ export const BN = {
   "Bookmark, play & language options": "বুকমার্ক, চালান ও ভাষা অপশন",
   "Bookmark, copy & share": "বুকমার্ক, কপি ও শেয়ার",
   "Collapse āyah text": "আয়াতের লেখা সংক্ষিপ্ত করুন",
+  "Bangla translation": "বাংলা অনুবাদ",
+  "Show the translation for this āyah": "এই আয়াতের অনুবাদ দেখান",
+  "Hide the translation for this āyah": "এই আয়াতের অনুবাদ লুকান",
   "Expand āyah text": "আয়াতের লেখা বড় করুন",
   "Show ayah by ayah": "আয়াত অনুযায়ী দেখান", // ?
   "Notes always stays open": "নোট সবসময় খোলা থাকে",
