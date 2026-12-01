@@ -2724,6 +2724,8 @@
   }
   /* The Owner, 15 Nov 2026 (a phone photo of the Mushaf bar, the surah name circled): in the Mushaf view the surah name that does not fit gives way to
      🏠 Home and 📍 Location, side by side at the bar's left; the page's own reference stays on the ⋮ / unit card. From 600px the name stays. */
+  .read-bar-home { min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
+  .read-bar-home[hidden] { display: none; }
   .read-home-btn { display: none; min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
   #readBar:has(#mushafPageRef:not([hidden])) .read-home-btn { display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 599.98px) {
@@ -3345,6 +3347,10 @@
   .ayah-num-row { display: flex; justify-content: flex-end; margin: 0.5rem 0 0.1rem; }
   .ayah-num-row > .ayah-stripe { margin-left: 0; margin-right: 0.15rem; align-items: center; }
   /* The tiny translation switch beside an āyah's number (the Owner, 1 Dec 2026): a small switch to look at, a 40px tap target to press (the padding is the hit area). */
+  /* The Owner, 2 Dec 2026: the number sits beside the ⋮ and the other buttons (status stripe, translation switch) stand to its left. */
+  .meaning-ayah-head > .ayah-tr-switch { margin-left: auto; }
+  .meaning-ayah-head > .ayah-stripe + .ayah-tr-switch { margin-left: 0.1rem; }
+  .meaning-ayah-head > .ayah-tr-switch + .ayah-num-badge { margin-left: 0; }
   .ayah-tr-switch { flex: 0 0 auto; position: relative; align-self: center; width: 40px; height: 40px; margin: 0 0.1rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
   .ayah-tr-switch > span { position: absolute; left: 50%; top: 50%; width: 26px; height: 14px; margin: -7px 0 0 -13px; border-radius: 7px; background: #b9c0bd; transition: background 0.15s; }
   .ayah-tr-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: left 0.15s; }
@@ -5166,6 +5172,20 @@
   .ayah-sheet .gac-record-title + .approach-stage-row { margin-top: 0.1rem; }
   .ayah-sheet .claim-for-line + .approach-stage-row { margin-top: 0.1rem; } /* the same when 👥 shares the title's line */
   .ayah-sheet-ref { font-size: 0.9rem; color: var(--card-heading); font-weight: 600; }
+  /* The Owner, 2 Dec 2026: 🏠 Home beside × on the card's top bar; the Word by Word section's on/off switch (an 40px press area, a small switch drawn). */
+  .ayah-sheet-homebtn { background: none; border: none; color: var(--card-text-muted); font-size: 1.25rem; line-height: 1; min-width: 40px; min-height: 40px; padding: 0.2rem 0.4rem; cursor: pointer; }
+  .ayah-sheet-header .ayah-sheet-homebtn { flex: 0 0 auto; order: 2; }
+  .ayah-sheet-header.ayah-head-stack .ayah-sheet-homebtn { order: 3; margin-inline-start: 0; }
+  /* with 🏠 added, ← 🏠 × need 140px: on a narrow phone the reference gives way (it wraps onto two lines) so × stays on line one */
+  @media (max-width: 380px) { .ayah-sheet-header .ayah-sheet-ref { flex-basis: 6rem; } }
+  .ayah-wbw-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .ayah-wbw-head .ayah-status-heading { margin: 0; }
+  .ayah-wbw-switch { flex: 0 0 auto; position: relative; width: 48px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .ayah-wbw-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #6b7a73; transition: background 0.15s; }
+  .ayah-wbw-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+  .ayah-wbw-switch.is-on > span { background: #1F7A4D; }
+  .ayah-wbw-switch.is-on > span::after { left: 18px; }
+  .ayah-wbw-switch:focus-visible { outline: 2px solid #B8862F; outline-offset: -4px; border-radius: 8px; }
   .ayah-sheet-close { background: none; border: none; color: var(--card-text-muted); font-size: 1.5rem; line-height: 1; min-width: 40px; min-height: 40px; padding: 0.2rem 0.5rem; cursor: pointer; }
   /* PCF MSA J72: the card's ← Back, first in its header (the same as × : back to where the card was opened) */
   /* QR Lead audit 9: a fixed 40x40 box let its arrow (1.2rem) slip out at its bottom-right at 150-200%, leaving an empty oval.
@@ -7101,6 +7121,8 @@
           <span id="readBackSlot" class="read-back-slot" data-back-dock></span>
           <div id="readBarEnd" class="read-bar-end">
             <!-- The Owner, 15 Nov 2026 ("move Read on beside the other buttons on the right"): the Read on switch is the first of the right-hand group. -->
+            <!-- The Owner, 2 Dec 2026 (the empty space beside the way-back chip, circled): 🏠 Home on the Reading View's bar, first of the right-hand group. -->
+            <button type="button" class="secondary qr-ico read-bar-home" id="readBarHomeBtn" aria-label="Home" title="Home" hidden>🏠</button>
             <label id="readOnSwitch" class="read-on-switch"><input type="checkbox" id="readOnCheck"><span data-read-on-word>Read on</span></label>
             <!-- The Owner, 11 Nov 2026 (the empty gap beside Read on, circled on a phone): a quick 🔍 Search on the Read bar. The same search as the
                  banner's 🔍 (openHeadSearch(): Study options with the cursor in the search box, which takes "2:255" or a word). Hidden in the
@@ -14781,6 +14803,7 @@
 
     document.getElementById("readContentsBtn")?.addEventListener("click", openReadContents);
     document.getElementById("readListBtn")?.addEventListener("click", openReadContents);
+    document.getElementById("readBarHomeBtn")?.addEventListener("click", () => openApproachWheel()); // the Owner, 2 Dec 2026: Home from the Reading View
     document.getElementById("readHomeBtn")?.addEventListener("click", () => openApproachWheel()); // the Owner, 15 Nov 2026: Home from the Mushaf view
     // MSA · QR J123: the Surah list's "Last read" button lists the last 5 reads to choose from.
     const readContentsRecentEl = document.getElementById("readContentsRecent"), readContentsLastBtn = document.getElementById("readContentsLastBtn");
@@ -22459,6 +22482,7 @@
         ? `<span class="rmw-line">${escapeHtml(parts.join(" "))}</span> <span class="rmw-line">${escapeHtml(tail)}</span>` : escapeHtml(word);
       readMeaningBtn.dataset.readNext = view === "mushaf" ? (printedNow() ? "plain" : "printed") : "mushaf";
       paintReadOnSwitch();
+      { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
       readMeaningBtn.setAttribute("aria-label", tip);
       readMeaningBtn.title = tip;
       const mushafBtn = document.getElementById("readMushafBtn");
@@ -22523,7 +22547,7 @@
     function meaningQuickMenuHtml(surahNum, ayahNum) {
       const unitKey = buildUnitKey.ayah(surahNum, ayahNum);
       const isBookmarked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: unitKey });
-      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum) });
+      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum), wbwTile: { on: !!readMeaningLayers.wbw }, ayahCardTile: true });
     }
 
     async function meaningPageHtml(pageNum) {
@@ -22543,7 +22567,7 @@
             tajweedOn: tajweedToggle.checked, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], wordCardInteractive: true, surahNumber: g.surah,
           }));
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
-            <div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${lifted.badge}${trSwitchHtml(g.surah, a.ayah)}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
+            <div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
             ${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}${lifted.parts}</article>`;
         }
       }
@@ -22990,10 +23014,10 @@
             wordCardInteractive: true,
             surahNumber: currentSurahNum,
           }));
-          return `<div class="page-flow-ayah" data-ayah="${ayah.ayah}">${beforeHtml}<div class="ayah-quick-header">${ayahStripeHtml(currentSurahNum, ayah.ayah)}${liftedFlow.badge}${trSwitchHtml(currentSurahNum, ayah.ayah)}${renderQuickMenu(unitKey, {
+          return `<div class="page-flow-ayah" data-ayah="${ayah.ayah}">${beforeHtml}<div class="ayah-quick-header">${ayahStripeHtml(currentSurahNum, ayah.ayah)}${trSwitchHtml(currentSurahNum, ayah.ayah)}${liftedFlow.badge}${renderQuickMenu(unitKey, {
             hasNote: ayahHasAnyNote(unitKey), isBookmarked,
             sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
-            showTextTools: true, trTools: ayahTrState(currentSurahNum, ayah.ayah),
+            showTextTools: true, trTools: ayahTrState(currentSurahNum, ayah.ayah), ayahCardTile: true,
             isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
           })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangsFor(currentSurahNum, ayah.ayah), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
         })
@@ -23830,6 +23854,8 @@
         },
         onTextMenuOpen: (unitKey) => { ensurePanePlainNotes(unitKey); },
         // The Owner, 1 Dec 2026: the bar's ⋮ is GLOBAL (flips the Study-options English / Bangla tick, so every āyah follows); an āyah's own ⋮ changes THAT ĀYAH ONLY.
+        // The Owner, 2 Dec 2026 ("Ayah Card button also missing in the Ayah menu"): the āyah's own card, from its ⋮.
+        onAyahCard: (unitKey) => { const { surah, ayah, half } = parseAyahUnitKey(unitKey); openAyahActionSheet(`${surah}:${ayah}`, half); },
         onToggleTranslation: (lang, unitKey, wrap) => {
           if (wrap.closest("#readQuickMenuSlot")) {
             // the Reading View's own English / Bangla layers (the same switch as "Show ▾"), else the Study-options ticks
@@ -25562,6 +25588,7 @@
         onStageChoice: (unitKey, approachId, statusId) => takeApproachForAyah(unitKey, approachId, statusId),
         onPoster: (unitKey) => openAyahPoster(unitKey, hasPosterNoteAtRenderTime),
         onSeeOnWheel: () => focusWheelOnAyah(ayahNum),
+        onHome: () => openApproachWheel(), // the Owner, 2 Dec 2026: 🏠 beside × on the card
         // The Owner, 13 Nov 2026: a word tapped here opened the Word Card with no way back. On a phone the Word Card covers the
         // page where the "Back to Āyah card" pill docks, so the way back is carried INSIDE the card (inWordCard).
         onWordTap: (occurrenceId) => { rememberAyahCardReturn(sheetKeyAtRender, { inWordCard: true }); openWordCardForOccurrenceId(occurrenceId); },
@@ -28266,7 +28293,7 @@
           // the screen with them (round 19's own rule) -- this branch never
           // runs with Mushaf on (it forces the flow renderer), so there is
           // nothing to gate here beyond saying why.
-          showTextTools: true, trTools: { en: trEnToggle.checked, bn: trBnToggle.checked },
+          showTextTools: true, trTools: { en: trEnToggle.checked, bn: trBnToggle.checked }, ayahCardTile: true,
           isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
         });
         attachAyahQuickMenus(readQuickMenuSlot);
