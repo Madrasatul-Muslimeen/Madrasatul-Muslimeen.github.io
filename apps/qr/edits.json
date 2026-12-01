@@ -202,9 +202,9 @@
  {
   "id": "app/quranrevival.html#7q",
   "file": "app/quranrevival.html",
-  "why": "(7) ⏮ from the Bismillah goes back to Aʿūdhu billāh; the band is drawn single (QR J09); re-anchored 30 Nov 2026 for the opening blocks' `view` argument.",
-  "from": "        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\";\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {",
-  "to": "        // QR J09: from the Bismillah, ⏮ goes back to Aʿūdhu billāh.\n        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\" && !(currentSurahNum === 1 && fatihaCountApplies(1, fatihaOn()));\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }, { single: true }) + layoutAParts(ayah, panels, {",
+  "why": "(7) ⏮ from the Bismillah goes back to Aʿūdhu billāh; the band is drawn single (QR J09); re-anchored 30 Nov 2026 for the opening blocks' `view` argument, and 1 Dec 2026 for the one-āyah translation choice (translationLangsFor).",
+  "from": "        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\";\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangsFor(currentSurahNum, currentAyahNum), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {",
+  "to": "        // QR J09: from the Bismillah, ⏮ goes back to Aʿūdhu billāh.\n        prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== \"b\" && !(currentSurahNum === 1 && fatihaCountApplies(1, fatihaOn()));\n        nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== \"a\";\n        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangsFor(currentSurahNum, currentAyahNum), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }, { single: true }) + layoutAParts(ayah, panels, {",
   "exact": 1
  },
  {

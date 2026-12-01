@@ -3344,6 +3344,13 @@
      the whole 40px inside. The row is 3.2px lower; nothing else moves. */
   .ayah-num-row { display: flex; justify-content: flex-end; margin: 0.5rem 0 0.1rem; }
   .ayah-num-row > .ayah-stripe { margin-left: 0; margin-right: 0.15rem; align-items: center; }
+  /* The tiny translation switch beside an āyah's number (the Owner, 1 Dec 2026): a small switch to look at, a 40px tap target to press (the padding is the hit area). */
+  .ayah-tr-switch { flex: 0 0 auto; position: relative; align-self: center; width: 40px; height: 40px; margin: 0 0.1rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .ayah-tr-switch > span { position: absolute; left: 50%; top: 50%; width: 26px; height: 14px; margin: -7px 0 0 -13px; border-radius: 7px; background: #b9c0bd; transition: background 0.15s; }
+  .ayah-tr-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+  .ayah-tr-switch.is-on > span { background: #1F7A4D; }
+  .ayah-tr-switch.is-on > span::after { left: 14px; }
+  .ayah-tr-switch:focus-visible { outline: 2px solid #1F3A6E; outline-offset: -4px; border-radius: 8px; }
   .read-loading { margin: 1rem 0; text-align: center; color: #555; font-weight: 600; } /* QR Lead: "Loading…" while a surah comes (loadSurah) */
   .ayah-num-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 0.4rem; border-radius: 999px; background: #f0ead9; color: #8a6d1f; font-size: 0.78rem; font-weight: 700; border: 1px solid #d8c68a; }
   /* Issue #295 -- the badge is a real <button> (the Ayah Card's third entry
@@ -6575,8 +6582,8 @@
           <div class="wheel-bar-groups">
             <div class="wheel-bar-group wheel-bar-g1">
               <button type="button" id="wbRead" class="wheel-bar-btn" data-wb="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wheel-bar-word">Read</span></button>
-              <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word">Take an Approach</span></button>
               <button type="button" id="wbUnit" class="wheel-bar-btn" data-wb="unit" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelUnit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="currentColor"/></svg><span class="wheel-bar-word">Choose a Unit</span></button>
+              <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word">Take an Approach</span></button>
             </div>
             <div class="wheel-bar-group wheel-bar-g2">
               <button type="button" id="wbStatus" class="wheel-bar-btn" data-wb="status" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="wheel-bar-word">Know Your Status</span></button>
@@ -19049,6 +19056,38 @@
     function translationLangs() {
       return getQuranTranslationLangs();
     }
+    /** The Owner, 1 Dec 2026 ("Translation: Bar menu: global. Ayah menu: Ayah only. Toggle: Ayah only."): the bar's ⋮ and the Study-options ticks are
+        GLOBAL (every āyah); an āyah's own ⋮ tiles and the tiny switch beside its number change THAT ĀYAH ONLY. A one-āyah choice is held for this
+        visit only (not saved), and a global change clears them, so "global" always means every āyah. */
+    const ayahTrOverride = new Map(); // "surah:ayah" -> { en, bn }
+    /** What "every āyah" shows now: the Reading View (Read on) keeps its own English / Bangla layers; the other views, the Study-options ticks. */
+    function trGlobal() {
+      if (readViewNow() === "meaning") return { en: !!readMeaningLayers.en, bn: !!readMeaningLayers.bn };
+      const g = getQuranTranslationLangs();
+      return { en: g.includes("en"), bn: g.includes("bn") };
+    }
+    function ayahTrState(surah, ayah) { return ayahTrOverride.get(`${surah}:${ayah}`) ?? trGlobal(); }
+    /** A one-āyah choice redraws the view; the Reading View keeps the reader's place. */
+    function redrawForTranslation() { if (readViewNow() === "meaning") meaningFocusKey = meaningTopKey(); renderStudyScreen(); }
+    function translationLangsFor(surah, ayah) {
+      if (!ayahTrOverride.has(`${surah}:${ayah}`)) return translationLangs();
+      const o = ayahTrOverride.get(`${surah}:${ayah}`);
+      return [o.en ? "en" : null, o.bn ? "bn" : null].filter(Boolean);
+    }
+    function trSwitchHtml(surah, ayah) {
+      const s = ayahTrState(surah, ayah), on = s.en || s.bn;
+      const label = t(on ? "Hide the translation for this āyah" : "Show the translation for this āyah");
+      return `<button type="button" class="ayah-tr-switch${on ? " is-on" : ""}" data-tr-switch="${surah}:${ayah}" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><span aria-hidden="true"></span></button>`;
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest?.("[data-tr-switch]");
+      if (!b) return;
+      const [surah, ayah] = b.dataset.trSwitch.split(":").map(Number);
+      const cur = ayahTrState(surah, ayah), on = cur.en || cur.bn, g = trGlobal();
+      // off -> on shows what the reader's global choice shows, else English; on -> off hides both, for this āyah only
+      ayahTrOverride.set(`${surah}:${ayah}`, on ? { en: false, bn: false } : { en: g.en || !g.bn, bn: g.bn });
+      redrawForTranslation();
+    });
     /** Fix round -- Bismillah before ayah 1 of every surah except Surah 9
         (At-Tawbah traditionally carries none) and Surah 1 itself (whose own
         ayah 1 IS the Bismillah verse -- showing this heading there too was
@@ -22484,7 +22523,7 @@
     function meaningQuickMenuHtml(surahNum, ayahNum) {
       const unitKey = buildUnitKey.ayah(surahNum, ayahNum);
       const isBookmarked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: unitKey });
-      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt() });
+      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum) });
     }
 
     async function meaningPageHtml(pageNum) {
@@ -22499,12 +22538,13 @@
           if (a.ayah < g.firstAyah || a.ayah > g.lastAyah) continue;
           const key = `${g.surah}:${a.ayah}`;
           const out = meaningInUnit && !meaningInUnit.has(key);
+          const aLangs = ayahTrOverride.has(key) ? translationLangsFor(g.surah, a.ayah) : langs; // a one-āyah choice (the Owner, 1 Dec 2026)
           const lifted = liftAyahBadge(layoutAParts(a, panels, {
-            tajweedOn: tajweedToggle.checked, langs, wbwLangs: langs.length ? langs : ["en"], wordCardInteractive: true, surahNumber: g.surah,
+            tajweedOn: tajweedToggle.checked, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], wordCardInteractive: true, surahNumber: g.surah,
           }));
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
-            <div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
-            ${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}${lifted.parts}</article>`;
+            <div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${lifted.badge}${trSwitchHtml(g.surah, a.ayah)}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
+            ${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}${lifted.parts}</article>`;
         }
       }
       return html;
@@ -22689,6 +22729,7 @@
         meaningLayerRefocus = box.dataset.meaningLayer; // the re-render below rebuilds the switches: keep the reader's place on them
         const keep = meaningTopKey();
         readMeaningLayers = { ...readMeaningLayers, [box.dataset.meaningLayer]: box.checked };
+        if (box.dataset.meaningLayer !== "wbw") ayahTrOverride.clear(); // a global translation change means every āyah (the Owner, 1 Dec 2026)
         try { localStorage.setItem(READ_MEANING_LAYERS_KEY, JSON.stringify(readMeaningLayers)); } catch { /* per device only */ }
         meaningFocusKey = keep;
         renderStudyScreen();
@@ -22944,17 +22985,17 @@
           const afterHtml = unitMarkerRowHtml(markers.after.map(unitFlowMarkerHtml).join("")) + endOfUnitHtml;
           const liftedFlow = liftAyahBadge(layoutAParts(ayah, panels, {
             tajweedOn: tajweedToggle.checked,
-            langs: translationLangs(),
+            langs: translationLangsFor(currentSurahNum, ayah.ayah),
             wbwLangs: wbwLangs(),
             wordCardInteractive: true,
             surahNumber: currentSurahNum,
           }));
-          return `<div class="page-flow-ayah" data-ayah="${ayah.ayah}">${beforeHtml}<div class="ayah-quick-header">${ayahStripeHtml(currentSurahNum, ayah.ayah)}${liftedFlow.badge}${renderQuickMenu(unitKey, {
+          return `<div class="page-flow-ayah" data-ayah="${ayah.ayah}">${beforeHtml}<div class="ayah-quick-header">${ayahStripeHtml(currentSurahNum, ayah.ayah)}${liftedFlow.badge}${trSwitchHtml(currentSurahNum, ayah.ayah)}${renderQuickMenu(unitKey, {
             hasNote: ayahHasAnyNote(unitKey), isBookmarked,
             sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
-            showTextTools: true,
+            showTextTools: true, trTools: ayahTrState(currentSurahNum, ayah.ayah),
             isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
-          })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
+          })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangsFor(currentSurahNum, ayah.ayah), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
         })
         .join("");
       attachAyahQuickMenus(pageViewContainer);
@@ -23788,6 +23829,22 @@
           return buildAyahText(unitKey, langs, surah === currentSurahNum ? null : await getSurah(surah));
         },
         onTextMenuOpen: (unitKey) => { ensurePanePlainNotes(unitKey); },
+        // The Owner, 1 Dec 2026: the bar's ⋮ is GLOBAL (flips the Study-options English / Bangla tick, so every āyah follows); an āyah's own ⋮ changes THAT ĀYAH ONLY.
+        onToggleTranslation: (lang, unitKey, wrap) => {
+          if (wrap.closest("#readQuickMenuSlot")) {
+            // the Reading View's own English / Bangla layers (the same switch as "Show ▾"), else the Study-options ticks
+            const box = readViewNow() === "meaning" ? document.querySelector(`#readMeaningLayersSlot [data-meaning-layer="${lang === "bn" ? "bn" : "en"}"]`) : (lang === "bn" ? trBnToggle : trEnToggle);
+            if (!box) return;
+            box.checked = !box.checked;
+            box.dispatchEvent(new Event("change"));
+            return;
+          }
+          const { surah, ayah } = parseAyahUnitKey(unitKey);
+          const next = { ...ayahTrState(surah, ayah) };
+          next[lang === "bn" ? "bn" : "en"] = !next[lang === "bn" ? "bn" : "en"];
+          ayahTrOverride.set(`${surah}:${ayah}`, next);
+          redrawForTranslation();
+        },
         onPlay: openAyahPlayDialog, // the Owner, 17 Nov 2026: ▶ Play opens the play-options card (same choices as Study options > Listening)
         onOpenNote: (unitKey) => openLatestNoteFromMenu(unitKey), // J114: the latest Note in the Journey tray (it was the Notes pane, decision 95)
         onUnitBookmark: () => { readBookmarkBtn.click(); },
@@ -28112,7 +28169,7 @@
             // The Owner, 11 Nov 2026 ("This is global dot card. Add WbW, Root, Derivatives choices here"): the same three choices the one-āyah
             // menu has. In Read on, Word by Word is the flow's own layer (the same state as the Show ▾ switch); Root and Derivatives are the
             // shared reading ticks, which the flow now draws too (meaningPageHtml).
-            showTextTools: true, isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked });
+            showTextTools: true, trTools: trGlobal(), isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked });
           attachAyahQuickMenus(readQuickMenuSlot);
           reopenStudySheet();
         }
@@ -28153,15 +28210,15 @@
         syncAyahSelect();
         prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== "b";
         nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== "a";
-        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangs(), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {
+        ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangsFor(currentSurahNum, currentAyahNum), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {
           tajweedOn: tajweedToggle.checked,
-          langs: translationLangs(),
+          langs: translationLangsFor(currentSurahNum, currentAyahNum),
           wbwLangs: wbwLangs(),
           wordCardInteractive: true,
           surahNumber: currentSurahNum,
         }, currentHalf());
         // The Owner, 15 Nov 2026: the status stripe (Approaches, Notes, Words marked, QCR, Asma) sits beside the āyah number here too.
-        ayahPanels.querySelector(".ayah-num-row")?.insertAdjacentHTML("afterbegin", ayahStripeHtml(currentSurahNum, currentAyahNum));
+        ayahPanels.querySelector(".ayah-num-row")?.insertAdjacentHTML("afterbegin", ayahStripeHtml(currentSurahNum, currentAyahNum) + trSwitchHtml(currentSurahNum, currentAyahNum));
         scheduleStripeData();
         // Text-tools round -- what the ⋮ menu's Collapse item folds away.
         // #ayahPanels itself survives every re-render (only its innerHTML is
@@ -28209,7 +28266,7 @@
           // the screen with them (round 19's own rule) -- this branch never
           // runs with Mushaf on (it forces the flow renderer), so there is
           // nothing to gate here beyond saying why.
-          showTextTools: true,
+          showTextTools: true, trTools: { en: trEnToggle.checked, bn: trBnToggle.checked },
           isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
         });
         attachAyahQuickMenus(readQuickMenuSlot);
@@ -29368,6 +29425,7 @@
       if (trEnToggle.checked) langs.push("en");
       if (trBnToggle.checked) langs.push("bn");
       setQuranTranslationLangs(langs); // [] is legal: Arabic on its own
+      ayahTrOverride.clear(); // a global change means every āyah (the Owner, 1 Dec 2026)
       renderStudyScreen();
     }
     // J58 -- the transliteration script: shows what is in force (the stored choice, else the app-language default),

@@ -1,9 +1,10 @@
 // The Owner, 14 Nov 2026 (v15.00 layout): ONE bar above the wheel, below the "40 Ways" heading, in two groups.
-//   gold: Read (straight to the Mushaf) | Take an Approach | Choose a Unit      navy: Know Your Status | (i) Legend
+//   gold: Read (straight to the Mushaf) | Choose a Unit | Take an Approach      navy: Know Your Status | (i) Legend
 // "Choose a Unit" is a button of the bar ONLY (it is no longer inside Take an Approach); the old bottom buttons and the Wheel / Legend /
 // Unit drawers are gone from sight. This suite proves the order, the place, the size (>= 40px, one row, nothing cut), the colour groups,
 // that each button does its own job, that the three panels hold the ORIGINAL controls (moved, working), and that nothing is offered twice.
 //   --mutate=twice   the old bottom row (with a second "Choose a Unit") is shown again -> "offered once" fails by name
+//   UPDATED IN PLACE 1 Dec 2026 (47L): the Owner, "Yes, unit comes first, left, approach on right": the order is now Read | Choose a Unit | Take an Approach; this check pins it (swapping them back fails "five buttons in order").
 //   --mutate=readlist  Read goes straight to the Mushaf instead of opening the Surah list -> "Read opens the Surah list" fails by name
 //   UPDATED IN PLACE 15 Nov 2026 (47L): the Owner reversed v15.00's "Read goes straight to the Mushaf": Read now opens the Surah list (← Back returns to the landing page; a surah chosen there opens the Mushaf). The check and its mutation were turned round, not deleted.
 // Run from the repository root with serve.js up:  node tools/i18n-verify/wheel-bar-browser.mjs [--lang=en|bn] [--mutate=twice|readlist]
@@ -45,8 +46,8 @@ for (const lang of arg("lang") ? [arg("lang")] : ["en", "bn"]) for (const [w, h]
   check(`${tag} the bar exists`, !!geo);
   if (!geo) { await ctx.close(); continue; }
   const ids = geo.btns.map((b) => b.id).join(",");
-  check(`${tag} five buttons in order: Read, Take an Approach, Choose a Unit | Know Your Status, Legend`, ids === "wbRead,wbApproach,wbUnit,wbStatus,wbLegend", ids);
-  if (lang === "en") check(`${tag} the words read Read | Take an Approach | Choose a Unit | Know Your Status | (icon only)`, geo.btns.slice(0, 4).map((b) => b.text).join("|") === "Read|Take an Approach|Choose a Unit|Know Your Status" && geo.legendTxt === "" && geo.legendLabel === "Legend", JSON.stringify([geo.btns.map((b) => b.text), geo.legendTxt, geo.legendLabel]));
+  check(`${tag} five buttons in order: Read, Choose a Unit, Take an Approach | Know Your Status, Legend`, ids === "wbRead,wbUnit,wbApproach,wbStatus,wbLegend", ids);
+  if (lang === "en") check(`${tag} the words read Read | Choose a Unit | Take an Approach | Know Your Status | (icon only)`, geo.btns.slice(0, 4).map((b) => b.text).join("|") === "Read|Choose a Unit|Take an Approach|Know Your Status" && geo.legendTxt === "" && geo.legendLabel === "Legend", JSON.stringify([geo.btns.map((b) => b.text), geo.legendTxt, geo.legendLabel]));
   else check(`${tag} the words are in Bangla and the Legend is icon only`, geo.btns.slice(0, 4).every((b) => /[ঀ-৿]/.test(b.text)) && geo.legendTxt === "", JSON.stringify(geo.btns.map((b) => b.text)));
   check(`${tag} the bar sits below the heading and above the wheel`, geo.headB <= geo.bar.t + 1 && geo.bar.b <= geo.wheelT + 1, JSON.stringify([geo.headB, geo.bar.t, geo.bar.b, geo.wheelT]));
   check(`${tag} every button is at least 40px tall, whole, inside the screen, all five on ONE row`, geo.btns.every((b) => b.h >= 40 && !b.cut && b.l >= -0.5 && b.r <= w + 0.5) && Math.max(...geo.btns.map((b) => b.t)) - Math.min(...geo.btns.map((b) => b.t)) <= 6 && geo.sw <= w + 1, JSON.stringify(geo.btns.map((b) => [b.id, Math.round(b.w), Math.round(b.h), b.cut])));
