@@ -24454,3 +24454,10 @@ Built by the QR Lead 47L; reviewed, merged and released by the Architect 118L.
 
 - **What changed:** `app/js/i18n/bn.js` only: Bangla for "Previous unit", "Next unit", "Play earlier", "Play later", "Place {n} in the order of play", the order-of-play hint, "Download audio file", "Taking an Approach on: {unit}" and "Change unit". Draft translations, to be checked by the Owner. One word choice to note: the Approach-on-unit note says অ্যাপ্রোচ where a comment in bn.js calls পদ্ধতি the app's own word for an Approach (both are already used).
 - **Checks (Architect 118L, on 1853396):** bn.js parses; 0 duplicate keys; apps-build-check 59/0.
+
+## v15.49 — 3 Dec 2026 (Sydney) — The Owner's 3 Dec asks: Approach note, Forms pop-up, Bangla repair, bookmark chip (#1866)
+
+Built by QR Lead 47L from the Owner's 3 Dec 2026 asks; reviewed, merged and released by the Architect 118L.
+
+- **What changed:** (1) `APPROACH_NOTE_TIMES` 3 → 7, and "Taking an Approach on: {unit}" in Bangla now says পদ্ধতি (named in `INTENDED_CHANGES` in `bn-duplicate-keys.mjs`). (2) The Forms pop-up box fits a phone and its ✕ stays at the right. (3) New `app/js/bn-text-repair.js`, applied where a sūrah loads: decodes numeric character references whose "&" was lost, in 44 āyāt. (4) A 🔖 chip on the Ayah stripe where a saved bookmark starts (āyah, sūrah, range, page, rukūʿ, juz, hizb); no new read, and the four boundary tables load lazily only when a page/rukūʿ/juz/hizb bookmark exists. Also adds the QR Lead's handover note.
+- **Checks (Architect 118L, on ab813b2):** `bn-text-repair` 10/0 (nodecode and anychar fail by name); `ayah-stripe-bookmark-browser` 38/0 (nopage, noayah, everyayah, removed each fail by name); `approach-on-current-unit` 10/0; `word-card-all-forms` 135/0; `apps-build-check` 59/0. Run over all 114 sūrah files, the repair changes exactly 44 āyāt and removes only stray non-Bangla symbols. **GitHub started no workflow runs on this head**, so it was merged on these local results; the release PR's CI covers the merged tree.

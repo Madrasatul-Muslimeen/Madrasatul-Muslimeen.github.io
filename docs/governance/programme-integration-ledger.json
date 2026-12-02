@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.48",
+    "version": "15.49",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7781,8 +7781,20 @@
     {
       "version": "15.48",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.",
+      "integration": {
+        "authorizedOn": "2026-12-02",
+        "integratedOn": "2026-12-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.49",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study, the Owner's 3 Dec asks: the Approach-on-the-unit note shows 7 times (its Bangla uses the app's word, পদ্ধতি); the Forms pop-up fits a phone; broken character references are decoded in 44 Bangla āyāt (the source text is also missing letters in a few words, put to the Owner); a bookmark chip shows on the Ayah stripe where a bookmark starts.",
       "integration": {
         "authorizedOn": "2026-12-02",
         "integratedOn": "2026-12-02",
@@ -7791,8 +7803,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.49",
+  "nextUnallocated": "15.50",
   "nextUnallocatedNote": [
+    "v15.49 was allocated to Owner 3 Dec asks, 2026-12-02.",
     "v15.48 was allocated to Bangla for Quran Study labels, 2026-12-02.",
     "v15.47 was allocated to Waqiah opening and Arabic first, 2026-12-02.",
     "v15.46 was allocated to Approach on current unit, 2026-12-02.",
