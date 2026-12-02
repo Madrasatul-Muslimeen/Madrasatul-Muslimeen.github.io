@@ -12915,6 +12915,9 @@
     const pendingLastPlaces = {};
     let lastPlaceTimer = null;
     function noteLastPlace(kind, ayah = currentAyahNum) {
+      // The Owner, 2 Dec 2026 ("Restore: simply restore the place it was"): where the reader is, kept for THIS tab only, so a refresh of the page can return to it.
+      // Never read by anything but restoreReadPlaceAfterReload(); no network, nothing saved for another device or person.
+      if (kind === "read" && currentSurahData && lastSessionReady) { try { sessionStorage.setItem("qr-reload-place", JSON.stringify({ surah: currentSurahNum, ayah })); } catch { /* private window: nothing kept */ } }
       if (!selectedPersonId || !activeTenantId || !currentSurahData || !lastSessionReady) return;
       const prev = bookmarksDoc.lastPlaces?.[kind];
       const meta = surahIndex.find((x) => x.surahNumber === currentSurahNum);
@@ -12939,7 +12942,11 @@
         catch (err) { console.error("[last place]", err); pendingLastPlaces[kind] ??= place; } // kept for the next flush; not worth a toast mid-reading
       }
     }
-    addEventListener("pagehide", () => { flushLastPlaces(); });
+    addEventListener("pagehide", () => {
+      flushLastPlaces();
+      // a refresh right after the last tap must still know where the reader was (the Owner, 2 Dec 2026): write the session now, not 250 ms from now
+      if (lastSessionReady) { clearTimeout(rememberLastSessionTimer); try { setQuranLastSession({ stageView, settings: captureQuranBookmarkSettings(), position: null }); } catch { /* best effort */ } }
+    });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushLastPlaces(); });
 
     // MSA · QR J123 -- the last 5 places read, one per sūrah, newest first, kept on THIS device (no Rules, no Firestore field).
@@ -13027,6 +13034,31 @@
       // bookmark someone deliberately followed and wrong for a page someone
       // has merely reopened.
       if (saved.settings) await applyQuranBookmarkSettings(saved.settings, null);
+      // The Owner, 2 Dec 2026 ("Restore: simply restore the place it was"): a REFRESH of the page (not a fresh open, which still opens on the wheel as the
+      // Owner decided) goes back to the Read screen it was on, at the same sūrah and āyah. This is the one case where boot opens a screen, so it costs the
+      // 2 reads the Read screen starts (load-speed contract I9: flagged to the Architect), and only for a reader who refreshed while reading.
+      if (saved.stageView === "read" && isPageReload()) await restoreReadPlaceAfterReload(saved);
+    }
+    function isPageReload() { try { return performance.getEntriesByType("navigation")[0]?.type === "reload"; } catch { return false; } }
+    async function restoreReadPlaceAfterReload(saved) {
+      let place = null;
+      try { place = JSON.parse(sessionStorage.getItem("qr-reload-place") || "null"); } catch { /* none */ }
+      try {
+        await ensureAyahNoteDataLoaded();
+        openReadingScreen();
+        if (typeof saved.settings?.readChrome === "number" && readChromeStates().includes(saved.settings.readChrome)) setReadChrome(saved.settings.readChrome);
+        if (place && place.surah === currentSurahNum && Number.isInteger(place.ayah)) {
+          const [from, to] = currentUnitAyahBounds();
+          const ayah = Math.min(Math.max(place.ayah, from), to);
+          setAyahNum(ayah); syncAyahSelect(); renderStudyScreen();
+          // The flow draws itself a moment after the screen opens (Read on loads its pages first): look for the āyah until it is there, then scroll to it.
+          let tries = 0;
+          const timer = setInterval(() => {
+            const row = document.querySelector(`#readView .page-flow-ayah[data-ayah="${ayah}"]`) ?? document.querySelector(`#pageViewContainer [data-meaning-key="${currentSurahNum}:${ayah}"]`) ?? document.querySelector(`#readView [data-ayah="${ayah}"]`);
+            if (row) { row.scrollIntoView({ block: "center", inline: "nearest" }); clearInterval(timer); } else if (++tries > 40) clearInterval(timer);
+          }, 150);
+        }
+      } catch (err) { console.warn("Restoring the Read place failed:", err); } // best effort: the app simply stays on the wheel
     }
 
     // -----------------------------------------------------------------------
