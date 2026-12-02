@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.42",
+    "version": "15.43",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7709,8 +7709,20 @@
     {
       "version": "15.42",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Reciter order of play with up-down buttons and the Waqiah ayah 1 title bar position.",
+      "integration": {
+        "authorizedOn": "2026-12-02",
+        "integratedOn": "2026-12-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.43",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "A refresh while reading returns to the same Read place; fresh opens still start on the wheel.",
       "integration": {
         "authorizedOn": "2026-12-02",
         "integratedOn": "2026-12-02",
@@ -7719,8 +7731,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.43",
+  "nextUnallocated": "15.44",
   "nextUnallocatedNote": [
+    "v15.43 was allocated to Quran Study refresh restores the Read place (#1850), 2026-12-02.",
     "v15.42 was allocated to Quran Study reciter order ▲▼ and Ayah 1 title bar (#1849), 2026-12-02.",
     "v15.41 was allocated to Quran Study unit-card nav and Approach asks for the unit (#1845), 2026-12-02.",
     "v15.40 was allocated to Built-in bookmarks under Bookmark Set for You (#1846), 2026-12-02.",
