@@ -60,28 +60,29 @@ check("Save for offline keeps the recording (the worker's cache holds waqiah.web
 await ctx.route("**/waqiah.webm", (r) => r.abort("failed"));
 const playKept = () => page.evaluate(async () => {
   const m = await import("/app/js/audio-player.js"); m.unlockAudio();
-  let err = null, srcKind = "";
-  const t0 = performance.now();
-  const p = m.playDrill({ surahNum: 56, fromAyah: 2, toAyah: 2, reciterIds: ["waqiah"], repeatCount: 1, mode: "each" }).catch((e) => { err = String(e?.message ?? e); });
-  await new Promise((r) => setTimeout(r, 1200));
-  for (const el of document.querySelectorAll("audio")) if (el.currentSrc || el.src) srcKind = (el.currentSrc || el.src).slice(0, 5);
-  const els = [...document.querySelectorAll("audio")].map((e) => ({ s: (e.currentSrc || e.src || "").slice(0, 5), t: e.currentTime }));
-  m.stopDrill(); await p;
-  return { err, els, ms: Math.round(performance.now() - t0) };
+  if (!window.__patched) { window.__patched = true; window.__aud = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) window.__aud.push(this); return pl.apply(this, arguments); }; }
+  let err = null, stopped = false;
+  const p = m.playDrill({ surahNum: 56, fromAyah: 2, toAyah: 2, reciterIds: ["waqiah"], repeatCount: 1, mode: "each" }).catch((e) => { if (!stopped) err = String(e?.message ?? e); });
+  await new Promise((r) => setTimeout(r, 2500));
+  const els = window.__aud.map((e) => ({ s: (e.currentSrc || e.src || "").slice(0, 5), t: Number(e.currentTime.toFixed(2)), paused: e.paused }));
+  stopped = true; m.stopDrill(); await p;
+  return { err, els };
 });
 const r1 = await playKept();
-check("with the network cut, the saved recording plays (from the kept copy)", !r1.err, JSON.stringify(r1));
+check("with the network cut, the saved recording plays (from the kept copy: a blob: source that is moving)", !r1.err && r1.els.some((e) => e.s === "blob:" && e.t > 0), JSON.stringify(r1));
 // download
+await ctx.unroute("**/waqiah.webm"); // the download is made from the network copy (online, as a reader would)
 const dl = page.waitForEvent("download", { timeout: 60000 }).catch(() => null);
 await page.click("#recitFileBtn");
 const d = await dl;
 check("Download gives one file named for the sūrah, as .webm", !!d && /^056 - .*\.webm$/.test(d.suggestedFilename()), d ? d.suggestedFilename() : "no download");
 // remove
 await page.click("#recitOfflineRemove"); await page.waitForTimeout(1500);
+await ctx.route("**/waqiah.webm", (r) => r.abort("failed"));
 const after = await hasCopy();
 check("Remove takes the recording out of the cache", !after.includes("/tools/quran-data-pull/output/audio/waqiah.webm"), JSON.stringify(after));
 const r2 = await playKept();
-check("after Remove it no longer plays offline (the kept copy is let go)", !!r2.err, JSON.stringify(r2));
+check("after Remove it no longer plays offline (the kept copy is let go)", !!r2.err || !r2.els.some((e) => e.s === "blob:" && e.t > 0), JSON.stringify(r2));
 await browser.close();
 console.log(`\n==== ZikrullahTV Studio: save for offline and download (2 Dec): ${pass} passed, ${fail} failed${MUTATE ? ` [MUTATE=${MUTATE}]` : ""} ====`);
 process.exit(fail ? 1 : 0);

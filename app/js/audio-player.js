@@ -560,6 +560,7 @@ async function prepareLocalSource(url) {
 export function forgetLocalRecitation(url) {
   const b = localBlobUrls.get(url);
   if (b) { try { URL.revokeObjectURL(b); } catch { /* nothing to free */ } localBlobUrls.delete(url); }
+  if (currentMediaUrl === url) currentMediaUrl = null; // the shared element still holds the old copy: make the next play load again
 }
 
 /** True while the shared element is holding nothing but the silent unlock clip. */
