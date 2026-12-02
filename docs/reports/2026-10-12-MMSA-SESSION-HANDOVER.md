@@ -3392,3 +3392,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.43** (2026-12-02): Quran Study refresh restores the Read place (#1850).
 - **v15.44** (2026-12-02): Aʿūdhu pause shortened; Arabic reciter says the Basmalah (#1853).
 - **v15.45** (2026-12-02): Waqiah recording save for offline and download (#1854).
+- **v15.46** (2026-12-02): Approach on current unit.
