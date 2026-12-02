@@ -14,10 +14,11 @@
 // What is "saved": a sūrah is listed as saved only when EVERY one of its files is in the cache (per-āyah reciters: one
 // file per āyah; whole-sūrah reciters: one file). A save that stops part-way keeps the files it got (a retry skips them)
 // but does not list the sūrah.
-import { RECITERS, isLocalRecitationUrl, forgetLocalRecitation } from "./audio-player.js";
+import { RECITERS, isLocalRecitationUrl, forgetLocalRecitation, setLocalRecitationCache } from "./audio-player.js";
 import { t, num } from "./i18n.js";
 
 export const RECITATION_CACHE = "mm-audio-v1";
+setLocalRecitationCache(RECITATION_CACHE); // so a saved local recording (the Wāqiʿah one) is played from the kept copy
 export const SAVED_KEY = "mmsa.recitationSaved.v1";
 const HOST_PREFIX = "https://archive.org/download/";
 const CONCURRENCY = 3;

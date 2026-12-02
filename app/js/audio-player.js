@@ -548,11 +548,13 @@ function setMediaSource(el, url) {
 // for a reader who has not saved it, or for any archive.org reciter: they still stream.
 const LOCAL_RECITATION_RE = /^\/tools\/quran-data-pull\/output\/audio\/[^/]+\.webm$/;
 const localBlobUrls = new Map();
+let localCacheName = null; // the worker's recitation cache: told by recitation-offline.js (the one place that names it), so this file never spells it
+export function setLocalRecitationCache(name) { localCacheName = name; }
 export function isLocalRecitationUrl(u) { return typeof u === "string" && LOCAL_RECITATION_RE.test(u); }
 async function prepareLocalSource(url) {
-  if (!isLocalRecitationUrl(url) || localBlobUrls.has(url) || typeof caches === "undefined") return;
+  if (!isLocalRecitationUrl(url) || localBlobUrls.has(url) || typeof caches === "undefined" || !localCacheName) return;
   try {
-    const hit = await caches.match(new URL(url, location.href).href, { cacheName: "mm-audio-v1" });
+    const hit = await caches.match(new URL(url, location.href).href, { cacheName: localCacheName });
     if (hit) localBlobUrls.set(url, URL.createObjectURL(await hit.blob()));
   } catch { /* no kept copy: stream as usual */ }
 }
