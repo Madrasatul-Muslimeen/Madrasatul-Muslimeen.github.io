@@ -1278,7 +1278,6 @@ let drillAbortController = null;
  * normally; rejects with an AbortError if stopDrill() is called mid-way.
  */
 export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
-  reciterIds = orderRecitersArabicFirst(reciterIds);
   if (drillAbortController) drillAbortController.abort();
   const controller = new AbortController();
   drillAbortController = controller;
@@ -1360,14 +1359,25 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
 }
 
 /**
- * The Owner, 2 Dec 2026: every Arabic reciter says an āyah BEFORE any translation does, whatever order the picker listed them in.
- * (With Waqiah ticked after the English and Bangla, the translations began ahead of its Arabic.) A stable sort, so the order
- * inside each group is the picker's own. Pure, exported for its check; function declarations hoist, so playDrill above may call it.
+ * The Owner, 2 Dec 2026 ("How to set the order of play?"): playDrill plays the reciters EXACTLY in the order it is given, and that order is the Owner's to set.
+ * Two pure helpers keep it in one place for both lists (Listening, and the Play options card):
+ *  - insertReciterByDefault(): ticking a reciter puts an Arabic one BEFORE the first translation already ticked (so Waqiah, ticked after the English and Bangla,
+ *    still says each āyah first), and a translation at the end;
+ *  - moveReciter(): ▲ ▼ moves one place earlier / later, and never past either end.
  */
-export function orderRecitersArabicFirst(ids) {
-  const arabic = (id) => (RECITERS[id]?.lang === "ar" ? 0 : 1);
-  return [...(ids ?? [])].map((id, i) => [id, i]).sort((x, y) => arabic(x[0]) - arabic(y[0]) || x[1] - y[1]).map((x) => x[0]);
+export function insertReciterByDefault(ids, id) {
+  const rest = (ids ?? []).filter((x) => x !== id);
+  if (RECITERS[id]?.lang !== "ar") return [...rest, id];
+  const at = rest.findIndex((x) => RECITERS[x]?.lang !== "ar");
+  return at < 0 ? [...rest, id] : [...rest.slice(0, at), id, ...rest.slice(at)];
 }
+export function moveReciter(ids, id, dir) {
+  const a = [...(ids ?? [])], i = a.indexOf(id), k = i + (dir < 0 ? -1 : 1);
+  if (i < 0 || k < 0 || k >= a.length) return a;
+  [a[i], a[k]] = [a[k], a[i]];
+  return a;
+}
+
 
 /** Stops a running drill (if any) and any other playback — safe to call any time. */
 export function stopDrill() {
