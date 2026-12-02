@@ -3212,6 +3212,7 @@
   .ayah-stripe-chip i { box-sizing: border-box; font-style: normal; display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 7px; font-size: 0.7rem; font-weight: 700; line-height: 1; border: 1px solid transparent; }
   .ayah-stripe-chip.appr i { background: #f6ead0; color: #7a5710; border-color: #b8892b; }
   .ayah-stripe-chip.note i { background: #1F3A6E; color: #fff; }
+  .ayah-stripe-chip.bm i { background: #fdf0d5; color: #7a4a00; border-color: #c98a1d; font-size: 0.8rem; } /* the Owner, 3 Dec 2026: a bookmark starts here */
   .ayah-stripe-chip.wmark i { background: #ece3f7; color: #4b2a7a; border-color: #7d5bb0; }
   .ayah-stripe-chip.qcr i { background: #e1f0ec; color: #12564a; border-color: #2f8f7c; }
   .ayah-stripe-chip.asma i { background: #f3e1e6; color: #6b1f33; border-color: #a64560; font-family: var(--arabic-font, inherit); }
@@ -3536,7 +3537,7 @@
   .word-card-dcard-open { border-color: #1d6b4a; box-shadow: 0 0 0 2px rgba(29, 107, 74, 0.45); }
   .word-card-dpop { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 16px; }
   .word-card-dpop-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; padding: 0; background: rgba(8, 14, 26, 0.55); cursor: default; }
-  .word-card-dpop-box { position: relative; width: min(28rem, 100%); max-height: min(80vh, 36rem); overflow-y: auto; background: #fff; color: #13241f; border: 1px solid #d6ddd9; border-radius: 0.9rem; padding: 0.7rem 0.8rem 0.8rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  .word-card-dpop-box { position: relative; min-width: 0; max-width: 100%; box-sizing: border-box; width: min(28rem, 100%); max-height: min(80vh, 36rem); overflow-y: auto; background: #fff; color: #13241f; border: 1px solid #d6ddd9; border-radius: 0.9rem; padding: 0.7rem 0.8rem 0.8rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     --card-bg: #fff; --card-bg-inset: #fff; --card-text: #13241f; --card-text-muted: #5b6d66; --card-heading: #1d6b4a; --card-line: #d6ddd9; }
   .word-card-dpop-head { display: flex; align-items: center; gap: 0.6rem; position: sticky; top: -0.7rem; background: #fff; padding: 0.2rem 0; z-index: 1; }
   .word-card-dpop-ar { font-family: var(--quran-font); font-size: 3.4rem; line-height: 1.6; color: #1d6b4a; }
@@ -3546,7 +3547,7 @@
   .word-card-dpop .word-card-occurrences { flex-direction: column; }
   /* PCF MSA J101: the Forms card (the same pop-up as a derived form's places). Each verb is one line of three tiles
      (past, present, command); the nouns are tiles two across; the tile this very word is has a green ring. */
-  .word-card-forms-head { flex-wrap: wrap; }
+  .word-card-forms-head { flex-wrap: wrap; } .word-card-forms-head .word-card-dpop-close { margin-left: auto; } /* when the row wraps on a narrow phone the ✕ stays at the right, not at the left of its own line (3 Dec 2026) */
   .word-card-forms-back { flex: 0 0 auto; min-height: 40px; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid #c9a24a; background: #fff7e6; color: #6b4e12; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
   .word-card-forms-pop h4 { margin: 0.75rem 0 0.35rem; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6a1f; }
   .word-card-fv-list, .word-card-fn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
@@ -9873,8 +9874,8 @@
     // never bring the button back.
     let wheelIntroDismissed = false;
     // The Owner, 2 Dec 2026 (answering the Approach questions): taking an Approach goes ON THE UNIT ALREADY ON SCREEN, and the reader can change it. A short note
-    // names the unit with a Change button for the first few times only (APPROACH_NOTE_TIMES, counted per device); Choose a Unit is always one tap away.
-    const APPROACH_NOTE_TIMES = 3, APPROACH_NOTE_KEY = "qr-approach-unit-note-count";
+    // names the unit with a Change button for the first 7 times only (the Owner, 3 Dec 2026: "First few times means 7 times"; APPROACH_NOTE_TIMES, counted per device); Choose a Unit is always one tap away.
+    const APPROACH_NOTE_TIMES = 7, APPROACH_NOTE_KEY = "qr-approach-unit-note-count";
     function approachNoteCount(bump) {
       try { const n = Number(localStorage.getItem(APPROACH_NOTE_KEY)) || 0; if (bump) localStorage.setItem(APPROACH_NOTE_KEY, String(n + 1)); return n; } catch { return 0; }
     }
@@ -22560,6 +22561,28 @@
     /** The āyah's status stripe (inbox qr46lstripe01, the Owner ticked A): a small button for each status this āyah HAS, nothing for one it lacks.
         Round 1: Approaches (how many Approaches have a stage on it; opens the Āyah card, which lists each) and Notes (opens the latest Note).
         No new read: Approaches come from the surah's records already in memory (approachStatusesForAyah), Notes from ayahHasAnyNote(). */
+    /** The Owner, 3 Dec 2026 ("When the first Ayah of the page is bookmarked as page, the bookmark sign should appear on the Ayah stripe"): the unit type of a saved bookmark
+        that STARTS at this āyah -- the āyah itself, a sūrah's first, a range's first, or the first āyah of a page / rukūʿ / juz / hizb -- else null. Only the bookmarks already in
+        memory are read. A page / rukūʿ / juz / hizb needs the four boundary tables (loaded once, lazily, the same ones the Read view's markers use); until they arrive such a
+        bookmark draws nothing, and the stripes are refreshed the moment they do. */
+    let bookmarkStripeTablesAsked = false;
+    function bookmarkStartingAt(surahNum, ayahNum) {
+      const saved = (bookmarksDoc?.saved ?? []).filter((b) => !b.removed && b.moduleId === "quranrevival" && b.subjectId === "quran" && typeof b.position === "string");
+      for (const b of saved) {
+        const { unitType, parts } = parseUnitKey(b.position);
+        if (unitType === "ayah") { if (Number(parts[0]) === surahNum && Number(parts[1]) === ayahNum) return "ayah"; continue; }
+        if (unitType === "surah") { if (Number(parts[0]) === surahNum && ayahNum === 1) return "surah"; continue; }
+        if (unitType === "range") { if (Number(parts[0]) === surahNum && Number(String(parts[1]).split("-")[0]) === ayahNum) return "range"; continue; }
+        if (!["page", "ruku", "juz", "hizb"].includes(unitType)) continue;
+        if (!unitCardTablesCache) {
+          if (!bookmarkStripeTablesAsked) { bookmarkStripeTablesAsked = true; unitCardBoundaryTables().then(() => refreshAyahStripes()).catch(() => { bookmarkStripeTablesAsked = false; }); }
+          continue;
+        }
+        let info = null; try { info = resolveUnitInfo(b.position, unitCardTablesCache); } catch { info = null; }
+        if (info && info.fromSurah === surahNum && info.fromAyah === ayahNum) return unitType;
+      }
+      return null;
+    }
     function ayahStripeHtml(surahNum, ayahNum) {
       const chips = [];
       const statuses = approachStatusesForAyah(surahNum, ayahNum);
@@ -22567,6 +22590,8 @@
       const chip = (kind, glyph, label, key) => `<button type="button" class="ayah-stripe-chip ${kind}" data-ayah-stripe="${kind}" data-ayah-stripe-key="${key}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><i aria-hidden="true">${glyph}</i></button>`;
       if (started > 0) chips.push(chip("appr", `${escapeHtml(num(started))}/${escapeHtml(num(statuses.length))}`, t("Approaches on this āyah: {done} of {total} started", { done: num(started), total: num(statuses.length) }), `${surahNum}:${ayahNum}`));
       if (ayahHasAnyNote(buildUnitKey.ayah(surahNum, ayahNum))) chips.push(chip("note", "📝", t("Notes on this āyah"), `${surahNum}:${ayahNum}`));
+      const bmHere = bookmarkStartingAt(surahNum, ayahNum);
+      if (bmHere) chips.push(chip("bm", "🔖", bmHere === "ayah" ? t("This āyah is bookmarked") : t("A bookmark starts at this āyah"), `${surahNum}:${ayahNum}`));
       // Round 2 (97L approved): three more statuses, each ONLY from data already in memory (no new read, I9). A status whose data is not
       // loaded yet draws nothing, exactly as a status the āyah lacks does.
       const wordMarked = marksReadyFor(surahNum) ? Object.keys(marksStore.mine).filter((k) => k.startsWith(`qword:${surahNum}:${ayahNum}:`) && (marksStore.mine[k] ?? []).length).length : 0;
