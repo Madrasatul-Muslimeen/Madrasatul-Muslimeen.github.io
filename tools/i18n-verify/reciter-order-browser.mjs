@@ -32,7 +32,9 @@ for (const width of [320, 390, 1280]) {
   const state = () => page.evaluate(() => [...document.querySelectorAll("#drillReciterChecks .reciter-row")].map((r) => ({ id: r.querySelector("input")?.value, on: r.querySelector("input")?.checked, n: r.querySelector(".reciter-order-n")?.textContent.trim() ?? null, up: r.querySelector('[data-dir="-1"]') ? !r.querySelector('[data-dir="-1"]').disabled : null, down: r.querySelector('[data-dir="1"]') ? !r.querySelector('[data-dir="1"]').disabled : null, h: Math.round(r.getBoundingClientRect().height), inView: r.getBoundingClientRect().right <= innerWidth + 1 })));
   await tick("ar", false); await tick("en_ibraheemwalk", true); await tick("waqiah", true);
   let st = await state();
-  const placed = (s) => s.filter((r) => r.on).sort((a, b) => Number(a.n) - Number(b.n)).map((r) => r.id).join(",");
+  const NUM = { "٠": 0, "١": 1, "٢": 2, "٣": 3, "০": 0, "১": 1, "২": 2, "৩": 3 };
+  const n2 = (x) => Number([...String(x)].map((c) => NUM[c] ?? c).join(""));
+  const placed = (s) => s.filter((r) => r.on).sort((a, b) => n2(a.n) - n2(b.n)).map((r) => r.id).join(",");
   check(`${tag} each ticked reciter shows its place`, st.filter((r) => r.on).every((r) => /^[\d٠-٩০-৯]+$/.test(r.n ?? "")) && st.filter((r) => r.on).length === 2, JSON.stringify(st));
   check(`${tag} Waqiah ticked after the English is placed first (Arabic goes first by default)`, placed(st) === "waqiah,en_ibraheemwalk", JSON.stringify(st));
   check(`${tag} every row stays inside the screen`, st.every((r) => r.inView), JSON.stringify(st));
@@ -42,9 +44,7 @@ for (const width of [320, 390, 1280]) {
   await page.evaluate(() => document.querySelector('#drillReciterChecks [data-reciter-move="waqiah"][data-dir="-1"]')?.click()); await page.waitForTimeout(500);
   st = await state();
   check(`${tag} ▲ moves it back before the English`, placed(st) === "waqiah,en_ibraheemwalk", JSON.stringify(st));
-  const first = st.find((r) => r.on && r.n && Number(r.n) === 1 || r.n === "1");
   check(`${tag} the first one's ▲ and the last one's ▼ are off (never past either end)`, st.filter((r) => r.on).length === 2 && st.find((r) => r.id === "waqiah").up === false && st.find((r) => r.id === "en_ibraheemwalk").down === false, JSON.stringify(st));
-  void first;
   await tick("en_ibraheemwalk", false);
   st = await state();
   check(`${tag} with only one ticked there is no order to show`, st.every((r) => r.n === null), JSON.stringify(st));

@@ -28933,6 +28933,9 @@
         adoptFirstTickedReciter();
         warmSegmentedTimestamps(); // a real gesture that precedes Play
         renderRecitationOffline();
+        // the places (1, 2, 3) change with the tick: redraw the list, and give the keyboard its checkbox back (the Owner, 2 Dec 2026)
+        renderListeningControls();
+        document.querySelector(`#drillReciterChecks .drill-reciter-check[value="${CSS.escape(id)}"]`)?.focus();
       });
       drillReciterChecks.addEventListener("click", (e) => {
         const b = e.target.closest?.("[data-reciter-move]"); if (!b || b.disabled) return;
