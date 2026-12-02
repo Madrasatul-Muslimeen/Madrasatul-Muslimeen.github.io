@@ -3388,3 +3388,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.39** (2026-12-02): Quran Study pin icon, no duplicate Show, Arabic reciters first (#1843).
 - **v15.40** (2026-12-02): Built-in bookmarks under Bookmark Set for You (#1846).
 - **v15.41** (2026-12-02): Quran Study unit-card nav and Approach asks for the unit (#1845).
+- **v15.42** (2026-12-02): Quran Study reciter order ▲▼ and Ayah 1 title bar (#1849).

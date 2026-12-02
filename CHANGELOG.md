@@ -24409,3 +24409,10 @@ Built by the QR Lead 47L from the Owner's 2 Dec 2026 asks ("add nav buttons here
 
 - **What changed:** (1) `unit-card.js` and `quranrevival.html`: ‹ › on the unit card header, using the real `stepUnit`. (2) Take an Approach with no unit chosen this visit opens Choose a Unit with an explaining line, then carries on; once a unit is chosen it goes straight to the Approach.
 - **Checks (Architect 118L, on edf8c33 merged with main v15.40):** new `unit-card-nav-browser` 30/0 with mutations `nobuttons`, `nostep`, `wrap`, `order` each failing by name; new `approach-asks-unit-browser` 6/0 with `noask`, `noproceed`, `always` each failing by name; `wheel-bar` 152/0 (one check updated in place by the Lead); `qr-j110-reading-view` 70/0; `ayah-menu-card` 56/0; `apps-build-check` 59/0; QR builds; CI green. **keep1116:** display and the order of two screens only.
+
+## v15.42 — 2 Dec 2026 (Sydney) — Quran Study: reciter order of play (▲▼) and the Āyah 1 title bar (#1849)
+
+Built by the QR Lead 47L from the Owner's 2 Dec 2026 asks; reviewed, merged and released by the Architect 118L.
+
+- **What changed:** (1) Ticked reciters carry a place number and ▲▼ in the Listening card and the Play options card; the order given is the order played. The default (nothing moved) keeps an Arabic reciter ticked after a translation first. This replaces v15.39's forced sort in `playDrill`, which would have overridden the Owner's own order; check J of `opening-audio-browser` now proves "the order given is the order played" both ways. (2) The Waqiah āyah-1 title bar comes after the sūrah banner and the Aʿūdhu/Basmalah blocks in Read on.
+- **Checks (Architect 118L, on 1a13f1a):** new `reciter-order-browser` 21/0 (mutations `append`, `nomove`, `noorder` fail by name); new `read-ayah1-title-bar-browser` 12/0 (`headfirst` fails); `opening-audio-browser` 11/0 (its mutations `always`, `nomark`, `noopening`, `nospan`, `repeat` and `sorts` each fail by name); `waqiah-reciter` 13/0; `waqiah-reciter-browser` 20/0; `apps-build-check` 59/0; QR builds; CI green. **keep1116:** playback order only; nothing stored changes.
