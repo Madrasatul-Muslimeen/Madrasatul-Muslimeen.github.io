@@ -3391,3 +3391,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.42** (2026-12-02): Quran Study reciter order ▲▼ and Ayah 1 title bar (#1849).
 - **v15.43** (2026-12-02): Quran Study refresh restores the Read place (#1850).
 - **v15.44** (2026-12-02): Aʿūdhu pause shortened; Arabic reciter says the Basmalah (#1853).
+- **v15.45** (2026-12-02): Waqiah recording save for offline and download (#1854).
