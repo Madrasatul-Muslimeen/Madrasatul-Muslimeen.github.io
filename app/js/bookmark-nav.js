@@ -392,12 +392,14 @@ function folderNodeHtml(bookmarksDoc, folder, depth, expanded) {
   const inner =
     items.map(bookmarkLinkHtml).join("") +
     children.map((f) => folderNodeHtml(bookmarksDoc, f, depth + 1, expanded)).join("");
-  const name = escapeHtml(folder.name);
+  const name = escapeHtml(folder.setForYou ? t(folder.name) : folder.name);
   // A built-in folder (everyone's, read-only, 30 Nov 2026) has no move handle and no rename; it can be removed from MY list. An owner/prime also gets 🏷.
-  const head = folder.builtIn
+  const head = folder.setForYou
+    ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>`
+    : folder.builtIn
     ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>${builtInBadge()}${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, true) : ""}${builtInHideHtml(folder.id, name, "folder")}`
     : `<button type="button" class="nav-bm-handle" data-bm-folder-handle aria-label="${escapeHtml(t("Move folder"))}: ${name}" title="${escapeHtml(t("Move folder"))}">⠿</button><span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span><button type="button" class="nav-bm-rename" data-bm-folder-rename aria-label="${escapeHtml(t("Rename folder"))}: ${name}" title="${escapeHtml(t("Rename folder"))}">✎</button><button type="button" class="nav-bm-del" data-bm-remove-folder="${escapeHtml(folder.id)}" aria-label="${escapeHtml(t("Remove folder"))}: ${name}" title="${escapeHtml(t("Remove folder"))}">🗑</button>${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, false) : ""}`;
-  return `<details class="nav-bm-folder" data-bm-folder-id="${escapeHtml(folder.id)}" data-bm-parent-id="${escapeHtml(folder.parentId ?? "")}"${folder.builtIn ? " data-bm-builtin" : ""}${expanded ? " open" : ""} style="margin-left:${depth * 0.6}rem;">
+  return `<details class="nav-bm-folder" data-bm-folder-id="${escapeHtml(folder.id)}" data-bm-parent-id="${escapeHtml(folder.parentId ?? "")}"${folder.builtIn ? " data-bm-builtin" : ""}${folder.setForYou ? " data-bm-set-for-you" : ""}${expanded ? " open" : ""} style="margin-left:${depth * 0.6}rem;">
     <summary><span class="nav-bm-folder-head">${head}</span></summary>
     ${inner}
   </details>`;

@@ -5320,6 +5320,7 @@ export const BN = {
   "Please paste a full link that starts with http:// or https://": "অনুগ্রহ করে http:// বা https:// দিয়ে শুরু হওয়া পূর্ণ লিঙ্ক বসান।", // ?
   "Only an owner or prime can change the resources.": "শুধু মালিক বা প্রাইম রিসোর্স পরিবর্তন করতে পারেন।", // ?
   "Built-in": "বিল্ট-ইন", // ?
+  "Bookmark Set for You": "আপনার জন্য বুকমার্ক সেট", // ? draft
   "Make built-in for everyone": "সবার জন্য বিল্ট-ইন করুন", // ?
   "Stop being built-in for everyone": "সবার জন্য বিল্ট-ইন থাকা বন্ধ করুন", // ?
   "Remove from my list": "আমার তালিকা থেকে সরান", // ?
