@@ -171,6 +171,7 @@ export const RECITERS = {
   ar: {
     id: "ar",
     label: "Abdullah Basfar (Arabic)",
+    lang: "ar",
     kind: "direct",
     // Confirmed complete 5 Aug 2026: archive.org item
     // abdullah-ali-basfar.ayahbyayah (superseding the old abdullah-ali-basfar
@@ -232,6 +233,7 @@ export const RECITERS = {
   waqiah: {
     id: "waqiah",
     label: "ZikrullahTV Studio (Sūrah al-Wāqiʿah only)",
+    lang: "ar",
     kind: "segmented",
     onlySurahs: [56],
     // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
@@ -1276,6 +1278,7 @@ let drillAbortController = null;
  * normally; rejects with an AbortError if stopDrill() is called mid-way.
  */
 export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
+  reciterIds = orderRecitersArabicFirst(reciterIds);
   if (drillAbortController) drillAbortController.abort();
   const controller = new AbortController();
   drillAbortController = controller;
@@ -1354,6 +1357,16 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
   } finally {
     if (drillAbortController === controller) drillAbortController = null;
   }
+}
+
+/**
+ * The Owner, 2 Dec 2026: every Arabic reciter says an āyah BEFORE any translation does, whatever order the picker listed them in.
+ * (With Waqiah ticked after the English and Bangla, the translations began ahead of its Arabic.) A stable sort, so the order
+ * inside each group is the picker's own. Pure, exported for its check; function declarations hoist, so playDrill above may call it.
+ */
+export function orderRecitersArabicFirst(ids) {
+  const arabic = (id) => (RECITERS[id]?.lang === "ar" ? 0 : 1);
+  return [...(ids ?? [])].map((id, i) => [id, i]).sort((x, y) => arabic(x[0]) - arabic(y[0]) || x[1] - y[1]).map((x) => x[0]);
 }
 
 /** Stops a running drill (if any) and any other playback — safe to call any time. */

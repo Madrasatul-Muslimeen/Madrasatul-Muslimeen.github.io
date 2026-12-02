@@ -8,6 +8,7 @@
 //   --mutate=repeat      a Loop's next pass says the opening again                   -> E FAILS
 //   --mutate=nospan      the al-Wāqiʿah recording has no own Basmalah span           -> F FAILS
 //   --mutate=nomark      the page never marks the sounding block                       -> H "the sounding block is marked" FAILS (needs the opening blocks on the tree)
+//   --mutate=noorder    playDrill no longer puts the Arabic reciters first (the call is gone)      -> J "Arabic first" FAILS
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -20,6 +21,7 @@ const MUT = {
   repeat: [FILE, "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n    do {\n      covered.clear();", "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    do {\n      if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n      covered.clear();"],
   nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
+  noorder: [FILE, "  reciterIds = orderRecitersArabicFirst(reciterIds);\n", ""],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -93,6 +95,15 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const log = await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["waqiah"] });
   const atEnd = await page.evaluate(() => window.__atEnd);
   check("F: the al-Wāqiʿah recording: the shared Aʿūdhu, then ITS OWN Basmalah played from its file up to āyah 1 (8.57 s), no 1:1 from another reciter, then the āyāt", requests[0] === "audhu" && requests.includes("waqiah") && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 8.3 && atEnd.t <= 9.3, JSON.stringify({ requests, log, atEnd }));
+  await ctx.close();
+}
+{
+  // J (the Owner, 2 Dec 2026): ticked English FIRST and Waqiah last, the translation used to begin before Waqiah's Arabic. The wiring, not just
+  // orderRecitersArabicFirst(), is under test: the real playDrill is driven and the order of what is actually requested is read.
+  const { ctx, page, requests } = await open();
+  await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ["en_ibraheemwalk", "waqiah"] });
+  const w = requests.indexOf("waqiah"), e = requests.indexOf("56:2");
+  check("J: Arabic first: with English ticked ahead of Waqiah, the Waqiah recording is requested BEFORE the English of the same āyah", w >= 0 && e >= 0 && w < e, JSON.stringify(requests));
   await ctx.close();
 }
 {

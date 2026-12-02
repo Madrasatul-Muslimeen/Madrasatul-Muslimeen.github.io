@@ -1,7 +1,7 @@
 // MSA · QR J121 -- the Owner's Sūrah al-Wāqiʿah recording as a reciter. Run from the repository root.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { RECITERS, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah } from "../../app/js/audio-player.js";
+import { RECITERS, orderRecitersArabicFirst, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah } from "../../app/js/audio-player.js";
 
 let pass = 0, fail = 0;
 function check(label, fn) {
@@ -59,6 +59,21 @@ check("the picker never offers it while the audio file is not in the repository"
   const present = (() => { try { readFileSync("tools/quran-data-pull/output/audio/waqiah.webm"); return true; } catch { return false; } })();
   assert.equal(reciterIsReady("waqiah"), present);
   assert.equal(reciterSupportsSingleAyah("waqiah"), present);
+});
+
+// The Owner, 2 Dec 2026: with Waqiah ticked AFTER the English and Bangla, the translations began ahead of its Arabic.
+// Mutation: make orderRecitersArabicFirst return its input unchanged -> the two order checks FAIL.
+check("Arabic reciters play before the translations, whatever order the picker listed them in", () => {
+  assert.deepEqual(orderRecitersArabicFirst(["en_ibraheemwalk", "bn", "waqiah"]), ["waqiah", "en_ibraheemwalk", "bn"]);
+  assert.deepEqual(orderRecitersArabicFirst(["bn", "ar", "en_ibraheemwalk"]), ["ar", "bn", "en_ibraheemwalk"]);
+});
+check("the order inside each group is the picker's own, and a list that is already right is unchanged", () => {
+  assert.deepEqual(orderRecitersArabicFirst(["ar", "en_ibraheemwalk", "bn"]), ["ar", "en_ibraheemwalk", "bn"]);
+  assert.deepEqual(orderRecitersArabicFirst(["bn", "en_ibraheemwalk"]), ["bn", "en_ibraheemwalk"]);
+  assert.deepEqual(orderRecitersArabicFirst(undefined), []);
+});
+check("exactly the two Arabic reciters are marked Arabic", () => {
+  assert.deepEqual(Object.values(RECITERS).filter((r) => r.lang === "ar").map((r) => r.id).sort(), ["ar", "waqiah"]);
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);

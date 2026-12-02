@@ -1,26 +1,26 @@
 // The Owner, 17 Nov 2026 ("Fix all three views"): the Read bar, tidied.
 //   1. Page goes inside the 📍 location button (400-899px, only when the unit IS a page; the gold "Page N" chip steps aside)
+//      UPDATED IN PLACE 2 Dec 2026 (the Owner: "Showing only location icon is enough. Make space for home button there."): the pin is the ICON ALONE again; the gold chip still steps aside
 //   2. the Show items (English / Bangla / Word by Word) are inside the ⋮ sheet below 900px, not on the bar
+//      UPDATED IN PLACE 2 Dec 2026 (the Owner: "remove duplicate Translation n WbW buttons"): the sheet's Show group is no longer drawn; its English / Bangla / Word by Word TILES hold the same choices
 //   3. ← and ✕ (the way back) share the bar's second line with the Read on group (the Show button no longer fills line one)
 //   4. the beginning of a sūrah in the Reading View is a framed banner: Arabic name, name, Meccan/Medinan, āyāt
 //   node tools/i18n-verify/read-bar-tidy-browser.mjs [--mutate=NAME]   (repo root, serve.js on :8080 / QR_BASE)
 //   --mutate=chipstay   the gold Page chip stays when the pin carries the page   -> "the chip steps aside" FAILS
-//   --mutate=noword     the pin draws no "Page" word                              -> "the pin reads Page N" FAILS
-//   --mutate=noshow     the ⋮ sheet's Show group is never drawn                    -> "the ⋮ sheet carries Show" FAILS
+//   --mutate=pinpage    the pin writes the page number again                       -> "the pin is the icon alone" FAILS
+//   --mutate=showback   the ⋮ sheet draws the Show group again                     -> "no duplicate Show group" FAILS
 //   --mutate=showslot   the Show slot stays on the bar below 900px                 -> "not on the bar" and "← ✕ on line two" FAIL
 //   --mutate=plainbanner  the sūrah start is the old plain heading                 -> the banner checks FAIL
-//   --mutate=noreopen     ticking a layer in the ⋮ sheet leaves the sheet closed (Codex P2) -> "the sheet stays open" FAILS
 //   --mutate=nosearchhide the 🔍 stays beside the way back below 380px            -> "🔍 gives way" FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
   chipstay: ['.read-unit-chip[data-unit-type="page"] { display: none; }', '.read-unit-chip[data-unit-type="page"] { display: inline-flex; }'],
-  noword: ['.read-loc-page::before { content: attr(data-word) " "; }', '.read-loc-page::before { content: ""; }'],
-  noshow: ["@media (max-width: 899.98px) { .qm-show:not([hidden]) { display: block; } }", "@media (max-width: 899.98px) { .qm-show:not([hidden]) { display: none !important; } }"],
+  pinpage: ['@media (max-width: 899.98px) { .read-loc-page { display: none; }', '@media (max-width: 899.98px) { .read-loc-page { display: inline; }'],
+  showback: ["@media (max-width: 899.98px) { .qm-show:not([hidden]) { display: none; } }", "@media (max-width: 899.98px) { .qm-show:not([hidden]) { display: block; } }"],
   showslot: ["if (layersPhoneMq.matches) { home.dataset.title", "if (false) { home.dataset.title"],
   plainbanner: ['class="unit-flow-surah-heading surah-start-banner"', 'class="unit-flow-surah-heading"'],
-  noreopen: ["\n        setTimeout(reopen, 50);\n      }", "\n      }"],
   nosearchhide: ["@media (max-width: 379.98px) { #readBar:has(#readBackSlot > *) #readSearchBtn { display: none; } }", ""],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -67,7 +67,7 @@ for (const [lang, width] of [["en", 412], ["en", 1280], ["en", 390], ["en", 360]
   check(`${tag} POSITIVE CONTROL: the unit is a page (chip says so) and the pin is on the bar from 400px`, !!p.chip || inPin, JSON.stringify(p));
   if (inPin) {
     check(`${tag} 1: the gold Page chip steps aside (the pin says it)`, p.chip === null, JSON.stringify(p.chip));
-    check(`${tag} 1: the pin reads Page N (the word, then a number), still a 40px tile`, p.locPageShown && /^\d+$|^[০-৯]+$/.test(p.locText) && /Page|পৃষ্ঠা/.test(p.locWord) && p.loc && p.loc.h >= 40 && p.loc.w > 40, JSON.stringify({ t: p.locText, w: p.locWord, loc: p.loc }));
+    check(`${tag} 1: the pin is the icon alone (no "Page", no number), still a ≥36px-wide, 40px-tall tile`, !p.locPageShown && !!p.loc && p.loc.h >= 40 && p.loc.w >= 36 && p.loc.w <= 44, JSON.stringify({ t: p.locText, w: p.locWord, loc: p.loc }));
     check(`${tag} 1: the pin and ◂ ▸ share one line, no sideways scroll`, !p.prev || Math.abs(p.loc.top - p.prev.top) <= 2, JSON.stringify({ loc: p.loc, prev: p.prev, over: p.over }));
     check(`${tag} 1: no sideways scroll`, p.over <= 0, String(p.over));
     // any other unit keeps its chip, and the pin goes back to the icon alone
@@ -90,22 +90,26 @@ for (const [lang, width] of [["en", 412], ["en", 1280], ["en", 390], ["en", 360]
   const sh = await sheet();
   if (width < 900) {
     check(`${tag} 2: the Show switches are not on the bar`, b2.slot === null, JSON.stringify(b2.slot));
-    check(`${tag} 2: the ⋮ sheet carries Show: English, Bangla, Word by Word`, sh.shown && sh.keys === "en,bn,wbw", JSON.stringify(sh));
+    check(`${tag} 2: no duplicate Show group in the ⋮ sheet (UPDATED IN PLACE 2 Dec 2026)`, !sh.shown, JSON.stringify(sh));
+    const tiles = await page.evaluate(() => ({ en: !!document.querySelector('#readQuickMenuSlot [data-qm-tr="en"]'), bn: !!document.querySelector('#readQuickMenuSlot [data-qm-tr="bn"]'), wbw: !!document.querySelector("#readQuickMenuSlot [data-qm-wbw]") }));
+    check(`${tag} 2: the ⋮ sheet carries English, Bangla and Word by Word as tiles`, tiles.en && tiles.bn && tiles.wbw, JSON.stringify(tiles));
   } else {
     check(`${tag} 2: from 900px the switches stand on the bar and the ⋮ sheet has no Show group`, !!b2.slot && !sh.shown, JSON.stringify({ slot: b2.slot, sh }));
   }
   if (width < 900) {
-    // Codex P2 on #1807: ticking a layer repaints the Read bar and used to close the ⋮ sheet, so a second tick meant reopening it.
-    const flip = (k) => page.evaluate((x) => document.querySelector(`#readQuickMenuSlot [data-qm-layer="${x}"]`)?.click(), k);
-    const st = () => page.evaluate(() => { const m = document.querySelector("#readQuickMenuSlot .quick-menu"), g = m?.querySelector(".qm-show"); return { open: !!m?.classList.contains("open") && m.getBoundingClientRect().height > 0, on: [...(g?.querySelectorAll("[data-qm-layer]") ?? [])].map((b) => b.checked).join() }; });
-    const before = await st();
-    await flip("bn"); await page.waitForTimeout(1800);
-    const after1 = await st();
-    check(`${tag} 2: ticking Bangla in the sheet keeps the sheet open, now with Bangla off`, before.open && after1.open && before.on === "true,true,true" && after1.on === "true,false,true", JSON.stringify({ before, after1 }));
-    await flip("wbw"); await page.waitForTimeout(1800);
-    const after2 = await st();
-    check(`${tag} 2: a second tick works without reopening ⋮ (Word by Word off too)`, after2.open && after2.on === "true,false,false", JSON.stringify(after2));
-    await flip("bn"); await page.waitForTimeout(1200); await flip("wbw"); await page.waitForTimeout(1200); // put both back
+    // The tiles press the real switches (the view's own layers): each tile flips its layer. (The sheet closes after a tile, as every tile does; the old "ticks keep it open" belonged to the Show group.)
+    const layers = () => page.evaluate(() => [...document.querySelectorAll("#readMeaningLayersSlot [data-meaning-layer]")].map((b) => b.checked).join());
+    const tap = (sel) => page.evaluate((x) => document.querySelector(`#readQuickMenuSlot ${x}`)?.click(), sel);
+    const open = () => page.evaluate(() => { const m = document.querySelector("#readQuickMenuSlot .quick-menu"); if (!m?.classList.contains("open")) document.querySelector("#readQuickMenuSlot .ayah-quick-btn")?.click(); });
+    const before = await layers();
+    await tap('[data-qm-tr="bn"]'); await page.waitForTimeout(1800);
+    const after1 = await layers(); await open(); await page.waitForTimeout(400);
+    check(`${tag} 2: the Bangla tile turns the Bangla layer off`, before === "true,true,true" && after1 === "true,false,true", JSON.stringify({ before, after1 }));
+    await tap("[data-qm-wbw]"); await page.waitForTimeout(1800);
+    const after2 = await layers(); await open(); await page.waitForTimeout(400);
+    check(`${tag} 2: the Word by Word tile turns that layer off too`, after2 === "true,false,false", JSON.stringify(after2));
+    await tap('[data-qm-tr="bn"]'); await page.waitForTimeout(1500); await open(); await page.waitForTimeout(300);
+    await tap("[data-qm-wbw]"); await page.waitForTimeout(1500); // put both back
   }
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
 
