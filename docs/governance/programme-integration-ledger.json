@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.46",
+    "version": "15.47",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7757,8 +7757,20 @@
     {
       "version": "15.46",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study: Take an Approach now goes on the unit already on screen. A short note names the unit with a Change unit button, for the first 3 taps on a device. This retires the ask-first of v15.45 on the Owner's answer (2 Dec 2026).",
+      "integration": {
+        "authorizedOn": "2026-12-02",
+        "integratedOn": "2026-12-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.47",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study: Sūrah al-Wāqiʿah recitation now opens with Aʿūdhu and Bismillah both taken from the Owner's recording (no shared Aʿūdhu clip). Unless the reader has set an order with the up/down arrows, the Arabic reciter says each āyah first and the chosen translations follow.",
       "integration": {
         "authorizedOn": "2026-12-02",
         "integratedOn": "2026-12-02",
@@ -7767,8 +7779,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.47",
+  "nextUnallocated": "15.48",
   "nextUnallocatedNote": [
+    "v15.47 was allocated to Waqiah opening and Arabic first, 2026-12-02.",
     "v15.46 was allocated to Approach on current unit, 2026-12-02.",
     "v15.45 was allocated to Waqiah recording save for offline and download (#1854), 2026-12-02.",
     "v15.44 was allocated to Aʿūdhu pause shortened; Arabic reciter says the Basmalah (#1853), 2026-12-02.",

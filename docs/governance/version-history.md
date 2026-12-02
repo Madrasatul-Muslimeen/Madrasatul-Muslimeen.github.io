@@ -1192,3 +1192,4 @@ total). Allocated by the MMSA Architect.
 15.44: Aʿūdhu pause shortened; Arabic reciter says the Basmalah (#1853). Allocated by the MMSA Architect.
 15.45: Waqiah recording save for offline and download (#1854). Allocated by the MMSA Architect.
 15.46: Approach on current unit. Allocated by the MMSA Architect.
+15.47: Waqiah opening and Arabic first. Allocated by the MMSA Architect.
