@@ -2,6 +2,7 @@
 // Pure; run from the repository root:  node tools/i18n-verify/bn-text-repair.mjs [--mutate=NAME]
 //   --mutate=nodecode     the repair does nothing                         -> the decode checks FAIL
 //   --mutate=anychar      any code point is produced, not just Bengali    -> "only Bengali" FAILS
+//   --mutate=olddata      16:44 in the packaged data is the damaged text again                  -> "the packaged data itself has no stray reference" FAILS
 //   --mutate=noload       the sūrah data is not repaired when loaded      -> "wired into getSurah" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -9,6 +10,7 @@ const MOD = "app/js/bn-text-repair.js", LOAD = "app/js/quran-data.js";
 const MUT = {
   nodecode: [MOD, "  return text\n    .replace(REF,", "  return text;\n  return text\n    .replace(REF,"],
   anychar: [MOD, "return ALLOWED.test(ch) ? ch : null;", "return ch;"],
+  olddata: [null, "", ""], // handled where the data is read
   noload: [LOAD, ".then(repairSurahBangla).then(applyEnglish)", ".then(applyEnglish)"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -26,13 +28,18 @@ check("only Bengali characters are ever produced: a reference to a Latin letter 
 check("repairSurahBangla fixes translations.bn on every āyah and leaves English untouched", (() => { const s = { ayahs: [{ ayah: 1, translations: { en: "x 2503;", bn: "নিꦣ2503;দ" } }, { ayah: 2, translations: { en: "y" } }] }; repairSurahBangla(s); return !ENT.test(s.ayahs[0].translations.bn) && s.ayahs[0].translations.en === "x 2503;" && s.ayahs[1].translations.en === "y"; })());
 // the real data: every sūrah file, after repair, has no stray reference left, and the repair changed exactly the āyāt that were broken
 const dir = "tools/quran-data-pull/output/surahs";
-let broken = 0, left = [];
+// UPDATED IN PLACE (the Owner, 3 Dec 2026, "2.B hand-correct the 44"): the 44 damaged āyāt were corrected IN THE DATA (docs/reports/2026-12-03-bn-hand-corrections.json lists each), so the
+// positive control that needed 40+ broken āyāt in the data now runs on a fixture, and the data itself must be clean. The runtime repair stays as the net for any copy not yet corrected.
+let inData = [], left = [];
+const dataTexts = {};
 for (const f of fs.readdirSync(dir).filter((x) => /^surah_\d+\.json$/.test(x))) {
   const d = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8"));
-  for (const a of d.ayahs) { const bn = a.translations?.bn; if (typeof bn !== "string") continue; if (ENT.test(bn)) broken++; const fixed = repairBanglaText(bn); if (ENT.test(fixed)) left.push(`${f}:${a.ayah}`); }
+  for (const a of d.ayahs) { let bn = a.translations?.bn; if (typeof bn !== "string") continue; if (MUTATE === "olddata" && f === "surah_016.json" && a.ayah === 44) bn = bn.replace("নির্দেশাবলী", "নিꦣ2503;দশাবলী"); dataTexts[`${f.slice(6, 9) * 1}:${a.ayah}`] = bn; if (ENT.test(bn)) inData.push(`${f}:${a.ayah}`); const fixed = repairBanglaText(bn); if (ENT.test(fixed)) left.push(`${f}:${a.ayah}`); }
 }
-check("POSITIVE CONTROL: the packaged data really does contain broken references (so the next check can fail)", broken >= 40, String(broken));
+check("POSITIVE CONTROL: the stray-reference test really does catch a damaged text (so the data check below can fail)", ENT.test("নিꦣ2503;দশাবলী") && ENT.test("সামর্থ?2480;য়েছে") && !ENT.test("নির্দেশাবলী"));
+check("the packaged data itself has no stray reference or foreign character left (all 44 were corrected by hand)", inData.length === 0, inData.slice(0, 5).join(", "));
 check("after repair no packaged Bangla āyah has a stray reference or foreign character left", left.length === 0, left.slice(0, 5).join(", "));
+check("hand-corrected readings: 16:44 নির্দেশাবলী, 2:230 কর্তৃক, 3:97 সামর্থ্য রয়েছে, 28:40 সমুদ্রে, 30:18 অপরাহ্নে ও … মধ্যাহ্নে।", /নির্দেশাবলী/.test(dataTexts["16:44"]) && /কর্তৃক/.test(dataTexts["2:230"]) && /সামর্থ্য র/.test(dataTexts["3:97"]) && /সমুদ্রে/.test(dataTexts["28:40"]) && /অপরাহ্নে ও/.test(dataTexts["30:18"]) && /মধ্যাহ্নে।/.test(dataTexts["30:18"]));
 check("wired into getSurah: the sūrah data is repaired when it is loaded", /\.then\(repairSurahBangla\)\.then\(applyEnglish\)/.test(read(LOAD)) && /import \{ repairSurahBangla \} from "\.\/bn-text-repair\.js"/.test(read(LOAD)));
 console.log(`\n==== Bangla text repair (3 Dec): ${pass} passed, ${fail} failed${MUTATE ? ` [MUTATE=${MUTATE}]` : ""} ====`);
 process.exit(fail ? 1 : 0);
