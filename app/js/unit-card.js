@@ -122,6 +122,7 @@ export function renderUnitCardHtml({
   achievedLine = "", wbwLine = "",
   insideTitle = "", insideItems = [],
   fullTextHtml = "",
+  canStep = false, // the Owner, 2 Dec 2026: ‹ › to the previous / next unit of the same kind, offered when the card IS the chosen Study Unit
 } = {}) {
   const actionsHtml = [
     noteItemHtml(),
@@ -139,6 +140,7 @@ export function renderUnitCardHtml({
       <div class="ayah-sheet-handle" aria-hidden="true"></div>
       ${ladderHtml}
       <div class="ayah-sheet-header">
+        ${canStep ? `<span class="ayah-sheet-nav-pair unit-card-nav-pair"><button type="button" class="ayah-sheet-nav" data-unit-card-step="-1" aria-label="${escapeHtml(t("Previous unit"))}" title="${escapeHtml(t("Previous unit"))}">‹</button><button type="button" class="ayah-sheet-nav" data-unit-card-step="1" aria-label="${escapeHtml(t("Next unit"))}" title="${escapeHtml(t("Next unit"))}">›</button></span>` : ""}
         <button type="button" class="ayah-sheet-homeback" data-unit-card-close data-unit-card-homeback aria-label="${escapeHtml(t("Back"))}" title="${escapeHtml(t("Back"))}">←</button>
         <span class="ayah-sheet-ref">${escapeHtml(unitLabel)}${ref ? ` · ${escapeHtml(ref)}` : ""}</span>
         <button type="button" class="ayah-sheet-close" data-unit-card-close aria-label="${escapeHtml(t("Close"))}">×</button>
@@ -221,6 +223,7 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
   // The Owner, 2 Nov 2026 (a screenshot: "the corner's cross button doesn't work"): querySelector wired only the FIRST close
   // button (← Back), so the corner × never closed the Unit card. Every close button is wired.
   card.querySelectorAll("[data-unit-card-close]").forEach((b) => b.addEventListener("click", () => callbacks.onClose?.()));
+  card.querySelectorAll("[data-unit-card-step]").forEach((b) => b.addEventListener("click", () => callbacks.onStep?.(Number(b.dataset.unitCardStep))));
   wireUnitLadder(card, (rungUnitKey) => callbacks.onRung?.(rungUnitKey));
   wireApproachStagePicker(card, {
     onApproachPicked: (approachId) => callbacks.onApproachPicked?.(approachId),
