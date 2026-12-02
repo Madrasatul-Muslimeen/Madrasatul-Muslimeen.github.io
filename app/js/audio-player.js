@@ -239,6 +239,8 @@ export const RECITERS = {
     // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
     openingSpan: { fromMs: 3440, toMs: 8570 },
     ready: WAQIAH_READY,
+    fileExt: ".webm", // what a downloaded copy is called (the recording is Opus in a .webm, not an mp3)
+    bytes: 13036416, // the size of the one recording in this repository, for "about N MB" before it is saved (recitation-offline.js)
     surahUrl: (surah) => (surah === 56 ? WAQIAH_AUDIO_URL : null),
     timestampsUrl: WAQIAH_TIMESTAMPS_URL,
   },
@@ -538,7 +540,29 @@ function clearBoundaryListener() {
  */
 function setMediaSource(el, url) {
   currentMediaUrl = url;
-  el.src = url;
+  el.src = localBlobUrls.get(url) ?? url; // a recording kept on this device plays from the kept copy (no network)
+}
+
+// The Owner, 2 Dec 2026 ("Enable both Archive and offline options" for ZikrullahTV Studio): the Wāqiʿah recording lives in this repository, not on archive.org,
+// so when the reader has SAVED it for offline (recitation-offline.js puts it in the worker's mm-audio cache) it is played from that kept copy. Nothing changes
+// for a reader who has not saved it, or for any archive.org reciter: they still stream.
+const LOCAL_RECITATION_RE = /^\/tools\/quran-data-pull\/output\/audio\/[^/]+\.webm$/;
+const localBlobUrls = new Map();
+let localCacheName = null; // the worker's recitation cache: told by recitation-offline.js (the one place that names it), so this file never spells it
+export function setLocalRecitationCache(name) { localCacheName = name; }
+export function isLocalRecitationUrl(u) { return typeof u === "string" && LOCAL_RECITATION_RE.test(u); }
+async function prepareLocalSource(url) {
+  if (!isLocalRecitationUrl(url) || localBlobUrls.has(url) || typeof caches === "undefined" || !localCacheName) return;
+  try {
+    const hit = await caches.match(new URL(url, location.href).href, { cacheName: localCacheName });
+    if (hit) localBlobUrls.set(url, URL.createObjectURL(await hit.blob()));
+  } catch { /* no kept copy: stream as usual */ }
+}
+/** The kept copy was removed: let go of its memory, so the next play streams again. */
+export function forgetLocalRecitation(url) {
+  const b = localBlobUrls.get(url);
+  if (b) { try { URL.revokeObjectURL(b); } catch { /* nothing to free */ } localBlobUrls.delete(url); }
+  if (currentMediaUrl === url) currentMediaUrl = null; // the shared element still holds the old copy: make the next play load again
 }
 
 /** True while the shared element is holding nothing but the silent unlock clip. */
@@ -771,7 +795,7 @@ function seekTo(el, url, seconds) {
   // "is this a different file?" answered no, no reload was attempted, and
   // pressing Play again did nothing at all for the rest of the session.
   if (currentMediaUrl !== url || el.error) {
-    return new Promise((resolve, reject) => {
+    return prepareLocalSource(url).then(() => new Promise((resolve, reject) => {
       // Shell round 26 -- TWO real defects fixed here, both invisible until a
       // file actually fails to load (which is exactly the owner's case):
       //
@@ -802,7 +826,7 @@ function seekTo(el, url, seconds) {
       el.addEventListener("loadedmetadata", onMeta);
       el.addEventListener("error", onErr);
       setMediaSource(el, url); // setting src triggers the load that will fire one of the two above
-    });
+    }));
   }
   el.currentTime = seconds;
   return Promise.resolve();
