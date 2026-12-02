@@ -1189,3 +1189,4 @@ total). Allocated by the MMSA Architect.
 15.41: Quran Study unit-card nav and Approach asks for the unit (#1845). Allocated by the MMSA Architect.
 15.42: Quran Study reciter order ▲▼ and Ayah 1 title bar (#1849). Allocated by the MMSA Architect.
 15.43: Quran Study refresh restores the Read place (#1850). Allocated by the MMSA Architect.
+15.44: Aʿūdhu pause shortened; Arabic reciter says the Basmalah (#1853). Allocated by the MMSA Architect.
