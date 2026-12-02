@@ -5115,6 +5115,14 @@
   /* Codex review (17 Nov 2026): on a short screen (a phone on its side) the card is never taller than the screen, so its body scrolls and ▶ Play can be reached. */
   #ayahPlayDlg .ayah-copy-box { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); }
   .ayah-play-list { display: grid; gap: 0.35rem; }
+  .reciter-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; min-width: 0; }
+  .reciter-row > label { flex: 1 1 auto; min-width: 0; }
+  .reciter-ticks:has(.reciter-row) { display: grid; gap: 0.25rem; }
+  .reciter-order { display: inline-flex; align-items: center; gap: 0.2rem; flex: 0 0 auto; } /* the Owner, 2 Dec 2026: place in the order of play, ▲ ▼ to move it */
+  .reciter-order-n { min-width: 1.2rem; text-align: center; font-size: 0.85rem; color: var(--card-heading, #1f3a6e); }
+  .reciter-order-btn { width: 40px; height: 40px; padding: 0; margin: 0; border: 1px solid var(--card-line, #d8cfa9); border-radius: 0.5rem; background: var(--card-bg-inset, #fff); color: var(--card-heading, #1f3a6e); font-size: 0.9rem; line-height: 1; cursor: pointer; }
+  .reciter-order-btn:disabled { opacity: 0.35; cursor: default; }
+  .reciter-order-note { margin: 0.2rem 0 0; }
   .ayah-play-list label, .ayah-play-loop { display: flex; align-items: center; gap: 0.5rem; min-height: 40px; }
   .ayah-play-list input, .ayah-play-loop input { width: 22px; height: 22px; flex: 0 0 auto; }
   .ayah-copy-dlg { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: 16px; background: rgba(10,16,30,0.45); }
@@ -8513,7 +8521,7 @@
       renderAssignDropdown, wireAssignDropdown, checkedAssignees, buildClaimResultMessage,
     } from "./js/way-modal.js";
     import {
-      RECITERS, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
+      RECITERS, insertReciterByDefault, moveReciter, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
       setLoop, setPlaybackErrorHandler, setAyahChangeHandler, stop as stopAudio, playDrill, stopDrill,
       warmSegmentedTimestamps, pause as pauseAudio, resume as resumeAudio, isPlaying, isPaused, isRunContinuing, unlockAudio,
       setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler,
@@ -23771,7 +23779,7 @@
           <div class="ayah-copy-head"><h3 id="ayahPlayTitle">▶ ${escapeHtml(t("Play options"))}</h3><button type="button" class="ayah-copy-x" data-play-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
           <div class="ayah-copy-body">
             <div class="ayah-copy-row ayah-play-reciters" role="group" aria-label="${escapeHtml(t("Listening"))}"><span class="ayah-copy-lab">${escapeHtml(t("Listening"))}</span>
-              <div class="ayah-play-list">${reciterIds.map((id) => `<label><input type="checkbox" data-play-reciter="${escapeHtml(id)}"${ticked.has(id) ? " checked" : ""}> ${escapeHtml(t(RECITERS[id].label))}</label>`).join("")}</div></div>
+              <div class="ayah-play-list">${reciterIds.map((id) => `<div class="reciter-row"><label><input type="checkbox" data-play-reciter="${escapeHtml(id)}"${ticked.has(id) ? " checked" : ""}> ${escapeHtml(t(RECITERS[id].label))}</label>${reciterOrderHtml(id, "data-play-move", reciterIds)}</div>`).join("")}${(drillSelectedReciterIds ?? []).filter((x) => reciterIds.includes(x)).length > 1 ? `<p class="opt-note reciter-order-note">${escapeHtml(t("Plays in this order for each āyah. Use ▲ ▼ to change it."))}</p>` : ""}</div></div>
             <div class="ayah-copy-row"><label class="ayah-copy-lab" for="ayahPlayRepeat">${escapeHtml(t("Repeat"))}</label><select id="ayahPlayRepeat" data-play-repeat>${[1, 2, 3, 5, 10].map((n) => `<option value="${n}"${String(n) === String(repeat) ? " selected" : ""}>${num(n)}×</option>`).join("")}</select></div>
             <div class="ayah-copy-row"><label class="ayah-copy-lab" for="ayahPlayMode">${escapeHtml(t("Mode"))}</label><select id="ayahPlayMode" data-play-mode><option value="each"${mode === "each" ? " selected" : ""}>${escapeHtml(t("Each Ayah"))}</option><option value="whole"${mode === "whole" ? " selected" : ""}>${escapeHtml(t("Whole Unit"))}</option></select></div>
             ${mode === "whole" ? `<p class="opt-note ayah-play-note" data-play-note>${escapeHtml(t("A reciter with only a whole-sūrah recording plays only when no other reciter is ticked."))}</p>` : ""}
@@ -23794,6 +23802,8 @@
       const setReal = (sel, key, value) => { const el = real(sel); if (!el) return; el[key] = value; el.dispatchEvent(new Event("change", { bubbles: true })); };
       dlg.addEventListener("click", (e) => {
         if (e.target === dlg || e.target.closest("[data-play-close]")) { close(); return; }
+        const mv = e.target.closest("[data-play-move]");
+        if (mv) { if (!mv.disabled) { drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, mv.dataset.playMove, Number(mv.dataset.dir)); renderListeningControls(); paint(); } return; } // the Owner, 2 Dec 2026: the order of play
         if (!e.target.closest("[data-play-go]")) return;
         const repeat = Math.max(1, Number(real("#drillRepeatSelect")?.value) || 1), mode = real("#drillModeSelect")?.value ?? "each";
         close();
@@ -23814,9 +23824,8 @@
         if (r) {
           // The choice is written to the shared selection itself, not only through the hidden Study options box: that box exists
           // only for reciters of the CURRENT sūrah, and this āyah may belong to another (Codex review, 17 Nov 2026).
-          const id = r.dataset.playReciter, set = new Set(drillSelectedReciterIds ?? []);
-          if (r.checked) set.add(id); else set.delete(id);
-          drillSelectedReciterIds = [...set];
+          const id = r.dataset.playReciter;
+          drillSelectedReciterIds = r.checked ? insertReciterByDefault(drillSelectedReciterIds, id) : (drillSelectedReciterIds ?? []).filter((x) => x !== id);
           const box = real(`.drill-reciter-check[value="${CSS.escape(id)}"]`);
           if (box) { box.checked = r.checked; box.dispatchEvent(new Event("change", { bubbles: true })); }
           return;
@@ -28849,6 +28858,17 @@
     }
 
     document.getElementById("tabStudyOptionsBtn")?.addEventListener("click", () => setTimeout(renderPrintedOffline, 0));
+    /** The Owner, 2 Dec 2026 ("How to set the order of play?"): a ticked reciter shows its place (1, 2, 3 ...) and ▲ ▼ to play earlier / later, in the Listening card
+        and in the Play options card alike. Shown only while two or more are ticked (one reciter has no order). `attr` is the data attribute the page's listener reads. */
+    function reciterOrderHtml(id, attr, availableIds) {
+      const order = (drillSelectedReciterIds ?? []).filter((x) => availableIds.includes(x));
+      const at = order.indexOf(id);
+      if (at < 0 || order.length < 2) return "";
+      const up = t("Play earlier"), down = t("Play later");
+      return `<span class="reciter-order"><b class="reciter-order-n" aria-label="${escapeHtml(t("Place {n} in the order of play", { n: num(at + 1) }))}">${num(at + 1)}</b>`
+        + `<button type="button" class="reciter-order-btn" ${attr}="${escapeHtml(id)}" data-dir="-1" aria-label="${escapeHtml(up)}" title="${escapeHtml(up)}"${at === 0 ? " disabled" : ""}>▲</button>`
+        + `<button type="button" class="reciter-order-btn" ${attr}="${escapeHtml(id)}" data-dir="1" aria-label="${escapeHtml(down)}" title="${escapeHtml(down)}"${at === order.length - 1 ? " disabled" : ""}>▼</button></span>`;
+    }
     function renderListeningControls() {
       renderRecitationOffline();
       renderPrintedOffline();
@@ -28872,8 +28892,9 @@
           ${reciters.map((r) => {
             // QR Lead audit 4: a reciter whose own name already says "whole surah only" read it twice.
             const note = reciterSupportsSingleAyah(r.id) || /whole surah only/i.test(r.label) ? "" : ` <span style="color:#888;">${t("(whole surah only)")}</span>`;
-            return `<label><input type="checkbox" class="drill-reciter-check" value="${r.id}" ${drillSelectedReciterIds.includes(r.id) ? "checked" : ""}/> ${t(r.label)}${note}</label>`;
+            return `<div class="reciter-row"><label><input type="checkbox" class="drill-reciter-check" value="${r.id}" ${drillSelectedReciterIds.includes(r.id) ? "checked" : ""}/> ${t(r.label)}${note}</label>${reciterOrderHtml(r.id, "data-reciter-move", reciters.map((x) => x.id))}</div>`;
           }).join("")}
+          ${(drillSelectedReciterIds ?? []).filter((x) => reciters.some((r) => r.id === x)).length > 1 ? `<p class="opt-note reciter-order-note">${escapeHtml(t("Plays in this order for each āyah. Use ▲ ▼ to change it."))}</p>` : ""}
         </div>`;
 
       drillControlsEl.innerHTML = `
@@ -28905,12 +28926,19 @@
         // before that one" will read when the owner asks for it -- recording
         // it now costs nothing and means that round is a UI job, not a data one.
         const id = e.target.value;
+        // The Owner, 2 Dec 2026: an Arabic reciter ticked after a translation still plays first by default; ▲ ▼ set any other order.
         drillSelectedReciterIds = e.target.checked
-          ? [...drillSelectedReciterIds.filter((x) => x !== id), id]
+          ? insertReciterByDefault(drillSelectedReciterIds, id)
           : drillSelectedReciterIds.filter((x) => x !== id);
         adoptFirstTickedReciter();
         warmSegmentedTimestamps(); // a real gesture that precedes Play
         renderRecitationOffline();
+      });
+      drillReciterChecks.addEventListener("click", (e) => {
+        const b = e.target.closest?.("[data-reciter-move]"); if (!b || b.disabled) return;
+        drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, b.dataset.reciterMove, Number(b.dataset.dir));
+        adoptFirstTickedReciter();
+        renderListeningControls();
       });
       drillRepeatSelect.addEventListener("change", () => { drillRepeatCount = Number(drillRepeatSelect.value); });
       drillModeSelect.addEventListener("change", () => { drillMode = drillModeSelect.value; });
