@@ -5471,6 +5471,8 @@
   .ayah-sheet-loc[aria-expanded="true"], .ayah-sheet-more[aria-expanded="true"] { background: #1f3a6e; color: #fff; border-color: #1f3a6e; }
   .ayah-sheet-more { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; margin: 0; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font-size: min(1.4rem, 26px); line-height: 1; cursor: pointer; }
   .ayah-sheet-nav-pair { flex: 0 0 auto; }
+  .ayah-sheet-header .unit-card-nav-pair { order: 2; margin-inline-start: auto; }
+  .unit-card .ayah-sheet-header .ayah-sheet-ref { flex: 1 1 6rem; min-width: 0; } /* the title gives way, so ‹ › ← × stay on ONE line from 320px (measured: wrapped × at 390 with the 12rem basis) */ /* the Owner, 2 Dec 2026: the empty space beside ← on a unit card */
   .ayah-sheet-nav-play { font-size: 1.05rem; }
   /* below 380px the two words do not both fit beside the 120px ‹ ▶ › and the 40px ⋮ (measured: Location needs about 100px, Ayah about 67px): Location keeps 📍 ▾ (its name stays in aria-label) and Ayah takes the rest */
   @media (max-width: 379.98px) { .ayah-sheet-loc-label { display: none; } .ayah-sheet-loc { flex: 0 0 auto; padding: 0 0.55rem; } }
@@ -24973,11 +24975,20 @@
         achievedLine: "", wbwLine: "",
         insideTitle: "", insideItems: [],
         fullTextHtml: unitCardFullText?.key === info.unitKey ? unitCardFullText.html : "",
+        canStep: info.unitType !== "ayah" && currentUnitInfo().unitKey === info.unitKey, // the Owner, 2 Dec 2026: ‹ › on the unit card
       });
       fillUnitCardFullText(info);
       mountClaimForPicker(ayahActionSheetMountEl, "[data-gac-record-title]"); // 👥 who this records for
       attachUnitCardHandlers(ayahActionSheetMountEl, {
         onClose: closeUnitCard,
+        // The Owner, 2 Dec 2026 ("add nav buttons here ... previous/next"): the page's own Previous / Next unit, then the card for the unit it lands on.
+        onStep: async (dir) => {
+          const before = currentUnitInfo().unitKey;
+          await stepUnit(dir);
+          const now = currentUnitInfo();
+          if (now.unitKey === before) return; // already at the first / last one
+          openUnitCard(now.unitKey, { surah: currentSurahNum, ayah: currentAyahNum });
+        },
         onRung: (rungUnitKey) => {
           const { unitType: rungType, parts } = parseUnitKey(rungUnitKey);
           if (rungType === "ayah") { const [s, a] = parts.map(Number); openAyahActionSheet(`${s}:${a}`); return; }
