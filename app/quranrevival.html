@@ -2710,10 +2710,9 @@
   @media (max-width: 899.98px) { .read-loc-page { display: none; } .read-loc-btn { padding: 0; width: 36px; min-width: 36px; } } /* tablet: the bar has ~43px to spare, so the pin is icon-only there too */
   /* The Owner, 17 Nov 2026 ("Page should go inside the location button"): from 400 to 899px the pin carries its page, "📍 Page 262", and the gold
      "Page 262" chip that said the same thing steps aside. Only when the unit IS a page: any other unit (Range / Ruku' / Juz / Surah) keeps its own chip and the pin stays icon-only. */
+  /* The Owner, 2 Dec 2026 ("Showing only location icon is enough. Make space for home button there."): the pin is the icon alone again, so the
+     17 Nov rule that wrote "Page N" inside it is gone; the gold Page chip still steps aside, and the freed width is the bar's. */
   @media (min-width: 400px) and (max-width: 899.98px) {
-    #readBar:has(.read-unit-chip[data-unit-type="page"]) .read-loc-btn { width: auto; min-width: 40px; padding: 0 0.55rem; }
-    #readBar:has(.read-unit-chip[data-unit-type="page"]) .read-loc-page { display: inline; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
-    #readBar:has(.read-unit-chip[data-unit-type="page"]) .read-loc-page::before { content: attr(data-word) " "; }
     #readBar:has(.read-unit-chip[data-unit-type="page"]) .read-loc-page:empty { display: none; }
     .read-unit-chip[data-unit-type="page"] { display: none; }
   }
@@ -3160,7 +3159,8 @@
      #readToolsMenu, never on screen) and the bar's ⋮ sheet shows a "Show" group that mirrors them (showGroupHtml(), data-qm-layer) and presses them. */
   #readShowHome { display: none; }
   .qm-show { display: none; }
-  @media (max-width: 899.98px) { .qm-show:not([hidden]) { display: block; } }
+  /* The Owner, 2 Dec 2026 ("remove duplicate Translation n WbW buttons"): the sheet's English / Bangla / Word by Word tiles hold these same choices, so this group is no longer drawn (it stays in the page, where the tiles press the real switches). */
+  @media (max-width: 899.98px) { .qm-show:not([hidden]) { display: none; } }
   .qm-show .qm-show-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .qm-show .qm-show-sw { position: relative; display: inline-flex; align-items: center; height: 40px; box-sizing: border-box; margin: 0; padding: 0 0.85rem; border: 1.5px solid #1F3A6E; border-radius: 999px; background: #fff; color: #1F3A6E; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .qm-show .qm-show-sw:has(input:checked) { background: #1F3A6E; color: #fff; }
