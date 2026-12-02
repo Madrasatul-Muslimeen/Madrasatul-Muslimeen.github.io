@@ -3386,3 +3386,5 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.37** (2026-12-01): Back is the arrow alone; clean invite title (#1838).
 - **v15.38** (2026-12-01): Quran Study ayah menu tiles, Home buttons, card order (#1841).
 - **v15.39** (2026-12-02): Quran Study pin icon, no duplicate Show, Arabic reciters first (#1843).
+- **v15.40** (2026-12-02): Built-in bookmarks under Bookmark Set for You (#1846).
+- **v15.41** (2026-12-02): Quran Study unit-card nav and Approach asks for the unit (#1845).

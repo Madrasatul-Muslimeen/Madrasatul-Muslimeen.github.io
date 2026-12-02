@@ -1185,3 +1185,5 @@ total). Allocated by the MMSA Architect.
 15.37: Back is the arrow alone; clean invite title (#1838). Allocated by the MMSA Architect.
 15.38: Quran Study ayah menu tiles, Home buttons, card order (#1841). Allocated by the MMSA Architect.
 15.39: Quran Study pin icon, no duplicate Show, Arabic reciters first (#1843). Allocated by the MMSA Architect.
+15.40: Built-in bookmarks under Bookmark Set for You (#1846). Allocated by the MMSA Architect.
+15.41: Quran Study unit-card nav and Approach asks for the unit (#1845). Allocated by the MMSA Architect.
