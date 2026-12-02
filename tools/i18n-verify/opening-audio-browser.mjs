@@ -21,10 +21,7 @@ const MUT = {
   repeat: [FILE, "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n    do {\n      covered.clear();", "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    do {\n      if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n      covered.clear();"],
   nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
-  sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
-", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
-  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));
-"],
+  sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));\n"],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
