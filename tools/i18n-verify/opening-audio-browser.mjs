@@ -9,6 +9,7 @@
 //   --mutate=nospan      the al-Wāqiʿah recording has no own Basmalah span           -> F FAILS
 //   --mutate=nomark      the page never marks the sounding block                       -> H "the sounding block is marked" FAILS (needs the opening blocks on the tree)
 //   --mutate=sorts      playDrill re-sorts the reciters Arabic-first, overriding the Owner's order  -> J "the order given is the order played" FAILS
+//   --mutate=firstreciter  the Basmalah goes to whichever reciter is listed first, a translation included -> K "an Arabic reciter says the Basmalah" FAILS
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -22,6 +23,7 @@ const MUT = {
   nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
   sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));\n"],
+  firstreciter: [FILE, "    ?? (reciterIds ?? []).find((id) => RECITERS[id]?.lang === \"ar\" && reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id))\n", "\n"],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -36,8 +38,8 @@ const silent = (() => { const n = 2400, b = Buffer.alloc(44 + n * 2); b.write("R
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 async function open({ failAudhu = false } = {}) {
   const ctx = await newContext(browser, { banner: false, viewport: { width: 1280, height: 900 } });
-  const requests = [];
-  ctx.on("request", (rq) => { const u = rq.url(); const m = /archive\.org\/download\/[^/]+\/(\d{3})(\d{3})\.mp3/.exec(u); if (m) requests.push(`${Number(m[1])}:${Number(m[2])}`); else if (/audhu\.mp3/.test(u)) requests.push("audhu"); else if (/waqiah\.webm/.test(u) && !requests.includes("waqiah")) requests.push("waqiah"); });
+  const requests = [], urls = [];
+  ctx.on("request", (rq) => { const u = rq.url(); if (/archive\.org\/download/.test(u)) urls.push(u); const m = /archive\.org\/download\/[^/]+\/(\d{3})(\d{3})\.mp3/.exec(u); if (m) requests.push(`${Number(m[1])}:${Number(m[2])}`); else if (/audhu\.mp3/.test(u)) requests.push("audhu"); else if (/waqiah\.webm/.test(u) && !requests.includes("waqiah")) requests.push("waqiah"); });
   await ctx.route("**/archive.org/**", (r) => r.fulfill({ status: 200, contentType: "audio/wav", body: silent, headers: { "access-control-allow-origin": "*" } }));
   if (failAudhu) await ctx.route("**/audhu.mp3", (r) => r.abort("failed"));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript", body: src.split(a).join(b) }); }); }
@@ -46,7 +48,7 @@ async function open({ failAudhu = false } = {}) {
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
   await sleep(page, 600);
   await page.mouse.click(5, 5); // a user gesture, so the media element may play
-  return { ctx, page, requests };
+  return { ctx, page, requests, urls };
 }
 // run playDrill in the page and log, in ONE order, the opening steps and the āyāt it announces
 const run = (page, args, { loop = false, stopAfterSecondFirstAyah = false } = {}) => page.evaluate(async ({ args, loop, stopAfterSecondFirstAyah }) => {
@@ -106,6 +108,14 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   check("J: the order given is the order played: Waqiah listed first is requested BEFORE the English of the same āyah", wFirst.indexOf("waqiah") >= 0 && wFirst.indexOf("waqiah") < wFirst.indexOf("56:2"), JSON.stringify(wFirst));
   const eFirst = await first(["en_ibraheemwalk", "waqiah"]);
   check("J: ...and the English listed first plays BEFORE Waqiah (an order the Owner set is respected, not re-sorted)", eFirst.indexOf("56:2") >= 0 && eFirst.indexOf("56:2") < eFirst.indexOf("waqiah"), JSON.stringify(eFirst));
+}
+{
+  // K (the Owner, 2 Dec 2026): with an English reciter listed BEFORE the Arabic one, the Basmalah is still the ARABIC reciter's, never the English "In the name of Allah".
+  const { ctx, page, requests, urls } = await open();
+  await run(page, { surahNum: 2, fromAyah: 1, toAyah: 2, reciterIds: ["en_ibraheemwalk", "ar"] });
+  const firstArchive = urls.find((u) => /\/001001\.mp3/.test(u)) ?? "";
+  check("K: an Arabic reciter says the Basmalah even when a translation is listed first (not the English one)", requests[0] === "audhu" && /abdullah-ali-basfar/.test(firstArchive) && !/ibraheem-walk/.test(firstArchive), JSON.stringify({ requests, firstArchive }));
+  await ctx.close();
 }
 {
   const { ctx, page, requests } = await open({ failAudhu: true });

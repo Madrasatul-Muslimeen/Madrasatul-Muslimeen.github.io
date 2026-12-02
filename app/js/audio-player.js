@@ -1270,7 +1270,10 @@ function playSpanAndWait(url, fromMs, toMs, signal) {
  */
 async function playOpening(surahNum, steps, reciterIds, signal) {
   const emit = (id) => { if (onOpeningStep) onOpeningStep(surahNum, id); };
+  // The Owner, 2 Dec 2026 ("the 1st āyah's translation starts before the Arabic"): the Basmalah is Arabic, so an ARABIC reciter says it whatever order the reciters are
+  // listed in. Taking simply the first reciter offering Al-Fātiḥah made a translation (listed first) read "In the name of Allah" ahead of the Arabic.
   const basmalahReciter = (reciterIds ?? []).find((id) => RECITERS[id]?.openingSpan && reciterIsReady(id) && reciterOffersSurah(id, surahNum))
+    ?? (reciterIds ?? []).find((id) => RECITERS[id]?.lang === "ar" && reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id))
     ?? (reciterIds ?? []).find((id) => reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id));
   try {
     for (const id of steps) {
