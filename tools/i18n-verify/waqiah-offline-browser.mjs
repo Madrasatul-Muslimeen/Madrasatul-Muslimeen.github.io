@@ -52,7 +52,7 @@ await page.addInitScript(() => { window.__aud = []; });
 let r0 = await playIt();
 check("control: with nothing saved and the network cut, the recording does not play", !!r0.err, JSON.stringify(r0));
 await ctx.unroute("**/waqiah.webm");
-await page.click("#recitOfflineSave"); await page.waitForFunction(() => /Saved for offline/.test(document.getElementById("recitOfflineStatus")?.textContent ?? ""), null, { timeout: 60000 }).catch(() => {});
+await page.click("#recitOfflineSave", { timeout: 5000 }).catch(() => {}); await page.waitForFunction(() => /Saved for offline/.test(document.getElementById("recitOfflineStatus")?.textContent ?? ""), null, { timeout: 60000 }).catch(() => {});
 c = await card();
 const kept = await hasCopy();
 check("Save for offline keeps the recording (the worker's cache holds waqiah.webm) and lists the sūrah with a Remove", kept.includes("/tools/quran-data-pull/output/audio/waqiah.webm") && c?.remove, JSON.stringify({ kept, remove: c?.remove }));
@@ -72,12 +72,12 @@ const r1 = await playKept();
 check("with the network cut, the saved recording plays (from the kept copy: a blob: source that is moving)", !r1.err && r1.els.some((e) => e.s === "blob:" && e.t > 0), JSON.stringify(r1));
 // download
 await ctx.unroute("**/waqiah.webm"); // the download is made from the network copy (online, as a reader would)
-const dl = page.waitForEvent("download", { timeout: 60000 }).catch(() => null);
-await page.click("#recitFileBtn");
+const dl = page.waitForEvent("download", { timeout: 15000 }).catch(() => null);
+await page.click("#recitFileBtn", { timeout: 5000 }).catch(() => {}); // a missing button is a named failure below, not a crash
 const d = await dl;
 check("Download gives one file named for the sūrah, as .webm", !!d && /^056 - .*\.webm$/.test(d.suggestedFilename()), d ? d.suggestedFilename() : "no download");
 // remove
-await page.click("#recitOfflineRemove"); await page.waitForTimeout(1500);
+await page.click("#recitOfflineRemove", { timeout: 5000 }).catch(() => {}); await page.waitForTimeout(1500);
 await ctx.route("**/waqiah.webm", (r) => r.abort("failed"));
 const after = await hasCopy();
 check("Remove takes the recording out of the cache", !after.includes("/tools/quran-data-pull/output/audio/waqiah.webm"), JSON.stringify(after));
