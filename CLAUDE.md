@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-Quran Study: Take an Approach now goes on the unit already on screen. A short note names the unit with a Change unit button, for the first 3 taps on a device. This retires the ask-first of v15.45 on the Owner's answer (2 Dec 2026).
+**Current milestone: v15.46 on `main`** (2 Dec 2026 Sydney, shown as "v15.46 - 02.Dec.2026"). **Quran Study:** Take an Approach now goes on the unit already on screen. A short note names the unit with a Change unit button, for the first 3 taps on a device. This retires the ask-first of v15.45 on the Owner's answer (2 Dec 2026).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
