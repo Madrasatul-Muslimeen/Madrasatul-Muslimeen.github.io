@@ -7,6 +7,7 @@
 //   --mutate=nohidefold  removing a built-in folder leaves what is in it            -> "removing a built-in folder removes what is in it" FAILS
 //   --mutate=mutates     the overlay writes into the person's own document          -> "the overlay does not change the person's own document" FAILS
 //   --mutate=flatparent  re-enabling a nested folder puts it at the top level        -> "a nested folder keeps its built-in parent when made built-in again" FAILS
+//   --mutate=noroot      built-ins are drawn at the top level again                 -> "every built-in sits under one folder named Bookmark Set for You" FAILS
 //   --mutate=dupeown     the owner sees a second copy of what they made built-in    -> "the owner sees their own folder, not a second copy" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -19,6 +20,7 @@ const MUT = {
   nohidefold: [F, "for (let grew = true; grew; ) { grew = false; for (const f of liveF) if (f.parentId && hiddenF.has(f.parentId) && !hiddenF.has(f.id)) { hiddenF.add(f.id); grew = true; } }\n  const folders = liveF.filter((f) => !hiddenF.has(f.id));\n  const items = s.items.filter((i) => !i.retired && !hidden.has(i.id) && !hiddenF.has(i.folderId));", "const folders = liveF.filter((f) => !hiddenF.has(f.id));\n  const items = s.items.filter((i) => !i.retired && !hidden.has(i.id));"],
   mutates: [F, "  return { ...(bookmarksDoc ?? {}), folders: [...(bookmarksDoc?.folders ?? []), ...folders], saved: [...(bookmarksDoc?.saved ?? []), ...saved] };", "  if (bookmarksDoc) { bookmarksDoc.folders = [...(bookmarksDoc.folders ?? []), ...folders]; bookmarksDoc.saved = [...(bookmarksDoc.saved ?? []), ...saved]; return bookmarksDoc; }\n  return { folders, saved };"],
   flatparent: [F, "      : id === folderId && f.parentId && s.folders.some((x) => x.id === builtInIdFor(f.parentId) && !x.retired) ? builtInIdFor(f.parentId) : null;", "      : null;"],
+  noroot: [F, "const withRoot = v.folders.length > 0 || v.items.length > 0;", "const withRoot = false;"],
   dupeown: [F, "const v = { folders: v0.folders.filter((f) => !skippedF.has(f.id)), items: v0.items.filter((i) => !own.has(i.id) && !skippedF.has(i.folderId)) };", "const v = { folders: v0.folders, items: v0.items };"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -91,8 +93,9 @@ check("making a stopped one built-in again brings it back", M.isMadeBuiltIn(M.wi
 // --- what a person sees ---
 const other = { folders: [], saved: [] }; // someone else, with no bookmarks of their own
 const seen = M.overlayBuiltIn(other, full, []);
-check("a member sees the built-ins, flagged, in their own document's shape", seen.folders.length === 2 && seen.saved.length === 3 && seen.folders.every((f) => f.builtIn === true && f.removed === false) && seen.saved.every((i) => i.builtIn === true));
-check("a retired built-in is shown to no one", M.overlayBuiltIn(other, stopped, []).folders.length === 0 && M.overlayBuiltIn(other, stopped, []).saved.length === 1);
+const real = (o) => o.folders.filter((f) => !f.setForYou); // the drawing-only "Bookmark Set for You" folder is not one of the stored built-ins (2 Dec 2026)
+check("a member sees the built-ins, flagged, in their own document's shape", real(seen).length === 2 && seen.saved.length === 3 && real(seen).every((f) => f.builtIn === true && f.removed === false) && seen.saved.every((i) => i.builtIn === true));
+check("a retired built-in is shown to no one", real(M.overlayBuiltIn(other, stopped, [])).length === 0 && M.overlayBuiltIn(other, stopped, []).saved.length === 1);
 const mine = own(), mineSnap = J(mine);
 const ov = M.overlayBuiltIn(mine, full, []);
 check("the person's own entries come first and are untouched", ov.folders.slice(0, 3).map((f) => f.id).join() === "f1,f2,f3" && ov.saved.slice(0, 4).map((b) => b.id).join() === "b1,b2,b3,b4");
@@ -101,9 +104,15 @@ M.overlayBuiltIn(mem, full, []);
 check("the overlay does not change the person's own document", J(mine) === mineSnap && J(mem) === memSnap && mem.saved.length === 1);
 check("the owner sees their own folder, not a second copy", ov.folders.filter((f) => f.builtIn).length === 0 && ov.saved.filter((b) => b.builtIn).length === 0, J(ov.folders.filter((f) => f.builtIn)) + J(ov.saved.filter((b) => b.builtIn)));
 check("a member who removed one built-in bookmark no longer sees it, and sees the rest", M.overlayBuiltIn(other, full, ["bi-b4"]).saved.map((i) => i.id).sort().join() === "bi-b1,bi-b2");
-check("removing a built-in folder removes what is in it", M.overlayBuiltIn(other, full, ["bi-f1"]).folders.length === 0 && M.overlayBuiltIn(other, full, ["bi-f1"]).saved.map((i) => i.id).join() === "bi-b4");
-check("removing only the sub-folder keeps the rest of the folder", M.overlayBuiltIn(other, full, ["bi-f2"]).folders.map((f) => f.id).join() === "bi-f1" && M.overlayBuiltIn(other, full, ["bi-f2"]).saved.map((i) => i.id).sort().join() === "bi-b1,bi-b4");
-check("the person's own removed list is read from their document when none is passed", M.overlayBuiltIn({ folders: [], saved: [], hiddenBuiltIn: ["bi-f1"] }, full).folders.length === 0);
+check("removing a built-in folder removes what is in it", real(M.overlayBuiltIn(other, full, ["bi-f1"])).length === 0 && M.overlayBuiltIn(other, full, ["bi-f1"]).saved.map((i) => i.id).join() === "bi-b4");
+check("removing only the sub-folder keeps the rest of the folder", real(M.overlayBuiltIn(other, full, ["bi-f2"])).map((f) => f.id).join() === "bi-f1" && M.overlayBuiltIn(other, full, ["bi-f2"]).saved.map((i) => i.id).sort().join() === "bi-b1,bi-b4");
+check("the person's own removed list is read from their document when none is passed", real(M.overlayBuiltIn({ folders: [], saved: [], hiddenBuiltIn: ["bi-f1"] }, full)).length === 0);
+// The Owner, 2 Dec 2026: every built-in sits under ONE folder, "Bookmark Set for You".
+const top = M.overlayBuiltIn(other, full, []);
+const root = top.folders.find((f) => f.setForYou);
+check("every built-in sits under one folder named Bookmark Set for You", !!root && root.name === "Bookmark Set for You" && root.parentId === null && real(top).filter((f) => !f.parentId || f.parentId === root.id).every((f) => f.parentId === root.id) && top.saved.filter((i) => !i.folderId || i.folderId === root.id || real(top).some((f) => f.id === i.folderId)).every((i) => i.folderId), J(top.folders.map((f) => [f.id, f.parentId])) + J(top.saved.map((i) => [i.id, i.folderId])));
+check("a nested built-in folder keeps its own parent, and the top ones go under the set", real(top).find((f) => f.id === "bi-f2")?.parentId === "bi-f1" && real(top).find((f) => f.id === "bi-f1")?.parentId === root.id);
+check("with nothing built-in (or everything removed) there is no Bookmark Set for You folder", !M.overlayBuiltIn(other, { folders: [], items: [] }, []).folders.some((f) => f.setForYou) && !M.overlayBuiltIn(other, full, ["bi-f1", "bi-b4"]).folders.some((f) => f.setForYou));
 check("removing a built-in never touches someone else's view", M.overlayBuiltIn(other, full, ["bi-f1", "bi-b4"]).saved.length === 0 && M.overlayBuiltIn(other, full, []).saved.length === 3);
 
 // --- the removed list, and the person's own hidden ids ---

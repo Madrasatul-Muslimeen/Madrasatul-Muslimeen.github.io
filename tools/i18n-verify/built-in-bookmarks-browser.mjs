@@ -1,5 +1,6 @@
 // Built-in bookmark folders and bookmarks in the Bookmarks sheet (the Owner, 30 Nov 2026). Run from the repo root with serve.js on :8080:
 //   node tools/i18n-verify/built-in-bookmarks-browser.mjs [--mutate=NAME]
+//   --mutate=norootattr the Bookmark Set for You folder is drawn as a plain built-in folder -> "every built-in sits under Bookmark Set for You" FAILS
 //   --mutate=oldescape  a quote in a built-in name is not escaped               -> "a quote in a built-in name cannot break out of its attribute" FAILS
 //   --mutate=emptyhide  built-in folders with no bookmarks are not drawn        -> "built-in folders show even when the person has no bookmarks" FAILS
 //   --mutate=noqropen   a Quran built-in is looked up only in the person's list -> "a Quran built-in opens" FAILS
@@ -13,6 +14,7 @@ import { chromium, newContext, openPage } from "./harness.mjs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const NAV = "app/js/bookmark-nav.js", QR = "app/quranrevival.html";
 const MUT = {
+  norootattr: [NAV, '${folder.setForYou ? " data-bm-set-for-you" : ""}', ""],
   oldescape: [NAV, 'import { escapeHtml } from "./html-escape.js";', 'const escapeHtml = (s) => (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");'],
   emptyhide: [NAV, ' && (bookmarksDoc?.folders ?? []).filter((f) => !f.removed).length === 0) {', ') {'],
   noqropen: [QR, "if (!bookmark && /^bi-[A-Za-z0-9_-]+$/.test(bookmarkId)) {", "if (false) {"],
@@ -84,9 +86,27 @@ try {
     const seed = `window.__tenantDoc = () => DATA.tenants[0]; const bm = DATA.bookmarks[0]; bm.folders = []; bm.saved = [];
 DATA.tenants[0].builtInBookmarks = { folders: [{ id: "bi-f1", name: 'Say "hi" x" onfocus="window.__pwn=1', parentId: null }], items: [] };`;
     const { ctx, page } = await open(browser, { seed: seed + AS_STUDENT });
-    check("built-in folders show even when the person has no bookmarks", (await page.locator("details[data-bm-builtin]").count()) === 1 && !/No bookmarks yet/.test(await txt(page)));
+    check("built-in folders show even when the person has no bookmarks", (await page.locator("details[data-bm-builtin]:not([data-bm-set-for-you])").count()) === 1 && !/No bookmarks yet/.test(await txt(page)));
     const attrs = await page.evaluate(() => { const b = document.querySelector("[data-bm-builtin-hide]"); return b ? [...b.attributes].map((a) => a.name) : null; });
     check("a quote in a built-in name cannot break out of its attribute", !!attrs && !attrs.includes("onfocus"), JSON.stringify(attrs));
+    await ctx.close();
+  });
+  await scenario("the Bookmark Set for You folder", async () => {
+    const ctx = await newContext(browser, { banner: false, viewport: { width: 1280, height: 900 }, extraSeedJs: SEED + AS_STUDENT });
+    ctx.setDefaultTimeout(4000);
+    if (MUTATE) { const [f, a, b] = MUT[MUTATE]; await ctx.route(`**/${f.replace(/^app\//, "")}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(f, "utf8").split(a).join(b) })); }
+    const { page } = await openPage(ctx, "/app/arabic-study.html");
+    await page.waitForSelector("#navBar details.nav-cat", { state: "attached" });
+    await page.evaluate(() => { document.querySelector(".nav-cat-bookmark").open = true; });
+    await page.waitForFunction(() => document.querySelector("#navBookmarkList details[data-bm-builtin]"), null, { timeout: 5000 }).catch(() => {});
+    const r = await page.evaluate(() => {
+      document.querySelectorAll("#navBookmarkList details").forEach((d) => { d.open = true; });
+      const root = document.querySelector("#navBookmarkList details[data-bm-set-for-you]");
+      const builtInRows = [...document.querySelectorAll("#navBookmarkList [data-bm-builtin-badge]")].map((b) => b.closest("details, .nav-bm-row"));
+      const outside = [...document.querySelectorAll("#navBookmarkList details[data-bm-builtin], #navBookmarkList .nav-bm-row")].filter((e) => !e.closest("[data-bm-set-for-you]") && e.querySelector("[data-bm-builtin-badge]") && !e.hasAttribute("data-bm-set-for-you")).length;
+      return { label: root?.querySelector("[data-bm-folder-label]")?.textContent?.trim() ?? null, inside: root ? root.querySelectorAll("[data-bm-builtin-badge]").length : 0, outside, hasHide: !!root?.querySelector(":scope > summary [data-bm-builtin-hide]") };
+    });
+    check("every built-in sits under Bookmark Set for You", r.label === "Bookmark Set for You" && r.inside >= 2 && r.outside === 0 && !r.hasHide, JSON.stringify(r));
     await ctx.close();
   });
   await scenario("a failed read is tried again", async () => {
@@ -103,7 +123,8 @@ DATA.tenants[0].builtInBookmarks = { folders: [{ id: "bi-f1", name: 'Say "hi" x"
     await page.evaluate(() => { window.__stubFailReads = []; });
     await page.evaluate(() => { document.querySelector(".nav-cat-bookmark").open = false; }); await page.waitForTimeout(300);
     await page.evaluate(() => { document.querySelector(".nav-cat-bookmark").open = true; });
-    await page.waitForFunction(() => /Start here/.test(document.querySelector("#navBookmarkList")?.innerText ?? ""), null, { timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => (document.querySelectorAll("#navBookmarkList details").forEach((d) => { d.open = true; }), /Start here/.test(document.querySelector("#navBookmarkList")?.innerText ?? "")), null, { timeout: 5000 }).catch(() => {});
+    await page.evaluate(() => document.querySelectorAll("#navBookmarkList details").forEach((d) => { d.open = true; })); // the built-ins sit inside the closed "Bookmark Set for You" folder (2 Dec 2026)
     check("after a failed read the built-ins appear when the menu is opened again", /Start here/.test(await txt(page)));
     await ctx.close();
   });

@@ -15,6 +15,9 @@
 export const BUILT_IN_FIELD = "builtInBookmarks";
 export const HIDDEN_FIELD = "hiddenBuiltIn";
 const PREFIX = "bi-";
+/** The one drawing-only folder every built-in sits under (the Owner, 2 Dec 2026). Its name is the translation KEY; the menu translates it. */
+export const SET_FOR_YOU_ID = "bi-set-for-you";
+export const SET_FOR_YOU_NAME = "Bookmark Set for You";
 const ID = /^[A-Za-z0-9_-]{1,100}$/;
 const MAX_FOLDERS = 200, MAX_ITEMS = 1000, MAX_HIDDEN = 1000, MAX_NAME = 200, MAX_SETTINGS_JSON = 8000;
 
@@ -164,8 +167,13 @@ export function overlayBuiltIn(bookmarksDoc, settings, hiddenIds) {
   const skippedF = new Set(v0.folders.filter((f) => own.has(f.id)).map((f) => f.id));
   const v = { folders: v0.folders.filter((f) => !skippedF.has(f.id)), items: v0.items.filter((i) => !own.has(i.id) && !skippedF.has(i.folderId)) };
   const have = new Set(v.folders.map((f) => f.id));
-  const folders = v.folders.map((f) => ({ id: f.id, name: f.name, parentId: f.parentId && have.has(f.parentId) ? f.parentId : null, builtIn: true, removed: false }));
-  const saved = v.items.map((i) => ({ id: i.id, name: i.name, moduleId: i.moduleId, subjectId: i.subjectId, programId: i.programId, position: i.position, settings: i.settings, folderId: i.folderId && have.has(i.folderId) ? i.folderId : null, builtIn: true, removed: false }));
+  // The Owner, 2 Dec 2026: "Show built-in bookmarks under the same Bookmark naming 'Bookmark Set for You' folder." Every built-in sits under ONE folder
+  // made for drawing only (never stored, never hidden by itself: a person removes the built-ins inside it one by one). It exists only when there is something in it.
+  const withRoot = v.folders.length > 0 || v.items.length > 0;
+  const topOf = (id) => (withRoot && (!id || !have.has(id)) ? SET_FOR_YOU_ID : id && have.has(id) ? id : null);
+  const folders = v.folders.map((f) => ({ id: f.id, name: f.name, parentId: topOf(f.parentId), builtIn: true, removed: false }));
+  if (withRoot) folders.unshift({ id: SET_FOR_YOU_ID, name: SET_FOR_YOU_NAME, parentId: null, builtIn: true, setForYou: true, removed: false });
+  const saved = v.items.map((i) => ({ id: i.id, name: i.name, moduleId: i.moduleId, subjectId: i.subjectId, programId: i.programId, position: i.position, settings: i.settings, folderId: topOf(i.folderId), builtIn: true, removed: false }));
   return { ...(bookmarksDoc ?? {}), folders: [...(bookmarksDoc?.folders ?? []), ...folders], saved: [...(bookmarksDoc?.saved ?? []), ...saved] };
 }
 
