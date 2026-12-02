@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.49 on `main`** (3 Dec 2026 Sydney, shown as "v15.49 - 03.Dec.2026"). Quran Study, the Owner's 3 Dec asks: the Approach-on-the-unit note shows 7 times (its Bangla uses the app's word, পদ্ধতি); the Forms pop-up fits a phone; broken character references are decoded in 44 Bangla āyāt (the source text is also missing letters in a few words, put to the Owner); a bookmark chip shows on the Ayah stripe where a bookmark starts.
+
 **Previous milestone: v15.48 on `main`** (2 Dec 2026 Sydney, shown as "v15.48 - 02.Dec.2026"). **Quran Study:** Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.
 
 **Previous milestone: v15.47 on `main`** (2 Dec 2026 Sydney, shown as "v15.47 - 02.Dec.2026"). **Quran Study:** Quran Study: Sūrah al-Wāqiʿah recitation now opens with Aʿūdhu and Bismillah both taken from the Owner's recording (no shared Aʿūdhu clip). Unless the reader has set an order with the up/down arrows, the Arabic reciter says each āyah first and the chosen translations follow.

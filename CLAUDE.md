@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.49 on `main`** (3 Dec 2026 Sydney, shown as "v15.49 - 03.Dec.2026"). Quran Study, the Owner's 3 Dec asks: the Approach-on-the-unit note shows 7 times (its Bangla uses the app's word, পদ্ধতি); the Forms pop-up fits a phone; broken character references are decoded in 44 Bangla āyāt (the source text is also missing letters in a few words, put to the Owner); a bookmark chip shows on the Ayah stripe where a bookmark starts.
+**Current milestone: v15.50 on `main`** (3 Dec 2026 Sydney, shown as "v15.50 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: Aʿūdhu, the Basmalah and āyah 1 now play as one unbroken stretch of the recording (no pause or re-seek at each join), Aʿūdhu starts at 0 s so it is not cut, the next part lights as the sound reaches it (a 20 ms clock beside the slow timeupdate), and the Basmalah-to-āyah-1 join moves from 8.57 s to 9.2 s where the recording is truly quiet.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
