@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.41 on `main`** (2 Dec 2026 Sydney, shown as "v15.41 - 02.Dec.2026"). **Quran Study: ‹ › on the unit card, and Take an Approach asks for the unit.** #1845 (the Owner's 2 Dec asks, built by the QR Lead 47L): the unit card (Whole Surah, Range, Ruku', Juz, Hizb, Page) carries ‹ › beside ←, stepping to the previous or next unit of that kind and showing its card; and Take an Approach, when no unit has been chosen this visit, opens Choose a Unit with a line saying so, then carries on to the Approach once a unit is chosen (afterwards it goes straight there). Checks: see the CHANGELOG entry.
+**Current milestone: v15.42 on `main`** (2 Dec 2026 Sydney, shown as "v15.42 - 02.Dec.2026"). **Quran Study: you choose the order reciters play in, and Āyah 1's title bar sits after the opening.** #1849 (the Owner's 2 Dec asks, built by the QR Lead 47L): ticked reciters show a place number (1, 2, 3) with ▲▼ in the Listening card and the Play options card, and the order given is the order played (an Arabic reciter ticked after a translation still goes first by default); this REMOVES v15.39's forced Arabic-first sort inside `playDrill`, which would have overridden the Owner's own order. The Waqiah āyah-1 title bar now comes after the sūrah banner and the Aʿūdhu/Basmalah blocks in Read on. Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

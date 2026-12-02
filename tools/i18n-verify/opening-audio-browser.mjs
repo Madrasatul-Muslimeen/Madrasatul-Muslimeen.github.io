@@ -8,7 +8,7 @@
 //   --mutate=repeat      a Loop's next pass says the opening again                   -> E FAILS
 //   --mutate=nospan      the al-Wāqiʿah recording has no own Basmalah span           -> F FAILS
 //   --mutate=nomark      the page never marks the sounding block                       -> H "the sounding block is marked" FAILS (needs the opening blocks on the tree)
-//   --mutate=noorder    playDrill no longer puts the Arabic reciters first (the call is gone)      -> J "Arabic first" FAILS
+//   --mutate=sorts      playDrill re-sorts the reciters Arabic-first, overriding the Owner's order  -> J "the order given is the order played" FAILS
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -21,7 +21,7 @@ const MUT = {
   repeat: [FILE, "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n    do {\n      covered.clear();", "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    do {\n      if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n      covered.clear();"],
   nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
-  noorder: [FILE, "  reciterIds = orderRecitersArabicFirst(reciterIds);\n", ""],
+  sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));\n"],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -98,13 +98,14 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   await ctx.close();
 }
 {
-  // J (the Owner, 2 Dec 2026): ticked English FIRST and Waqiah last, the translation used to begin before Waqiah's Arabic. The wiring, not just
-  // orderRecitersArabicFirst(), is under test: the real playDrill is driven and the order of what is actually requested is read.
-  const { ctx, page, requests } = await open();
-  await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ["en_ibraheemwalk", "waqiah"] });
-  const w = requests.indexOf("waqiah"), e = requests.indexOf("56:2");
-  check("J: Arabic first: with English ticked ahead of Waqiah, the Waqiah recording is requested BEFORE the English of the same āyah", w >= 0 && e >= 0 && w < e, JSON.stringify(requests));
-  await ctx.close();
+  // J (the Owner, 2 Dec 2026: "How to set the order of play?"). UPDATED IN PLACE: v15.39 sorted the Arabic reciters first INSIDE playDrill, which would override an order the
+  // Owner sets with ▲ ▼. playDrill now plays exactly the order it is given (the default Arabic-first order is made when a reciter is ticked, and is proven in
+  // waqiah-reciter.mjs and reciter-order-browser.mjs). The real playDrill is driven with the order each way round and the order of what is requested is read.
+  const first = async (ids) => { const { ctx, page, requests } = await open(); await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ids }); await ctx.close(); return requests; };
+  const wFirst = await first(["waqiah", "en_ibraheemwalk"]);
+  check("J: the order given is the order played: Waqiah listed first is requested BEFORE the English of the same āyah", wFirst.indexOf("waqiah") >= 0 && wFirst.indexOf("waqiah") < wFirst.indexOf("56:2"), JSON.stringify(wFirst));
+  const eFirst = await first(["en_ibraheemwalk", "waqiah"]);
+  check("J: ...and the English listed first plays BEFORE Waqiah (an order the Owner set is respected, not re-sorted)", eFirst.indexOf("56:2") >= 0 && eFirst.indexOf("56:2") < eFirst.indexOf("waqiah"), JSON.stringify(eFirst));
 }
 {
   const { ctx, page, requests } = await open({ failAudhu: true });
