@@ -24447,3 +24447,10 @@ Quran Study: Take an Approach goes straight on the unit already on screen (#1858
 ## v15.47 — 2 Dec 2026 (Sydney) — Waqiah opening from the recording; Arabic first (#1861)
 
 Quran Study: on Sūrah al-Wāqiʿah the recording supplies Aʿūdhu (0.3-3.44 s) and its own Basmalah (#1861, QR Lead 47L; the Owner's ask: "Auju n Bismillah from Waqia, then Arabic, then chosen translations"). playDrill puts Arabic reciters first unless the reader has used the up/down arrows. opening-audio 13/0 (4 mutations fail by name), waqiah-reciter 20/0, reciter-order 21/0, ayah-play-options 42/0, waqiah-offline 9/0. Only a listen can judge it.
+
+## v15.48 — 2 Dec 2026 (Sydney) — Bangla for the new Quran Study labels (#1864)
+
+Built by the QR Lead 47L; reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `app/js/i18n/bn.js` only: Bangla for "Previous unit", "Next unit", "Play earlier", "Play later", "Place {n} in the order of play", the order-of-play hint, "Download audio file", "Taking an Approach on: {unit}" and "Change unit". Draft translations, to be checked by the Owner. One word choice to note: the Approach-on-unit note says অ্যাপ্রোচ where a comment in bn.js calls পদ্ধতি the app's own word for an Approach (both are already used).
+- **Checks (Architect 118L, on 1853396):** bn.js parses; 0 duplicate keys; apps-build-check 59/0.

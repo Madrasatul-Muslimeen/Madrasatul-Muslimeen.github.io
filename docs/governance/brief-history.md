@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.47 on `main`** (2 Dec 2026 Sydney, shown as "v15.47 - 02.Dec.2026"). **Quran Study:** Quran Study: Sūrah al-Wāqiʿah recitation now opens with Aʿūdhu and Bismillah both taken from the Owner's recording (no shared Aʿūdhu clip). Unless the reader has set an order with the up/down arrows, the Arabic reciter says each āyah first and the chosen translations follow.
+
 **Previous milestone: v15.46 on `main`** (2 Dec 2026 Sydney, shown as "v15.46 - 02.Dec.2026"). **Quran Study:** Take an Approach now goes on the unit already on screen. A short note names the unit with a Change unit button, for the first 3 taps on a device. This retires the ask-first of v15.45 on the Owner's answer (2 Dec 2026).
 
 **Previous milestone: v15.45 on `main`** (2 Dec 2026 Sydney, shown as "v15.45 - 02.Dec.2026"). **Quran Study: the Sūrah al-Wāqiʿah recording (ZikrullahTV Studio) can be saved for offline and downloaded.** #1854 (the Owner's 2 Dec ask, "Enable both Archive n offline options", built by the QR Lead 47L): in Study options ▸ Listening ▸ "Recitation for offline" the Wāqiʿah recording now has Save for offline and Download, like the archive.org reciters (a saved copy plays with the network cut; the download is a .webm). **"Archive" was read as the Download copy:** uploading to archive.org would be an outward upload under the Owner's own account, was NOT done, and is put to the Owner. The allow-list stays closed to other hosts. Checks: see the CHANGELOG entry.
