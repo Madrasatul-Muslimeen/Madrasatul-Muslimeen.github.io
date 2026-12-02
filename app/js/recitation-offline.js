@@ -14,7 +14,7 @@
 // What is "saved": a sūrah is listed as saved only when EVERY one of its files is in the cache (per-āyah reciters: one
 // file per āyah; whole-sūrah reciters: one file). A save that stops part-way keeps the files it got (a retry skips them)
 // but does not list the sūrah.
-import { RECITERS } from "./audio-player.js";
+import { RECITERS, isLocalRecitationUrl, forgetLocalRecitation } from "./audio-player.js";
 import { t, num } from "./i18n.js";
 
 export const RECITATION_CACHE = "mm-audio-v1";
@@ -35,9 +35,19 @@ export function recitationUrls(reciterId, surah, ayahCount) {
     if (u) urls.push(u);
   }
   urls = urls.filter(Boolean);
-  if (!urls.length || !urls.every((u) => u.startsWith(HOST_PREFIX))) return null;
+  // The Owner, 2 Dec 2026: a recording kept in THIS repository (the Wāqiʿah one) can be saved too: its address is made absolute so the worker's cache can hold it.
+  urls = urls.map((u) => (isLocalRecitationUrl(u) && typeof location !== "undefined" ? new URL(u, location.href).href : u));
+  if (!urls.length || !urls.every((u) => u.startsWith(HOST_PREFIX) || (typeof location !== "undefined" && isLocalRecitationUrl(u.startsWith(location.origin) ? u.slice(location.origin.length) : u)))) return null;
   return urls;
 }
+
+/** "about N MB" before saving: a reciter whose one recording has a known size says it; the rest use the Owner's "about 1 MB a minute". */
+export function recitationBytesHint(reciterId, ayahCount) {
+  const b = RECITERS[reciterId]?.bytes;
+  return typeof b === "number" ? b : estimateBytes(ayahCount);
+}
+/** The file extension a downloaded recitation carries: the Wāqiʿah recording is .webm (Opus), the archive.org ones are .mp3. */
+export function recitationFileExt(reciterId) { return RECITERS[reciterId]?.fileExt ?? ".mp3"; }
 
 function readSaved() {
   try { const v = JSON.parse(localStorage.getItem(SAVED_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; }
@@ -114,6 +124,7 @@ export async function recitationFileBlob({ reciterId, surah, ayahCount, onProgre
   }
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, urls.length) }, worker));
   if (firstError) throw firstError;
+  if (parts.length === 1 && parts[0].type && !/mpeg/.test(parts[0].type)) return parts[0]; // one whole recording that is not an mp3 (the Wāqiʿah .webm) keeps its own type
   return new Blob(parts, { type: "audio/mpeg" });
 }
 
@@ -130,5 +141,6 @@ export async function removeRecitation({ reciterId, surah, ayahCount, cacheStora
   if (!cacheStorage) return;
   const cache = await cacheStorage.open(RECITATION_CACHE);
   await Promise.all(urls.map((u) => cache.delete(u)));
+  for (const u of urls) forgetLocalRecitation(typeof location !== "undefined" && u.startsWith(location.origin) ? u.slice(location.origin.length) : u);
   tellWorker();
 }

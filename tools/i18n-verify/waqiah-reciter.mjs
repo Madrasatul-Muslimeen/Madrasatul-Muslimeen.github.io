@@ -84,5 +84,35 @@ check("exactly the two Arabic reciters are marked Arabic", () => {
   assert.deepEqual(Object.values(RECITERS).filter((r) => r.lang === "ar").map((r) => r.id).sort(), ["ar", "waqiah"]);
 });
 
+// The Owner, 2 Dec 2026 ("Enable both Archive and offline options" for ZikrullahTV Studio): the Wāqiʿah recording can be saved for offline and downloaded like the archive.org reciters.
+// Mutations: refuse local files in recitationUrls -> the first check FAILS; make the host test accept anything -> the "still refuses" check FAILS.
+globalThis.location = new URL("http://localhost:8080/app/quranrevival.html");
+const off = await import("../../app/js/recitation-offline.js");
+check("the Wāqiʿah recording is saveable for sūrah 56: one same-origin file, made absolute for the cache", () => {
+  const u = off.recitationUrls("waqiah", 56, 96);
+  assert.deepEqual(u, ["http://localhost:8080/tools/quran-data-pull/output/audio/waqiah.webm"]);
+});
+check("...and for no other sūrah (it covers al-Wāqiʿah only)", () => {
+  assert.equal(off.recitationUrls("waqiah", 2, 286), null);
+  assert.equal(off.recitationUrls("waqiah", 1, 7), null);
+});
+check("the archive.org reciters are unchanged (one file per āyah)", () => {
+  assert.equal(off.recitationUrls("ar", 1, 7).length, 7);
+  assert.ok(off.recitationUrls("ar", 1, 7).every((x) => x.startsWith("https://archive.org/download/")));
+});
+check("a recording from any OTHER host is still refused (the allow-list did not widen)", () => {
+  const saved = RECITERS.fake = { id: "fake", kind: "direct", perAyahUrl: (s, a) => `https://example.com/${s}/${a}.mp3`, surahUrl: null };
+  assert.equal(off.recitationUrls("fake", 1, 3), null);
+  RECITERS.fake2 = { id: "fake2", kind: "segmented", surahUrl: () => "/tools/quran-data-pull/output/audio/../../secret.webm", timestampsUrl: "x" };
+  assert.equal(off.recitationUrls("fake2", 1, 3), null);
+  delete RECITERS.fake; delete RECITERS.fake2; void saved;
+});
+check("the card says the recording's real size and calls the download a .webm file", () => {
+  assert.equal(off.recitationBytesHint("waqiah", 96), 13036416);
+  assert.equal(off.recitationFileExt("waqiah"), ".webm");
+  assert.equal(off.recitationFileExt("ar"), ".mp3");
+  assert.equal(off.recitationBytesHint("ar", 7), off.estimateBytes(7));
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
