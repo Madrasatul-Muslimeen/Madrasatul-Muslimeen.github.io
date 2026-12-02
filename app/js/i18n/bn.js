@@ -5329,4 +5329,14 @@ export const BN = {
   "“{name}” is now built-in for everyone": "“{name}” এখন সবার জন্য বিল্ট-ইন", // ?
   "“{name}” is no longer built-in": "“{name}” আর বিল্ট-ইন নয়", // ?
   "Only an owner or prime can change the built-in bookmarks.": "শুধু মালিক বা প্রাইম বিল্ট-ইন বুকমার্ক পরিবর্তন করতে পারেন।", // ?
+  // Quran Study, 2 Dec 2026: unit ‹ ›, order of play ▲ ▼, download of the recording, Take an Approach on the unit on screen
+  "Previous unit": "আগের ইউনিট",
+  "Next unit": "পরের ইউনিট",
+  "Play earlier": "আগে বাজান",
+  "Play later": "পরে বাজান",
+  "Place {n} in the order of play": "বাজানোর ক্রমে {n} নম্বর",
+  "Plays in this order for each āyah. Use ▲ ▼ to change it.": "প্রতিটি আয়াতের জন্য এই ক্রমে বাজে। বদলাতে ▲ ▼ ব্যবহার করুন।",
+  "Download audio file": "অডিও ফাইল ডাউনলোড করুন",
+  "Taking an Approach on: {unit}": "এই ইউনিটে অ্যাপ্রোচ নেওয়া হচ্ছে: {unit}",
+  "Change unit": "ইউনিট বদলান",
 };
