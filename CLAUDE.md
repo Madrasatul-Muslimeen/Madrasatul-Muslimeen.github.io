@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.40 on `main`** (2 Dec 2026 Sydney, shown as "v15.40 - 02.Dec.2026"). **Built-in bookmarks sit under one folder, "Bookmark Set for You".** #1846 (the Owner's 2 Dec ask, relayed by the QR Lead 47L): in the Bookmark menu every built-in bookmark and folder is drawn under one folder named "Bookmark Set for You" (a drawing-only folder, never stored; a built-in folder inside another keeps its own parent; with nothing built-in the folder does not appear; a person still removes built-ins one by one). The "shows in Options" half of the ask could not be reproduced and was put back to the Owner. Checks: see the CHANGELOG entry.
+**Current milestone: v15.41 on `main`** (2 Dec 2026 Sydney, shown as "v15.41 - 02.Dec.2026"). **Quran Study: ‹ › on the unit card, and Take an Approach asks for the unit.** #1845 (the Owner's 2 Dec asks, built by the QR Lead 47L): the unit card (Whole Surah, Range, Ruku', Juz, Hizb, Page) carries ‹ › beside ←, stepping to the previous or next unit of that kind and showing its card; and Take an Approach, when no unit has been chosen this visit, opens Choose a Unit with a line saying so, then carries on to the Approach once a unit is chosen (afterwards it goes straight there). Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
