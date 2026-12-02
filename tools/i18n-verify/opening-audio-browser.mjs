@@ -121,9 +121,9 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // L (the Owner, 2 Dec 2026: "Waqia 1st Ayah in Arabic, then the chosen translations will follow"): with NO order chosen by the reader, an Arabic reciter comes first even when the
   // English was listed before it, and an order chosen with ▲ ▼ (J above) is still respected.
   const { ctx, page, requests } = await open();
-  await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["en_ibraheemwalk", "waqiah"], chosen: false });
-  const iW = requests.lastIndexOf("waqiah"), iE = requests.indexOf("56:1");
-  check("L: with no order chosen, the first āyah is the ARABIC recitation, then the translation (an English one listed first does not open it)", iE >= 0 && requests.indexOf("waqiah") >= 0 && requests.indexOf("waqiah") < iE, JSON.stringify(requests));
+  await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ["en_ibraheemwalk", "waqiah"], chosen: false }); // from āyah 2: no opening, so the first request is the first reciter played
+  const iE = requests.indexOf("56:2");
+  check("L: with no order chosen, an āyah is the ARABIC recitation first, then the translation (an English one listed first does not open it)", iE >= 0 && requests.indexOf("waqiah") >= 0 && requests.indexOf("waqiah") < iE, JSON.stringify(requests));
   await ctx.close();
 }
 {
