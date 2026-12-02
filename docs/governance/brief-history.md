@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.48 on `main`** (2 Dec 2026 Sydney, shown as "v15.48 - 02.Dec.2026"). **Quran Study:** Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.
+
 **Previous milestone: v15.47 on `main`** (2 Dec 2026 Sydney, shown as "v15.47 - 02.Dec.2026"). **Quran Study:** Quran Study: Sūrah al-Wāqiʿah recitation now opens with Aʿūdhu and Bismillah both taken from the Owner's recording (no shared Aʿūdhu clip). Unless the reader has set an order with the up/down arrows, the Arabic reciter says each āyah first and the chosen translations follow.
 
 **Previous milestone: v15.46 on `main`** (2 Dec 2026 Sydney, shown as "v15.46 - 02.Dec.2026"). **Quran Study:** Take an Approach now goes on the unit already on screen. A short note names the unit with a Change unit button, for the first 3 taps on a device. This retires the ask-first of v15.45 on the Owner's answer (2 Dec 2026).

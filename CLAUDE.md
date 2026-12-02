@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.48 on `main`** (2 Dec 2026 Sydney, shown as "v15.48 - 02.Dec.2026"). **Quran Study:** Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.
+**Current milestone: v15.49 on `main`** (3 Dec 2026 Sydney, shown as "v15.49 - 03.Dec.2026"). Quran Study, the Owner's 3 Dec asks: the Approach-on-the-unit note shows 7 times (its Bangla uses the app's word, পদ্ধতি); the Forms pop-up fits a phone; broken character references are decoded in 44 Bangla āyāt (the source text is also missing letters in a few words, put to the Owner); a bookmark chip shows on the Ayah stripe where a bookmark starts.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
