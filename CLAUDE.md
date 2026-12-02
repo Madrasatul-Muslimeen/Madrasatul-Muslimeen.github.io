@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.47 on `main`** (2 Dec 2026 Sydney, shown as "v15.47 - 02.Dec.2026"). **Quran Study:** Quran Study: Sūrah al-Wāqiʿah recitation now opens with Aʿūdhu and Bismillah both taken from the Owner's recording (no shared Aʿūdhu clip). Unless the reader has set an order with the up/down arrows, the Arabic reciter says each āyah first and the chosen translations follow.
+**Current milestone: v15.48 on `main`** (2 Dec 2026 Sydney, shown as "v15.48 - 02.Dec.2026"). **Quran Study:** Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
