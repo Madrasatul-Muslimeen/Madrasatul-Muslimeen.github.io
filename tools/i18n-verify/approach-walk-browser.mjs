@@ -61,8 +61,11 @@ for (const [lang, width] of [["en", 390], ["en", 1280], ["bn", 390]]) {
   await press('[data-aw="another"]'); s = await walk();
   check(`F ${tag}: "Another Approach" goes back to the wheel (the way back), the walk is gone`, !s.open && (await page.evaluate(() => !!document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'))));
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(400);
+  // the wheel stays drawn behind the sheet, so "the wheel is there" proves nothing: mark a slice, and the way back (openApproachWheel) redraws the wheel, which removes the mark
+  await page.evaluate(() => { document.querySelector("#wheelContainer .wheel-seg")?.setAttribute("data-probe", "1"); });
   await press('[data-aw="leave"]'); s = await walk();
-  check(`F ${tag}: ✕ leaves the walk and returns to the wheel, exactly where the reader came from`, !s.open && (await page.evaluate(() => { const w = document.getElementById("wheelStageWrap"); return !!w && w.getBoundingClientRect().height > 0; })), JSON.stringify(s).slice(0, 120));
+  const redrawn = await page.evaluate(() => !document.querySelector("#wheelContainer [data-probe]"));
+  check(`F ${tag}: ✕ leaves the walk and takes the way back (the wheel is opened again), exactly where the reader came from`, !s.open && redrawn, JSON.stringify({ open: s.open, redrawn }));
   await ctx.close();
 }
 await browser.close();
