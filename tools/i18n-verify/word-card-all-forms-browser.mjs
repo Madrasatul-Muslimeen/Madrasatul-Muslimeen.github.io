@@ -8,6 +8,7 @@
 //   fewrows     only nine patterns listed                            -> "all ten" FAILS
 //   smalltap    the toggle is 20px tall                              -> the tap-target check FAILS
 //   nobn        Bangla falls back to English                         -> the Bangla check FAILS
+//   boxwide     the pop-up box may grow wider than the screen        -> "the pop-up sits inside the screen" FAILS (the Owner's Image 2, 3 Dec 2026)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 let pass = 0, fail = 0;
@@ -21,6 +22,7 @@ const MUT = {
   nonenone: [CARD, "${escapeHtml(on ? ft.has : ft.hasNot)}", "${escapeHtml(ft.has)}"],
   fewrows: [CARD, "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).map((n) => {", "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).slice(0, 9).map((n) => {"],
   smalltap: [PAGE, "  .word-card-allforms > summary { min-height: 44px;", "  .word-card-allforms > summary { min-height: 20px;"],
+  boxwide: [PAGE, "  .word-card-dpop-box { position: relative; min-width: 0; max-width: 100%; box-sizing: border-box; width: min(28rem, 100%);", "  .word-card-dpop-box { position: relative; width: min(28rem, 100%);"],
   nobn: [CARD, 'allForms: "১০টি রূপের সব ছাঁচ"', 'allForms: "All 10 form patterns"'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -57,6 +59,9 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   await page.waitForTimeout(200);
   let r = await q();
   check(`${tag} POSITIVE CONTROL: the existing Forms card is still there (verbs listed: ${r.verbs}) and the new section exists`, r.exists && r.verbs === have.size - 0 || (r.exists && r.verbs >= 1), JSON.stringify({ verbs: r.verbs, exists: r.exists }));
+  // The Owner, 3 Dec 2026 (Image 2: "Fix the edge of 10 forms in word card"): the Forms pop-up box was wider than a phone, so its right edge, the ✕ and the patterns were cut off.
+  const fit = await page.evaluate(() => { const b = document.querySelector("#quranWordCardMount .word-card-dpop-box"); const r = b?.getBoundingClientRect(); const x = b?.querySelector(".word-card-dpop-close")?.getBoundingClientRect(); return b ? { l: Math.round(r.left), r: Math.round(r.right), iw: innerWidth, closeR: Math.round(x?.right ?? 0), sw: b.scrollWidth, cw: b.clientWidth } : null; });
+  check(`${tag} the pop-up sits inside the screen (box, its ✕, and nothing scrolls sideways inside it)`, !!fit && fit.l >= 0 && fit.r <= fit.iw && fit.closeR <= fit.iw && fit.sw <= fit.cw + 4, JSON.stringify(fit));
   check(`${tag} closed by default`, r.exists && !r.open, JSON.stringify({ open: r.open }));
   const wantTitle = lang === "bn" ? "১০টি রূপের সব ছাঁচ" : "All 10 form patterns";
   check(`${tag} the toggle says "${wantTitle}"`, r.title === wantTitle, r.title);

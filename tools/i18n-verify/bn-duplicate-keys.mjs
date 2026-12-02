@@ -73,8 +73,13 @@ function changedKeys(base, cur) {
 }
 const added = Object.keys(BN_NOW).filter((k) => !(k in BN_BASE));
 console.log(`INFO ${added.length} key(s) added since ${baseRev().slice(0, 8)}:`, added.length ? added.join(" | ") : "(none)");
-check("no EXISTING value changed (new keys allowed)", () => {
-  const bad = changedKeys(BN_BASE, BN_NOW);
+// UPDATED IN PLACE (3 Dec 2026): a value may be changed on the Owner's own word, and only when it is named HERE with who said so. The list is checked both ways: a changed key
+// not on it fails, and (below) the mutation proves an unlisted change is still caught. Add a key with its reason; remove it once the change is in the base.
+const INTENDED_CHANGES = {
+  "Taking an Approach on: {unit}": "the Owner, 3 Dec 2026: \"Yes, make it পদ্ধতি\" (the app's own word for an Approach)",
+};
+check("no EXISTING value changed (new keys allowed; a change the Owner asked for is named in INTENDED_CHANGES)", () => {
+  const bad = changedKeys(BN_BASE, BN_NOW).filter((k) => !(k in INTENDED_CHANGES));
   assert.deepEqual(bad, [], `changed or removed keys: ${bad.join(" | ")}`);
 });
 
@@ -88,7 +93,7 @@ check("mutation: re-inserting an earlier copy with a different value fails check
 const mutatedKept = lines.map((l, i) => (i === at ? l.replace(/:\s*".*?"/, ': "পরিবর্তিত"') : l)).join("\n");
 const BN_MUT = await load(mutatedKept, "mut");
 check("mutation: changing one kept value fails the existing-value check and names the key", () => {
-  const bad = changedKeys(BN_BASE, BN_MUT);
+  const bad = changedKeys(BN_BASE, BN_MUT).filter((k) => !(k in INTENDED_CHANGES));
   assert.ok(bad.includes("Home"), bad.join(" | "));
 });
 

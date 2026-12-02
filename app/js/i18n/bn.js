@@ -5337,6 +5337,8 @@ export const BN = {
   "Place {n} in the order of play": "বাজানোর ক্রমে {n} নম্বর",
   "Plays in this order for each āyah. Use ▲ ▼ to change it.": "প্রতিটি আয়াতের জন্য এই ক্রমে বাজে। বদলাতে ▲ ▼ ব্যবহার করুন।",
   "Download audio file": "অডিও ফাইল ডাউনলোড করুন",
-  "Taking an Approach on: {unit}": "এই ইউনিটে অ্যাপ্রোচ নেওয়া হচ্ছে: {unit}",
+  "Taking an Approach on: {unit}": "এই ইউনিটে পদ্ধতি নেওয়া হচ্ছে: {unit}",
   "Change unit": "ইউনিট বদলান",
+  "This āyah is bookmarked": "এই আয়াতটি বুকমার্ক করা আছে",
+  "A bookmark starts at this āyah": "এই আয়াত থেকে একটি বুকমার্ক শুরু হয়েছে",
 };

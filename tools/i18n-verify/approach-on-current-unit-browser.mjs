@@ -1,5 +1,5 @@
 // The Owner, 2 Dec 2026, answering the Approach questions: "Take it on the unit already on screen n let user change it. First few times." Taking an Approach goes
-// straight on the unit on screen (no asking), a note names the unit with a Change button for the first 3 times on a device, and Change opens Choose a Unit.
+// straight on the unit on screen (no asking), a note names the unit with a Change button for the first 7 times on a device, and Change opens Choose a Unit.
 // (Replaces approach-asks-unit-browser.mjs, whose "asks first" rule the Owner's answer retired; kept under a new name rather than deleted.) Real page, repo root, dev server :8080.
 //   node tools/i18n-verify/approach-on-current-unit-browser.mjs [--mutate=NAME]
 //   --mutate=nonote    no note is ever shown                              -> "names the unit" FAILS
@@ -38,9 +38,12 @@ for (const width of [390, 1280]) {
   await page.click("#wbApproachChangeUnit"); await page.waitForTimeout(500);
   s = await st();
   check(`${tag} Change opens Choose a Unit (and the note goes)`, s.unitOpen && !s.note, JSON.stringify(s));
-  for (let i = 0; i < 3; i++) { await page.click("#wbApproach"); await page.waitForTimeout(500); } // taps 2, 3 and 4
+  for (let i = 0; i < 6; i++) { await page.click("#wbApproach"); await page.waitForTimeout(400); } // taps 2 to 7: the note still shows on the seventh
   s = await st();
-  check(`${tag} only the first few times: the fourth tap shows no note`, !s.note && !s.unitOpen, JSON.stringify(s));
+  check(`${tag} the note still shows on the 7th tap (first few times = 7, the Owner, 3 Dec 2026)`, !!s.note, JSON.stringify(s));
+  await page.click("#wbApproach"); await page.waitForTimeout(400); // tap 8
+  s = await st();
+  check(`${tag} only the first 7 times: the eighth tap shows no note`, !s.note && !s.unitOpen, JSON.stringify(s));
   await ctx.close();
 }
 await browser.close();

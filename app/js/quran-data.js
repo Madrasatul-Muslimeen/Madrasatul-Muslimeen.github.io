@@ -16,6 +16,8 @@
 // archive.org URL once the owner has uploaded the packaged files there —
 // nothing else in this file (or any caller) needs to change.
 const BASE_URL = "/tools/quran-data-pull/output";
+import { repairSurahBangla } from "./bn-text-repair.js"; // 3 Dec 2026: decodes the broken character references in some Bangla āyāt
+
 
 const surahCache = new Map(); // surahNumber -> Promise<surah data>
 let surahIndexPromise = null;
@@ -97,7 +99,7 @@ export async function getSurah(surahNumber) {
       fetch(surahFileUrl(surahNumber)).then((res) => {
         if (!res.ok) throw new Error(`Couldn't load surah ${surahNumber} (HTTP ${res.status}).`);
         return res.json();
-      }).then(applyEnglish).catch((err) => {
+      }).then(repairSurahBangla).then(applyEnglish).catch((err) => {
         surahCache.delete(surahNumber); // don't cache a failed load — let the next call retry
         throw err;
       })
