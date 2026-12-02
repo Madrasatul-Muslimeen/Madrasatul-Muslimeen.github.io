@@ -23803,7 +23803,7 @@
       dlg.addEventListener("click", (e) => {
         if (e.target === dlg || e.target.closest("[data-play-close]")) { close(); return; }
         const mv = e.target.closest("[data-play-move]");
-        if (mv) { if (!mv.disabled) { drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, mv.dataset.playMove, Number(mv.dataset.dir)); renderListeningControls(); paint(); } return; } // the Owner, 2 Dec 2026: the order of play
+        if (mv) { if (!mv.disabled) { const moved = mv.dataset.playMove, dir = mv.dataset.dir; drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, moved, Number(dir)); refreshReciterOrderIn(dlg, ".reciter-row", "data-play-move"); (dlg.querySelector(`[data-play-move="${CSS.escape(moved)}"][data-dir="${dir}"]:not(:disabled)`) ?? dlg.querySelector(`[data-play-move="${CSS.escape(moved)}"]:not(:disabled)`))?.focus(); } return; } // the Owner, 2 Dec 2026: the order of play
         if (!e.target.closest("[data-play-go]")) return;
         const repeat = Math.max(1, Number(real("#drillRepeatSelect")?.value) || 1), mode = real("#drillModeSelect")?.value ?? "each";
         close();
@@ -23826,6 +23826,7 @@
           // only for reciters of the CURRENT sūrah, and this āyah may belong to another (Codex review, 17 Nov 2026).
           const id = r.dataset.playReciter;
           drillSelectedReciterIds = r.checked ? insertReciterByDefault(drillSelectedReciterIds, id) : (drillSelectedReciterIds ?? []).filter((x) => x !== id);
+          refreshReciterOrderIn(dlg, ".reciter-row", "data-play-move"); // the places (1, 2, 3) change with the tick (the Owner, 2 Dec 2026)
           const box = real(`.drill-reciter-check[value="${CSS.escape(id)}"]`);
           if (box) { box.checked = r.checked; box.dispatchEvent(new Event("change", { bubbles: true })); }
           return;
@@ -28869,6 +28870,14 @@
         + `<button type="button" class="reciter-order-btn" ${attr}="${escapeHtml(id)}" data-dir="-1" aria-label="${escapeHtml(up)}" title="${escapeHtml(up)}"${at === 0 ? " disabled" : ""}>▲</button>`
         + `<button type="button" class="reciter-order-btn" ${attr}="${escapeHtml(id)}" data-dir="1" aria-label="${escapeHtml(down)}" title="${escapeHtml(down)}"${at === order.length - 1 ? " disabled" : ""}>▼</button></span>`;
     }
+    /** Redraws only the places and ▲ ▼ inside a list that is already on screen, leaving every checkbox where it is (so a tick is never torn out from under the finger or the keyboard). */
+    function refreshReciterOrderIn(box, rowSel, attr) {
+      if (!box) return;
+      const rows = [...box.querySelectorAll(rowSel)], ids = rows.map((r) => r.querySelector("input")?.value).filter(Boolean);
+      rows.forEach((row) => { row.querySelector(".reciter-order")?.remove(); const id = row.querySelector("input")?.value; if (id) row.insertAdjacentHTML("beforeend", reciterOrderHtml(id, attr, ids)); });
+      box.querySelector(".reciter-order-note")?.remove();
+      if ((drillSelectedReciterIds ?? []).filter((x) => ids.includes(x)).length > 1) box.insertAdjacentHTML("beforeend", `<p class="opt-note reciter-order-note">${escapeHtml(t("Plays in this order for each āyah. Use ▲ ▼ to change it."))}</p>`);
+    }
     function renderListeningControls() {
       renderRecitationOffline();
       renderPrintedOffline();
@@ -28933,15 +28942,15 @@
         adoptFirstTickedReciter();
         warmSegmentedTimestamps(); // a real gesture that precedes Play
         renderRecitationOffline();
-        // the places (1, 2, 3) change with the tick: redraw the list, and give the keyboard its checkbox back (the Owner, 2 Dec 2026)
-        renderListeningControls();
-        document.querySelector(`#drillReciterChecks .drill-reciter-check[value="${CSS.escape(id)}"]`)?.focus();
+        refreshReciterOrderIn(drillReciterChecks, ".reciter-row", "data-reciter-move"); // the places (1, 2, 3) change with the tick (the Owner, 2 Dec 2026)
       });
       drillReciterChecks.addEventListener("click", (e) => {
         const b = e.target.closest?.("[data-reciter-move]"); if (!b || b.disabled) return;
         drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, b.dataset.reciterMove, Number(b.dataset.dir));
         adoptFirstTickedReciter();
-        renderListeningControls();
+        const moved = b.dataset.reciterMove, dir = b.dataset.dir;
+        refreshReciterOrderIn(drillReciterChecks, ".reciter-row", "data-reciter-move");
+        (drillReciterChecks.querySelector(`[data-reciter-move="${CSS.escape(moved)}"][data-dir="${dir}"]:not(:disabled)`) ?? drillReciterChecks.querySelector(`[data-reciter-move="${CSS.escape(moved)}"]:not(:disabled)`))?.focus();
       });
       drillRepeatSelect.addEventListener("change", () => { drillRepeatCount = Number(drillRepeatSelect.value); });
       drillModeSelect.addEventListener("change", () => { drillMode = drillModeSelect.value; });
