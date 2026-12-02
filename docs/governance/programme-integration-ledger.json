@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.40",
+    "version": "15.41",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7685,8 +7685,20 @@
     {
       "version": "15.40",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Built-in bookmarks are drawn under one folder, Bookmark Set for You.",
+      "integration": {
+        "authorizedOn": "2026-12-02",
+        "integratedOn": "2026-12-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.41",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Unit card previous/next and Take an Approach asking for the unit.",
       "integration": {
         "authorizedOn": "2026-12-02",
         "integratedOn": "2026-12-02",
@@ -7695,8 +7707,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.41",
+  "nextUnallocated": "15.42",
   "nextUnallocatedNote": [
+    "v15.41 was allocated to Quran Study unit-card nav and Approach asks for the unit (#1845), 2026-12-02.",
     "v15.40 was allocated to Built-in bookmarks under Bookmark Set for You (#1846), 2026-12-02.",
     "v15.39 was allocated to Quran Study pin icon, no duplicate Show, Arabic reciters first (#1843), 2026-12-02.",
     "v15.38 was allocated to Quran Study ayah menu tiles, Home buttons, card order (#1841), 2026-12-01.",
