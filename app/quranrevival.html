@@ -13043,7 +13043,12 @@
           const [from, to] = currentUnitAyahBounds();
           const ayah = Math.min(Math.max(place.ayah, from), to);
           setAyahNum(ayah); syncAyahSelect(); renderStudyScreen();
-          requestAnimationFrame(() => { (document.querySelector(`#readView .page-flow-ayah[data-ayah="${ayah}"]`) ?? document.querySelector(`#readView [data-ayah="${ayah}"], #pageViewContainer [data-meaning-key="${currentSurahNum}:${ayah}"]`))?.scrollIntoView({ block: "center", inline: "nearest" }); });
+          // The flow draws itself a moment after the screen opens (Read on loads its pages first): look for the āyah until it is there, then scroll to it.
+          let tries = 0;
+          const timer = setInterval(() => {
+            const row = document.querySelector(`#readView .page-flow-ayah[data-ayah="${ayah}"]`) ?? document.querySelector(`#pageViewContainer [data-meaning-key="${currentSurahNum}:${ayah}"]`) ?? document.querySelector(`#readView [data-ayah="${ayah}"]`);
+            if (row) { row.scrollIntoView({ block: "center", inline: "nearest" }); clearInterval(timer); } else if (++tries > 40) clearInterval(timer);
+          }, 150);
         }
       } catch (err) { console.warn("Restoring the Read place failed:", err); } // best effort: the app simply stays on the wheel
     }
