@@ -136,7 +136,10 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 360], ["en", 768],
     });
     await page.click("#readQuickMenuSlot .ayah-quick-btn"); await page.waitForTimeout(400);
     const s1 = await sheet();
-    check(`${tag} A: the ⋮ sheet shows a Show group with English, Bangla and Word by Word, each ≥40px and on screen`, s1.shown && s1.boxes.map((b) => b.k).join() === "en,bn,wbw" && s1.boxes.every((b) => b.h >= 40 && b.w > 0 && b.inView), JSON.stringify(s1));
+    // UPDATED IN PLACE (2 Dec 2026, the Owner: "remove duplicate Translation n WbW buttons"): the bar's ⋮ sheet no longer SHOWS its own
+    // Show group below 900px, because the āyah's English, Bangla and Word by Word tiles already stand in that sheet. The three boxes
+    // stay in the markup, mirroring the real switches, so the flip check below still holds; what is asserted now is "not shown twice".
+    check(`${tag} A: the ⋮ sheet has no second Show group (the tiles cover it), and the three boxes still mirror the real switches`, !s1.shown && s1.boxes.map((b) => b.k).join() === "en,bn,wbw" && s1.boxes.every((b) => b.on === s1.real[b.k]), JSON.stringify(s1));
     await page.screenshot({ path: `${SHOT_DIR}/j110-show-open-${lang}-${width}.png` });
     await page.evaluate(() => document.querySelector('#readQuickMenuSlot [data-qm-layer="wbw"]').click()); await page.waitForTimeout(1400);
     const s2 = await sheet();
