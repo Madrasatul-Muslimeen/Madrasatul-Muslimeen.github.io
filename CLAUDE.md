@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.39 on `main`** (2 Dec 2026 Sydney, shown as "v15.39 - 02.Dec.2026"). **Quran Study: pin icon alone, no duplicate Show buttons, and Arabic reciters play first.** #1843 (the Owner's 2 Dec asks, built by the QR Lead 47L): the 📍 location button is the icon alone (room for 🏠 on the bar's second line); the bar's ⋮ sheet under 900 px no longer repeats the Show group (the English, Bangla and Word by Word tiles hold those choices); and in a repeat drill the Arabic reciters (Basfar, the Waqiah recording) always play before the English and Bangla of the same āyah, whatever order they were ticked in. Checks: see the CHANGELOG entry.
+**Current milestone: v15.40 on `main`** (2 Dec 2026 Sydney, shown as "v15.40 - 02.Dec.2026"). **Built-in bookmarks sit under one folder, "Bookmark Set for You".** #1846 (the Owner's 2 Dec ask, relayed by the QR Lead 47L): in the Bookmark menu every built-in bookmark and folder is drawn under one folder named "Bookmark Set for You" (a drawing-only folder, never stored; a built-in folder inside another keeps its own parent; with nothing built-in the folder does not appear; a person still removes built-ins one by one). The "shows in Options" half of the ask could not be reproduced and was put back to the Owner. Checks: see the CHANGELOG entry.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
