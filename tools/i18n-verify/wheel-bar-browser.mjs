@@ -79,9 +79,7 @@ for (const lang of arg("lang") ? [arg("lang")] : ["en", "bn"]) for (const [w, h]
   await open("wbLegend");
   check(`${tag} tapping the open one again closes it`, (await shown()) === "", await shown());
   // Take an Approach
-  // UPDATED IN PLACE (2 Dec 2026, the Owner: "Approach: every time asks for unit if it's not set"): on a fresh visit Take an Approach first ASKS for the unit
-  // (approach-asks-unit-browser.mjs proves that); this check is about what it does once a unit is chosen, so one is chosen first, as the Owner would.
-  await P.evaluate(() => { const e = document.getElementById("wheelUnitTypeSelect"); e.dispatchEvent(new Event("change", { bubbles: true })); });
+  // UPDATED IN PLACE (2 Dec 2026): Take an Approach first ASKED for a unit; the Owner then said to take it on the unit already on screen, so no unit has to be chosen first.
   await open("wbApproach");
   check(`${tag} Take an Approach lifts the veil (the same as the wheel's own centre button) and returns to the Approaches wheel even from Vocabulary`, await P.evaluate(() => !document.getElementById("wheelStageWrap").classList.contains("wheel-veiled") && !document.getElementById("wheelStageWrap").classList.contains("wheel-vocab")));
   // Read opens the Surah list (the Owner, 15 Nov 2026)

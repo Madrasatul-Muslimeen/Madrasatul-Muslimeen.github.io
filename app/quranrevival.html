@@ -9872,16 +9872,12 @@
     // reader has dismissed the intro this session, a later renderWheel() must
     // never bring the button back.
     let wheelIntroDismissed = false;
-    // The Owner, 2 Dec 2026 ("Approach: every time asks for unit if it's not set"): until a unit has been chosen in this visit, taking an Approach first asks
-    // for the unit (the Choose a Unit panel opens with a line saying so), and the moment one is chosen the Approach goes on. Session-only: a fresh load asks again.
-    let unitChosenThisVisit = false, approachAfterUnit = null;
-    function markUnitChosen() {
-      unitChosenThisVisit = true;
-      const go = approachAfterUnit; approachAfterUnit = null;
-      document.getElementById("wbUnitAskHint")?.setAttribute("hidden", "");
-      if (go) go();
+    // The Owner, 2 Dec 2026 (answering the Approach questions): taking an Approach goes ON THE UNIT ALREADY ON SCREEN, and the reader can change it. A short note
+    // names the unit with a Change button for the first few times only (APPROACH_NOTE_TIMES, counted per device); Choose a Unit is always one tap away.
+    const APPROACH_NOTE_TIMES = 3, APPROACH_NOTE_KEY = "qr-approach-unit-note-count";
+    function approachNoteCount(bump) {
+      try { const n = Number(localStorage.getItem(APPROACH_NOTE_KEY)) || 0; if (bump) localStorage.setItem(APPROACH_NOTE_KEY, String(n + 1)); return n; } catch { return 0; }
     }
-    document.addEventListener("change", (e) => { if (e.target?.matches?.("#unitTypeSelect, #surahSelect, #ayahSelect, #rangeFromSelect, #rangeToSelect, #wheelUnitTypeSelect, #wheelUnitSurahSelect, #wheelUnitAyahSelect")) markUnitChosen(); });
     // Shell round 13 (13 Aug 2026) -- `currentLang` is gone. It used to be
     // declared here and nowhere else in the app, doing two unrelated jobs at
     // once: which language NAMES appear in (Approach/section names, person
@@ -10735,7 +10731,6 @@
         final one. loadSurah() resets currentAyahNum to 1, so the landing is
         always applied after it, never before. */
     async function openSurahAt(surahNum, ayahTarget) {
-      markUnitChosen(); // opening a sūrah (Read's list, a step to the next one) sets the unit too
       currentSurahNum = surahNum;
       surahSelect.value = String(surahNum);
       await loadSurah();
@@ -11903,13 +11898,17 @@
           document.getElementById("wheelStageWrap")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
         };
         document.getElementById("wbApproach")?.addEventListener("click", () => {
-          if (unitChosenThisVisit) { goApproach(); return; }
-          // no unit chosen yet: ask for one first (the Owner, 2 Dec 2026), then go on to the Approach
-          let hint = document.getElementById("wbUnitAskHint");
-          if (!hint) { hint = document.createElement("p"); hint.id = "wbUnitAskHint"; hint.className = "wheel-bar-ask-hint"; hint.textContent = t("Choose a unit first, then take an Approach on it."); unitP.prepend(hint); }
-          hint.hidden = false;
-          approachAfterUnit = goApproach;
-          setPanel("unit");
+          goApproach();
+          document.getElementById("wbApproachUnitNote")?.remove();
+          if (approachNoteCount(true) >= APPROACH_NOTE_TIMES) return; // the first few times only
+          let label = ""; try { label = currentUnitInfo().label || ""; } catch { /* no surah loaded yet */ }
+          if (!label) return;
+          const note = document.createElement("p"); note.id = "wbApproachUnitNote"; note.className = "wheel-bar-ask-hint";
+          const txt = document.createElement("span"); txt.textContent = t("Taking an Approach on: {unit}", { unit: label }) + " ";
+          const chg = document.createElement("button"); chg.type = "button"; chg.id = "wbApproachChangeUnit"; chg.className = "wheel-look-btn"; chg.textContent = t("Change unit");
+          chg.addEventListener("click", () => { note.remove(); setPanel("unit"); });
+          note.append(txt, chg);
+          document.getElementById("wheelStageWrap")?.before(note);
         });
       }
     }
