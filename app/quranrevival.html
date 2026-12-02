@@ -5471,6 +5471,7 @@
   .ayah-sheet-loc[aria-expanded="true"], .ayah-sheet-more[aria-expanded="true"] { background: #1f3a6e; color: #fff; border-color: #1f3a6e; }
   .ayah-sheet-more { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; margin: 0; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font-size: min(1.4rem, 26px); line-height: 1; cursor: pointer; }
   .ayah-sheet-nav-pair { flex: 0 0 auto; }
+  .wheel-bar-ask-hint { margin: 0 0 0.5rem; padding: 0.4rem 0.6rem; border-radius: 0.5rem; background: rgba(201, 162, 75, 0.18); color: inherit; font-size: 0.9rem; font-weight: 600; } .wheel-bar-ask-hint[hidden] { display: none; } /* the Owner, 2 Dec 2026 */
   .ayah-sheet-header .unit-card-nav-pair { order: 2; margin-inline-start: auto; }
   .unit-card .ayah-sheet-header .ayah-sheet-ref { flex: 1 1 6rem; min-width: 0; } /* the title gives way, so ‹ › ← × stay on ONE line from 320px (measured: wrapped × at 390 with the 12rem basis) */ /* the Owner, 2 Dec 2026: the empty space beside ← on a unit card */
   .ayah-sheet-nav-play { font-size: 1.05rem; }
@@ -9863,6 +9864,16 @@
     // reader has dismissed the intro this session, a later renderWheel() must
     // never bring the button back.
     let wheelIntroDismissed = false;
+    // The Owner, 2 Dec 2026 ("Approach: every time asks for unit if it's not set"): until a unit has been chosen in this visit, taking an Approach first asks
+    // for the unit (the Choose a Unit panel opens with a line saying so), and the moment one is chosen the Approach goes on. Session-only: a fresh load asks again.
+    let unitChosenThisVisit = false, approachAfterUnit = null;
+    function markUnitChosen() {
+      unitChosenThisVisit = true;
+      const go = approachAfterUnit; approachAfterUnit = null;
+      document.getElementById("wbUnitAskHint")?.setAttribute("hidden", "");
+      if (go) go();
+    }
+    document.addEventListener("change", (e) => { if (e.target?.matches?.("#unitTypeSelect, #surahSelect, #ayahSelect, #rangeFromSelect, #rangeToSelect, #wheelUnitTypeSelect, #wheelUnitSurahSelect, #wheelUnitAyahSelect")) markUnitChosen(); });
     // Shell round 13 (13 Aug 2026) -- `currentLang` is gone. It used to be
     // declared here and nowhere else in the app, doing two unrelated jobs at
     // once: which language NAMES appear in (Approach/section names, person
@@ -10716,6 +10727,7 @@
         final one. loadSurah() resets currentAyahNum to 1, so the landing is
         always applied after it, never before. */
     async function openSurahAt(surahNum, ayahTarget) {
+      markUnitChosen(); // opening a sūrah (Read's list, a step to the next one) sets the unit too
       currentSurahNum = surahNum;
       surahSelect.value = String(surahNum);
       await loadSurah();
@@ -11876,11 +11888,20 @@
         panelBtns.forEach((b) => b.addEventListener("click", () => setPanel(b.getAttribute("aria-expanded") === "true" ? "" : b.dataset.wb)));
         // The Owner, 15 Nov 2026 (reversing v15.00's "straight to the Mushaf"): Read opens the Surah list; ← Back returns here; a Surah chosen there opens the Mushaf view.
         document.getElementById("wbRead")?.addEventListener("click", (e) => { setPanel(""); openReadContents(e); });
-        document.getElementById("wbApproach")?.addEventListener("click", () => {
+        const goApproach = () => {
           setPanel("");
           if (wheelKind !== "approaches") { wheelKind = "approaches"; renderWheel(); requestAnimationFrame(fitApproachWheelToWindow); } // taking an Approach means the Approaches wheel
           if (wheelStageWrapEl.classList.contains("wheel-veiled")) wheelCtaBtn.click();
           document.getElementById("wheelStageWrap")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        };
+        document.getElementById("wbApproach")?.addEventListener("click", () => {
+          if (unitChosenThisVisit) { goApproach(); return; }
+          // no unit chosen yet: ask for one first (the Owner, 2 Dec 2026), then go on to the Approach
+          let hint = document.getElementById("wbUnitAskHint");
+          if (!hint) { hint = document.createElement("p"); hint.id = "wbUnitAskHint"; hint.className = "wheel-bar-ask-hint"; hint.textContent = t("Choose a unit first, then take an Approach on it."); unitP.prepend(hint); }
+          hint.hidden = false;
+          approachAfterUnit = goApproach;
+          setPanel("unit");
         });
       }
     }
