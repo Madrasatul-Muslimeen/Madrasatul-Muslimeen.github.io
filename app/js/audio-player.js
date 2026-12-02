@@ -238,6 +238,9 @@ export const RECITERS = {
     onlySurahs: [56],
     // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
     openingSpan: { fromMs: 3440, toMs: 8570 },
+    // The Owner, 2 Dec 2026 ("Auju n Bismillah would be from Waqia"): the recording also says Aʿūdhu billāh first (0.3 s to 3.44 s, the dip at 3.4 s between them is measured),
+    // so a run on this sūrah takes BOTH from the recording instead of the shared Aʿūdhu clip.
+    audhuSpan: { fromMs: 300, toMs: 3440 },
     ready: WAQIAH_READY,
     fileExt: ".webm", // what a downloaded copy is called (the recording is Opus in a .webm, not an mp3)
     bytes: 13036416, // the size of the one recording in this repository, for "about N MB" before it is saved (recitation-offline.js)
@@ -1279,8 +1282,11 @@ async function playOpening(surahNum, steps, reciterIds, signal) {
     for (const id of steps) {
       emit(id);
       try {
-        if (id === "taawwudh") await playClipAndWait(AUDHU_AUDIO_URL, signal);
-        else if (basmalahReciter) {
+        if (id === "taawwudh") {
+          const ar = basmalahReciter && RECITERS[basmalahReciter];
+          if (ar?.audhuSpan && ar.openingSpan) await playSpanAndWait(ar.surahUrl(surahNum), ar.audhuSpan.fromMs, ar.audhuSpan.toMs, signal);
+          else await playClipAndWait(AUDHU_AUDIO_URL, signal);
+        } else if (basmalahReciter) {
           const r = RECITERS[basmalahReciter];
           if (r.openingSpan) await playSpanAndWait(r.surahUrl(surahNum), r.openingSpan.fromMs, r.openingSpan.toMs, signal);
           else await playOneAndWait(1, 1, basmalahReciter, { signal, announce: false });
@@ -1310,6 +1316,9 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
   drillAbortController = controller;
   userPaused = false;
   const { signal } = controller;
+  // The Owner, 2 Dec 2026 ("Waqia 1st Ayah in Arabic, then the chosen translations follow"): unless they have set an order with ▲ ▼, the Arabic reciter says each āyah first
+  // (a stable sort: the order inside each group is the order ticked), so a translation ticked earlier can never open an āyah.
+  if (!reciterOrderTouched && reciterIds?.length > 1) reciterIds = [...reciterIds.filter((id) => RECITERS[id]?.lang === "ar"), ...reciterIds.filter((id) => RECITERS[id]?.lang !== "ar")];
   const ayahs = [];
   for (let a = fromAyah; a <= toAyah; a++) ayahs.push(a);
   // Nothing to play must not become an infinite Loop below, spinning the tab.
@@ -1398,7 +1407,11 @@ export function insertReciterByDefault(ids, id) {
   const at = rest.findIndex((x) => RECITERS[x]?.lang !== "ar");
   return at < 0 ? [...rest, id] : [...rest.slice(0, at), id, ...rest.slice(at)];
 }
+let reciterOrderTouched = false;
+/** True once the reader has used ▲ ▼ : from then on playDrill plays EXACTLY their order; until then Arabic reciters come before translations. */
+export function reciterOrderIsChosen() { return reciterOrderTouched; }
 export function moveReciter(ids, id, dir) {
+  reciterOrderTouched = true;
   const a = [...(ids ?? [])], i = a.indexOf(id), k = i + (dir < 0 ? -1 : 1);
   if (i < 0 || k < 0 || k >= a.length) return a;
   [a[i], a[k]] = [a[k], a[i]];

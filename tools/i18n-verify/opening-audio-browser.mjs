@@ -10,6 +10,8 @@
 //   --mutate=nomark      the page never marks the sounding block                       -> H "the sounding block is marked" FAILS (needs the opening blocks on the tree)
 //   --mutate=sorts      playDrill re-sorts the reciters Arabic-first, overriding the Owner's order  -> J "the order given is the order played" FAILS
 //   --mutate=firstreciter  the Basmalah goes to whichever reciter is listed first, a translation included -> K "an Arabic reciter says the Basmalah" FAILS
+//   --mutate=nosort    no Arabic-first default when the reader has chosen no order -> L FAILS
+//   --mutate=sharedaudhu  the shared Aʿūdhu clip is used even on al-Wāqiʿah        -> F FAILS
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -24,6 +26,8 @@ const MUT = {
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
   sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));\n"],
   firstreciter: [FILE, "    ?? (reciterIds ?? []).find((id) => RECITERS[id]?.lang === \"ar\" && reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id))\n", "\n"],
+  nosort: [FILE, "  if (!reciterOrderTouched && reciterIds?.length > 1) reciterIds", "  if (false) reciterIds"],
+  sharedaudhu: [FILE, "if (ar?.audhuSpan && ar.openingSpan)", "if (false)"],
   throws: [FILE, "        if (err?.name === \"AbortError\") throw err;\n      }\n    }\n  } finally {", "        throw err;\n      }\n    }\n  } finally {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -54,11 +58,13 @@ async function open({ failAudhu = false } = {}) {
 const run = (page, args, { loop = false, stopAfterSecondFirstAyah = false } = {}) => page.evaluate(async ({ args, loop, stopAfterSecondFirstAyah }) => {
   const m = await import("/app/js/audio-player.js");
   window.__log = [];
-  m.setOpeningStepHandler((s, id) => { window.__log.push(`open:${id}`); if (id === null) { const a = window.__aud[window.__aud.length - 1]; window.__atEnd = a ? { src: a.currentSrc || a.src, t: a.currentTime } : null; } });
+  m.setOpeningStepHandler((s, id) => { window.__log.push(`open:${id}`); if (id === "basmalah") { const a = window.__aud[window.__aud.length - 1]; window.__atAudhuEnd = a ? { src: a.currentSrc || a.src, t: a.currentTime } : null; } if (id === null) { const a = window.__aud[window.__aud.length - 1]; window.__atEnd = a ? { src: a.currentSrc || a.src, t: a.currentTime } : null; } });
   m.setAyahChangeHandler((s, a) => { window.__log.push(`ayah:${s}:${a}`); });
   m.setLoop(loop);
   m.unlockAudio();
-  const p = m.playDrill({ repeatCount: 1, mode: "each", ...args });
+  const { chosen, ...drillArgs } = args;
+  if (chosen) m.moveReciter(["x", "y"], "x", 1); // the reader has used ▲ ▼ : their order is now played exactly
+  const p = m.playDrill({ repeatCount: 1, mode: "each", ...drillArgs });
   if (stopAfterSecondFirstAyah) {
     const t0 = Date.now();
     while (window.__log.filter((x) => x === `ayah:${args.surahNum}:1`).length < 2 && Date.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 40));
@@ -96,18 +102,29 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const { ctx, page, requests } = await open();
   const log = await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["waqiah"] });
   const atEnd = await page.evaluate(() => window.__atEnd);
-  check("F: the al-Wāqiʿah recording: the shared Aʿūdhu, then ITS OWN Basmalah played from its file up to āyah 1 (8.57 s), no 1:1 from another reciter, then the āyāt", requests[0] === "audhu" && requests.includes("waqiah") && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 8.3 && atEnd.t <= 9.3, JSON.stringify({ requests, log, atEnd }));
+  const atAudhu = await page.evaluate(() => window.__atAudhuEnd);
+  // UPDATED IN PLACE (the Owner, 2 Dec 2026: "Auju n Bismillah would be from Waqia"): the recording now says Aʿūdhu too (0.3 s to 3.44 s), so the shared clip is NOT requested.
+  check("F: the al-Wāqiʿah recording says Aʿūdhu (to 3.44 s), then ITS OWN Basmalah (to 8.57 s), from its file: no shared Aʿūdhu clip, no 1:1 from another reciter, then the āyāt", !requests.includes("audhu") && requests[0] === "waqiah" && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 8.3 && atEnd.t <= 9.3 && !!atAudhu && /waqiah/.test(atAudhu.src) && atAudhu.t >= 3.3 && atAudhu.t <= 3.9, JSON.stringify({ requests, log, atEnd, atAudhu }));
   await ctx.close();
 }
 {
   // J (the Owner, 2 Dec 2026: "How to set the order of play?"). UPDATED IN PLACE: v15.39 sorted the Arabic reciters first INSIDE playDrill, which would override an order the
   // Owner sets with ▲ ▼. playDrill now plays exactly the order it is given (the default Arabic-first order is made when a reciter is ticked, and is proven in
   // waqiah-reciter.mjs and reciter-order-browser.mjs). The real playDrill is driven with the order each way round and the order of what is requested is read.
-  const first = async (ids) => { const { ctx, page, requests } = await open(); await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ids }); await ctx.close(); return requests; };
+  const first = async (ids, chosen = true) => { const { ctx, page, requests } = await open(); await run(page, { surahNum: 56, fromAyah: 2, toAyah: 3, reciterIds: ids, chosen }); await ctx.close(); return requests; };
   const wFirst = await first(["waqiah", "en_ibraheemwalk"]);
   check("J: the order given is the order played: Waqiah listed first is requested BEFORE the English of the same āyah", wFirst.indexOf("waqiah") >= 0 && wFirst.indexOf("waqiah") < wFirst.indexOf("56:2"), JSON.stringify(wFirst));
   const eFirst = await first(["en_ibraheemwalk", "waqiah"]);
   check("J: ...and the English listed first plays BEFORE Waqiah (an order the Owner set is respected, not re-sorted)", eFirst.indexOf("56:2") >= 0 && eFirst.indexOf("56:2") < eFirst.indexOf("waqiah"), JSON.stringify(eFirst));
+}
+{
+  // L (the Owner, 2 Dec 2026: "Waqia 1st Ayah in Arabic, then the chosen translations will follow"): with NO order chosen by the reader, an Arabic reciter comes first even when the
+  // English was listed before it, and an order chosen with ▲ ▼ (J above) is still respected.
+  const { ctx, page, requests } = await open();
+  await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["en_ibraheemwalk", "waqiah"], chosen: false });
+  const iW = requests.lastIndexOf("waqiah"), iE = requests.indexOf("56:1");
+  check("L: with no order chosen, the first āyah is the ARABIC recitation, then the translation (an English one listed first does not open it)", iE >= 0 && requests.indexOf("waqiah") >= 0 && requests.indexOf("waqiah") < iE, JSON.stringify(requests));
+  await ctx.close();
 }
 {
   // K (the Owner, 2 Dec 2026): with an English reciter listed BEFORE the Arabic one, the Basmalah is still the ARABIC reciter's, never the English "In the name of Allah".
