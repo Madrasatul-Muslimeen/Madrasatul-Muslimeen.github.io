@@ -5074,6 +5074,9 @@
      is not the amber of "still to learn" nor the green of "known"; it wins over both when they meet (a practising word is neither). */
   .hifz-word.is-practising-word:not(.playing), button.wbw-word-clickable.is-practising-word, .ayah-word-clickable.is-practising-word { background-color: rgba(124,92,214,0.20); border-radius: 0.25em; }
   [data-card-look="night"] .hifz-word.is-practising-word:not(.playing), [data-card-look="night"] button.wbw-word-clickable.is-practising-word, [data-card-look="night"] .ayah-word-clickable.is-practising-word { background-color: rgba(178,150,255,0.26); }
+  /* The Owner, 4 Dec 2026: a word being LEARNED wears the Learning stage's own colour (the wheel's #8a6a35), lighter, so the three stages (Learning, Practising violet, known green) can be told apart in the text. */
+  .hifz-word.is-learning-word:not(.playing), button.wbw-word-clickable.is-learning-word, .ayah-word-clickable.is-learning-word { background-color: rgba(138,106,53,0.24); border-radius: 0.25em; }
+  [data-card-look="night"] .hifz-word.is-learning-word:not(.playing), [data-card-look="night"] button.wbw-word-clickable.is-learning-word, [data-card-look="night"] .ayah-word-clickable.is-learning-word { background-color: rgba(214,176,100,0.30); }
 
   [data-card-look="night"] .hifz-word.is-unknown-word:not(.playing), [data-card-look="night"] button.wbw-word-clickable.is-unknown-word, [data-card-look="night"] .ayah-word-clickable.is-unknown-word { background-color: rgba(255,193,94,0.20); }
   .mark-words-row { display: grid; gap: 0.35rem; margin-top: 0.5rem; }
@@ -19621,6 +19624,21 @@
         delete el.dataset.practisingBaseName;
       }
     }
+    // The Owner, 4 Dec 2026 ("'Learning' doesn't mark the color of the Word in the Ayah, as it does for practicing n achieved"): a word whose progress is "Learning" gets its own tint too.
+    function setLearningWordMark(el, learning) {
+      if (el.classList.contains("is-learning-word") === learning) return;
+      el.classList.toggle("is-learning-word", learning);
+      if (learning) {
+        el.dataset.learningBaseName = el.getAttribute("aria-label") ?? el.textContent.trim();
+        el.setAttribute("aria-label", `${el.dataset.learningBaseName} — ${statusLabel("learning")}`);
+      } else {
+        if (el.dataset.learningBaseName !== undefined) {
+          if (el.dataset.learningBaseName) el.setAttribute("aria-label", el.dataset.learningBaseName);
+          else el.removeAttribute("aria-label");
+        }
+        delete el.dataset.learningBaseName;
+      }
+    }
     /** The share of the Qur'an this person knows, 0–1: the best of the three
      *  levels' "You know" totals (a word is marked known when ANY level makes
      *  it known), or null when the totals cannot be read. Cached by
@@ -19668,6 +19686,7 @@
       document.querySelectorAll(".is-known-word[data-word-occurrence]").forEach((el) => setKnownWordMark(el, false));
       document.querySelectorAll(".is-unknown-word[data-word-occurrence]").forEach((el) => setUnknownWordMark(el, false));
       document.querySelectorAll(".is-practising-word[data-word-occurrence]").forEach((el) => setPractisingWordMark(el, false));
+      document.querySelectorAll(".is-learning-word[data-word-occurrence]").forEach((el) => setLearningWordMark(el, false));
     }
     async function refreshKnownWordMarks() {
       const requestId = ++knownWordMarksRequest;
@@ -19686,6 +19705,7 @@
         const confirmationRequired = !!(await wordProgressConfirmationRequired(tenantId, subjectPersonId));
         const known = new Set();
         const practising = new Set();
+        const learning = new Set();
         const realWords = new Set();
         for (const [surahNum, ids] of bySurah) {
           const surahData = await getSurah(surahNum);
@@ -19710,6 +19730,7 @@
               } catch { /* no lemma view for this word */ }
             }
             if (rawViews.get(occ)?.state === "practising" || lemmaState === "practising") practising.add(occ);
+            else if (rawViews.get(occ)?.state === "learning" || lemmaState === "learning") learning.add(occ);
           }
           // Only a real word of the surah may be marked "still to learn"
           // (never an āyah-end marker or anything else carrying an id).
@@ -19730,8 +19751,10 @@
           const isKnown = known.has(el.dataset.wordOccurrence);
           setKnownWordMark(el, shows === "known" && isKnown);
           const isPractising = practising.has(el.dataset.wordOccurrence);
-          setUnknownWordMark(el, shows === "unknown" && !isKnown && !isPractising && realWords.has(el.dataset.wordOccurrence));
+          const isLearning = learning.has(el.dataset.wordOccurrence);
+          setUnknownWordMark(el, shows === "unknown" && !isKnown && !isPractising && !isLearning && realWords.has(el.dataset.wordOccurrence));
           setPractisingWordMark(el, isPractising);
+          setLearningWordMark(el, isLearning && !isPractising);
         }
       } catch (error) {
         console.warn("known-word marks unavailable", error); // decoration only: never a write, never blocks reading
@@ -20543,7 +20566,7 @@
         wordProgressSaving = { occurrenceId, level, state: null, planning: true };
         let plan = null;
         try { plan = await planOtherMarks(action, { tenantId, subjectPersonId, actorPersonId, targets: order }); } finally { wordProgressSaving = null; }
-        if (plan) { wordProgressAsk = plan; renderPersistentWordCard(); return; }
+        if (plan) { wordProgressAsk = plan; renderPersistentWordCard(); document.querySelector("[data-word-progress-question]")?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }); return; } // the question is under the buttons now; make sure it is on screen (the Owner, 4 Dec 2026)
         opts = { ...opts, other: false };
       }
       wordProgressSaving = { occurrenceId, level, state: action.kind === "state" ? action.state : null };
