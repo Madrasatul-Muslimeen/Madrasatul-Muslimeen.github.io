@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.50 on `main`** (3 Dec 2026 Sydney, shown as "v15.50 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: Aʿūdhu, the Basmalah and āyah 1 now play as one unbroken stretch of the recording (no pause or re-seek at each join), Aʿūdhu starts at 0 s so it is not cut, the next part lights as the sound reaches it (a 20 ms clock beside the slow timeupdate), and the Basmalah-to-āyah-1 join moves from 8.57 s to 9.2 s where the recording is truly quiet.
+**Current milestone: v15.51 on `main`** (3 Dec 2026 Sydney, shown as "v15.51 - 03.Dec.2026"). Quran Study, the Approach Walk: tapping one of the six reading Approaches on the wheel walks it on the unit on screen, one screen at a time: the question it answers, the ways (three steps, each naming its tool), the check (Yes or Not yet; Not yet restarts at the question), your stage recorded (the same call the Track card uses, with the family picker), then what next. Skip to record jumps ahead; the cross and Esc return to the wheel. Arabic Writing still opens the Writing sheet. The new Bangla is a draft for the Owner to check.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
