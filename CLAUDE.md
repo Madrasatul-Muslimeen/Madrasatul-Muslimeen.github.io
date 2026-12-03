@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.57 on `main`** (4 Dec 2026 Sydney, shown as "v15.57 - 04.Dec.2026"). Quran Study: a word being Learned now wears its own tint in the Āyah (like Practising and Achieved), and the Word card's "change the other mark" question now sits directly under the stage buttons instead of off the screen, on the Owner's word ("2.B. 1.B."). "Mastered instead of Not started" and tappable Already-known chips wait on decisions.
+**Current milestone: v15.58 on `main`** (4 Dec 2026 Sydney, shown as "v15.58 - 04.Dec.2026"). Test-only release: the Word card's "five levels" check no longer fails on the window buttons (full, minimise) that sit between ⓘ and ×; it was a stale check, not an app defect, and the app is unchanged.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.57",
+    "version": "15.58",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7889,8 +7889,20 @@
     {
       "version": "15.57",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Learning tint on words; word-progress question under the stage buttons (#1882)",
+      "integration": {
+        "authorizedOn": "2026-12-03",
+        "integratedOn": "2026-12-03",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.58",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Test-only: five-levels check updated for the window buttons (#1883)",
       "integration": {
         "authorizedOn": "2026-12-03",
         "integratedOn": "2026-12-03",
@@ -7899,8 +7911,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.58",
+  "nextUnallocated": "15.59",
   "nextUnallocatedNote": [
+    "v15.58 was allocated to five-levels check for window buttons, 2026-12-03.",
     "v15.57 was allocated to Learning tint, word-progress question placement, 2026-12-03.",
     "v15.56 was allocated to Aʿūdhu Word card, root meaning fallback, 2026-12-03.",
     "v15.55 was allocated to Aʿūdhu and Bismillah block cards, 2026-12-03.",
