@@ -7,6 +7,7 @@
 //   --mutate=no-write     "Change it" lowers nothing                                       -> the lemma-write checks fail
 //   --mutate=cancel-writes Cancel also lowers the other mark                               -> the Cancel checks fail
 //   --mutate=wrong-count  the question always says 1 place                                 -> the "76 places" check fails
+//   --mutate=ask-low       the question is far below the buttons (a 700px gap)       -> the "RIGHT UNDER the stage buttons" check fails
 //   --mutate=achieved-asks an Achieved press asks too                                      -> the Achieved check fails
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -18,6 +19,7 @@ const check = (n, ok, d = "") => {
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
+  "ask-low": ["js/quran-word-card.js", '${progress.ask ? `<div class="word-progress-ask"', '${progress.ask ? `<div style="height:700px"></div><div class="word-progress-ask"'],
   "no-ask": ["quranrevival.html", 'if (plan) { wordProgressAsk = plan;', 'if (false) { wordProgressAsk = plan;'],
   "no-write": ["quranrevival.html", "if (item) {", "if (false) {"],
   "cancel-writes": ["quranrevival.html", "{ other: change ? ask.items : false }", "{ other: ask.items }"],
@@ -59,7 +61,7 @@ async function openWord(page, surah, ayah, pos) {
 const settle = (page) => page.waitForFunction(() => !document.querySelector("#quranWordCardMount [data-word-progress-saving]"), null, { timeout: 10000 }).catch(() => {});
 const press = async (page, st) => { await page.click(`#quranWordCardMount [data-word-progress-state="${st}"]`); await settle(page); await page.waitForTimeout(900); };
 const pressed = (page) => page.evaluate(() => [...document.querySelectorAll("#quranWordCardMount [data-word-progress] [data-word-progress-state]")].filter((e) => e.getAttribute("aria-pressed") === "true").map((e) => e.dataset.wordProgressState).join());
-const ask = (page) => page.evaluate(() => { const q = document.querySelector("#quranWordCardMount [data-word-progress-question]"); if (!q) return null; const r = q.getBoundingClientRect(); return { text: q.querySelector("p").textContent, fits: r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.width > 0, buttons: [...q.querySelectorAll("button")].map((b) => b.dataset.wordProgressAsk + ":" + Math.round(b.getBoundingClientRect().height)) }; });
+const ask = (page) => page.evaluate(() => { const q = document.querySelector("#quranWordCardMount [data-word-progress-question]"); if (!q) return null; const r = q.getBoundingClientRect(); const st = document.querySelector("#quranWordCardMount .word-progress-states")?.getBoundingClientRect(); return { gap: st ? Math.round(r.top - st.bottom) : null, text: q.querySelector("p").textContent, fits: r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.width > 0, buttons: [...q.querySelectorAll("button")].map((b) => b.dataset.wordProgressAsk + ":" + Math.round(b.getBoundingClientRect().height)) }; });
 const held = (page) => page.evaluate(() => document.querySelector("#quranWordCardMount [data-word-progress-held]")?.dataset.wordProgressHeld ?? null);
 const mark = (page) => page.evaluate(() => window.__stubWriteData?.length ?? 0);
 const writesSince = (page, n) => page.evaluate((k) => (window.__stubWriteData || []).slice(k).map((x) => ({ col: x.col, id: x.id, state: x.data?.state ?? null })), n);
@@ -87,6 +89,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     let a = await ask(page);
     check(`${T} the question appears in the card, names حَيَوٰة and Learning`, !!a && a.text.includes("حَيَوٰة") && a.text.includes(L[lang].learning), JSON.stringify(a));
     check(`${T} ...with the real N (76 places)`, !!a && L[lang].q76.test(a.text), a?.text);
+    check(`${T} ...RIGHT UNDER the stage buttons (the Owner, 4 Dec 2026: it sat below the Mark row and the Already-known chips, off screen, so a press seemed to do nothing)`, !!a && a.gap !== null && a.gap >= -1 && a.gap <= 120, JSON.stringify(a));
     check(`${T} ...inside the screen, Change it and Cancel both finger-sized (>=40px)`, !!a && a.fits && a.buttons.length === 2 && a.buttons.every((b) => +b.split(":")[1] >= 40), JSON.stringify(a));
     check(`${T} ...and NOTHING is written before the answer`, (await writesSince(page, n)).length === 0, JSON.stringify(await writesSince(page, n)));
     // Cancel: this place only.

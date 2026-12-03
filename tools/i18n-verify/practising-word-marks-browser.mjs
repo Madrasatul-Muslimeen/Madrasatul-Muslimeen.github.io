@@ -165,7 +165,8 @@ for (const [lang, width, lk] of [["en", 390, "light"], ["en", 390, "night"], ["b
   await openRead(page);
   await wbwOnAyah(page, 1);
   await settleP(page, ".wbw-word-clickable", 2);
-  const got = await prac(page, ".wbw-word-clickable");
+  // UPDATED IN PLACE (4 Dec 2026): only Al-Fātiḥah's words. The Read flow may have drawn the first rows of Al-Baqarah too, and 2:8:6 shares the dictionary word Allah, so it is rightly marked; the check failed 3 of 10 times on clean main for that reason.
+  const got = (await prac(page, ".wbw-word-clickable")).filter((x) => x.startsWith("quran-word-occurrence:v1:1:"));
   check(`${tag} WbW ayah 1: exactly 1:1:1 (its own Practising) and 1:1:3 (its dictionary word's) are marked`, same(got, AYAH1), JSON.stringify(got));
   const p = await look(page, occ(1, 1), ".wbw-word-clickable");
   const lemmaOne = await look(page, occ(1, 3), ".wbw-word-clickable");

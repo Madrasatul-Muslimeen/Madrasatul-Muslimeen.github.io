@@ -630,22 +630,24 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
   // the right-hand column. The PC-only parts (second heading, where-line, ring)
   // are hidden by CSS below the breakpoint, so the phone card is unchanged.
   const ring = wholeQuranRingHtml(wbw, text, formatNumber);
+  // The Owner, 4 Dec 2026 ("Enable changing of Word progress"): what a press says (the question, Saving, the review, the held line) sits RIGHT UNDER the stage buttons. It used to sit below the Mark row, the
+  // Already-known chips and the Learn-next bar, off the screen, so a press seemed to do nothing.
   return `<div class="word-card-progress" data-word-progress>
     <div class="word-progress-rec" data-word-progress-rec>
     <h3 class="word-progress-heading word-progress-heading-phone">${escapeHtml(text.progressHeading)}</h3>
     <h3 class="word-progress-heading word-progress-heading-pc">${escapeHtml(text.recordHeading)}</h3>
     ${wbw.where ? `<p class="word-progress-where">${escapeHtml(wbw.where)}</p>` : ""}
     ${wbw.notApplicable ? notApplicableHtml(progress, authority, text) : `<div class="word-progress-states" role="group" aria-label="${escapeHtml(text.progressHeading)}">${stateButton("not_started")}${stateButton("learning")}${stateButton("practising")}${stateButton("achieved")}</div>`}
-    ${markLearnRowHtml}
-    ${banglaMarkHtml}
-    ${effortDetailsHtml}
-    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}
     ${progress.ask ? `<div class="word-progress-ask" data-word-progress-question role="group" aria-label="${escapeHtml(progress.ask.message)}"><p class="word-progress-state">${escapeHtml(progress.ask.message)}</p>${progress.ask.lines.length ? `<ul>${progress.ask.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}<div class="word-progress-ask-buttons"><button type="button" data-word-progress-ask="change">${escapeHtml(progress.ask.change)}</button><button type="button" data-word-progress-ask="cancel">${escapeHtml(progress.ask.cancel)}</button></div></div>` : ""}
     ${progress.saving ? `<p class="word-progress-state" data-word-progress-saving role="status">${escapeHtml(text.saving ?? "Saving…")}</p>` : ""}
     ${reviewLine ? `<p class="word-progress-state" data-word-progress-review>${escapeHtml(reviewLine)}</p>` : ""}
     ${progress.knownElsewhere && progress.knownElsewhereVia !== "level" ? `<p class="word-progress-state" data-word-progress-known-elsewhere>${escapeHtml(text.knownElsewhere ?? "Known: marked Achieved at another place of this word")}</p>` : ""}
     ${progress.knownElsewhere && progress.heldOwnState && stateLabel[progress.heldOwnState] ? `<p class="word-progress-state" data-word-progress-held="${escapeHtml(progress.heldOwnState)}" role="status">${escapeHtml(String(text.knownElsewhereHeld ?? "Saved here as {state}. It still shows Achieved because this word is known through the other mark this card names; change that mark to change it.").replace("{state}", stateLabel[progress.heldOwnState]))}</p>` : ""}
     ${authority && !authority.mayClaim ? `<p class="word-progress-state" data-word-progress-blocked>${escapeHtml(text.progressNotAllowed)}</p>` : ""}
+    ${markLearnRowHtml}
+    ${banglaMarkHtml}
+    ${effortDetailsHtml}
+    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}
     ${decisions}
     </div>
     <div class="word-progress-status" data-word-progress-status>
