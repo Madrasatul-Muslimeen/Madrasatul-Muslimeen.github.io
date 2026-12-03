@@ -29578,7 +29578,9 @@
       if (!mushafToggle.checked || !currentSurahData) { return; }
       const key = ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf());
       const marked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: key });
-      readQuickMenuSlot.innerHTML = renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml() });
+      readQuickMenuSlot.innerHTML = renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(),
+        // The Owner, 3 Dec 2026 ("Why the WbW, Eng n Bang translations are missing in this menu card in this view?" -> "A"): the bar's ⋮ carries English, Bangla and Word by Word in the Mushaf view too, the same global choices as everywhere else (the Study-options ticks).
+        trTools: { en: trEnToggle.checked, bn: trBnToggle.checked }, wbwTile: { on: wbwShowToggle.checked } });
       attachAyahQuickMenus(readQuickMenuSlot);
       reopenStudySheet();
     }
