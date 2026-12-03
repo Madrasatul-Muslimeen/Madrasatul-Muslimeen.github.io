@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.56 on `main`** (3 Dec 2026 Sydney, shown as "v15.56 - 03.Dec.2026"). Quran Study: each word of the Aʿūdhu block opens the standard Word card at the first place the same word is found in the Qur'an (the Owner's "Choice A", existing keys only, no new key); the Root tab says what a root means even when it has no Form I verb ("Its most frequent word means ..."); and the Arabic in "All 10 form patterns" is 20% bigger.
+**Current milestone: v15.57 on `main`** (4 Dec 2026 Sydney, shown as "v15.57 - 04.Dec.2026"). Quran Study: a word being Learned now wears its own tint in the Āyah (like Practising and Achieved), and the Word card's "change the other mark" question now sits directly under the stage buttons instead of off the screen, on the Owner's word ("2.B. 1.B."). "Mastered instead of Not started" and tappable Already-known chips wait on decisions.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
