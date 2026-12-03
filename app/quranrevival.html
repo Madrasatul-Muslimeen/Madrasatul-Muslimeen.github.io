@@ -19309,12 +19309,15 @@
     /** The Owner, 30 Nov 2026 (demo ticks 1A to 6): every sūrah's first āyah is preceded by the Aʿūdhu billāh block and the Basmalah block, each drawn
         like any āyah (Arabic, the translations chosen, word tiles, roots) from the SAME toggles the āyah below it follows. Al-Fātiḥah: the study-items band, then
         the Aʿūdhu block (its own āyah 1 is the Basmalah, unnumbered); At-Tawbah: the Aʿūdhu block alone (no Basmalah). `view` is what the caller is drawing
-        with: { panels, langs, wbwLangs, tajweedOn }. Blocks have no notes, no number and no word cards (a word card needs a real āyah's key). */
+        with: { panels, langs, wbwLangs, tajweedOn }. Blocks have no notes and no number; the Basmalah block's words open 1:1's Word card (3 Dec 2026), Aʿūdhu's stay plain. */
     function openingBlocksHtml(surahNum, view) {
       const panels = ["text", ...(view.panels.includes("wordByWord") ? ["wordByWord"] : []), ...(view.panels.includes("root") ? ["root"] : [])];
       return openingBlockIds(surahNum).map((id) => {
         const title = id === "taawwudh" ? t("Aʿūdhu billāh") : t("Bismillah");
-        const body = renderLayoutA(openingBlockAyah(id), panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: false, surahNumber: null });
+        // The Owner, 3 Dec 2026 ("Both Auju n Bism should get the standard word card"): the Basmalah's words ARE 1:1's, so a tap opens 1:1's own Word card (from another sūrah the reader is taken
+        // there, with a way back: openWordCardFromRead). Aʿūdhu's words are not an āyah occurrence: they stay plain until the Owner chooses how they map.
+        const blockAyah = id === "basmalah" ? { ...openingBlockAyah(id), wordCard: { surah: 1, ayah: 1 } } : openingBlockAyah(id);
+        const body = renderLayoutA(blockAyah, panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: id === "basmalah", surahNumber: null });
         // The Owner, 3 Dec 2026 ("Enable Auju n Bism as Ayah Card", option A): the block's title opens its Āyah card, with Record Your Progress, kept in Al-Fātiḥah's records (the keys the band
         // already uses: opening:taawwudh and ayah:1:1). `data-opening-surah` says which sūrah's start the block belongs to.
         const cardLabel = t("Open the {name} card", { name: title });

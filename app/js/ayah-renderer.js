@@ -127,6 +127,12 @@ export function splitPlainArabicWords(rawText, words) {
     (I11: the spoken name follows the reader's own chosen gloss language,
     never a hardcoded English fallback). The CSS reset for this button lives
     in the stylesheet (`button.ayah-word-clickable`), not here. */
+/** The Owner, 3 Dec 2026 ("Both Auju n Bism should get the standard word card"): an āyah-shaped object may say WHICH real āyah its word taps open the Word card on
+    (`wordCard: { surah, ayah }`): the Basmalah block's words open 1:1's, since they ARE those words. Anything without it behaves exactly as before. */
+function occurrenceRef(ayah, surahNumber) {
+  const w = ayah?.wordCard;
+  return w && Number.isInteger(w.surah) && Number.isInteger(w.ayah) ? { surah: w.surah, ayah: w.ayah } : { surah: surahNumber, ayah: ayah.ayah };
+}
 export function arabicWordButtonHtml(segmentText, word, surahNumber, ayahNum, langs) {
   return wordButtonHtml(escapeHtml(segmentText), word, surahNumber, ayahNum, langs);
 }
@@ -248,10 +254,11 @@ export function splitTajweedWords(raw, wordCount) {
 /** The tajweed āyah as one tappable word per word (inline spans, see
     wordButtonHtml()), or null to fall back. */
 export function tajweedWordButtonsHtml(ayah, surahNumber, langs) {
-  if (!ayah?.tajweedText || !ayah.words?.length || !Number.isInteger(surahNumber)) return null;
+  const ref = occurrenceRef(ayah, surahNumber);
+  if (!ayah?.tajweedText || !ayah.words?.length || !Number.isInteger(ref.surah)) return null;
   const split = splitTajweedWords(ayah.tajweedText, ayah.words.length);
   if (!split) return null;
-  const words = split.words.map((html, i) => wordButtonHtml(html, ayah.words[i], surahNumber, ayah.ayah, langs, { inline: true })).join(" ");
+  const words = split.words.map((html, i) => wordButtonHtml(html, ayah.words[i], ref.surah, ref.ayah, langs, { inline: true })).join(" ");
   return split.tail ? `${words} ${split.tail}` : words;
 }
 
@@ -273,7 +280,8 @@ export function tajweedWordButtonsHtml(ayah, surahNumber, langs) {
     match. The separate Word-by-Word panel never used tajweed markup and
     stays tappable either way. */
 export function renderArabicPanel(ayah, { tajweedOn, wordCardInteractive, surahNumber, langs } = {}) {
-  const clickable = wordCardInteractive && Number.isInteger(surahNumber) && !!ayah.words?.length;
+  const ref = occurrenceRef(ayah, surahNumber);
+  const clickable = wordCardInteractive && Number.isInteger(ref.surah) && !!ayah.words?.length;
   let body;
   if (tajweedOn && ayah.tajweedText) {
     // Issue #294 -- tappable words with Tajweed on too; the unsplit block
@@ -288,7 +296,7 @@ export function renderArabicPanel(ayah, { tajweedOn, wordCardInteractive, surahN
     const plainSource = ayah.ayah === 1 ? stripLeadingBismillah(ayah.uthmaniText) : ayah.uthmaniText;
     const segments = clickable ? splitPlainArabicWords(plainSource, ayah.words) : null;
     body = segments
-      ? segments.map((seg, i) => arabicWordButtonHtml(seg, ayah.words[i], surahNumber, ayah.ayah, langs)).join(" ")
+      ? segments.map((seg, i) => arabicWordButtonHtml(seg, ayah.words[i], ref.surah, ref.ayah, langs)).join(" ")
       : escapeHtml(plainSource);
   }
   // Fix round -- the Arabic block's own number is in ARABIC-INDIC digits
@@ -357,7 +365,8 @@ export function renderWordByWordPanel(ayah, { langs = ["en"], interactive = fals
     : (!langs.includes("en") || getAppLang() === "bn" ? "bn" : "latin");
   const chips = ayah.words
     .map((w) => {
-      const clickable = interactive && Number.isInteger(surahNumber);
+      const ref = occurrenceRef(ayah, surahNumber);
+      const clickable = interactive && Number.isInteger(ref.surah);
       const contentTag = clickable ? "span" : "div";
       const glosses = langs
         .map((lang) => {
@@ -379,7 +388,7 @@ export function renderWordByWordPanel(ayah, { langs = ["en"], interactive = fals
       const bnLine = `<${contentTag} class="wbw-translit wbw-translit-bn" lang="bn" title="${escapeHtml(t(BANGLA_TRANSLIT_NOTE))}">${escapeHtml(banglaTranslit(w.arabic))}</${contentTag}>`;
       const translit = script === "both" ? latinLine + bnLine : script === "bn" ? bnLine : latinLine;
       const occurrenceAttrs = clickable
-        ? ` data-word-occurrence="quran-word-occurrence:v1:${surahNumber}:${ayah.ayah}:${w.position}" data-surah="${surahNumber}" data-ayah="${ayah.ayah}"`
+        ? ` data-word-occurrence="quran-word-occurrence:v1:${ref.surah}:${ref.ayah}:${w.position}" data-surah="${ref.surah}" data-ayah="${ref.ayah}"`
         : "";
       const tag = occurrenceAttrs ? "button" : "div";
       const type = occurrenceAttrs ? ' type="button"' : "";
