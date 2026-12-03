@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.53",
+    "version": "15.54",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7841,8 +7841,20 @@
     {
       "version": "15.53",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.",
+      "integration": {
+        "authorizedOn": "2026-12-03",
+        "integratedOn": "2026-12-03",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.54",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word (\"1.A. Release them\"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.",
       "integration": {
         "authorizedOn": "2026-12-03",
         "integratedOn": "2026-12-03",
@@ -7851,8 +7863,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.54",
+  "nextUnallocated": "15.55",
   "nextUnallocatedNote": [
+    "v15.54 was allocated to 44 Bangla ayat corrected, 2026-12-03.",
     "v15.53 was allocated to Bar menu translations in every view, 2026-12-03.",
     "v15.52 was allocated to Waqiah highlight and scroll follow the sound, 2026-12-03.",
     "v15.51 was allocated to Approach Walk, 2026-12-03.",

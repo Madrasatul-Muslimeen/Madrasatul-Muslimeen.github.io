@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
+**Current milestone: v15.54 on `main`** (3 Dec 2026 Sydney, shown as "v15.54 - 03.Dec.2026"). Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word ("1.A. Release them"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

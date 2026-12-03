@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
+
 **Previous milestone: v15.52 on `main`** (3 Dec 2026 Sydney, shown as "v15.52 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: the lit block and the scroll now follow the sound. The page holds several copies of each opening block and the first one found was a hidden copy, so nothing visible moved; the visible copy belonging to the sūrah being recited is now the one lit and scrolled to. A new audit plays the opening three ways and checks, every 50 ms, that the lit block matches the voice, is on screen, and that no translation starts before the Arabic.
 
 **Previous milestone: v15.51 on `main`** (3 Dec 2026 Sydney, shown as "v15.51 - 03.Dec.2026"). Quran Study, the Approach Walk: tapping one of the six reading Approaches on the wheel walks it on the unit on screen, one screen at a time: the question it answers, the ways (three steps, each naming its tool), the check (Yes or Not yet; Not yet restarts at the question), your stage recorded (the same call the Track card uses, with the family picker), then what next. Skip to record jumps ahead; the cross and Esc return to the wheel. Arabic Writing still opens the Writing sheet. The new Bangla is a draft for the Owner to check.
