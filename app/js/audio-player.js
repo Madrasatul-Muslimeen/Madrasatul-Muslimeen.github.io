@@ -236,11 +236,14 @@ export const RECITERS = {
     lang: "ar",
     kind: "segmented",
     onlySurahs: [56],
-    // The recording says the Basmalah before āyah 1 (3.44 s to 8.57 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
-    openingSpan: { fromMs: 3440, toMs: 8570 },
+    // The recording says the Basmalah before āyah 1 (3.44 s to 9.2 s, where 56:1 starts): that is this reciter's own Basmalah for the opening (see playOpening()).
+    // 3 Dec 2026 (the Owner: ayah 1 lit while the Basmalah still sounds): the Basmalah's own tail fades out to about 9.0 s and ayah 1's voice begins at 9.45 s (measured on the file: the
+    // quietest stretch, 9.1 to 9.4 s, is the true seam), so the Basmalah runs to 9.2 s and āyah 1 starts there, not at 8.57 s while the tail still sounds.
+    openingSpan: { fromMs: 3440, toMs: 9200 },
     // The Owner, 2 Dec 2026 ("Auju n Bismillah would be from Waqia"): the recording also says Aʿūdhu billāh first (0.3 s to 3.44 s, the dip at 3.4 s between them is measured),
     // so a run on this sūrah takes BOTH from the recording instead of the shared Aʿūdhu clip.
-    audhuSpan: { fromMs: 300, toMs: 3440 },
+    // It starts at 0, not 0.3 s: the voice comes in at 0.45 s, and a phone that wakes its speaker (or a Bluetooth one) swallows the first fraction of a second after play(): "Aʿūdhu gets cut".
+    audhuSpan: { fromMs: 0, toMs: 3440 },
     ready: WAQIAH_READY,
     fileExt: ".webm", // what a downloaded copy is called (the recording is Opus in a .webm, not an mp3)
     bytes: 13036416, // the size of the one recording in this repository, for "about N MB" before it is saved (recitation-offline.js)
@@ -526,6 +529,38 @@ function startPlayback(el) {
 function clearBoundaryListener() {
   if (audioEl && currentBoundaryListener) audioEl.removeEventListener("timeupdate", currentBoundaryListener);
   currentBoundaryListener = null;
+  if (boundaryClock) { clearInterval(boundaryClock); boundaryClock = null; }
+}
+
+// The Owner, 3 Dec 2026 (al-Wāqiʿah: "Aʿūdhu gets cut", the next block lit while the last still sounds). `timeupdate` fires only about every 250 ms, so a boundary was noticed up to a
+// quarter of a second late: the reciting went on into the next stretch, was paused, and the next step started that stretch again. A 20 ms clock beside it notices the boundary
+// within a few milliseconds. One clock at a time: clearBoundaryListener() stops it with the listener.
+let boundaryClock = null;
+
+// The Owner, 3 Dec 2026: Aʿūdhu, the Basmalah and āyah 1 are ONE unbroken stretch of the al-Wāqiʿah recording. Pausing at each seam threw away the end of what was still to be
+// heard (the output holds a fraction of a second more than the clock shows: "Aʿūdhu gets cut"), and starting the next step from a seek replayed a piece of it. The opening
+// now leaves the recording PLAYING at its end and hands the clock to the next step, which, when it is the same recording starting where the opening stopped, simply carries on.
+// Nobody claiming it within 600 ms (a translation went first, the run was stopped) pauses it.
+let continuation = null; // { url, atMs, guard }
+function dropContinuation() { if (continuation) { clearTimeout(continuation.guard); continuation = null; } }
+/** Takes the hand-over (and cancels its guard). Returns it, or null when there is none. */
+function takeContinuation() { const c = continuation; dropContinuation(); return c; }
+function leaveRecordingPlaying(el, url, atMs) {
+  dropContinuation();
+  const me = { url, atMs, guard: null };
+  me.guard = setTimeout(() => { if (continuation === me) { continuation = null; el.pause(); } }, 600);
+  continuation = me;
+}
+/** True when `c` is a hand-over of THIS recording that stopped where this step starts, and the element is still playing it. */
+function continuesFrom(c, el, url, startMs) {
+  return !!c && c.url === url && Math.abs(c.atMs - startMs) <= 60 && currentMediaUrl === url && !el.paused && !el.error;
+}
+
+function armBoundary(el, handler) {
+  clearBoundaryListener();
+  currentBoundaryListener = handler;
+  el.addEventListener("timeupdate", handler);
+  boundaryClock = setInterval(handler, 20);
 }
 
 /**
@@ -974,8 +1009,7 @@ async function playSegmentedAyahInternal(surahNum, ayahNum, reciterId) {
     }
     if (loopEnabled) {
       el.currentTime = startMs / 1000;
-      currentBoundaryListener = stopAtBoundary;
-      el.addEventListener("timeupdate", stopAtBoundary);
+      armBoundary(el, stopAtBoundary);
     } else {
       // Shell round 26: this ayah is FINISHED, not paused half-way. Without
       // saying so, isPaused() saw a paused element part-way through a surah
@@ -985,8 +1019,7 @@ async function playSegmentedAyahInternal(surahNum, ayahNum, reciterId) {
       atEndOfRun = true;
     }
   };
-  currentBoundaryListener = stopAtBoundary;
-  el.addEventListener("timeupdate", stopAtBoundary);
+  armBoundary(el, stopAtBoundary);
   return startPlayback(el);
 }
 
@@ -1001,6 +1034,7 @@ export function playSegmentedAyah(surahNum, ayahNum, reciterId) {
 }
 
 export function stop() {
+  dropContinuation();
   segToken++;
   timingNote(null);
   currentPlaylist = null;
@@ -1136,6 +1170,7 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce 
   currentRange = null;
   atEndOfRun = false;
   clearBoundaryListener();
+  const handedOver = takeContinuation(); // a recording the opening left playing (see leaveRecordingPlaying)
   if (onAyahChange && announce) onAyahChange(surahNum, ayahNum); // the opening's Basmalah (1:1, heard before another sūrah) is not an āyah of the sūrah being read
   nowPlaying = { surahNum, ayahNum, reciterId };
   const el = ensureAudioEl();
@@ -1177,7 +1212,8 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce 
           const entry = timestamps[String(surahNum)]?.find((e) => e.verse_key === `${surahNum}:${ayahNum}`);
           if (!entry) throw new Error(`No timing data for surah ${surahNum}, ayah ${ayahNum}.`);
           const { timestamp_from: startMs, timestamp_to: endMs } = entry;
-          return seekTo(el, reciter.surahUrl(surahNum), startMs / 1000).then(() => {
+          const carryOn = continuesFrom(handedOver, el, reciter.surahUrl(surahNum), startMs); // already playing exactly here: no seek, no gap
+          return (carryOn ? Promise.resolve() : seekTo(el, reciter.surahUrl(surahNum), startMs / 1000)).then(() => {
             // Round 4 bug fix: this used to only resolve() on reaching the
             // boundary, never pause() -- the promise settled (the drill
             // moved on to the next reciter/ayah) but the shared <audio>
@@ -1189,8 +1225,7 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce 
               el.pause();
               finish(resolve);
             };
-            currentBoundaryListener = stopAtBoundary;
-            el.addEventListener("timeupdate", stopAtBoundary);
+            armBoundary(el, stopAtBoundary);
             return startPlayback(el);
           });
         })
@@ -1238,9 +1273,13 @@ function playClipAndWait(url, signal) {
   });
 }
 
-/** Plays one stretch of a longer file, from fromMs to toMs, and resolves at the end of it (seek + boundary, as a segmented reciter's āyah plays). */
-function playSpanAndWait(url, fromMs, toMs, signal) {
+/**
+ * Plays one or more CONSECUTIVE stretches of a longer file, from spans[0].fromMs to the last span's toMs (seek once, then the clock), calling each span's onStart as the clock
+ * reaches it, and resolves at the end of the last one. With keepPlaying the recording is left playing at that end for the next step to carry on from (leaveRecordingPlaying).
+ */
+function playSpansAndWait(url, spans, signal, { keepPlaying = false } = {}) {
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
+  dropContinuation();
   currentPlaylist = null;
   currentRange = null;
   atEndOfRun = false;
@@ -1257,13 +1296,30 @@ function playSpanAndWait(url, fromMs, toMs, signal) {
     function cleanup() { oneShotActive = false; el.removeEventListener("ended", onEnded); clearBoundaryListener(); signal?.removeEventListener("abort", onAbort); }
     signal?.addEventListener("abort", onAbort);
     el.addEventListener("ended", onEnded);
-    seekTo(el, url, fromMs / 1000).then(() => {
-      const stopAtBoundary = () => { if (el.currentTime * 1000 < toMs) return; el.pause(); finish(resolve); };
-      currentBoundaryListener = stopAtBoundary;
-      el.addEventListener("timeupdate", stopAtBoundary);
+    seekTo(el, url, spans[0].fromMs / 1000).then(() => {
+      let k = 0;
+      spans[0].onStart?.();
+      const atBoundary = () => {
+        const ms = el.currentTime * 1000;
+        while (k < spans.length && ms >= spans[k].toMs) {
+          if (k === spans.length - 1) {
+            if (keepPlaying) leaveRecordingPlaying(el, url, spans[k].toMs); else el.pause();
+            finish(resolve);
+            return;
+          }
+          k++;
+          spans[k].onStart?.();
+        }
+      };
+      armBoundary(el, atBoundary);
       return startPlayback(el);
     }).catch((err) => finish(reject, err));
   });
+}
+
+/** Plays one stretch of a longer file, from fromMs to toMs, and resolves at the end of it (seek + boundary, as a segmented reciter's āyah plays). */
+function playSpanAndWait(url, fromMs, toMs, signal) {
+  return playSpansAndWait(url, [{ fromMs, toMs }], signal);
 }
 
 /**
@@ -1279,6 +1335,20 @@ async function playOpening(surahNum, steps, reciterIds, signal) {
     ?? (reciterIds ?? []).find((id) => RECITERS[id]?.lang === "ar" && reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id))
     ?? (reciterIds ?? []).find((id) => reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id));
   try {
+    // al-Wāqiʿah (and any recording that holds both): Aʿūdhu then Basmalah as ONE unbroken play, ending with the recording still playing into āyah 1.
+    const own = basmalahReciter && RECITERS[basmalahReciter];
+    if (own?.audhuSpan && own.openingSpan && steps.length === 2 && steps[0] === "taawwudh" && steps[1] === "basmalah") {
+      getTimestamps(basmalahReciter).catch(() => {}); // āyah 1's times are read before the hand-over, so nothing waits for them while the recording plays on
+      try {
+        await playSpansAndWait(own.surahUrl(surahNum), [
+          { fromMs: own.audhuSpan.fromMs, toMs: own.audhuSpan.toMs, onStart: () => emit("taawwudh") },
+          { fromMs: own.openingSpan.fromMs, toMs: own.openingSpan.toMs, onStart: () => emit("basmalah") },
+        ], signal, { keepPlaying: true });
+      } catch (err) {
+        if (err?.name === "AbortError") throw err;
+      }
+      return;
+    }
     for (const id of steps) {
       emit(id);
       try {

@@ -12,6 +12,11 @@
 //   --mutate=firstreciter  the Basmalah goes to whichever reciter is listed first, a translation included -> K "an Arabic reciter says the Basmalah" FAILS
 //   --mutate=nosort    no Arabic-first default when the reader has chosen no order -> L FAILS
 //   --mutate=sharedaudhu  the shared Aʿūdhu clip is used even on al-Wāqiʿah        -> F FAILS
+//   --mutate=nokeep     the opening pauses the recording at its end instead of leaving it playing into āyah 1 -> M FAILS
+//   --mutate=noclaim    āyah 1 seeks again instead of carrying on from where the opening stopped          -> M FAILS
+//   --mutate=oldseam    the Basmalah ends at 8.57 s again, inside its own tail                            -> F FAILS
+//   --mutate=startat03  Aʿūdhu starts at 0.3 s again                                                        -> M FAILS
+//   --mutate=slowclock  boundaries are noticed only by timeupdate (every ~250 ms)                            -> N FAILS
 //   --mutate=throws      a clip that cannot play ends the run                        -> I FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -22,7 +27,12 @@ const MUT = {
   always: [FILE, "  if (Number(fromAyah) !== 1 || !(Number(toAyah) > 1)) return [];", "  if (false) return [];"],
   tawbah: [FILE, "  return n === 1 || n === 9 ? [\"taawwudh\"] : [\"taawwudh\", \"basmalah\"];", "  return n === 1 ? [\"taawwudh\"] : [\"taawwudh\", \"basmalah\"];"],
   repeat: [FILE, "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n    do {\n      covered.clear();", "    const openingSteps = openingStepsFor(surahNum, fromAyah, toAyah);\n    do {\n      if (openingSteps.length) await playOpening(surahNum, openingSteps, reciterIds, signal);\n      covered.clear();"],
-  nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 8570 },\n", ""],
+  nospan: [FILE, "    openingSpan: { fromMs: 3440, toMs: 9200 },\n", ""],
+  nokeep: [FILE, "if (keepPlaying) leaveRecordingPlaying(el, url, spans[k].toMs); else el.pause();", "el.pause();"],
+  noclaim: [FILE, "const carryOn = continuesFrom(handedOver, el, reciter.surahUrl(surahNum), startMs);", "const carryOn = false;"],
+  oldseam: [FILE, "    openingSpan: { fromMs: 3440, toMs: 9200 },\n", "    openingSpan: { fromMs: 3440, toMs: 8570 },\n"],
+  startat03: [FILE, "    audhuSpan: { fromMs: 0, toMs: 3440 },", "    audhuSpan: { fromMs: 300, toMs: 3440 },"],
+  slowclock: [FILE, "boundaryClock = setInterval(handler, 20);", "boundaryClock = null;"],
   nomark: ["app/quranrevival.html", "if (el) { el.classList.add(\"opening-now-playing\");", "if (el) { void 0;"],
   sorts: [FILE, "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n", "export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {\n  reciterIds = [...(reciterIds ?? [])].sort((a, b) => (RECITERS[a]?.lang === \"ar\" ? 0 : 1) - (RECITERS[b]?.lang === \"ar\" ? 0 : 1));\n"],
   firstreciter: [FILE, "    ?? (reciterIds ?? []).find((id) => RECITERS[id]?.lang === \"ar\" && reciterOffersSurah(id, 1) && reciterSupportsSingleAyah(id))\n", "\n"],
@@ -47,7 +57,7 @@ async function open({ failAudhu = false } = {}) {
   await ctx.route("**/archive.org/**", (r) => r.fulfill({ status: 200, contentType: "audio/wav", body: silent, headers: { "access-control-allow-origin": "*" } }));
   if (failAudhu) await ctx.route("**/audhu.mp3", (r) => r.abort("failed"));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript", body: src.split(a).join(b) }); }); }
-  await ctx.addInitScript(() => { window.__aud = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) window.__aud.push(this); return pl.apply(this, arguments); }; });
+  await ctx.addInitScript(() => { window.__aud = []; const pl = HTMLMediaElement.prototype.play; window.__mev = []; HTMLMediaElement.prototype.play = function () { if (!window.__aud.includes(this)) { window.__aud.push(this); for (const t of ["seeking", "pause"]) this.addEventListener(t, () => window.__mev.push({ t, ct: this.currentTime, src: this.currentSrc || this.src })); } return pl.apply(this, arguments); }; });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   page.on("dialog", (d) => d.dismiss().catch(() => {}));
   await sleep(page, 600);
@@ -104,7 +114,21 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const atEnd = await page.evaluate(() => window.__atEnd);
   const atAudhu = await page.evaluate(() => window.__atAudhuEnd);
   // UPDATED IN PLACE (the Owner, 2 Dec 2026: "Auju n Bismillah would be from Waqia"): the recording now says Aʿūdhu too (0.3 s to 3.44 s), so the shared clip is NOT requested.
-  check("F: the al-Wāqiʿah recording says Aʿūdhu (to 3.44 s), then ITS OWN Basmalah (to 8.57 s), from its file: no shared Aʿūdhu clip, no 1:1 from another reciter, then the āyāt", !requests.includes("audhu") && requests[0] === "waqiah" && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 8.3 && atEnd.t <= 9.3 && !!atAudhu && /waqiah/.test(atAudhu.src) && atAudhu.t >= 3.3 && atAudhu.t <= 3.9, JSON.stringify({ requests, log, atEnd, atAudhu }));
+  check("F: the al-Wāqiʿah recording says Aʿūdhu (to 3.44 s), then ITS OWN Basmalah (to 9.2 s), from its file: no shared Aʿūdhu clip, no 1:1 from another reciter, then the āyāt", !requests.includes("audhu") && requests[0] === "waqiah" && !requests.includes("1:1") && eq(log.slice(0, 3), ["open:taawwudh", "open:basmalah", "open:null"]) && !!atEnd && /waqiah/.test(atEnd.src) && atEnd.t >= 9.15 && atEnd.t <= 9.6 && !!atAudhu && /waqiah/.test(atAudhu.src) && atAudhu.t >= 3.4 && atAudhu.t <= 3.9, JSON.stringify({ requests, log, atEnd, atAudhu }));
+  await ctx.close();
+}
+{
+  // M, N (the Owner, 3 Dec 2026, on the live al-Wāqiʿah opening: "Aʿūdhu gets cut", "Aʿūdhu and the Basmalah are both lit while Aʿūdhu still sounds", "āyah 1 is lit while the Basmalah plays").
+  // Aʿūdhu, the Basmalah and āyah 1 are one unbroken stretch of the recording: it is sought ONCE (to the very start), never paused between them and never sought again before āyah 1 ends,
+  // and the page is told each step within a few milliseconds of the clock reaching it (timeupdate alone is up to a quarter of a second late).
+  const { ctx, page } = await open();
+  const log = await run(page, { surahNum: 56, fromAyah: 1, toAyah: 2, reciterIds: ["waqiah"] });
+  const atEnd = await page.evaluate(() => window.__atEnd), atAudhu = await page.evaluate(() => window.__atAudhuEnd);
+  const mev = (await page.evaluate(() => window.__mev)).filter((e) => /waqiah/.test(e.src));
+  const seeks = mev.filter((e) => e.t === "seeking"), midPauses = mev.filter((e) => e.t === "pause" && e.ct < 16.3);
+  check("M: the opening and āyah 1 are one unbroken play: ONE seek (to the very start, 0 s), no pause before āyah 1 ends", seeks.length >= 1 && seeks[0].ct === 0 && seeks.filter((e) => e.ct < 16.3).length === 1 && midPauses.length === 0, JSON.stringify({ seeks, midPauses }));
+  check("N: the page is told 'Basmalah' as the clock passes 3.44 s and the opening's end as it passes 9.2 s, within 90 ms", !!atAudhu && atAudhu.t >= 3.44 && atAudhu.t <= 3.53 && !!atEnd && atEnd.t >= 9.2 && atEnd.t <= 9.29, JSON.stringify({ atAudhu, atEnd }));
+  check("M: and āyah 1, then āyah 2, still follow", log.includes("ayah:56:1") && log.includes("ayah:56:2"), JSON.stringify(log));
   await ctx.close();
 }
 {

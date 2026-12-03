@@ -38,11 +38,11 @@ for (const lang of ["en", "bn"]) for (const vp of [{ width: 390, height: 844 }, 
   await page.click("#drillPlayBtn");
   const started = await page.waitForFunction(() => window.__aud.some((a) => /waqiah\.webm/.test(a.currentSrc || a.src) && a.currentTime > 0.3 && !a.paused), null, { timeout: 20000 }).then(() => true).catch(() => false);
   check(`A ${tag}: Play plays waqiah.webm and its clock moves`, started);
-  // āyah 1 is 8.57 s to 16.52 s in the recording: the clock must be SEEKED there, not left at 0 (a file with no seek index would stay at 0)
-  const inWindow = await page.waitForFunction(() => window.__aud.some((a) => /waqiah/.test(a.currentSrc) && a.currentTime >= 8.5 && a.currentTime <= 16.6), null, { timeout: 20000 }).then(() => true).catch(() => false);
+  // āyah 1 is 9.2 s to 16.52 s in the recording: the clock must be SEEKED there, not left at 0 (a file with no seek index would stay at 0)
+  const inWindow = await page.waitForFunction(() => window.__aud.some((a) => /waqiah/.test(a.currentSrc) && a.currentTime >= 9.1 && a.currentTime <= 16.6), null, { timeout: 20000 }).then(() => true).catch(() => false);
   const t = await page.evaluate(() => { const a = window.__aud.find((x) => /waqiah/.test(x.currentSrc)); return a ? a.currentTime : -1; });
   const err = await page.evaluate(() => window.__aud.map((a) => a.error && a.error.code));
-  check(`A ${tag}: no media error and the clock is inside āyah 1's window 8.57-16.52 s (t=${t.toFixed(2)}s)`, inWindow && err.every((e) => !e), JSON.stringify(err));
+  check(`A ${tag}: no media error and the clock is inside āyah 1's window 9.2-16.52 s (t=${t.toFixed(2)}s)`, inWindow && err.every((e) => !e), JSON.stringify(err));
   const next = await page.waitForFunction(() => window.__ayahs.includes("2"), null, { timeout: 20000 }).then(() => true).catch(() => false);
   check(`C ${tag}: the run moves on to āyah 2 by itself`, next, JSON.stringify(await page.evaluate(() => window.__ayahs)));
   await page.screenshot({ path: `/tmp/waqiah-${lang}-${vp.width}.png` });
