@@ -3595,7 +3595,7 @@
   .word-card-pat-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
   .word-card-pat { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 0.5rem; align-items: baseline; padding: 0.35rem 0.5rem; border-radius: 8px; min-width: 0; }
   .word-card-pat-no { grid-row: span 2; font-weight: 700; }
-  .word-card-pat-ar { font-size: 1.1rem; overflow-wrap: anywhere; }
+  .word-card-pat-ar { font-size: 1.32rem; overflow-wrap: anywhere; } /* the Owner, 4 Dec 2026: "Make the Arabic text 20% bigger" (was 1.1rem) */ 
   .word-card-pat-s { font-size: 0.78rem; }
   .word-card-pat-has { background: #e4f3ea; border: 1px solid #7ab48f; color: #17382a; }
   .word-card-pat-not { background: #f1f2f1; border: 1px dashed #b9c0bd; color: #5f6b66; }
@@ -8395,7 +8395,7 @@
     // nothing at load: it fetches its index only when a search actually runs.
     import { searchQuran, searchTransliteration } from "./js/quran-search.js";
     import { renderLayoutA, renderArabicPanel, renderWordByWordPanel, renderRootPanel, renderDerivativesPanel, renderTranslationPanel, tajweedRawToSafeHtml, digitsForLang, stripLeadingBismillah, splitPlainArabicWords, arabicWordButtonHtml, tajweedWordButtonsHtml } from "./js/ayah-renderer.js";
-    import { openingBlockIds, openingBlockAyah } from "./js/opening-blocks.js"; // the Owner, 30 Nov 2026: Aʿūdhu and the Basmalah as blocks at every sūrah start
+    import { openingBlockIds, openingBlockAyah, AUDHU_WORD_PLACES } from "./js/opening-blocks.js"; // the Owner, 30 Nov 2026: Aʿūdhu and the Basmalah as blocks at every sūrah start
     import { parseQuranWordOccurrenceId } from "./js/quran-word-identity.js";
     import { loadLemmaDictionary, loadBanglaLemmaDictionary, lemmaDictionaryEntry } from "./js/lemma-dictionary.js";
     import { loadLemmaMeaningGroups, sameMeaningLemmas, meaningGroupOf } from "./js/lemma-meaning-groups.js";
@@ -19316,8 +19316,11 @@
         const title = id === "taawwudh" ? t("Aʿūdhu billāh") : t("Bismillah");
         // The Owner, 3 Dec 2026 ("Both Auju n Bism should get the standard word card"): the Basmalah's words ARE 1:1's, so a tap opens 1:1's own Word card (from another sūrah the reader is taken
         // there, with a way back: openWordCardFromRead). Aʿūdhu's words are not an āyah occurrence: they stay plain until the Owner chooses how they map.
-        const blockAyah = id === "basmalah" ? { ...openingBlockAyah(id), wordCard: { surah: 1, ayah: 1 } } : openingBlockAyah(id);
-        const body = renderLayoutA(blockAyah, panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: id === "basmalah", surahNumber: null });
+        // The Owner, 4 Dec 2026 (Aʿūdhu "Choice A"): Aʿūdhu's words each open the standard Word card at the first place the same word is found in the Qur'an (AUDHU_WORD_PLACES); the word says so in its tooltip.
+        const base = openingBlockAyah(id);
+        const blockAyah = id === "basmalah" ? { ...base, wordCard: { surah: 1, ayah: 1 } }
+          : { ...base, wordCard: { surah: 2, ayah: 67 }, words: base.words.map((w) => { const pl = AUDHU_WORD_PLACES[w.position]; return pl ? { ...w, wordCard: pl, wordCardNote: t("Opens the Word card at the first place this word is in the Qur'an: {ref}", { ref: `${pl.surah}:${pl.ayah}` }) } : w; }) };
+        const body = renderLayoutA(blockAyah, panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: true, surahNumber: null });
         // The Owner, 3 Dec 2026 ("Enable Auju n Bism as Ayah Card", option A): the block's title opens its Āyah card, with Record Your Progress, kept in Al-Fātiḥah's records (the keys the band
         // already uses: opening:taawwudh and ayah:1:1). `data-opening-surah` says which sūrah's start the block belongs to.
         const cardLabel = t("Open the {name} card", { name: title });

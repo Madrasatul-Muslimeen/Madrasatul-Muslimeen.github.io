@@ -76,8 +76,10 @@ for (const width of [390, 1280]) {
   b = await blocks(page);
   check(`${tag} the blocks follow the translation choice: Bangla only`, b.length === 2 && b.every((x) => !x.en && x.bn), JSON.stringify(b.map((x) => [x.en, x.bn])));
   await setTick(page, "trEnToggle", true);
-  const word = await page.evaluate(() => { const t = document.querySelector("[data-opening-block=taawwudh] .wbw-word"); return t ? { clickable: t.classList.contains("wbw-word-clickable"), tag: t.tagName } : null; });
-  check(`${tag} a block's word tiles are plain (a word card needs a real āyah's key)`, !!word && word.clickable === false, JSON.stringify(word));
+  const word = await page.evaluate(() => { const t = document.querySelector("[data-opening-block=taawwudh] .wbw-word"); return t ? { clickable: t.classList.contains("wbw-word-clickable"), tag: t.tagName, occ: t.dataset.wordOccurrence } : null; });
+  // UPDATED IN PLACE (the Owner, 3 and 4 Dec 2026: "Both Auju n Bism should get the standard word card", Choice A): the words are no longer plain. The Bismillah block's words open 1:1's Word card; Aʿūdhu's
+  // each open the Word card at their first place in the Qur'an (AUDHU_WORD_PLACES). No new key is made: each tile names an existing occurrence. See opening-block-wordcard-browser.mjs.
+  check(`${tag} a block's word tiles open a Word card on an EXISTING occurrence (no new key), not a made-up one`, !!word && word.clickable === true && word.tag === "BUTTON" && /^quran-word-occurrence:v1:\d+:\d+:\d+$/.test(word.occ ?? ""), JSON.stringify(word));
   // with Tajweed on, the unnumbered Basmalah block must not carry 1:1's āyah-end number (Codex P2 on #1823)
   await setTick(page, "tajweedToggle", true); await sleep(page, 600);
   const taj = await page.evaluate(() => { const bl = document.querySelector("#ayahPanels [data-opening-block=basmalah]"); const own = document.querySelector("#ayahPanels .ayah-arabic:not([data-opening-block] .ayah-arabic)");

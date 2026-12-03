@@ -87,6 +87,8 @@ const S = {
   conjDoubled: { en: "This root's last two letters are the same (a doubled root), so its table needs a source and comes in a later round. A form is never guessed.", bn: "এই মূলের শেষ দুটি অক্ষর একই (দ্বিত্ব মূল), তাই এর ছকের জন্য উৎস লাগবে এবং এটি পরের ধাপে আসবে। কোনো রূপ অনুমান করা হয় না।" },
   conjNotTri: { en: "This root is not three letters, so its table needs a source and comes in a later round. A form is never guessed.", bn: "এই মূল তিন অক্ষরের নয়, তাই এর ছকের জন্য উৎস লাগবে এবং এটি পরের ধাপে আসবে। কোনো রূপ অনুমান করা হয় না।" },
   rootMeans: { en: "The root means {m}", bn: "মূলটির অর্থ {m}" },
+  // The Owner, 4 Dec 2026 ("Why many times I found the meaning of the ROOT word is missing?"): a root with no Form I verb in the Qur'an (كظم has only كَظِيم, كَاظِمِين, مَكْظُوم) had no meaning line at all. It now says what its most frequent word means, and says that is what it is.
+  rootMeansWord: { en: "Its most frequent word means {m}", bn: "এর সবচেয়ে বেশি ব্যবহৃত শব্দের অর্থ {m}" },
   rootCredit: { en: "(Wiktionary, CC BY-SA 4.0, adapted)", bn: "(উইকশনারি, CC BY-SA 4.0, অভিযোজিত)" },
   usedTimes: { en: "It is used {n} times in the Qur'an, in {f} forms.", bn: "কুরআনে এটি {f}টি রূপে {n} বার ব্যবহৃত হয়েছে।" },
   usedTimesNoMeaning: { en: "The root is used {n} times in the Qur'an, in {f} forms.", bn: "মূলটি কুরআনে {f}টি রূপে {n} বার ব্যবহৃত হয়েছে।" },
@@ -760,15 +762,23 @@ function rootSection(word, layers, features, ctx) {
     // its family large on a panel of its own. The text reads as before ("ن ف س ← a · b"), for the checks and screen readers.
     out.push(line("rule", lang, `<p class="word-card-fam" dir="rtl" lang="ar" data-word-card-fam><b class="word-card-fam-root">${esc(rootLetters(layers.root).join(" "))}</b> <span class="word-card-fam-arrow" aria-hidden="true">←</span> ${forms.map((f) => `<span class="word-card-fam-w">${esc(lemmaText(f.lemma))}</span>`).join('<span class="word-card-fam-dot"> · </span>')}</p>`));
     // The root's meaning is the Wiktionary meaning of its most frequent Form I verb.
-    let meaning = null;
+    let meaning = null, fromWord = false;
     if (table && ctx.dictionaryLookup) {
       const verbs = forms.filter((f) => f.group === "verb" && f.form === 1).sort((a, b) => (b.count || 0) - (a.count || 0));
       for (const v of verbs) { const e = ctx.dictionaryLookup(v.lemma); if (e?.m) { meaning = e.m; break; } }
+      // No Form I verb with a meaning: the most frequent verb of any form, then the most frequent word of any kind that has one.
+      if (!meaning) {
+        const byCount = (a, b) => (b.count || 0) - (a.count || 0);
+        for (const pool of [forms.filter((f) => f.group === "verb").sort(byCount), [...forms].sort(byCount)]) {
+          for (const v of pool) { const e = ctx.dictionaryLookup(v.lemma); if (e?.m) { meaning = e.m; fromWord = true; break; } }
+          if (meaning) break;
+        }
+      }
     }
     const used = fill(pick(meaning ? "usedTimes" : "usedTimesNoMeaning", lang), { n: formatNumber(data.totalOccurrences), f: formatNumber(data.formCount ?? data.forms.length) });
     // PCF MSA J102 (the Owner, 28 Oct 2026: "Enable the marked section 20% bigger, more eye-catching, noticeable, elegant
     // looking"): the root's meaning and how it grows (ctx.rootGrowsHtml, the Root tab's chips) share one calm panel.
-    out.push(`<div class="word-card-root-panel" data-word-card-root-panel>${line("data", lang, `${meaning ? `${esc(fill(pick("rootMeans", lang), { m: "\u0000" }).split("\u0000")[0])}<b lang="en" data-word-card-root-meaning>${esc(meaning)}</b>${esc(fill(pick("rootMeans", lang), { m: "\u0000" }).split("\u0000")[1])} <span class="word-card-m">${esc(pick("rootCredit", lang))}</span>. ` : ""}${esc(used)}`, "word-card-root-meaning-line")}${ctx.rootGrowsHtml ?? ""}</div>`);
+    out.push(`<div class="word-card-root-panel" data-word-card-root-panel>${line("data", lang, `${meaning ? `${esc(fill(pick(fromWord ? "rootMeansWord" : "rootMeans", lang), { m: "\u0000" }).split("\u0000")[0])}<b lang="en" data-word-card-root-meaning>${esc(meaning)}</b>${esc(fill(pick(fromWord ? "rootMeansWord" : "rootMeans", lang), { m: "\u0000" }).split("\u0000")[1])} <span class="word-card-m">${esc(pick("rootCredit", lang))}</span>. ` : ""}${esc(used)}`, "word-card-root-meaning-line")}${ctx.rootGrowsHtml ?? ""}</div>`);
   }
   if (layers.root) {
     const same = (ctx.ayahWords ?? []).filter((w) => w.morphology?.root === word.morphology?.root);

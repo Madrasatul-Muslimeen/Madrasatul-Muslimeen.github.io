@@ -8,6 +8,7 @@
 //   fewrows     only nine patterns listed                            -> "all ten" FAILS
 //   smalltap    the toggle is 20px tall                              -> the tap-target check FAILS
 //   nobn        Bangla falls back to English                         -> the Bangla check FAILS
+//   smallar     the pattern Arabic is back at 1.1rem                 -> "the pattern Arabic is 20% bigger" FAILS (the Owner, 4 Dec 2026)
 //   boxwide     the pop-up box may grow wider than the screen        -> "the pop-up sits inside the screen" FAILS (the Owner's Image 2, 3 Dec 2026)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -23,6 +24,7 @@ const MUT = {
   fewrows: [CARD, "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).map((n) => {", "Object.keys(FORM_NAMES).map(Number).filter((n) => n >= 1 && n <= 10).sort((x, y) => x - y).slice(0, 9).map((n) => {"],
   smalltap: [PAGE, "  .word-card-allforms > summary { min-height: 44px;", "  .word-card-allforms > summary { min-height: 20px;"],
   boxwide: [PAGE, "  .word-card-dpop-box { position: relative; min-width: 0; max-width: 100%; box-sizing: border-box; width: min(28rem, 100%);", "  .word-card-dpop-box { position: relative; width: min(28rem, 100%);"],
+  smallar: [PAGE, "  .word-card-pat-ar { font-size: 1.32rem;", "  .word-card-pat-ar { font-size: 1.1rem;"],
   nobn: [CARD, 'allForms: "১০টি রূপের সব ছাঁচ"', 'allForms: "All 10 form patterns"'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -70,6 +72,8 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   await page.click("#quranWordCardMount [data-word-card-allforms] summary"); await page.waitForTimeout(250);
   r = await q();
   check(`${tag} a tap opens it`, r.open, "");
+  const arPx = await page.evaluate(() => { const e = document.querySelector("#quranWordCardMount .word-card-pat-ar"); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; });
+  check(`${tag} the pattern Arabic is 20% bigger (the Owner, 4 Dec 2026): 1.1rem was 17.6px, now 21px or more`, arPx >= 21, String(arPx));
   check(`${tag} all ten patterns are listed, 1..10`, r.rows.length === 10 && r.rows.every((x, i) => x.n === i + 1), JSON.stringify(r.rows.map((x) => x.n)));
   check(`${tag} the root's own forms (${[...have].sort((a, b) => a - b).join(",")}) are lit and every other is greyed, read from verb-forms.json`, r.rows.length === 10 && r.rows.every((x) => x.has === have.has(x.n)), JSON.stringify(r.rows.map((x) => [x.n, x.has])));
   const notWords = lang === "bn" ? "কুরআনে পাওয়া যায়নি" : "not found in the Qur'an";
