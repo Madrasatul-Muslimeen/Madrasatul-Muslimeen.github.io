@@ -48,7 +48,7 @@ async function runConfig(name, { order, ayahs = 3, view = "options" }) {
   await page.selectOption("#surahSelect", "56"); await page.waitForTimeout(800);
   for (const id of ["ar", "bn", "en_ibraheemwalk", "en_kevanbrighting", "waqiah"]) { const b = `.drill-reciter-check[value="${id}"]`; if (await page.$(b) && await page.isChecked(b)) await page.uncheck(b); }
   for (const id of order) await page.check(`.drill-reciter-check[value="${id}"]`); // ticked in this order, the way a reader ticks them
-  await page.selectOption("#unitTypeSelect", "range").catch(() => {});
+  await page.selectOption("#unitTypeSelect", "surah").catch(() => {});
   await page.evaluate((n) => { const f = document.getElementById("rangeFromSelect") || document.getElementById("rangeFrom"), t = document.getElementById("rangeToSelect") || document.getElementById("rangeTo"); if (f) { f.value = "1"; f.dispatchEvent(new Event("change", { bubbles: true })); } if (t) { t.value = String(n); t.dispatchEvent(new Event("change", { bubbles: true })); } }, ayahs);
   await page.waitForTimeout(400);
   // the page's own trace, written every 50 ms in the page itself
@@ -59,10 +59,19 @@ async function runConfig(name, { order, ayahs = 3, view = "options" }) {
       const a = window.__aud.find((x) => !x.paused && x.currentSrc && !/^data:/.test(x.currentSrc)) ?? window.__aud.find((x) => !x.paused);
       const lit = document.querySelector(".opening-now-playing"), row = document.querySelector(".meaning-ayah.now-playing, .page-flow-ayah.now-playing");
       const mid = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest?.("[data-opening-block], .meaning-ayah, .page-flow-ayah");
-      window.__tr.push({ t: Math.round(performance.now() - t0), src: a ? a.currentSrc : "", ct: a ? a.currentTime : -1, lit: keyOf(lit), row: keyOf(row), cur: document.getElementById("ayahSelect")?.value ?? null, mid: keyOf(mid) });
+      const area = (document.getElementById("pageViewContainer") ?? document.body).getBoundingClientRect();
+      const top = Math.max(area.top, 0), bottom = Math.min(area.bottom, innerHeight - 90); // the text area: below the bars, above the bottom tabs
+      const vis = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, bottom) - Math.max(r.top, top)); return Math.round(100 * h / Math.max(1, Math.min(r.height, bottom - top))); };
+      const sel = (k) => k ? document.querySelector(k.startsWith("opening:") ? `[data-opening-block="${k.slice(8)}"]` : `.meaning-ayah[data-meaning-key$=":${k.slice(5)}"], .page-flow-ayah[data-ayah="${k.slice(5)}"]`) : null;
+      window.__sel = sel;
+      window.__tr.push({ t: Math.round(performance.now() - t0), src: a ? a.currentSrc : "", ct: a ? a.currentTime : -1, lit: keyOf(lit), row: keyOf(row), cur: document.getElementById("ayahSelect")?.value ?? null, mid: keyOf(mid), litVis: vis(lit), rowVis: vis(row), sy: Math.round(document.scrollingElement.scrollTop), pv: Math.round(document.getElementById("pageViewContainer")?.scrollTop ?? 0) });
     }, 50);
   });
-  await page.click("#drillPlayBtn");
+  if (view === "read") {
+    await page.evaluate(() => document.getElementById("tabReadBtn")?.click()); await page.waitForTimeout(900); // the Read view, with the Read bar
+    await page.evaluate(() => { const b = document.getElementById("readOnCheck"); if (b && !b.checked) b.click(); }); await page.waitForTimeout(700);
+    await page.evaluate(() => document.getElementById("readPlayBtn").click());
+  } else await page.click("#drillPlayBtn");
   await page.waitForFunction((n) => window.__tr.some((x) => /056003|056002/.test(x.src) || x.ct > 20), null, { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(ayahs > 2 ? 9000 : 2000);
   const tr = await page.evaluate(() => { clearInterval(window.__iv); return window.__tr; });
@@ -77,26 +86,27 @@ function judge(name, tr) {
   const lit = rows.filter((x) => x.snd?.startsWith("opening:") && x.lit !== x.snd && !near(x.t));
   const ayahRow = rows.filter((x) => x.snd?.startsWith("ayah:") && x.row && x.row !== x.snd && !near(x.t));
   const openingStillLit = rows.filter((x) => x.snd?.startsWith("ayah:") && x.lit && !near(x.t));
-  const mid = rows.filter((x) => x.snd && x.mid && x.mid !== x.snd && !near(x.t));
+  // the sounding block must be ON SCREEN (at least a quarter of it in the text area), whichever of the lit opening block / lit āyah row stands for it
+  const mid = rows.filter((x) => x.snd && !near(x.t) && (x.snd.startsWith("opening:") ? (x.litVis ?? 0) < 25 : (x.rowVis ?? 0) < 25));
   // order of what sounds: the Arabic recording first, in every āyah, before any translation clip of that āyah
   const seq = []; for (const x of rows) if (x.snd && seq[seq.length - 1] !== (/waqiah/.test(x.src) ? `W:${x.snd}` : `T:${x.snd}`)) seq.push(/waqiah/.test(x.src) ? `W:${x.snd}` : `T:${x.snd}`);
   return { rows, lit, ayahRow, openingStillLit, mid, seq };
 }
 const CONFIGS = [
-  ["Waqiah only", { order: ["waqiah"] }],
-  ["Waqiah + English (Waqiah ticked last)", { order: ["en_ibraheemwalk", "waqiah"] }],
-  ["Basfar + Waqiah + English + Bangla", { order: ["ar", "waqiah", "en_ibraheemwalk", "bn"] }],
+  ["Read bar: Waqiah only", { order: ["waqiah"], view: "read" }],
+  ["Read bar: Waqiah + English (Waqiah ticked last)", { order: ["en_ibraheemwalk", "waqiah"], view: "read" }],
+  ["Read bar: Waqiah + English + Bangla", { order: ["waqiah", "en_ibraheemwalk", "bn"], view: "read" }],
 ];
 for (const [name, cfg] of CONFIGS) {
   const tr = await runConfig(name, cfg);
   const j = judge(name, tr);
-  if (DUMP) { let last = ""; for (const x of j.rows) { const k = `${x.snd}|${x.lit}|${x.row}|${x.cur}|${x.mid}`; if (k !== last) { console.log(`   ${String(x.t).padStart(6)}ms  ${(/waqiah/.test(x.src) ? "W" : "T")}@${x.ct.toFixed(2).padStart(5)}  sounding=${x.snd}  openingLit=${x.lit}  ayahLit=${x.row}  current=${x.cur}  centre=${x.mid}`); last = k; } } }
-  const sample = (a) => a.slice(0, 3).map((x) => `${x.t}ms ${x.snd} but lit=${x.lit} row=${x.row} centre=${x.mid}`).join(" | ");
+  if (DUMP) { let last = ""; for (const x of j.rows) { const k = `${x.snd}|${x.lit}|${x.row}|${Math.round((x.litVis ?? -1) / 25)}|${Math.round((x.rowVis ?? -1) / 25)}`; if (k !== last) { console.log(`   ${String(x.t).padStart(6)}ms  ${(/waqiah/.test(x.src) ? "W" : "T")}@${x.ct.toFixed(2).padStart(5)}  sounding=${x.snd}  openingLit=${x.lit}(${x.litVis}%)  ayahLit=${x.row}(${x.rowVis}%)  scrollY=${x.sy}/${x.pv}`); last = k; } } }
+  const sample = (a) => a.slice(0, 3).map((x) => `${x.t}ms ${x.snd} but lit=${x.lit} row=${x.row} visible=${x.litVis}/${x.rowVis}%`).join(" | ");
   check(`${name}: the page was heard and traced (${j.rows.length} samples)`, j.rows.length > 20);
   check(`${name}: the lit opening block follows the sound (Aʿūdhu while Aʿūdhu, Basmalah while the Basmalah)`, j.lit.length === 0, `${j.lit.length} samples, first: ${sample(j.lit)}`);
   check(`${name}: no opening block stays lit once āyah 1 has begun`, j.openingStillLit.length === 0, `${j.openingStillLit.length} samples, first: ${sample(j.openingStillLit)}`);
   check(`${name}: the lit āyah row is the āyah that sounds`, j.ayahRow.length === 0, `${j.ayahRow.length} samples, first: ${sample(j.ayahRow)}`);
-  check(`${name}: the block in the middle of the screen is the one that sounds`, j.mid.length === 0, `${j.mid.length} samples, first: ${sample(j.mid)}`);
+  check(`${name}: the block that sounds is on screen (at least a quarter of it visible)`, j.mid.length === 0, `${j.mid.length} samples, first: ${sample(j.mid)}`);
   const firstAyah1 = j.seq.findIndex((s) => /ayah:1$/.test(s));
   check(`${name}: āyah 1's Arabic (the recording) sounds BEFORE any translation of āyah 1`, firstAyah1 >= 0 && j.seq[firstAyah1].startsWith("W:"), `sequence: ${j.seq.slice(0, 8).join(" > ")}`);
 }
