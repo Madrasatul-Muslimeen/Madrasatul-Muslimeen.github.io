@@ -3398,3 +3398,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.49** (2026-12-02): Owner 3 Dec asks.
 - **v15.50** (2026-12-02): Waqiah opening one unbroken play.
 - **v15.51** (2026-12-03): Approach Walk.
+- **v15.52** (2026-12-03): Waqiah highlight and scroll follow the sound.
