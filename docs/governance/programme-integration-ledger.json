@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.54",
+    "version": "15.55",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7853,8 +7853,20 @@
     {
       "version": "15.54",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word (\"1.A. Release them\"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.",
+      "integration": {
+        "authorizedOn": "2026-12-03",
+        "integratedOn": "2026-12-03",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.55",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Aʿūdhu and Bismillah blocks open their Āyah card; Bismillah words open the 1:1 Word card (#1878)",
       "integration": {
         "authorizedOn": "2026-12-03",
         "integratedOn": "2026-12-03",
@@ -7863,8 +7875,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.55",
+  "nextUnallocated": "15.56",
   "nextUnallocatedNote": [
+    "v15.55 was allocated to Aʿūdhu and Bismillah block cards, 2026-12-03.",
     "v15.54 was allocated to 44 Bangla ayat corrected, 2026-12-03.",
     "v15.53 was allocated to Bar menu translations in every view, 2026-12-03.",
     "v15.52 was allocated to Waqiah highlight and scroll follow the sound, 2026-12-03.",
