@@ -1197,3 +1197,4 @@ total). Allocated by the MMSA Architect.
 15.49: Owner 3 Dec asks. Allocated by the MMSA Architect.
 15.50: Waqiah opening one unbroken play. Allocated by the MMSA Architect.
 15.51: Approach Walk. Allocated by the MMSA Architect.
+15.52: Waqiah highlight and scroll follow the sound. Allocated by the MMSA Architect.

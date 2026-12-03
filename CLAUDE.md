@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.51 on `main`** (3 Dec 2026 Sydney, shown as "v15.51 - 03.Dec.2026"). Quran Study, the Approach Walk: tapping one of the six reading Approaches on the wheel walks it on the unit on screen, one screen at a time: the question it answers, the ways (three steps, each naming its tool), the check (Yes or Not yet; Not yet restarts at the question), your stage recorded (the same call the Track card uses, with the family picker), then what next. Skip to record jumps ahead; the cross and Esc return to the wheel. Arabic Writing still opens the Writing sheet. The new Bangla is a draft for the Owner to check.
+**Current milestone: v15.52 on `main`** (3 Dec 2026 Sydney, shown as "v15.52 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: the lit block and the scroll now follow the sound. The page holds several copies of each opening block and the first one found was a hidden copy, so nothing visible moved; the visible copy belonging to the sūrah being recited is now the one lit and scrolled to. A new audit plays the opening three ways and checks, every 50 ms, that the lit block matches the voice, is on screen, and that no translation starts before the Arabic.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
