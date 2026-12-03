@@ -8641,7 +8641,8 @@
         if (currentAyahNum !== 1) setAyahNum(1);
         if (!markPlayingAyah(1)) renderStudyScreen();
       }
-      const el = visibleOpeningBlock(surahNum, id) || document.querySelector(`.hifz-opening [data-opening-line="${id}"]`);
+      // When no copy is on screen (a view that shows no opening block), the mark still follows the sound: the first copy, as before, so it is lit the moment that view shows it.
+      const el = visibleOpeningBlock(surahNum, id) || document.querySelector(`.hifz-opening [data-opening-line="${id}"]`) || document.querySelector(`[data-opening-block="${id}"]`);
       if (el) { el.classList.add("opening-now-playing"); el.scrollIntoView?.({ block: "center", behavior: "smooth" }); }
     });
 
