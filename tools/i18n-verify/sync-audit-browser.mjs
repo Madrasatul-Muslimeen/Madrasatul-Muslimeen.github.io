@@ -57,13 +57,12 @@ async function runConfig(name, { order, ayahs = 3, view = "options" }) {
     const keyOf = (el) => el?.dataset?.openingBlock ? `opening:${el.dataset.openingBlock}` : el?.dataset?.meaningKey ? `ayah:${el.dataset.meaningKey.split(":")[1]}` : el?.dataset?.ayah ? `ayah:${el.dataset.ayah}` : null;
     window.__iv = setInterval(() => {
       const a = window.__aud.find((x) => !x.paused && x.currentSrc && !/^data:/.test(x.currentSrc)) ?? window.__aud.find((x) => !x.paused);
-      const lit = document.querySelector(".opening-now-playing"), row = document.querySelector(".meaning-ayah.now-playing, .page-flow-ayah.now-playing");
+      const lits = [...document.querySelectorAll(".opening-now-playing")], lit = shown(lits) ?? lits[0] ?? null, row = shown(document.querySelectorAll(".meaning-ayah.now-playing, .page-flow-ayah.now-playing"));
       const mid = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest?.("[data-opening-block], .meaning-ayah, .page-flow-ayah");
       const area = (document.getElementById("pageViewContainer") ?? document.body).getBoundingClientRect();
       const top = Math.max(area.top, 0), bottom = Math.min(area.bottom, innerHeight - 90); // the text area: below the bars, above the bottom tabs
-      const vis = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, bottom) - Math.max(r.top, top)); return Math.round(100 * h / Math.max(1, Math.min(r.height, bottom - top))); };
-      const sel = (k) => k ? document.querySelector(k.startsWith("opening:") ? `[data-opening-block="${k.slice(8)}"]` : `.meaning-ayah[data-meaning-key$=":${k.slice(5)}"], .page-flow-ayah[data-ayah="${k.slice(5)}"]`) : null;
-      window.__sel = sel;
+      const vis = (el) => { if (!el || !el.getClientRects().length) return 0; const r = el.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, bottom) - Math.max(r.top, top)); return Math.round(100 * h / Math.max(1, Math.min(r.height, bottom - top))); };
+      const shown = (list) => [...list].find((e) => e.getClientRects().length > 0) ?? null;
       window.__tr.push({ t: Math.round(performance.now() - t0), src: a ? a.currentSrc : "", ct: a ? a.currentTime : -1, lit: keyOf(lit), row: keyOf(row), cur: document.getElementById("ayahSelect")?.value ?? null, mid: keyOf(mid), litVis: vis(lit), rowVis: vis(row), sy: Math.round(document.scrollingElement.scrollTop), pv: Math.round(document.getElementById("pageViewContainer")?.scrollTop ?? 0) });
     }, 50);
   });

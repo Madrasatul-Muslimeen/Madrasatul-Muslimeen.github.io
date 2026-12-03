@@ -8627,14 +8627,21 @@
     // The Owner, 30 Nov 2026: a run that starts a sūrah says Aʿūdhu billāh, then the Basmalah, before āyah 1. Mark the block that is sounding (the Reading view's
     // blocks, or the Mushaf's opening line) and scroll it into view; when the reader is further down the sūrah in the one-āyah view, show the start first so
     // the blocks are on screen, with the translations the reader chose. (surahNum, null) ends the opening.
+    // The Owner, 3 Dec 2026 ("the text block does not move; the wrong block is lit"): the page holds SEVERAL copies of each opening block (a hidden one in the one-āyah panel, the
+    // Reading flow's own, and the NEXT sūrah's further down), and document.querySelector took the FIRST in the page, a hidden zero-size one, so the lit block and the scroll went
+    // nowhere the reader could see. The copy to light is the VISIBLE one that belongs to the sūrah being recited (āyah 1's row of this sūrah), and only that.
+    function visibleOpeningBlock(surahNum, id) {
+      const all = [...document.querySelectorAll(`[data-opening-block="${id}"]`)].filter((e) => e.getClientRects().length > 0);
+      return all.find((e) => e.closest(`[data-meaning-key="${surahNum}:1"]`)) ?? all.find((e) => !e.closest("[data-meaning-key]")) ?? null;
+    }
     setOpeningStepHandler((surahNum, id) => {
       document.querySelectorAll(".opening-now-playing").forEach((e) => e.classList.remove("opening-now-playing"));
       if (!id || surahNum !== currentSurahNum || !currentSurahData) return;
-      if (!mushafToggle.checked && !document.querySelector("[data-opening-block]")) {
+      if (!mushafToggle.checked && !visibleOpeningBlock(surahNum, id)) {
         if (currentAyahNum !== 1) setAyahNum(1);
         if (!markPlayingAyah(1)) renderStudyScreen();
       }
-      const el = document.querySelector(`[data-opening-block="${id}"]`) || document.querySelector(`.hifz-opening [data-opening-line="${id}"]`);
+      const el = visibleOpeningBlock(surahNum, id) || document.querySelector(`.hifz-opening [data-opening-line="${id}"]`);
       if (el) { el.classList.add("opening-now-playing"); el.scrollIntoView?.({ block: "center", behavior: "smooth" }); }
     });
 
