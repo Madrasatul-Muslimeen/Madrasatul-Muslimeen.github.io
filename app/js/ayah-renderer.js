@@ -145,11 +145,15 @@ export function arabicWordButtonHtml(segmentText, word, surahNumber, ayahNum, la
     part of the line exactly as the unsplit text was; Enter/Space opens it
     the same as a click (wired once in quranrevival.html). */
 function wordButtonHtml(innerHtml, word, surahNumber, ayahNum, langs, { inline = false } = {}) {
-  const occurrenceId = `quran-word-occurrence:v1:${surahNumber}:${ayahNum}:${word.position}`;
+  // A word may name the real occurrence its tap opens (`word.wordCard`): Aʿūdhu's words are not an āyah, so each opens its own first place in the Qur'an.
+  const wc = word.wordCard && Number.isInteger(word.wordCard.surah) && Number.isInteger(word.wordCard.ayah) && Number.isInteger(word.wordCard.position) ? word.wordCard : null;
+  if (wc) { surahNumber = wc.surah; ayahNum = wc.ayah; }
+  const wpos = wc ? wc.position : word.position;
+  const occurrenceId = `quran-word-occurrence:v1:${surahNumber}:${ayahNum}:${wpos}`;
   const spokenGloss = langs?.map((l) => word.translation?.[l]).find(Boolean)
     || word.translation?.en || word.translation?.bn || t("Quran word");
   const accessibleName = escapeHtml(`${word.arabic} — ${spokenGloss}`);
-  const attrs = `class="ayah-word-clickable" data-word-occurrence="${occurrenceId}" data-surah="${surahNumber}" data-ayah="${ayahNum}" data-position="${word.position}" aria-label="${accessibleName}"`;
+  const attrs = `class="ayah-word-clickable" data-word-occurrence="${occurrenceId}" data-surah="${surahNumber}" data-ayah="${ayahNum}" data-position="${wpos}" aria-label="${accessibleName}"${wc && word.wordCardNote ? ` title="${escapeHtml(word.wordCardNote)}"` : ""}`;
   return inline
     ? `<span role="button" tabindex="0" ${attrs}>${innerHtml}</span>`
     : `<button type="button" ${attrs}>${innerHtml}</button>`;
@@ -387,8 +391,9 @@ export function renderWordByWordPanel(ayah, { langs = ["en"], interactive = fals
       const latinLine = `<${contentTag} class="wbw-translit">${escapeHtml(w.transliteration)}</${contentTag}>`;
       const bnLine = `<${contentTag} class="wbw-translit wbw-translit-bn" lang="bn" title="${escapeHtml(t(BANGLA_TRANSLIT_NOTE))}">${escapeHtml(banglaTranslit(w.arabic))}</${contentTag}>`;
       const translit = script === "both" ? latinLine + bnLine : script === "bn" ? bnLine : latinLine;
+      const wcw = w.wordCard && Number.isInteger(w.wordCard.surah) && Number.isInteger(w.wordCard.ayah) && Number.isInteger(w.wordCard.position) ? w.wordCard : null;
       const occurrenceAttrs = clickable
-        ? ` data-word-occurrence="quran-word-occurrence:v1:${ref.surah}:${ref.ayah}:${w.position}" data-surah="${ref.surah}" data-ayah="${ref.ayah}"`
+        ? ` data-word-occurrence="quran-word-occurrence:v1:${wcw ? wcw.surah : ref.surah}:${wcw ? wcw.ayah : ref.ayah}:${wcw ? wcw.position : w.position}" data-surah="${wcw ? wcw.surah : ref.surah}" data-ayah="${wcw ? wcw.ayah : ref.ayah}"${wcw && w.wordCardNote ? ` title="${escapeHtml(w.wordCardNote)}"` : ""}`
         : "";
       const tag = occurrenceAttrs ? "button" : "div";
       const type = occurrenceAttrs ? ' type="button"' : "";

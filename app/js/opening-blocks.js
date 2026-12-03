@@ -167,6 +167,16 @@ export const BASMALAH_AYAH = {
   }
  ]
 };
+/** The Owner, 4 Dec 2026 ("Choice A" for Aʿūdhu's Word card): Aʿūdhu is not an āyah, so none of its words has an occurrence of its own. Each word opens the standard Word card at the FIRST
+ *  place the same word (the same letters; vowel marks and case endings aside) is found in the Qur'an, found by reading every sūrah file once (the table is checked against the data in
+ *  tools/i18n-verify/opening-word-places.mjs). Existing occurrence keys only: no new key is made. Position → { surah, ayah, position }. */
+export const AUDHU_WORD_PLACES = {
+  1: { surah: 2, ayah: 67, position: 15 }, // أَعُوذُ  "He said: I seek refuge (aʿūdhu) in Allah ..."
+  2: { surah: 2, ayah: 8, position: 6 },   // بِٱللَّهِ
+  3: { surah: 2, ayah: 4, position: 8 },   // مِنَ  (the first مِن)
+  4: { surah: 2, ayah: 36, position: 2 },  // ٱلشَّيْطَٰنِ  (the first الشيطان)
+  5: { surah: 3, ayah: 36, position: 24 }, // ٱلرَّجِيمِ
+};
 export const AUDHU_AR = AUDHU_AYAH.uthmaniText; // one spelling, the block's own, so the Mushaf line and the block can never differ
 export const BASMALAH_AR = BASMALAH_AYAH.uthmaniText;
 

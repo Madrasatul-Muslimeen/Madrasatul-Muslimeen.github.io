@@ -5340,6 +5340,7 @@ export const BN = {
   "Taking an Approach on: {unit}": "এই ইউনিটে পদ্ধতি নেওয়া হচ্ছে: {unit}",
   "Change unit": "ইউনিট বদলান",
   "Open the {name} card": "{name} কার্ড খুলুন",
+  "Opens the Word card at the first place this word is in the Qur'an: {ref}": "কুরআনে শব্দটির প্রথম স্থানের শব্দ-কার্ড খোলে: {ref}",
   // Quran Study, 3 Dec 2026: the Approach Walk (question, ways, check, record). Claude's draft Bangla, for the Owner to check.
   "The question": "প্রশ্ন",
   "Step {n}": "ধাপ {n}",
