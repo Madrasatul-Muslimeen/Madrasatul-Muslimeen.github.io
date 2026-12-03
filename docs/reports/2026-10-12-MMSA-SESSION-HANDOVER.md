@@ -3404,3 +3404,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.55** (2026-12-03): Aʿūdhu and Bismillah block cards.
 - **v15.56** (2026-12-03): Aʿūdhu Word card, root meaning fallback.
 - **v15.57** (2026-12-03): Learning tint, word-progress question placement.
+- **v15.58** (2026-12-03): five-levels check for window buttons.
