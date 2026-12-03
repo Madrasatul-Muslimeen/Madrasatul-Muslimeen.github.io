@@ -55,6 +55,7 @@ async function runConfig(name, { order, ayahs = 3, view = "options" }) {
   await page.evaluate(() => {
     window.__tr = []; const t0 = performance.now();
     const keyOf = (el) => el?.dataset?.openingBlock ? `opening:${el.dataset.openingBlock}` : el?.dataset?.meaningKey ? `ayah:${el.dataset.meaningKey.split(":")[1]}` : el?.dataset?.ayah ? `ayah:${el.dataset.ayah}` : null;
+    const shown = (list) => [...list].find((e) => e.getClientRects().length > 0) ?? null; // the copy a reader can SEE (the page keeps hidden copies too)
     window.__iv = setInterval(() => {
       const a = window.__aud.find((x) => !x.paused && x.currentSrc && !/^data:/.test(x.currentSrc)) ?? window.__aud.find((x) => !x.paused);
       const lits = [...document.querySelectorAll(".opening-now-playing")], lit = shown(lits) ?? lits[0] ?? null, row = shown(document.querySelectorAll(".meaning-ayah.now-playing, .page-flow-ayah.now-playing"));
@@ -62,7 +63,7 @@ async function runConfig(name, { order, ayahs = 3, view = "options" }) {
       const area = (document.getElementById("pageViewContainer") ?? document.body).getBoundingClientRect();
       const top = Math.max(area.top, 0), bottom = Math.min(area.bottom, innerHeight - 90); // the text area: below the bars, above the bottom tabs
       const vis = (el) => { if (!el || !el.getClientRects().length) return 0; const r = el.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, bottom) - Math.max(r.top, top)); return Math.round(100 * h / Math.max(1, Math.min(r.height, bottom - top))); };
-      const shown = (list) => [...list].find((e) => e.getClientRects().length > 0) ?? null;
+
       window.__tr.push({ t: Math.round(performance.now() - t0), src: a ? a.currentSrc : "", ct: a ? a.currentTime : -1, lit: keyOf(lit), row: keyOf(row), cur: document.getElementById("ayahSelect")?.value ?? null, mid: keyOf(mid), litVis: vis(lit), rowVis: vis(row), sy: Math.round(document.scrollingElement.scrollTop), pv: Math.round(document.getElementById("pageViewContainer")?.scrollTop ?? 0) });
     }, 50);
   });
