@@ -3426,6 +3426,8 @@
   /* The Owner, 30 Nov 2026: Aʿūdhu billāh and the Basmalah as blocks before every sūrah's first āyah (they replace the one centred Basmalah line above). */
   .opening-block { border: 1px solid #e3d9b6; border-inline-start: 4px solid #c8a227; border-radius: 0.6rem; background: #fffaf0; padding: 0.4rem 0.7rem 0.6rem; margin: 0.4rem 0 0.8rem; }
   .opening-block-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7a5f1e; }
+  button.opening-block-open { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding: 0 0.5rem; margin: 0 0 0 -0.5rem; border: 0; background: transparent; font-family: inherit; cursor: pointer; border-radius: 0.4rem; }
+  button.opening-block-open:hover, button.opening-block-open:focus-visible { background: rgba(200,162,39,0.18); outline: none; }
   .opening-block .wbw-strip, .opening-block .root-deriv-strip { margin-top: 0.3rem; }
   .ayah-translation { font-size: calc(0.95rem * var(--qr-en-scale, 1)); color: #333; margin: 0.3rem 0; }
   .ayah-translation-bn { font-family: 'Noto Sans Bengali', sans-serif; color: #555; font-size: calc(0.95rem * var(--qr-bn-scale, 1)); }
@@ -19307,13 +19309,19 @@
     /** The Owner, 30 Nov 2026 (demo ticks 1A to 6): every sūrah's first āyah is preceded by the Aʿūdhu billāh block and the Basmalah block, each drawn
         like any āyah (Arabic, the translations chosen, word tiles, roots) from the SAME toggles the āyah below it follows. Al-Fātiḥah: the study-items band, then
         the Aʿūdhu block (its own āyah 1 is the Basmalah, unnumbered); At-Tawbah: the Aʿūdhu block alone (no Basmalah). `view` is what the caller is drawing
-        with: { panels, langs, wbwLangs, tajweedOn }. Blocks have no notes, no number and no word cards (a word card needs a real āyah's key). */
+        with: { panels, langs, wbwLangs, tajweedOn }. Blocks have no notes and no number; the Basmalah block's words open 1:1's Word card (3 Dec 2026), Aʿūdhu's stay plain. */
     function openingBlocksHtml(surahNum, view) {
       const panels = ["text", ...(view.panels.includes("wordByWord") ? ["wordByWord"] : []), ...(view.panels.includes("root") ? ["root"] : [])];
       return openingBlockIds(surahNum).map((id) => {
         const title = id === "taawwudh" ? t("Aʿūdhu billāh") : t("Bismillah");
-        const body = renderLayoutA(openingBlockAyah(id), panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: false, surahNumber: null });
-        return `<section class="opening-block" data-opening-block="${id}"><div class="opening-block-title">${escapeHtml(title)}</div>${body}</section>`;
+        // The Owner, 3 Dec 2026 ("Both Auju n Bism should get the standard word card"): the Basmalah's words ARE 1:1's, so a tap opens 1:1's own Word card (from another sūrah the reader is taken
+        // there, with a way back: openWordCardFromRead). Aʿūdhu's words are not an āyah occurrence: they stay plain until the Owner chooses how they map.
+        const blockAyah = id === "basmalah" ? { ...openingBlockAyah(id), wordCard: { surah: 1, ayah: 1 } } : openingBlockAyah(id);
+        const body = renderLayoutA(blockAyah, panels, { tajweedOn: view.tajweedOn, langs: view.langs, wbwLangs: view.wbwLangs, wordCardInteractive: id === "basmalah", surahNumber: null });
+        // The Owner, 3 Dec 2026 ("Enable Auju n Bism as Ayah Card", option A): the block's title opens its Āyah card, with Record Your Progress, kept in Al-Fātiḥah's records (the keys the band
+        // already uses: opening:taawwudh and ayah:1:1). `data-opening-surah` says which sūrah's start the block belongs to.
+        const cardLabel = t("Open the {name} card", { name: title });
+        return `<section class="opening-block" data-opening-block="${id}" data-opening-surah="${surahNum}"><button type="button" class="opening-block-title opening-block-open" data-opening-card="${id}" title="${escapeHtml(cardLabel)}" aria-label="${escapeHtml(cardLabel)}">${escapeHtml(title)} <span aria-hidden="true">🎴</span></button>${body}</section>`;
       }).join("");
     }
     function bismillahHtmlFor(surahNum, ayahNum, view) {
@@ -19372,6 +19380,26 @@
     document.addEventListener("click", (e) => {
       const btn = e.target?.closest?.("[data-opening-open]");
       if (btn) openOpeningCard(btn.dataset.openingOpen);
+    });
+    /** The Owner, 3 Dec 2026 (option A): a block's title opens its Āyah card. The records of both live in Al-Fātiḥah's chunk, so from any other sūrah the reader is taken to Al-Fātiḥah (as a Word card of
+        another sūrah does) and the card opens THERE, with a way back to the place they were (the way-back law). */
+    async function openOpeningBlockCard(id, surahNum) {
+      const key = id === "taawwudh" ? OPENING_TAAWWUDH_KEY : buildUnitKey.ayah(1, 1);
+      if (surahNum === 1 || surahNum === currentSurahNum && currentSurahNum === 1) { openOpeningCard(key); return; }
+      const was = { surah: currentSurahNum, ayah: currentAyahNum, scrollY: readViewScrollTop() };
+      await navigateToAyah(1, 1, "read");
+      openOpeningCard(key);
+      setAppReturn(t("Back to {ref}", { ref: `${surahDisplayName(was.surah)} ${was.ayah}` }), `${was.surah}:${was.ayah}`, async () => {
+        closeAyahActionSheet();
+        await navigateToAyah(was.surah, was.ayah, "read");
+        setReadViewScrollTop(was.scrollY);
+      });
+    }
+    document.addEventListener("click", (e) => {
+      const btn = e.target?.closest?.("[data-opening-card]");
+      if (!btn) return;
+      const sec = btn.closest("[data-opening-surah]");
+      openOpeningBlockCard(btn.dataset.openingCard, Number(sec?.dataset.openingSurah) || currentSurahNum);
     });
 
     /** Word-by-word panel: "auto" follows the language above; otherwise the owner's explicit choice wins (owner request, 5 Aug 2026 -- an explicit fallback alongside the automatic behaviour, not instead of it). */
