@@ -24468,3 +24468,24 @@ Built by the QR Lead from the Owner's 3 Dec 2026 report on the live al-Wāqiʿah
 
 - **What changed:** `audio-player.js`: the opening plays Aʿūdhu then the Basmalah as ONE seek-once play (`playSpansAndWait`), leaves the recording playing at its end and hands it to āyah 1, which carries on without a seek (`leaveRecordingPlaying`, `takeContinuation`; unclaimed after 600 ms it pauses); a 20 ms boundary clock beside `timeupdate` for every segmented boundary (`armBoundary`); Aʿūdhu starts at 0 s; the Basmalah's end and `waqiah-timestamps.json` 56:1 start move 8570 → 9200 ms. "Translation before Arabic" was not reproduced: with no order chosen Arabic is first.
 - **Checks (Architect 118L, on 767399a, on a Range-capable server; `serve.js` has no Range so seeks do not work on it):** `opening-audio-browser` 16/0; `nokeep`, `noclaim`, `startat03`, `oldseam` and `slowclock` each fail by name; `waqiah-reciter-browser` 20/0; `apps-build-check` 59/0. The seam was checked with ffmpeg: the quietest stretch is about 9.0 to 9.3 s and āyah 1's voice enters at about 9.45 s. Only a listen can judge it.
+
+## v15.51 — 3 Dec 2026 (Sydney) — The Approach Walk: question, ways, check, record (#1870)
+
+Built by the QR Lead from the Owner's 3 Dec 2026 choice "4.A, build the full step-by-step walk" (demo https://claude.ai/artifact/STvswEaEVgkNcDbX6U93s9); reviewed, merged and released by the Architect 118L.
+
+- **What changed:** new `app/js/approach-walk.js` (the content and the move rules, English and Bangla) and the walk sheet in `quranrevival.html`. A wheel slice for one of the six reading Approaches of Section 1 opens the walk instead of the Track card; every other Approach keeps the Track card, and Arabic Writing keeps opening the Writing sheet (the Owner, 6 Oct). Recording uses the existing claim call (`takeApproachForCurrentUnit`), so no storage shape changed. Not built: the "Opens: <tool>" line only names the tool. New Bangla in `bn.js` is a draft for the Owner to check.
+- **Checks (Architect 118L, on 2a103ac, on a Range-capable server):** `approach-walk` 10/0 (skipnone, pastend, notyetstay and nobn fail by name); `approach-walk-browser` 33/0 (nohook, nocover, norecord and noleave fail by name, run on the earlier head c080d38, which differs only by `main` merged in); `wheel-bar-browser` 152/0; `approach-on-current-unit` 10/0; `approach-guide-links` 27/0; `approach-short-names` 70/0; `audit-part13-recording-browser` 494/0; `apps-build-check` 59/0.
+
+## v15.52 — 3 Dec 2026 (Sydney) — Waqiah opening: the lit block and the scroll follow the sound (#1873)
+
+Built by the QR Lead from the Owner's 3 Dec 2026 report on the al-Wāqiʿah opening (the text block did not move to what was sounding; he asked for a way to check without listening); reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `quranrevival.html`: `visibleOpeningBlock()` picks the visible copy of an opening block that belongs to the sūrah being recited (āyah 1's row first) instead of the first copy in the page, which was a hidden one. When no copy is on screen the mark still follows the sound (the first copy, as before). New `tools/i18n-verify/sync-audit-browser.mjs` (plays the opening in the Read bar with three listening setups and samples every 50 ms the audible block, the lit block, what is in view and when translations start). Also an editable Bangla check file for the Owner, `docs/reports/2026-12-03-bangla-check-for-BwN.txt`.
+- **Checks (Architect 118L, on 8d885ac, on a Range-capable server):** `sync-audit-browser` 18/0 (firstcopy, noscroll and litearly each fail by name); `opening-blocks-browser` 34/0; `opening-audio-browser` 16/0, including check H. The first head of this PR (70d3c98) failed check H (nothing marked when the reader is further down the sūrah) on two completed runs, while clean `main` was 16/0; the Lead added the fallback above and H passes. Only a listen can judge the sound.
+
+## v15.53 — 3 Dec 2026 (Sydney) — The Read bar menu carries English, Bangla and Word by Word in every view (#1874)
+
+Built by the QR Lead from the Owner's 3 Dec 2026 question ("Why the WbW, Eng n Bang translations are missing in this menu card in this view?", answered "A"); reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `quranrevival.html`: the Mushaf view's bar menu is built with the English, Bangla and Word by Word tiles (`trTools` and `wbwTile`), the same global choices as the other views. New `tools/i18n-verify/bar-menu-translations-browser.mjs`.
+- **Checks (Architect 118L, on 8f1d44d):** `bar-menu-translations-browser` 5/0 (`nomushaf` fails three checks by name); `ayah-menu-card-browser` 56/0; `ayah-menu-sheet-browser` 87/0; `apps-build-check` 59/0.

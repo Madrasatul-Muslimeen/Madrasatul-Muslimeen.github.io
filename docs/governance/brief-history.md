@@ -14,6 +14,12 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.52 on `main`** (3 Dec 2026 Sydney, shown as "v15.52 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: the lit block and the scroll now follow the sound. The page holds several copies of each opening block and the first one found was a hidden copy, so nothing visible moved; the visible copy belonging to the sūrah being recited is now the one lit and scrolled to. A new audit plays the opening three ways and checks, every 50 ms, that the lit block matches the voice, is on screen, and that no translation starts before the Arabic.
+
+**Previous milestone: v15.51 on `main`** (3 Dec 2026 Sydney, shown as "v15.51 - 03.Dec.2026"). Quran Study, the Approach Walk: tapping one of the six reading Approaches on the wheel walks it on the unit on screen, one screen at a time: the question it answers, the ways (three steps, each naming its tool), the check (Yes or Not yet; Not yet restarts at the question), your stage recorded (the same call the Track card uses, with the family picker), then what next. Skip to record jumps ahead; the cross and Esc return to the wheel. Arabic Writing still opens the Writing sheet. The new Bangla is a draft for the Owner to check.
+
+**Previous milestone: v15.50 on `main`** (3 Dec 2026 Sydney, shown as "v15.50 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: Aʿūdhu, the Basmalah and āyah 1 now play as one unbroken stretch of the recording (no pause or re-seek at each join), Aʿūdhu starts at 0 s so it is not cut, the next part lights as the sound reaches it (a 20 ms clock beside the slow timeupdate), and the Basmalah-to-āyah-1 join moves from 8.57 s to 9.2 s where the recording is truly quiet.
+
 **Previous milestone: v15.49 on `main`** (3 Dec 2026 Sydney, shown as "v15.49 - 03.Dec.2026"). Quran Study, the Owner's 3 Dec asks: the Approach-on-the-unit note shows 7 times (its Bangla uses the app's word, পদ্ধতি); the Forms pop-up fits a phone; broken character references are decoded in 44 Bangla āyāt (the source text is also missing letters in a few words, put to the Owner); a bookmark chip shows on the Ayah stripe where a bookmark starts.
 
 **Previous milestone: v15.48 on `main`** (2 Dec 2026 Sydney, shown as "v15.48 - 02.Dec.2026"). **Quran Study:** Quran Study: Bangla for 9 new labels (previous and next unit, order of play, download of the audio file, and the Approach-on-the-unit note). Strings only; they are drafts for the Owner to check.

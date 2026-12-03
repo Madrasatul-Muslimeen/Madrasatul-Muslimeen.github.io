@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.50 on `main`** (3 Dec 2026 Sydney, shown as "v15.50 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: Aʿūdhu, the Basmalah and āyah 1 now play as one unbroken stretch of the recording (no pause or re-seek at each join), Aʿūdhu starts at 0 s so it is not cut, the next part lights as the sound reaches it (a 20 ms clock beside the slow timeupdate), and the Basmalah-to-āyah-1 join moves from 8.57 s to 9.2 s where the recording is truly quiet.
+**Current milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
