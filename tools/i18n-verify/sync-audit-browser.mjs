@@ -5,8 +5,10 @@
 // and fails when the two disagree for more than a short, named tolerance (LAG_MS around each change), or when the order of what sounds is wrong.
 // Run from the repository root against a Range-capable server:  QR_BASE=http://localhost:8081 node tools/i18n-verify/sync-audit-browser.mjs [--mutate=NAME] [--dump]
 //   --dump   print the whole timeline (what the Owner would otherwise have to write down)
-//   --mutate=litearly      the Basmalah is lit while Aʿūdhu still sounds          -> "lit block follows the sound" FAILS
-//   --mutate=nosettle      the page moves on to the next āyah as the previous one starts -> "lit āyah follows the sound" FAILS
+//   --mutate=firstcopy  the first copy of an opening block in the page is lit (a hidden one: the Owner's bug) -> "on screen" FAILS
+//   --mutate=noscroll   the opening blocks are lit but the page never scrolls to them                         -> "on screen" FAILS
+//   --mutate=litearly   the Basmalah is lit 1.2 s before Aʿūdhu ends                                          -> "lit opening block follows the sound" FAILS
+//   --only=N            run only the Nth reader set-up (0, 1, 2)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -14,7 +16,9 @@ const DUMP = process.argv.includes("--dump");
 const LAG_MS = 450; // how far a visible change may trail or lead the sound's own change (the speaker's output delay, the scroll, a 50 ms sample)
 const FILE = "app/quranrevival.html", AP = "app/js/audio-player.js";
 const MUT = {
-  litearly: [AP, "onStart: () => emit(\"basmalah\") }", "onStart: () => emit(\"basmalah\"), earlyBy: 1 }"], // placeholder replaced below
+  firstcopy: [FILE, ".filter((e) => e.getClientRects().length > 0);\n      return all.find((e) => e.closest(", ";\n      return all[0] ?? all.find((e) => e.closest("], // the first copy in the page (a hidden one), the Owner's bug
+  noscroll: [FILE, "if (el) { el.classList.add(\"opening-now-playing\"); el.scrollIntoView?.({ block: \"center\", behavior: \"smooth\" }); }", "if (el) { el.classList.add(\"opening-now-playing\"); }"],
+  litearly: [AP, "{ fromMs: own.audhuSpan.fromMs, toMs: own.audhuSpan.toMs, onStart:", "{ fromMs: own.audhuSpan.fromMs, toMs: 2200, onStart:"], // the Basmalah is lit while Aʿūdhu still sounds
 };
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
@@ -97,7 +101,8 @@ const CONFIGS = [
   ["Read bar: Waqiah + English (Waqiah ticked last)", { order: ["en_ibraheemwalk", "waqiah"], view: "read" }],
   ["Read bar: Waqiah + English + Bangla", { order: ["waqiah", "en_ibraheemwalk", "bn"], view: "read" }],
 ];
-for (const [name, cfg] of CONFIGS) {
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
+for (const [name, cfg] of CONFIGS.filter((_, i) => ONLY === "" || Number(ONLY) === i)) {
   const tr = await runConfig(name, cfg);
   const j = judge(name, tr);
   if (DUMP) { let last = ""; for (const x of j.rows) { const k = `${x.snd}|${x.lit}|${x.row}|${Math.round((x.litVis ?? -1) / 25)}|${Math.round((x.rowVis ?? -1) / 25)}`; if (k !== last) { console.log(`   ${String(x.t).padStart(6)}ms  ${(/waqiah/.test(x.src) ? "W" : "T")}@${x.ct.toFixed(2).padStart(5)}  sounding=${x.snd}  openingLit=${x.lit}(${x.litVis}%)  ayahLit=${x.row}(${x.rowVis}%)  scrollY=${x.sy}/${x.pv}`); last = k; } } }
