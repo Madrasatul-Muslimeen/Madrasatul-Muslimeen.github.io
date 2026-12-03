@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.50",
+    "version": "15.51",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7805,7 +7805,7 @@
     {
       "version": "15.50",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Quran Study, Sūrah al-Wāqiʿah opening: Aʿūdhu, the Basmalah and āyah 1 now play as one unbroken stretch of the recording (no pause or re-seek at each join), Aʿūdhu starts at 0 s so it is not cut, the next part lights as the sound reaches it (a 20 ms clock beside the slow timeupdate), and the Basmalah-to-āyah-1 join moves from 8.57 s to 9.2 s where the recording is truly quiet.",
       "integration": {
         "authorizedOn": "2026-12-02",
@@ -7813,10 +7813,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "15.51",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study, the Approach Walk: tapping one of the six reading Approaches on the wheel walks it on the unit on screen, one screen at a time: the question it answers, the ways (three steps, each naming its tool), the check (Yes or Not yet; Not yet restarts at the question), your stage recorded (the same call the Track card uses, with the family picker), then what next. Skip to record jumps ahead; the cross and Esc return to the wheel. Arabic Writing still opens the Writing sheet. The new Bangla is a draft for the Owner to check.",
+      "integration": {
+        "authorizedOn": "2026-12-03",
+        "integratedOn": "2026-12-03",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "15.51",
+  "nextUnallocated": "15.52",
   "nextUnallocatedNote": [
+    "v15.51 was allocated to Approach Walk, 2026-12-03.",
     "v15.50 was allocated to Waqiah opening one unbroken play, 2026-12-02.",
     "v15.49 was allocated to Owner 3 Dec asks, 2026-12-02.",
     "v15.48 was allocated to Bangla for Quran Study labels, 2026-12-02.",
