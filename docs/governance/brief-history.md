@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.55 on `main`** (3 Dec 2026 Sydney, shown as "v15.55 - 03.Dec.2026"). Quran Study: the Aʿūdhu and Bismillah blocks before a sūrah now open their own Āyah card (with Record your progress, on the existing keys `opening:taawwudh` and `ayah:1:1`), and the Bismillah block's words open the standard Word card of 1:1, on the Owner's word ("2.A" and "Both Auju n Bism should get the standard word card"). Aʿūdhu's Word card waits on the Owner's choice of mapping; no new key was made.
+
 **Previous milestone: v15.54 on `main`** (3 Dec 2026 Sydney, shown as "v15.54 - 03.Dec.2026"). Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word ("1.A. Release them"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.
 
 **Previous milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
