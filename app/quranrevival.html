@@ -1397,6 +1397,30 @@
   .aa-strip { grid-column: 1 / -1; display: grid; gap: 1px; min-width: 0; }
   .aa-strip i { height: 8px; border-radius: 2px; min-width: 0; }
   .aa-take { background: linear-gradient(#ecd497, #c9a24b); color: #1d2a44; border: 0; padding: 0 14px; font-weight: 700; white-space: nowrap; }
+  /* The Approach Walk (the Owner, 3 Dec 2026): question, ways, check, record -- one Approach, one unit, one screen at a time. */
+  #approachWalkHost .aw-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
+  #approachWalkHost .aw-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: grid; gap: 10px; min-width: 0; }
+  #approachWalkHost .aw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  #approachWalkHost .aw-head h4 { margin: 0; font-size: 1.05rem; color: #1F3A6E; overflow-wrap: anywhere; }
+  #approachWalkHost button { font-family: 'Inter', sans-serif; font-size: 0.9rem; min-height: 44px; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; cursor: pointer; padding: 0 14px; }
+  #approachWalkHost button.aw-primary { background: #1F3A6E; color: #fff; font-weight: 600; }
+  #approachWalkHost button.aw-link { border: 0; background: transparent; text-decoration: underline; color: #4a5568; }
+  #approachWalkHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
+  #approachWalkHost .aw-x { min-width: 44px; }
+  #approachWalkHost .aw-unit { justify-self: start; background: #e8eef7; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600; }
+  #approachWalkHost .aw-dots { display: flex; gap: 5px; } #approachWalkHost .aw-dots i { flex: 1; height: 6px; border-radius: 3px; background: #d6dbe4; } #approachWalkHost .aw-dots i.on { background: #1F3A6E; }
+  #approachWalkHost .aw-lbl { font-size: 0.75rem; letter-spacing: .05em; text-transform: uppercase; color: #5a6578; font-weight: 600; }
+  #approachWalkHost .aw-q { font-size: 1.15rem; font-weight: 600; margin: 2px 0; text-wrap: balance; }
+  #approachWalkHost .aw-ar { font-family: var(--arabic-font, 'Amiri', serif); font-size: 1.8rem; line-height: 1.9; text-align: center; direction: rtl; margin: 2px 0; }
+  #approachWalkHost .aw-ar.aw-covered { filter: blur(8px); cursor: pointer; }
+  #approachWalkHost .aw-tr { text-align: center; color: #4a5568; margin: 0; font-size: 0.9rem; }
+  #approachWalkHost .aw-step { background: #e8eef7; border-radius: 10px; padding: 12px; }
+  #approachWalkHost .aw-tool { display: inline-block; margin-top: 6px; font-size: 0.78rem; color: #8a5a00; font-weight: 600; }
+  #approachWalkHost .aw-nav { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+  #approachWalkHost .aw-stages { display: grid; gap: 8px; }
+  #approachWalkHost .aw-stages button { text-align: start; font-weight: 600; }
+  #approachWalkHost .aw-saved { background: #1F3A6E; color: #fff; border-radius: 10px; padding: 10px 12px; font-weight: 600; }
+  #approachWalkHost .aw-result { margin: 0; color: #8a3b12; font-size: 0.85rem; min-height: 1em; }
   .aa-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
   .aa-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px rgba(0,0,0,.25); box-sizing: border-box; }
   .aa-sheet h4 { font-size: 1.1rem; font-weight: 700; color: #1F3A6E; margin: 0 0 2px; overflow-wrap: anywhere; }
@@ -8432,6 +8456,7 @@
     // Card "This āyah ⋯") and its one new action, filing this reader's own
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
+    import { walkFor, walkScreens, walkMove } from "./js/approach-walk.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
     import { INTENTION_CSS, getIntentionMode, setIntentionMode, getClosedDay, markClosedToday, shouldShowIntention, intentionCardHtml, intentionSettingHtml, wireIntention, localDay } from "./js/intention-reminder.js";
     // The Note's question card toggle (PCF MSA J05, T15 A): the card itself is placed on the Note by the shared Note window.
@@ -11779,6 +11804,8 @@
         openLandingSectionFor(key);
         currentTrackableId = key;
         trackableSelect.value = key;
+        // The Owner, 3 Dec 2026: the six reading Approaches open their WALK on the unit on screen ("Skip to record" jumps to the record screen).
+        if (walkFor(key)) { openApproachWalk(key, t("Back to the Approach wheel"), openApproachWheel); return; }
         // 30 Sep 2026, Owner: "Clicking on the approach slice at the landing
         // wheel brings here, asking for another click. Why not straight to the
         // view it is meant for?" A slice (or list row) means THIS Approach on
@@ -13265,6 +13292,87 @@
     tabApproachBtn.addEventListener("click", () => {
       if (stageView === "wheel") return; // already showing -- nothing to toggle back to
       openApproachWheel();
+    });
+
+    // -----------------------------------------------------------------------
+    // The Approach Walk (the Owner, 3 Dec 2026, "build the full step-by-step walk"; demo https://claude.ai/artifact/STvswEaEVgkNcDbX6U93s9).
+    // Tapping an Approach on the wheel walks it on the unit on screen: the QUESTION it answers, the WAYS to study it, the CHECK, then RECORD your stage
+    // (the same call the Track card uses). "Skip to record" jumps to the last screen; ✕ goes back to where the reader came from.
+    // The content is app/js/approach-walk.js; Arabic Writing keeps opening the Writing sheet (the Owner, 6 Oct 2026).
+    // -----------------------------------------------------------------------
+    const approachWalkHost = document.createElement("div");
+    approachWalkHost.id = "approachWalkHost";
+    document.body.appendChild(approachWalkHost);
+    let approachWalk = null; // { approachId, at, saved, covered, backLabel, back }
+    function closeApproachWalk() { approachWalk = null; approachWalkHost.innerHTML = ""; }
+    const walkText = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
+    function paintApproachWalk(resultText = "") {
+      const w = approachWalk;
+      const walk = w && walkFor(w.approachId);
+      if (!walk) { closeApproachWalk(); return; }
+      const screens = walkScreens(walk), screen = screens[w.at], info = currentUnitInfo();
+      const tr = quranTrackables.find((x) => x.id === w.approachId);
+      const ay = info.unitType === "ayah" ? currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum) : null;
+      const way = screen.kind === "way" ? walk.steps[screen.index - 1] : null;
+      const covers = !!way?.coversText && w.covered;
+      const trText = ay ? (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) : "";
+      const text = ay && screen.kind !== "record" ? `<p class="aw-ar${covers ? " aw-covered" : ""}" lang="ar" ${way?.coversText ? 'data-aw="uncover" tabindex="0"' : ""}>${escapeHtml(ay.uthmaniText ?? "")}</p>${covers ? `<p class="aw-tr">${escapeHtml(t("Tap to uncover"))}</p>` : (trText ? `<p class="aw-tr">${escapeHtml(trText)}</p>` : "")}` : "";
+      let body = "", nav = "";
+      if (screen.kind === "question") body = `<div class="aw-lbl">${escapeHtml(t("The question"))}</div><p class="aw-q">${escapeHtml(walkText(walk.question))}</p>`;
+      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>`;
+      else if (screen.kind === "check") body = `<div class="aw-lbl">${escapeHtml(t("The check"))}</div><p class="aw-q">${escapeHtml(walkText(walk.check))}</p>`;
+      else {
+        const labels = statusLabelsById();
+        if (w.saved !== null) {
+          const nextOk = info.unitType === "ayah" && currentSurahData?.ayahs?.some((a) => a.ayah === currentAyahNum + 1);
+          body = `<div class="aw-saved" data-aw-saved>${escapeHtml(t("Saved as {stage}", { stage: labels[w.saved] ?? w.saved }))}</div><div class="aw-lbl">${escapeHtml(t("What next?"))}</div><div class="aw-stages">${nextOk ? `<button type="button" data-aw="nextayah">${escapeHtml(t("Same Approach on the next āyah"))}</button>` : ""}<button type="button" data-aw="another">${escapeHtml(t("Another Approach"))}</button><button type="button" data-aw="reading">${escapeHtml(t("Back to reading"))}</button></div>`;
+        } else {
+          const stages = approachStageIdsFor(viewerCanConfirmProgress());
+          body = `<div class="aw-lbl" data-aw-record-title>${escapeHtml(t("Record your stage"))}</div><div class="aw-stages">${stages.map((sid) => `<button type="button" data-aw-stage="${sid}" style="${stageColourStyle(sid)}">${escapeHtml(labels[sid] ?? sid)}</button>`).join("")}</div>`;
+        }
+      }
+      if (screen.kind === "record") nav = w.saved === null ? `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button></div>` : "";
+      else if (screen.kind === "check") nav = `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button><button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Yes"))}</button></div><div class="aw-nav"><button type="button" class="aw-link" data-aw="notyet">${escapeHtml(t("Not yet"))}</button><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
+      else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
+      approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">
+        <div class="aw-head"><h4>${escapeHtml(tr ? exploreApproachName(tr) : "")}</h4><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>
+        <span class="aw-unit">${escapeHtml(unitChipText(info))}</span>
+        <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
+        ${text}${body}<p class="aw-result" role="alert" data-aw-result>${escapeHtml(resultText)}</p>${nav}</div></div>`;
+      if (screen.kind === "record" && w.saved === null) mountClaimForPicker(approachWalkHost, "[data-aw-record-title]"); // 👥 who this records for
+      (approachWalkHost.querySelector(".aw-primary") ?? approachWalkHost.querySelector("[data-aw-stage], [data-aw]"))?.focus();
+    }
+    function openApproachWalk(approachId, backLabel, back) {
+      currentTrackableId = approachId;
+      trackableSelect.value = approachId;
+      approachWalk = { approachId, at: 0, saved: null, covered: true, backLabel, back };
+      paintApproachWalk();
+    }
+    approachWalkHost.addEventListener("click", async (e) => {
+      const w = approachWalk;
+      if (!w) return;
+      if (e.target.matches("[data-aw-veil]")) return; // a tap beside the sheet does nothing: ✕ is the way out
+      const stageBtn = e.target.closest("[data-aw-stage]");
+      if (stageBtn) {
+        stageBtn.disabled = true;
+        const ok = await takeApproachForCurrentUnit(w.approachId, stageBtn.dataset.awStage).catch(() => false);
+        if (!approachWalk) return;
+        if (ok) { w.saved = stageBtn.dataset.awStage; paintApproachWalk(); } else paintApproachWalk(t("That save did not go through."));
+        return;
+      }
+      const act = e.target.closest("[data-aw]")?.dataset.aw;
+      if (!act) return;
+      const walk = walkFor(w.approachId);
+      if (act === "next" || act === "prev" || act === "skip" || act === "notyet") { w.at = walkMove(walk, w.at, act === "notyet" ? "notYet" : act); w.covered = true; paintApproachWalk(); return; }
+      if (act === "uncover") { w.covered = !w.covered; paintApproachWalk(); return; }
+      if (act === "leave") { const { back } = w; closeApproachWalk(); back?.(); return; }
+      if (act === "another") { const { back } = w; closeApproachWalk(); back?.(); return; }
+      if (act === "reading") { closeApproachWalk(); closeAllPanels(); tabReadBtn.click(); return; }
+      if (act === "nextayah") { setAyahNum(currentAyahNum + 1); w.at = 0; w.saved = null; w.covered = true; renderStudyScreen(); paintApproachWalk(); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!approachWalk) return;
+      if (e.key === "Escape") { const { back } = approachWalk; closeApproachWalk(); back?.(); }
     });
     // Issue #419 -- the Read contents list's three quick buttons, same routes.
     // Decision 95: the Read bar's quick "Notes" opens the Notes pane (it opened the Note view).
