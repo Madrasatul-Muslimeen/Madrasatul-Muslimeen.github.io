@@ -24489,3 +24489,10 @@ Built by the QR Lead from the Owner's 3 Dec 2026 question ("Why the WbW, Eng n B
 
 - **What changed:** `quranrevival.html`: the Mushaf view's bar menu is built with the English, Bangla and Word by Word tiles (`trTools` and `wbwTile`), the same global choices as the other views. New `tools/i18n-verify/bar-menu-translations-browser.mjs`.
 - **Checks (Architect 118L, on 8f1d44d):** `bar-menu-translations-browser` 5/0 (`nomushaf` fails three checks by name); `ayah-menu-card-browser` 56/0; `ayah-menu-sheet-browser` 87/0; `apps-build-check` 59/0.
+
+## v15.54 — 3 Dec 2026 (Sydney) — 44 damaged Bangla āyāt hand-corrected (#1869)
+
+Built by the QR Lead from the Owner's 3 Dec 2026 choices ("2.B" hand-correct the 44 āyāt, then "1.A. Release them but also send me the file to BwN", read by the Architect in the QR Lead's session record at 2026-12-03 12:09:33 UTC); reviewed, merged and released by the Architect 118L. This changes packaged translation text, so it waited for the Owner's word.
+
+- **What changed:** the packaged Bangla text of 44 āyāt (27 sūrah files and `search-bn.json`): the damaged readings are replaced by hand-corrected ones (list in `docs/reports/2026-12-03-bn-hand-corrections.json`; an editable copy for the Owner is `docs/reports/2026-12-03-bangla-corrections-check-for-BwN.txt`). The source (Tanzil's bn.bengali) carries the same damage, so there was no clean copy to re-pull. `bn-text-repair.mjs` now checks the data itself has no stray reference left.
+- **Checks (Architect 118L, on 64c6b40):** comparing every changed sūrah file against `main`, exactly 44 āyāt differ, all on the corrections list, only `translations.bn` changed, no structural difference; no damaged character or code is left in the raw data; `bn-text-repair` 12/0 (the `olddata` mutation fails two checks by name); `apps-build-check` 59/0; CI green on the PR head. The corrected wording is Claude's reading and is still for the Owner to check.
