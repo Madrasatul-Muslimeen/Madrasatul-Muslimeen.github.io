@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.54 on `main`** (3 Dec 2026 Sydney, shown as "v15.54 - 03.Dec.2026"). Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word ("1.A. Release them"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.
+**Current milestone: v15.55 on `main`** (3 Dec 2026 Sydney, shown as "v15.55 - 03.Dec.2026"). Quran Study: the Aʿūdhu and Bismillah blocks before a sūrah now open their own Āyah card (with Record your progress, on the existing keys `opening:taawwudh` and `ayah:1:1`), and the Bismillah block's words open the standard Word card of 1:1, on the Owner's word ("2.A" and "Both Auju n Bism should get the standard word card"). Aʿūdhu's Word card waits on the Owner's choice of mapping; no new key was made.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

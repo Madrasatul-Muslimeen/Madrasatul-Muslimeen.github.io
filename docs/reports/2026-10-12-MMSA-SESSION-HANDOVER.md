@@ -3401,3 +3401,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.52** (2026-12-03): Waqiah highlight and scroll follow the sound.
 - **v15.53** (2026-12-03): Bar menu translations in every view.
 - **v15.54** (2026-12-03): 44 Bangla ayat corrected.
+- **v15.55** (2026-12-03): Aʿūdhu and Bismillah block cards.

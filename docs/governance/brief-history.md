@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.54 on `main`** (3 Dec 2026 Sydney, shown as "v15.54 - 03.Dec.2026"). Quran Study, Bangla translation: 44 āyāt whose text was damaged in the source (letters missing, a numeric code printed out) are hand-corrected, on the Owner's word ("1.A. Release them"). The readings are Claude's best reading of the translator's own words and are marked for the Owner to check; the Owner will send any wording changes back through a file.
+
 **Previous milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
 
 **Previous milestone: v15.52 on `main`** (3 Dec 2026 Sydney, shown as "v15.52 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: the lit block and the scroll now follow the sound. The page holds several copies of each opening block and the first one found was a hidden copy, so nothing visible moved; the visible copy belonging to the sūrah being recited is now the one lit and scrolled to. A new audit plays the opening three ways and checks, every 50 ms, that the lit block matches the voice, is on screen, and that no translation starts before the Arabic.
