@@ -24482,3 +24482,10 @@ Built by the QR Lead from the Owner's 3 Dec 2026 report on the al-Wāqiʿah open
 
 - **What changed:** `quranrevival.html`: `visibleOpeningBlock()` picks the visible copy of an opening block that belongs to the sūrah being recited (āyah 1's row first) instead of the first copy in the page, which was a hidden one. When no copy is on screen the mark still follows the sound (the first copy, as before). New `tools/i18n-verify/sync-audit-browser.mjs` (plays the opening in the Read bar with three listening setups and samples every 50 ms the audible block, the lit block, what is in view and when translations start). Also an editable Bangla check file for the Owner, `docs/reports/2026-12-03-bangla-check-for-BwN.txt`.
 - **Checks (Architect 118L, on 8d885ac, on a Range-capable server):** `sync-audit-browser` 18/0 (firstcopy, noscroll and litearly each fail by name); `opening-blocks-browser` 34/0; `opening-audio-browser` 16/0, including check H. The first head of this PR (70d3c98) failed check H (nothing marked when the reader is further down the sūrah) on two completed runs, while clean `main` was 16/0; the Lead added the fallback above and H passes. Only a listen can judge the sound.
+
+## v15.53 — 3 Dec 2026 (Sydney) — The Read bar menu carries English, Bangla and Word by Word in every view (#1874)
+
+Built by the QR Lead from the Owner's 3 Dec 2026 question ("Why the WbW, Eng n Bang translations are missing in this menu card in this view?", answered "A"); reviewed, merged and released by the Architect 118L.
+
+- **What changed:** `quranrevival.html`: the Mushaf view's bar menu is built with the English, Bangla and Word by Word tiles (`trTools` and `wbwTile`), the same global choices as the other views. New `tools/i18n-verify/bar-menu-translations-browser.mjs`.
+- **Checks (Architect 118L, on 8f1d44d):** `bar-menu-translations-browser` 5/0 (`nomushaf` fails three checks by name); `ayah-menu-card-browser` 56/0; `ayah-menu-sheet-browser` 87/0; `apps-build-check` 59/0.

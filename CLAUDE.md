@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.52 on `main`** (3 Dec 2026 Sydney, shown as "v15.52 - 03.Dec.2026"). Quran Study, Sūrah al-Wāqiʿah opening: the lit block and the scroll now follow the sound. The page holds several copies of each opening block and the first one found was a hidden copy, so nothing visible moved; the visible copy belonging to the sūrah being recited is now the one lit and scrolled to. A new audit plays the opening three ways and checks, every 50 ms, that the lit block matches the voice, is on screen, and that no translation starts before the Arabic.
+**Current milestone: v15.53 on `main`** (3 Dec 2026 Sydney, shown as "v15.53 - 03.Dec.2026"). Quran Study: the Read bar's three-dot menu now carries English, Bangla and Word by Word in every view, including the Mushaf, where they were missing. Each one flips the same Study-options choice as everywhere else.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
