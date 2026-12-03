@@ -31,6 +31,7 @@ import fs from "fs";
 
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
+  legendstray: ["app/js/quran-word-card.js", "      ${legendButtonHtml(text)}", "      ${legendButtonHtml(text)}<span data-stray></span>"], // a non-window element between ⓘ and ×  -> the Legend "in the header beside ×" check FAILS (4 Dec 2026)
   notasrif: ["app/js/quran-word-card.js", 'return WORD_CARD_LEVELS.map((id) => {', 'return WORD_CARD_LEVELS.filter((x) => x !== "tasrif").map((id) => {'],
   sub600: ["app/quranrevival.html", ".word-card-tab-sub { display: none;", ".word-card-tab-sub { display: block;"],
   rootindepth: ["app/js/word-card-depth.js", 'const DEPTH_SECTIONS = ["sarf",', 'const DEPTH_SECTIONS = ["root", "sarf",'],
@@ -184,7 +185,16 @@ const legendState = (page) => page.evaluate(() => {
   return {
     exists: !!btn, tag: btn?.tagName, h: br?.height ?? 0, w: br?.width ?? 0, expanded: btn?.getAttribute("aria-expanded"), shown: vis(bal),
     // J59: in the header, straight after "This āyah ⋯", on its row (same vertical centre) and to its right.
-    inHeader: !!btn && !!head && head.contains(btn) && btn.nextElementSibling?.matches("[data-word-card-close]"), // UPDATED IN PLACE (J125, 9 Nov 2026): the Owner moved ⓘ beside × (left of the new ☰ menu), no longer straight after "This āyah"
+    // UPDATED IN PLACE (J125, 9 Nov 2026): the Owner moved ⓘ beside × (left of the new ☰ menu), no longer straight after "This āyah".
+    // UPDATED IN PLACE AGAIN (4 Dec 2026; red on clean main, 40 failures, found by the Architect's "investigate it, do not hide it"): the window buttons (⛶ full, ▭ minimise: minimise.js, J81) were later put in the header
+    // BETWEEN ⓘ and ×, so "the very next sibling is ×" stopped being true although the Owner's screens (ⓘ × ☰) never changed (those buttons are display:none below 900px). The ask is: ⓘ is in the header, BEFORE ×, and
+    // nothing but the window buttons stands between them.
+    inHeader: (() => {
+      if (!btn || !head || !head.contains(btn)) return false;
+      let n = btn.nextElementSibling;
+      while (n && n.matches(".mm-full-btn, .mm-min-btn")) n = n.nextElementSibling;
+      return !!n && n.matches("[data-word-card-close]");
+    })(),
     // the pointer's centre is under the ⓘ's centre (within 6px), measured on the real rendered ::before
     arrowOff: vis(bal) ? (() => { const cs = getComputedStyle(bal, "::before"); const left = er.left + parseFloat(cs.left) + parseFloat(cs.width) / 2 + 2; return Math.abs(left - (br.left + br.width / 2)); })() : null,
     rowEmpty: !!row && row.children.length === 0,
