@@ -1202,3 +1202,4 @@ total). Allocated by the MMSA Architect.
 15.54: 44 Bangla ayat corrected. Allocated by the MMSA Architect.
 15.55: Aʿūdhu and Bismillah block cards. Allocated by the MMSA Architect.
 15.56: Aʿūdhu Word card, root meaning fallback. Allocated by the MMSA Architect.
+15.57: Learning tint, word-progress question placement. Allocated by the MMSA Architect.
