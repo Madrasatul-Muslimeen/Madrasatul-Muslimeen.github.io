@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.55 on `main`** (3 Dec 2026 Sydney, shown as "v15.55 - 03.Dec.2026"). Quran Study: the Aʿūdhu and Bismillah blocks before a sūrah now open their own Āyah card (with Record your progress, on the existing keys `opening:taawwudh` and `ayah:1:1`), and the Bismillah block's words open the standard Word card of 1:1, on the Owner's word ("2.A" and "Both Auju n Bism should get the standard word card"). Aʿūdhu's Word card waits on the Owner's choice of mapping; no new key was made.
+**Current milestone: v15.56 on `main`** (3 Dec 2026 Sydney, shown as "v15.56 - 03.Dec.2026"). Quran Study: each word of the Aʿūdhu block opens the standard Word card at the first place the same word is found in the Qur'an (the Owner's "Choice A", existing keys only, no new key); the Root tab says what a root means even when it has no Form I verb ("Its most frequent word means ..."); and the Arabic in "All 10 form patterns" is 20% bigger.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
