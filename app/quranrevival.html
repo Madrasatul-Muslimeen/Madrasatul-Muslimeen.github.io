@@ -18758,7 +18758,7 @@
         fit"), never an editing surface past what the wheel view itself
         allows them. Confirmed with the owner: every āyah everywhere, not
         only when reached via a collection. */
-    function renderQcrMembershipPopoverHtml(unitKey) {
+    function renderQcrMembershipPopoverHtml(unitKey, manage = false) {
       if (!canAdminCatalogueClientSide()) {
         const memberOf = qcrCollectionsContainingUnitKey(unitKey);
         if (!memberOf.length) {
@@ -18772,15 +18772,23 @@
       if (!collections.length) {
         return `<p class="note-collections-empty">${escapeHtml(t("No collections yet."))}</p>`;
       }
-      return collections
+      // The Owner, 5 Dec 2026 ("QCR: Group, list, Level"): in the QCR pop-up the Attach list gets the same ✎ / 🗑 (archive, I4/D6) per collection, and a "＋ New group" that
+      // also files THIS āyah in it. The same handlers as the Group list (data-qcr-pop-*).
+      const canEdit = manage && qcrCanManage();
+      const list = collections
         .map((c) => {
           const checked = c.items.includes(unitKey);
-          return `<label class="note-collection-row">
+          const label = langText(c.title, getAppLang());
+          const tools = canEdit
+            ? `<button type="button" class="qcr-pop-tool" data-qcr-pop-rename="${escapeHtml(c.id)}" aria-label="${escapeHtml(t("Rename {name}", { name: label }))}" title="${escapeHtml(t("Rename"))}">✎</button><button type="button" class="qcr-pop-tool" data-qcr-pop-archive="${escapeHtml(c.id)}" aria-label="${escapeHtml(t("Remove {name} (kept in the archive)", { name: label }))}" title="${escapeHtml(t("Remove (kept in the archive)"))}">🗑</button>`
+            : "";
+          return `<div class="qcr-pop-grouprow"><label class="note-collection-row">
             <input type="checkbox" data-note-collection-toggle="${escapeHtml(c.id)}" ${checked ? "checked" : ""}>
-            <span>${escapeHtml(langText(c.title, getAppLang()))}</span>
-          </label>`;
+            <span>${escapeHtml(label)}</span>
+          </label>${tools}</div>`;
         })
         .join("");
+      return list + (canEdit ? `<button type="button" class="qcr-pop-add" data-qcr-pop-add="attach">＋ ${escapeHtml(t("New group and file this āyah in it"))}</button>` : "");
     }
 
     /** The Yr Level checklist/list for ONE group -- same read/write split as
@@ -18917,7 +18925,7 @@
             <button type="button" class="note-qcr-select note-qcr-dd-btn${yrOn ? " active" : ""}" data-note-qcr-dd-toggle="yrlevel" title="${escapeHtml(yrLevelTitle)}" ${selectedGroup ? "" : "disabled"}><span class="note-qcr-dd-summary">${escapeHtml(String(yrLevelSummary))}</span> <span class="car">▾</span></button>
           </div>
           <div class="note-qcr-dd-pop${groupOn ? " on" : ""}" data-note-qcr-dd-pop="group">${renderGroupPopoverHtml(manage)}</div>
-          <div class="note-qcr-dd-pop${attachOn ? " on" : ""}" data-note-qcr-dd-pop="attach">${renderQcrMembershipPopoverHtml(unitKey)}</div>
+          <div class="note-qcr-dd-pop${attachOn ? " on" : ""}" data-note-qcr-dd-pop="attach">${renderQcrMembershipPopoverHtml(unitKey, manage)}</div>
           <div class="note-qcr-dd-pop${yrOn ? " on" : ""}" data-note-qcr-dd-pop="yrlevel">${selectedGroup ? renderYrLevelPopoverHtml(selectedGroup) : ""}</div>
         </div>`;
     }
@@ -28123,6 +28131,7 @@
           if (!typed || !typed.trim()) return;
           qcrCollections = addCollection(qcrCollections, { title: { [getAppLang()]: typed.trim() }, badge: "", status: "active" });
           noteOriginCollectionId = qcrCollections[qcrCollections.length - 1].id; // the new group is the one selected
+          if (add.dataset.qcrPopAdd === "attach") qcrCollections = qcrAddItemLocal(qcrCollections, noteOriginCollectionId, qcrPopupUnitKey); // from the Attach list: this āyah goes into it too
         } else {
           const id = (ren || arc).dataset.qcrPopRename || (ren || arc).dataset.qcrPopArchive;
           const col = (qcrCollections ?? []).find((c) => c.id === id);
