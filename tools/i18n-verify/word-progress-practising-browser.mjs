@@ -196,7 +196,10 @@ DATA.quranWordApprovals = [];`;
   await page.evaluate(() => document.querySelector('[data-mark-words-mode="unknown"]').click());
   await page.waitForTimeout(1500);
   const unknown = await marks("is-unknown-word"), known = await marks("is-known-word");
-  check("[marks] Unknown mode: the Practising word 1:1:1 is amber", unknown.includes(occ(1, 1)), JSON.stringify(unknown));
+  // UPDATED IN PLACE (4 Dec 2026): a Practising word now has its OWN violet tint (.is-practising-word, practising-word-marks-browser) and is no longer lumped into the
+  // amber "still to learn" tint, so it is not in the unknown list; it is violet instead, and it stays not green.
+  const practisingMarked = await marks("is-practising-word");
+  check("[marks] Unknown mode: the Practising word 1:1:1 wears its own violet tint, not the amber one", practisingMarked.includes(occ(1, 1)) && !unknown.includes(occ(1, 1)), JSON.stringify({ practisingMarked, unknown }));
   check("[marks] the Practising word is never green; only the Achieved 1:1:4 is known", !known.includes(occ(1, 1)) && known.length <= 1 && !unknown.includes(occ(1, 4)), JSON.stringify({ known, unknown }));
   await ctx.close();
 }

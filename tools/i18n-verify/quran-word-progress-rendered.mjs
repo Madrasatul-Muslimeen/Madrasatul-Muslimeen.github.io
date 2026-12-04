@@ -82,9 +82,11 @@ for (const lang of ["en", "bn"]) {
   const readTotals = afterRead.filter((x) => /^quranWordTotals:/.test(x));
 // Updated in place 12 Oct 2026 (decisions 101/103): a fourth level, Intermediate, between Basic and Depth; the tabs read the short level names.
   check(`[${lang}] opening Read reads only the surah's lane chunk (one query per lane) and the four level totals, no per-ayah document`,
-    readLanes.length === 2 && readLanes.every((x) => /^quranWord(Progress|Approvals):$/.test(x))
+    // UPDATED IN PLACE (4 Dec 2026, v15.56 "Choice A"): the Aʿūdhu block's words open the Word card at their first place in the Qur'an (2:67, 2:8, 2:4, 2:36 and 3:36), so
+    // Read also reads the lane chunk of sūrahs 2 and 3 once, so those words can wear their known/learning marks: three sūrahs, two queries each, nothing per-āyah.
+    readLanes.length === 6 && readLanes.every((x) => /^quranWord(Progress|Approvals):$/.test(x))
       && JSON.stringify(readTotals.sort()) === JSON.stringify(["quranWordTotals:t1__p1", "quranWordTotals:t1__p1__basic", "quranWordTotals:t1__p1__depth", "quranWordTotals:t1__p1__intermediate"])
-      && afterRead.length === 6, JSON.stringify(afterRead));
+      && afterRead.length === 10, JSON.stringify(afterRead));
 
   // --- The block appears, and reads a SEEDED state -------------------------
   await openWord(page, 2);
