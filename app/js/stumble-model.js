@@ -101,6 +101,18 @@ export function pillarTotals(lesson) {
 }
 
 // ---------------------------------------------------------------------------
+// The Owner-review gate: who may switch the draft lesson on. Same client-side rule as the app's own admin gate (owner or prime, after any "View as"
+// preview has narrowed the roles); like that gate it decides what the page SHOWS, it is not a security boundary (the lesson files are public static files).
+// ---------------------------------------------------------------------------
+const REVIEW_ROLES = Object.freeze(["owner", "prime"]);
+export function canReviewDrafts(context) {
+  if (!context || typeof context !== "object") return false;
+  const real = Array.isArray(context.roles) ? context.roles.filter((r) => typeof r === "string") : [];
+  const eff = typeof context.viewAsRole === "string" && context.viewAsRole ? [context.viewAsRole] : real;
+  return eff.some((r) => REVIEW_ROLES.includes(r));
+}
+
+// ---------------------------------------------------------------------------
 // State: unlocked terms, resolved prompts, a clock. Plain data, every function returns a NEW state.
 // ---------------------------------------------------------------------------
 
