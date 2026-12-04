@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.63 on `main`** (5 Dec 2026 Sydney, shown as "v15.63 - 05.Dec.2026"). Quran Study, two red checks fixed: the QCR pop-up no longer scrolls 2px sideways (its resize handles now sit inside the box), and the text-size "nothing moves" check now measures the sliders against the A± button instead of old absolute positions; the manage-groups mutation check now ends cleanly.
+**Current milestone: v15.64 on `main`** (5 Dec 2026 Sydney, shown as "v15.64 - 05.Dec.2026"). Quran Study, QCR pop-up: the Attach list (the collections a note can be filed in) can now be edited by the admin, as the Group list already can: rename a collection, archive one (nothing is deleted), or add a new group and file this āyah in it straight away.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
