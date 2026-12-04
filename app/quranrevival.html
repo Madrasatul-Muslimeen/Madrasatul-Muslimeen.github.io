@@ -788,6 +788,16 @@
   @media (max-width: 440px) { .wheel-unit-line:has(> #wheelUnitRangeRow:not([hidden])) > #wheelUnitSurahRow { flex: 1 1 100%; } }
   @media (max-width: 340px) { .wheel-unit-line > #wheelUnitSurahRow { flex: 1 1 100%; } } /* 28 of 114 names were cut beside a single Ayah at 320px */
   #wheelUnitNowLine { margin: 0.15rem 0 0; }
+  /* The Owner, 5 Dec 2026 ("unit choice fields can be easily fit in one row in pc n tab"): in the Choose a Unit panel (#wbPanelUnit) Study Unit, its number, Surah and Ayah / From / To
+     share ONE row from a tablet up; a phone keeps its two rows (the rule above). The pills, the "Tracking" line and Read / Play keep a full row each. */
+  @media (min-width: 600px) {
+    #wbPanelUnit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
+    #wbPanelUnit > #wheelShowSwitch, #wbPanelUnit > #wheelUnitNowLine, #wbPanelUnit > .wheel-unit-go { flex: 1 1 100%; }
+    #wbPanelUnit > .wheel-unit-row { flex: 1 1 12rem; margin: 0; }
+    #wbPanelUnit > #wheelUnitNumRow { flex: 0 1 9rem; }
+    #wbPanelUnit > .wheel-unit-line { flex: 3 1 22rem; flex-wrap: nowrap; margin: 0; }
+    #wbPanelUnit .wheel-unit-row select { max-width: none; }
+  }
   /* Decision 64: the next step after choosing a unit -- Read or Play it. */
   .wheel-unit-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5rem 0 0.4rem; }
   .wheel-unit-go-btn {
@@ -1407,6 +1417,10 @@
   #approachWalkHost button.aw-link { border: 0; background: transparent; text-decoration: underline; color: #4a5568; }
   #approachWalkHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   #approachWalkHost .aw-x { min-width: 44px; }
+  #approachWalkHost .aw-pickers { display: flex; gap: 8px; flex-wrap: wrap; }
+  #approachWalkHost .aw-pickers label { display: grid; gap: 2px; font-size: 0.72rem; font-weight: 600; color: #4a5568; flex: 1 1 9rem; min-width: 0; }
+  #approachWalkHost select { min-height: 40px; max-width: 100%; min-width: 0; border-radius: 10px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; font-size: 0.9rem; padding: 0 8px; }
+  #approachWalkHost .aw-nav select { flex: 1 1 6rem; }
   #approachWalkHost .aw-unit { justify-self: start; background: #e8eef7; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600; }
   #approachWalkHost .aw-dots { display: flex; gap: 5px; } #approachWalkHost .aw-dots i { flex: 1; height: 6px; border-radius: 3px; background: #d6dbe4; } #approachWalkHost .aw-dots i.on { background: #1F3A6E; }
   #approachWalkHost .aw-lbl { font-size: 0.75rem; letter-spacing: .05em; text-transform: uppercase; color: #5a6578; font-weight: 600; }
@@ -8473,7 +8487,7 @@
     // Card "This āyah ⋯") and its one new action, filing this reader's own
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
-    import { walkFor, walkScreens, walkMove } from "./js/approach-walk.js";
+    import { walkFor, walkScreens, walkMove, walkNeedsAyahChoice } from "./js/approach-walk.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
     import { INTENTION_CSS, getIntentionMode, setIntentionMode, getClosedDay, markClosedToday, shouldShowIntention, intentionCardHtml, intentionSettingHtml, wireIntention, localDay } from "./js/intention-reminder.js";
     // The Note's question card toggle (PCF MSA J05, T15 A): the card itself is placed on the Note by the shared Note window.
@@ -13337,6 +13351,22 @@
       if (!walk) { closeApproachWalk(); return; }
       const screens = walkScreens(walk), screen = screens[w.at], info = currentUnitInfo();
       const tr = quranTrackables.find((x) => x.id === w.approachId);
+      // The Owner, 5 Dec 2026: the Approach AND the Unit can be chosen again in the walk's own header.
+      const approachOpts = quranTrackables.filter((x) => walkFor(x.id)).map((x) => `<option value="${escapeHtml(x.id)}"${x.id === w.approachId ? " selected" : ""}>${escapeHtml(exploreApproachName(x))}</option>`).join("");
+      const unitOpts = [...unitTypeSelect.options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === currentUnitType ? " selected" : ""}>${escapeHtml(o.textContent)}</option>`).join("");
+      const pickers = `<div class="aw-pickers"><label>${escapeHtml(t("Approach"))}<select data-aw-approach>${approachOpts}</select></label><label>${escapeHtml(t("Unit"))}<select data-aw-unit>${unitOpts}</select></label></div>`;
+      const headHtml = `<div class="aw-head"><h4>${escapeHtml(tr ? exploreApproachName(tr) : "")}</h4><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>${pickers}`;
+      if (walkNeedsAyahChoice(walk, info.unitType)) {
+        // Word by Word studies ONE āyah's words at a time: choose which āyah of the unit, then walk it.
+        const [from, to] = currentUnitAyahBounds();
+        const opts = (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => `<option value="${a.ayah}"${a.ayah === currentAyahNum ? " selected" : ""}>${escapeHtml(num(a.ayah))}</option>`).join("");
+        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">${headHtml}
+          <span class="aw-unit">${escapeHtml(unitChipText(info))}</span>
+          <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("Choose an āyah"))}</div>
+          <p class="aw-q">${escapeHtml(t("Word by Word studies one āyah at a time. Which āyah of this unit?"))}</p>
+          <div class="aw-nav"><select data-aw-ayah aria-label="${escapeHtml(t("Choose an āyah"))}">${opts}</select><button type="button" class="aw-primary" data-aw="pickayah">${escapeHtml(t("Study this āyah"))}</button></div></div></div>`;
+        return;
+      }
       const ay = info.unitType === "ayah" ? currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum) : null;
       const way = screen.kind === "way" ? walk.steps[screen.index - 1] : null;
       const covers = !!way?.coversText && w.covered;
@@ -13344,7 +13374,7 @@
       const text = ay && screen.kind !== "record" ? `<p class="aw-ar${covers ? " aw-covered" : ""}" lang="ar" ${way?.coversText ? 'data-aw="uncover" tabindex="0"' : ""}>${escapeHtml(ay.uthmaniText ?? "")}</p>${covers ? `<p class="aw-tr">${escapeHtml(t("Tap to uncover"))}</p>` : (trText ? `<p class="aw-tr">${escapeHtml(trText)}</p>` : "")}` : "";
       let body = "", nav = "";
       if (screen.kind === "question") body = `<div class="aw-lbl">${escapeHtml(t("The question"))}</div><p class="aw-q">${escapeHtml(walkText(walk.question))}</p>`;
-      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>`;
+      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>${way.opensWordCard && ay?.words?.length ? `<button type="button" class="aw-primary" data-aw="wordcard">${escapeHtml(t("Open the Word Card"))}</button>` : ""}`;
       else if (screen.kind === "check") body = `<div class="aw-lbl">${escapeHtml(t("The check"))}</div><p class="aw-q">${escapeHtml(walkText(walk.check))}</p>`;
       else {
         const labels = statusLabelsById();
@@ -13360,7 +13390,7 @@
       else if (screen.kind === "check") nav = `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button><button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Yes"))}</button></div><div class="aw-nav"><button type="button" class="aw-link" data-aw="notyet">${escapeHtml(t("Not yet"))}</button><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
       else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
       approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">
-        <div class="aw-head"><h4>${escapeHtml(tr ? exploreApproachName(tr) : "")}</h4><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>
+        ${headHtml}
         <span class="aw-unit">${escapeHtml(unitChipText(info))}</span>
         <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
         ${text}${body}<p class="aw-result" role="alert" data-aw-result>${escapeHtml(resultText)}</p>${nav}</div></div>`;
@@ -13389,14 +13419,41 @@
       if (!act) return;
       const walk = walkFor(w.approachId);
       if (act === "next" || act === "prev" || act === "skip" || act === "notyet") { w.at = walkMove(walk, w.at, act === "notyet" ? "notYet" : act); w.covered = true; paintApproachWalk(); return; }
+      if (act === "pickayah") {
+        const n = Number(approachWalkHost.querySelector("[data-aw-ayah]")?.value);
+        if (!n) return;
+        unitTypeSelect.value = "ayah"; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        setAyahNum(n); renderStudyScreen(); renderWheel();
+        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk(); return;
+      }
+      if (act === "wordcard") {
+        // Step 2 of Word by Word opens the real Word Card on this āyah's first word, with a way back to the walk (the way-back law).
+        const first = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words?.[0];
+        if (!first) return;
+        w.hidden = true; approachWalkHost.innerHTML = "";
+        openWordCardForOccurrenceId(`quran-word-occurrence:v1:${currentSurahNum}:${currentAyahNum}:${first.position}`, null);
+        setAppReturn(t("Back to the walk"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); if (approachWalk === w) { w.hidden = false; paintApproachWalk(); } });
+        return;
+      }
       if (act === "uncover") { w.covered = !w.covered; paintApproachWalk(); return; }
       if (act === "leave") { const { back } = w; closeApproachWalk(); back?.(); return; }
       if (act === "another") { const { back } = w; closeApproachWalk(); back?.(); return; }
       if (act === "reading") { closeApproachWalk(); closeAllPanels(); tabReadBtn.click(); return; }
       if (act === "nextayah") { setAyahNum(currentAyahNum + 1); w.at = 0; w.saved = null; w.covered = true; renderStudyScreen(); paintApproachWalk(); }
     });
+    approachWalkHost.addEventListener("change", (e) => {
+      const w = approachWalk;
+      if (!w) return;
+      if (e.target.matches("[data-aw-approach]")) {
+        w.approachId = e.target.value; currentTrackableId = w.approachId; trackableSelect.value = w.approachId;
+        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
+      } else if (e.target.matches("[data-aw-unit]")) {
+        unitTypeSelect.value = e.target.value; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
+      }
+    });
     document.addEventListener("keydown", (e) => {
-      if (!approachWalk) return;
+      if (!approachWalk || approachWalk.hidden) return;
       if (e.key === "Escape") { const { back } = approachWalk; closeApproachWalk(); back?.(); }
     });
     // Issue #419 -- the Read contents list's three quick buttons, same routes.
@@ -23336,7 +23393,7 @@
             hasNote: ayahHasAnyNote(unitKey), isBookmarked,
             sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
             showTextTools: true, trTools: ayahTrState(currentSurahNum, ayah.ayah), ayahCardTile: true,
-            isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
+            isWbwOn: wbwTileOn(), isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
           })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangsFor(currentSurahNum, ayah.ayah), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
         })
         .join("");
@@ -28360,6 +28417,13 @@
     window.addEventListener("resize", () => requestAnimationFrame(fitReadListWord));
     new MutationObserver(() => requestAnimationFrame(fitReadListWord)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+    /** The ⋮ Word by Word tile must show the state that really draws the screen: in Read on it is the flow's own layer
+        (readMeaningLayers.wbw), which the tile's press also flips; elsewhere it is the Study-options tick. The Owner,
+        5 Dec 2026: "WbW is selected but not displaying" -- the tile read the tick while Read on drew the layer. */
+    function wbwTileOn() {
+      return document.getElementById("readOnCheck")?.checked && !mushafToggle.checked ? !!readMeaningLayers.wbw : wbwShowToggle.checked;
+    }
+
     function toggleNoteWbw() {
       // In Read on the Word by Word tile is the flow's own layer, the same state as its Show ▾ switch (the Owner, 11 Nov 2026).
       if (document.getElementById("readOnCheck")?.checked && !mushafToggle.checked) {
@@ -28659,7 +28723,7 @@
           // runs with Mushaf on (it forces the flow renderer), so there is
           // nothing to gate here beyond saying why.
           showTextTools: true, trTools: { en: trEnToggle.checked, bn: trBnToggle.checked }, ayahCardTile: true,
-          isWbwOn: wbwShowToggle.checked, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
+          isWbwOn: wbwTileOn(), isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
         });
         attachAyahQuickMenus(readQuickMenuSlot);
         reopenStudySheet();
