@@ -8426,7 +8426,7 @@
     import { nounCodeFor } from "./js/word-card-depth.js";
     import { wordFeaturesFor, loadLemmaForms, loadVerbForms, loadNounForms, loadWordFeaturesForSurah, loadWordFormsIndex, loadWordSyntaxForSurah, loadFuruqIndex, loadMufradatForRoot, loadLemmaSenseIndex } from "./js/quran-word-features.js";
     import { searchWordForms, placeFromId } from "./js/word-card-search.js";
-    import { wordProgressAuthority, WBW_WORD_STATES, resolveWordProgress } from "./js/quran-word-progress.js";
+    import { wordProgressAuthority, WBW_WORD_STATES, resolveWordProgress, isClaimState } from "./js/quran-word-progress.js";
     import { primeAyahProgress, getSurahProgress, wordProgressFor, setWordState, decideWordApproval, clearWordProgressCache } from "./js/quran-word-progress-data.js";
     // Issue #320 -- Basic Arabic / Arabic in Depth word-occurrence progress,
     // gated separately from WbW (see study-word-levels-readiness.js).
@@ -19819,6 +19819,7 @@
         stateLearning: statusLabel("learning"),
         statePractising: statusLabel("practising"),
         stateAchieved: statusLabel("achieved"),
+        stateMastered: statusLabel("mastered"),
         awaitingReview: t("Waiting to be checked"),
         knownElsewhere: t("Known: marked Achieved at another place of this word"),
         knownElsewhereHeld: t("Saved here as {state}. It still shows Achieved because this word is known through the other mark this card names; change that mark to change it."),
@@ -20562,7 +20563,7 @@
       const others = targets.filter((id) => id !== subjectPersonId);
       const order = targets.includes(subjectPersonId) ? [...others, subjectPersonId] : others;
       wordProgressAsk = null;
-      if (opts.other === undefined && level === "wbw" && action.kind === "state" && action.state !== "achieved") {
+      if (opts.other === undefined && level === "wbw" && action.kind === "state" && action.state !== "achieved" && action.state !== "mastered") {
         wordProgressSaving = { occurrenceId, level, state: null, planning: true };
         let plan = null;
         try { plan = await planOtherMarks(action, { tenantId, subjectPersonId, actorPersonId, targets: order }); } finally { wordProgressSaving = null; }
@@ -20570,7 +20571,7 @@
         opts = { ...opts, other: false };
       }
       wordProgressSaving = { occurrenceId, level, state: action.kind === "state" ? action.state : null };
-      if (action.kind === "state") wordProgressHeldPress = action.state === "achieved" ? null : { occurrenceId, level, state: action.state };
+      if (action.kind === "state") wordProgressHeldPress = (action.state === "achieved" || action.state === "mastered") ? null : { occurrenceId, level, state: action.state };
       renderPersistentWordCard();
       try {
         const { effRoles } = currentPreview();
@@ -20716,8 +20717,8 @@
       const beforeStateForLemma = beforeKnownForLemma === null ? null
         : wordProgressFor({ tenantId, personId: subjectPersonId, level, occurrenceId: common.occurrenceId, confirmationRequired }).state;
       const mirrorsLemma = beforeKnownForLemma !== null && (action.kind === "state"
-        ? action.state === "achieved" || beforeStateForLemma === "achieved"
-        : beforeStateForLemma === "achieved");
+        ? isClaimState(action.state) || isClaimState(beforeStateForLemma)
+        : isClaimState(beforeStateForLemma));
       // I15 throughout: safeWrite() is this app's own "a failed write must
       // reach the user" wrapper, and it is what every other write on this
       // page already goes through.
@@ -22445,11 +22446,11 @@
       // The two Phase 3 controls. Nothing above this line writes: opening a
       // word, moving between words and switching tab are all reads.
       const familyGroupState = event.target.closest("[data-family-group-state]");
-      if (familyGroupState) { runFamilyGroupAction({ kind: "state", state: familyGroupState.dataset.familyGroupState }, familyGroupState.dataset.familyGroupLemma); return; }
+      if (familyGroupState) { runFamilyGroupAction({ kind: "state", state: familyGroupState.hasAttribute("data-family-group-own") ? "not_started" : familyGroupState.dataset.familyGroupState }, familyGroupState.dataset.familyGroupLemma); return; }
       const familyGroupDecide = event.target.closest("[data-family-group-decide]");
       if (familyGroupDecide) { runFamilyGroupAction({ kind: "decide", review: familyGroupDecide.dataset.familyGroupDecide }, familyGroupDecide.dataset.familyGroupLemma); return; }
       const progressState = event.target.closest("[data-word-progress-state]");
-      if (progressState) { runWordProgressAction({ kind: "state", state: progressState.dataset.wordProgressState }); return; }
+      if (progressState) { runWordProgressAction({ kind: "state", state: progressState.hasAttribute("data-word-progress-own") && progressState.dataset.wordProgressState !== "not_started" ? "not_started" : progressState.dataset.wordProgressState }); return; }
       const progressAsk = event.target.closest("[data-word-progress-ask]");
       if (progressAsk) { answerWordProgressAsk(progressAsk.dataset.wordProgressAsk === "change"); return; }
       const progressDecide = event.target.closest("[data-word-progress-decide]");

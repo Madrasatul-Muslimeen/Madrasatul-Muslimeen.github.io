@@ -71,7 +71,10 @@ export const IMPLEMENTED_ARABIC_LEVELS = Object.freeze(["wbw", "basic", "interme
  * Admitting it would create an I7 denominator question with no real case
  * behind it.
  */
-export const WBW_WORD_STATES = Object.freeze(["not_started", "learning", "practising", "achieved"]);
+export const WBW_WORD_STATES = Object.freeze(["not_started", "learning", "practising", "achieved", "mastered"]);
+
+/** Achieved and Mastered are both a CLAIM of knowing the word (Mastered is the higher rung, the Owner 4 Dec 2026): both count as known, both wait for a supervisor where confirmation is required. */
+export function isClaimState(state) { return state === "achieved" || state === "mastered"; }
 
 /** Mirrors records.js confirmState exactly, for the same reason as above. */
 export const WBW_REVIEW_STATES = Object.freeze(["pending", "confirmed", "returned"]);
@@ -80,8 +83,8 @@ export const WBW_REVIEW_STATES = Object.freeze(["pending", "confirmed", "returne
  *  document must stay small (see the size guard below), and a one-character
  *  code is not a second vocabulary because this is the only place that maps
  *  it. A reader never sees these. */
-const STATE_TO_CODE = Object.freeze({ not_started: "n", learning: "l", practising: "p", achieved: "a" });
-const CODE_TO_STATE = Object.freeze({ n: "not_started", l: "learning", p: "practising", a: "achieved" });
+const STATE_TO_CODE = Object.freeze({ not_started: "n", learning: "l", practising: "p", achieved: "a", mastered: "m" });
+const CODE_TO_STATE = Object.freeze({ n: "not_started", l: "learning", p: "practising", a: "achieved", m: "mastered" });
 const REVIEW_TO_CODE = Object.freeze({ pending: "p", confirmed: "c", returned: "r" });
 const CODE_TO_REVIEW = Object.freeze({ p: "pending", c: "confirmed", r: "returned" });
 
@@ -343,8 +346,8 @@ export function decideApproval({ currentLearner, currentSupervisor, review, byPe
   requireIsoInstant(atIso, "atIso");
   if (note != null && typeof note !== "string") throw new TypeError("note must be a string when supplied.");
   const learner = currentLearner ?? emptyWordProgressEntry();
-  if (learner.state !== "achieved") {
-    throw new RangeError("There is no claim to decide: the word has not been claimed as achieved.");
+  if (!isClaimState(learner.state)) {
+    throw new RangeError("There is no claim to decide: the word has not been claimed as achieved or mastered.");
   }
   const supervisor = currentSupervisor ?? decodeSupervisorEntry(null);
   // I4/I6: the decision being replaced is kept, not overwritten in silence.
@@ -384,11 +387,11 @@ export function decideApproval({ currentLearner, currentSupervisor, review, byPe
 export function resolveWordProgress({ learner, supervisor, confirmationRequired = false } = {}) {
   const l = learner ?? emptyWordProgressEntry();
   const s = supervisor ?? decodeSupervisorEntry(null);
-  const claimed = l.state === "achieved";
+  const claimed = isClaimState(l.state);
   // A decision applies only to the exact claim it was given for. Comparing
   // the claim instant is what keeps a frozen confirmation from silently
   // blessing a later, unreviewed claim -- without ever rewriting the decision.
-  const decisionAppliesToThisClaim = claimed && s.review !== "pending" && s.forState === "achieved" && !!s.forClaimAt && s.forClaimAt === l.at;
+  const decisionAppliesToThisClaim = claimed && s.review !== "pending" && s.forState === l.state && !!s.forClaimAt && s.forClaimAt === l.at;
   const review = !confirmationRequired ? "not_required" : claimed ? (decisionAppliesToThisClaim ? s.review : "pending") : "none";
   return Object.freeze({
     contractVersion: WORD_PROGRESS_CONTRACT,

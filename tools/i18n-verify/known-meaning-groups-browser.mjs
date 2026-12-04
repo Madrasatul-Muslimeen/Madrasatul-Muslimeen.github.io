@@ -140,7 +140,7 @@ for (const [width, height] of [[390, 844], [1280, 900]]) {
     const card = await readCard(page);
     // UPDATED IN PLACE (decision 58): no "Known through" line from a WbW claim.
     check(`${tag} the Word card on ٱلرَّحِيم has NO "Known through" line (a WbW claim does not spread)`, card.through === null, JSON.stringify(card));
-    check(`${tag} ... while its own buttons still read not started`, card.pressed === "not_started", JSON.stringify(card));
+    check(`${tag} ... while its own buttons still show no stage lit (there is no Not started button since the Owner, 4 Dec 2026)`, card.pressed === null, JSON.stringify(card));
 
     const writes = await page.evaluate(() => (window.__stubWriteData || []).map((w) => ({ col: w.col, id: w.id })));
     const forRahim = writes.filter((w) => /رَّحِيم/.test(w.id ?? "") || /_1_3(_|$)/.test(w.id ?? "") || /_1_1_4$/.test(w.id ?? ""));

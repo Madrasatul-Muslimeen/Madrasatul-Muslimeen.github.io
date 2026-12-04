@@ -222,6 +222,7 @@ export const WORD_CARD_DEFAULT_LABELS = Object.freeze({
   ringUnknown: "Share of the words of the Qur'an known: not loaded yet",
   ringCaption: "of the Qur'an",
   stateNotStarted: "Not started",
+  stateMastered: "Mastered",
   stateLearning: "Learning",
   statePractising: "Practising",
   stateAchieved: "Achieved",
@@ -594,7 +595,7 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
   if (progress.loaded === false) {
     return `<div class="word-card-progress" data-word-progress><p class="word-progress-state">${escapeHtml(progress.loading ? text.progressLoading : text.progressUnknown)}</p></div>`;
   }
-  const stateLabel = { not_started: text.stateNotStarted, learning: text.stateLearning, practising: text.statePractising, achieved: text.stateAchieved };
+  const stateLabel = { not_started: text.stateNotStarted, learning: text.stateLearning, practising: text.statePractising, achieved: text.stateAchieved, mastered: text.stateMastered ?? "Mastered" };
   const reviewLine = progress.awaitingReview
     ? text.awaitingReview
     : progress.review === "confirmed"
@@ -609,8 +610,9 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
   // place not marked by itself, whose word is known through another place,
   // shows Achieved -- the same answer the totals and the coloured marks give.
   const shownState = progress.knownElsewhere ? "achieved" : progress.state;
-  const stateButton = (state) => `<button type="button" data-word-progress-state="${state}" aria-pressed="${shownState === state}" style="${stageColourStyle(state)}"${authority?.mayClaim && !progress.saving ? "" : " disabled"}>${escapeHtml(stateLabel[state])}</button>`;
-  const decisions = authority?.mayDecide && progress.state === "achieved"
+  // The Owner, 4 Dec 2026: no "Not started" button. Tapping the stage that is lit (this place's OWN mark) clears it (writes the existing n code; nothing is deleted).
+  const stateButton = (state) => `<button type="button" data-word-progress-state="${state}" aria-pressed="${shownState === state}"${progress.state === state && !progress.knownElsewhere ? " data-word-progress-own" : ""} style="${stageColourStyle(state)}"${authority?.mayClaim && !progress.saving ? "" : " disabled"}>${escapeHtml(stateLabel[state])}</button>`;
+  const decisions = authority?.mayDecide && (progress.state === "achieved" || progress.state === "mastered")
     ? `<div class="word-progress-decide">
         <button type="button" data-word-progress-decide="confirmed"${locked}>${escapeHtml(text.confirm)}</button>
         <button type="button" data-word-progress-decide="returned"${locked}>${escapeHtml(text.sendBack)}</button>
@@ -637,7 +639,7 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
     <h3 class="word-progress-heading word-progress-heading-phone">${escapeHtml(text.progressHeading)}</h3>
     <h3 class="word-progress-heading word-progress-heading-pc">${escapeHtml(text.recordHeading)}</h3>
     ${wbw.where ? `<p class="word-progress-where">${escapeHtml(wbw.where)}</p>` : ""}
-    ${wbw.notApplicable ? notApplicableHtml(progress, authority, text) : `<div class="word-progress-states" role="group" aria-label="${escapeHtml(text.progressHeading)}">${stateButton("not_started")}${stateButton("learning")}${stateButton("practising")}${stateButton("achieved")}</div>`}
+    ${wbw.notApplicable ? notApplicableHtml(progress, authority, text) : `<div class="word-progress-states" role="group" aria-label="${escapeHtml(text.progressHeading)}">${stateButton("learning")}${stateButton("practising")}${stateButton("achieved")}${stateButton("mastered")}</div>`}
     ${progress.ask ? `<div class="word-progress-ask" data-word-progress-question role="group" aria-label="${escapeHtml(progress.ask.message)}"><p class="word-progress-state">${escapeHtml(progress.ask.message)}</p>${progress.ask.lines.length ? `<ul>${progress.ask.lines.map((l) => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}<div class="word-progress-ask-buttons"><button type="button" data-word-progress-ask="change">${escapeHtml(progress.ask.change)}</button><button type="button" data-word-progress-ask="cancel">${escapeHtml(progress.ask.cancel)}</button></div></div>` : ""}
     ${progress.saving ? `<p class="word-progress-state" data-word-progress-saving role="status">${escapeHtml(text.saving ?? "Saving…")}</p>` : ""}
     ${reviewLine ? `<p class="word-progress-state" data-word-progress-review>${escapeHtml(reviewLine)}</p>` : ""}
@@ -996,14 +998,14 @@ function familyGroupMarkHtml(fg, lemma, count, text, formatNumber) {
   if (!fg || !lemma) return "";
   const view = fg.viewOf(lemma);
   const may = !!fg.authority?.mayClaim && view.loaded !== false && !fg.saving;
-  const label = { not_started: text.stateNotStarted, learning: text.stateLearning, practising: text.statePractising, achieved: text.stateAchieved };
+  const label = { not_started: text.stateNotStarted, learning: text.stateLearning, practising: text.statePractising, achieved: text.stateAchieved, mastered: text.stateMastered ?? "Mastered" };
   const lem = escapeHtml(lemma);
-  const button = (state) => `<button type="button" data-family-group-state="${state}" data-family-group-lemma="${lem}" aria-pressed="${view.state === state}" style="${stageColourStyle(state)}"${may ? "" : " disabled"}>${escapeHtml(label[state])}</button>`;
+  const button = (state) => `<button type="button" data-family-group-state="${state}" data-family-group-lemma="${lem}" aria-pressed="${view.state === state}"${view.state === state ? " data-family-group-own" : ""} style="${stageColourStyle(state)}"${may ? "" : " disabled"}>${escapeHtml(label[state])}</button>`;
   const decide = fg.authority?.mayDecide && view.awaitingReview && !fg.saving
     ? `<div class="word-card-group-decide"><button type="button" data-family-group-decide="confirmed" data-family-group-lemma="${lem}">${escapeHtml(text.confirm)}</button><button type="button" data-family-group-decide="returned" data-family-group-lemma="${lem}">${escapeHtml(text.sendBack)}</button></div>`
     : "";
   return `<div class="word-card-group-mark" data-family-group-mark role="group" aria-label="${escapeHtml(text.familyGroupMarkLabel)}">` +
-    `<div class="word-card-group-states">${button("not_started")}${button("learning")}${button("practising")}${button("achieved")}</div>` +
+    `<div class="word-card-group-states">${button("learning")}${button("practising")}${button("achieved")}${button("mastered")}</div>` +
     `<p class="word-card-group-reach" data-family-group-reach>${escapeHtml(String(text.familyGroupReach).replace("{n}", formatNumber(count)))}</p>${decide}</div>`;
 }
 

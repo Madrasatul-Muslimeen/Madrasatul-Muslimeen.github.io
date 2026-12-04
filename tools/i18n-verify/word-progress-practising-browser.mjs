@@ -18,12 +18,12 @@ const SHOTS = process.argv.includes("--shots");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 const LABELS = {
-  en: ["Not started", "Learning", "Practising", "Achieved"],
-  bn: ["শুরু হয়নি", "শিখছি", "অনুশীলন করছি", "অর্জিত হয়েছে"],
+  en: ["Learning", "Practising", "Achieved", "Mastered"],
+  bn: ["শিখছি", "অনুশীলন করছি", "অর্জিত হয়েছে", "পূর্ণ দক্ষতা"],
 };
-const ORDER = ["not_started", "learning", "practising", "achieved"];
+const ORDER = ["learning", "practising", "achieved", "mastered"];
 // Hand-written from STATUS_COLORS, as the browser prints them.
-const BG = { not_started: "rgb(51, 63, 92)", learning: "rgb(138, 106, 53)", practising: "rgb(201, 162, 75)", achieved: "rgb(91, 132, 196)" };
+const BG = { not_started: "rgb(51, 63, 92)", learning: "rgb(138, 106, 53)", practising: "rgb(201, 162, 75)", achieved: "rgb(91, 132, 196)", mastered: "rgb(63, 174, 116)" };
 const BN_DIGITS = /[০-৯]/g;
 const western = (s) => String(s).replace(BN_DIGITS, (d) => String(d.charCodeAt(0) - 0x09E6));
 
@@ -73,7 +73,7 @@ const readRow = (page) => page.evaluate(() => {
   };
 });
 const lastWrite = (page, level) => page.evaluate((l) => (window.__stubWriteData || []).filter((w) => w.col === "quranWordProgress" && (w.id || "").includes(`__${l}__`)).at(-1), level);
-const press = async (page, state) => { await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); await page.waitForTimeout(450); };
+const press = async (page, state) => { if (state === "not_started") { const own = await page.$("#quranWordCardMount [data-word-progress-own]"); if (own) await own.click(); } else await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); /* no Not started button since the Owner, 4 Dec 2026: clearing = tapping the lit stage */ await page.waitForTimeout(450); };
 const neat = (tops) => { const u = [...new Set(tops)]; return tops.length === 4 && (u.length === 1 || (u.length === 2 && tops.filter((t) => t === u[0]).length === 2)); };
 
 for (const lang of ["en", "bn"].filter((l) => !only("lang") || only("lang") === l)) {
@@ -107,7 +107,7 @@ for (const lang of ["en", "bn"].filter((l) => !only("lang") || only("lang") === 
         if (SHOTS && look === "night") await page.screenshot({ path: `/tmp/practising-${lang}-${width}-${level}.png` });
 
         // Colours: press each stage, expect its own background; text >= 4.5:1.
-        for (const state of ["learning", "practising", "achieved"]) {
+        for (const state of ["learning", "practising", "achieved", "mastered"]) {
           await press(page, state);
           row = await readRow(page);
           const b = row.buttons.find((x) => x.state === state);
@@ -121,11 +121,16 @@ for (const lang of ["en", "bn"].filter((l) => !only("lang") || only("lang") === 
             check(`${T} Practising wrote state p on the same document and fields as Learning`, idOk && ent?.s === "p" && ent?.by === "p1", JSON.stringify(w));
             check(`${T} Practising shows no review / approval line`, !row.review);
           }
+          if (state === "mastered") {
+            const w = await lastWrite(page, level);
+            const ent = w?.data?.["entries.6"] ?? w?.data?.entries?.["6"];
+            check(`${T} Mastered wrote state m on the same document and fields (the Owner, 4 Dec 2026)`, ent?.s === "m" && ent?.by === "p1", JSON.stringify(w));
+          }
         }
-        await press(page, "not_started");
+        await press(page, "not_started"); // = tap the lit stage (the Owner, 4 Dec 2026: no Not started button)
         row = await readRow(page);
-        const ns = row.buttons.find((x) => x.state === "not_started");
-        check(`${T} pressing Not started: its dark colour, text >= 4.5:1`, ns.pressed && ns.bg === BG.not_started && ratio(rgbOf(ns.fg), rgbOf(ns.bg)) >= 4.5, JSON.stringify(ns));
+        { const w = await lastWrite(page, level); const ent = w?.data?.["entries.6"] ?? w?.data?.entries?.["6"]; check(`${T} tapping the lit Mastered writes n (cleared, nothing deleted)`, ent?.s === "n", JSON.stringify(w)); }
+        check(`${T} tapping the lit stage clears it: nothing is lit and no Not started button is offered`, row.buttons.every((x) => !x.pressed) && !row.buttons.some((x) => x.state === "not_started"), JSON.stringify(row.buttons.map((x) => [x.state, x.pressed])));
         const un = row.buttons.find((x) => x.state === "learning");
         check(`${T} an unpressed button keeps the plain look (not a stage colour)`, !un.pressed && un.bg !== BG.learning, un.bg);
       }

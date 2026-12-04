@@ -111,14 +111,14 @@ const card = (page) => page.evaluate(() => {
 // J23 choice B (14 Oct 2026): a lowering press on a place known through another mark now asks first; this suite is
 // about the held line, which is what Cancel leaves, so it answers Cancel (the Change it path is
 // word-card-change-other-mark-browser).
-const press = async (page, st) => { await page.click(`#quranWordCardMount [data-word-progress-state="${st}"]`); await page.waitForTimeout(500); const cancel = await page.$('#quranWordCardMount [data-word-progress-ask="cancel"]'); if (cancel) await cancel.click(); await page.waitForFunction(() => !document.querySelector("#quranWordCardMount [data-word-progress-saving]"), null, { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(600); };
+const press = async (page, st) => { if (st === "not_started") { const own = await page.$("#quranWordCardMount [data-word-progress-own]"); if (own) await own.click(); } else await page.click(`#quranWordCardMount [data-word-progress-state="${st}"]`); /* no Not started button since the Owner, 4 Dec 2026: clearing = tapping the lit stage */ await page.waitForTimeout(500); const cancel = await page.$('#quranWordCardMount [data-word-progress-ask="cancel"]'); if (cancel) await cancel.click(); await page.waitForFunction(() => !document.querySelector("#quranWordCardMount [data-word-progress-saving]"), null, { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(600); };
 const fitsCard = (page) => page.evaluate(() => [...document.querySelectorAll("#quranWordCardMount .word-card-part-meaning, #quranWordCardMount [data-word-progress-held]")].every((e) => { const r = e.getBoundingClientRect(); return r.right <= innerWidth + 0.5 && r.left >= -0.5; }));
 
 const WBW = {
   en: { "14:29:2": "(in) it they will burn", "14:26:3": "evil", "14:28:12": "(of) destruction" },
   bn: { "14:29:2": "তাতে তারা প্রবেশ করবে", "14:26:3": "নোংরা (অসার)", "14:28:12": "ধ্বংসের" },
 };
-const STATE = { en: { learning: "Learning", not_started: "Not started" }, bn: { learning: "শিখছি", not_started: "শুরু হয়নি" } };
+const STATE = { en: { learning: "Learning", practising: "Practising" }, bn: { learning: "শিখছি", practising: "অনুশীলন করছি" } };
 
 for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
   const T = `[${lang} ${width}]`;
@@ -158,9 +158,9 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     await press(page, "learning");
     c = await card(page);
     check(`${T} pressing Learning there says what was saved and why it still shows Achieved`, c?.held === "learning" && c.heldText.includes(STATE[lang].learning), JSON.stringify(c));
-    await press(page, "not_started");
+    await press(page, "practising");
     c = await card(page);
-    check(`${T} ...and pressing Not started says so too`, c?.held === "not_started" && c.heldText.includes(STATE[lang].not_started), JSON.stringify(c));
+    check(`${T} ...and pressing Practising says so too (there is no Not started button since the Owner, 4 Dec 2026)`, c?.held === "practising" && c.heldText.includes(STATE[lang].practising), JSON.stringify(c));
     check(`${T} ...the line sits inside the screen`, await fitsCard(page));
     await openWord(page, 14, 3, 3);
     c = await card(page);

@@ -27,9 +27,9 @@ const bnDigits = (s) => String(s).replace(/\d/g, (d) => BN_DIGITS[d]);
 // and 6.46 over 77,429). WbW is still over 77,429.
 const RING = { wbw: "28.16", basic: "13.49", depth: "0.00" }; // depth: 19 Oct 2026, a root-count level (was 6.75 of words)
 const CIRC = 2 * Math.PI * 50;
-const LABELS = { en: ["Not started", "Learning", "Practising", "Achieved"], bn: ["শুরু হয়নি", "শিখছি", "অনুশীলন করছি", "অর্জিত হয়েছে"] };
+const LABELS = { en: ["Learning", "Practising", "Achieved", "Mastered"], bn: ["শিখছি", "অনুশীলন করছি", "অর্জিত হয়েছে", "পূর্ণ দক্ষতা"] };
 const HEADINGS = { en: ["Record your Progress", "Know Your Status"], bn: ["আপনার অগ্রগতি লিখুন", "আপনার অবস্থা জানুন"] };
-const BG = { learning: "rgb(138, 106, 53)", practising: "rgb(201, 162, 75)", achieved: "rgb(91, 132, 196)" };
+const BG = { learning: "rgb(138, 106, 53)", practising: "rgb(201, 162, 75)", achieved: "rgb(91, 132, 196)", mastered: "rgb(63, 174, 116)" };
 
 const SEED = `
 DATA.quranWordProgress = [
@@ -92,7 +92,7 @@ const measure = (page) => page.evaluate(() => {
     contentScroll: (() => { const c = root.querySelector(".word-card-content") || root; return c.scrollWidth - c.clientWidth; })(),
   };
 });
-const press = async (page, state) => { await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); await page.waitForTimeout(450); };
+const press = async (page, state) => { if (state === "not_started") { const own = await page.$("#quranWordCardMount [data-word-progress-own]"); if (own) await own.click(); } else await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); /* no Not started button since the Owner, 4 Dec 2026: clearing = tapping the lit stage */ await page.waitForTimeout(450); };
 const tab = async (page, level) => { await page.click(`#quranWordCardMount [data-word-card-level="${level}"]`); await page.waitForTimeout(500); };
 const dumped = {};
 
@@ -128,8 +128,8 @@ for (const lang of ["en", "bn"].filter((l) => !arg("lang") || arg("lang") === l)
       check(`${T} the small line names level · āyah · word`, m.where === `${levelWord} · 1:7 · ${lang === "bn" ? `শব্দ ${bnDigits(6)}` : "word 6"}`, String(m.where));
       check(`${T} four stage buttons in the box: none cut, each >= 40px high, each inside the box`, m.buttons.length === 4 && JSON.stringify(m.buttons.map((b) => b.text)) === JSON.stringify(LABELS[lang]) && m.buttons.every((b) => !b.cut && b.h >= 40 && b.l >= m.rec.l - 0.5 && b.r <= m.rec.r + 0.5), JSON.stringify(m.buttons.map((b) => [b.text, b.w, b.h, b.cut])));
       // WbW's seeded word is Learning; Basic and Depth have no record, so Not started is pressed (its own dark colour).
-      const pressedWant = level === "wbw" ? ["learning", BG.learning] : ["not_started", "rgb(51, 63, 92)"];
-      check(`${T} the pressed button (${pressedWant[0]}) keeps its stage colour`, m.buttons.find((b) => b.pressed)?.state === pressedWant[0] && m.buttons.find((b) => b.pressed)?.bg === pressedWant[1], JSON.stringify(m.buttons.find((b) => b.pressed)));
+      const pressedWant = level === "wbw" ? ["learning", BG.learning] : [null, null]; // no Not started button any more (the Owner, 4 Dec 2026): an unmarked word has nothing lit
+      check(`${T} the pressed button (${pressedWant[0]}) keeps its stage colour`, (m.buttons.find((b) => b.pressed)?.state ?? null) === pressedWant[0] && (m.buttons.find((b) => b.pressed)?.bg ?? null) === pressedWant[1], JSON.stringify(m.buttons.find((b) => b.pressed)));
       // The coverage line ("N of M words known in this āyah") is WbW's alone, as on main.
       const inStatus = (r) => !!r && r.w > 0 && r.l >= m.status.l - 0.5 && r.r <= m.status.r + 0.5;
       check(`${T} Know Your Status holds the ring${level === "wbw" ? ", the coverage line" : ""} and the "You know" box`, m.ringVisible && inStatus(m.ringRect) && inStatus(m.known) && (level === "wbw" ? inStatus(m.coverage) : !m.coverage), JSON.stringify({ ring: m.ringRect, cov: m.coverage, known: m.known, st: m.status }));

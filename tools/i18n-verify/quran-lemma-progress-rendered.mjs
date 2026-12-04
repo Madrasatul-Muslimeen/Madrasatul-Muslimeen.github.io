@@ -290,7 +290,7 @@ console.log(`\n=== gate FORCED OPEN: pressing Achieved mirrors onto the lemma, a
   await openWordAt(page, 3);
   const before = await readLemmaCard(page);
   check("[forced-open] before any claim: no second row, only the Word progress buttons", before?.secondRowPresent === false, JSON.stringify(before));
-  check("[forced-open] before any claim: word 3 itself reads not_started", before?.occurrenceStatePressed === "not_started", JSON.stringify(before));
+  check("[forced-open] before any claim: word 3 itself reads not_started", before?.occurrenceStatePressed == null, JSON.stringify(before));
   const coverageBefore = readCoverageNumbers(before?.coverage);
   check("[forced-open] before any claim: 0 of 4 known in this ayah", coverageBefore[0] === 0 && coverageBefore[1] === 4, JSON.stringify(coverageBefore));
 
