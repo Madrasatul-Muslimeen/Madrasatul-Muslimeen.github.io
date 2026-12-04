@@ -37,10 +37,12 @@ export const WALKS = Object.freeze({
     check: L("Could you explain it in your own words?", "নিজের ভাষায় ব্যাখ্যা করতে পেরেছেন?"),
   }),
   approach_04: Object.freeze({
+    // The Owner, 5 Dec 2026: on a Range, Surah, Ruku' ... the walk first asks WHICH āyah, then goes word by word on that one.
+    perAyah: true,
     question: L("Do I know what each word of this āyah means?", "আমি কি এই আয়াতের প্রতিটি শব্দের অর্থ জানি?"),
     steps: Object.freeze([
       step("Open word by word.", "শব্দে শব্দে অর্থ খুলুন।", "Word by word", "শব্দে শব্দে"),
-      step("Learn each word's meaning.", "প্রতিটি শব্দের অর্থ শিখুন।", "Word Card", "ওয়ার্ড কার্ড"),
+      step("Learn each word's meaning.", "প্রতিটি শব্দের অর্থ শিখুন।", "Word Card", "ওয়ার্ড কার্ড", { opensWordCard: true }),
       step("Hide the panel and try again.", "প্যানেল লুকিয়ে আবার চেষ্টা করুন।", "Panel hidden", "প্যানেল ঢাকা"),
     ]),
     check: L("Could you give the meanings without the panel?", "প্যানেল ছাড়া শব্দগুলোর অর্থ বলতে পেরেছেন?"),
@@ -94,4 +96,9 @@ export function walkMove(walk, at, action) {
   if (action === "skip") return last;
   if (action === "notYet") return 0;
   return here;
+}
+
+/** True when this walk studies ONE āyah at a time, so on a bigger unit it must first ask which āyah (the Owner, 5 Dec 2026, WbW). */
+export function walkNeedsAyahChoice(walk, unitType) {
+  return !!walk && walk.perAyah === true && unitType !== "ayah";
 }
