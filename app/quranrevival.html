@@ -3575,12 +3575,16 @@
      (past, present, command); the nouns are tiles two across; the tile this very word is has a green ring. */
   .word-card-forms-head { flex-wrap: wrap; } .word-card-forms-head .word-card-dpop-close { margin-left: auto; } /* when the row wraps on a narrow phone the ✕ stays at the right, not at the left of its own line (3 Dec 2026) */
   .word-card-forms-back { flex: 0 0 auto; min-height: 40px; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid #c9a24a; background: #fff7e6; color: #6b4e12; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+  .qcr-pop-grouprow { display: flex; align-items: center; gap: 0.3rem; }
+  .qcr-pop-grouprow .note-collection-row { flex: 1 1 auto; min-width: 0; }
+  .qcr-pop-tool, .qcr-pop-add { flex: 0 0 auto; min-width: 40px; min-height: 40px; border: 1px solid #c9a24a; border-radius: 0.5rem; background: #fff7e6; color: #6b4e12; font: inherit; font-weight: 700; cursor: pointer; }
+  .qcr-pop-add { width: 100%; margin-top: 0.4rem; }
   .word-card-forms-pop h4 { margin: 0.75rem 0 0.35rem; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6a1f; }
   .word-card-fv-list, .word-card-fn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
   .word-card-fn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
   .word-card-fv-head { margin: 0 0 0.3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; }
   .word-card-fv-form { font-weight: 800; font-size: 0.8rem; color: #8a6a1f; }
-  .word-card-fv-ar, .word-card-fc b { font-family: var(--quran-font); font-size: 2.9rem; font-weight: 400; line-height: 1.55; color: #1d6b4a; }
+  .word-card-fv-ar, .word-card-fc b { font-family: var(--quran-font); font-size: 2.03rem; /* the Owner, 5 Dec 2026: "Too big. Reduce the size of Arabic text by 30%" (was 2.9rem) */ font-weight: 400; line-height: 1.55; color: #1d6b4a; }
   .word-card-fv-m, .word-card-fn-m { font-size: 0.85rem; color: #2f3d38; overflow-wrap: anywhere; }
   .word-card-fc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
   .word-card-fc { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid #d6ddd9; border-radius: 0.55rem; background: #f7faf8; }
@@ -3595,7 +3599,7 @@
   .word-card-pat-list { list-style: none; margin: 0.3rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
   .word-card-pat { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 0.5rem; align-items: baseline; padding: 0.35rem 0.5rem; border-radius: 8px; min-width: 0; }
   .word-card-pat-no { grid-row: span 2; font-weight: 700; }
-  .word-card-pat-ar { font-size: 1.32rem; overflow-wrap: anywhere; } /* the Owner, 4 Dec 2026: "Make the Arabic text 20% bigger" (was 1.1rem) */ 
+  .word-card-pat-ar { font-size: 0.92rem; overflow-wrap: anywhere; } /* the Owner, 5 Dec 2026: "Reduce the size of Arabic text by 30%" (was 1.32rem after the 4 Dec +20%) */ 
   .word-card-pat-s { font-size: 0.78rem; }
   .word-card-pat-has { background: #e4f3ea; border: 1px solid #7ab48f; color: #17382a; }
   .word-card-pat-not { background: #f1f2f1; border: 1px dashed #b9c0bd; color: #5f6b66; }
@@ -6041,7 +6045,7 @@
   .qm-sheet .qm-subs { display: block; }
   .qm-sheet .qm-subs .qm-sub { padding: 0.4rem 0.4rem 0.2rem; margin-top: 0.45rem; border-top: 1px solid #eee; }
   .qm-sheet .qm-subs .qm-sub label { min-height: 36px; }
-  .qm-sheet .text-size-wrap { display: contents; }
+  .quick-menu.qm-sheet .text-size-wrap { display: contents; } /* the Owner, 5 Dec 2026 ("Clicking on Text size makes this mess"): the plain `.quick-menu .text-size-wrap { display: block }` further down won on source order, so the sliders sat INSIDE one tile column (74px wide, 192px tall) and stretched the whole row; with contents the popover is a grid child that spans the row, as the rule below always meant */
   .quick-menu.qm-sheet .text-size-wrap > .qm-tile[data-text-size-toggle] { width: 100%; box-sizing: border-box; min-height: 4rem; text-align: center; background: #f6f1e2; border: 1px solid #e3d6b0; padding: 0.5rem 0.1rem 0.4rem; font-size: 0.66rem; color: #1F3A6E; }
   .quick-menu.qm-sheet .text-size-popover { grid-column: 1 / -1; position: static; width: auto; box-shadow: none; border: 1px solid #e3d6b0; border-radius: 0.7rem; padding: 0.4rem 0.6rem; }
   @media (max-width: 359.98px) { .qm-sheet .qm-label { font-size: 0.6rem; } }
@@ -18811,19 +18815,26 @@
         rather than checkboxes) since picking a Group is one choice, not a
         multi-tag edit -- "— none —" is a real, selectable row here, not a
         placeholder option. */
-    function renderGroupPopoverHtml() {
+    function renderGroupPopoverHtml(manage = false) {
       const collections = activeCollections(qcrCollections ?? []);
       const rows = [{ id: "", title: null }, ...collections];
-      return rows
+      // The Owner, 5 Dec 2026 ("Enable the QCR list editable, addable, deletable here"): in the QCR pop-up the admin can rename a group, add one, and remove one.
+      // Remove ARCHIVES (I4/D6: nothing is deleted); the QCR screen's "Show archived" brings it back.
+      const canEdit = manage && qcrCanManage();
+      const list = rows
         .map((c) => {
           const checked = c.id === (noteOriginCollectionId ?? "");
           const label = c.title ? langText(c.title, getAppLang()) : t("— none —");
-          return `<label class="note-collection-row">
+          const tools = canEdit && c.id
+            ? `<button type="button" class="qcr-pop-tool" data-qcr-pop-rename="${escapeHtml(c.id)}" aria-label="${escapeHtml(t("Rename {name}", { name: label }))}" title="${escapeHtml(t("Rename"))}">✎</button><button type="button" class="qcr-pop-tool" data-qcr-pop-archive="${escapeHtml(c.id)}" aria-label="${escapeHtml(t("Remove {name} (kept in the archive)", { name: label }))}" title="${escapeHtml(t("Remove (kept in the archive)"))}">🗑</button>`
+            : "";
+          return `<div class="qcr-pop-grouprow"><label class="note-collection-row">
             <input type="radio" name="note-qcr-group-radio" value="${escapeHtml(c.id)}" data-note-qcr-group-radio ${checked ? "checked" : ""}>
             <span>${escapeHtml(label)}</span>
-          </label>`;
+          </label>${tools}</div>`;
         })
         .join("");
+      return list + (canEdit ? `<button type="button" class="qcr-pop-add" data-qcr-pop-add>＋ ${escapeHtml(t("New group"))}</button>` : "");
     }
 
     /** TOPIC bar round -- the 🗂 button's own drawer, rebuilt from a flat
@@ -18868,7 +18879,7 @@
         function branches to whichever field set the picked Topic needs --
         QCR's own Group/Attach/Yr Level, unchanged, or Asma ul Husna's own
         Group/Names/References (renderAsmaXNoteFieldsHtml, below). */
-    function renderQcrDrawerHtml(unitKey, openDdKey = null) {
+    function renderQcrDrawerHtml(unitKey, openDdKey = null, { manage = false } = {}) {
       const topicRow = `
         <div class="note-qcr-topic-row">
           <div class="note-qcr-field"><span class="note-qcr-field-label">${escapeHtml(t("Topic"))}</span>
@@ -18905,7 +18916,7 @@
           <div class="note-qcr-field"><span class="note-qcr-field-label">${escapeHtml(t("Level"))}</span>
             <button type="button" class="note-qcr-select note-qcr-dd-btn${yrOn ? " active" : ""}" data-note-qcr-dd-toggle="yrlevel" title="${escapeHtml(yrLevelTitle)}" ${selectedGroup ? "" : "disabled"}><span class="note-qcr-dd-summary">${escapeHtml(String(yrLevelSummary))}</span> <span class="car">▾</span></button>
           </div>
-          <div class="note-qcr-dd-pop${groupOn ? " on" : ""}" data-note-qcr-dd-pop="group">${renderGroupPopoverHtml()}</div>
+          <div class="note-qcr-dd-pop${groupOn ? " on" : ""}" data-note-qcr-dd-pop="group">${renderGroupPopoverHtml(manage)}</div>
           <div class="note-qcr-dd-pop${attachOn ? " on" : ""}" data-note-qcr-dd-pop="attach">${renderQcrMembershipPopoverHtml(unitKey)}</div>
           <div class="note-qcr-dd-pop${yrOn ? " on" : ""}" data-note-qcr-dd-pop="yrlevel">${selectedGroup ? renderYrLevelPopoverHtml(selectedGroup) : ""}</div>
         </div>`;
@@ -22657,6 +22668,12 @@
       else { s.top = "auto"; s.bottom = `${Math.round(window.innerHeight - btn.top + 4)}px`; s.maxHeight = `${Math.round(above)}px`; }
     }
     readTextSizeSlot?.addEventListener("click", () => requestAnimationFrame(fitReadTextSize));
+    // The Owner, 5 Dec 2026: the ⋮ sheet scrolls inside itself, and the sliders open at the end of the tile grid, so after A± opens them they are brought
+    // into view (a sheet that opened them below its own visible part left "the adjustable slide not reachable").
+    document.addEventListener("click", (e) => {
+      const tog = e.target.closest?.(".quick-menu.qm-sheet [data-text-size-toggle]");
+      if (tog) setTimeout(() => tog.closest(".quick-menu")?.querySelector(".text-size-popover.open")?.scrollIntoView?.({ block: "nearest" }), 150);
+    });
     window.addEventListener("resize", () => requestAnimationFrame(fitReadTextSize));
     // The panel and the sliders are fixed while the page under them scrolls (read-tall), so they follow ⋯ and A±.
     window.addEventListener("scroll", () => { placeReadTools(); fitReadTextSize(); }, { passive: true });
@@ -28093,8 +28110,39 @@
         : (body.querySelector("[data-note-qcr-dd-pop].on")?.dataset.noteQcrDdPop ?? body.querySelector("[data-asmax-dd-pop].on")?.dataset.asmaxDdPop ?? null);
       const keepScroll = pop.querySelector(".qcr-pop-box")?.scrollTop ?? 0;
       body.removeAttribute("data-qcr-pop-first");
-      body.innerHTML = renderQcrDrawerHtml(unitKey, openKey);
+      body.innerHTML = renderQcrDrawerHtml(unitKey, openKey, { manage: true });
       const rerender = renderQcrPopupNow;
+      // The Owner, 5 Dec 2026: add / rename / remove (archive) a group right here. Each saves through qcrPersist() and undoes itself when the save fails (I15).
+      if (!body.dataset.qcrPopManage) body.addEventListener("click", async (e) => { // wired ONCE: this body element lives across every re-render
+        const add = e.target.closest("[data-qcr-pop-add]"), ren = e.target.closest("[data-qcr-pop-rename]"), arc = e.target.closest("[data-qcr-pop-archive]");
+        if (!(add || ren || arc) || !qcrCanManage()) return;
+        e.stopPropagation();
+        const prev = qcrCollections;
+        if (add) {
+          const typed = prompt(t("New collection name:"));
+          if (!typed || !typed.trim()) return;
+          qcrCollections = addCollection(qcrCollections, { title: { [getAppLang()]: typed.trim() }, badge: "", status: "active" });
+          noteOriginCollectionId = qcrCollections[qcrCollections.length - 1].id; // the new group is the one selected
+        } else {
+          const id = (ren || arc).dataset.qcrPopRename || (ren || arc).dataset.qcrPopArchive;
+          const col = (qcrCollections ?? []).find((c) => c.id === id);
+          if (!col) return;
+          const name = langText(col.title, getAppLang());
+          if (ren) {
+            const typed = prompt(t("Rename collection:"), name);
+            if (!typed || !typed.trim() || typed.trim() === name) return;
+            qcrCollections = renameCollection(qcrCollections, id, setLangText(col.title, getAppLang(), typed.trim()));
+          } else {
+            if (!confirm(t('Archive "{name}"?', { name }))) return;
+            qcrCollections = setCollectionStatus(qcrCollections, id, "archived");
+            if (noteOriginCollectionId === id) noteOriginCollectionId = null;
+            if (qcrCurrentId === id) qcrCurrentId = qcrDefaultCollectionId();
+          }
+        }
+        if (!(await qcrPersist())) qcrCollections = prev;
+        rerender();
+      });
+      body.dataset.qcrPopManage = "1";
       attachQcrDrawerHandlers(body, {
         onToggleCollectionMembership: async (collectionId, checked) => {
           const prev = qcrCollections;
