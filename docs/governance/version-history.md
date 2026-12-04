@@ -1211,3 +1211,4 @@ total). Allocated by the MMSA Architect.
 15.63: Two red checks fixed. Allocated by the MMSA Architect.
 15.64: Attach list editable. Allocated by the MMSA Architect.
 15.65: Approach walk choices. Allocated by the MMSA Architect.
+15.66: QCR Level list editable. Allocated by the MMSA Architect.

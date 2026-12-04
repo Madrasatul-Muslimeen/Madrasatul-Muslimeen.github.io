@@ -3412,3 +3412,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.63** (2026-12-04): Two red checks fixed.
 - **v15.64** (2026-12-04): Attach list editable.
 - **v15.65** (2026-12-04): Approach walk choices.
+- **v15.66** (2026-12-04): QCR Level list editable.
