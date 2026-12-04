@@ -80,12 +80,17 @@ export function knownMarksRowHtml({ lemma, heading, marks = [], canAdmin = false
   const editable = canEditList(state.list, canAdmin);
   const chips = marks.map((m) => m.kind
     ? `<button type="button" class="we-btn bnk-btn kg-chip bnk-${esc(m.kind)}" data-bangla-kind="${esc(m.kind)}" data-known-group="${esc(m.k)}" aria-pressed="${m.on}"${m.member && !m.on ? ' data-in-group="true"' : ""}${editable ? "" : " disabled"}><span class="we-name">${esc(m.title)}</span></button>`
+    : m.tap
+    ? `<button type="button" class="we-btn kg-chip kg-tick" data-known-tick="${esc(m.k)}" data-known-group="${esc(m.k)}" aria-pressed="${!!m.known}"${m.busy ? " disabled" : ""}><span class="we-name">${esc(m.title)}</span></button>`
     : `<span class="we-btn kg-chip kg-show" data-known-group="${esc(m.k)}" aria-pressed="${m.on}" role="img" aria-label="${esc(`${m.title}: ${m.on ? "✓" : "–"}`)}"><span class="we-name">${esc(m.title)}</span></span>`).join("");
   return `<div class="we-row bnk-row kg-row" data-bangla-marks data-known-marks data-bangla-lemma="${esc(lemma)}" role="group" aria-label="${esc(heading)}"><span class="we-label" data-bangla-marks-title>${esc(heading)}</span><div class="we-buttons">${chips}</div>${editable ? "" : `<p class="we-note" role="status" data-bangla-marks-note>${esc(readOnly)}</p>`}</div>`;
 }
 /** Delegated wiring: `onKind(lemma, kind)` on a tap of an enabled chip. */
-export function wireBanglaMarkRow(root, onKind) {
+export function wireBanglaMarkRow(root, onKind, onTick) {
   root?.querySelectorAll?.("[data-bangla-marks]").forEach((row) => row.addEventListener("click", (e) => {
+    // The Owner, 4 Dec 2026 (chips, choice B): a curated chip the word is in is tappable; it marks THIS word known (its own existing progress record).
+    const tick = e.target.closest?.("[data-known-tick]");
+    if (tick && !tick.disabled) { e.stopPropagation(); onTick?.(row.dataset.banglaLemma, tick.getAttribute("aria-pressed") === "true"); return; }
     const b = e.target.closest?.("[data-bangla-kind]");
     if (!b || b.disabled) return;
     e.stopPropagation();

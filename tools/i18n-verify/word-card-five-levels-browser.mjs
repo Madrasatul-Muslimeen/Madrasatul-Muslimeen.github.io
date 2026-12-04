@@ -24,7 +24,7 @@
 //   noorder     the order note is not drawn                           -> the order-note check fails
 //   smallgloss  the gloss stays body size and regular weight (J43)    -> "J43 gloss: English ~1.35x" fails
 //   nolegend    no ⓘ Legend button is drawn (J43)                     -> the Legend checks fail
-//   threestate  the Family group control loses Not started (J43)      -> "same four states" fails
+//   threestate  the Family group control no longer offers Not started and adds Mastered (the Owner, 4 Dec 2026)      -> "same four states" fails
 //   legendleft  the Legend sits at the row's LEFT end (J43)           -> "at the row's right end" fails
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "fs";
@@ -326,7 +326,7 @@ async function j43Checks(page, tag, lang, width) {
     return { states: gb.map((b) => b.dataset.familyGroupState), mainStates: main.map((b) => b.dataset.wordProgressState), unpressed: css(off(gb)), mainUnpressed: css(off(main)), mainStage: main[0].style.cssText, groupStage: gb[0].style.cssText, h: gb.map((b) => Math.round(b.getBoundingClientRect().height)), reachHit: hit === reach || reach.contains(hit), below, label: gb.map((b) => b.textContent.trim()), mainLabel: main.map((b) => b.textContent.trim()), pressedMain: pressedMain.length };
   });
   check(`${tag} J43 Family group control: the same four states, labels and stage colours as the main WORD PROGRESS block; 40px+ buttons`,
-    JSON.stringify(f.states) === JSON.stringify(f.mainStates) && JSON.stringify(f.states) === '["not_started","learning","practising","achieved"]' && JSON.stringify(f.label) === JSON.stringify(f.mainLabel) && f.groupStage === f.mainStage && f.h.every((h) => h >= 40), JSON.stringify(f));
+    JSON.stringify(f.states) === JSON.stringify(f.mainStates) && JSON.stringify(f.states) === '["learning","practising","achieved","mastered"]' && JSON.stringify(f.label) === JSON.stringify(f.mainLabel) && f.groupStage === f.mainStage && f.h.every((h) => h >= 40), JSON.stringify(f));
   check(`${tag} J43 Family group control: unpressed buttons have the main block's colours, size, radius and text size`, JSON.stringify(f.unpressed) === JSON.stringify(f.mainUnpressed), JSON.stringify([f.unpressed, f.mainUnpressed]));
   check(`${tag} J43 Family reach line "→ Words known +N" sits under the buttons and is not covered (elementFromPoint at its centre is the line)`, f.below && f.reachHit, JSON.stringify(f));
   // pressed: the colours match the main block's pressed colours for the same state
