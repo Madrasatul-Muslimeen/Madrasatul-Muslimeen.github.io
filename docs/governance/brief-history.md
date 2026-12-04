@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.65 on `main`** (5 Dec 2026 Sydney, shown as "v15.65 - 05.Dec.2026"). Quran Study: the Approach walk (the step-by-step guide) now has Approach and Unit pull-downs in its header; Word by Word on a Range, Surah or other bigger unit first asks which āyah, then walks its words; its Word Card step opens the real Word Card with "Back to the walk"; the Study Unit, number, Surah and Āyah fields sit in one row on a tablet or computer; and the ⋮ Word by Word tile now shows the state that really draws the Read-on screen.
+
 **Previous milestone: v15.64 on `main`** (5 Dec 2026 Sydney, shown as "v15.64 - 05.Dec.2026"). Quran Study, QCR pop-up: the Attach list (the collections a note can be filed in) can now be edited by the admin, as the Group list already can: rename a collection, archive one (nothing is deleted), or add a new group and file this āyah in it straight away.
 
 **Previous milestone: v15.63 on `main`** (5 Dec 2026 Sydney, shown as "v15.63 - 05.Dec.2026"). Quran Study, two red checks fixed: the QCR pop-up no longer scrolls 2px sideways (its resize handles now sit inside the box), and the text-size "nothing moves" check now measures the sliders against the A± button instead of old absolute positions; the manage-groups mutation check now ends cleanly.
