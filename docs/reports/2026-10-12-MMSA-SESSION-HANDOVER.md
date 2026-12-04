@@ -3406,3 +3406,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.57** (2026-12-03): Learning tint, word-progress question placement.
 - **v15.58** (2026-12-03): five-levels check for window buttons.
 - **v15.59** (2026-12-04): Mastered word stage.
+- **v15.60** (2026-12-04): tappable Already-known chips.

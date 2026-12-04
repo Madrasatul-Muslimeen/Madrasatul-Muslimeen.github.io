@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.59 on `main`** (4 Dec 2026 Sydney, shown as "v15.59 - 04.Dec.2026"). Quran Study, word progress: "Mastered" is now a word stage above Achieved (stored as the one-letter code `m`; it counts as known wherever Achieved does and waits for a supervisor where confirmation is on), and the "Not started" button is gone: tapping the lit stage clears it. Older builds read an `m` as "not started" without a crash; no Rules change. On the Owner's word ("We don't need 'not started'. delete it. Add 'Mastered' after 'achieved' as the higher status.").
+**Current milestone: v15.60 on `main`** (4 Dec 2026 Sydney, shown as "v15.60 - 04.Dec.2026"). Quran Study, Word card: the dashed Already-known chips a word belongs to (Allah's Names, Prophets' Names, Well-Known Names) can now be tapped to mark that word known, and tapped again to take back the reader's own mark; a word known another way (Family, the language list) stays known. It uses the same write as Learn next's tick and the word's own existing progress record, so nothing new is stored, on the Owner's choice B. A check that went red after Mastered (the Word card five-levels Family-group check) is re-pointed.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
