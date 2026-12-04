@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.64 on `main`** (5 Dec 2026 Sydney, shown as "v15.64 - 05.Dec.2026"). Quran Study, QCR pop-up: the Attach list (the collections a note can be filed in) can now be edited by the admin, as the Group list already can: rename a collection, archive one (nothing is deleted), or add a new group and file this āyah in it straight away.
+**Current milestone: v15.65 on `main`** (5 Dec 2026 Sydney, shown as "v15.65 - 05.Dec.2026"). Quran Study: the Approach walk (the step-by-step guide) now has Approach and Unit pull-downs in its header; Word by Word on a Range, Surah or other bigger unit first asks which āyah, then walks its words; its Word Card step opens the real Word Card with "Back to the walk"; the Study Unit, number, Surah and Āyah fields sit in one row on a tablet or computer; and the ⋮ Word by Word tile now shows the state that really draws the Read-on screen.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
