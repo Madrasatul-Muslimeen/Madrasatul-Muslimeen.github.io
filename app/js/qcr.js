@@ -88,6 +88,97 @@ export function yrLevelLabel(id) {
   return Number.isFinite(n) ? t("Yr {n}", { n: num(n) }) : String(id ?? "");
 }
 
+// ---------------------------------------------------------------------------
+// Editable Levels (the Owner, 5 Dec 2026, "QCR Level: A"; Architect-approved).
+// The built-in Levels (yr1..yr12, adult, nonmuslim, nonmuslim13) keep their ids and their tags in each collection's
+// `yrLevels`, exactly as before (I5). On top of them the tenant's doc may carry:
+//   levels:    [{ id, title:{en,bn}, order, status }]  -- an entry for a built-in id RENAMES or ARCHIVES it; an entry with a new
+//                                                          `lv_` id is a custom Level. Archived = hidden, never deleted (I4/D6).
+//   levelTags: { [collectionId]: [lv_ ids] }           -- which collections carry which CUSTOM Level.
+// Custom tags live in a doc-level map, NOT inside each collection, because an older build rebuilds every collection through its own
+// normalizeCollection() when it saves and would drop an unknown per-collection field; a doc-level map is merged around by
+// updateDocument() and so survives an old tab's save untouched. No Rules change (ayahCollections update is canAdminCatalogue).
+// ---------------------------------------------------------------------------
+export const LEVEL_ID_PATTERN = /^lv_[a-z0-9]{6,}$/;
+
+/** The ONE generator for a custom Level id. */
+export function newLevelId() {
+  return `lv_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function normalizeLevelEntry(l) {
+  return {
+    id: String(l?.id ?? ""),
+    title: l?.title && typeof l.title === "object" ? l.title : { en: "" },
+    order: Number.isFinite(Number(l?.order)) ? Number(l.order) : 999,
+    status: l?.status === "archived" ? "archived" : "active",
+  };
+}
+
+/** The stored Level entries of a tenant doc (unknown / malformed rows are kept out, never rewritten). */
+export function storedLevelsFrom(docData) {
+  return Array.isArray(docData?.levels) ? docData.levels.filter((l) => l && typeof l.id === "string" && l.id).map(normalizeLevelEntry) : [];
+}
+
+/** The doc-level custom-tag map, kept exactly: only well-formed collection ids and `lv_` ids survive a read. */
+export function levelTagsFrom(docData) {
+  const raw = docData?.levelTags;
+  const out = {};
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    for (const [cid, ids] of Object.entries(raw)) if (Array.isArray(ids)) out[cid] = ids.filter((v) => typeof v === "string");
+  }
+  return out;
+}
+
+/** Everything the Level list shows: the built-ins (in their own order, then the custom ones by `order`), each as
+ *  { id, builtin, title|null, status, order }. A stored entry for a built-in id only overrides its title/status. */
+export function allLevels(stored) {
+  const by = new Map((stored ?? []).map((l) => [l.id, l]));
+  const builtin = YR_LEVEL_IDS.map((id, i) => {
+    const o = by.get(id);
+    return { id, builtin: true, title: o && o.title && (o.title.en || o.title.bn) ? o.title : null, status: o?.status === "archived" ? "archived" : "active", order: i };
+  });
+  const custom = (stored ?? []).filter((l) => !YR_LEVEL_IDS.includes(l.id)).sort((a, b) => a.order - b.order)
+    .map((l) => ({ id: l.id, builtin: false, title: l.title, status: l.status, order: 1000 + l.order }));
+  return [...builtin, ...custom];
+}
+
+export function activeLevels(stored) {
+  return allLevels(stored).filter((l) => l.status === "active");
+}
+
+/** Display text of one Level id: a renamed/custom title in the reader's language, else the built-in label. */
+export function levelLabel(stored, id, lang = "en") {
+  const l = allLevels(stored).find((x) => x.id === id);
+  const named = l?.title ? (l.title[lang] || l.title.en || Object.values(l.title).find(Boolean)) : "";
+  return named || yrLevelLabel(id);
+}
+
+function upsertLevel(stored, entry) {
+  const list = stored ?? [];
+  return list.some((l) => l.id === entry.id) ? list.map((l) => (l.id === entry.id ? normalizeLevelEntry({ ...l, ...entry }) : l)) : [...list, normalizeLevelEntry(entry)];
+}
+
+export function addLevel(stored, title) {
+  const order = (stored ?? []).reduce((m, l) => Math.max(m, l.order), 0) + 10;
+  return upsertLevel(stored, { id: newLevelId(), title, order, status: "active" });
+}
+export function renameLevel(stored, id, title) {
+  const cur = (stored ?? []).find((l) => l.id === id);
+  return upsertLevel(stored, { id, title, order: cur?.order ?? 999, status: cur?.status ?? "active" });
+}
+export function setLevelStatus(stored, id, status) {
+  const cur = (stored ?? []).find((l) => l.id === id);
+  return upsertLevel(stored, { id, title: cur?.title ?? { en: "" }, order: cur?.order ?? 999, status: status === "archived" ? "archived" : "active" });
+}
+
+/** Tick / untick one CUSTOM Level on a collection (a built-in id goes through setCollectionYrLevels as it always did). */
+export function setCollectionLevelTag(levelTags, collectionId, levelId, on) {
+  const cur = (levelTags ?? {})[collectionId] ?? [];
+  const next = on ? [...new Set([...cur, levelId])] : cur.filter((v) => v !== levelId);
+  return { ...(levelTags ?? {}), [collectionId]: next };
+}
+
 function normalizeCollection(c) {
   return {
     id: String(c?.id ?? ""),
@@ -213,10 +304,14 @@ export async function getQcrDoc(db, tenantId) {
  *  room for a persistent save bar, and an owner navigating away mid-edit
  *  should never lose a rename/archive/add that already looked like it took
  *  effect on screen. */
-export async function saveQcrCollections(db, { tenantId, collections, docExists, uid }) {
+export async function saveQcrCollections(db, { tenantId, collections, docExists, uid, levels, levelTags }) {
+  // `levels` / `levelTags` ride along only once the tenant has custom Level data, so an untouched tenant's document is written exactly as before.
+  const extra = {};
+  if (Array.isArray(levels) && levels.length) extra.levels = levels;
+  if (levelTags && Object.keys(levelTags).length) extra.levelTags = levelTags;
   if (docExists) {
-    await updateDocument(db, TENANT.AYAH_COLLECTIONS, tenantId, { collections, tenantId });
+    await updateDocument(db, TENANT.AYAH_COLLECTIONS, tenantId, { collections, tenantId, ...extra });
   } else {
-    await createDocument(db, TENANT.AYAH_COLLECTIONS, tenantId, { tenantId, collections }, uid);
+    await createDocument(db, TENANT.AYAH_COLLECTIONS, tenantId, { tenantId, collections, ...extra }, uid);
   }
 }
