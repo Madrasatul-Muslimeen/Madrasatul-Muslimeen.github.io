@@ -8382,6 +8382,7 @@
       addItem as qcrAddItemLocal, removeItem as qcrRemoveItemLocal, moveItem as qcrMoveItemLocal,
       getQcrDoc, saveQcrCollections,
       YR_LEVEL_IDS, yrLevelLabel, setCollectionYrLevels,
+      storedLevelsFrom, levelTagsFrom, allLevels, activeLevels, levelLabel, addLevel, renameLevel, setLevelStatus, setCollectionLevelTag,
     } from "./js/qcr.js";
     // Asma-in-Explore round -- Asma ul Husna sits beside QCR as a second
     // Explore topic and a second Note-view Topic (the owner's own "AH is
@@ -10036,6 +10037,8 @@
     // load on first use rather than a second startup cost).
     let exploreMode = "quran"; // "quran" | "qcr" | "asma"
     let qcrCollections = null; // null until ensureQcrDataLoaded() runs once
+    let qcrLevels = []; // the tenant's stored Level entries (renames, archives, custom Levels) -- same document as the collections, so no extra read
+    let qcrLevelTags = {}; // { collectionId: [custom lv_ ids] }
     let qcrDocExists = false; // whether ayahCollections/{tenantId} already exists -- decides create vs update on the next save
     let qcrCurrentId = null; // which collection the level bar currently has selected (round 2's own single-screen shape -- always set once data loads, never "the list of collections" any more)
     /** 5 Sep 2026 -- was `let qcrManageOn = false`, a session-only mode
@@ -16980,10 +16983,13 @@
         const docData = await getQcrDoc(db, activeTenantId);
         qcrDocExists = !!docData;
         qcrCollections = collectionsFrom(docData);
+        qcrLevels = storedLevelsFrom(docData);
+        qcrLevelTags = levelTagsFrom(docData);
       } catch (err) {
         console.warn("Couldn't read this tenant's saved Qur'an collections yet (showing the built-in defaults instead):", err.message);
         qcrDocExists = false;
         qcrCollections = collectionsFrom(null);
+        qcrLevels = []; qcrLevelTags = {};
       }
       qcrCollectionsTenantId = activeTenantId;
       qcrCurrentId = null;
@@ -17015,7 +17021,7 @@
         in-memory change back on failure. */
     async function qcrPersist() {
       const res = await safeWrite(
-        () => saveQcrCollections(db, { tenantId: activeTenantId, collections: qcrCollections, docExists: qcrDocExists, uid: auth.currentUser.uid }),
+        () => saveQcrCollections(db, { tenantId: activeTenantId, collections: qcrCollections, docExists: qcrDocExists, uid: auth.currentUser.uid, levels: qcrLevels, levelTags: qcrLevelTags }),
         { collection: TENANT.AYAH_COLLECTIONS, docId: activeTenantId, action: "save Qur'an collections" }
       );
       if (res.ok) qcrDocExists = true;
@@ -18859,22 +18865,33 @@
         everyone else a read-only list), because Yr Level is a real edit to
         the collection's own record (setCollectionYrLevels), gated the same
         way renaming or archiving one already is. */
-    function renderYrLevelPopoverHtml(group) {
+    function groupLevelIds(group) { return [...group.yrLevels, ...(qcrLevelTags[group.id] ?? [])]; }
+    function renderYrLevelPopoverHtml(group, manage = false) {
+      const lang = getAppLang();
       if (!canAdminCatalogueClientSide()) {
-        if (!group.yrLevels.length) {
+        const ids = groupLevelIds(group);
+        if (!ids.length) {
           return `<p class="note-collections-empty">${escapeHtml(t("Not set."))}</p>`;
         }
-        return `<ul class="note-collections-readonly">${group.yrLevels
-          .map((id) => `<li>${escapeHtml(yrLevelLabel(id))}</li>`)
+        return `<ul class="note-collections-readonly">${ids
+          .map((id) => `<li>${escapeHtml(levelLabel(qcrLevels, id, lang))}</li>`)
           .join("")}</ul>`;
       }
-      return YR_LEVEL_IDS.map((id) => {
-        const checked = group.yrLevels.includes(id);
-        return `<label class="note-collection-row">
-          <input type="checkbox" data-note-qcr-yrlevel-toggle="${escapeHtml(id)}" ${checked ? "checked" : ""}>
-          <span>${escapeHtml(yrLevelLabel(id))}</span>
-        </label>`;
+      // The Owner, 5 Dec 2026 ("QCR Level: A"): in the QCR pop-up the admin can also rename, add and remove (archive) a Level.
+      const canEdit = manage && qcrCanManage();
+      const have = new Set(groupLevelIds(group));
+      const list = allLevels(qcrLevels).filter((l) => l.status === "active").map((l) => {
+        const checked = have.has(l.id);
+        const label = levelLabel(qcrLevels, l.id, lang);
+        const tools = canEdit
+          ? `<button type="button" class="qcr-pop-tool" data-qcr-pop-level-rename="${escapeHtml(l.id)}" aria-label="${escapeHtml(t("Rename {name}", { name: label }))}" title="${escapeHtml(t("Rename"))}">✎</button><button type="button" class="qcr-pop-tool" data-qcr-pop-level-archive="${escapeHtml(l.id)}" aria-label="${escapeHtml(t("Remove {name} (kept in the archive)", { name: label }))}" title="${escapeHtml(t("Remove (kept in the archive)"))}">🗑</button>`
+          : "";
+        return `<div class="qcr-pop-grouprow"><label class="note-collection-row">
+          <input type="checkbox" data-note-qcr-yrlevel-toggle="${escapeHtml(l.id)}" ${checked ? "checked" : ""}>
+          <span>${escapeHtml(label)}</span>
+        </label>${tools}</div>`;
       }).join("");
+      return list + (canEdit ? `<button type="button" class="qcr-pop-add" data-qcr-pop-level-add>＋ ${escapeHtml(t("New level"))}</button>` : "");
     }
 
     /** Alignment-fix round -- Group's own picker used to be a native
@@ -18970,8 +18987,8 @@
       const attachSummary = memberOf.length ? num(memberOf.length) : t("None");
       const attachTitle = memberOf.map((c) => langText(c.title, getAppLang())).join(", ");
 
-      const yrLevelSummary = !selectedGroup ? "—" : (selectedGroup.yrLevels.length ? num(selectedGroup.yrLevels.length) : t("None"));
-      const yrLevelTitle = selectedGroup ? selectedGroup.yrLevels.map((id) => yrLevelLabel(id)).join(", ") : "";
+      const yrLevelSummary = !selectedGroup ? "—" : (groupLevelIds(selectedGroup).length ? num(groupLevelIds(selectedGroup).length) : t("None"));
+      const yrLevelTitle = selectedGroup ? groupLevelIds(selectedGroup).map((id) => levelLabel(qcrLevels, id, getAppLang())).join(", ") : "";
       const groupOn = openDdKey === "group";
       const attachOn = openDdKey === "attach";
       const yrOn = openDdKey === "yrlevel" && !!selectedGroup;
@@ -18989,7 +19006,7 @@
           </div>
           <div class="note-qcr-dd-pop${groupOn ? " on" : ""}" data-note-qcr-dd-pop="group">${renderGroupPopoverHtml(manage)}</div>
           <div class="note-qcr-dd-pop${attachOn ? " on" : ""}" data-note-qcr-dd-pop="attach">${renderQcrMembershipPopoverHtml(unitKey, manage)}</div>
-          <div class="note-qcr-dd-pop${yrOn ? " on" : ""}" data-note-qcr-dd-pop="yrlevel">${selectedGroup ? renderYrLevelPopoverHtml(selectedGroup) : ""}</div>
+          <div class="note-qcr-dd-pop${yrOn ? " on" : ""}" data-note-qcr-dd-pop="yrlevel">${selectedGroup ? renderYrLevelPopoverHtml(selectedGroup, manage) : ""}</div>
         </div>`;
     }
 
@@ -19137,9 +19154,9 @@
       const yrBtn = root.querySelector('[data-note-qcr-dd-toggle="yrlevel"]');
       const group = noteOriginCollectionId ? (qcrCollections ?? []).find((c) => c.id === noteOriginCollectionId) : null;
       if (yrBtn && group) {
-        yrBtn.title = group.yrLevels.map((id) => yrLevelLabel(id)).join(", ");
+        yrBtn.title = groupLevelIds(group).map((id) => levelLabel(qcrLevels, id, getAppLang())).join(", ");
         const summary = yrBtn.querySelector(".note-qcr-dd-summary");
-        if (summary) summary.textContent = group.yrLevels.length ? num(group.yrLevels.length) : t("None");
+        if (summary) summary.textContent = groupLevelIds(group).length ? num(groupLevelIds(group).length) : t("None");
       }
     }
 
@@ -28186,6 +28203,32 @@
       // The Owner, 5 Dec 2026: add / rename / remove (archive) a group right here. Each saves through qcrPersist() and undoes itself when the save fails (I15).
       if (!body.dataset.qcrPopManage) body.addEventListener("click", async (e) => { // wired ONCE: this body element lives across every re-render
         const add = e.target.closest("[data-qcr-pop-add]"), ren = e.target.closest("[data-qcr-pop-rename]"), arc = e.target.closest("[data-qcr-pop-archive]");
+        const lAdd = e.target.closest("[data-qcr-pop-level-add]"), lRen = e.target.closest("[data-qcr-pop-level-rename]"), lArc = e.target.closest("[data-qcr-pop-level-archive]");
+        if (lAdd || lRen || lArc) {
+          if (!qcrCanManage()) return;
+          e.stopPropagation();
+          const prevLevels = qcrLevels, lang = getAppLang();
+          if (lAdd) {
+            const typed = prompt(t("New level name:"));
+            if (!typed || !typed.trim()) return;
+            qcrLevels = addLevel(qcrLevels, { [lang]: typed.trim() });
+          } else {
+            const id = (lRen || lArc).dataset.qcrPopLevelRename || (lRen || lArc).dataset.qcrPopLevelArchive;
+            const name = levelLabel(qcrLevels, id, lang);
+            if (lRen) {
+              const typed = prompt(t("Rename level:"), name);
+              if (!typed || !typed.trim() || typed.trim() === name) return;
+              const cur = allLevels(qcrLevels).find((l) => l.id === id);
+              qcrLevels = renameLevel(qcrLevels, id, { ...(cur?.title ?? {}), [lang]: typed.trim() });
+            } else {
+              if (!confirm(t('Archive "{name}"?', { name }))) return;
+              qcrLevels = setLevelStatus(qcrLevels, id, "archived");
+            }
+          }
+          if (!(await qcrPersist())) qcrLevels = prevLevels;
+          rerender();
+          return;
+        }
         if (!(add || ren || arc) || !qcrCanManage()) return;
         e.stopPropagation();
         const prev = qcrCollections;
@@ -28233,10 +28276,14 @@
           if (!noteOriginCollectionId) return;
           const group = (qcrCollections ?? []).find((c) => c.id === noteOriginCollectionId);
           if (!group) return;
-          const next = checked ? [...group.yrLevels, yrLevelId] : group.yrLevels.filter((id) => id !== yrLevelId);
-          const prev = qcrCollections;
-          qcrCollections = setCollectionYrLevels(qcrCollections, noteOriginCollectionId, next);
-          if (!(await qcrPersist())) qcrCollections = prev;
+          const prev = qcrCollections, prevTags = qcrLevelTags;
+          if (YR_LEVEL_IDS.includes(yrLevelId)) {
+            const next = checked ? [...group.yrLevels, yrLevelId] : group.yrLevels.filter((id) => id !== yrLevelId);
+            qcrCollections = setCollectionYrLevels(qcrCollections, noteOriginCollectionId, next);
+          } else {
+            qcrLevelTags = setCollectionLevelTag(qcrLevelTags, noteOriginCollectionId, yrLevelId, checked); // a custom lv_ Level lives in the doc-level map
+          }
+          if (!(await qcrPersist())) { qcrCollections = prev; qcrLevelTags = prevTags; }
           rerender();
         },
       });
