@@ -89,7 +89,7 @@ async function openAndMeasure(page) {
     pop.scrollTop = 0;
     const at = document.elementFromPoint(tr.left + tr.width / 2, tr.top + tr.height / 2);
     return { tapped: true, open: pop.classList.contains("open"), n: ctrls.length, unreachable, left: Math.round(p.left), right: Math.round(p.right), top: Math.round(p.top),
-      bottom: Math.round(p.bottom), width: Math.round(p.width), moved: !!pop.style.position, toggleFree: !!at && toggle.contains(at),
+      bottom: Math.round(p.bottom), width: Math.round(p.width), btnBottom: Math.round(tr.bottom), moved: !!pop.style.position, toggleFree: !!at && toggle.contains(at),
       panel, sliderW: Math.round(Math.min(...[...pop.querySelectorAll('input[type="range"]')].map((e) => R(e).width))) };
   }, panel);
 }
@@ -112,8 +112,9 @@ for (const [w, h, lang] of [[360, 740, "en"], [360, 740, "bn"], [390, 844, "en"]
     check(`${tag}: each slider is wide enough to drag (>= 40px)`, m.sliderW >= 40, d);
     const plain = PLAIN[`${w}x${h}`];
     // The places were measured in English; in Bangla the rows differ, so there it is only "not moved".
+    // UPDATED IN PLACE (5 Dec 2026): the absolute tops in PLAIN (360 / 320 / 221) were measured on an older menu; the ⋮ menu above A± has since become 49px shorter at every width (measured: sliders 311 / 271 / 172 against A± bottoms of 311 / 271 / 175), with the sliders NOT moved by the fit (m.moved false), every control reachable and A± uncovered. 'Where it fitted, nothing moves' is now asserted against the one thing it was always about: the sliders hang straight under their A± button (within 4px) and the fit never ran.
     // UPDATED IN PLACE (PCF MSA J114, ONE menu): at 1280 the A± button sits further right now that the ⋯ button is gone, so the sliders hang from 883px, not 697px; "nothing moves" still means the fit did not run (!m.moved) and the top is unchanged.
-    if (size === "100%" && plain) check(`${tag}: nothing moves where it fitted`, !m.moved && (lang !== "en" || (Math.abs(m.top - plain[1]) <= 2 && (w !== 1280 || m.left >= plain[0]))), d);
+    if (size === "100%" && plain) check(`${tag}: nothing moves where it fitted`, !m.moved && (lang !== "en" || (Math.abs(m.top - m.btnBottom) <= 4 && (w !== 1280 || m.left >= plain[0]))), d);
     if (SHOT_DIR) await page.screenshot({ path: `${SHOT_DIR}/ts-${lang}-${w}x${h}-${size.replace("%", "")}.png` });
     if (size === "200%" && w === 360 && lang === "en") {
       await page.locator("#readTextSizeSlot [data-text-size-toggle]").click(); await page.waitForTimeout(200);

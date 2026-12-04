@@ -54,11 +54,11 @@ for (const [lang, width] of [["en", 390], ["en", 1280]]) {
   const open1 = await ev(() => document.querySelector('#qcrPopup [data-note-qcr-dd-pop="group"]')?.classList.contains("on"));
   check(`${tag} the Group list stays open after a change`, open1 === true);
   nextAnswer = "Zed renamed";
-  await ev(() => { const row = [...document.querySelectorAll("#qcrPopup .qcr-pop-grouprow")].find((r) => /Zed test group/.test(r.textContent)); row.querySelector("[data-qcr-pop-rename]").click(); });
+  await ev(() => { const row = [...document.querySelectorAll("#qcrPopup .qcr-pop-grouprow")].find((r) => /Zed test group/.test(r.textContent)); row?.querySelector("[data-qcr-pop-rename]")?.click(); });
   await P.waitForTimeout(900);
   const afterRen = await groups();
   check(`${tag} ✎ renames it`, afterRen.includes("Zed renamed") && !afterRen.includes("Zed test group"), JSON.stringify(afterRen));
-  await ev(() => { const row = [...document.querySelectorAll("#qcrPopup .qcr-pop-grouprow")].find((r) => /Zed renamed/.test(r.textContent)); row.querySelector("[data-qcr-pop-archive]").click(); });
+  await ev(() => { const row = [...document.querySelectorAll("#qcrPopup .qcr-pop-grouprow")].find((r) => /Zed renamed/.test(r.textContent)); row?.querySelector("[data-qcr-pop-archive]")?.click(); });
   await P.waitForTimeout(900);
   const afterArc = await groups();
   check(`${tag} 🗑 removes it from the list (archived, asked first)`, !afterArc.includes("Zed renamed") && asked.some((a) => a.startsWith("confirm:")), JSON.stringify([afterArc, asked]));
