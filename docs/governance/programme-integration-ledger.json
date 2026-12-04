@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.61",
+    "version": "15.62",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7937,8 +7937,20 @@
     {
       "version": "15.61",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Read open: no extra chunk reads for the Aʿūdhu block's words; Practising check uses violet (#1891, #1890)",
+      "integration": {
+        "authorizedOn": "2026-12-04",
+        "integratedOn": "2026-12-04",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.62",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Text size sheet fixed; Forms Arabic -30%; QCR pop-up group add/rename/archive (#1893)",
       "integration": {
         "authorizedOn": "2026-12-04",
         "integratedOn": "2026-12-04",
@@ -7947,8 +7959,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.62",
+  "nextUnallocated": "15.63",
   "nextUnallocatedNote": [
+    "v15.62 was allocated to text size sheet, Forms Arabic, QCR pop-up groups, 2026-12-04.",
     "v15.61 was allocated to Aʿūdhu words no longer cost extra reads, 2026-12-04.",
     "v15.60 was allocated to tappable Already-known chips, 2026-12-04.",
     "v15.59 was allocated to Mastered word stage, 2026-12-04.",
