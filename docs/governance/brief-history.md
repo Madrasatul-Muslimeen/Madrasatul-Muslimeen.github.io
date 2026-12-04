@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.61 on `main`** (4 Dec 2026 Sydney, shown as "v15.61 - 04.Dec.2026"). Quran Study, speed fix: opening any sūrah in Read no longer makes four extra reads just to colour the five Aʿūdhu words (they belong to sūrahs 2 and 3); those words are tinted only from data already loaded, and tapping one still opens its Word card. This repairs a load-speed regression that came in with v15.56. The Practising-word check that expected an old amber colour now expects its violet.
+
 **Previous milestone: v15.60 on `main`** (4 Dec 2026 Sydney, shown as "v15.60 - 04.Dec.2026"). Quran Study, Word card: the dashed Already-known chips a word belongs to (Allah's Names, Prophets' Names, Well-Known Names) can now be tapped to mark that word known, and tapped again to take back the reader's own mark; a word known another way (Family, the language list) stays known. It uses the same write as Learn next's tick and the word's own existing progress record, so nothing new is stored, on the Owner's choice B. A check that went red after Mastered (the Word card five-levels Family-group check) is re-pointed.
 
 **Previous milestone: v15.59 on `main`** (4 Dec 2026 Sydney, shown as "v15.59 - 04.Dec.2026"). Quran Study, word progress: "Mastered" is now a word stage above Achieved (stored as the one-letter code `m`; it counts as known wherever Achieved does and waits for a supervisor where confirmation is on), and the "Not started" button is gone: tapping the lit stage clears it. Older builds read an `m` as "not started" without a crash; no Rules change. On the Owner's word ("We don't need 'not started'. delete it. Add 'Mastered' after 'achieved' as the higher status.").

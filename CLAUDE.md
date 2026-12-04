@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.61 on `main`** (4 Dec 2026 Sydney, shown as "v15.61 - 04.Dec.2026"). Quran Study, speed fix: opening any sūrah in Read no longer makes four extra reads just to colour the five Aʿūdhu words (they belong to sūrahs 2 and 3); those words are tinted only from data already loaded, and tapping one still opens its Word card. This repairs a load-speed regression that came in with v15.56. The Practising-word check that expected an old amber colour now expects its violet.
+**Current milestone: v15.62 on `main`** (5 Dec 2026 Sydney, shown as "v15.62 - 05.Dec.2026"). Quran Study, three fixes from the Owner's photos: (1) the Text size sliders in the ⋮ sheet were squeezed into one narrow tile (a CSS source-order clash) and now open full width and scroll into view; (2) the Arabic on the Forms card is 30% smaller (the Owner: "Too big"); (3) in the QCR pop-up the Group list can now be edited by the admin: add a group, rename one, and remove one (remove archives it, nothing is deleted).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
