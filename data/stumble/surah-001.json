@@ -1,0 +1,915 @@
+{
+ "schemaVersion": 1,
+ "surah": 1,
+ "note": "Grammar only. The Qur'an text, transliteration and translation are never stored here: they come from the Qur'an data files. Spans count BASE LETTERS (a letter carries its own marks), so they survive the Qur'an file's spelling (e.g. alif-wasla).",
+ "ayat": [
+  {
+   "ayah": 1,
+   "status": "draft",
+   "sentenceType": {
+    "en": "Shibh Jumla (Prepositional Phrase, its verb understood)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a1-w1-p1",
+       "clue": "The single-letter prefix بِـ (bi-)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        }
+       ],
+       "question": "What is the little بِـ doing at the front of the word?",
+       "terms": [
+        "t_harf_jarr"
+       ]
+      },
+      {
+       "id": "s1-a1-w1-p2",
+       "clue": "Ends with ـِ (-i), and no اَلْـ at the start",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does بِسْمِ end in ـِ (-i), and why does it have no اَلْـ?",
+       "terms": [
+        "t_majrur",
+        "t_idafa"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 4,
+     "prompts": [
+      {
+       "id": "s1-a1-w2-p1",
+       "clue": "Ends with ـِ (-i), with no preposition touching it",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "No preposition is attached to اللَّهِ, so why does it end in ـِ (-i)?",
+       "terms": [
+        "t_mudaf_ilayhi"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 6,
+     "prompts": [
+      {
+       "id": "s1-a1-w3-p1",
+       "clue": "Starts with اَلْـ and ends with ـِ (-i)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 2
+        },
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does this describing word copy the -i ending of اللَّهِ?",
+       "terms": [
+        "t_nat"
+       ]
+      },
+      {
+       "id": "s1-a1-w3-p2",
+       "clue": "The ending ـَٰنِ (-āni)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 5,
+         "n": 1
+        },
+        {
+         "kind": "mark",
+         "letter": 4
+        }
+       ],
+       "question": "What does the ending ـَٰنِ tell you about how much mercy is meant?",
+       "terms": [
+        "t_wazn_falan"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "letters": 6,
+     "prompts": [
+      {
+       "id": "s1-a1-w4-p1",
+       "clue": "The shape ـِيمِ (-īmi) from the same root",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 4,
+         "n": 2
+        },
+        {
+         "kind": "mark",
+         "letter": 3
+        }
+       ],
+       "question": "Same root as الرَّحْمَٰنِ, so why does this word have a different shape?",
+       "terms": [
+        "t_wazn_faeel",
+        "t_nat"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "status": "live",
+   "sentenceType": {
+    "en": "Jumla Ismiyya (Nominal Sentence)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a2-w1-p1",
+       "clue": "Starts with the prefix اَلْـ (al-)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 2
+        }
+       ],
+       "question": "Why does this word start with اَلْـ (al-), and what does that tell you about its Part of Speech?",
+       "terms": [
+        "t_ism",
+        "t_marifa"
+       ]
+      },
+      {
+       "id": "s1-a2-w1-p2",
+       "clue": "Ends with the short vowel ـُ (-u)",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does the word end in a Damma ـُ (-u) at the start of this sentence?",
+       "terms": [
+        "t_marfu",
+        "t_mubtada"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a2-w2-p1",
+       "clue": "Attached prefix لِـ (li-) and a final vowel ـِ (-i)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        },
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why did Allāhu change its ending to Allāhi (ـِ) here?",
+       "terms": [
+        "t_harf_jarr",
+        "t_majrur",
+        "t_khabar"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 2,
+     "prompts": [
+      {
+       "id": "s1-a2-w3-p1",
+       "clue": "No اَلْـ (al-) prefix and no doubled tanwīn ending (ـٍ)",
+       "spans": [
+        {
+         "kind": "all"
+        }
+       ],
+       "question": "Why does رَبِّ lack both اَلْـ (al-) and tanwīn, yet still translate as 'The Lord'?",
+       "terms": [
+        "t_idafa"
+       ]
+      },
+      {
+       "id": "s1-a2-w3-p2",
+       "clue": "Ends with the short vowel ـِ (-i) with no preposition directly before it",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "There is no preposition directly touching رَبِّ, so why does it end in ـِ (-i)?",
+       "terms": [
+        "t_nat"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "letters": 7,
+     "prompts": [
+      {
+       "id": "s1-a2-w4-p1",
+       "clue": "Ends with the letters ـِينَ (-īna) instead of a short vowel",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 5,
+         "n": 2
+        },
+        {
+         "kind": "mark",
+         "letter": 4
+        }
+       ],
+       "question": "Why does this word end in ـِينَ (-īna) instead of ـُونَ (-ūna)?",
+       "terms": [
+        "t_jam_mudhakkar_salim",
+        "t_mudaf_ilayhi"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "status": "draft",
+   "sentenceType": {
+    "en": "Na't Phrase (two descriptors of Allah)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 6,
+     "prompts": [
+      {
+       "id": "s1-a3-w1-p1",
+       "clue": "Starts with اَلْـ, ends with ـِ (-i) and no preposition",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 2
+        },
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "You met this word one āyah ago. What is it copying from its neighbour?",
+       "terms": [
+        "t_nat",
+        "t_marifa"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 6,
+     "prompts": [
+      {
+       "id": "s1-a3-w2-p1",
+       "clue": "Starts with اَلْـ, ends with ـِ (-i), shape فَعِيل",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 2
+        },
+        {
+         "kind": "letters",
+         "from": 4,
+         "n": 2
+        },
+        {
+         "kind": "mark",
+         "letter": 3
+        }
+       ],
+       "question": "Two descriptors in a row: what do they both copy, and which pattern is this one?",
+       "terms": [
+        "t_nat",
+        "t_wazn_faeel"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "status": "draft",
+   "sentenceType": {
+    "en": "Iḍāfa Phrase (a chain of three nouns)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a4-w1-p1",
+       "clue": "The long ā after the first letter: مَا-",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        }
+       ],
+       "question": "What does the shape مَالِك, with a long ā after its first letter, tell you?",
+       "terms": [
+        "t_ism_fail"
+       ]
+      },
+      {
+       "id": "s1-a4-w1-p2",
+       "clue": "Ends with ـِ (-i) and has no اَلْـ",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does مَالِكِ end in ـِ (-i), and where did its اَلْـ go?",
+       "terms": [
+        "t_idafa",
+        "t_majrur"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a4-w2-p1",
+       "clue": "No اَلْـ, ends with ـِ (-i), and another noun follows",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "This noun is both the 'of' of one chain and the 'X' of the next. What is its role?",
+       "terms": [
+        "t_mudaf",
+        "t_mudaf_ilayhi"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a4-w3-p1",
+       "clue": "The shadda on the first letter after اَلْـ",
+       "spans": [
+        {
+         "kind": "mark",
+         "letter": 2
+        }
+       ],
+       "question": "Why is there a doubled letter right after اَلْـ, and the lām not pronounced?",
+       "terms": [
+        "t_lam_shamsiyya"
+       ]
+      },
+      {
+       "id": "s1-a4-w3-p2",
+       "clue": "The last noun of the chain ends with ـِ (-i)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 3,
+         "n": 2
+        }
+       ],
+       "question": "Why does the last noun of the chain end in ـِ (-i)?",
+       "terms": [
+        "t_mudaf_ilayhi"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "status": "live",
+   "sentenceType": {
+    "en": "Jumla Fi'liyya (Verbal Sentence with Fronted Object for Exclusivity)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 4,
+     "prompts": [
+      {
+       "id": "s1-a5-w1-p1",
+       "clue": "Detached pronoun إِيَّا (iyyā-) and suffix ـكَ (-ka), placed BEFORE the verb",
+       "spans": [
+        {
+         "kind": "all"
+        }
+       ],
+       "question": "Why is 'You' placed before 'we worship' instead of attached to the end of the verb?",
+       "terms": [
+        "t_damir_mansub_munfasil",
+        "t_maful_bihi_muqaddam"
+       ]
+      },
+      {
+       "id": "s1-a5-w1-p2",
+       "clue": "The ending ـكَ (-ka), with fatḥa",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 3,
+         "n": 1
+        }
+       ],
+       "question": "What does the fatḥa on the final ـكَ (-ka) tell you about who is being addressed?",
+       "terms": [
+        "t_mudhakkar"
+       ],
+       "status": "draft"
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 4,
+     "prompts": [
+      {
+       "id": "s1-a5-w2-p1",
+       "clue": "Starts with the prefix نَـ (na-) and ends with ـُ (-u)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        },
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "There is no separate word for 'we' in this āyah. Where is 'we' hiding?",
+       "terms": [
+        "t_fil_mudari",
+        "t_fail_mustatir",
+        "t_mabni_malum"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a5-w3-p1",
+       "clue": "The single-letter prefix وَ (wa-)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        }
+       ],
+       "question": "What role does the single letter وَ play connecting the two halves of the āyah?",
+       "terms": [
+        "t_harf_atf"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "letters": 6,
+     "prompts": [
+      {
+       "id": "s1-a5-w4-p1",
+       "clue": "Extra letters ـسْتَـ (-sta-) between نَـ and the root ع-و-ن",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 1,
+         "n": 2
+        }
+       ],
+       "question": "Why is this verb longer than نَعْبُدُ, and what does the extra ـسْتَـ (-sta-) add to the meaning?",
+       "terms": [
+        "t_wazn_istafala"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "status": "draft",
+   "sentenceType": {
+    "en": "Jumla Fi'liyya (Verbal Sentence, a command)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a6-w1-p1",
+       "clue": "Starts with اِهْـ, no present-tense prefix",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 2
+        }
+       ],
+       "question": "Why does this verb have no prefix like نَـ or يَـ, and what kind of verb is it?",
+       "terms": [
+        "t_fil",
+        "t_fil_amr"
+       ]
+      },
+      {
+       "id": "s1-a6-w1-p2",
+       "clue": "Ends with ـنَا (-nā)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 3,
+         "n": 2
+        }
+       ],
+       "question": "What does the ending ـنَا add, and where is the one who is asked?",
+       "terms": [
+        "t_damir_muttasil_mansub",
+        "t_fail_mustatir"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a6-w2-p1",
+       "clue": "Ends with ـَ (-a)",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does الصِّرَاطَ end in ـَ (-a) here?",
+       "terms": [
+        "t_mansub",
+        "t_mafool_bihi"
+       ]
+      },
+      {
+       "id": "s1-a6-w2-p2",
+       "clue": "The shadda right after اَلْـ",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 2,
+         "n": 1
+        }
+       ],
+       "question": "You have seen this doubled letter after اَلْـ before. Which letter family is it?",
+       "terms": [
+        "t_lam_shamsiyya"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 8,
+     "prompts": [
+      {
+       "id": "s1-a6-w3-p1",
+       "clue": "The shape مُسْتَـ (mus-ta-) before the root ق-و-م",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 2,
+         "n": 3
+        }
+       ],
+       "question": "You met -sta- in نَسْتَعِينُ. What is it doing in a noun that starts with مُـ?",
+       "terms": [
+        "t_wazn_istafala",
+        "t_ism_fail"
+       ]
+      },
+      {
+       "id": "s1-a6-w3-p2",
+       "clue": "Ends with ـَ (-a) like الصِّرَاطَ",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does this describing word also end in ـَ (-a)?",
+       "terms": [
+        "t_nat"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "status": "draft",
+   "sentenceType": {
+    "en": "Badal Sentence (the path explained, then qualified)"
+   },
+   "words": [
+    {
+     "position": 1,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a7-w1-p1",
+       "clue": "Ends with ـَ (-a), no اَلْـ, and another noun follows",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "This is the same path as in the last āyah, but without اَلْـ. Why -a, and why no al-?",
+       "terms": [
+        "t_badal",
+        "t_idafa"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 2,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a7-w2-p1",
+       "clue": "A short word that looks like a plural noun but is not",
+       "spans": [
+        {
+         "kind": "all"
+        }
+       ],
+       "question": "What kind of word is الَّذِينَ, and why does it not change its ending?",
+       "terms": [
+        "t_ism_mawsul",
+        "t_mabni"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 3,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a7-w3-p1",
+       "clue": "Starts with أَـ and ends with ـتَ (-ta)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        },
+        {
+         "kind": "letters",
+         "from": 4,
+         "n": 1
+        }
+       ],
+       "question": "What do the أَـ at the start and the ـتَ at the end each tell you?",
+       "terms": [
+        "t_wazn_afala",
+        "t_fil_madi",
+        "t_damir_raf_muttasil"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 4,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a7-w4-p1",
+       "clue": "عَلَيْـ then ـهِمْ (-him)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 3,
+         "n": 2
+        }
+       ],
+       "question": "Where is 'them' in this word, and why is it ـهِمْ with -i?",
+       "terms": [
+        "t_harf_jarr",
+        "t_damir_muttasil_majrur"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 5,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a7-w5-p1",
+       "clue": "Ends with ـِ (-i) with no preposition, no اَلْـ",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why -i again, with no preposition and no al-?",
+       "terms": [
+        "t_nat",
+        "t_idafa"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 6,
+     "letters": 7,
+     "prompts": [
+      {
+       "id": "s1-a7-w6-p1",
+       "clue": "مَـ at the start and a long ū in the middle",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 2,
+         "n": 1
+        },
+        {
+         "kind": "mark",
+         "letter": 4
+        },
+        {
+         "kind": "letters",
+         "from": 5,
+         "n": 1
+        }
+       ],
+       "question": "What does the shape مَـ…ُو… tell you about who receives the action?",
+       "terms": [
+        "t_ism_mafool"
+       ]
+      },
+      {
+       "id": "s1-a7-w6-p2",
+       "clue": "Ends with ـِ (-i)",
+       "spans": [
+        {
+         "kind": "endmarks"
+        }
+       ],
+       "question": "Why does it end in ـِ (-i)?",
+       "terms": [
+        "t_mudaf_ilayhi"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 7,
+     "letters": 5,
+     "prompts": [
+      {
+       "id": "s1-a7-w7-p1",
+       "clue": "The same عَلَيْـ + ـهِمْ as before",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 3,
+         "n": 2
+        }
+       ],
+       "question": "You have seen this exact word a moment ago. Name its two parts.",
+       "terms": [
+        "t_harf_jarr",
+        "t_damir_muttasil_majrur"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 8,
+     "letters": 3,
+     "prompts": [
+      {
+       "id": "s1-a7-w8-p1",
+       "clue": "وَـ then لَا",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 0,
+         "n": 1
+        }
+       ],
+       "question": "What is وَـ doing, and what is the extra لَا for?",
+       "terms": [
+        "t_harf_atf",
+        "t_la_nafy"
+       ]
+      }
+     ]
+    },
+    {
+     "position": 9,
+     "letters": 7,
+     "prompts": [
+      {
+       "id": "s1-a7-w9-p1",
+       "clue": "Ends with ـِينَ (-īna)",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 5,
+         "n": 2
+        },
+        {
+         "kind": "mark",
+         "letter": 4
+        }
+       ],
+       "question": "Why ـِينَ here, and what pattern is ضَالّ?",
+       "terms": [
+        "t_jam_mudhakkar_salim",
+        "t_ism_fail"
+       ]
+      },
+      {
+       "id": "s1-a7-w9-p2",
+       "clue": "Two shaddas: on ض and on ل",
+       "spans": [
+        {
+         "kind": "letters",
+         "from": 2,
+         "n": 1
+        },
+        {
+         "kind": "letters",
+         "from": 4,
+         "n": 1
+        }
+       ],
+       "question": "Why is there a second doubled letter inside the word?",
+       "terms": [
+        "t_mudaaf",
+        "t_lam_shamsiyya"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "schemaVersion": 1,
+ "note": "Permanent term ids (I5): fixed slugs `t_<slug>`, never renumbered or reused. status 'draft' = shown only behind the Owner-review switch until the Owner ticks it. Rules/terms for 1:2 and 1:5 are the Owner's JSON verbatim; every other term is a Claude draft.",
+ "terms": [
+  {
+   "id": "t_ism",
+   "term": "Ism (Noun)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "Only nouns accept the definite prefix اَلْـ (al-); verbs never do.",
+   "status": "live"
+  },
+  {
+   "id": "t_marifa",
+   "term": "Ma'rifa (Definite)",
+   "lens": "Nahw",
+   "pillar": 6,
+   "rule": "Adding اَلْـ makes a noun definite (here encompassing all praise).",
+   "status": "live"
+  },
+  {
+   "id": "t_marfu",
+   "term": "Marfū' (Nominative Case)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "The ـُ (-u) ending acts as a name tag marking the default subject role.",
+   "status": "live"
+  },
+  {
+   "id": "t_mubtada",
+   "term": "Mubtada' (Subject of Nominal Sentence)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "A definite noun starting a sentence is the Mubtada' and takes the Marfū' (-u) ending.",
+   "status": "live"
+  },
+  {
+   "id": "t_harf_jarr",
+   "term": "Harf Jarr (Preposition)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "Particles like لِـ (for/to) do not change their own endings, but they alter the noun after them.",
+   "status": "live"
+  },
+  {
+   "id": "t_majrur",
+   "term": "Majrūr (Genitive Case)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "Any noun immediately following a Harf Jarr is forced into the Majrūr case, typically shown with ـِ (-i).",
+   "status": "live"
+  },
+  {
+   "id": "t_khabar",
+   "term": "Khabar (Predicate)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "Completes the Mubtada' (Al-ḥamdu) to create an implied 'is' in present-tense nominal sentences.",
+   "status": "live"
+  },
+  {
+   "id": "t_idafa",
+   "term": "Iḍāfa (Possessive Chain)",
+   "lens": "Nahw",
+   "pillar": 6,
+   "rule": "In an 'X of Y' chain, the first noun drops al- and tanwīn and borrows definiteness from the noun attached after it.",
+   "status": "live"
+  },
+  {
+   "id": "t_nat",
+   "term": "Na't / Ṣifah (Descriptor / Follower)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "A word describing another noun copies its case ending; because لِلَّهِ is Majrūr (-i), رَبِّ must also be Majrūr (-i).",
+   "status": "live"
+  },
+  {
+   "id": "t_jam_mudhakkar_salim",
+   "term": "Jam' Mudhakkar Sālim (Sound Masculine Plural)",
+   "lens": "Sarf",
+   "pillar": 3,
+   "rule": "Sound Masculine Plurals show grammatical case using letters instead of short vowels: ـُونَ for Marfū' (subject) and ـِينَ for Majrūr/Mansūb.",
+   "status": "live"
+  },
+  {
+   "id": "t_mudaf_ilayhi",
+   "term": "Muḍāf Ilayhi (Second Half of Possessive Chain)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "The second noun in an Iḍāfa ('Lord OF the worlds') is always Majrūr (Genitive), triggering the ـِينَ ending.",
+   "status": "live"
+  },
+  {
+   "id": "t_damir_mansub_munfasil",
+   "term": "Ḍamīr Manṣūb Munfaṣil (Detached Accusative Pronoun)",
+   "lens": "Nahw",
+   "pillar": 2,
+   "rule": "When an object pronoun is detached and placed before the verb (Taqdīm), it creates exclusivity: 'You ALONE'.",
+   "status": "live"
+  },
+  {
+   "id": "t_maful_bihi_muqaddam",
+   "term": "Maf'ūl Bihi Muqaddam (Fronted Direct Object)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "Even though it appears first in the sentence, إِيَّاكَ is in the Accusative (Mansūb) object position.",
+   "status": "live"
+  },
+  {
+   "id": "t_fil_mudari",
+   "term": "Fi'l Muḍāri' (Present/Imperfect Verb)",
+   "lens": "Sarf",
+   "pillar": 5,
+   "rule": "Present-tense verbs use prefixes (أ، ن، ي، ت) to show who is doing the action; نَـ (na-) means 'we' (1st Person Plural).",
+   "status": "live"
+  },
+  {
+   "id": "t_fail_mustatir",
+   "term": "Fā'il Mustatir (Hidden Doer Pronoun)",
+   "lens": "Nahw",
+   "pillar": 2,
+   "rule": "Every verb carries its doer inside it; here 'we' (naḥnu) is built directly into نَعْبُدُ.",
+   "status": "live"
+  },
+  {
+   "id": "t_mabni_malum",
+   "term": "Mabnī lil-Ma'lūm (Active Voice)",
+   "lens": "Sarf",
+   "pillar": 8,
+   "rule": "The vowel pattern (na‘budu) is Active Voice because the subject ('we') is actively performing the worship.",
+   "status": "live"
+  },
+  {
+   "id": "t_harf_atf",
+   "term": "Harf 'Aṭf (Conjunction Particle)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "وَ ('and') links two clauses together so the second clause shares the grammatical focus of the first.",
+   "status": "live"
+  },
+  {
+   "id": "t_wazn_istafala",
+   "term": "Wazn Istaf'ala (Derived Verb Form X)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "Adding the letters سْتَ (-sta-) to a root shifts the meaning to 'seeking or asking for' that action (from 'help' to 'seeking help').",
+   "status": "live"
+  },
+  {
+   "id": "t_mudhakkar",
+   "term": "Mudhakkar (Masculine)",
+   "lens": "Sarf",
+   "pillar": 4,
+   "rule": "ـكَ (-ka) addresses a male; ـكِ (-ki) would address a female.",
+   "status": "draft",
+   "suggested": true
+  },
+  {
+   "id": "t_fil",
+   "term": "Fi'l (Verb)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "A word that carries a tense and a doer is a verb; verbs never take اَلْـ.",
+   "status": "draft"
+  },
+  {
+   "id": "t_fil_amr",
+   "term": "Fi'l Amr (Command Verb)",
+   "lens": "Sarf",
+   "pillar": 5,
+   "rule": "A command asks someone to do something; it drops the present-tense prefix: اِهْدِ means 'guide!'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_damir_muttasil_mansub",
+   "term": "Ḍamīr Muttaṣil Manṣūb (Attached Object Pronoun)",
+   "lens": "Nahw",
+   "pillar": 2,
+   "rule": "ـنَا attached to a verb is the receiver 'us', the same letters that mean 'we' elsewhere.",
+   "status": "draft"
+  },
+  {
+   "id": "t_mansub",
+   "term": "Mansūb (Accusative Case)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "The thing an action lands on ends in ـَ (-a): who or what receives it.",
+   "status": "draft"
+  },
+  {
+   "id": "t_mafool_bihi",
+   "term": "Maf'ūl Bihi (Direct Object)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "The direct object is the receiver of the verb; اِهْدِنَا takes two: 'us' and 'the path'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_lam_shamsiyya",
+   "term": "Lām Shamsiyya (Sun Letter)",
+   "lens": "Sarf",
+   "pillar": 6,
+   "rule": "Before a sun letter the lām of اَلْـ is not pronounced and that letter doubles with a shadda: الدِّين is read ad-dīn.",
+   "status": "draft",
+   "suggested": true
+  },
+  {
+   "id": "t_ism_fail",
+   "term": "Ism Fā'il (Active Participle)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "The pattern فَاعِل names the doer: مَالِك is 'the one who owns', كَاتِب 'the one who writes'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_mudaf",
+   "term": "Muḍāf (First Half of Possessive Chain)",
+   "lens": "Nahw",
+   "pillar": 6,
+   "rule": "The first noun of an Iḍāfa drops al- and tanwīn and takes whatever case the sentence needs.",
+   "status": "draft"
+  },
+  {
+   "id": "t_wazn_falan",
+   "term": "Wazn Fa'lān (Intensive Pattern)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "The pattern فَعْلَان describes someone full of the quality: الرَّحْمَٰن is 'full of mercy'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_wazn_faeel",
+   "term": "Wazn Fa'īl (Lasting-Quality Pattern)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "The pattern فَعِيل (رَحِيم, عَلِيم) names a lasting quality; it shares the root ر-ح-م with الرَّحْمَٰن.",
+   "status": "draft"
+  },
+  {
+   "id": "t_badal",
+   "term": "Badal (Substitute)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "A noun that explains the one before it copies its case: صِرَاطَ الَّذِينَ explains الصِّرَاطَ, so both end in ـَ (-a).",
+   "status": "draft"
+  },
+  {
+   "id": "t_ism_mawsul",
+   "term": "Ism Mawṣūl (Relative Pronoun)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "الَّذِينَ means 'those who' and joins a describing clause to a noun.",
+   "status": "draft"
+  },
+  {
+   "id": "t_mabni",
+   "term": "Mabnī (Fixed Ending)",
+   "lens": "Nahw",
+   "pillar": 7,
+   "rule": "Some words never change their ending whatever their role; الَّذِينَ looks the same in every sentence.",
+   "status": "draft"
+  },
+  {
+   "id": "t_fil_madi",
+   "term": "Fi'l Māḍī (Past Verb)",
+   "lens": "Sarf",
+   "pillar": 5,
+   "rule": "A past verb takes endings, not prefixes: ـتَ at the end shows the doer 'you' did it.",
+   "status": "draft"
+  },
+  {
+   "id": "t_wazn_afala",
+   "term": "Wazn Af'ala (Derived Verb Form IV)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "Starting with أَ on a three-letter root often means 'cause or give': نَعِمَ 'be comfortable' becomes أَنْعَمَ 'bestow a favour'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_damir_raf_muttasil",
+   "term": "Ḍamīr Rafʿ Muttaṣil (Attached Subject Pronoun)",
+   "lens": "Nahw",
+   "pillar": 2,
+   "rule": "ـتَ at the end of a past verb is its doer 'you' (2nd person masculine singular).",
+   "status": "draft"
+  },
+  {
+   "id": "t_damir_muttasil_majrur",
+   "term": "Ḍamīr Muttaṣil Majrūr (Attached Pronoun After a Preposition)",
+   "lens": "Nahw",
+   "pillar": 2,
+   "rule": "ـهِمْ means 'them' (3rd person masculine plural); it ends in ـِ because the preposition عَلَى governs it.",
+   "status": "draft"
+  },
+  {
+   "id": "t_ism_mafool",
+   "term": "Ism Maf'ūl (Passive Participle)",
+   "lens": "Sarf",
+   "pillar": 8,
+   "rule": "The pattern مَفْعُول names the one the action is done to: مَغْضُوب 'one who was angered at', مَكْتُوب 'written'.",
+   "status": "draft"
+  },
+  {
+   "id": "t_la_nafy",
+   "term": "Lā (Negation Particle)",
+   "lens": "Nahw",
+   "pillar": 1,
+   "rule": "لَا negates; after غَيْرِ it repeats the 'not' so both groups are clearly excluded.",
+   "status": "draft",
+   "suggested": true
+  },
+  {
+   "id": "t_mudaaf",
+   "term": "Mudaʿʿaf (Doubled Root)",
+   "lens": "Sarf",
+   "pillar": 9,
+   "rule": "A root whose 2nd and 3rd letters match (ض-ل-ل) merges them into one letter with a shadda: ضَالِّين.",
+   "status": "draft",
+   "suggested": true
+  }
+ ]
+}
