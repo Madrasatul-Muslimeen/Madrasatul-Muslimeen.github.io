@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.64",
+    "version": "15.65",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -7973,8 +7973,20 @@
     {
       "version": "15.64",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QCR pop-up Attach list",
+      "integration": {
+        "authorizedOn": "2026-12-04",
+        "integratedOn": "2026-12-04",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "15.65",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "walk pull-downs, choose-ayah, Word Card link, one-row unit fields",
       "integration": {
         "authorizedOn": "2026-12-04",
         "integratedOn": "2026-12-04",
@@ -7983,8 +7995,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.65",
+  "nextUnallocated": "15.66",
   "nextUnallocatedNote": [
+    "v15.65 was allocated to Approach walk choices, 2026-12-04.",
     "v15.64 was allocated to Attach list editable, 2026-12-04.",
     "v15.63 was allocated to Two red checks fixed, 2026-12-04.",
     "v15.62 was allocated to text size sheet, Forms Arabic, QCR pop-up groups, 2026-12-04.",

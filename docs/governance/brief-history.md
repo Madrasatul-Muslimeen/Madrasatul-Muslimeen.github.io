@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.64 on `main`** (5 Dec 2026 Sydney, shown as "v15.64 - 05.Dec.2026"). Quran Study, QCR pop-up: the Attach list (the collections a note can be filed in) can now be edited by the admin, as the Group list already can: rename a collection, archive one (nothing is deleted), or add a new group and file this āyah in it straight away.
+
 **Previous milestone: v15.63 on `main`** (5 Dec 2026 Sydney, shown as "v15.63 - 05.Dec.2026"). Quran Study, two red checks fixed: the QCR pop-up no longer scrolls 2px sideways (its resize handles now sit inside the box), and the text-size "nothing moves" check now measures the sliders against the A± button instead of old absolute positions; the manage-groups mutation check now ends cleanly.
 
 **Previous milestone: v15.62 on `main`** (5 Dec 2026 Sydney, shown as "v15.62 - 05.Dec.2026"). Quran Study, three fixes from the Owner's photos: (1) the Text size sliders in the ⋮ sheet were squeezed into one narrow tile (a CSS source-order clash) and now open full width and scroll into view; (2) the Arabic on the Forms card is 30% smaller (the Owner: "Too big"); (3) in the QCR pop-up the Group list can now be edited by the admin: add a group, rename one, and remove one (remove archives it, nothing is deleted).
