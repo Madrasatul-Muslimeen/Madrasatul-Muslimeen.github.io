@@ -4542,6 +4542,8 @@
   .quran-word-card .kg-row .we-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; grid-template-columns: none; }
   .quran-word-card .kg-row .we-btn { flex: 0 1 auto; width: auto; min-width: 0; min-height: 40px; padding: 0.25rem 0.65rem; font-size: 0.78rem; line-height: 1.2; overflow-wrap: normal; text-align: center; }
   .quran-word-card .kg-row .kg-show { border-style: dashed; cursor: default; }
+  .quran-word-card .kg-row .kg-tick { border-style: dashed; cursor: pointer; min-height: 40px; }
+  .quran-word-card .kg-row .kg-tick[aria-pressed="true"] { border-style: solid; }
   /* The Owner, 20 Nov 2026 (Bewley): an āyah set as the book sets it. Each line is a breath; each nested line steps in; a stanza break leaves one line of space. */
   .ayah-translation.ayah-rhythm { white-space: normal; }
   .ayah-rhythm .ayah-rhythm-line { display: block; padding-inline-start: calc(var(--i, 0) * 1.4em); }
@@ -21625,6 +21627,15 @@
       renderLearnNextSheet(true);
       try { await vocabWrite(items); } catch (error) { console.warn("Already-known tick", error); } finally { knownBusy = ""; renderLearnNextSheet(true); refreshLearnNextBar(); }
     }
+    /** A curated Already-known chip on the Word card (the Owner, 4 Dec 2026, choice B): mark THIS word known, or take back the reader's own mark. */
+    async function knownChipTick(lemma, isKnown) {
+      if (knownBusy || !learnNextCtx) return;
+      const items = [{ lemma, state: isKnown ? "not_started" : "achieved" }].filter((it) => (isKnown ? knownOwn(it.lemma) : !learnNextIsKnown({ l: it.lemma })));
+      if (!items.length) return; // known through another route (Family, the language list): not the reader's own mark, never un-known from here
+      knownBusy = t("Saving {n} words…", { n: num(1) });
+      if (quranWordCardState?.open) renderPersistentWordCard();
+      try { await vocabWrite(items); } catch (error) { console.warn("Already-known chip", error); } finally { knownBusy = ""; if (quranWordCardState?.open) renderPersistentWordCard(); refreshLearnNextBar(); }
+    }
     function knownListLemmas(k) {
       const kl = knownLists();
       return kl ? (kl.lists.find((l) => l.k === k)?.lemmas ?? []) : [];
@@ -25567,7 +25578,11 @@
         return "";
       }
       const base = knownGroupsBase();
-      const marks = knownGroupMarks({ groups: base.lists, state: banglaState, lemma }).map((m) => ({ ...m, title: knownGroupTitle(m.k).main }));
+      // The Owner, 4 Dec 2026 (chips, choice B, Architect-approved): a curated chip the word is IN is tappable and marks this one word known (Achieved),
+      // through the same write as Learn next's tick -- the word's own existing progress record, nothing new stored. Tapping it again clears only a mark
+      // the reader's own record holds; a word known through another route (Family, the language list) stays known. The chip shows ticked when the word is known.
+      const lnc = learnNextCtx, wordKnown = !!lnc && learnNextIsKnown({ l: lemma });
+      const marks = knownGroupMarks({ groups: base.lists, state: banglaState, lemma }).map((m) => ({ ...m, title: knownGroupTitle(m.k).main, ...(!m.kind && m.k !== KNOWN_LANGUAGE_GROUP && m.member && lnc ? { tap: true, known: wordKnown, busy: !!knownBusy } : {}) }));
       return knownMarksRowHtml({ lemma, heading: knownHeadingText(getAppLang() === "bn" ? "আগে থেকেই জানা" : "Already Known"), marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
     }
     /** A Bangla word counts as known, so a mark here changes "You already know N words" and may change the next word: the bar is read again. */
@@ -25592,7 +25607,7 @@
       refreshLearnNextBar();
     }
     function wireBanglaFor(content) {
-      wireBanglaMarkRow(content, (lemma, kind) => banglaChanged(toggleBanglaKind(banglaState, lemma, kind, { canAdmin: canAdminCatalogueClientSide() })));
+      wireBanglaMarkRow(content, (lemma, kind) => banglaChanged(toggleBanglaKind(banglaState, lemma, kind, { canAdmin: canAdminCatalogueClientSide() })), (lemma, isKnown) => knownChipTick(lemma, isKnown));
       wireBanglaBlock(content, {
         onWord: (lemma, on) => banglaChanged(setBanglaWord(banglaState, lemma, on, { canAdmin: canAdminCatalogueClientSide() })),
         onList: (id) => banglaChanged({ ...banglaState, list: id }),

@@ -23,6 +23,8 @@ const MUT = {
   oldmark: [UI, '  return `<div class="bnw" data-bangla-block>\n', '  return `<div class="bnw" data-bangla-block>\n    <button type="button" class="bnw-mark" data-bangla-word="${esc(lemma)}">Also in Bangla</button>\n'],
   noknown: [PAGE, "return row ? { word: row.l, meaning: learnNextMeaning(row), count: row.n, rank: row.r, known } : null;", "return row ? { word: row.l, meaning: learnNextMeaning(row), count: row.n, rank: row.r } : null;"],
   bigarabic: [PAGE, "  .quran-word-card .word-card-learnnext .word-card-learnnext-ar { font-size: calc(var(--wc-small-ar) * 0.56); }", ""],
+  clearother: [PAGE, "(isKnown ? knownOwn(it.lemma) : !learnNextIsKnown({ l: it.lemma }))", "(isKnown ? true : !learnNextIsKnown({ l: it.lemma }))"],
+  notick: [UI, 'm.tap\n    ? `<button', 'false\n    ? `<button'],
   oldorder: [CARD, "    ${markLearnRowHtml}\n    ${banglaMarkHtml}\n    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}\n", "    ${markLearnRowHtml}\n    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}\n    ${banglaMarkHtml}\n"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -78,8 +80,9 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   check(`${tag} the tappable chips are the Vocab List's Ebadah, Daily Life and Names in My Language groups, in its order: ${W.chips.join(" · ")}`, !!mk && mk.chips.map((c) => c.text).join("|") === W.chips.join("|") && mk.chips.map((c) => c.kind).join() === "rituals,bangla,names", JSON.stringify(mk?.chips.map((c) => c.text)));
   check(`${tag} the chips are at least 40px tall, inside the card, nothing cut (they wrap: the Vocab List titles are long)`, !!mk && mk.chips.every((c) => c.h >= 40 && c.left >= mk.cardL - 1 && c.right <= mk.cardR + 1 && !c.cut), JSON.stringify(mk?.chips));
   check(`${tag} none is pressed for a word nobody marked`, !!mk && mk.chips.every((c) => !c.on), JSON.stringify(mk?.chips));
-  const all = await ev(() => [...document.querySelectorAll("[data-known-marks] [data-known-group]")].map((b) => ({ k: b.dataset.knownGroup, on: b.getAttribute("aria-pressed") === "true", tap: b.hasAttribute("data-bangla-kind") })));
-  check(`${tag} the group holds the Vocab List's seven categories in its order; Allah's Names is lit for this word; only Ebadah, Daily Life and Names in My Language can be tapped`, all.map((c) => c.k).join() === "allah,prophets,people,ibadah,daily,language,bnnames" && all.find((c) => c.k === "allah")?.on === true && all.filter((c) => c.tap).map((c) => c.k).join() === "ibadah,daily,bnnames", JSON.stringify(all));
+  await P.waitForSelector("[data-known-marks] [data-known-tick]", { timeout: 15000 }).catch(() => {}); // the tick chips need the Learn next list, which loads a moment after the card
+  const all = await ev(() => [...document.querySelectorAll("[data-known-marks] [data-known-group]")].map((b) => ({ k: b.dataset.knownGroup, on: b.getAttribute("aria-pressed") === "true", tap: b.hasAttribute("data-bangla-kind"), tick: b.hasAttribute("data-known-tick") })));
+  check(`${tag} the group holds the Vocab List's seven categories in its order; Allah's Names is a tick chip for this word (the Owner, 4 Dec 2026: marks this word known, lit once it is known); Ebadah, Daily Life and Names in My Language set a kind`, all.map((c) => c.k).join() === "allah,prophets,people,ibadah,daily,language,bnnames" && all.find((c) => c.k === "allah")?.tick === true && all.find((c) => c.k === "allah")?.on === false && all.filter((c) => c.tick).map((c) => c.k).join() === "allah" && all.filter((c) => c.tap).map((c) => c.k).join() === "ibadah,daily,bnnames", JSON.stringify(all.map((c) => [c.k, +c.on, +c.tap, +c.tick])));
 
   // ---- the Learn the Next Word bar
   const bar = await ev(() => { const b = document.querySelector(".word-card-learnnext"); return b ? { text: b.innerText, title: b.querySelector(".word-card-learnnext-title")?.textContent, known: b.querySelector("[data-learn-next-known]")?.textContent ?? "" } : null; });
@@ -123,6 +126,29 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     await tap("bangla");
     s = await saved();
     check(`${tag} switching the last one off takes the word out of the list`, !s.admin.includes(lemma) && !(lemma in (s.kinds.admin ?? {})) && (await pressed()) === "", JSON.stringify(s));
+  }
+  // ---- the Owner, 4 Dec 2026 (chips, choice B): a curated chip the word is in marks THIS word known, in its own existing progress record
+  {
+    const tickState = () => ev(() => { const b = document.querySelector("[data-known-marks] [data-known-tick]"); return b ? b.getAttribute("aria-pressed") === "true" : null; });
+    const lemmaWrites = (from) => P.evaluate((n) => (window.__stubWriteData || []).slice(n).filter((w) => w.col === "quranLemmaProgress").map((w) => ({ id: w.id, state: w.data?.state ?? null })), from);
+    const n0 = await P.evaluate(() => window.__stubWriteData?.length ?? 0);
+    const before = await tickState();
+    check(`${tag} the Allah chip is a tick chip, not yet lit for a word nobody marked known`, before === false, String(before));
+    await P.evaluate(() => document.querySelector("[data-known-marks] [data-known-tick]")?.click()); await P.waitForTimeout(2500);
+    const w1 = await lemmaWrites(n0);
+    check(`${tag} tapping it writes ONE existing lemma-progress record as achieved (nothing new stored), and the chip lights`, w1.length === 1 && w1[0].state === "achieved" && /__wbw__/.test(w1[0].id) && (await tickState()) === true, JSON.stringify(w1));
+    const n1 = await P.evaluate(() => window.__stubWriteData?.length ?? 0);
+    await P.evaluate(() => document.querySelector("[data-known-marks] [data-known-tick]")?.click()); await P.waitForTimeout(2500);
+    const w2 = await lemmaWrites(n1);
+    check(`${tag} tapping it again takes back the reader's own mark (writes not_started, never a delete)`, w2.length === 1 && w2[0].state === "not_started" && (await tickState()) === false, JSON.stringify(w2));
+    // known through ANOTHER route (the language list), not the reader's own mark: the chip shows it known, and a tap never un-knows it
+    await tap("bangla"); await P.waitForTimeout(600);
+    const n2 = await P.evaluate(() => window.__stubWriteData?.length ?? 0);
+    const litOther = await tickState();
+    await P.evaluate(() => document.querySelector("[data-known-marks] [data-known-tick]")?.click()); await P.waitForTimeout(2000);
+    const w3 = await lemmaWrites(n2);
+    check(`${tag} a word known through another route shows the chip lit, and tapping it writes nothing (never un-known from here)`, litOther === true && w3.length === 0 && (await tickState()) === true, JSON.stringify([litOther, w3]));
+    await tap("bangla");
   }
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|net::|api\.quran/.test(e)).length === 0, errors.slice(0, 2).join(" | "));
   await ctx.close();
