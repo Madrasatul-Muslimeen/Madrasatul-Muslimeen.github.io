@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.67 on `main`** (5 Dec 2026 Sydney, shown as "v15.67 - 05.Dec.2026"). Stumble to Unlock, phase 1 (nothing visible to readers yet): the data and the rules for the new Quranic-Arabic grammar module are in the repository, with no page and no change to any screen. The Owner's own āyāt 1:2 and 1:5 are live data; every draft is hidden unless the Owner-review switch is on.
+
 **Previous milestone: v15.66 on `main`** (5 Dec 2026 Sydney, shown as "v15.66 - 05.Dec.2026"). Quran Study, QCR pop-up: the Level list can now be edited by the admin, like the Group and Attach lists: add a Level, rename one (built-in ones too, keeping their ids), or hide one (hidden, never deleted); new Levels get their own permanent ids (`lv_...`) and a collection can carry them.
 
 **Previous milestone: v15.65 on `main`** (5 Dec 2026 Sydney, shown as "v15.65 - 05.Dec.2026"). Quran Study: the Approach walk (the step-by-step guide) now has Approach and Unit pull-downs in its header; Word by Word on a Range, Surah or other bigger unit first asks which āyah, then walks its words; its Word Card step opens the real Word Card with "Back to the walk"; the Study Unit, number, Surah and Āyah fields sit in one row on a tablet or computer; and the ⋮ Word by Word tile now shows the state that really draws the Read-on screen.
