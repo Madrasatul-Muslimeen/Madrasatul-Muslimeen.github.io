@@ -19709,7 +19709,16 @@
         const practising = new Set();
         const learning = new Set();
         const realWords = new Set();
+        // Load-speed contract ("Records: one chunk per surah", the Architect, 4 Dec 2026): the Aʿūdhu block's words belong to other sūrahs (2 and 3), and every Read shows that block, so a
+        // sūrah that only the opening block names is tinted from a chunk that is ALREADY loaded and is never read just for it. A tap on such a word loads what the Word card needs on demand.
+        const onPage = new Set();
+        for (const el of initial) { if (el.closest("[data-opening-block]")) continue; try { onPage.add(parseQuranWordOccurrenceId(el.dataset.wordOccurrence).surah); } catch { /* not a word */ } }
         for (const [surahNum, ids] of bySurah) {
+          if (!onPage.has(surahNum)) {
+            let cached = false;
+            try { cached = wordProgressFor({ tenantId, personId: subjectPersonId, occurrenceId: [...ids][0], confirmationRequired }).loaded === true; } catch { /* not readable yet */ }
+            if (!cached) continue;
+          }
           const surahData = await getSurah(surahNum);
           await getSurahProgress(db, { tenantId, personId: subjectPersonId, surah: surahNum });
           const scope = [...ids];
