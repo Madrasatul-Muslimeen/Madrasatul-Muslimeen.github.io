@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.63 on `main`** (5 Dec 2026 Sydney, shown as "v15.63 - 05.Dec.2026"). Quran Study, two red checks fixed: the QCR pop-up no longer scrolls 2px sideways (its resize handles now sit inside the box), and the text-size "nothing moves" check now measures the sliders against the A± button instead of old absolute positions; the manage-groups mutation check now ends cleanly.
+
 **Previous milestone: v15.62 on `main`** (5 Dec 2026 Sydney, shown as "v15.62 - 05.Dec.2026"). Quran Study, three fixes from the Owner's photos: (1) the Text size sliders in the ⋮ sheet were squeezed into one narrow tile (a CSS source-order clash) and now open full width and scroll into view; (2) the Arabic on the Forms card is 30% smaller (the Owner: "Too big"); (3) in the QCR pop-up the Group list can now be edited by the admin: add a group, rename one, and remove one (remove archives it, nothing is deleted).
 
 **Previous milestone: v15.61 on `main`** (4 Dec 2026 Sydney, shown as "v15.61 - 04.Dec.2026"). Quran Study, speed fix: opening any sūrah in Read no longer makes four extra reads just to colour the five Aʿūdhu words (they belong to sūrahs 2 and 3); those words are tinted only from data already loaded, and tapping one still opens its Word card. This repairs a load-speed regression that came in with v15.56. The Practising-word check that expected an old amber colour now expects its violet.
