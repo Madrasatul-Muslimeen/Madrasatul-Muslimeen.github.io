@@ -17,7 +17,7 @@ const MUT = {
   wrongnounlock: [JS, "S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }", "if (prompt().terms.includes(g.dataset.guess)) S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }"],
   tinyword: [PAGE, ".btn { min-height: 44px;", ".btn { min-height: 18px;"],
   noreview: [JS, 'if (e.target.id === "rv") { S.review = e.target.checked;', 'if (e.target.id === "rv") { S.review = false;'],
-  gateoff: [JS, "let mayReview = false;", "let mayReview = true;"],
+  gateoff: [JS, 'mayReview = M.canReviewDrafts(JSON.parse(read(CONTEXT_KEY) ?? "null"));', "mayReview = true;"],
   retyped: [JS, 'const segs = M.markSpans(qw?.arabic ?? "", P.spans)', 'const segs = M.markSpans("رَبِّ", P.spans)'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
