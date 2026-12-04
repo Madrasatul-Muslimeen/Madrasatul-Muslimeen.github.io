@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.60 on `main`** (4 Dec 2026 Sydney, shown as "v15.60 - 04.Dec.2026"). Quran Study, Word card: the dashed Already-known chips a word belongs to (Allah's Names, Prophets' Names, Well-Known Names) can now be tapped to mark that word known, and tapped again to take back the reader's own mark; a word known another way (Family, the language list) stays known. It uses the same write as Learn next's tick and the word's own existing progress record, so nothing new is stored, on the Owner's choice B. A check that went red after Mastered (the Word card five-levels Family-group check) is re-pointed.
+**Current milestone: v15.61 on `main`** (4 Dec 2026 Sydney, shown as "v15.61 - 04.Dec.2026"). Quran Study, speed fix: opening any sūrah in Read no longer makes four extra reads just to colour the five Aʿūdhu words (they belong to sūrahs 2 and 3); those words are tinted only from data already loaded, and tapping one still opens its Word card. This repairs a load-speed regression that came in with v15.56. The Practising-word check that expected an old amber colour now expects its violet.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

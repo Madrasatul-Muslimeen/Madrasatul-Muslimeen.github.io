@@ -3407,3 +3407,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.58** (2026-12-03): five-levels check for window buttons.
 - **v15.59** (2026-12-04): Mastered word stage.
 - **v15.60** (2026-12-04): tappable Already-known chips.
+- **v15.61** (2026-12-04): Aʿūdhu words no longer cost extra reads.
