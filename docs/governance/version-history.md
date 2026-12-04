@@ -1205,3 +1205,4 @@ total). Allocated by the MMSA Architect.
 15.57: Learning tint, word-progress question placement. Allocated by the MMSA Architect.
 15.58: five-levels check for window buttons. Allocated by the MMSA Architect.
 15.59: Mastered word stage. Allocated by the MMSA Architect.
+15.60: tappable Already-known chips. Allocated by the MMSA Architect.

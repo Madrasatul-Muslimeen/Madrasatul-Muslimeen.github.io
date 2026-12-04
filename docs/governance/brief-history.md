@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.59 on `main`** (4 Dec 2026 Sydney, shown as "v15.59 - 04.Dec.2026"). Quran Study, word progress: "Mastered" is now a word stage above Achieved (stored as the one-letter code `m`; it counts as known wherever Achieved does and waits for a supervisor where confirmation is on), and the "Not started" button is gone: tapping the lit stage clears it. Older builds read an `m` as "not started" without a crash; no Rules change. On the Owner's word ("We don't need 'not started'. delete it. Add 'Mastered' after 'achieved' as the higher status.").
+
 **Previous milestone: v15.58 on `main`** (4 Dec 2026 Sydney, shown as "v15.58 - 04.Dec.2026"). Test-only release: the Word card's "five levels" check no longer fails on the window buttons (full, minimise) that sit between ⓘ and ×; it was a stale check, not an app defect, and the app is unchanged.
 
 **Previous milestone: v15.57 on `main`** (4 Dec 2026 Sydney, shown as "v15.57 - 04.Dec.2026"). Quran Study: a word being Learned now wears its own tint in the Āyah (like Practising and Achieved), and the Word card's "change the other mark" question now sits directly under the stage buttons instead of off the screen, on the Owner's word ("2.B. 1.B."). "Mastered instead of Not started" and tappable Already-known chips wait on decisions.
