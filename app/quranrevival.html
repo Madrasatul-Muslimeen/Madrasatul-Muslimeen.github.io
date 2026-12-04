@@ -5388,6 +5388,12 @@
   .qcr-pop { position: fixed; inset: 0; z-index: 940; background: rgba(8, 14, 26, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .qcr-pop[hidden] { display: none; }
   .qcr-pop-box { width: min(34rem, 100%); max-height: 100%; overflow-y: auto; background: #fffdf6; color: #1b1b16; border-radius: 1rem; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45); padding: 0 1rem 1rem; box-sizing: border-box; }
+  /* The window's eight resize handles (minimise.js) sit 2px OUTSIDE their box by default, which made this scrolling box 2px wider than itself (a sideways scroll, found by qcr-popup-browser "no sideways scroll");
+     inside the box, as the Approach sheet does, they cost nothing. */
+  .qcr-pop-box > .mm-h[data-h="e"], .qcr-pop-box > .mm-h[data-h="ne"], .qcr-pop-box > .mm-h[data-h="se"] { right: 0; }
+  .qcr-pop-box > .mm-h[data-h="w"], .qcr-pop-box > .mm-h[data-h="nw"], .qcr-pop-box > .mm-h[data-h="sw"] { left: 0; }
+  .qcr-pop-box > .mm-h[data-h="n"], .qcr-pop-box > .mm-h[data-h="ne"], .qcr-pop-box > .mm-h[data-h="nw"] { top: 0; }
+  .qcr-pop-box > .mm-h[data-h="s"], .qcr-pop-box > .mm-h[data-h="se"], .qcr-pop-box > .mm-h[data-h="sw"] { bottom: 0; }
   .qcr-pop-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0; margin-bottom: 0.6rem; background: #fffdf6; border-bottom: 1px solid #eadfc3; }
   .qcr-pop-back { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: 0 0.8rem; border: 1px solid #c9a24b; border-radius: 0.6rem; background: #1F3A6E; color: #fff; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
   .qcr-pop-title { flex: 1 1 auto; font-weight: 700; color: #1F3A6E; min-width: 0; overflow-wrap: anywhere; }

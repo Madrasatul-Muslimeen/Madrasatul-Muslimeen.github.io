@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.62 on `main`** (5 Dec 2026 Sydney, shown as "v15.62 - 05.Dec.2026"). Quran Study, three fixes from the Owner's photos: (1) the Text size sliders in the ⋮ sheet were squeezed into one narrow tile (a CSS source-order clash) and now open full width and scroll into view; (2) the Arabic on the Forms card is 30% smaller (the Owner: "Too big"); (3) in the QCR pop-up the Group list can now be edited by the admin: add a group, rename one, and remove one (remove archives it, nothing is deleted).
+**Current milestone: v15.63 on `main`** (5 Dec 2026 Sydney, shown as "v15.63 - 05.Dec.2026"). Quran Study, two red checks fixed: the QCR pop-up no longer scrolls 2px sideways (its resize handles now sit inside the box), and the text-size "nothing moves" check now measures the sliders against the A± button instead of old absolute positions; the manage-groups mutation check now ends cleanly.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
