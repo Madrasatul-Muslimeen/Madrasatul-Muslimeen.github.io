@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.58 on `main`** (4 Dec 2026 Sydney, shown as "v15.58 - 04.Dec.2026"). Test-only release: the Word card's "five levels" check no longer fails on the window buttons (full, minimise) that sit between ⓘ and ×; it was a stale check, not an app defect, and the app is unchanged.
+**Current milestone: v15.59 on `main`** (4 Dec 2026 Sydney, shown as "v15.59 - 04.Dec.2026"). Quran Study, word progress: "Mastered" is now a word stage above Achieved (stored as the one-letter code `m`; it counts as known wherever Achieved does and waits for a supervisor where confirmation is on), and the "Not started" button is gone: tapping the lit stage clears it. Older builds read an `m` as "not started" without a crash; no Rules change. On the Owner's word ("We don't need 'not started'. delete it. Add 'Mastered' after 'achieved' as the higher status.").
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
