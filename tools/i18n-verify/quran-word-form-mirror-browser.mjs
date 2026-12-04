@@ -51,7 +51,7 @@ async function openWord(page, ayah, pos) {
   }, null, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(500);
 }
-const press = async (page, state) => { await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); await page.waitForTimeout(900); };
+const press = async (page, state) => { if (state === "not_started") { const own = await page.$("#quranWordCardMount [data-word-progress-own]"); if (own) await own.click(); } else await page.click(`#quranWordCardMount [data-word-progress-state="${state}"]`); /* no Not started button since the Owner, 4 Dec 2026: clearing = tapping the lit stage */ await page.waitForTimeout(900); };
 const card = (page) => page.evaluate(() => {
   const b = document.querySelector("#quranWordCardMount [data-word-progress]");
   if (!b) return null;
@@ -127,7 +127,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
       pressed: document.querySelector('#quranWordCardMount [data-word-progress-state][aria-pressed="true"]')?.dataset.wordProgressState ?? null,
       line: !!document.querySelector("#quranWordCardMount [data-word-progress-known-elsewhere]"),
     }));
-    check(`${tag} ...and its card is back to Not started, with no "known" line`, backCard.pressed === "not_started" && !backCard.line, JSON.stringify(backCard));
+    check(`${tag} ...and its card is back to nothing marked (no Not started button since the Owner, 4 Dec 2026), with no "known" line`, backCard.pressed == null && !backCard.line, JSON.stringify(backCard));
     await goAyah(page, 6);
 
     // Basic / Depth stay Not applicable for a word with no dictionary word.

@@ -32,8 +32,8 @@ const LANE = { tenantId: "t1", personId: "p1", level: "wbw", surah: 2, ayah: 282
 
 // --- 1. Contract and vocabulary -------------------------------------------
 check("the contract is named and versioned", () => assert.equal(WORD_PROGRESS_CONTRACT, "quran-word-progress:v1"));
-check("a word's ramp is four rungs (Practising added, decision 59), not the Study Unit's six", () =>
-  assert.deepEqual(WBW_WORD_STATES, ["not_started", "learning", "practising", "achieved"]));
+check("a word's ramp is five rungs (Practising added, decision 59; Mastered above Achieved, the Owner 4 Dec 2026), not the Study Unit's six", () =>
+  assert.deepEqual(WBW_WORD_STATES, ["not_started", "learning", "practising", "achieved", "mastered"]));
 check("not_applicable is deliberately not a word state", () =>
   assert.ok(!WBW_WORD_STATES.includes("not_applicable")));
 check("review states mirror records.js confirmState", () =>

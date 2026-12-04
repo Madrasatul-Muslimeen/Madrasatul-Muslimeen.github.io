@@ -347,7 +347,7 @@ await check("a v2 occurrence id is refused before any write", async () => {
   assert.equal(store.size, 0);
 });
 await check("an unknown state is refused before any write", async () => {
-  await assert.rejects(data.setWordState(DB, { ...SELF, occurrenceId: OCC(1, 1, 1), state: "mastered", nowIso: "2026-09-13T10:00:00.000Z" }), /Unknown WbW word state/);
+  await assert.rejects(data.setWordState(DB, { ...SELF, occurrenceId: OCC(1, 1, 1), state: "bogus", nowIso: "2026-09-13T10:00:00.000Z" }), /Unknown WbW word state/);
   assert.equal(store.size, 0);
 });
 await check("a stored document from a future contract is refused, not read as v1", async () => {

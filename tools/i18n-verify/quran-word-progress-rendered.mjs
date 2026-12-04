@@ -136,7 +136,7 @@ for (const lang of ["en", "bn"]) {
     };
   });
   check(`[${lang}] the progress block really renders, on screen`, !!block && block.onScreen, JSON.stringify(block));
-  check(`[${lang}] four state buttons, in order`, JSON.stringify(block?.buttons.map((b) => b.state)) === '["not_started","learning","practising","achieved"]', JSON.stringify(block?.buttons));
+  check(`[${lang}] four state buttons, in order`, JSON.stringify(block?.buttons.map((b) => b.state)) === '["learning","practising","achieved","mastered"]', JSON.stringify(block?.buttons));
   check(`[${lang}] every state button is a real finger target (>=40px)`,
     block?.buttons.every((b) => b.h >= 40 && b.w >= 40), JSON.stringify(block?.buttons.map((b) => [b.w, b.h])));
   check(`[${lang}] the four buttons are one row, or a tidy 2 x 2 (never ragged)`,
@@ -280,7 +280,7 @@ console.log(`\n=== managed student, approval and teacher decision ===`);
     };
   });
   check("[sup] p1's seeded achieved state did NOT follow the switch to p2",
-    asStudent && asStudent.pressed[0] === "not_started", JSON.stringify(asStudent?.pressed));
+    asStudent && asStudent.pressed.length === 0, JSON.stringify(asStudent?.pressed));
   check("[sup] p2 has read nothing of p1's coverage either",
     asStudent?.coverage?.[0] === 0 && asStudent?.coverage?.[1] === 4, JSON.stringify(asStudent?.coverage));
 

@@ -63,7 +63,7 @@ check("the two lanes are named exactly as occurrence progress names them", () =>
 check("WbW word states and review states are the SAME arrays occurrence progress exports -- reused, not re-typed", () => {
   assert.equal(WBW_WORD_STATES, OCC_WBW_WORD_STATES, "the lemma module re-typed the word states instead of reusing them");
   assert.equal(WBW_REVIEW_STATES, OCC_WBW_REVIEW_STATES, "the lemma module re-typed the review states instead of reusing them");
-  assert.deepEqual(WBW_WORD_STATES, ["not_started", "learning", "practising", "achieved"]);
+  assert.deepEqual(WBW_WORD_STATES, ["not_started", "learning", "practising", "achieved", "mastered"]);
   assert.deepEqual(WBW_REVIEW_STATES, ["pending", "confirmed", "returned"]);
 });
 // Updated in place 12 Oct 2026 (decisions 101/103): a fourth level, Intermediate, between Basic and Depth.
