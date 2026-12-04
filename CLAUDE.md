@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v15.66 on `main`** (5 Dec 2026 Sydney, shown as "v15.66 - 05.Dec.2026"). Quran Study, QCR pop-up: the Level list can now be edited by the admin, like the Group and Attach lists: add a Level, rename one (built-in ones too, keeping their ids), or hide one (hidden, never deleted); new Levels get their own permanent ids (`lv_...`) and a collection can carry them.
+**Current milestone: v15.67 on `main`** (5 Dec 2026 Sydney, shown as "v15.67 - 05.Dec.2026"). Stumble to Unlock, phase 1 (nothing visible to readers yet): the data and the rules for the new Quranic-Arabic grammar module are in the repository, with no page and no change to any screen. The Owner's own āyāt 1:2 and 1:5 are live data; every draft is hidden unless the Owner-review switch is on.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
