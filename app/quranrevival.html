@@ -25559,6 +25559,19 @@
       } catch { /* the link still opens Stumble */ }
     }
     document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-forms]")) rememberWordPlace(); }, true);
+    /** The same for the Approach walk's link into Stumble to Unlock: the Approach and the step are written into this page's address, so ← Back reopens the walk where it was (qpWalk=<approachId>.<step>). */
+    function rememberWalkPlace() {
+      try {
+        const w = approachWalk;
+        if (!w || !walkFor(w.approachId)) return;
+        const u = new URL(location.href);
+        u.searchParams.set("qpSurah", String(currentSurahNum)); u.searchParams.set("qpAyah", String(currentAyahNum));
+        u.searchParams.set("qpWalk", `${w.approachId}.${w.at}`);
+        u.searchParams.set("qpView", "read"); u.searchParams.delete("qpUnit"); u.searchParams.delete("qpCard"); u.searchParams.delete("qpWord");
+        history.replaceState(history.state, "", u);
+      } catch { /* the link still opens Stumble */ }
+    }
+    document.addEventListener("click", (e) => { if (e.target.closest?.("[data-aw-stumble]")) rememberWalkPlace(); }, true);
 
     // ===== The intention reminder (PCF MSA J05). Shown when the Read view opens; never at start-up (I9). Per device, per person. =====
     const intentionStyleEl = document.createElement("style"); // "A page is a page" (shell round 17; the Architect, 4 Nov 2026): above a Mushaf page the card is ONE line (the intention clipped with …,
@@ -28425,6 +28438,13 @@
         const level = params.get("qpLevel");
         try { const u = new URL(location.href); u.searchParams.delete("qpWord"); u.searchParams.delete("qpLevel"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
         await openWordOccurrenceAt(surah, ayah, Number(word[3]), "read", level ? { level } : null);
+      }
+      // ...and the Approach walk the reader left from (the Grammar link into Stumble), once, on the same step.
+      const walkKey = /^([A-Za-z0-9_-]+)\.(\d{1,2})$/.exec(params.get("qpWalk") ?? "");
+      if (walkKey) {
+        try { const u = new URL(location.href); u.searchParams.delete("qpWalk"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
+        const wk = walkFor(walkKey[1]);
+        if (wk && Number(walkKey[2]) < walkScreens(wk).length) { openApproachWalk(walkKey[1], t("Back"), openApproachWheel); approachWalk.at = Number(walkKey[2]); paintApproachWalk(); }
       }
       const unit = params.get("qpUnit");
       if (params.get("qpView") === "note" && unit) {
