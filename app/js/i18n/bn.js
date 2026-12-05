@@ -5359,6 +5359,8 @@ export const BN = {
   "Study its grammar": "এর ব্যাকরণ পড়ুন",
   "Grammar": "ব্যাকরণ",
   "Where you met this": "যেখানে এটি দেখেছেন",
+  "Word Card": "শব্দ কার্ড",
+  "Grammar approach card": "ব্যাকরণ পদ্ধতির কার্ড",
   "Not met in the lessons yet": "পাঠে এখনও আসেনি",
   "Back to the lesson": "পাঠে ফিরুন",
   "Back to the list": "তালিকায় ফিরুন",

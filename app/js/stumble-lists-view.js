@@ -5,6 +5,17 @@ import * as Lm from "./stumble-lists.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+/** The Grammar approach's permanent id (a check binds it to app/js/approach-walk.js); the walk opens on its first step. */
+export const GRAMMAR_APPROACH_ID = "approach_06";
+/** Two ways out of an open entry, each a plain link with a way back (back=1; the page writes this entry into its own address before leaving, so ← Back reopens it):
+ *  the Word Card of the first word where the lessons met this entry (none when the lessons never met it: never a dead end), and the Grammar approach card. */
+export function outLinksHtml(met, t) {
+  const m = met[0], ayah = m?.ayah ?? 2;
+  const word = m ? `<a class="btn small" data-leave data-open-word href="./quranrevival.html?word=1:${m.ayah}:${m.position}&back=1">${esc(t("Word Card"))} →</a>` : "";
+  const grammar = `<a class="btn small" data-leave data-open-grammar href="./quranrevival.html?qpSurah=1&qpAyah=${ayah}&qpWalk=${GRAMMAR_APPROACH_ID}.0&qpView=read&back=1">${esc(t("Grammar approach card"))} →</a>`;
+  return `<div class="bar" data-entry-out>${word} ${grammar}</div>`;
+}
+
 /**
  * @param {object} p
  *   lists      visible lists (visibleLists), prefs (createPrefs), openEntry (entry id | null), quiz ({ pillar, seed, picked, result } | null),
@@ -24,7 +35,7 @@ export function listsViewHtml({ lists, prefs, openEntry, quiz, lesson, wordLabel
       const links = met.length
         ? met.map((m) => `<button class="btn small" data-goto-ayah="${m.ayah}" data-goto-word="${m.position}" data-goto-prompt="${esc(m.promptId)}">${esc(t("Āyah {surah}:{n}", { surah: num(1), n: num(m.ayah) }))} · ${esc(wordLabel(m.ayah, m.position))}</button>`).join(" ")
         : `<span class="note">${esc(t("Not met in the lessons yet"))}</span>`;
-      return `${base}<tr class="more"><td colspan="${l.columns.length + 1}"><p class="note">${esc(e.hint.en)}</p><p><b>${esc(t("Where you met this"))}</b></p><div class="bar">${links}</div></td></tr>`;
+      return `${base}<tr class="more"><td colspan="${l.columns.length + 1}"><p class="note">${esc(e.hint.en)}</p><p><b>${esc(t("Where you met this"))}</b></p><div class="bar">${links}</div>${outLinksHtml(met, t)}</td></tr>`;
     }).join("");
     let formsHtml = "";
     const sec = (l.sections ?? []).find((x) => x.kind === "verbForms");
@@ -37,7 +48,7 @@ export function listsViewHtml({ lists, prefs, openEntry, quiz, lesson, wordLabel
         if (!open || !r.termId) return base;
         const met = Lm.entryAyat({ termIds: [r.termId] }, lesson);
         const links = met.length ? met.map((m) => `<button class="btn small" data-goto-ayah="${m.ayah}" data-goto-word="${m.position}" data-goto-prompt="${esc(m.promptId)}">${esc(t("Āyah {surah}:{n}", { surah: num(1), n: num(m.ayah) }))} · ${esc(wordLabel(m.ayah, m.position))}</button>`).join(" ") : `<span class="note">${esc(t("Not met in the lessons yet"))}</span>`;
-        return `${base}<tr class="more"><td colspan="4"><p><b>${esc(t("Where you met this"))}</b></p><div class="bar">${links}</div></td></tr>`;
+        return `${base}<tr class="more"><td colspan="4"><p><b>${esc(t("Where you met this"))}</b></p><div class="bar">${links}</div>${outLinksHtml(met, t)}</td></tr>`;
       }).join("");
       formsHtml = `<h3>${esc(sec.title.en)}</h3><div class="tbl"><table class="forms"><thead><tr><th scope="col">${esc(t("Form"))}</th><th scope="col">${esc(t("Present"))}</th><th scope="col">${esc(t("Verbal noun"))}</th><th scope="col">${esc(t("Meaning"))}</th></tr></thead><tbody>${fr}</tbody></table></div>`;
     }

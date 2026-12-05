@@ -49,6 +49,7 @@ export async function initStumblePage(root) {
       S.tab = "lists"; S.scrollTo = `pl-${lp}`;
       S.listPrefs.off[lp] = false; delete S.listPrefs.off[lp];
       if (qs.get("form")) S.openEntry = `form:${+qs.get("form")}`;
+      if (/^[A-Za-z0-9:_.-]{1,60}$/.test(qs.get("entry") ?? "")) S.openEntry = qs.get("entry"); // coming back from an entry's Word Card / Grammar approach link
     }
     // ?surah=1&ayah=<n>&back=1 (the Ayah Card): open that āyah's lesson.
     const an = +qs.get("ayah");
@@ -173,6 +174,18 @@ export async function initStumblePage(root) {
     const prompt = () => { const w = ayah()?.words.find((x) => x.position === S.word); return w ? w.prompts[Math.min(S.prompt, w.prompts.length - 1)] : null; };
     if (q("#tf")) { S.tryFirst = S.tryFirst === false; render(); return; }
     if (q("#rs")) { S.state = M.createState(); S.word = null; S.prompt = 0; S.recall = null; save(); render(); return; }
+    // An open entry's links out (the Word Card, the Grammar approach card): this page's own address is first set to reopen THIS entry (the way-back law, decision 86).
+    if (q("[data-leave]")) {
+      try {
+        const from = listsNow().find((l) => l.entries.some((en) => en.id === S.openEntry));
+        const u = new URL(location.href), keep = u.searchParams.get("back");
+        for (const k of ["list", "form", "entry", "surah", "ayah", "back"]) u.searchParams.delete(k);
+        u.searchParams.set("list", String(from?.pillar ?? (String(S.openEntry).startsWith("form:") ? 9 : 1))); u.searchParams.set("entry", String(S.openEntry));
+        if (keep) u.searchParams.set("back", keep);
+        history.replaceState(history.state, "", u);
+      } catch { /* the link still opens */ }
+      return;
+    }
     const tab = q("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; S.back = null; render(); return; }
     if (q("[data-back]") && S.back) {
       const b = S.back; S.back = null;
