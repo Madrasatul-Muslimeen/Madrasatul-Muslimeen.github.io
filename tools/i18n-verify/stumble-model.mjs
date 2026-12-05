@@ -7,6 +7,7 @@
 //   draftleak      draft āyāt show without the Owner-review switch       -> "draft āyāt are hidden"
 //   draftterm      draft terms show in live prompts                      -> "draft terms are hidden"
 //   tatweel        the tatweel counts as a letter                        -> "the tatweel is not a letter"
+//   reviewopen     anyone may switch the drafts on                       -> "only an owner or prime may review drafts"
 //   counts         pillar totals count prompts, not distinct terms       -> "pillar totals count distinct terms"
 import fs from "node:fs";
 import os from "node:os";
@@ -21,6 +22,7 @@ const MUT = {
   recallwrong: ["if (!right) return { state, right };", ""],
   draftleak: ['if (!includeDraft && a.status !== "live") continue;', ""],
   draftterm: ["const termOk = (t) => includeDraft || t?.status === \"live\";", "const termOk = () => true;"],
+  reviewopen: ["return eff.some((r) => REVIEW_ROLES.includes(r));", "return true;"],
   tatweel: ['const isTatweel = (ch) => ch === "\\u0640";', "const isTatweel = () => false;"],
   counts: ["sets[t.pillar]?.add(t.id);", "sets[t.pillar]?.add(t.id + p.id);"],
 };
@@ -129,6 +131,10 @@ const ch = M.choicesFor(p1, live, 3);
 check("choices hold the right term, at most three, none from the same pillar twice over", ch.includes(p1.terms[0]) && ch.length >= 2 && ch.length <= 3 && new Set(ch).size === ch.length);
 check("the same seed gives the same choices, another seed may reorder", M.choicesFor(p1, live, 3).join() === ch.join());
 check("distractors come from other pillars", ch.filter((id) => id !== p1.terms[0]).every((id) => !p1.termObjs.some((t) => t.pillar === live.byId.get(id).pillar)));
+
+// --- who may review drafts
+check("only an owner or prime may review drafts", M.canReviewDrafts({ roles: ["owner"] }) && M.canReviewDrafts({ roles: ["teacher", "prime"] }) && !M.canReviewDrafts({ roles: ["student"] }) && !M.canReviewDrafts({ roles: ["teacher"] }) && !M.canReviewDrafts({ roles: ["guardian"] }) && !M.canReviewDrafts(null) && !M.canReviewDrafts("owner") && !M.canReviewDrafts({}));
+check("a View-as preview narrows the roles (an owner previewing as a student cannot review)", !M.canReviewDrafts({ roles: ["owner"], viewAsRole: "student" }) && M.canReviewDrafts({ roles: ["owner"], viewAsRole: "prime" }));
 
 // --- saved state is never trusted
 const bad = M.restoreState({ clock: "x", unlocked: { t_ism: { state: "taught", since: 2 }, bogus: { state: "taught" }, t_marifa: { state: "weird" } }, prompts: { "s1-a2-w1-p1": { guess: 5, right: "yes" }, nope: {} } });

@@ -9,6 +9,7 @@ import * as M from "./stumble-model.js";
 
 const STATE_KEY = "stumble.state.v1";
 const REVIEW_KEY = "stumble.review.v1";
+const CONTEXT_KEY = "qr.sessionContext"; // written by sign-in on the other pages: { roles, viewAsRole, ... }
 const SURAH = 1;
 const DATA_BASE = new URL("../../data/stumble/", import.meta.url).href;
 
@@ -30,7 +31,10 @@ export async function initStumblePage(root) {
     root.innerHTML = `<p class="note" role="alert">${esc(t("This lesson could not be loaded. Check your connection and try again."))}</p>`;
     return;
   }
-  const S = { review: read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null };
+  let mayReview = false;
+  try { mayReview = M.canReviewDrafts(JSON.parse(read(CONTEXT_KEY) ?? "null")); } catch { mayReview = false; }
+  // Only an owner or prime may see drafts; a saved "1" never reaches anyone else.
+  const S = { review: mayReview && read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null };
   try { const raw = read(STATE_KEY); if (raw) S.state = M.restoreState(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
   const save = () => write(STATE_KEY, JSON.stringify(S.state));
   const lesson = () => M.visibleLesson(surahData, registry, { includeDraft: S.review });
@@ -105,7 +109,7 @@ export async function initStumblePage(root) {
     root.innerHTML = `
     <header><div><h1>${esc(t("Stumble to Unlock"))}</h1><p class="sub">${esc(t("Read the āyah first. Tap a word that makes you stumble; the grammar term unlocks only when you meet it."))}</p></div>
       <div class="tools"><button class="btn" id="tf" aria-pressed="${S.tryFirst !== false}" title="${esc(t("Guess before the answer is shown. A miss still unlocks the term."))}">🎯 ${esc(t("Try first"))}</button><button class="btn" id="rs">${esc(t("Start again"))}</button></div></header>
-    <div class="review"><label><input type="checkbox" id="rv" ${S.review ? "checked" : ""}> <span>${esc(t("Owner review: also show the draft āyāt and terms"))}</span></label><p class="note">${esc(t("Drafts were written by Claude and stay hidden from ordinary readers until the Owner ticks them."))}</p></div>
+    ${mayReview ? `<div class="review"><label><input type="checkbox" id="rv" ${S.review ? "checked" : ""}> <span>${esc(t("Owner review: also show the draft āyāt and terms"))}</span></label><p class="note">${esc(t("Drafts were written by Claude and stay hidden from ordinary readers until the Owner ticks them."))}</p></div>` : ""}
     ${M.allPillarsUnlocked(progress) ? `<div class="milestone">★ ${esc(t("All 9 pillars unlocked"))}</div>` : ""}
     <div class="main">
       <section class="card"><h2>${esc(t("The four-step loop"))}</h2><div class="loop">${steps}</div>
