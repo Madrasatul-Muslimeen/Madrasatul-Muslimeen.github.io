@@ -13,6 +13,7 @@
 // every time.
 
 import { t, num } from "./i18n.js";
+import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 import { loadHadithAyat } from "./ayah-hadith.js";
 import { renderReadNext } from "./read-next-ui.js";
 import { hadithReadNextCtx } from "./hadith-read-next.js";
@@ -1644,6 +1645,23 @@ function ayatQuotedSection(versionUri, n) {
       row.appendChild(link);
     }
     box.appendChild(row);
+    // Stumble to Unlock (QR Lead, 5 Dec 2026): "Study its grammar" for a quoted āyah that has a LIVE lesson -- only while the module is public.
+    // The way back (decision 86): the page's own address is first set to reopen THIS hadith, so the lesson's ← Back lands on this card.
+    if (isStumblePublic()) for (const [s, a] of hits) {
+      if (!hasStumbleLesson(+s, +a)) continue;
+      const st = el("a", "hadith-ayat-stumble-link", `${t("Study its grammar")} ${num(s)}:${num(a)} →`);
+      st.href = stumbleLessonHref(+s, +a);
+      st.dataset.ayatStumbleLink = `${s}:${a}`;
+      st.addEventListener("click", () => {
+        try {
+          const u = new URL(location.href);
+          if (/hadith-study\.html$/.test(u.pathname)) u.searchParams.set("resume", `openiti:${versionUri}:${n}`);
+          else { u.searchParams.set("openiti", versionUri); u.searchParams.set("passage", String(n)); }
+          history.replaceState(history.state, "", u);
+        } catch { /* the link still opens */ }
+      });
+      box.appendChild(st);
+    }
     box.hidden = false;
   }).catch(() => { /* no index file: the section simply does not appear */ });
   return box;
