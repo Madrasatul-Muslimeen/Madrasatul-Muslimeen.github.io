@@ -1224,3 +1224,4 @@ total). Allocated by the MMSA Architect.
 16.07: the way back from Stumble to Unlock reopens the card (#1922). Allocated by the MMSA Architect.
 16.08: the Hadith card's gated link to Stumble to Unlock (#1924). Allocated by the MMSA Architect.
 16.09: the Qur'anic Dua card's gated link to Stumble to Unlock (#1925). Allocated by the MMSA Architect.
+16.10: the Word Card's gated grammar link (#1927) and the Stumble list entries' links out (#1928). Allocated by the MMSA Architect.

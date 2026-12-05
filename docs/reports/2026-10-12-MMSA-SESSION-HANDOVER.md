@@ -3425,3 +3425,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.07** (2026-12-05): the way back from Stumble to Unlock reopens the card (#1922).
 - **v16.08** (2026-12-05): the Hadith card's gated link to Stumble to Unlock (#1924).
 - **v16.09** (2026-12-05): the Qur'anic Dua card's gated link to Stumble to Unlock (#1925).
+- **v16.10** (2026-12-05): the Word Card's gated grammar link (#1927) and the Stumble list entries' links out (#1928).

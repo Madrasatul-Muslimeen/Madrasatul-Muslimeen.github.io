@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.09 on `main`** (5 Dec 2026 Sydney, shown as "v16.09 - 05.Dec.2026"). The Qur'anic Dua card is ready to link a quoted āyah to its Stumble to Unlock lesson ("Study this āyah's grammar →"), only for an āyah with a live lesson, and ← Back from the lesson reopens the same Dua card. No Qur'anic dua is in Al-Fatihah yet, so nothing would show even with the link switched on. The link is switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
+**Current milestone: v16.10 on `main`** (5 Dec 2026 Sydney, shown as "v16.10 - 05.Dec.2026"). Two more links into Stumble to Unlock are ready. The Word Card gains "Study this āyah's grammar →" (only where the word's āyah has a live lesson), and ← Back reopens the same Word Card. Inside Stumble, each open list entry now offers the Word Card of the first word where the lessons met it and a Grammar approach card link, and ← Back reopens the same entry. The Word Card link is switched off until the Owner approves the grammar module and the gate is turned on; the list-entry links live on the hidden Stumble page itself.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
