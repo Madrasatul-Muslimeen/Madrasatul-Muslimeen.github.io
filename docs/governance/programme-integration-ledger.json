@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.08",
+    "version": "16.09",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8129,8 +8129,20 @@
     {
       "version": "16.08",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Gated Hadith card link into Stumble to Unlock, Back reopens the hadith (#1924).",
+      "integration": {
+        "authorizedOn": "2026-12-05",
+        "integratedOn": "2026-12-05",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.09",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Gated Qur'anic Dua card link into Stumble to Unlock, Back reopens the card (#1925).",
       "integration": {
         "authorizedOn": "2026-12-05",
         "integratedOn": "2026-12-05",
@@ -8139,8 +8151,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.09",
+  "nextUnallocated": "16.10",
   "nextUnallocatedNote": [
+    "v16.09 was allocated to the Qur'anic Dua card's gated link to Stumble to Unlock (#1925), 2026-12-05.",
     "v16.08 was allocated to the Hadith card's gated link to Stumble to Unlock (#1924), 2026-12-05.",
     "v16.07 was allocated to the way back from Stumble to Unlock reopens the card (#1922), 2026-12-05.",
     "v16.06 was allocated to the Grammar approach walk's gated link to Stumble to Unlock (#1920), 2026-12-05.",
