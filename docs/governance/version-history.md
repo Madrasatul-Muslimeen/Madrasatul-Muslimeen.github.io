@@ -1221,3 +1221,4 @@ total). Allocated by the MMSA Architect.
 16.04: Word Card gated Stumble link. Allocated by the MMSA Architect.
 16.05: Ayah Card gated Stumble link. Allocated by the MMSA Architect.
 16.06: the Grammar approach walk's gated link to Stumble to Unlock (#1920). Allocated by the MMSA Architect.
+16.07: the way back from Stumble to Unlock reopens the card (#1922). Allocated by the MMSA Architect.

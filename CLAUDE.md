@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.06 on `main`** (5 Dec 2026 Sydney, shown as "v16.06 - 05.Dec.2026"). The Grammar approach's guided walk (Approach 6 in the catalogue, id `approach_06`) can now link its first step to Stumble to Unlock ("Study grammar in Stumble to Unlock →"), and the lesson page shows a Back button whether or not a list or āyah is named. The link is switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
+**Current milestone: v16.07 on `main`** (5 Dec 2026 Sydney, shown as "v16.07 - 05.Dec.2026"). The way back from Stumble to Unlock now puts the reader back on the card they left: the Ayah Card, the Word Card (on the same word and tab) and the Grammar approach walk (on the same step) all reopen when ← Back is pressed. The Word Card did not reopen before. The three links into Stumble to Unlock are still switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
