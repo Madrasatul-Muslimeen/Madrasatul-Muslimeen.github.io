@@ -1,0 +1,162 @@
+// Stumble to Unlock -- the page controller (app/stumble.html). Draws the pure model (stumble-model.js) over the Qur'an data files.
+// The Qur'an text, transliteration and translation come from getSurah() (the Qur'an files); the module's own data (data/stumble/) holds grammar only.
+// Phase 1 state lives in THIS BROWSER ONLY (localStorage, always inside try/catch); nothing is written to Firestore. Drafts show only behind the Owner-review switch.
+// The data loads when this page opens: nothing here is on the startup path of any other page.
+import { t, num } from "./i18n.js";
+import { getAppLang } from "./prefs.js";
+import { getSurah } from "./quran-data.js";
+import * as M from "./stumble-model.js";
+
+const STATE_KEY = "stumble.state.v1";
+const REVIEW_KEY = "stumble.review.v1";
+const CONTEXT_KEY = "qr.sessionContext"; // written by sign-in on the other pages: { roles, viewAsRole, ... }
+const SURAH = 1;
+const DATA_BASE = new URL("../../data/stumble/", import.meta.url).href;
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pc = (id) => `var(--p${id})`;
+const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* this visit only */ } };
+
+export async function initStumblePage(root) {
+  root.innerHTML = `<p class="hint">${esc(t("Loading…"))}</p>`;
+  let surahData, registry, quran;
+  try {
+    [surahData, registry, quran] = await Promise.all([
+      fetch(`${DATA_BASE}surah-${String(SURAH).padStart(3, "0")}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch(`${DATA_BASE}term-registry.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      getSurah(SURAH),
+    ]);
+  } catch (err) {
+    root.innerHTML = `<p class="note" role="alert">${esc(t("This lesson could not be loaded. Check your connection and try again."))}</p>`;
+    return;
+  }
+  let mayReview = false;
+  try { mayReview = M.canReviewDrafts(JSON.parse(read(CONTEXT_KEY) ?? "null")); } catch { mayReview = false; }
+  // Only an owner or prime may see drafts; a saved "1" never reaches anyone else.
+  const S = { review: mayReview && read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null };
+  try { const raw = read(STATE_KEY); if (raw) S.state = M.restoreState(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
+  const save = () => write(STATE_KEY, JSON.stringify(S.state));
+  const lesson = () => M.visibleLesson(surahData, registry, { includeDraft: S.review });
+  const quranWord = (ayah, pos) => quran.ayahs.find((a) => a.ayah === ayah)?.words.find((w) => w.position === pos);
+
+  const termCard = (term) => `<div class="term" style="--pc:${pc(term.pillar)}"><div class="head"><span class="name">${esc(term.term)}</span><span class="tag ${term.lens === "Sarf" ? "sarf" : "nahw"}">${esc(t(term.lens))}</span><span class="pill">${num(term.pillar)} · ${esc(t(M.PILLARS[term.pillar - 1].en))}</span>${term.suggested ? `<span class="tag sug">${esc(t("suggested by Claude"))}</span>` : ""}${term.status === "draft" ? `<span class="tag sug">${esc(t("draft"))}</span>` : ""}</div><p class="rule">${esc(term.rule)}</p></div>`;
+
+  function radarSvg(progress) {
+    const cx = 150, cy = 150, R = 92, n = 9, pt = (i, r) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+    const vals = M.radarValues(progress);
+    const rings = [0.33, 0.66, 1].map((f) => `<polygon points="${M.PILLARS.map((_, i) => pt(i, R * f).join(",")).join(" ")}" fill="none" stroke="var(--line)"/>`).join("");
+    const spokes = M.PILLARS.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; }).join("");
+    const poly = M.PILLARS.map((_, i) => pt(i, R * Math.max(vals[i], 0.04)).join(",")).join(" ");
+    const dots = M.PILLARS.map((p, i) => { const [x, y] = pt(i, R * Math.max(vals[i], 0.04)); return `<circle cx="${x}" cy="${y}" r="${vals[i] > 0 ? 5 : 3}" fill="${pc(p.id)}"/>`; }).join("");
+    const labels = M.PILLARS.map((p, i) => { const [x, y] = pt(i, R + 22); return `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="13" font-weight="700" style="fill:${pc(p.id)}">${num(p.id)}</text>`; }).join("");
+    const aria = `${t("Active Radar")}: ${M.PILLARS.map((p) => `${num(p.id)} ${t(p.en)} ${num(progress[p.id].unlocked)}/${num(progress[p.id].total)}`).join(", ")}`;
+    return `<svg viewBox="0 0 300 300" width="100%" style="max-width:340px" role="img" aria-label="${esc(aria)}">${rings}${spokes}<polygon points="${poly}" fill="color-mix(in srgb, var(--accent) 22%, transparent)" stroke="var(--accent)" stroke-width="2"/>${dots}${labels}</svg>`;
+  }
+
+  function stumbleHtml(L, ayah) {
+    if (S.word == null) return `<p class="hint">${esc(t("Tap a word to look closer. A dot means there is something to discover."))}</p>`;
+    const w = ayah.words.find((x) => x.position === S.word);
+    if (!w || !w.prompts.length) return `<p class="hint">${esc(t("Nothing to discover in this word yet."))}</p>`;
+    const idx = Math.min(S.prompt, w.prompts.length - 1);
+    const P = w.prompts[idx], st = S.state.prompts[P.id], qw = quranWord(ayah.ayah, w.position);
+    const first = P.termObjs[0];
+    const tabs = w.prompts.length > 1 ? `<div class="bar">${w.prompts.map((p, i) => `<button class="btn" data-prompt="${i}" aria-pressed="${i === idx}">${esc(t("Clue {n}", { n: num(i + 1) }))}${S.state.prompts[p.id] ? " ✓" : ""}</button>`).join("")}</div>` : "";
+    const segs = M.markSpans(qw?.arabic ?? "", P.spans).map((s) => (s.marked ? `<mark>${esc(s.text)}</mark>` : esc(s.text))).join("");
+    let body;
+    if (!st) {
+      const mode = M.promptMode(S.state, P);
+      const choices = S.tryFirst === false ? [] : M.choicesFor(P, L, ayah.ayah * 7 + w.position * 3 + idx);
+      body = (mode === "recognition" ? `<p class="note"><b>${esc(t("Recognition check: you have met these terms. Name what is behind this clue."))}</b></p>` : "")
+        + `<p class="q">${esc(P.question)}</p>`
+        + (choices.length ? `<p class="hint">${esc(t("Which term is behind this clue?"))}</p><div class="opts">${choices.map((id) => `<button class="opt" data-guess="${esc(id)}">${esc(L.byId.get(id).term)}</button>`).join("")}</div>` : "")
+        + `<div><button class="btn ${choices.length ? "" : "primary"}" data-show>${esc(choices.length ? t("I am not sure, show me") : t("Show me"))}</button></div>`;
+    } else {
+      const fb = st.guess == null ? "" : `<p class="feedback" style="color:${st.right ? "var(--ok)" : "var(--warn)"}">${esc(st.right ? t("Yes, that is it.") : t("Not that one, and that is exactly how it sticks."))}</p>`;
+      body = `<p class="q">${esc(P.question)}</p>${fb}<div class="terms">${P.termObjs.map(termCard).join("")}</div>`
+        + (idx < w.prompts.length - 1 ? `<div><button class="btn primary" data-next>${esc(t("Next clue"))} →</button></div>` : "");
+    }
+    return `${tabs}<div><div class="clueword" style="--hl:${pc(first.pillar)}" lang="ar">${segs}</div><div class="cluenote">${esc(t("The visual clue"))}: ${esc(P.clue)}</div></div>${body}`;
+  }
+
+  function recallHtml() {
+    if (!S.recall) return "";
+    const term = lesson().byId.get(S.recall.id);
+    if (!term) return "";
+    if (S.recall.result) return `<div class="recall"><b>${esc(term.term)}</b><p class="rule">${esc(term.rule)}</p><p class="feedback" style="color:${S.recall.result === "ok" ? "var(--ok)" : "var(--warn)"}">${esc(S.recall.result === "ok" ? t("Recognised. It stays solid on your radar.") : t("Not quite. Here is the rule; it will come back soon."))}</p><button class="btn" data-recall-close>${esc(t("OK"))}</button></div>`;
+    return `<div class="recall"><p class="q">${esc(t("Which rule belongs to {term}?", { term: term.term }))}</p><div class="opts">${S.recall.opts.map((id, i) => `<button class="opt" data-rc="${i}">${esc(lesson().byId.get(id).rule)}</button>`).join("")}</div></div>`;
+  }
+
+  function render() {
+    const L = lesson();
+    if (!L.ayat.some((a) => a.ayah === S.ayahN)) S.ayahN = L.ayat[0]?.ayah ?? 2;
+    const ayah = L.ayat.find((a) => a.ayah === S.ayahN);
+    const progress = M.pillarProgress(S.state, L);
+    const loop = M.loopProgress(S.state, ayah, L);
+    const stepNames = [t("Spot & classify"), t("Decode the shape"), t("Check the ending"), t("Zoom out")];
+    const steps = loop.map((s, i) => `<div class="step ${s.have ? "on" : ""}"><b>${num(s.step)}. ${esc(stepNames[i])}</b>${i < 3 ? M.LOOP_STEPS[i].pillars.map((p) => num(p)).join(" · ") : esc(ayah.sentenceType.en)}<div class="meter"><i style="width:${(s.have / s.of) * 100}%"></i></div></div>`).join("");
+    const fading = M.fadingTerms(S.state).filter((id) => L.byId.has(id));
+    const active = Object.entries(S.state.unlocked).filter(([id]) => L.byId.has(id));
+    const wordsHtml = ayah.words.map((w) => {
+      const qw = quranWord(ayah.ayah, w.position);
+      const done = w.prompts.filter((p) => S.state.prompts[p.id]).length;
+      const cls = done === 0 ? "" : done === w.prompts.length ? "done" : "partial";
+      return `<button class="word ${S.word === w.position ? "sel" : ""} ${cls}" data-word="${w.position}" lang="ar" aria-label="${esc(qw?.transliteration ?? "")}">${esc(qw?.arabic ?? "")}${w.prompts.length ? `<span class="dot"></span>` : ""}</button>`;
+    }).join("");
+    const sel = S.word != null ? quranWord(ayah.ayah, S.word) : null;
+    const qa = quran.ayahs.find((a) => a.ayah === ayah.ayah);
+    const allDone = ayah.words.flatMap((w) => w.prompts).length > 0 && ayah.words.flatMap((w) => w.prompts).every((p) => S.state.prompts[p.id]);
+    root.innerHTML = `
+    <header><div><h1>${esc(t("Stumble to Unlock"))}</h1><p class="sub">${esc(t("Read the āyah first. Tap a word that makes you stumble; the grammar term unlocks only when you meet it."))}</p></div>
+      <div class="tools"><button class="btn" id="tf" aria-pressed="${S.tryFirst !== false}" title="${esc(t("Guess before the answer is shown. A miss still unlocks the term."))}">🎯 ${esc(t("Try first"))}</button><button class="btn" id="rs">${esc(t("Start again"))}</button></div></header>
+    ${mayReview ? `<div class="review"><label><input type="checkbox" id="rv" ${S.review ? "checked" : ""}> <span>${esc(t("Owner review: also show the draft āyāt and terms"))}</span></label><p class="note">${esc(t("Drafts were written by Claude and stay hidden from ordinary readers until the Owner ticks them."))}</p></div>` : ""}
+    ${M.allPillarsUnlocked(progress) ? `<div class="milestone">★ ${esc(t("All 9 pillars unlocked"))}</div>` : ""}
+    <div class="main">
+      <section class="card"><h2>${esc(t("The four-step loop"))}</h2><div class="loop">${steps}</div>
+        <div class="bar">${L.ayat.map((a) => `<button class="btn" data-ayah="${a.ayah}" aria-pressed="${a.ayah === S.ayahN}">${esc(t("Āyah {surah}:{n}", { surah: num(SURAH), n: num(a.ayah) }))}${a.status !== "live" ? " ✎" : ""}</button>`).join("")}</div>
+        ${ayah.status !== "live" ? `<p class="note draft">${esc(t("Draft: awaiting the Owner's review"))}</p>` : ""}
+        <div class="ayah" dir="rtl" lang="ar">${wordsHtml}</div>
+        ${sel ? `<p class="wordgloss">${esc(sel.transliteration)} · ${esc(sel.translation?.[getAppLang()] ?? sel.translation?.en ?? "")}</p>` : ""}
+        <details class="peek"><summary>${esc(t("Peek at the meaning"))}</summary><div>${esc(qa?.translations?.[getAppLang()] ?? qa?.translations?.en ?? "")}</div></details>
+        <div class="stumble">${stumbleHtml(L, ayah)}</div>
+        ${allDone ? `<div class="stumble"><b>${esc(t("Zoom out: how the words lock together"))}</b><div class="term" style="--pc:var(--accent)"><span class="name">${esc(ayah.sentenceType.en)}</span><p class="rule">${esc(t("Now read the whole āyah once more and name its sentence type."))}</p></div></div>` : ""}
+      </section>
+      <div style="display:grid;gap:14px;min-width:0">
+        <section class="card"><h2>${esc(t("Active Radar"))}</h2><div class="radarwrap">${radarSvg(progress)}</div></section>
+        <section class="card"><h2>${esc(t("9-Pillar Mastery"))}</h2><div class="pillars">${M.PILLARS.map((p) => { const g = progress[p.id]; return `<div class="pillar ${g.total && g.unlocked >= g.total ? "full" : ""}" style="--pc:${pc(p.id)}"><div class="top"><b><span class="n">${num(p.id)}</span> ${esc(t(p.en))}</b><span class="note">${num(g.unlocked)}/${num(g.total)}</span></div><div class="ar">${esc(p.ar)} · ${esc(t(p.lens))}</div><div class="pbar"><i style="width:${g.total ? (g.unlocked / g.total) * 100 : 0}%"></i></div></div>`; }).join("")}</div></section>
+        <section class="card"><h2>${esc(t("Terms on your radar"))}</h2>${active.length ? `<div class="radarlist">${active.map(([id, u]) => { const term = L.byId.get(id); return `<div class="ritem ${u.state === "fading" ? "fading" : ""}" style="--pc:${pc(term.pillar)}"><div><b>${esc(term.term)}</b><small>${num(term.pillar)} · ${esc(t(M.PILLARS[term.pillar - 1].en))} · ${esc(t(term.lens))}</small></div><span class="state ${u.state === "fading" ? "fade" : ""}">${esc(u.state === "taught" ? t("just learned") : u.state === "fading" ? t("fading") : t("recognised"))}</span></div>`; }).join("")}</div>` : `<p class="empty">${esc(t("Nothing unlocked yet. Start with the āyah above."))}</p>`}
+          <div class="bar" style="margin-top:10px"><button class="btn" id="tm" ${active.length ? "" : "disabled"}>⏳ ${esc(t("Let some time pass"))}</button>${fading.length ? `<button class="btn primary" id="rc">${esc(t("Quick recall"))} (${num(fading.length)})</button>` : ""}</div>${recallHtml()}</section>
+      </div>
+    </div>
+    <p class="note">${esc(t("Your progress is kept in this browser only. Nothing is sent anywhere."))}</p>`;
+  }
+
+  root.addEventListener("click", (e) => {
+    const q = (s) => e.target.closest(s);
+    const L = lesson();
+    const ayah = () => L.ayat.find((a) => a.ayah === S.ayahN);
+    const prompt = () => { const w = ayah()?.words.find((x) => x.position === S.word); return w ? w.prompts[Math.min(S.prompt, w.prompts.length - 1)] : null; };
+    if (q("#tf")) { S.tryFirst = S.tryFirst === false; render(); return; }
+    if (q("#rs")) { S.state = M.createState(); S.word = null; S.prompt = 0; S.recall = null; save(); render(); return; }
+    const ay = q("[data-ayah]"); if (ay) { S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
+    const wd = q("[data-word]"); if (wd) { S.word = +wd.dataset.word; const w = ayah().words.find((x) => x.position === S.word); const next = w.prompts.findIndex((p) => !S.state.prompts[p.id]); S.prompt = Math.max(0, next); render(); return; }
+    const pr = q("[data-prompt]"); if (pr) { S.prompt = +pr.dataset.prompt; render(); return; }
+    const g = q("[data-guess]"); if (g && prompt()) { S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }
+    if (q("[data-show]") && prompt()) { S.state = M.resolvePrompt(S.state, prompt(), null).state; save(); render(); return; }
+    if (q("[data-next]")) { S.prompt += 1; render(); return; }
+    if (q("#tm")) { S.state = M.passTime(S.state); save(); render(); return; }
+    if (q("#rc")) {
+      const id = M.fadingTerms(S.state).find((x) => L.byId.has(x)); if (!id) return;
+      const term = L.byId.get(id);
+      const others = Object.keys(S.state.unlocked).filter((x) => x !== id && L.byId.has(x));
+      const pool = others.length >= 2 ? others : [...L.byId.keys()].filter((x) => x !== id);
+      const seed = S.state.clock + id.length;
+      const opts = [id, pool[seed % pool.length], pool[(seed + 1) % pool.length]].filter((x, i, a) => a.indexOf(x) === i);
+      const rot = seed % opts.length; S.recall = { id, opts: opts.map((_, i) => opts[(i + rot) % opts.length]), result: null }; render(); return;
+    }
+    const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(S.state, S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
+    if (q("[data-recall-close]")) { S.recall = null; render(); }
+  });
+  root.addEventListener("change", (e) => { if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
+  render();
+}
