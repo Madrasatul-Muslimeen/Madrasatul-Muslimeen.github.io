@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Permanent term ids (I5): fixed slugs `t_<slug>`, never renumbered or reused. status 'draft' = shown only behind the Owner-review switch until the Owner ticks it. Rules/terms for 1:2 and 1:5 are the Owner's JSON verbatim; every other term is a Claude draft.",
+ "note": "Permanent term ids (I5): fixed slugs `t_<slug>`, never renumbered or reused. status 'draft' = shown only behind the Owner-review switch until the Owner ticks it. Rules/terms for 1:2 and 1:5 are the Owner's JSON verbatim; every other term was a Claude draft; the Owner approved them live on 5 Dec 2026 together with lessons 1:1, 1:3, 1:4, 1:6, 1:7 and all nine lists (a term the Owner has not approved stays a draft).",
  "terms": [
   {
    "id": "t_ism",
@@ -152,7 +152,7 @@
    "lens": "Sarf",
    "pillar": 4,
    "rule": "ـكَ (-ka) addresses a male; ـكِ (-ki) would address a female.",
-   "status": "live",
+   "status": "draft",
    "suggested": true
   },
   {
@@ -202,7 +202,7 @@
    "pillar": 6,
    "rule": "Before a sun letter the lām of اَلْـ is not pronounced and that letter doubles with a shadda: الدِّين is read ad-dīn.",
    "status": "live",
-   "suggested": true
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   },
   {
    "id": "t_ism_fail",
@@ -307,7 +307,7 @@
    "pillar": 1,
    "rule": "لَا negates; after غَيْرِ it repeats the 'not' so both groups are clearly excluded.",
    "status": "live",
-   "suggested": true
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   },
   {
    "id": "t_mudaaf",
@@ -316,7 +316,7 @@
    "pillar": 9,
    "rule": "A root whose 2nd and 3rd letters match (ض-ل-ل) merges them into one letter with a shadda: ضَالِّين.",
    "status": "live",
-   "suggested": true
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   }
  ]
 }

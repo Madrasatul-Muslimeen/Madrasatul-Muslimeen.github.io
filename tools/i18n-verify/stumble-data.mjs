@@ -3,9 +3,9 @@
 //   unknownterm  a prompt names a term that is not in the registry          -> "every prompt term is in the registry"
 //   dupterm      two registry rows share an id                               -> "term ids are unique"
 //   badid        a term id is not a t_<slug>                                 -> "term ids follow the t_<slug> scheme"
-//   livedraft    a live prompt uses a draft term                             -> "no live prompt uses a draft term"
-//   draftlive    a draft ayah is set live without the Owner's tick           -> "only the Owner's own 1:2 and 1:5 are live"
-//   suggestedlive a suggested (Claude) term is set live                      -> "every suggested term is a draft"
+//   livedraft    a live prompt uses a draft term (a term is set back to draft)  -> "no live prompt uses a draft term"
+//   draftlive    an approved ayah is set back to draft                       -> "all seven āyāt are live: the Owner's 1:2 and 1:5, and 1:1, 1:3, 1:4, 1:6, 1:7 he approved on 5 Dec 2026"
+//   suggestedlive a suggested (Claude) term is live with no recorded Owner approval -> "every suggested term is a draft unless the Owner approved it (approvedBy)"
 //   retype       Qur'an text is stored in the module's own data              -> "no Qur'an text is stored in the module data"
 //   ownerchange  one of the Owner's rules is altered                         -> "the Owner's 1:2 and 1:5 terms are verbatim"
 //   lettersdrift a word's letter count no longer matches the Qur'an data     -> "words bind to the Qur'an data"
@@ -22,9 +22,9 @@ const MUTS = {
   unknownterm: () => { surah.ayat[1].words[0].prompts[0].terms.push("t_nope"); },
   dupterm: () => { registry.terms.push({ ...registry.terms[0] }); },
   badid: () => { registry.terms[0].id = "Ism"; },
-  livedraft: () => { surah.ayat[1].words[0].prompts[0].terms.push("t_fil"); },
-  draftlive: () => { surah.ayat[2].status = "live"; },
-  suggestedlive: () => { registry.terms.find((t) => t.suggested).status = "live"; },
+  livedraft: () => { registry.terms.find((t) => t.id === "t_fil").status = "draft"; },
+  draftlive: () => { surah.ayat[2].status = "draft"; },
+  suggestedlive: () => { delete registry.terms.find((t) => t.suggested && t.status === "live").approvedBy; },
   retype: () => { surah.ayat[1].words[0].arabic = "ٱلْحَمْدُ"; },
   ownerchange: () => { registry.terms.find((t) => t.id === "t_ism").rule = "Only nouns accept al-."; },
   lettersdrift: () => { surah.ayat[1].words[0].letters += 1; },
@@ -174,16 +174,18 @@ const used = new Set(surah.ayat.flatMap((a) => a.words.flatMap((w) => w.prompts.
 check("every prompt term is in the registry", [...used].every((id) => ids.has(id)));
 check("every registry term is used by a prompt (no orphans)", registry.terms.every((t) => used.has(t.id)), registry.terms.filter((t) => !used.has(t.id)).map((t) => t.id).join());
 check("no live prompt uses a draft term", !has(/live prompt .* uses draft term/) && surah.ayat.every((a) => a.words.every((w) => w.prompts.every((p) => ((p.status ?? a.status) !== "live") || p.terms.every((id) => registry.terms.find((t) => t.id === id)?.status === "live")))));
-check("only the Owner's own 1:2 and 1:5 are live; every other āyah is a draft", surah.ayat.filter((a) => a.status === "live").map((a) => a.ayah).join() === "2,5" && surah.ayat.filter((a) => a.status !== "live").every((a) => a.status === "draft") && surah.ayat.length === 7, surah.ayat.map((a) => `${a.ayah}:${a.status}`).join());
-check("every suggested term is a draft", registry.terms.filter((t) => t.suggested).length >= 1 && registry.terms.filter((t) => t.suggested).every((t) => t.status === "draft"));
+// 5 Dec 2026 (the Owner, chat tick boxes): lessons 1:1, 1:3, 1:4, 1:6, 1:7 approved live, so all seven are live; the draft MECHANISM is still proved by the model and page suites on synthetic drafts.
+check("all seven āyāt are live: the Owner's 1:2 and 1:5, and 1:1, 1:3, 1:4, 1:6, 1:7 he approved on 5 Dec 2026", surah.ayat.every((a) => a.status === "live") && surah.ayat.length === 7, surah.ayat.map((a) => `${a.ayah}:${a.status}`).join());
+check("every suggested term is a draft unless the Owner approved it (approvedBy)", registry.terms.filter((t) => t.suggested).length >= 1 && registry.terms.filter((t) => t.suggested).every((t) => t.status === "draft" || /^Owner, /.test(t.approvedBy ?? "")));
 const QURAN_KEYS = ["arabic", "uthmaniText", "transliteration", "translation", "translations", "text"];
 const walk = (o, hit = []) => { if (Array.isArray(o)) o.forEach((x) => walk(x, hit)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (QURAN_KEYS.includes(k)) hit.push(k); walk(v, hit); } return hit; };
 check("no Qur'an text is stored in the module data (it comes from the Qur'an files)", walk(surah).length === 0, walk(surah).join());
 check("words bind to the Qur'an data (position and base-letter count)", !has(/Qur'an data/) && !has(/letters recorded/));
 check("spans stay inside their word", !has(/runs outside|names letter/));
-check("the Owner's 1:2 and 1:5 terms are verbatim", OWNER.every(([id, term, lens, pillar, rule]) => { const t = registry.terms.find((x) => x.id === id); return t && t.term === term && t.lens === lens && t.pillar === pillar && t.rule === rule && t.status === "live"; }) && registry.terms.filter((t) => t.status === "live").length === OWNER.length, registry.terms.filter((t) => t.status === "live").length + " live terms");
+// t_mudhakkar stays a draft: its only lesson use is the Gender clue in 1:5, which the Owner did not tick on 5 Dec 2026.
+check("the Owner's 1:2 and 1:5 terms are verbatim, and every term is live except t_mudhakkar (the unticked Gender clue)", OWNER.every(([id, term, lens, pillar, rule]) => { const t = registry.terms.find((x) => x.id === id); return t && t.term === term && t.lens === lens && t.pillar === pillar && t.rule === rule && t.status === "live"; }) && registry.terms.filter((t) => t.status !== "live").map((t) => t.id).join() === "t_mudhakkar", registry.terms.filter((t) => t.status !== "live").map((t) => t.id).join() + " not live");
 const live = visibleLesson(surah, registry);
-check("a reader sees exactly the Owner's two āyāt and their live prompts (no draft leaks)", live.ayat.map((a) => a.ayah).join() === "2,5" && live.ayat.every((a) => a.words.every((w) => w.prompts.every((p) => p.termObjs.every((t) => t.status === "live")))));
+check("a reader sees all seven approved āyāt and their live prompts (no draft term leaks)", live.ayat.map((a) => a.ayah).join() === "1,2,3,4,5,6,7" && live.ayat.every((a) => a.words.every((w) => w.prompts.every((p) => p.termObjs.every((t) => t.status === "live")))));
 check("all nine pillars exist in the registry (so the dashboard has something for each, once reviewed)", PILLAR_IDS.every((id) => registry.terms.some((t) => t.pillar === id)));
 check("the registry says plainly that drafts wait for the Owner", /draft/.test(registry.note ?? "") && /Qur'an/.test(surah.note ?? ""));
 

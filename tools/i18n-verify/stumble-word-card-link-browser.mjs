@@ -3,7 +3,7 @@
 // Gate ON is proved by serving app/js/stumble-gate.js with STUMBLE_PUBLIC = true (the real file stays false); --gate=off (also run by the default run) uses it untouched.
 // Every mutation must make the run fail BY NAME (gate-off mutation: --mutate=leak --gate=off):
 //   leak       the link ignores the gate                    -> "gate OFF: the Word Card has no link into Stumble"
-//   nolesson   the link shows for every āyah                -> "no link on a word whose āyah has no live lesson (1:3 is a draft)"
+//   nolesson   the link shows for every āyah                -> "no link on a word whose āyah has no live lesson (2:255 and 2:1 have none; 1:3 now has one)"
 //   noback     the link has no back=1                       -> "the link carries the way back (back=1)"
 //   noleave    the page does not write the word's place first -> "← Back reopens the Word Card"
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -62,9 +62,9 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
     check(`${tag} the reopen request leaves the address once used`, !/qpWord/.test(wb.url), JSON.stringify(wb));
     const L2 = await probe(w);
     check(`${tag} the reopened Word Card is the same word (the link is on it again)`, L2.href === "./stumble.html?surah=1&ayah=5&back=1", JSON.stringify(L2));
-    const d = await openWord(3, 1); const D = await probe(d);
-    check(`${tag} no link on a word whose āyah has no live lesson (1:3 is a draft)`, !D.any, JSON.stringify(D));
-    await d.close();
+    // 5 Dec 2026: 1:3 has a live lesson now, so a word with NO lesson is probed through the module itself: Surah 2 has none.
+    const probe2 = await w.evaluate(async () => { const m = await import("/app/js/quran-word-card.js"); return { none: m.wordGrammarLinkHtml(2, 255, { formMeaningLang: "en" }) + m.wordGrammarLinkHtml(2, 1, { formMeaningLang: "en" }), has: m.wordGrammarLinkHtml(1, 3, { formMeaningLang: "en" }) }; });
+    check(`${tag} no link on a word whose āyah has no live lesson (2:255 and 2:1 have none; 1:3 now has one)`, probe2.none === "" && /stumble\.html\?surah=1&ayah=3&back=1/.test(probe2.has), JSON.stringify(probe2));
   }
   await w.close();
   check(`${tag} no page errors`, errors.length === 0, errors.join(" | "));

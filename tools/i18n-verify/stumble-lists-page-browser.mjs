@@ -25,8 +25,12 @@ let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); } };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ev0 = (P, f) => P.evaluate(f);
-const mk = async (lang, width, roles) => {
+// 5 Dec 2026: the Owner approved all nine lists live. The draft gate is proved on a copy with every list and entry set back to draft; the real data is proved separately ("real data" below).
+const listsReal = JSON.parse(fs.readFileSync("data/stumble/pillar-lists.json", "utf8"));
+const listsDrafted = JSON.stringify({ ...listsReal, lists: listsReal.lists.map((l) => ({ ...l, status: "draft", entries: l.entries.map((e) => ({ ...e, status: "draft" })) })) });
+const mk = async (lang, width, roles, { draftedLists = false } = {}) => {
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 900 } });
+  if (draftedLists) await ctx.route("**/data/stumble/pillar-lists.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: listsDrafted }));
   await ctx.addInitScript((r) => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: r })); } catch { /* none */ } }, roles);
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: src.split(a).join(b) })); }
   const P = await ctx.newPage(); const errors = []; P.on("pageerror", (e) => errors.push(String(e)));
@@ -98,10 +102,17 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   await ctx.close();
 }
 {
-  const { ctx, P } = await mk("en", 390, ["student"]);
+  const { ctx, P } = await mk("en", 390, ["student"], { draftedLists: true });
   await P.click('[data-tab="lists"]'); await P.waitForTimeout(150);
   const seen = await P.evaluate(() => ({ lists: document.querySelectorAll(".plist").length, note: /still being reviewed/.test(document.body.innerText) }));
   check("[plain reader] an ordinary reader sees no lists, only the review note", seen.lists === 0 && seen.note, JSON.stringify(seen));
+  await ctx.close();
+}
+{
+  const { ctx, P } = await mk("en", 390, ["student"]);
+  await P.click('[data-tab="lists"]'); await P.waitForTimeout(150);
+  const real = await P.evaluate(() => ({ lists: document.querySelectorAll(".plist").length, note: /still being reviewed/.test(document.body.innerText) }));
+  check("[real data] an ordinary reader sees all nine approved lists and no review note", real.lists === 9 && !real.note, JSON.stringify(real));
   await ctx.close();
 }
 {

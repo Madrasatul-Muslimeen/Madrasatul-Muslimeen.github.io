@@ -232,7 +232,7 @@ export function validateData(surah, registry, { quranAyahs = null } = {}) {
     if (!["Nahw", "Sarf"].includes(t.lens)) add(`term ${t.id} has lens ${t.lens}`);
     if (!t.term || !t.rule) add(`term ${t.id} lacks a name or a rule`);
     if (!["live", "draft"].includes(t.status)) add(`term ${t.id} has status ${t.status}`);
-    if (t.suggested === true && t.status !== "draft") add(`suggested term ${t.id} must be a draft`);
+    if (t.suggested === true && t.status !== "draft" && !t.approvedBy) add(`suggested term ${t.id} must be a draft until the Owner has approved it (approvedBy)`);
   }
   const byId = new Map(terms.map((t) => [t.id, t]));
   const promptIds = new Set();
