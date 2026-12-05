@@ -35,6 +35,17 @@ async function run(width) {
   const ctx = await newContext(browser, { viewport: { width, height: width < 600 ? 844 : 900 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   await routeMmsaHadith(ctx);
+  // --mutate=noguard: serve the page WITHOUT the block handler's guard (`!btn.closest("[data-opening-block]")`), so a tap on the reading-space Aʿūdhu button
+  // is answered by BOTH handlers again; the Aʿūdhu check below must then FAIL by name. The anchor is counted: a missing anchor stops the run rather than "passing".
+  if (process.argv.includes("--mutate=noguard")) {
+    await ctx.route("**/app/quranrevival.html", async (route) => {
+      const res = await route.fetch();
+      const body = await res.text();
+      const guard = 'if (!btn || !btn.closest("[data-opening-block]")) return;';
+      if (body.split(guard).length !== 2) throw new Error("mutation anchor missing or ambiguous: the guard line");
+      await route.fulfill({ response: res, body: body.replace(guard, "if (!btn) return;") });
+    });
+  }
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));

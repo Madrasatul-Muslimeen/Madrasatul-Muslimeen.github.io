@@ -136,9 +136,14 @@ async function paintCaptions(listEl, doc) {
   if (!tables?.surahIndex?.length) return;
   const [{ savedBookmarkCaption }, { resolveUnitInfo }] = await Promise.all([import("./bookmark-caption.js"), import("./unit-resolve.js")]);
   const byId = new Map((doc?.saved ?? []).map((x) => [x.id, x]));
+  // QR check lang-switch-browser (5 Dec 2026): the caption was always English, so a Bangla reader kept English text in this menu after the switch.
+  // In Bangla the surah name, digits, month and "Page"/"Ruku'" words come from the app's own i18n (surahName, num, t) and the same Intl month the times above use; English passes nothing and is unchanged.
+  const loc = getAppLang() === "bn"
+    ? { surahName, num, t, monthShort: (d) => new Intl.DateTimeFormat("bn-BD-u-nu-beng", { month: "short" }).format(d) }
+    : null;
   for (const span of spans) {
     const b = byId.get(span.dataset.bmCap);
-    const cap = b && savedBookmarkCaption(b, tables, resolveUnitInfo);
+    const cap = b && savedBookmarkCaption(b, tables, resolveUnitInfo, loc);
     if (cap && span.isConnected) { span.title = b.name ?? ""; span.textContent = cap; }
   }
 }
