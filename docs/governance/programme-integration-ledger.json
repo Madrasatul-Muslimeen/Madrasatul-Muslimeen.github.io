@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.05",
+    "version": "16.06",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8093,8 +8093,20 @@
     {
       "version": "16.05",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "gated Ayah Card link to Stumble lesson",
+      "integration": {
+        "authorizedOn": "2026-12-05",
+        "integratedOn": "2026-12-05",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.06",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Gated link from the Grammar approach walk into Stumble to Unlock, with a way back (#1920).",
       "integration": {
         "authorizedOn": "2026-12-05",
         "integratedOn": "2026-12-05",
@@ -8103,8 +8115,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.06",
+  "nextUnallocated": "16.07",
   "nextUnallocatedNote": [
+    "v16.06 was allocated to the Grammar approach walk's gated link to Stumble to Unlock (#1920), 2026-12-05.",
     "v16.05 was allocated to Ayah Card gated Stumble link, 2026-12-05.",
     "v16.04 was allocated to Word Card gated Stumble link, 2026-12-05.",
     "v16.03 was allocated to Stumble Lists tab, 2026-12-05.",
