@@ -17,8 +17,8 @@ const MUT = {
   leak: [SHEET, "if (intro || !isStumblePublic()) return \"\";", "if (intro) return \"\";"],
   nolesson: [SHEET, "if (!m || !hasStumbleLesson(+m[1], +m[2])) return \"\";", "if (!m) return \"\";"],
   noback: [GATE, "&back=1`; }", "`; }"],
-  nodeeplink: [PAGE, "S.ayahN = an;\n      if (qs.get(\"back\") === \"1\") S.back = { kind: \"page\" };\n    }", "}"],
-  nowayback: [PAGE, "S.ayahN = an;\n      if (qs.get(\"back\") === \"1\") S.back = { kind: \"page\" };", "S.ayahN = an;"],
+  nodeeplink: [PAGE, "if (+qs.get(\"surah\") === SURAH && an >= 1 && !(lp >= 1 && lp <= 9)) S.ayahN = an;", ""],
+  nowayback: [PAGE, "if (qs.get(\"back\") === \"1\") S.back = { kind: \"page\" };", ""],
   drift: [GATE, "Object.freeze([2, 5])", "Object.freeze([2, 5, 7])"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);

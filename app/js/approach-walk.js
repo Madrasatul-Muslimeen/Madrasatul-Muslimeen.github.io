@@ -59,7 +59,7 @@ export const WALKS = Object.freeze({
   approach_06: Object.freeze({
     question: L("Can I see the grammar point in this āyah?", "আমি কি এই আয়াতে ব্যাকরণের বিষয়টি দেখতে পাই?"),
     steps: Object.freeze([
-      step("Study one grammar point.", "একটি ব্যাকরণের বিষয় পড়ুন।", "Notes", "নোট"),
+      step("Study one grammar point.", "একটি ব্যাকরণের বিষয় পড়ুন।", "Notes", "নোট", { opensStumble: L("Study grammar in Stumble to Unlock →", "হোঁচটে আনলক-এ ব্যাকরণ পড়ুন →") }),
       step("Find it in the āyah.", "আয়াতে সেটি খুঁজে বের করুন।", "Text", "লেখা"),
       step("Try a new āyah.", "নতুন একটি আয়াতে চেষ্টা করুন।", "Next āyah", "পরের আয়াত"),
     ]),
