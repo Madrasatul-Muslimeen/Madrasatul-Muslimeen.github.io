@@ -959,7 +959,7 @@
     "en": "Roots & Patterns (Al-Jadhr wa Al-Wazn)"
    },
    "summary": {
-    "en": "A root gives the meaning; a pattern gives the shape. The ten derived verb forms are shown here as a copy of the idea the Word Card lists for real words."
+    "en": "A root gives the meaning; a pattern gives the shape. The ten derived verb forms below are read from the Word Card's own table, not copied."
    },
    "columns": [
     {
@@ -1002,160 +1002,6 @@
       "en": "Three consonants that carry the core meaning."
      },
      "termIds": []
-    },
-    {
-     "id": "pe_p9_form_i",
-     "status": "draft",
-     "title": "Form I (faʿala)",
-     "cells": {
-      "form": "Form I",
-      "pattern": "فَعَلَ",
-      "meaning": "the basic action",
-      "example": "كَتَبَ (wrote)"
-     },
-     "hint": {
-      "en": "The pattern faʿala: the basic action."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_ii",
-     "status": "draft",
-     "title": "Form II (faʿʿala)",
-     "cells": {
-      "form": "Form II",
-      "pattern": "فَعَّلَ",
-      "meaning": "to intensify or to cause",
-      "example": "عَلَّمَ (taught)"
-     },
-     "hint": {
-      "en": "The pattern faʿʿala: to intensify or to cause."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_iii",
-     "status": "draft",
-     "title": "Form III (fāʿala)",
-     "cells": {
-      "form": "Form III",
-      "pattern": "فَاعَلَ",
-      "meaning": "to do with or against another",
-      "example": "قَاتَلَ (fought)"
-     },
-     "hint": {
-      "en": "The pattern fāʿala: to do with or against another."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_iv",
-     "status": "draft",
-     "title": "Form IV (afʿala)",
-     "cells": {
-      "form": "Form IV",
-      "pattern": "أَفْعَلَ",
-      "meaning": "to cause or give",
-      "example": "أَنْعَمَ (bestowed a favour)"
-     },
-     "hint": {
-      "en": "The pattern afʿala: to cause or give."
-     },
-     "termIds": [
-      "t_wazn_afala"
-     ]
-    },
-    {
-     "id": "pe_p9_form_v",
-     "status": "draft",
-     "title": "Form V (tafaʿʿala)",
-     "cells": {
-      "form": "Form V",
-      "pattern": "تَفَعَّلَ",
-      "meaning": "to do to oneself (from II)",
-      "example": "تَعَلَّمَ (learned)"
-     },
-     "hint": {
-      "en": "The pattern tafaʿʿala: to do to oneself (from II)."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_vi",
-     "status": "draft",
-     "title": "Form VI (tafāʿala)",
-     "cells": {
-      "form": "Form VI",
-      "pattern": "تَفَاعَلَ",
-      "meaning": "to do with one another",
-      "example": "تَبَارَكَ (was blessed)"
-     },
-     "hint": {
-      "en": "The pattern tafāʿala: to do with one another."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_vii",
-     "status": "draft",
-     "title": "Form VII (infaʿala)",
-     "cells": {
-      "form": "Form VII",
-      "pattern": "اِنْفَعَلَ",
-      "meaning": "to be affected (passive-like)",
-      "example": "اِنْكَسَرَ (broke, by itself)"
-     },
-     "hint": {
-      "en": "The pattern infaʿala: to be affected (passive-like)."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_viii",
-     "status": "draft",
-     "title": "Form VIII (iftaʿala)",
-     "cells": {
-      "form": "Form VIII",
-      "pattern": "اِفْتَعَلَ",
-      "meaning": "to do for oneself",
-      "example": "اِجْتَمَعَ (gathered)"
-     },
-     "hint": {
-      "en": "The pattern iftaʿala: to do for oneself."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_ix",
-     "status": "draft",
-     "title": "Form IX (ifʿalla)",
-     "cells": {
-      "form": "Form IX",
-      "pattern": "اِفْعَلَّ",
-      "meaning": "colours and defects",
-      "example": "اِحْمَرَّ (turned red)"
-     },
-     "hint": {
-      "en": "The pattern ifʿalla: colours and defects."
-     },
-     "termIds": []
-    },
-    {
-     "id": "pe_p9_form_x",
-     "status": "draft",
-     "title": "Form X (istafʿala)",
-     "cells": {
-      "form": "Form X",
-      "pattern": "اِسْتَفْعَلَ",
-      "meaning": "to seek or ask for",
-      "example": "اِسْتَعَانَ (sought help)"
-     },
-     "hint": {
-      "en": "The pattern istafʿala: to seek or ask for."
-     },
-     "termIds": [
-      "t_wazn_istafala"
-     ]
     },
     {
      "id": "pe_p9_ism_fail",
@@ -1224,6 +1070,23 @@
      "termIds": [
       "t_wazn_faeel"
      ]
+    }
+   ],
+   "sections": [
+    {
+     "id": "ps_p9_verb_forms",
+     "kind": "verbForms",
+     "source": {
+      "module": "word-grammar-tables.js",
+      "export": "FORM_NAMES"
+     },
+     "title": {
+      "en": "The ten derived verb forms"
+     },
+     "termIdsByForm": {
+      "4": "t_wazn_afala",
+      "10": "t_wazn_istafala"
+     }
     }
    ]
   }

@@ -1216,3 +1216,4 @@ total). Allocated by the MMSA Architect.
 15.68: Stumble phase 2 hidden page. Allocated by the MMSA Architect.
 15.69: Stumble review switch admin-only. Allocated by the MMSA Architect.
 16.01: v16 opens, legacy-v15 archived. Allocated by the MMSA Architect.
+16.02: Stumble verb forms read from the Word Card. Allocated by the MMSA Architect.
