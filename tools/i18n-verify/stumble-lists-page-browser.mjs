@@ -79,7 +79,9 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
     await P.click('[data-study-term="t_majrur"]'); await P.waitForTimeout(200);
     const at = await ev(() => ({ tab: document.querySelector('[data-tab="lists"]').getAttribute("aria-pressed"), open: document.querySelector('[data-entry][aria-expanded="true"]')?.dataset.entry, top: Math.round(document.getElementById("pl-7").getBoundingClientRect().top) }));
     check(`${tag} 'Study this list' opens the term's own pillar list at its entry`, at.tab === "true" && at.open === "pe_p7_majrur" && at.top < 200, JSON.stringify(at));
-    await P.click("[data-back]"); await P.waitForTimeout(150);
+    const offered = await ev(() => !!document.querySelector("[data-back]"));
+    check(`${tag} the way back is offered after 'Study this list'`, offered);
+    if (offered) { await P.click("[data-back]"); await P.waitForTimeout(150); }
     const back = await ev(() => ({ tab: document.querySelector('[data-tab="lesson"]').getAttribute("aria-pressed"), word: document.querySelector(".word.sel")?.getAttribute("aria-label"), terms: document.querySelectorAll(".terms .term").length }));
     check(`${tag} the way back returns to the exact lesson place`, back.tab === "true" && /lillah/i.test(back.word ?? "") && back.terms === 3, JSON.stringify(back));
   }
