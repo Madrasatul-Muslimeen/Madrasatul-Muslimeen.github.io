@@ -1415,6 +1415,8 @@
   #approachWalkHost button { font-family: 'Inter', sans-serif; font-size: 0.9rem; min-height: 44px; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; cursor: pointer; padding: 0 14px; }
   #approachWalkHost button.aw-primary { background: #1F3A6E; color: #fff; font-weight: 600; }
   #approachWalkHost button.aw-link { border: 0; background: transparent; text-decoration: underline; color: #4a5568; }
+  #approachWalkHost a.aw-stumble { display: flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; font-weight: 600; text-decoration: none; padding: 6px 14px; text-align: center; overflow-wrap: anywhere; }
+  #approachWalkHost a.aw-stumble:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   #approachWalkHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   #approachWalkHost .aw-x { min-width: 44px; }
   #approachWalkHost .aw-pickers { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -8490,6 +8492,7 @@
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
     import { walkFor, walkScreens, walkMove, walkNeedsAyahChoice } from "./js/approach-walk.js";
+    import { isStumblePublic } from "./js/stumble-gate.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
     import { INTENTION_CSS, getIntentionMode, setIntentionMode, getClosedDay, markClosedToday, shouldShowIntention, intentionCardHtml, intentionSettingHtml, wireIntention, localDay } from "./js/intention-reminder.js";
     // The Note's question card toggle (PCF MSA J05, T15 A): the card itself is placed on the Note by the shared Note window.
@@ -13378,7 +13381,7 @@
       const text = ay && screen.kind !== "record" ? `<p class="aw-ar${covers ? " aw-covered" : ""}" lang="ar" ${way?.coversText ? 'data-aw="uncover" tabindex="0"' : ""}>${escapeHtml(ay.uthmaniText ?? "")}</p>${covers ? `<p class="aw-tr">${escapeHtml(t("Tap to uncover"))}</p>` : (trText ? `<p class="aw-tr">${escapeHtml(trText)}</p>` : "")}` : "";
       let body = "", nav = "";
       if (screen.kind === "question") body = `<div class="aw-lbl">${escapeHtml(t("The question"))}</div><p class="aw-q">${escapeHtml(walkText(walk.question))}</p>`;
-      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>${way.opensWordCard && ay?.words?.length ? `<button type="button" class="aw-primary" data-aw="wordcard">${escapeHtml(t("Open the Word Card"))}</button>` : ""}`;
+      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>${way.opensWordCard && ay?.words?.length ? `<button type="button" class="aw-primary" data-aw="wordcard">${escapeHtml(t("Open the Word Card"))}</button>` : ""}${way.opensStumble && isStumblePublic() ? `<a class="aw-stumble" data-aw-stumble href="./stumble.html?back=1">${escapeHtml(walkText(way.opensStumble))}</a>` : ""}`; // Stumble to Unlock link: only once the Owner approves it (stumble-gate.js); back=1 = the way back
       else if (screen.kind === "check") body = `<div class="aw-lbl">${escapeHtml(t("The check"))}</div><p class="aw-q">${escapeHtml(walkText(walk.check))}</p>`;
       else {
         const labels = statusLabelsById();

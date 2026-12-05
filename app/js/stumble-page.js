@@ -49,8 +49,8 @@ export async function initStumblePage(root) {
       S.tab = "lists"; S.scrollTo = `pl-${lp}`;
       S.listPrefs.off[lp] = false; delete S.listPrefs.off[lp];
       if (qs.get("form")) S.openEntry = `form:${+qs.get("form")}`;
-      if (qs.get("back") === "1") S.back = { kind: "page" };
     }
+    if (qs.get("back") === "1") S.back = { kind: "page" }; // with or without a list (the Grammar approach's walk opens the lessons): a way back to the page the reader came from
   } catch { /* a bad query is ignored */ }
   const saveLists = () => write(LISTS_KEY, JSON.stringify(S.listPrefs));
   const listsNow = () => Lm.visibleLists(listsData, { includeDraft: S.review });
