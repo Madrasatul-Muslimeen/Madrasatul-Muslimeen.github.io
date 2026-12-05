@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.11 on `main`** (5 Dec 2026 Sydney, shown as "v16.11 - 05.Dec.2026"). The Owner approved Stumble to Unlock (5 Dec 2026). It is now in the Modules menu, and all seven Al-Fatihah āyāt, all nine pillar lists and the terms they need are live for every reader (the one Gender clue stays draft, behind the review switch). Still switched off: the links into it from the Ayah Card, Word Card, Grammar walk and Hadith card, which wait for one more step. Also prepared, not deployed and not used by the app: the Rules proposal for saving each student's unlocks in their own account, which the Owner publishes later.
+**Current milestone: v16.12 on `main`** (5 Dec 2026 Sydney, shown as "v16.12 - 05.Dec.2026"). Stumble to Unlock is open. The links into its grammar lessons now show: "Study this āyah's grammar →" on the Ayah Card (Al-Fatihah 1:1–7) and in the Word Card's word facts, "Study the ten forms as a list →" in the Word Card's form list, "Study grammar in Stumble to Unlock →" on the Grammar approach walk's first step, and "Study its grammar" beside the āyāt a hadith quotes. Each one has a ← Back that reopens the card the reader left. The Gender clue in 1:5 stays draft. In QuranRevival the same links open the page in the full Madrasah, as other modules do.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
