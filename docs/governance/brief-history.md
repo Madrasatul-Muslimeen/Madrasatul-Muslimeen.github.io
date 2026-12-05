@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.05 on `main`** (5 Dec 2026 Sydney, shown as "v16.05 - 05.Dec.2026"). The Ayah Card's info pane is ready to link an āyah to its grammar lesson in Stumble to Unlock ("Study this āyah's grammar →"), only for āyāt that have a live lesson (1:2 and 1:5), and the lesson page opens at that āyah with a Back button. The link is switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
+
 **Previous milestone: v16.04 on `main`** (5 Dec 2026 Sydney, shown as "v16.04 - 05.Dec.2026"). The Word Card's list of the ten verb-form patterns is ready to link to Stumble to Unlock's verb-form list ("Study the ten forms as a list →", opening at the form being read, with a way back). The link is switched off for now: it appears only once the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
 
 **Previous milestone: v16.03 on `main`** (5 Dec 2026 Sydney, shown as "v16.03 - 05.Dec.2026"). Stumble to Unlock gains its Lists tab on the hidden page `/app/stumble.html`: one page, a switch per grammar pillar, tap an entry to see the āyāt where it came up, a quick quiz per list, and "Study this list" on every unlocked term, with a way back. The ten Arabic verb forms come from the Word Card's own table, and the page can be opened straight at a list by address (for the links to come). Drafts stay hidden from everyone except an owner or prime account using the review switch; the page is still unlisted.
