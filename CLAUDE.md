@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.10 on `main`** (5 Dec 2026 Sydney, shown as "v16.10 - 05.Dec.2026"). Two more links into Stumble to Unlock are ready. The Word Card gains "Study this āyah's grammar →" (only where the word's āyah has a live lesson), and ← Back reopens the same Word Card. Inside Stumble, each open list entry now offers the Word Card of the first word where the lessons met it and a Grammar approach card link, and ← Back reopens the same entry. The Word Card link is switched off until the Owner approves the grammar module and the gate is turned on; the list-entry links live on the hidden Stumble page itself.
+**Current milestone: v16.11 on `main`** (5 Dec 2026 Sydney, shown as "v16.11 - 05.Dec.2026"). The Owner approved Stumble to Unlock (5 Dec 2026). It is now in the Modules menu, and all seven Al-Fatihah āyāt, all nine pillar lists and the terms they need are live for every reader (the one Gender clue stays draft, behind the review switch). Still switched off: the links into it from the Ayah Card, Word Card, Grammar walk and Hadith card, which wait for one more step. Also prepared, not deployed and not used by the app: the Rules proposal for saving each student's unlocks in their own account, which the Owner publishes later.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

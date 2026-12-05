@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.10 on `main`** (5 Dec 2026 Sydney, shown as "v16.10 - 05.Dec.2026"). Two more links into Stumble to Unlock are ready. The Word Card gains "Study this āyah's grammar →" (only where the word's āyah has a live lesson), and ← Back reopens the same Word Card. Inside Stumble, each open list entry now offers the Word Card of the first word where the lessons met it and a Grammar approach card link, and ← Back reopens the same entry. The Word Card link is switched off until the Owner approves the grammar module and the gate is turned on; the list-entry links live on the hidden Stumble page itself.
+
 **Previous milestone: v16.09 on `main`** (5 Dec 2026 Sydney, shown as "v16.09 - 05.Dec.2026"). The Qur'anic Dua card is ready to link a quoted āyah to its Stumble to Unlock lesson ("Study this āyah's grammar →"), only for an āyah with a live lesson, and ← Back from the lesson reopens the same Dua card. No Qur'anic dua is in Al-Fatihah yet, so nothing would show even with the link switched on. The link is switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
 
 **Previous milestone: v16.08 on `main`** (5 Dec 2026 Sydney, shown as "v16.08 - 05.Dec.2026"). The Hadith card gains "Study its grammar 1:2 →" (and 1:5) beside the āyāt it quotes, only for an āyah with a live Stumble to Unlock lesson, and ← Back from the lesson reopens the same hadith. The link is switched off until the Owner approves the grammar module and the gate is turned on, so nothing changes on any screen today.
