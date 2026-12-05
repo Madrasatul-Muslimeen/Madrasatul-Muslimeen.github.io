@@ -3416,3 +3416,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v15.67** (2026-12-04): Stumble phase 1 data.
 - **v15.68** (2026-12-04): Stumble phase 2 hidden page.
 - **v15.69** (2026-12-05): Stumble review switch admin-only.
+- **v16.01** (2026-12-05): v16 opens, legacy-v15 archived.

@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "15.69",
+    "version": "16.01",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8033,8 +8033,20 @@
     {
       "version": "15.69",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Stumble review switch gate",
+      "integration": {
+        "authorizedOn": "2026-12-05",
+        "integratedOn": "2026-12-05",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.01",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "v16 line, legacy-v15 archive, Stumble pillar lists data",
       "integration": {
         "authorizedOn": "2026-12-05",
         "integratedOn": "2026-12-05",
@@ -8043,8 +8055,9 @@
       }
     }
   ],
-  "nextUnallocated": "15.70",
+  "nextUnallocated": "16.02",
   "nextUnallocatedNote": [
+    "v16.01 was allocated to v16 opens, legacy-v15 archived, 2026-12-05.",
     "v15.69 was allocated to Stumble review switch admin-only, 2026-12-05.",
     "v15.68 was allocated to Stumble phase 2 hidden page, 2026-12-04.",
     "v15.67 was allocated to Stumble phase 1 data, 2026-12-04.",
