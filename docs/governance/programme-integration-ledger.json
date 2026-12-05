@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.10",
+    "version": "16.11",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8153,8 +8153,20 @@
     {
       "version": "16.10",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Gated Word Card grammar link and Stumble list entries' links to the Word Card and Grammar approach card, both with a way back (#1927, #1928).",
+      "integration": {
+        "authorizedOn": "2026-12-05",
+        "integratedOn": "2026-12-05",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.11",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Stumble to Unlock registered in the menu; lessons and lists live; unwired account-save Rules proposal; gate-proof tests (#1932, #1933, #1934).",
       "integration": {
         "authorizedOn": "2026-12-05",
         "integratedOn": "2026-12-05",
@@ -8163,8 +8175,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.11",
+  "nextUnallocated": "16.12",
   "nextUnallocatedNote": [
+    "v16.11 was allocated to Stumble to Unlock registered, lessons and lists live, account-save proposal, gate-proof tests (#1932, #1933, #1934), 2026-12-05.",
     "v16.10 was allocated to the Word Card's gated grammar link (#1927) and the Stumble list entries' links out (#1928), 2026-12-05.",
     "v16.09 was allocated to the Qur'anic Dua card's gated link to Stumble to Unlock (#1925), 2026-12-05.",
     "v16.08 was allocated to the Hadith card's gated link to Stumble to Unlock (#1924), 2026-12-05.",
