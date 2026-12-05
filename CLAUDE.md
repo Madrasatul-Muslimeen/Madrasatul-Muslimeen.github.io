@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.02 on `main`** (5 Dec 2026 Sydney, shown as "v16.02 - 05.Dec.2026"). Stumble to Unlock's pillar lists no longer keep their own copy of the ten Arabic verb forms: the Roots & Patterns list reads them from the Word Card's own table at the moment it is shown, so there is one home for them. Nothing is visible to readers yet; the grammar page is still unlisted.
+**Current milestone: v16.03 on `main`** (5 Dec 2026 Sydney, shown as "v16.03 - 05.Dec.2026"). Stumble to Unlock gains its Lists tab on the hidden page `/app/stumble.html`: one page, a switch per grammar pillar, tap an entry to see the āyāt where it came up, a quick quiz per list, and "Study this list" on every unlocked term, with a way back. The ten Arabic verb forms come from the Word Card's own table, and the page can be opened straight at a list by address (for the links to come). Drafts stay hidden from everyone except an owner or prime account using the review switch; the page is still unlisted.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
