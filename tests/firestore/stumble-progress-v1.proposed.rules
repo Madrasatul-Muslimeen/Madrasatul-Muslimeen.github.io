@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================================
+    // Stumble to Unlock -- CANDIDATE Rules for saving a student's unlocks in
+    // their account.
+    //
+    // STATUS: PROPOSAL. NOT DEPLOYED. NOT MERGED INTO firestore.rules.
+    // Nothing in the app reads or writes these collections: the Stumble page
+    // keeps saving on the device only (app/js/stumble-model.js, localStorage).
+    // Deploying Rules is an Owner Control Gate; this file exists so the shape
+    // can be EXECUTED against the emulator before anyone is asked to approve
+    // it. Decision record: docs/governance/2026-12-05-stumble-unlocks-in-the-account.md
+    //
+    // WHAT IS SAVED (the device state, split in two so neither document can
+    // grow without bound):
+    //   stumbleTerms/{tenantId}__{personId}
+    //       clock, unlocked: { <termId>: { state, since } }        <= 500 terms
+    //   stumblePrompts/{tenantId}__{personId}__s{surah}
+    //       surah, prompts: { <promptId>: { guess, right } }       <= 2000 prompts
+    //
+    // WHO: exactly the people the deployed rules already trust to record for a
+    // person -- canRecordFor(tenantId, personId) -- and the person must belong
+    // to the tenant (personInTenant). The same pair banglaWords uses for a
+    // reader's own list. No new kind of authority is introduced.
+    //
+    // PER-ENTRY SHAPE (which state, which prompt id) is validated client-side,
+    // as records.entries and banglaWords.words already are: Rules cannot walk
+    // an arbitrarily-keyed map. What Rules DO enforce is who may write the
+    // document, that its identity can never be repointed, its size caps, and
+    // its field set. Cost is a fixed handful of get()/exists() calls whatever
+    // the map holds, so a large document never exhausts the expression budget.
+    //
+    // IDENTITY (tenantId, personId, surah) is pinned by the document id: the shape check requires
+    // docKey == tenantId__personId[__s<surah>], and a document id can never change, so an update cannot
+    // repoint a document at another tenant, person or surah. No separate equality is written for it.
+    // NO delete, ever (I4/D6). NO `list`: the app reads by document id only.
+    // Permanent keys (I5): term ids `t_<slug>` and prompt ids `s<surah>-a<ayah>-w<pos>-p<n>`
+    // are never reused or renumbered, so a saved entry always means the same thing.
+    //
+    // SELF-CONTAINED NOTE: the helpers this block uses (d(), signedIn(), myUid(),
+    // canRecordFor(), personInTenant(), ...) are the DEPLOYED ones in firestore.rules.
+    // The emulator suite (tools/firestore-emulator/stumble-progress-v1.rules.test.mjs)
+    // lifts them by name from firestore.rules and prepends them, exactly as
+    // bangla-words.rules.test.mjs does, so a helper changing there changes what is tested.
+    // This block is meant to be pasted inside `match /databases/{database}/documents { ... }`.
+    // =====================================================================
+
+    match /stumbleTerms/{docKey} {
+
+      function stumbleTermsShapeOk() {
+        return d().keys().hasOnly([
+                 'tenantId', 'personId', 'clock', 'unlocked',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().keys().hasAll([
+                 'tenantId', 'personId', 'clock', 'unlocked',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().tenantId is string && d().tenantId.size() > 0
+            && d().personId is string && d().personId.size() > 0
+            && docKey == d().tenantId + '__' + d().personId
+            && d().clock is number && d().clock >= 0
+            && d().unlocked is map && d().unlocked.size() <= 500
+            && d().schemaVersion is number
+            && d().createdAt is timestamp && d().updatedAt is timestamp
+            && d().createdBy is string && d().createdBy.size() > 0;
+      }
+
+      function stumbleTermsMayAct(tenantId, personId) {
+        return personInTenant(tenantId, personId) && canRecordFor(tenantId, personId);
+      }
+
+      // The read-before-create probe: a nonexistent document has no data to expose.
+      allow get: if signedIn() && !exists(/databases/$(database)/documents/stumbleTerms/$(docKey));
+      allow get: if stumbleTermsMayAct(resource.data.tenantId, resource.data.personId);
+
+      allow create: if stumbleTermsShapeOk()
+                    && stumbleTermsMayAct(d().tenantId, d().personId)
+                    && d().createdBy == myUid();
+
+      allow update: if resource != null
+                    && stumbleTermsShapeOk()
+                    && stumbleTermsMayAct(resource.data.tenantId, resource.data.personId)
+                    && d().createdBy == resource.data.createdBy
+                    && d().createdAt == resource.data.createdAt;
+
+      allow delete: if false; // I4/D6 -- an unlock is kept; "forgotten" is a state, not a deletion.
+    }
+
+    match /stumblePrompts/{docKey} {
+
+      function stumblePromptsShapeOk() {
+        return d().keys().hasOnly([
+                 'tenantId', 'personId', 'surah', 'prompts',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().keys().hasAll([
+                 'tenantId', 'personId', 'surah', 'prompts',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().tenantId is string && d().tenantId.size() > 0
+            && d().personId is string && d().personId.size() > 0
+            && d().surah is int && d().surah >= 1 && d().surah <= 114
+            && docKey == d().tenantId + '__' + d().personId + '__s' + string(d().surah)
+            && d().prompts is map && d().prompts.size() <= 2000
+            && d().schemaVersion is number
+            && d().createdAt is timestamp && d().updatedAt is timestamp
+            && d().createdBy is string && d().createdBy.size() > 0;
+      }
+
+      function stumblePromptsMayAct(tenantId, personId) {
+        return personInTenant(tenantId, personId) && canRecordFor(tenantId, personId);
+      }
+
+      allow get: if signedIn() && !exists(/databases/$(database)/documents/stumblePrompts/$(docKey));
+      allow get: if stumblePromptsMayAct(resource.data.tenantId, resource.data.personId);
+
+      allow create: if stumblePromptsShapeOk()
+                    && stumblePromptsMayAct(d().tenantId, d().personId)
+                    && d().createdBy == myUid();
+
+      allow update: if resource != null
+                    && stumblePromptsShapeOk()
+                    && stumblePromptsMayAct(resource.data.tenantId, resource.data.personId)
+                    && d().createdBy == resource.data.createdBy
+                    && d().createdAt == resource.data.createdAt;
+
+      allow delete: if false; // I4/D6
+    }
+  }
+}
