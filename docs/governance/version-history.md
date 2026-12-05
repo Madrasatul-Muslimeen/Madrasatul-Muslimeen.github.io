@@ -1219,3 +1219,4 @@ total). Allocated by the MMSA Architect.
 16.02: Stumble verb forms read from the Word Card. Allocated by the MMSA Architect.
 16.03: Stumble Lists tab. Allocated by the MMSA Architect.
 16.04: Word Card gated Stumble link. Allocated by the MMSA Architect.
+16.05: Ayah Card gated Stumble link. Allocated by the MMSA Architect.
