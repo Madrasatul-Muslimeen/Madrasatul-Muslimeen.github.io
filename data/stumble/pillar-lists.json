@@ -1,0 +1,1231 @@
+{
+ "schemaVersion": 1,
+ "note": "Pillar lists: drafts written by Claude for the Owner's review (status 'draft' = hidden from ordinary readers). Grammar tables only: no Qur'an text. The Qur'an words where an entry was met come from the lesson prompts that name the entry's term ids, never from text stored here. Entry ids `pe_p<pillar>_<slug>` are permanent (I5).",
+ "lists": [
+  {
+   "id": "pl_p1",
+   "pillar": 1,
+   "status": "draft",
+   "title": {
+    "en": "Parts of Speech (Aqsām al-Kalimah)"
+   },
+   "summary": {
+    "en": "Every word is a noun, a verb or a particle. The sign tells you which."
+   },
+   "columns": [
+    {
+     "key": "sign",
+     "label": {
+      "en": "Sign that gives it away"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p1_ism",
+     "status": "draft",
+     "title": "Ism (Noun)",
+     "cells": {
+      "sign": "Takes اَلْـ, tanwīn or a preposition before it",
+      "example": "كِتَاب، رَجُل"
+     },
+     "hint": {
+      "en": "A word that takes اَلْـ or tanwīn."
+     },
+     "termIds": [
+      "t_ism"
+     ]
+    },
+    {
+     "id": "pe_p1_fil",
+     "status": "draft",
+     "title": "Fi'l (Verb)",
+     "cells": {
+      "sign": "Carries a tense and a doer; never takes اَلْـ",
+      "example": "كَتَبَ، يَكْتُبُ"
+     },
+     "hint": {
+      "en": "A word that carries a tense and a doer."
+     },
+     "termIds": [
+      "t_fil"
+     ]
+    },
+    {
+     "id": "pe_p1_harf",
+     "status": "draft",
+     "title": "Harf (Particle)",
+     "cells": {
+      "sign": "Has meaning only with another word; never takes اَلْـ or a tense",
+      "example": "فِي، مِنْ، وَ"
+     },
+     "hint": {
+      "en": "A word whose meaning needs another word."
+     },
+     "termIds": [
+      "t_harf_jarr",
+      "t_harf_atf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_p2",
+   "pillar": 2,
+   "status": "draft",
+   "title": {
+    "en": "Person (Al-Ḍamā'ir)"
+   },
+   "summary": {
+    "en": "The fourteen forms: who is speaking, spoken to, or spoken about, in number and gender."
+   },
+   "columns": [
+    {
+     "key": "pronoun",
+     "label": {
+      "en": "Pronoun"
+     }
+    },
+    {
+     "key": "person",
+     "label": {
+      "en": "Person"
+     }
+    },
+    {
+     "key": "number",
+     "label": {
+      "en": "Number"
+     }
+    },
+    {
+     "key": "gender",
+     "label": {
+      "en": "Gender"
+     }
+    },
+    {
+     "key": "meaning",
+     "label": {
+      "en": "Meaning"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p2_huwa",
+     "status": "draft",
+     "title": "هُوَ",
+     "cells": {
+      "pronoun": "هُوَ",
+      "person": "3rd",
+      "number": "singular",
+      "gender": "masculine",
+      "meaning": "he"
+     },
+     "hint": {
+      "en": "The 3rd person singular pronoun meaning 'he'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_humaa_m",
+     "status": "draft",
+     "title": "هُمَا",
+     "cells": {
+      "pronoun": "هُمَا",
+      "person": "3rd",
+      "number": "dual",
+      "gender": "masculine",
+      "meaning": "they two (m.)"
+     },
+     "hint": {
+      "en": "The 3rd person dual pronoun meaning 'they two (m.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_hum",
+     "status": "draft",
+     "title": "هُمْ",
+     "cells": {
+      "pronoun": "هُمْ",
+      "person": "3rd",
+      "number": "plural",
+      "gender": "masculine",
+      "meaning": "they (m.)"
+     },
+     "hint": {
+      "en": "The 3rd person plural pronoun meaning 'they (m.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_hiya",
+     "status": "draft",
+     "title": "هِيَ",
+     "cells": {
+      "pronoun": "هِيَ",
+      "person": "3rd",
+      "number": "singular",
+      "gender": "feminine",
+      "meaning": "she"
+     },
+     "hint": {
+      "en": "The 3rd person singular pronoun meaning 'she'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_humaa_f",
+     "status": "draft",
+     "title": "هُمَا",
+     "cells": {
+      "pronoun": "هُمَا",
+      "person": "3rd",
+      "number": "dual",
+      "gender": "feminine",
+      "meaning": "they two (f.)"
+     },
+     "hint": {
+      "en": "The 3rd person dual pronoun meaning 'they two (f.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_hunna",
+     "status": "draft",
+     "title": "هُنَّ",
+     "cells": {
+      "pronoun": "هُنَّ",
+      "person": "3rd",
+      "number": "plural",
+      "gender": "feminine",
+      "meaning": "they (f.)"
+     },
+     "hint": {
+      "en": "The 3rd person plural pronoun meaning 'they (f.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_anta",
+     "status": "draft",
+     "title": "أَنْتَ",
+     "cells": {
+      "pronoun": "أَنْتَ",
+      "person": "2nd",
+      "number": "singular",
+      "gender": "masculine",
+      "meaning": "you (m.)"
+     },
+     "hint": {
+      "en": "The 2nd person singular pronoun meaning 'you (m.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_antumaa_m",
+     "status": "draft",
+     "title": "أَنْتُمَا",
+     "cells": {
+      "pronoun": "أَنْتُمَا",
+      "person": "2nd",
+      "number": "dual",
+      "gender": "masculine",
+      "meaning": "you two (m.)"
+     },
+     "hint": {
+      "en": "The 2nd person dual pronoun meaning 'you two (m.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_antum",
+     "status": "draft",
+     "title": "أَنْتُمْ",
+     "cells": {
+      "pronoun": "أَنْتُمْ",
+      "person": "2nd",
+      "number": "plural",
+      "gender": "masculine",
+      "meaning": "you all (m.)"
+     },
+     "hint": {
+      "en": "The 2nd person plural pronoun meaning 'you all (m.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_anti",
+     "status": "draft",
+     "title": "أَنْتِ",
+     "cells": {
+      "pronoun": "أَنْتِ",
+      "person": "2nd",
+      "number": "singular",
+      "gender": "feminine",
+      "meaning": "you (f.)"
+     },
+     "hint": {
+      "en": "The 2nd person singular pronoun meaning 'you (f.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_antumaa_f",
+     "status": "draft",
+     "title": "أَنْتُمَا",
+     "cells": {
+      "pronoun": "أَنْتُمَا",
+      "person": "2nd",
+      "number": "dual",
+      "gender": "feminine",
+      "meaning": "you two (f.)"
+     },
+     "hint": {
+      "en": "The 2nd person dual pronoun meaning 'you two (f.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_antunna",
+     "status": "draft",
+     "title": "أَنْتُنَّ",
+     "cells": {
+      "pronoun": "أَنْتُنَّ",
+      "person": "2nd",
+      "number": "plural",
+      "gender": "feminine",
+      "meaning": "you all (f.)"
+     },
+     "hint": {
+      "en": "The 2nd person plural pronoun meaning 'you all (f.)'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_ana",
+     "status": "draft",
+     "title": "أَنَا",
+     "cells": {
+      "pronoun": "أَنَا",
+      "person": "1st",
+      "number": "singular",
+      "gender": "either",
+      "meaning": "I"
+     },
+     "hint": {
+      "en": "The 1st person singular pronoun meaning 'I'."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p2_nahnu",
+     "status": "draft",
+     "title": "نَحْنُ",
+     "cells": {
+      "pronoun": "نَحْنُ",
+      "person": "1st",
+      "number": "plural",
+      "gender": "either",
+      "meaning": "we"
+     },
+     "hint": {
+      "en": "The 1st person plural pronoun meaning 'we'."
+     },
+     "termIds": [
+      "t_fail_mustatir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_p3",
+   "pillar": 3,
+   "status": "draft",
+   "title": {
+    "en": "Number (Al-'Adad)"
+   },
+   "summary": {
+    "en": "One, two, or more than two, and how the ending shows it."
+   },
+   "columns": [
+    {
+     "key": "ending",
+     "label": {
+      "en": "Ending"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p3_mufrad",
+     "status": "draft",
+     "title": "Mufrad (Singular)",
+     "cells": {
+      "ending": "No added ending",
+      "example": "كِتَاب"
+     },
+     "hint": {
+      "en": "One."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p3_muthanna",
+     "status": "draft",
+     "title": "Muthannā (Dual)",
+     "cells": {
+      "ending": "ـَانِ (nominative), ـَيْنِ (accusative and genitive)",
+      "example": "كِتَابَانِ، كِتَابَيْنِ"
+     },
+     "hint": {
+      "en": "Exactly two."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p3_jam_mudhakkar",
+     "status": "draft",
+     "title": "Jam' Mudhakkar Sālim (Sound Masculine Plural)",
+     "cells": {
+      "ending": "ـُونَ (nominative), ـِينَ (accusative and genitive)",
+      "example": "مُسْلِمُونَ، مُسْلِمِينَ"
+     },
+     "hint": {
+      "en": "A plural of people that adds ـُونَ or ـِينَ."
+     },
+     "termIds": [
+      "t_jam_mudhakkar_salim"
+     ]
+    },
+    {
+     "id": "pe_p3_jam_muannath",
+     "status": "draft",
+     "title": "Jam' Mu'annath Sālim (Sound Feminine Plural)",
+     "cells": {
+      "ending": "ـَات",
+      "example": "مُسْلِمَات"
+     },
+     "hint": {
+      "en": "A plural that adds ـَات."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p3_jam_taksir",
+     "status": "draft",
+     "title": "Jam' Taksīr (Broken Plural)",
+     "cells": {
+      "ending": "The word's inner shape changes; no fixed ending",
+      "example": "كُتُب (from كِتَاب)"
+     },
+     "hint": {
+      "en": "A plural made by changing the word's shape."
+     },
+     "termIds": []
+    }
+   ]
+  },
+  {
+   "id": "pl_p4",
+   "pillar": 4,
+   "status": "draft",
+   "title": {
+    "en": "Gender (Al-Jins)"
+   },
+   "summary": {
+    "en": "Masculine is the default; feminine is shown by a marker or by usage."
+   },
+   "columns": [
+    {
+     "key": "marker",
+     "label": {
+      "en": "Marker"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p4_mudhakkar",
+     "status": "draft",
+     "title": "Mudhakkar (Masculine)",
+     "cells": {
+      "marker": "No marker; the default",
+      "example": "رَجُل، كِتَاب"
+     },
+     "hint": {
+      "en": "The default gender with no marker."
+     },
+     "termIds": [
+      "t_mudhakkar"
+     ]
+    },
+    {
+     "id": "pe_p4_ta_marbuta",
+     "status": "draft",
+     "title": "Mu'annath with ة (tā' marbūṭa)",
+     "cells": {
+      "marker": "ـَة at the end",
+      "example": "مَدْرَسَة"
+     },
+     "hint": {
+      "en": "A feminine noun ending in ة."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p4_alif_maqsura",
+     "status": "draft",
+     "title": "Mu'annath with alif maqṣūra",
+     "cells": {
+      "marker": "ـَى at the end",
+      "example": "كُبْرَى"
+     },
+     "hint": {
+      "en": "A feminine noun ending in ـَى."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p4_alif_mamduda",
+     "status": "draft",
+     "title": "Mu'annath with alif mamdūda",
+     "cells": {
+      "marker": "ـَاء at the end",
+      "example": "حَمْرَاء"
+     },
+     "hint": {
+      "en": "A feminine noun ending in ـَاء."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p4_by_meaning",
+     "status": "draft",
+     "title": "Mu'annath by meaning",
+     "cells": {
+      "marker": "No marker; the meaning is female",
+      "example": "أُمّ، بِنْت"
+     },
+     "hint": {
+      "en": "A feminine word with no marker, by meaning."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p4_by_usage",
+     "status": "draft",
+     "title": "Mu'annath by usage",
+     "cells": {
+      "marker": "No marker; Arabic treats it as feminine",
+      "example": "شَمْس، نَار"
+     },
+     "hint": {
+      "en": "A feminine word with no marker, by usage."
+     },
+     "termIds": []
+    }
+   ]
+  },
+  {
+   "id": "pl_p5",
+   "pillar": 5,
+   "status": "draft",
+   "title": {
+    "en": "Tense (Az-Zaman)"
+   },
+   "summary": {
+    "en": "Past, present or command, and the future prefixes that move a present verb forward."
+   },
+   "columns": [
+    {
+     "key": "form",
+     "label": {
+      "en": "Form"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    },
+    {
+     "key": "meaning",
+     "label": {
+      "en": "Meaning"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p5_madi",
+     "status": "draft",
+     "title": "Māḍī (Past)",
+     "cells": {
+      "form": "Fixed vowel ending, no prefix",
+      "example": "كَتَبَ",
+      "meaning": "he wrote"
+     },
+     "hint": {
+      "en": "The finished action."
+     },
+     "termIds": [
+      "t_fil_madi"
+     ]
+    },
+    {
+     "id": "pe_p5_mudari",
+     "status": "draft",
+     "title": "Muḍāri' (Present / Imperfect)",
+     "cells": {
+      "form": "A prefix (أ ن ي ت) starts the verb",
+      "example": "يَكْتُبُ",
+      "meaning": "he writes"
+     },
+     "hint": {
+      "en": "The ongoing or coming action."
+     },
+     "termIds": [
+      "t_fil_mudari"
+     ]
+    },
+    {
+     "id": "pe_p5_amr",
+     "status": "draft",
+     "title": "Amr (Command)",
+     "cells": {
+      "form": "No prefix, a command ending",
+      "example": "اُكْتُبْ",
+      "meaning": "write!"
+     },
+     "hint": {
+      "en": "A request to do something."
+     },
+     "termIds": [
+      "t_fil_amr"
+     ]
+    },
+    {
+     "id": "pe_p5_sa",
+     "status": "draft",
+     "title": "Future prefix سَـ (sa-)",
+     "cells": {
+      "form": "سَـ before a present verb",
+      "example": "سَيَكْتُبُ",
+      "meaning": "he will write (soon)"
+     },
+     "hint": {
+      "en": "The near future."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p5_sawfa",
+     "status": "draft",
+     "title": "Future word سَوْفَ (sawfa)",
+     "cells": {
+      "form": "سَوْفَ before a present verb",
+      "example": "سَوْفَ يَكْتُبُ",
+      "meaning": "he will write (later)"
+     },
+     "hint": {
+      "en": "The further future."
+     },
+     "termIds": []
+    }
+   ]
+  },
+  {
+   "id": "pl_p6",
+   "pillar": 6,
+   "status": "draft",
+   "title": {
+    "en": "Definiteness (Al-Ma'rifa wa Al-Nakira)"
+   },
+   "summary": {
+    "en": "A word is definite (a known one) or indefinite (any one)."
+   },
+   "columns": [
+    {
+     "key": "how",
+     "label": {
+      "en": "How it is made"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p6_al",
+     "status": "draft",
+     "title": "With اَلْـ",
+     "cells": {
+      "how": "Add اَلْـ to a noun",
+      "example": "الْكِتَابُ"
+     },
+     "hint": {
+      "en": "Definite by اَلْـ."
+     },
+     "termIds": [
+      "t_marifa"
+     ]
+    },
+    {
+     "id": "pe_p6_proper",
+     "status": "draft",
+     "title": "Proper noun",
+     "cells": {
+      "how": "A name",
+      "example": "مُحَمَّد، اللَّه"
+     },
+     "hint": {
+      "en": "Definite because it is a name."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p6_pronoun",
+     "status": "draft",
+     "title": "Pronoun",
+     "cells": {
+      "how": "A pronoun",
+      "example": "هُوَ، أَنَا"
+     },
+     "hint": {
+      "en": "Definite because it is a pronoun."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p6_relative",
+     "status": "draft",
+     "title": "Relative pronoun",
+     "cells": {
+      "how": "الَّذِي، الَّذِينَ",
+      "example": "الَّذِينَ آمَنُوا"
+     },
+     "hint": {
+      "en": "Definite because it is a relative pronoun."
+     },
+     "termIds": [
+      "t_ism_mawsul"
+     ]
+    },
+    {
+     "id": "pe_p6_idafa",
+     "status": "draft",
+     "title": "First half of an Iḍāfa",
+     "cells": {
+      "how": "Takes its definiteness from the noun that follows",
+      "example": "كِتَابُ الطَّالِبِ"
+     },
+     "hint": {
+      "en": "Definite because of the noun after it."
+     },
+     "termIds": [
+      "t_idafa",
+      "t_mudaf"
+     ]
+    },
+    {
+     "id": "pe_p6_nakira",
+     "status": "draft",
+     "title": "Nakira (Indefinite)",
+     "cells": {
+      "how": "No اَلْـ, usually with tanwīn",
+      "example": "كِتَابٌ"
+     },
+     "hint": {
+      "en": "Any one, not a known one."
+     },
+     "termIds": []
+    }
+   ]
+  },
+  {
+   "id": "pl_p7",
+   "pillar": 7,
+   "status": "draft",
+   "title": {
+    "en": "Case & Mood (Al-I'rāb)"
+   },
+   "summary": {
+    "en": "The ending that shows a word's job in the sentence."
+   },
+   "columns": [
+    {
+     "key": "noun",
+     "label": {
+      "en": "Noun ending"
+     }
+    },
+    {
+     "key": "verb",
+     "label": {
+      "en": "Verb ending"
+     }
+    },
+    {
+     "key": "job",
+     "label": {
+      "en": "Job"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p7_marfu",
+     "status": "draft",
+     "title": "Marfū' (Nominative / Indicative)",
+     "cells": {
+      "noun": "ـُ or ـٌ",
+      "verb": "ـُ",
+      "job": "Subject, Mubtada', Khabar"
+     },
+     "hint": {
+      "en": "The subject's ending (-u)."
+     },
+     "termIds": [
+      "t_marfu"
+     ]
+    },
+    {
+     "id": "pe_p7_mansub",
+     "status": "draft",
+     "title": "Manṣūb (Accusative / Subjunctive)",
+     "cells": {
+      "noun": "ـَ or ـً",
+      "verb": "ـَ",
+      "job": "Object, and after أَنْ and لَنْ"
+     },
+     "hint": {
+      "en": "The object's ending (-a)."
+     },
+     "termIds": [
+      "t_mansub"
+     ]
+    },
+    {
+     "id": "pe_p7_majrur",
+     "status": "draft",
+     "title": "Majrūr (Genitive)",
+     "cells": {
+      "noun": "ـِ or ـٍ",
+      "verb": "(nouns only)",
+      "job": "After a preposition, and the second half of an Iḍāfa"
+     },
+     "hint": {
+      "en": "The ending after a preposition (-i)."
+     },
+     "termIds": [
+      "t_majrur",
+      "t_mudaf_ilayhi"
+     ]
+    },
+    {
+     "id": "pe_p7_majzum",
+     "status": "draft",
+     "title": "Majzūm (Jussive)",
+     "cells": {
+      "noun": "(verbs only)",
+      "verb": "ـْ",
+      "job": "After لَمْ and in commands"
+     },
+     "hint": {
+      "en": "The verb ending after لَمْ (sukūn)."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p7_letters",
+     "status": "draft",
+     "title": "Case shown by letters",
+     "cells": {
+      "noun": "Dual ـَانِ / ـَيْنِ; masculine plural ـُونَ / ـِينَ",
+      "verb": "—",
+      "job": "Letters stand in for the short vowels"
+     },
+     "hint": {
+      "en": "A case shown by letters, not short vowels."
+     },
+     "termIds": [
+      "t_jam_mudhakkar_salim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_p8",
+   "pillar": 8,
+   "status": "draft",
+   "title": {
+    "en": "Voice (Al-Mabnī lil-Ma'lūm wa lil-Majhūl)"
+   },
+   "summary": {
+    "en": "Who does the action: the doer is known (active) or not named (passive)."
+   },
+   "columns": [
+    {
+     "key": "active",
+     "label": {
+      "en": "Active"
+     }
+    },
+    {
+     "key": "passive",
+     "label": {
+      "en": "Passive"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p8_madi",
+     "status": "draft",
+     "title": "Past verb",
+     "cells": {
+      "active": "كَتَبَ (he wrote)",
+      "passive": "كُتِبَ (it was written)"
+     },
+     "hint": {
+      "en": "The past verb whose vowels change to ـُـِ."
+     },
+     "termIds": [
+      "t_mabni_malum"
+     ]
+    },
+    {
+     "id": "pe_p8_mudari",
+     "status": "draft",
+     "title": "Present verb",
+     "cells": {
+      "active": "يَكْتُبُ (he writes)",
+      "passive": "يُكْتَبُ (it is written)"
+     },
+     "hint": {
+      "en": "The present verb whose vowels change to ـُـَ."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p8_participle",
+     "status": "draft",
+     "title": "The participles",
+     "cells": {
+      "active": "كَاتِب (a writer, Ism Fā'il)",
+      "passive": "مَكْتُوب (written, Ism Maf'ūl)"
+     },
+     "hint": {
+      "en": "The doer's word and the receiver's word."
+     },
+     "termIds": [
+      "t_ism_fail",
+      "t_ism_mafool"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl_p9",
+   "pillar": 9,
+   "status": "draft",
+   "title": {
+    "en": "Roots & Patterns (Al-Jadhr wa Al-Wazn)"
+   },
+   "summary": {
+    "en": "A root gives the meaning; a pattern gives the shape. The ten derived verb forms are shown here as a copy of the idea the Word Card lists for real words."
+   },
+   "columns": [
+    {
+     "key": "form",
+     "label": {
+      "en": "Kind"
+     }
+    },
+    {
+     "key": "pattern",
+     "label": {
+      "en": "Pattern"
+     }
+    },
+    {
+     "key": "meaning",
+     "label": {
+      "en": "Meaning"
+     }
+    },
+    {
+     "key": "example",
+     "label": {
+      "en": "Example"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "id": "pe_p9_root",
+     "status": "draft",
+     "title": "The root (Jadhr)",
+     "cells": {
+      "form": "Three consonants carry the core meaning",
+      "pattern": "ك - ت - ب",
+      "meaning": "writing",
+      "example": "كَتَبَ، كِتَاب، كَاتِب، مَكْتُوب"
+     },
+     "hint": {
+      "en": "Three consonants that carry the core meaning."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_i",
+     "status": "draft",
+     "title": "Form I (faʿala)",
+     "cells": {
+      "form": "Form I",
+      "pattern": "فَعَلَ",
+      "meaning": "the basic action",
+      "example": "كَتَبَ (wrote)"
+     },
+     "hint": {
+      "en": "The pattern faʿala: the basic action."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_ii",
+     "status": "draft",
+     "title": "Form II (faʿʿala)",
+     "cells": {
+      "form": "Form II",
+      "pattern": "فَعَّلَ",
+      "meaning": "to intensify or to cause",
+      "example": "عَلَّمَ (taught)"
+     },
+     "hint": {
+      "en": "The pattern faʿʿala: to intensify or to cause."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_iii",
+     "status": "draft",
+     "title": "Form III (fāʿala)",
+     "cells": {
+      "form": "Form III",
+      "pattern": "فَاعَلَ",
+      "meaning": "to do with or against another",
+      "example": "قَاتَلَ (fought)"
+     },
+     "hint": {
+      "en": "The pattern fāʿala: to do with or against another."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_iv",
+     "status": "draft",
+     "title": "Form IV (afʿala)",
+     "cells": {
+      "form": "Form IV",
+      "pattern": "أَفْعَلَ",
+      "meaning": "to cause or give",
+      "example": "أَنْعَمَ (bestowed a favour)"
+     },
+     "hint": {
+      "en": "The pattern afʿala: to cause or give."
+     },
+     "termIds": [
+      "t_wazn_afala"
+     ]
+    },
+    {
+     "id": "pe_p9_form_v",
+     "status": "draft",
+     "title": "Form V (tafaʿʿala)",
+     "cells": {
+      "form": "Form V",
+      "pattern": "تَفَعَّلَ",
+      "meaning": "to do to oneself (from II)",
+      "example": "تَعَلَّمَ (learned)"
+     },
+     "hint": {
+      "en": "The pattern tafaʿʿala: to do to oneself (from II)."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_vi",
+     "status": "draft",
+     "title": "Form VI (tafāʿala)",
+     "cells": {
+      "form": "Form VI",
+      "pattern": "تَفَاعَلَ",
+      "meaning": "to do with one another",
+      "example": "تَبَارَكَ (was blessed)"
+     },
+     "hint": {
+      "en": "The pattern tafāʿala: to do with one another."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_vii",
+     "status": "draft",
+     "title": "Form VII (infaʿala)",
+     "cells": {
+      "form": "Form VII",
+      "pattern": "اِنْفَعَلَ",
+      "meaning": "to be affected (passive-like)",
+      "example": "اِنْكَسَرَ (broke, by itself)"
+     },
+     "hint": {
+      "en": "The pattern infaʿala: to be affected (passive-like)."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_viii",
+     "status": "draft",
+     "title": "Form VIII (iftaʿala)",
+     "cells": {
+      "form": "Form VIII",
+      "pattern": "اِفْتَعَلَ",
+      "meaning": "to do for oneself",
+      "example": "اِجْتَمَعَ (gathered)"
+     },
+     "hint": {
+      "en": "The pattern iftaʿala: to do for oneself."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_ix",
+     "status": "draft",
+     "title": "Form IX (ifʿalla)",
+     "cells": {
+      "form": "Form IX",
+      "pattern": "اِفْعَلَّ",
+      "meaning": "colours and defects",
+      "example": "اِحْمَرَّ (turned red)"
+     },
+     "hint": {
+      "en": "The pattern ifʿalla: colours and defects."
+     },
+     "termIds": []
+    },
+    {
+     "id": "pe_p9_form_x",
+     "status": "draft",
+     "title": "Form X (istafʿala)",
+     "cells": {
+      "form": "Form X",
+      "pattern": "اِسْتَفْعَلَ",
+      "meaning": "to seek or ask for",
+      "example": "اِسْتَعَانَ (sought help)"
+     },
+     "hint": {
+      "en": "The pattern istafʿala: to seek or ask for."
+     },
+     "termIds": [
+      "t_wazn_istafala"
+     ]
+    },
+    {
+     "id": "pe_p9_ism_fail",
+     "status": "draft",
+     "title": "Ism Fā'il (Active Participle)",
+     "cells": {
+      "form": "Noun pattern",
+      "pattern": "فَاعِل",
+      "meaning": "the doer",
+      "example": "كَاتِب، مَالِك"
+     },
+     "hint": {
+      "en": "The doer's pattern."
+     },
+     "termIds": [
+      "t_ism_fail"
+     ]
+    },
+    {
+     "id": "pe_p9_ism_mafool",
+     "status": "draft",
+     "title": "Ism Maf'ūl (Passive Participle)",
+     "cells": {
+      "form": "Noun pattern",
+      "pattern": "مَفْعُول",
+      "meaning": "the one acted on",
+      "example": "مَكْتُوب، مَغْضُوب"
+     },
+     "hint": {
+      "en": "The receiver's pattern."
+     },
+     "termIds": [
+      "t_ism_mafool"
+     ]
+    },
+    {
+     "id": "pe_p9_falan",
+     "status": "draft",
+     "title": "Fa'lān (Intensive)",
+     "cells": {
+      "form": "Noun pattern",
+      "pattern": "فَعْلَان",
+      "meaning": "full of the quality",
+      "example": "رَحْمَٰن"
+     },
+     "hint": {
+      "en": "Full of the quality."
+     },
+     "termIds": [
+      "t_wazn_falan"
+     ]
+    },
+    {
+     "id": "pe_p9_faeel",
+     "status": "draft",
+     "title": "Fa'īl (Lasting quality)",
+     "cells": {
+      "form": "Noun pattern",
+      "pattern": "فَعِيل",
+      "meaning": "a lasting quality",
+      "example": "رَحِيم، عَلِيم"
+     },
+     "hint": {
+      "en": "A lasting quality."
+     },
+     "termIds": [
+      "t_wazn_faeel"
+     ]
+    }
+   ]
+  }
+ ]
+}
