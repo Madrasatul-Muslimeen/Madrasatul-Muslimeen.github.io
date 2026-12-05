@@ -41,6 +41,17 @@ export async function initStumblePage(root) {
   // Only an owner or prime may see drafts; a saved "1" never reaches anyone else.
   const S = { review: mayReview && read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null, tab: "lesson", listPrefs: Lm.createPrefs(), openEntry: null, quiz: null, back: null, scrollTo: null };
   try { const raw = read(LISTS_KEY); if (raw) S.listPrefs = Lm.restorePrefs(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
+  // Arriving from another page (the Word Card, the Grammar approach card, ...): ?list=<pillar>[&form=<n>|&term=<id>]&back=1 opens that list, and
+  // back=1 draws a way back to the page the reader came from (the way-back law).
+  try {
+    const qs = new URLSearchParams(location.search), lp = +qs.get("list");
+    if (lp >= 1 && lp <= 9) {
+      S.tab = "lists"; S.scrollTo = `pl-${lp}`;
+      S.listPrefs.off[lp] = false; delete S.listPrefs.off[lp];
+      if (qs.get("form")) S.openEntry = `form:${+qs.get("form")}`;
+      if (qs.get("back") === "1") S.back = { kind: "page" };
+    }
+  } catch { /* a bad query is ignored */ }
   const saveLists = () => write(LISTS_KEY, JSON.stringify(S.listPrefs));
   const listsNow = () => Lm.visibleLists(listsData, { includeDraft: S.review });
   try { const raw = read(STATE_KEY); if (raw) S.state = M.restoreState(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
@@ -143,7 +154,7 @@ export async function initStumblePage(root) {
   }
 
   function tabsHtml() {
-    const back = S.back ? `<button class="btn" data-back>← ${esc(S.back.kind === "lesson" ? t("Back to the lesson") : t("Back to the list"))}</button>` : "";
+    const back = S.back ? `<button class="btn" data-back>← ${esc(S.back.kind === "lesson" ? t("Back to the lesson") : S.back.kind === "page" ? t("Back") : t("Back to the list"))}</button>` : "";
     return `<div class="bar tabs" role="tablist"><button class="btn" role="tab" data-tab="lesson" aria-pressed="${S.tab === "lesson"}" aria-selected="${S.tab === "lesson"}">${esc(t("Lessons"))}</button><button class="btn" role="tab" data-tab="lists" aria-pressed="${S.tab === "lists"}" aria-selected="${S.tab === "lists"}">${esc(t("Lists"))}</button>${back}</div>`;
   }
   const pillarName = (id) => t(M.PILLARS[id - 1].en);
@@ -162,6 +173,7 @@ export async function initStumblePage(root) {
     const tab = q("[data-tab]"); if (tab) { S.tab = tab.dataset.tab; S.back = null; render(); return; }
     if (q("[data-back]") && S.back) {
       const b = S.back; S.back = null;
+      if (b.kind === "page") { history.back(); return; }
       if (b.kind === "lesson") { S.tab = "lesson"; S.ayahN = b.ayahN; S.word = b.word; S.prompt = b.prompt; } else { S.tab = "lists"; S.openEntry = b.entryId; S.scrollTo = `pl-${b.pillar}`; }
       render(); return;
     }

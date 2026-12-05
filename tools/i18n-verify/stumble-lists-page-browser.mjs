@@ -17,12 +17,14 @@ const MUT = {
   noback: [JS, "S.back = { kind: \"lesson\", ayahN: S.ayahN, word: S.word, prompt: S.prompt };", "S.back = null;"],
   quizalways: [VIEW, "quiz.picked === q.answer ? t(\"Right: that is it.\")", "true ? t(\"Right: that is it.\")"],
   formscopy: [JS, "formNames: FORM_NAMES,", "formNames: Object.fromEntries(Object.entries(FORM_NAMES).slice(0, 9)),"],
+  nodeeplink: [JS, 'if (qs.get("back") === "1") S.back = { kind: "page" };', ''],
   nostudy: [JS, "return l ? `<button class=\"btn small\" data-study-list", "return false ? `<button class=\"btn small\" data-study-list"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); } };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const ev0 = (P, f) => P.evaluate(f);
 const mk = async (lang, width, roles) => {
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 900 } });
   await ctx.addInitScript((r) => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: r })); } catch { /* none */ } }, roles);
@@ -100,6 +102,16 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   await P.click('[data-tab="lists"]'); await P.waitForTimeout(150);
   const seen = await P.evaluate(() => ({ lists: document.querySelectorAll(".plist").length, note: /still being reviewed/.test(document.body.innerText) }));
   check("[plain reader] an ordinary reader sees no lists, only the review note", seen.lists === 0 && seen.note, JSON.stringify(seen));
+  await ctx.close();
+}
+{
+  // Deep link from another page (the Word Card): ?list=9&form=4&back=1 opens that list at that form, with a way back.
+  const { ctx, P, errors } = await mk("en", 390, ["owner"]);
+  await ctx.addInitScript(() => { try { localStorage.setItem("stumble.review.v1", "1"); } catch { /* none */ } });
+  await P.goto(`${BASE}/app/stumble.html?list=9&form=4&back=1`, { waitUntil: "networkidle" }); await P.waitForSelector(".plist", { timeout: 10000 });
+  const d = await ev0(P, () => ({ tab: document.querySelector('[data-tab="lists"]').getAttribute("aria-pressed"), open: !!document.querySelector('#pl-9 [data-entry="form:4"][aria-expanded="true"]'), back: !!document.querySelector("[data-back]") }));
+  check("[deeplink] ?list=9&form=4&back=1 opens the Roots & Patterns list at form IV with a way back", d.tab === "true" && d.open && d.back, JSON.stringify(d));
+  check("[deeplink] no page errors", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 console.log(`\n==== Stumble lists page: ${pass} passed, ${fail} failed${MUTATE ? ` [mutation ${MUTATE}]` : ""} ====`);
