@@ -8,6 +8,7 @@
 //   nodeeplink  Stumble ignores ?surah=1&ayah=N                 -> "arriving from the card opens that āyah's lesson"
 //   nowayback   Stumble draws no ← Back on arrival              -> "arriving from the card shows ← Back"
 //   drift       the list of lesson āyāt stops matching the data -> "the lesson āyāt list is the live āyāt of data/stumble/surah-001.json"
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, BASE } from "./harness.mjs";
 import fs from "node:fs";
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -27,7 +28,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const source = (file) => {
   let src = fs.readFileSync(file, "utf8");
   if (MUTATE && MUT[MUTATE][0] === file) { const [, a, b] = MUT[MUTATE]; if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); src = src.split(a).join(b); }
-  if (file === GATE && !GATE_OFF) { if (src.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor missing"); src = src.replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;"); }
+  if (file === GATE) src = gateSource(src, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   return src;
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });

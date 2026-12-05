@@ -1,6 +1,6 @@
 // The way-back law (decision 86) for the links into Stumble to Unlock: ← Back must put the reader back on the card they left, OPEN.
 //   Ayah Card ("Study this āyah's grammar", 1:2) and Word Card (the ten-forms list's "Study the ten forms as a list →", word 1:5:2).
-// Gate ON is proved by serving app/js/stumble-gate.js with STUMBLE_PUBLIC = true (the real file stays false). Run from the repo root, serve.js on :8080:
+// Gate ON is proved by serving app/js/stumble-gate.js with STUMBLE_PUBLIC = true. Run from the repo root, serve.js on :8080:
 //   node tools/i18n-verify/stumble-way-back-reopens-card-browser.mjs [--mutate=NAME]
 //   noleave    the Ayah Card does not write its place before leaving          -> "Ayah Card: ← Back reopens the card" FAILS
 //   nocard     the page ignores qpCard when it reloads                        -> "Ayah Card: ← Back reopens the card" FAILS
@@ -11,6 +11,7 @@
 //   nowalkleave the walk does not write its place before leaving              -> "Grammar walk: ← Back reopens the walk" FAILS
 //   wrongstep  the place written names step 0, not the step the walk was on   -> "Grammar walk: ...on the SAME step" FAILS
 //   wrongcard  the place written names a different āyah                       -> "Ayah Card: ... the SAME āyah" FAILS
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const GATE_OFF = process.argv.includes("--gate=off"); // the real gate file, untouched (false): none of the three links may exist
@@ -35,7 +36,7 @@ for (const [lang, width] of [["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`;
   const ctx = await newContext(browser, { banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: width >= 768 ? 900 : 780 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
-  if (!GATE_OFF) await ctx.route(`**/${GATE}*`, (r) => { const src = fs.readFileSync(GATE, "utf8"); if (src.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor"); r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: src.replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;") }); });
+  await routeGate(ctx, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   // The fixture's Approach ids are not the live ones, so the walk module answers "memorise" as approach_06 (Grammar), as in stumble-grammar-walk-link-browser.
   await ctx.route(`**/${MODF}*`, (r) => { const src = fs.readFileSync(MODF, "utf8"), anchor = "export function walkFor(approachId) {"; if (src.split(anchor).length !== 2) throw new Error("alias anchor"); r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: src.replace(anchor, `${anchor}\n  if (approachId === "memorise") approachId = "approach_06";`) }); });
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "text/javascript; charset=utf-8", body: src.split(a).join(b) }); }); }

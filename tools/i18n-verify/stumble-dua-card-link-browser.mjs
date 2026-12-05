@@ -7,6 +7,7 @@
 //   nolesson   the link shows for every āyah          -> "no link on an āyah with no live lesson (2:255 has none)"
 //   noback     the link has no back=1                 -> "the link carries the way back"
 //   nowayback  the page stops keeping the open card in its address -> "Back from the lesson reopens the same Dua card"
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, BASE } from "./harness.mjs";
 import fs from "node:fs";
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -24,7 +25,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const source = (file) => {
   let src = fs.readFileSync(file, "utf8");
   if (MUTATE && MUT[MUTATE][0] === file) { const [, a, b] = MUT[MUTATE]; if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); src = src.split(a).join(b); }
-  if (file === GATE && !GATE_OFF) { if (src.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor missing"); src = src.replace("export const STUMBLE_PUBLIC = true;", "x").replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;"); }
+  if (file === GATE) src = gateSource(src, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   return src;
 };
 const groups = JSON.parse(fs.readFileSync("tools/hadith-data-pull/output/dua/groups.json", "utf8"));

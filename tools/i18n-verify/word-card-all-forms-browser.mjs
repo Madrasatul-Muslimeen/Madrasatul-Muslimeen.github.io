@@ -10,6 +10,7 @@
 //   nobn        Bangla falls back to English                         -> the Bangla check FAILS
 //   smallar     the pattern Arabic is back at 1.32rem (the 4 Dec size)  -> "the pattern Arabic is 30% smaller" FAILS (the Owner, 5 Dec 2026)
 //   boxwide     the pop-up box may grow wider than the screen        -> "the pop-up sits inside the screen" FAILS (the Owner's Image 2, 3 Dec 2026)
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 let pass = 0, fail = 0;
@@ -43,7 +44,7 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   const tag = `[${lang} ${width}]`;
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 780 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
-  if (!GATE_OFF) await ctx.route("**/js/stumble-gate.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: "export const STUMBLE_PUBLIC = true; export function isStumblePublic() { return true; }" }));
+  await routeGate(ctx, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(file === CARD ? "**/js/quran-word-card.js*" : "**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: file === CARD ? "text/javascript; charset=utf-8" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   if (!(await page.evaluate(() => { const b = document.getElementById("tabReadBtn"); return !!b && b.getBoundingClientRect().width > 0; }))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }

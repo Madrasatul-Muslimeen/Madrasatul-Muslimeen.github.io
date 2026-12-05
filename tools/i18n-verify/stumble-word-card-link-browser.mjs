@@ -1,11 +1,12 @@
 // Stumble to Unlock: the Word Card's link "Study this āyah's grammar" under the word's facts (QR Lead, 5 Dec 2026). Run from the repository root, serve.js on :8080:
 //   node tools/i18n-verify/stumble-word-card-link-browser.mjs [--gate=off] [--mutate=NAME]
-// Gate ON is proved by serving app/js/stumble-gate.js with STUMBLE_PUBLIC = true (the real file stays false); --gate=off (also run by the default run) uses it untouched.
+// Gate ON is proved by serving app/js/stumble-gate.js with STUMBLE_PUBLIC = true; --gate=off (also run by the default run) uses it untouched.
 // Every mutation must make the run fail BY NAME (gate-off mutation: --mutate=leak --gate=off):
 //   leak       the link ignores the gate                    -> "gate OFF: the Word Card has no link into Stumble"
 //   nolesson   the link shows for every āyah                -> "no link on a word whose āyah has no live lesson (2:255 and 2:1 have none; 1:3 now has one)"
 //   noback     the link has no back=1                       -> "the link carries the way back (back=1)"
 //   noleave    the page does not write the word's place first -> "← Back reopens the Word Card"
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const GATE_OFF = process.argv.includes("--gate=off");
@@ -23,7 +24,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const src = (file) => {
   let s = fs.readFileSync(file, "utf8");
   if (MUTATE && MUT[MUTATE][0] === file) { const [, a, b] = MUT[MUTATE]; if (s.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); s = s.split(a).join(b); }
-  if (file === GATE && !GATE_OFF) { if (s.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor"); s = s.replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;"); }
+  if (file === GATE) s = gateSource(s, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   return s;
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
