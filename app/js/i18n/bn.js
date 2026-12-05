@@ -5351,6 +5351,8 @@ export const BN = {
   "Skip to record": "সরাসরি রেকর্ডে যান",
   "Leave the walk": "ওয়াক ছাড়ুন",
   "Lessons": "পাঠ",
+  "Present": "বর্তমান রূপ",
+  "Verbal noun": "ক্রিয়ামূল (মাসদার)",
   "Lists": "তালিকা",
   "Study this list": "এই তালিকা পড়ুন",
   "Where you met this": "যেখানে এটি দেখেছেন",

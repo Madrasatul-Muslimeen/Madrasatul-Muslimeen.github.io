@@ -16,6 +16,7 @@ const MUT = {
   wrongstudy: [JS, "const p = +sl.dataset.studyList, list = Lm.listForPillar(listsNow(), p);", "const p = 1, list = Lm.listForPillar(listsNow(), p);"],
   noback: [JS, "S.back = { kind: \"lesson\", ayahN: S.ayahN, word: S.word, prompt: S.prompt };", "S.back = null;"],
   quizalways: [VIEW, "quiz.picked === q.answer ? t(\"Right: that is it.\")", "true ? t(\"Right: that is it.\")"],
+  formscopy: [JS, "formNames: FORM_NAMES,", "formNames: Object.fromEntries(Object.entries(FORM_NAMES).slice(0, 9)),"],
   nostudy: [JS, "return l ? `<button class=\"btn small\" data-study-list", "return false ? `<button class=\"btn small\" data-study-list"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -41,8 +42,13 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   check(`${tag} the lists page has no sideways scroll`, !(await ev(() => document.documentElement.scrollWidth > innerWidth + 1)));
   const sizes = await ev(() => [...document.querySelectorAll(".chip, .entry, .btn")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => Math.round(e.getBoundingClientRect().height)));
   check(`${tag} switches, entries and buttons are finger-sized (44px)`, sizes.length > 20 && sizes.every((h) => h >= 40), JSON.stringify([...new Set(sizes)]));
-  const forms = await ev(() => document.querySelectorAll("#pl-9 tbody tr:not(.more)").length);
-  check(`${tag} the Roots & Patterns list carries the ten derived verb forms (and the root and patterns)`, forms >= 15, String(forms));
+  const own = await ev(() => document.querySelectorAll("#pl-9 .tbl:first-of-type tbody tr:not(.more)").length);
+  const forms = await ev(() => [...document.querySelectorAll("#pl-9 table.forms tbody tr[data-form]")].map((r) => r.querySelector("th").textContent.trim().split(" ")[0]));
+  check(`${tag} the Roots & Patterns list reads forms I-X from the Word Card's table`, forms.join(",") === "I,II,III,IV,V,VI,VII,VIII,IX,X" && own === 5, JSON.stringify({ forms, own }));
+  const tapForm = await ev(() => { const b = document.querySelector('#pl-9 [data-entry="form:4"]'); if (!b) return false; b.click(); return true; });
+  await P.waitForTimeout(150);
+  const formAyat = await ev(() => document.querySelectorAll('#pl-9 .more [data-goto-ayah], #pl-9 .more .note').length);
+  check(`${tag} tapping a form that has a lesson term shows where it was met`, tapForm && formAyat > 0, String(formAyat));
   if (lang === "bn") check(`${tag} the labels are in Bangla`, (await ev(() => document.querySelector('[data-tab="lists"]').textContent)) === "তালিকা");
   if (lang === "en" && width === 390) {
     // switches: off, then it stays off after a reload

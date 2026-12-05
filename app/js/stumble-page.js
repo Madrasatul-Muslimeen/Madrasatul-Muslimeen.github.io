@@ -8,6 +8,7 @@ import { getSurah } from "./quran-data.js";
 import * as M from "./stumble-model.js";
 import * as Lm from "./stumble-lists.js";
 import { listsViewHtml } from "./stumble-lists-view.js";
+import { FORM_NAMES } from "./word-grammar-tables.js";
 
 const STATE_KEY = "stumble.state.v1";
 const REVIEW_KEY = "stumble.review.v1";
@@ -148,7 +149,7 @@ export async function initStumblePage(root) {
   const pillarName = (id) => t(M.PILLARS[id - 1].en);
   const wordLabel = (ayah, pos) => { const w = quranWord(ayah, pos); return w ? `${w.transliteration}` : String(pos); };
   function listsBodyHtml() {
-    return listsViewHtml({ lists: listsNow(), prefs: S.listPrefs, openEntry: S.openEntry, quiz: S.quiz, lesson: lesson(), wordLabel, t, num, pillarName });
+    return listsViewHtml({ lists: listsNow(), prefs: S.listPrefs, openEntry: S.openEntry, quiz: S.quiz, lesson: lesson(), wordLabel, t, num, pillarName, formNames: FORM_NAMES, lang: getAppLang() });
   }
 
   root.addEventListener("click", (e) => {
@@ -169,7 +170,7 @@ export async function initStumblePage(root) {
     const go = q("[data-goto-ayah]");
     if (go) {
       const from = listsNow().find((l) => l.entries.some((x) => x.id === S.openEntry));
-      S.back = { kind: "list", pillar: from?.pillar ?? 1, entryId: S.openEntry };
+      S.back = { kind: "list", pillar: from?.pillar ?? (String(S.openEntry).startsWith("form:") ? 9 : 1), entryId: S.openEntry };
       S.tab = "lesson"; S.ayahN = +go.dataset.gotoAyah; S.word = +go.dataset.gotoWord;
       const w = L.ayat.find((a) => a.ayah === S.ayahN)?.words.find((x) => x.position === S.word);
       S.prompt = Math.max(0, w ? w.prompts.findIndex((p) => p.id === go.dataset.gotoPrompt) : 0);
