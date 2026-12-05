@@ -6,6 +6,7 @@
 //   nolesson   the link shows for every quoted āyah           -> "no link for a quoted āyah with no live lesson"
 //   noback     the link has no back=1                         -> "the link carries the way back"
 //   noresume   the page's address is not set to reopen the hadith -> "Back from the lesson reopens this hadith's card"
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, BASE } from "./harness.mjs";
 import fs from "node:fs";
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -23,7 +24,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const source = (file) => {
   let src = fs.readFileSync(file, "utf8");
   if (MUTATE && MUT[MUTATE][0] === file) { const [, a, b] = MUT[MUTATE]; if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); src = src.split(a).join(b); }
-  if (file === GATE && !GATE_OFF) { if (src.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor missing"); src = src.replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;"); }
+  if (file === GATE) src = gateSource(src, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   return src;
 };
 const BOOK = "0261Muslim.Sahih.Shamela0001727-ara1"; // passage 1509 quotes 1:1, 1:2, 1:5, 1:7 (live lessons: 1:2 and 1:5); passage 611 quotes only 36:38
