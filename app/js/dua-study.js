@@ -15,6 +15,7 @@
 // at the app's startup (I9). A Dua from the Hadith books opens the same Dua card as Hadith Study's Dua tab (duaCard in
 // dua-browser.js), with its progress, notes, bookmark and checks. Where the reader is (group, part, list page, open
 // Dua) is kept in this page's address, so every way back (decision 86) lands exactly here.
+import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 import { t, num } from "./i18n.js";
 import { getAppLang, quranFontStack } from "./prefs.js";
 import { loadDuaCardsSummary, loadDuaCardsPage, loadDuaWordLinks, loadDuaVowels, loadDuaWordGrammar, loadDuaIndex, loadOpenitiBookIndex } from "./openiti-corpus.js";
@@ -1066,9 +1067,17 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
     const a = el("a", "dua-ref dua-quran-open", t("Open in Quran Study ↗"));
     a.href = `./quranrevival.html?goto=${e.ref}&back=1`;
     card.appendChild(a);
+    // Stumble to Unlock (QR Lead, 5 Dec 2026): "Study this āyah's grammar" only while the module is public AND this single āyah has a LIVE lesson.
+    // The way back is free: this page keeps its own address on the open card (where.open), so the lesson's ← Back (history.back) reopens it.
+    const sm = isStumblePublic() ? /^(\d+):(\d+)$/.exec(String(e.ref)) : null;
+    if (sm && hasStumbleLesson(+sm[1], +sm[2])) {
+      const sa = el("a", "dua-ref dua-quran-stumble", `${t("Study this āyah's grammar")} →`);
+      sa.href = stumbleLessonHref(+sm[1], +sm[2]);
+      card.appendChild(sa);
+    }
     const quranKeep = dressCard(card, [
       { key: "meaning", label: t("Meaning"), nodes: kids(card, ".dua-quran-meaning") },
-      { key: "source", label: t("Source"), nodes: kids(card, ".dua-quran-open") },
+      { key: "source", label: t("Source"), nodes: kids(card, ".dua-quran-open, .dua-quran-stumble") },
       ...sheetSections(() => ({ ...titled(titleOf(data, e)), ar: e.ar, words: e.words ?? null, en: e.en, bn: e.bn, line: e.who[L], quran: e.ref,
         ref: `${t("Qur'an {ref}", { ref: num(e.ref) })} · ${e.surah?.en ?? ""}` })),
     ], bar);
