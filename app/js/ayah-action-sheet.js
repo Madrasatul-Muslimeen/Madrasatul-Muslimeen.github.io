@@ -708,6 +708,8 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   };
   sheet.querySelectorAll("[data-ayah-sheet-close]").forEach((b) => b.addEventListener("click", () => { putAway(); callbacks.onClose?.(); }));
   // The Owner, 2 Dec 2026: 🏠 Home beside ×: the card goes away and the reader is on the landing page.
+  // Stumble to Unlock's "Study this āyah's grammar" leaves the page: the page writes this card's place into its own address first (the way-back law, decision 86), so ← Back reopens this card.
+  sheet.querySelector("[data-ayah-sheet-stumble-link]")?.addEventListener("click", () => callbacks.onLeave?.(unitKey));
   sheet.querySelector("[data-ayah-sheet-home]")?.addEventListener("click", () => { putAway(); callbacks.onClose?.(); callbacks.onHome?.(); });
   // The Word by Word section's on/off switch (kept per device); the section's body is hidden or shown in place.
   sheet.querySelector("[data-ayah-sheet-wbw-switch]")?.addEventListener("click", (e) => {
