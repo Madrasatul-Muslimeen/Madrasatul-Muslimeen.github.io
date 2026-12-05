@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.01 on `main`** (5 Dec 2026 Sydney, shown as "v16.01 - 05.Dec.2026"). The v16 line opens, on the Owner's word "this grammar should make the app version 16. And archive v15": the v15 app, exactly as released at v15.69, is kept at `/legacy-v15/` for reference. In the app itself, Stumble to Unlock gains the data and rules for its nine grammar-pillar lists (62 draft entries, nothing shown to readers yet); the grammar page is still unlisted.
+
 **Previous milestone: v15.69 on `main`** (5 Dec 2026 Sydney, shown as "v15.69 - 05.Dec.2026"). Stumble to Unlock: the Owner-review switch on the hidden grammar page (`/app/stumble.html`) now shows only to an owner or prime account (after any "View as" preview narrows the roles); everyone else sees only the Owner's own āyāt 1:2 and 1:5, and a saved review flag never shows drafts to them. The page is still unlisted.
 
 **Previous milestone: v15.68 on `main`** (5 Dec 2026 Sydney, shown as "v15.68 - 05.Dec.2026"). Stumble to Unlock, phase 2: the hidden grammar page exists at `/app/stumble.html` (Fātiḥah 1:2 and 1:5, the Owner's own āyāt). It is not linked from any menu and not registered in the app; only someone with the address can open it. Progress is kept in this browser only; the draft āyāt show only behind a labelled Owner-review switch.

@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.01 on `main`** (5 Dec 2026 Sydney, shown as "v16.01 - 05.Dec.2026"). The v16 line opens, on the Owner's word "this grammar should make the app version 16. And archive v15": the v15 app, exactly as released at v15.69, is kept at `/legacy-v15/` for reference. In the app itself, Stumble to Unlock gains the data and rules for its nine grammar-pillar lists (62 draft entries, nothing shown to readers yet); the grammar page is still unlisted.
+**Current milestone: v16.02 on `main`** (5 Dec 2026 Sydney, shown as "v16.02 - 05.Dec.2026"). Stumble to Unlock's pillar lists no longer keep their own copy of the ten Arabic verb forms: the Roots & Patterns list reads them from the Word Card's own table at the moment it is shown, so there is one home for them. Nothing is visible to readers yet; the grammar page is still unlisted.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
