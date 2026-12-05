@@ -16,6 +16,8 @@ let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
 const MUTATE = arg("mutate");
+// The Stumble gate (app/js/stumble-gate.js) is false in the real file. Gate ON is proved by serving it as true; gate OFF (--gate=off) by serving it untouched.
+const GATE_OFF = process.argv.includes("--gate=off");
 const CARD = "app/js/quran-word-card.js", PAGE = "app/quranrevival.html";
 const MUT = {
   closed: [CARD, '<details class="word-card-allforms" data-word-card-allforms>', '<details open class="word-card-allforms" data-word-card-allforms>'],
@@ -26,6 +28,9 @@ const MUT = {
   boxwide: [PAGE, "  .word-card-dpop-box { position: relative; min-width: 0; max-width: 100%; box-sizing: border-box; width: min(28rem, 100%);", "  .word-card-dpop-box { position: relative; width: min(28rem, 100%);"],
   smallar: [PAGE, "  .word-card-pat-ar { font-size: 0.92rem;", "  .word-card-pat-ar { font-size: 1.32rem;"],
   bigfc: [PAGE, "font-family: var(--quran-font); font-size: 2.03rem;", "font-family: var(--quran-font); font-size: 2.9rem;"],
+  leak: [CARD, '(isStumblePublic() ? `<p class="word-card-forms-note"><a class="word-card-study-forms"', '(true ? `<p class="word-card-forms-note"><a class="word-card-study-forms"'],
+  nostudy: [CARD, 'data-word-card-study-forms href="${studyHref}"', 'data-word-card-study-forms'],
+  noback: [CARD, '&back=1`;\n  const allForms', '`;\n  const allForms'],
   nobn: [CARD, 'allForms: "১০টি রূপের সব ছাঁচ"', 'allForms: "All 10 form patterns"'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -38,6 +43,7 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   const tag = `[${lang} ${width}]`;
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 780 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
+  if (!GATE_OFF) await ctx.route("**/js/stumble-gate.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: "export const STUMBLE_PUBLIC = true; export function isStumblePublic() { return true; }" }));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(file === CARD ? "**/js/quran-word-card.js*" : "**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: file === CARD ? "text/javascript; charset=utf-8" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   if (!(await page.evaluate(() => { const b = document.getElementById("tabReadBtn"); return !!b && b.getBoundingClientRect().width > 0; }))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
@@ -73,6 +79,9 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   await page.click("#quranWordCardMount [data-word-card-allforms] summary"); await page.waitForTimeout(250);
   r = await q();
   check(`${tag} a tap opens it`, r.open, "");
+  const study = await page.evaluate(() => { const a = document.querySelector("#quranWordCardMount [data-word-card-study-forms]"); if (!a) return null; const b = a.getBoundingClientRect(), box = document.querySelector("#quranWordCardMount [data-word-card-allforms]").getBoundingClientRect(); return { href: a.getAttribute("href"), inside: b.width > 0 && b.left >= box.left - 1 && b.right <= box.right + 1 }; });
+  if (GATE_OFF) check(`${tag} gate OFF: no link into Stumble to Unlock anywhere on the Word Card`, !study && (await page.evaluate(() => !document.querySelector('#quranWordCardMount a[href*="stumble"]'))), JSON.stringify(study));
+  else check(`${tag} gate ON: the forms list links to Stumble's verb-form list with a way back (way-back law)`, !!study && /^\.\/stumble\.html\?list=9(&form=\d+)?&back=1$/.test(study.href) && study.inside, JSON.stringify(study));
   const arPx = await page.evaluate(() => { const e = document.querySelector("#quranWordCardMount .word-card-pat-ar"); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; });
   // UPDATED IN PLACE (5 Dec 2026, "Too big. Reduce the size of Arabic text by 30%"): 1.32rem (21.1px after the 4 Dec +20%) x 0.7 = 0.92rem = 14.72px.
   check(`${tag} the pattern Arabic is 30% smaller than 21.1px (the Owner, 5 Dec 2026): about 14.7px`, arPx >= 14 && arPx <= 15.5, String(arPx));
@@ -93,5 +102,11 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   await ctx.close();
 }
 await browser.close();
+if (!GATE_OFF && !MUTATE) {
+  const { spawnSync } = await import("node:child_process");
+  const r = spawnSync(process.execPath, [process.argv[1], "--gate=off"], { encoding: "utf8" });
+  const line = (r.stdout.match(/==== .*/g) || ["(no summary)"]).pop();
+  check("gate OFF run: " + line, r.status === 0, r.stdout.slice(-300));
+}
 console.log(`\n==== all 10 form patterns: ${pass} passed, ${fail} failed ${MUTATE ? `[MUTATE=${MUTATE}]` : ""} ====`);
 process.exit(fail ? 1 : 0);
