@@ -5355,6 +5355,8 @@ export const BN = {
   "Verbal noun": "ক্রিয়ামূল (মাসদার)",
   "Lists": "তালিকা",
   "Study this list": "এই তালিকা পড়ুন",
+  "Study this āyah's grammar": "এই আয়াতের ব্যাকরণ পড়ুন",
+  "Grammar": "ব্যাকরণ",
   "Where you met this": "যেখানে এটি দেখেছেন",
   "Not met in the lessons yet": "পাঠে এখনও আসেনি",
   "Back to the lesson": "পাঠে ফিরুন",
