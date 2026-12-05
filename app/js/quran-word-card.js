@@ -4,6 +4,7 @@
 import { quranWordOccurrenceId, wordIdentityLayers } from "./quran-word-identity.js";
 import { QURAN_TOTAL_WORD_COUNT, percentRounded } from "./quran-word-total.js";
 import { arabicToBuckwalter } from "./buckwalter.js";
+import { isStumblePublic } from "./stumble-gate.js";
 import { partName, partMeaning, PART_KINDS, FORM_NAMES, STEM_NAMES, DERIV_NAMES, DERIVED_GROUP_LABELS, orderDerivedForms } from "./word-grammar-tables.js";
 import { depthSectionsHtml, rootFamilyHtml, tasrifSectionsHtml } from "./word-card-depth.js";
 import { stageColourStyle } from "./ayah-action-sheet.js";
@@ -1713,7 +1714,7 @@ function formsBodyHtml(word, forms, lf, vf, context, ft, lang, formatNumber) {
   const studyHref = `./stumble.html?list=9${hereVerb ? `&form=${vf[hereVerb.lemma].f}` : ""}&back=1`;
   const allForms = `<details class="word-card-allforms" data-word-card-allforms><summary>${escapeHtml(ft.allForms)}</summary>` +
     `<p class="word-card-forms-note">${escapeHtml(ft.allFormsHint)}</p><ol class="word-card-pat-list">${patternRows}</ol>` +
-    `<p class="word-card-forms-note"><a class="word-card-study-forms" data-word-card-study-forms href="${studyHref}">${escapeHtml(ft.studyForms)}</a></p></details>`;
+    (isStumblePublic() ? `<p class="word-card-forms-note"><a class="word-card-study-forms" data-word-card-study-forms href="${studyHref}">${escapeHtml(ft.studyForms)}</a></p>` : "") + `</details>`;
   return (verbItems ? `<h4>${escapeHtml(ft.verbs)}</h4><ol class="word-card-fv-list">${verbItems}</ol>` : "") +
     (nounItems ? `<h4>${escapeHtml(ft.nouns)}</h4><ul class="word-card-fn-list">${nounItems}</ul>` : "") +
     (weakShown ? `<p class="word-card-forms-note" data-word-card-forms-weak>${escapeHtml(ft.weak)}</p>` : "") +
