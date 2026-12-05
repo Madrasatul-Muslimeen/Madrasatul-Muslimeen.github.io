@@ -25559,6 +25559,7 @@
       } catch { /* the link still opens Stumble */ }
     }
     document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-forms]")) rememberWordPlace(); }, true);
+    document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-grammar]")) rememberWordPlace(); }, true); // the Word Card's "Study this āyah's grammar" (WbW)
     /** The same for the Approach walk's link into Stumble to Unlock: the Approach and the step are written into this page's address, so ← Back reopens the walk where it was (qpWalk=<approachId>.<step>). */
     function rememberWalkPlace() {
       try {

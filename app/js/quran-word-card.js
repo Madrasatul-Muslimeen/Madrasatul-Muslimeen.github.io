@@ -4,7 +4,7 @@
 import { quranWordOccurrenceId, wordIdentityLayers } from "./quran-word-identity.js";
 import { QURAN_TOTAL_WORD_COUNT, percentRounded } from "./quran-word-total.js";
 import { arabicToBuckwalter } from "./buckwalter.js";
-import { isStumblePublic } from "./stumble-gate.js";
+import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 import { partName, partMeaning, PART_KINDS, FORM_NAMES, STEM_NAMES, DERIV_NAMES, DERIVED_GROUP_LABELS, orderDerivedForms } from "./word-grammar-tables.js";
 import { depthSectionsHtml, rootFamilyHtml, tasrifSectionsHtml } from "./word-card-depth.js";
 import { stageColourStyle } from "./ayah-action-sheet.js";
@@ -1271,6 +1271,13 @@ function spacedRoot(root) {
  * first; a box whose value is not known is LEFT OUT, never invented.
  * `features` is quran-word-features.js's record for this word, or null.
  */
+/** Stumble to Unlock (QR Lead, 5 Dec 2026): "Study this āyah's grammar" under the word's facts -- only while the module is public AND this word's āyah has a LIVE lesson.
+ *  The page writes the open word into its own address before the link leaves (rememberWordPlace in quranrevival.html), so ← Back reopens this Word Card. */
+export function wordGrammarLinkHtml(surah, ayah, text) {
+  if (!isStumblePublic() || !hasStumbleLesson(Number(surah), Number(ayah))) return "";
+  const label = text.formMeaningLang === "bn" ? "এই আয়াতের ব্যাকরণ পড়ুন →" : "Study this āyah's grammar →";
+  return `<p class="word-card-forms-note"><a class="word-card-study-grammar" data-word-card-study-grammar href="${stumbleLessonHref(Number(surah), Number(ayah))}">${escapeHtml(label)}</a></p>`;
+}
 export function wordFactsHtml(word, layers, features, text, formatNumber = String) {
   const bn = text.formMeaningLang === "bn";
   const lang = bn ? "bn" : "en";
@@ -1433,6 +1440,7 @@ function levelPanel(level, word, layers, context, text, formatNumber) {
     // J23 layout B: the meaning bar now sits ABOVE the tabs (meaningBarHtml, called by renderQuranWordCard).
     return `<div role="tabpanel" data-word-card-panel="wbw"><div class="word-card-main">
       ${wordFactsHtml(word, layers, context.wordFeatures ?? null, text, formatNumber)}
+      ${wordGrammarLinkHtml(context.surahNumber, context.ayahNumber, text)}
       ${wordPartsHtml(word, layers, context.wordFeatures ?? null, context.wordSegments, context, text)}
       </div><div class="word-card-side">
       ${progressBlock(context.progress, context.authority, context.coverage, text, formatNumber, {
