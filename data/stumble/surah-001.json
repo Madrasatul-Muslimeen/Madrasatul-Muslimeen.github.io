@@ -5,7 +5,7 @@
  "ayat": [
   {
    "ayah": 1,
-   "status": "draft",
+   "status": "live",
    "sentenceType": {
     "en": "Shibh Jumla (Prepositional Phrase, its verb understood)"
    },
@@ -266,7 +266,7 @@
   },
   {
    "ayah": 3,
-   "status": "draft",
+   "status": "live",
    "sentenceType": {
     "en": "Na't Phrase (two descriptors of Allah)"
    },
@@ -331,7 +331,7 @@
   },
   {
    "ayah": 4,
-   "status": "draft",
+   "status": "live",
    "sentenceType": {
     "en": "Iḍāfa Phrase (a chain of three nouns)"
    },
@@ -467,7 +467,7 @@
        "terms": [
         "t_mudhakkar"
        ],
-       "status": "draft"
+       "status": "live"
       }
      ]
     },
@@ -543,7 +543,7 @@
   },
   {
    "ayah": 6,
-   "status": "draft",
+   "status": "live",
    "sentenceType": {
     "en": "Jumla Fi'liyya (Verbal Sentence, a command)"
    },
@@ -660,7 +660,7 @@
   },
   {
    "ayah": 7,
-   "status": "draft",
+   "status": "live",
    "sentenceType": {
     "en": "Badal Sentence (the path explained, then qualified)"
    },
