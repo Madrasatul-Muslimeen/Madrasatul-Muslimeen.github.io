@@ -1,11 +1,12 @@
 // The Grammar approach's walk links to Stumble to Unlock (the Owner's Stumble module; the link shows only once the Architect opens the gate).
-// Gate ON is proved by serving app/js/stumble-gate.js as true; gate OFF (--gate=off, and the self-run at the end) by serving it untouched (false).
+// Gate ON is proved by serving app/js/stumble-gate.js as true; gate OFF (--gate=off, and the self-run at the end) by serving it with STUMBLE_PUBLIC explicitly false (stumble-gate-serve.mjs).
 // The fixture's Approach ids are not the live ones, so the page is given the walk module with "memorise" answering as approach_06 (Grammar); everything else is real.
 //   node tools/i18n-verify/stumble-grammar-walk-link-browser.mjs [--gate=off] [--mutate=NAME]
 //   --mutate=nogate    the link ignores the gate and shows always                      -> "gate OFF: no link" FAILS (in the gate-off run)
 //   --mutate=noback    Stumble ignores back=1 when no list is named                    -> "way back" FAILS
 //   --mutate=wrongid   the link is hung on Arabic Writing's walk (approach_05), not Grammar's -> "bound to approach_06" FAILS
 //   --mutate=wrongstep the link shows on the question screen, not the grammar step      -> "only on step 1" FAILS
+import { gateSource, routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -35,7 +36,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   const tag = `[${lang} ${width}${GATE_OFF ? " gate off" : " gate on"}]`;
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 860 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
-  if (!GATE_OFF) await ctx.route("**/js/stumble-gate.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: fs.readFileSync("app/js/stumble-gate.js", "utf8").replace("STUMBLE_PUBLIC = false", "STUMBLE_PUBLIC = true") }));
+  await routeGate(ctx, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   await ctx.route(`**/${MODF}*`, (r) => { let src = fs.readFileSync(MODF, "utf8"); if (MUTATE === "wrongid") { const [, a, b] = MUT.wrongid; if (src.split(a).length !== 2) throw new Error("mutation anchor"); src = src.split(a).join(b).replace('step("Look at the text.", "লেখাটি দেখুন।", "Text", "লেখা"),', 'step("Look at the text.", "লেখাটি দেখুন।", "Text", "লেখা", { opensStumble: { en: "Study grammar in Stumble to Unlock →", bn: "x" } }),'); } r.fulfill({ status: 200, contentType: "application/javascript", body: alias(src) }); });
   if (MUTATE && MUTATE !== "wrongid") { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file}*`, async (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "application/javascript", body: src.split(a).join(b) }); }); }
   const { page } = await openPage(ctx, "/app/quranrevival.html");
