@@ -186,6 +186,8 @@
 /* Keys Round 1: "Āyāt this hadith quotes" -- each āyah a 40px link into the Read view. */
 .hadith-ayat-quoted { display: grid; gap: 0.35rem; margin: 0.5rem 0; padding-top: 0.45rem; border-top: 1px dashed var(--hadith-rule); }
 .hadith-ayat-quoted[hidden] { display: none; }
+.hadith-ayat-stumble-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.2rem; color: var(--hadith-ink); font-weight: 600; text-decoration: underline; }
+[data-card-look="night"] .hadith-ayat-stumble-link { color: var(--card-heading); }
 .hadith-ayat-quoted-head { margin: 0; font-size: 0.85rem; font-weight: 600; color: var(--hadith-ink); }
 .hadith-ayat-quoted-list { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
 .hadith-ayat-quoted-link { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; padding: 0 0.7rem; border: 1px solid var(--hadith-gold); border-radius: 0.4rem; background: #fff; color: var(--hadith-ink); font-weight: 600; text-decoration: none; }
