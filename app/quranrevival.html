@@ -19508,7 +19508,9 @@
     }
     document.addEventListener("click", (e) => {
       const btn = e.target?.closest?.("[data-opening-card]");
-      if (!btn) return;
+      // Only the block's own title button (inside [data-opening-block]) is this handler's: the Aʿūdhu reading-space button in the QR build carries the same attribute
+      // with its own handler, and answering it here too opened the Basmalah card over the Aʿūdhu card (QR check fatiha-opening-browser).
+      if (!btn || !btn.closest("[data-opening-block]")) return;
       const sec = btn.closest("[data-opening-surah]");
       openOpeningBlockCard(btn.dataset.openingCard, Number(sec?.dataset.openingSurah) || currentSurahNum);
     });
