@@ -228,6 +228,7 @@ const PRECACHE = [
   "js/asma-posters.js",
   "js/asma-screensaver-qr.js",
   "js/asma-wheel-fit.js",
+  "js/bn-text-repair.js",
   "js/hadith-translations.js",
   "js/i18n.js",
   "js/i18n/asma-names-bn.js",
