@@ -22,7 +22,7 @@ const MUT = {
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
-const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); } };
+const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); if (MUTATE) { fs.writeSync(1, `\n==== stumble-list-links-browser: ${pass} passed, ${fail} failed [MUTATE=${MUTATE}] (stopped at the first failure: a mutation run stops there so it fails fast) ====\n`); process.exit(1); } } };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`;
