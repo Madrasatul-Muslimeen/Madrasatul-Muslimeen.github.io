@@ -1,10 +1,10 @@
 // Stumble to Unlock: the Qur'anic Dua card's link "Study this āyah's grammar" (QR Lead, 5 Dec 2026). Run from the repository root, serve.js on :8080:
 //   node tools/i18n-verify/stumble-dua-card-link-browser.mjs [--gate=off] [--mutate=NAME]
 // No real Qur'anic dua is in Al-Fatihah (the only surah with live lessons), so the run serves groups.json with two EXTRA prophets' items put first
-// (refs 1:5, live lesson; 1:3, a draft) -- the real file is untouched. The gate (app/js/stumble-gate.js) is false in the real file; gate ON is proved by serving it as true.
+// (refs 1:5, a live lesson; 2:255, none) -- the real file is untouched. The gate (app/js/stumble-gate.js) is false in the real file; gate ON is proved by serving it as true.
 // Every mutation must make the run fail BY NAME (gate-off mutation: --mutate=leak --gate=off):
 //   leak       the link ignores the gate              -> "gate OFF: no link into Stumble anywhere on the card"
-//   nolesson   the link shows for every āyah          -> "no link on an āyah with no live lesson (1:3 is a draft)"
+//   nolesson   the link shows for every āyah          -> "no link on an āyah with no live lesson (2:255 has none)"
 //   noback     the link has no back=1                 -> "the link carries the way back"
 //   nowayback  the page stops keeping the open card in its address -> "Back from the lesson reopens the same Dua card"
 import { chromium, newContext, BASE } from "./harness.mjs";
@@ -29,7 +29,7 @@ const source = (file) => {
 };
 const groups = JSON.parse(fs.readFileSync("tools/hadith-data-pull/output/dua/groups.json", "utf8"));
 const proph = groups.groups.find((g) => g.id === "prophets");
-proph.items.unshift({ ...proph.items[0], ref: "1:3" }); proph.items.unshift({ ...proph.items[0], ref: "1:5" });
+proph.items.unshift({ ...proph.items[0], ref: "2:255" }); proph.items.unshift({ ...proph.items[0], ref: "1:5" });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}${GATE_OFF ? " gate off" : ""}]`;
@@ -45,7 +45,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   else {
     check(`${tag} gate ON: 1:5 (live lesson) links to its lesson`, c1.ref === "1:5" && c1.links.length === 1 && c1.links[0].href === "./stumble.html?surah=1&ayah=5&back=1", JSON.stringify(c1));
     check(`${tag} the link carries the way back (back=1)`, c1.links.length === 1 && /[?&]back=1$/.test(c1.links[0].href), JSON.stringify(c1));
-    check(`${tag} no link on an āyah with no live lesson (1:3 is a draft)`, c2.ref === "1:3" && !c2.any, JSON.stringify(c2));
+    check(`${tag} no link on an āyah with no live lesson (2:255 has none)`, c2.ref === "2:255" && !c2.any, JSON.stringify(c2));
     check(`${tag} the link is worded in the reader's language`, c1.links.length === 1 && (lang === "bn" ? /ব্যাকরণ/.test(c1.links[0].text) : /grammar/i.test(c1.links[0].text)), JSON.stringify(c1.links));
     await Promise.all([P1.waitForURL(/stumble\.html/, { timeout: 15000 }), P1.evaluate(() => document.querySelector(".dua-quran-stumble").click())]);
     await P1.waitForSelector("[data-back]", { timeout: 15000 }).catch(() => {});

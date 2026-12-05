@@ -12,7 +12,7 @@ import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const PAGE = "app/stumble.html", JS = "app/js/stumble-page.js";
 const MUT = {
-  draftsvisible: [JS, 'review: read(REVIEW_KEY) === "1"', "review: true"],
+  draftsvisible: [JS, 'review: mayReview && read(REVIEW_KEY) === "1"', "review: true"], // anchor re-aimed 5 Dec 2026: the old text no longer existed in stumble-page.js (the mutation errored instead of failing a check)
   nosave: [JS, "const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* this visit only */ } };", "const write = () => {};"],
   wrongnounlock: [JS, "S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }", "if (prompt().terms.includes(g.dataset.guess)) S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }"],
   tinyword: [PAGE, ".btn { min-height: 44px;", ".btn { min-height: 18px;"],
@@ -23,12 +23,17 @@ const MUT = {
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`promise: ${n}`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); } };
+// 5 Dec 2026: the Owner approved 1:1, 1:3, 1:4, 1:6, 1:7 live, so the REAL lesson shows seven āyāt. The draft-gate checks below still need drafts, so this suite serves the lesson as it stood before the
+// approval (only 1:2 and 1:5 live) to every context, and proves the real data in the final block ("real data" below).
+const surahReal = JSON.parse(fs.readFileSync("data/stumble/surah-001.json", "utf8"));
+const surahBefore = JSON.stringify({ ...surahReal, ayat: surahReal.ayat.map((a) => ({ ...a, status: [2, 5].includes(a.ayah) ? "live" : "draft" })) });
 const quran = JSON.parse(fs.readFileSync("tools/quran-data-pull/output/surahs/surah_001.json", "utf8"));
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`;
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 900 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
+  await ctx.route("**/data/stumble/surah-001.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: surahBefore }));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "text/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
   await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["owner"] })); } catch { /* none */ } });
   const P = await ctx.newPage();
@@ -88,6 +93,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   // an ordinary reader (a student), even with a saved review flag, gets no switch and no drafts
   const ctx = await newContext(browser, { banner: false, appLang: "en", viewport: { width: 390, height: 900 } });
   await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["student"] })); localStorage.setItem("stumble.review.v1", "1"); } catch { /* none */ } });
+  await ctx.route("**/data/stumble/surah-001.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: surahBefore }));
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "text/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
   const P = await ctx.newPage();
   await P.goto(`${BASE}/${PAGE}`, { waitUntil: "networkidle" }); await P.waitForSelector(".ayah .word", { timeout: 10000 });
@@ -97,5 +103,15 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   await ctx.close();
 }
 console.log(`\n==== Stumble page: ${pass} passed, ${fail} failed${MUTATE ? ` [mutation ${MUTATE}]` : ""} ====`);
+{
+  // real data (no copy served): since 5 Dec 2026 an ordinary reader sees all seven approved āyāt, no draft label, and the Gender clue (the one unticked prompt) stays hidden
+  const ctx = await newContext(browser, { banner: false, appLang: "en", viewport: { width: 390, height: 900 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["student"] })); } catch { /* none */ } });
+  const P = await ctx.newPage(); const errs = []; P.on("pageerror", (e) => errs.push(String(e)));
+  await P.goto(`${BASE}/${PAGE}`, { waitUntil: "networkidle" }); await P.waitForSelector(".ayah .word", { timeout: 10000 });
+  const real = await P.evaluate(() => ({ ayat: [...document.querySelectorAll("[data-ayah]")].map((b) => b.dataset.ayah).join(), draftLabel: /Draft: awaiting the Owner/.test(document.body.innerText), rv: !!document.getElementById("rv") }));
+  check("[real data] an ordinary reader sees all seven approved āyāt, no draft label, no review switch", real.ayat === "1,2,3,4,5,6,7" && !real.draftLabel && !real.rv && errs.length === 0, JSON.stringify(real));
+  await ctx.close();
+}
 await browser.close();
 process.exit(fail ? 1 : 0);

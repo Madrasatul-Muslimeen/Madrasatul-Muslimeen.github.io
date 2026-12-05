@@ -3,7 +3,7 @@
 // The gate (app/js/stumble-gate.js) is false in the real file. Gate ON is proved by serving it as true; gate OFF (--gate=off, also run by the default run) by serving it untouched.
 // Every mutation must make the run fail BY NAME (gate-off mutation: --mutate=leak --gate=off):
 //   leak        the link ignores the gate                       -> "gate OFF: no link ... anywhere on the card" (needs --gate=off)
-//   nolesson    the link shows on an āyah with no live lesson   -> "no link on an āyah with no live lesson"
+//   nolesson    the link shows on an āyah with no live lesson   -> "no link on an āyah with no live lesson (2:255 and 2:1 have none)"
 //   noback      the link has no back=1                          -> "the link carries the way back"
 //   nodeeplink  Stumble ignores ?surah=1&ayah=N                 -> "arriving from the card opens that āyah's lesson"
 //   nowayback   Stumble draws no ← Back on arrival              -> "arriving from the card shows ← Back"
@@ -19,7 +19,7 @@ const MUT = {
   noback: [GATE, "&back=1`; }", "`; }"],
   nodeeplink: [PAGE, "if (+qs.get(\"surah\") === SURAH && an >= 1 && !(lp >= 1 && lp <= 9)) S.ayahN = an;", ""],
   nowayback: [PAGE, "if (qs.get(\"back\") === \"1\") S.back = { kind: \"page\" };", ""],
-  drift: [GATE, "Object.freeze([2, 5])", "Object.freeze([2, 5, 7])"],
+  drift: [GATE, "Object.freeze([1, 2, 3, 4, 5, 6, 7])", "Object.freeze([1, 2, 3, 4, 5, 6])"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
@@ -31,7 +31,7 @@ const source = (file) => {
   return src;
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-const KEYS = ["ayah:1:2", "ayah:1:5", "ayah:1:3", "ayah:2:255"];
+const KEYS = ["ayah:1:2", "ayah:1:5", "ayah:1:3", "ayah:2:255", "ayah:2:1"];
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}${GATE_OFF ? " gate off" : ""}]`;
   const ctx = await newContext(browser, { banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 900 } });
@@ -50,9 +50,10 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   }, KEYS);
   if (GATE_OFF) check(`${tag} gate OFF: no link into Stumble to Unlock anywhere on the card`, Object.values(cards).every((c) => c.none && !c.any), JSON.stringify(cards));
   else {
-    check(`${tag} gate ON: 1:2 and 1:5 (live lessons) link to their lesson`, cards["ayah:1:2"].href === "./stumble.html?surah=1&ayah=2&back=1" && cards["ayah:1:5"].href === "./stumble.html?surah=1&ayah=5&back=1", JSON.stringify(cards));
+    check(`${tag} gate ON: 1:2, 1:3 and 1:5 (live lessons) link to their lesson`, cards["ayah:1:2"].href === "./stumble.html?surah=1&ayah=2&back=1" && cards["ayah:1:3"].href === "./stumble.html?surah=1&ayah=3&back=1" && cards["ayah:1:5"].href === "./stumble.html?surah=1&ayah=5&back=1", JSON.stringify(cards));
     check(`${tag} the link carries the way back (back=1)`, /[?&]back=1$/.test(cards["ayah:1:2"].href ?? ""), JSON.stringify(cards["ayah:1:2"]));
-    check(`${tag} no link on an āyah with no live lesson (1:3 is a draft, 2:255 has none)`, cards["ayah:1:3"].none && cards["ayah:2:255"].none, JSON.stringify(cards));
+    // 5 Dec 2026: 1:3 is a live lesson now (the Owner approved lessons 1:1, 1:3, 1:4, 1:6, 1:7); the āyāt outside Al-Fatihah still have none.
+check(`${tag} no link on an āyah with no live lesson (2:255 and 2:1 have none)`, cards["ayah:2:255"].none && cards["ayah:2:1"].none, JSON.stringify(cards));
     check(`${tag} no link on the Before Al-Fātiḥah item`, cards.intro.none, JSON.stringify(cards.intro));
     check(`${tag} the link is worded in the reader's language`, lang === "bn" ? /ব্যাকরণ/.test(cards["ayah:1:2"].text) : /grammar/i.test(cards["ayah:1:2"].text), cards["ayah:1:2"].text);
   }

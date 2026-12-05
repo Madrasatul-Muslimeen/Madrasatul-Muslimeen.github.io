@@ -3,7 +3,7 @@
 // The gate (app/js/stumble-gate.js) is false in the real file. Gate ON is proved by serving it as true; gate OFF (--gate=off, also run by the default run) serves it untouched.
 // Every mutation must make the run fail BY NAME (gate-off mutation: --mutate=leak --gate=off):
 //   leak       the link ignores the gate                      -> "gate OFF: no link into Stumble anywhere on the card"
-//   nolesson   the link shows for every quoted āyah           -> "no link for a quoted āyah with no live lesson"
+//   nolesson   the link shows for every quoted āyah           -> "a hadith quoting only an āyah with no lesson (36:38) has no link"
 //   noback     the link has no back=1                         -> "the link carries the way back"
 //   noresume   the page's address is not set to reopen the hadith -> "Back from the lesson reopens this hadith's card"
 import { chromium, newContext, BASE } from "./harness.mjs";
@@ -26,7 +26,7 @@ const source = (file) => {
   if (file === GATE && !GATE_OFF) { if (src.split("export const STUMBLE_PUBLIC = false;").length !== 2) throw new Error("gate anchor missing"); src = src.replace("export const STUMBLE_PUBLIC = false;", "export const STUMBLE_PUBLIC = true;"); }
   return src;
 };
-const BOOK = "0261Muslim.Sahih.Shamela0001727-ara1"; // passage 1509 quotes 1:1, 1:2, 1:5, 1:7 (live lessons: 1:2 and 1:5); passage 611 quotes only 36:38
+const BOOK = "0261Muslim.Sahih.Shamela0001727-ara1"; // passage 1509 quotes 1:1, 1:2, 1:5, 1:7 (all have live lessons since 5 Dec 2026); passage 611 quotes only 36:38 (no lesson)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}${GATE_OFF ? " gate off" : ""}]`;
@@ -39,9 +39,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   const anyStumble = await P.evaluate(() => !!document.querySelector('a[href*="stumble"]'));
   if (GATE_OFF) check(`${tag} gate OFF: no link into Stumble anywhere on the card`, links.length === 0 && !anyStumble, JSON.stringify(links));
   else {
-    check(`${tag} gate ON: the quoted 1:2 and 1:5 (live lessons) link to their lesson`, JSON.stringify(links.map((l) => l.ref)) === '["1:2","1:5"]' && links[0].href === "./stumble.html?surah=1&ayah=2&back=1" && links[1].href === "./stumble.html?surah=1&ayah=5&back=1", JSON.stringify(links));
+    check(`${tag} gate ON: every quoted Al-Fātiḥah āyah with a live lesson (1:1, 1:2, 1:5, 1:7) links to its lesson`, JSON.stringify(links.map((l) => l.ref).sort()) === '["1:1","1:2","1:5","1:7"]' && links.every((l) => l.href === `./stumble.html?surah=1&ayah=${l.ref.split(":")[1]}&back=1`), JSON.stringify(links));
     check(`${tag} the link carries the way back (back=1)`, links.length > 0 && links.every((l) => /[?&]back=1$/.test(l.href)), JSON.stringify(links));
-    check(`${tag} no link for a quoted āyah with no live lesson (1:1 and 1:7 are drafts)`, !links.some((l) => l.ref === "1:1" || l.ref === "1:7"), JSON.stringify(links));
     check(`${tag} the link is worded in the reader's language`, links.length > 0 && (lang === "bn" ? /ব্যাকরণ/.test(links[0].text) : /grammar/i.test(links[0].text)), JSON.stringify(links[0]));
     const Q = await open(611);
     check(`${tag} a hadith quoting only an āyah with no lesson (36:38) has no link`, (await Q.evaluate(() => document.querySelectorAll("[data-ayat-stumble-link]").length)) === 0);

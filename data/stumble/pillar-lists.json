@@ -5,7 +5,7 @@
   {
    "id": "pl_p1",
    "pillar": 1,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Parts of Speech (Aqsām al-Kalimah)"
    },
@@ -29,7 +29,7 @@
    "entries": [
     {
      "id": "pe_p1_ism",
-     "status": "draft",
+     "status": "live",
      "title": "Ism (Noun)",
      "cells": {
       "sign": "Takes اَلْـ, tanwīn or a preposition before it",
@@ -44,7 +44,7 @@
     },
     {
      "id": "pe_p1_fil",
-     "status": "draft",
+     "status": "live",
      "title": "Fi'l (Verb)",
      "cells": {
       "sign": "Carries a tense and a doer; never takes اَلْـ",
@@ -59,7 +59,7 @@
     },
     {
      "id": "pe_p1_harf",
-     "status": "draft",
+     "status": "live",
      "title": "Harf (Particle)",
      "cells": {
       "sign": "Has meaning only with another word; never takes اَلْـ or a tense",
@@ -78,7 +78,7 @@
   {
    "id": "pl_p2",
    "pillar": 2,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Person (Al-Ḍamā'ir)"
    },
@@ -120,7 +120,7 @@
    "entries": [
     {
      "id": "pe_p2_huwa",
-     "status": "draft",
+     "status": "live",
      "title": "هُوَ",
      "cells": {
       "pronoun": "هُوَ",
@@ -136,7 +136,7 @@
     },
     {
      "id": "pe_p2_humaa_m",
-     "status": "draft",
+     "status": "live",
      "title": "هُمَا",
      "cells": {
       "pronoun": "هُمَا",
@@ -152,7 +152,7 @@
     },
     {
      "id": "pe_p2_hum",
-     "status": "draft",
+     "status": "live",
      "title": "هُمْ",
      "cells": {
       "pronoun": "هُمْ",
@@ -168,7 +168,7 @@
     },
     {
      "id": "pe_p2_hiya",
-     "status": "draft",
+     "status": "live",
      "title": "هِيَ",
      "cells": {
       "pronoun": "هِيَ",
@@ -184,7 +184,7 @@
     },
     {
      "id": "pe_p2_humaa_f",
-     "status": "draft",
+     "status": "live",
      "title": "هُمَا",
      "cells": {
       "pronoun": "هُمَا",
@@ -200,7 +200,7 @@
     },
     {
      "id": "pe_p2_hunna",
-     "status": "draft",
+     "status": "live",
      "title": "هُنَّ",
      "cells": {
       "pronoun": "هُنَّ",
@@ -216,7 +216,7 @@
     },
     {
      "id": "pe_p2_anta",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتَ",
      "cells": {
       "pronoun": "أَنْتَ",
@@ -232,7 +232,7 @@
     },
     {
      "id": "pe_p2_antumaa_m",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتُمَا",
      "cells": {
       "pronoun": "أَنْتُمَا",
@@ -248,7 +248,7 @@
     },
     {
      "id": "pe_p2_antum",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتُمْ",
      "cells": {
       "pronoun": "أَنْتُمْ",
@@ -264,7 +264,7 @@
     },
     {
      "id": "pe_p2_anti",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتِ",
      "cells": {
       "pronoun": "أَنْتِ",
@@ -280,7 +280,7 @@
     },
     {
      "id": "pe_p2_antumaa_f",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتُمَا",
      "cells": {
       "pronoun": "أَنْتُمَا",
@@ -296,7 +296,7 @@
     },
     {
      "id": "pe_p2_antunna",
-     "status": "draft",
+     "status": "live",
      "title": "أَنْتُنَّ",
      "cells": {
       "pronoun": "أَنْتُنَّ",
@@ -312,7 +312,7 @@
     },
     {
      "id": "pe_p2_ana",
-     "status": "draft",
+     "status": "live",
      "title": "أَنَا",
      "cells": {
       "pronoun": "أَنَا",
@@ -328,7 +328,7 @@
     },
     {
      "id": "pe_p2_nahnu",
-     "status": "draft",
+     "status": "live",
      "title": "نَحْنُ",
      "cells": {
       "pronoun": "نَحْنُ",
@@ -349,7 +349,7 @@
   {
    "id": "pl_p3",
    "pillar": 3,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Number (Al-'Adad)"
    },
@@ -373,7 +373,7 @@
    "entries": [
     {
      "id": "pe_p3_mufrad",
-     "status": "draft",
+     "status": "live",
      "title": "Mufrad (Singular)",
      "cells": {
       "ending": "No added ending",
@@ -386,7 +386,7 @@
     },
     {
      "id": "pe_p3_muthanna",
-     "status": "draft",
+     "status": "live",
      "title": "Muthannā (Dual)",
      "cells": {
       "ending": "ـَانِ (nominative), ـَيْنِ (accusative and genitive)",
@@ -399,7 +399,7 @@
     },
     {
      "id": "pe_p3_jam_mudhakkar",
-     "status": "draft",
+     "status": "live",
      "title": "Jam' Mudhakkar Sālim (Sound Masculine Plural)",
      "cells": {
       "ending": "ـُونَ (nominative), ـِينَ (accusative and genitive)",
@@ -414,7 +414,7 @@
     },
     {
      "id": "pe_p3_jam_muannath",
-     "status": "draft",
+     "status": "live",
      "title": "Jam' Mu'annath Sālim (Sound Feminine Plural)",
      "cells": {
       "ending": "ـَات",
@@ -427,7 +427,7 @@
     },
     {
      "id": "pe_p3_jam_taksir",
-     "status": "draft",
+     "status": "live",
      "title": "Jam' Taksīr (Broken Plural)",
      "cells": {
       "ending": "The word's inner shape changes; no fixed ending",
@@ -443,7 +443,7 @@
   {
    "id": "pl_p4",
    "pillar": 4,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Gender (Al-Jins)"
    },
@@ -467,7 +467,7 @@
    "entries": [
     {
      "id": "pe_p4_mudhakkar",
-     "status": "draft",
+     "status": "live",
      "title": "Mudhakkar (Masculine)",
      "cells": {
       "marker": "No marker; the default",
@@ -482,7 +482,7 @@
     },
     {
      "id": "pe_p4_ta_marbuta",
-     "status": "draft",
+     "status": "live",
      "title": "Mu'annath with ة (tā' marbūṭa)",
      "cells": {
       "marker": "ـَة at the end",
@@ -495,7 +495,7 @@
     },
     {
      "id": "pe_p4_alif_maqsura",
-     "status": "draft",
+     "status": "live",
      "title": "Mu'annath with alif maqṣūra",
      "cells": {
       "marker": "ـَى at the end",
@@ -508,7 +508,7 @@
     },
     {
      "id": "pe_p4_alif_mamduda",
-     "status": "draft",
+     "status": "live",
      "title": "Mu'annath with alif mamdūda",
      "cells": {
       "marker": "ـَاء at the end",
@@ -521,7 +521,7 @@
     },
     {
      "id": "pe_p4_by_meaning",
-     "status": "draft",
+     "status": "live",
      "title": "Mu'annath by meaning",
      "cells": {
       "marker": "No marker; the meaning is female",
@@ -534,7 +534,7 @@
     },
     {
      "id": "pe_p4_by_usage",
-     "status": "draft",
+     "status": "live",
      "title": "Mu'annath by usage",
      "cells": {
       "marker": "No marker; Arabic treats it as feminine",
@@ -550,7 +550,7 @@
   {
    "id": "pl_p5",
    "pillar": 5,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Tense (Az-Zaman)"
    },
@@ -580,7 +580,7 @@
    "entries": [
     {
      "id": "pe_p5_madi",
-     "status": "draft",
+     "status": "live",
      "title": "Māḍī (Past)",
      "cells": {
       "form": "Fixed vowel ending, no prefix",
@@ -596,7 +596,7 @@
     },
     {
      "id": "pe_p5_mudari",
-     "status": "draft",
+     "status": "live",
      "title": "Muḍāri' (Present / Imperfect)",
      "cells": {
       "form": "A prefix (أ ن ي ت) starts the verb",
@@ -612,7 +612,7 @@
     },
     {
      "id": "pe_p5_amr",
-     "status": "draft",
+     "status": "live",
      "title": "Amr (Command)",
      "cells": {
       "form": "No prefix, a command ending",
@@ -628,7 +628,7 @@
     },
     {
      "id": "pe_p5_sa",
-     "status": "draft",
+     "status": "live",
      "title": "Future prefix سَـ (sa-)",
      "cells": {
       "form": "سَـ before a present verb",
@@ -642,7 +642,7 @@
     },
     {
      "id": "pe_p5_sawfa",
-     "status": "draft",
+     "status": "live",
      "title": "Future word سَوْفَ (sawfa)",
      "cells": {
       "form": "سَوْفَ before a present verb",
@@ -659,7 +659,7 @@
   {
    "id": "pl_p6",
    "pillar": 6,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Definiteness (Al-Ma'rifa wa Al-Nakira)"
    },
@@ -683,7 +683,7 @@
    "entries": [
     {
      "id": "pe_p6_al",
-     "status": "draft",
+     "status": "live",
      "title": "With اَلْـ",
      "cells": {
       "how": "Add اَلْـ to a noun",
@@ -698,7 +698,7 @@
     },
     {
      "id": "pe_p6_proper",
-     "status": "draft",
+     "status": "live",
      "title": "Proper noun",
      "cells": {
       "how": "A name",
@@ -711,7 +711,7 @@
     },
     {
      "id": "pe_p6_pronoun",
-     "status": "draft",
+     "status": "live",
      "title": "Pronoun",
      "cells": {
       "how": "A pronoun",
@@ -724,7 +724,7 @@
     },
     {
      "id": "pe_p6_relative",
-     "status": "draft",
+     "status": "live",
      "title": "Relative pronoun",
      "cells": {
       "how": "الَّذِي، الَّذِينَ",
@@ -739,7 +739,7 @@
     },
     {
      "id": "pe_p6_idafa",
-     "status": "draft",
+     "status": "live",
      "title": "First half of an Iḍāfa",
      "cells": {
       "how": "Takes its definiteness from the noun that follows",
@@ -755,7 +755,7 @@
     },
     {
      "id": "pe_p6_nakira",
-     "status": "draft",
+     "status": "live",
      "title": "Nakira (Indefinite)",
      "cells": {
       "how": "No اَلْـ, usually with tanwīn",
@@ -771,7 +771,7 @@
   {
    "id": "pl_p7",
    "pillar": 7,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Case & Mood (Al-I'rāb)"
    },
@@ -801,7 +801,7 @@
    "entries": [
     {
      "id": "pe_p7_marfu",
-     "status": "draft",
+     "status": "live",
      "title": "Marfū' (Nominative / Indicative)",
      "cells": {
       "noun": "ـُ or ـٌ",
@@ -817,7 +817,7 @@
     },
     {
      "id": "pe_p7_mansub",
-     "status": "draft",
+     "status": "live",
      "title": "Manṣūb (Accusative / Subjunctive)",
      "cells": {
       "noun": "ـَ or ـً",
@@ -833,7 +833,7 @@
     },
     {
      "id": "pe_p7_majrur",
-     "status": "draft",
+     "status": "live",
      "title": "Majrūr (Genitive)",
      "cells": {
       "noun": "ـِ or ـٍ",
@@ -850,7 +850,7 @@
     },
     {
      "id": "pe_p7_majzum",
-     "status": "draft",
+     "status": "live",
      "title": "Majzūm (Jussive)",
      "cells": {
       "noun": "(verbs only)",
@@ -864,7 +864,7 @@
     },
     {
      "id": "pe_p7_letters",
-     "status": "draft",
+     "status": "live",
      "title": "Case shown by letters",
      "cells": {
       "noun": "Dual ـَانِ / ـَيْنِ; masculine plural ـُونَ / ـِينَ",
@@ -883,7 +883,7 @@
   {
    "id": "pl_p8",
    "pillar": 8,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Voice (Al-Mabnī lil-Ma'lūm wa lil-Majhūl)"
    },
@@ -907,7 +907,7 @@
    "entries": [
     {
      "id": "pe_p8_madi",
-     "status": "draft",
+     "status": "live",
      "title": "Past verb",
      "cells": {
       "active": "كَتَبَ (he wrote)",
@@ -922,7 +922,7 @@
     },
     {
      "id": "pe_p8_mudari",
-     "status": "draft",
+     "status": "live",
      "title": "Present verb",
      "cells": {
       "active": "يَكْتُبُ (he writes)",
@@ -935,7 +935,7 @@
     },
     {
      "id": "pe_p8_participle",
-     "status": "draft",
+     "status": "live",
      "title": "The participles",
      "cells": {
       "active": "كَاتِب (a writer, Ism Fā'il)",
@@ -954,7 +954,7 @@
   {
    "id": "pl_p9",
    "pillar": 9,
-   "status": "draft",
+   "status": "live",
    "title": {
     "en": "Roots & Patterns (Al-Jadhr wa Al-Wazn)"
    },
@@ -990,7 +990,7 @@
    "entries": [
     {
      "id": "pe_p9_root",
-     "status": "draft",
+     "status": "live",
      "title": "The root (Jadhr)",
      "cells": {
       "form": "Three consonants carry the core meaning",
@@ -1005,7 +1005,7 @@
     },
     {
      "id": "pe_p9_ism_fail",
-     "status": "draft",
+     "status": "live",
      "title": "Ism Fā'il (Active Participle)",
      "cells": {
       "form": "Noun pattern",
@@ -1022,7 +1022,7 @@
     },
     {
      "id": "pe_p9_ism_mafool",
-     "status": "draft",
+     "status": "live",
      "title": "Ism Maf'ūl (Passive Participle)",
      "cells": {
       "form": "Noun pattern",
@@ -1039,7 +1039,7 @@
     },
     {
      "id": "pe_p9_falan",
-     "status": "draft",
+     "status": "live",
      "title": "Fa'lān (Intensive)",
      "cells": {
       "form": "Noun pattern",
@@ -1056,7 +1056,7 @@
     },
     {
      "id": "pe_p9_faeel",
-     "status": "draft",
+     "status": "live",
      "title": "Fa'īl (Lasting quality)",
      "cells": {
       "form": "Noun pattern",

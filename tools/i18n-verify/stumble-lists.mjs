@@ -46,7 +46,7 @@ if (MUTATE === "copyforms") nineOf(data).entries.push({ id: "pe_p9_form_x", stat
 if (MUTATE === "copycell") nineOf(data).entries[0].cells.pattern = FORM_NAMES[10].past;
 if (MUTATE === "nosection") delete nineOf(data).sections;
 if (MUTATE === "badsource") nineOf(data).sections[0].source.export = "OTHER";
-if (MUTATE === "livedraft") data.lists[0].status = "live";
+if (MUTATE === "livedraft") data.lists[0].status = "draft"; // 5 Dec 2026: the lists are live, so this mutation sets one back to draft
 if (MUTATE === "qurankey") data.lists[0].entries[0].cells.uthmaniText = "x";
 if (MUTATE === "missingcell") delete data.lists[0].entries[0].cells.example;
 if (MUTATE === "nopillar") data.lists = data.lists.filter((l) => l.pillar !== 4);
@@ -68,12 +68,15 @@ check("no live list holds a draft entry", !has(/live list .* holds draft entry/)
 check("every entry has a cell for every column (and no stray cell)", !has(/no cell for column|unknown column/));
 check("no Qur'an text keys are stored in the lists", !has(/Qur'an text keys/));
 check("Person is the fourteen pronoun forms", nineOf(data) && data.lists.find((l) => l.pillar === 2)?.entries.length === 14);
-check("every list is a draft until the Owner reviews it", data.lists.every((l) => l.status === "draft" || MUTATE === "livedraft") && data.lists.every((l) => l.entries.every((e) => e.status === "draft")));
+check("every list and entry is live: the Owner approved all nine on 5 Dec 2026", data.lists.every((l) => l.status === "live") && data.lists.every((l) => l.entries.every((e) => e.status === "live")));
 
 // --- the model
 const live = Lm.visibleLists(data);
 const all = Lm.visibleLists(data, { includeDraft: true });
-check("drafts are hidden from ordinary readers", live.length === 0, String(live.length));
+// With no draft left in the real data, the draft gate is proved on a copy of it with every list and entry set back to draft.
+const drafted = { lists: data.lists.map((l) => ({ ...l, status: "draft", entries: l.entries.map((e) => ({ ...e, status: "draft" })) })) };
+check("drafts are hidden from ordinary readers", Lm.visibleLists(drafted).length === 0, String(Lm.visibleLists(drafted).length));
+check("the approved lists show to ordinary readers: all nine", live.length === 9, String(live.length));
 check("with the Owner-review switch all nine lists show, in pillar order", all.length === 9 && all.map((l) => l.pillar).join() === "1,2,3,4,5,6,7,8,9");
 const synthetic = { lists: [{ ...data.lists[0], status: "live", entries: [{ ...data.lists[0].entries[0], status: "live" }, { ...data.lists[0].entries[1], status: "draft" }] }] };
 check("a draft list is hidden even if its entries say live (the list gate is its own gate)", Lm.visibleLists({ lists: [{ ...data.lists[0], status: "draft", entries: data.lists[0].entries.map((e) => ({ ...e, status: "live" })) }] }).length === 0);
@@ -95,7 +98,9 @@ const lessonLive = M.visibleLesson(surah, registry);
 const maj = Lm.listForTerm(all, "t_majrur", 7).entries.find((e) => e.id === "pe_p7_majrur");
 const ayat = Lm.entryAyat(maj, lessonAll);
 check("an entry shows only the āyāt that brought its terms up", ayat.length >= 2 && ayat.every((x) => lessonAll.ayat.find((a) => a.ayah === x.ayah).words.find((w) => w.position === x.position).prompts.some((p) => p.id === x.promptId && p.terms.some((id) => maj.termIds.includes(id)))), JSON.stringify(ayat));
-check("a reader without the review switch sees only the live āyāt for an entry", Lm.entryAyat(maj, lessonLive).every((x) => [2, 5].includes(x.ayah)) && Lm.entryAyat(maj, lessonLive).length >= 1);
+// Only 1:2 and 1:5 live in a copy of the lesson (the draft gate is proved on it; the real lesson is all live since 5 Dec 2026).
+const lessonPartial = M.visibleLesson({ ...surah, ayat: surah.ayat.map((a) => ({ ...a, status: [2, 5].includes(a.ayah) ? "live" : "draft" })) }, registry);
+check("a reader without the review switch sees only the live āyāt for an entry", Lm.entryAyat(maj, lessonPartial).every((x) => [2, 5].includes(x.ayah)) && Lm.entryAyat(maj, lessonPartial).length >= 1 && Lm.entryAyat(maj, lessonLive).some((x) => ![2, 5].includes(x.ayah)));
 const quiz = Lm.quizFor(all.find((l) => l.pillar === 5), 2);
 check("the quiz always offers the right answer", quiz && quiz.options.includes(quiz.answer) && new Set(quiz.options).size === quiz.options.length && quiz.options.length >= 2 && quiz.options.length <= 3, JSON.stringify(quiz));
 check("the quiz question is the answer entry's hint, and it is deterministic", quiz.question === all.find((l) => l.pillar === 5).entries.find((e) => e.id === quiz.answer).hint.en && JSON.stringify(Lm.quizFor(all.find((l) => l.pillar === 5), 2)) === JSON.stringify(quiz));

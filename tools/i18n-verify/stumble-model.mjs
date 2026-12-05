@@ -43,6 +43,9 @@ const registry = JSON.parse(fs.readFileSync("data/stumble/term-registry.json", "
 const quran = JSON.parse(fs.readFileSync("tools/quran-data-pull/output/surahs/surah_001.json", "utf8"));
 const live = M.visibleLesson(surah, registry);
 const all = M.visibleLesson(surah, registry, { includeDraft: true });
+// 5 Dec 2026: the Owner approved 1:1, 1:3, 1:4, 1:6, 1:7 live, so the real lesson shows seven āyāt. The draft gate is still proved here on a copy with only 1:2 and 1:5 live (the state before the approval).
+const surahPartial = { ...surah, ayat: surah.ayat.map((a) => ({ ...a, status: [2, 5].includes(a.ayah) ? "live" : "draft" })) };
+const livePartial = M.visibleLesson(surahPartial, registry);
 const promptOf = (lesson, ayah, wpos, i = 0) => lesson.ayat.find((a) => a.ayah === ayah).words.find((w) => w.position === wpos).prompts[i];
 
 // --- the nine pillars and the loop
@@ -61,7 +64,7 @@ check("all marks the whole word and the segments rejoin to the word", seg("رَ�
 check("segments always rejoin to the word (spelling preserved)", all.ayat.every((a) => a.words.every((w) => { const q = quran.ayahs.find((x) => x.ayah === a.ayah).words.find((x) => x.position === w.position).arabic.normalize("NFC").replaceAll("ـ", ""); return w.prompts.every((p) => M.markSpans(q, p.spans).map((s) => s.text).join("") === q); })));
 
 // --- draft gating (the Owner's rule)
-check("draft āyāt are hidden without the Owner-review switch (only 1:2 and 1:5 are live)", live.ayat.map((a) => a.ayah).join() === "2,5", live.ayat.map((a) => a.ayah).join());
+check("draft āyāt are hidden without the Owner-review switch (a copy with only 1:2 and 1:5 live shows just those)", livePartial.ayat.map((a) => a.ayah).join() === "2,5" && live.ayat.map((a) => a.ayah).join() === "1,2,3,4,5,6,7", livePartial.ayat.map((a) => a.ayah).join());
 check("with the switch every draft āyah shows (seven in all)", all.ayat.map((a) => a.ayah).join() === "1,2,3,4,5,6,7");
 check("a draft prompt inside a live āyah (the Gender clue) is hidden", live.ayat.find((a) => a.ayah === 5).words.find((w) => w.position === 1).prompts.length === 1 && all.ayat.find((a) => a.ayah === 5).words.find((w) => w.position === 1).prompts.length === 2);
 const sneaky = JSON.parse(JSON.stringify(surah)); sneaky.ayat.find((a) => a.ayah === 2).words[0].prompts[0].terms.push("t_mudhakkar");
@@ -103,7 +106,7 @@ check("a wrong recall answer leaves the term fading", rcw.right === false && rcw
 check("recalling a term that was never unlocked changes nothing", M.recall(M.createState(), "t_ism", "t_ism").right === null);
 
 // --- the dashboard
-const prog0 = M.pillarProgress(M.createState(), live);
+const prog0 = M.pillarProgress(M.createState(), livePartial);
 check("the dashboard starts at zero for every pillar", M.PILLAR_IDS.every((id) => prog0[id].unlocked === 0));
 check("pillar totals count distinct terms (a term in many āyāt is one)", prog0[1].total === 5 && prog0[7].total === 5 && prog0[6].total === 2 && prog0[9].total === 1, JSON.stringify(Object.fromEntries(M.PILLAR_IDS.map((id) => [id, prog0[id].total]))));
 const regCount = Object.fromEntries(M.PILLAR_IDS.map((id) => [id, registry.terms.filter((t) => t.pillar === id).length]));

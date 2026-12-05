@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "note": "Permanent term ids (I5): fixed slugs `t_<slug>`, never renumbered or reused. status 'draft' = shown only behind the Owner-review switch until the Owner ticks it. Rules/terms for 1:2 and 1:5 are the Owner's JSON verbatim; every other term is a Claude draft.",
+ "note": "Permanent term ids (I5): fixed slugs `t_<slug>`, never renumbered or reused. status 'draft' = shown only behind the Owner-review switch until the Owner ticks it. Rules/terms for 1:2 and 1:5 are the Owner's JSON verbatim; every other term was a Claude draft; the Owner approved them live on 5 Dec 2026 together with lessons 1:1, 1:3, 1:4, 1:6, 1:7 and all nine lists (a term the Owner has not approved stays a draft).",
  "terms": [
   {
    "id": "t_ism",
@@ -161,7 +161,7 @@
    "lens": "Nahw",
    "pillar": 1,
    "rule": "A word that carries a tense and a doer is a verb; verbs never take اَلْـ.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_fil_amr",
@@ -169,7 +169,7 @@
    "lens": "Sarf",
    "pillar": 5,
    "rule": "A command asks someone to do something; it drops the present-tense prefix: اِهْدِ means 'guide!'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_damir_muttasil_mansub",
@@ -177,7 +177,7 @@
    "lens": "Nahw",
    "pillar": 2,
    "rule": "ـنَا attached to a verb is the receiver 'us', the same letters that mean 'we' elsewhere.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_mansub",
@@ -185,7 +185,7 @@
    "lens": "Nahw",
    "pillar": 7,
    "rule": "The thing an action lands on ends in ـَ (-a): who or what receives it.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_mafool_bihi",
@@ -193,7 +193,7 @@
    "lens": "Nahw",
    "pillar": 7,
    "rule": "The direct object is the receiver of the verb; اِهْدِنَا takes two: 'us' and 'the path'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_lam_shamsiyya",
@@ -201,8 +201,8 @@
    "lens": "Sarf",
    "pillar": 6,
    "rule": "Before a sun letter the lām of اَلْـ is not pronounced and that letter doubles with a shadda: الدِّين is read ad-dīn.",
-   "status": "draft",
-   "suggested": true
+   "status": "live",
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   },
   {
    "id": "t_ism_fail",
@@ -210,7 +210,7 @@
    "lens": "Sarf",
    "pillar": 9,
    "rule": "The pattern فَاعِل names the doer: مَالِك is 'the one who owns', كَاتِب 'the one who writes'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_mudaf",
@@ -218,7 +218,7 @@
    "lens": "Nahw",
    "pillar": 6,
    "rule": "The first noun of an Iḍāfa drops al- and tanwīn and takes whatever case the sentence needs.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_wazn_falan",
@@ -226,7 +226,7 @@
    "lens": "Sarf",
    "pillar": 9,
    "rule": "The pattern فَعْلَان describes someone full of the quality: الرَّحْمَٰن is 'full of mercy'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_wazn_faeel",
@@ -234,7 +234,7 @@
    "lens": "Sarf",
    "pillar": 9,
    "rule": "The pattern فَعِيل (رَحِيم, عَلِيم) names a lasting quality; it shares the root ر-ح-م with الرَّحْمَٰن.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_badal",
@@ -242,7 +242,7 @@
    "lens": "Nahw",
    "pillar": 7,
    "rule": "A noun that explains the one before it copies its case: صِرَاطَ الَّذِينَ explains الصِّرَاطَ, so both end in ـَ (-a).",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_ism_mawsul",
@@ -250,7 +250,7 @@
    "lens": "Nahw",
    "pillar": 1,
    "rule": "الَّذِينَ means 'those who' and joins a describing clause to a noun.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_mabni",
@@ -258,7 +258,7 @@
    "lens": "Nahw",
    "pillar": 7,
    "rule": "Some words never change their ending whatever their role; الَّذِينَ looks the same in every sentence.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_fil_madi",
@@ -266,7 +266,7 @@
    "lens": "Sarf",
    "pillar": 5,
    "rule": "A past verb takes endings, not prefixes: ـتَ at the end shows the doer 'you' did it.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_wazn_afala",
@@ -274,7 +274,7 @@
    "lens": "Sarf",
    "pillar": 9,
    "rule": "Starting with أَ on a three-letter root often means 'cause or give': نَعِمَ 'be comfortable' becomes أَنْعَمَ 'bestow a favour'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_damir_raf_muttasil",
@@ -282,7 +282,7 @@
    "lens": "Nahw",
    "pillar": 2,
    "rule": "ـتَ at the end of a past verb is its doer 'you' (2nd person masculine singular).",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_damir_muttasil_majrur",
@@ -290,7 +290,7 @@
    "lens": "Nahw",
    "pillar": 2,
    "rule": "ـهِمْ means 'them' (3rd person masculine plural); it ends in ـِ because the preposition عَلَى governs it.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_ism_mafool",
@@ -298,7 +298,7 @@
    "lens": "Sarf",
    "pillar": 8,
    "rule": "The pattern مَفْعُول names the one the action is done to: مَغْضُوب 'one who was angered at', مَكْتُوب 'written'.",
-   "status": "draft"
+   "status": "live"
   },
   {
    "id": "t_la_nafy",
@@ -306,8 +306,8 @@
    "lens": "Nahw",
    "pillar": 1,
    "rule": "لَا negates; after غَيْرِ it repeats the 'not' so both groups are clearly excluded.",
-   "status": "draft",
-   "suggested": true
+   "status": "live",
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   },
   {
    "id": "t_mudaaf",
@@ -315,8 +315,8 @@
    "lens": "Sarf",
    "pillar": 9,
    "rule": "A root whose 2nd and 3rd letters match (ض-ل-ل) merges them into one letter with a shadda: ضَالِّين.",
-   "status": "draft",
-   "suggested": true
+   "status": "live",
+   "suggested": true, "approvedBy": "Owner, 5 Dec 2026"
   }
  ]
 }
