@@ -3422,3 +3422,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.04** (2026-12-05): Word Card gated Stumble link.
 - **v16.05** (2026-12-05): Ayah Card gated Stumble link.
 - **v16.06** (2026-12-05): the Grammar approach walk's gated link to Stumble to Unlock (#1920).
+- **v16.07** (2026-12-05): the way back from Stumble to Unlock reopens the card (#1922).
