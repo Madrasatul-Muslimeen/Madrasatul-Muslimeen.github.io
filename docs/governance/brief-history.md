@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.02 on `main`** (5 Dec 2026 Sydney, shown as "v16.02 - 05.Dec.2026"). Stumble to Unlock's pillar lists no longer keep their own copy of the ten Arabic verb forms: the Roots & Patterns list reads them from the Word Card's own table at the moment it is shown, so there is one home for them. Nothing is visible to readers yet; the grammar page is still unlisted.
+
 **Previous milestone: v16.01 on `main`** (5 Dec 2026 Sydney, shown as "v16.01 - 05.Dec.2026"). The v16 line opens, on the Owner's word "this grammar should make the app version 16. And archive v15": the v15 app, exactly as released at v15.69, is kept at `/legacy-v15/` for reference. In the app itself, Stumble to Unlock gains the data and rules for its nine grammar-pillar lists (62 draft entries, nothing shown to readers yet); the grammar page is still unlisted.
 
 **Previous milestone: v15.69 on `main`** (5 Dec 2026 Sydney, shown as "v15.69 - 05.Dec.2026"). Stumble to Unlock: the Owner-review switch on the hidden grammar page (`/app/stumble.html`) now shows only to an owner or prime account (after any "View as" preview narrows the roles); everyone else sees only the Owner's own āyāt 1:2 and 1:5, and a saved review flag never shows drafts to them. The page is still unlisted.
