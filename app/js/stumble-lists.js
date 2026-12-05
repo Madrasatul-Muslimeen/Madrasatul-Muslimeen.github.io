@@ -6,6 +6,22 @@
 export const LIST_ID_PATTERN = /^pl_p[1-9]$/;
 export const ENTRY_ID_PATTERN = /^pe_p[1-9]_[a-z0-9]+(_[a-z0-9]+)*$/;
 export const VERB_FORM_NUMERALS = Object.freeze(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]);
+/** The ONE place the verb-form section reads from: the Word Card's own table (one home per part). The lists never hold a copy of it. */
+export const VERB_FORMS_SOURCE = Object.freeze({ module: "word-grammar-tables.js", export: "FORM_NAMES" });
+
+/**
+ * The ten derived verb forms as rows, READ from the Word Card's table (`formNames` is its FORM_NAMES, handed in by the page): [{ no, roman, past, present, masdar, meaning, termId }].
+ * `termIdsByForm` (from the list's section) ties a form to its lesson term, so the row can open "where I met this" like any entry.
+ */
+export function verbFormRows(formNames, { lang = "en", termIdsByForm = {} } = {}) {
+  const rows = [];
+  for (let n = 1; n <= 10; n++) {
+    const f = formNames?.[n];
+    if (!f) continue;
+    rows.push({ no: n, roman: f.roman, past: f.past, present: f.present, masdar: f.masdar ?? null, meaning: (lang === "bn" ? f.bn : f.en) || f.en || "", termId: termIdsByForm[String(n)] ?? null });
+  }
+  return rows;
+}
 
 /** What the reader may see: drafts only with includeDraft. A list with no visible entry is dropped (a live list never shows a draft entry). */
 export function visibleLists(data, { includeDraft = false } = {}) {
@@ -72,7 +88,7 @@ export function quizFor(list, seed = 0) {
 // Validation (pure): problems as plain strings; empty = valid.
 // ---------------------------------------------------------------------------
 const QURAN_KEYS = ["uthmaniText", "transliteration", "translation", "translations"];
-export function validateLists(data, registry) {
+export function validateLists(data, registry, { formNames = null } = {}) {
   const problems = [];
   const add = (m) => problems.push(m);
   const termIds = new Set((registry?.terms ?? []).map((t) => t.id));
@@ -103,9 +119,22 @@ export function validateLists(data, registry) {
     }
   }
   for (let p = 1; p <= 9; p++) if (!pillars.has(p)) add(`no list for pillar ${p}`);
-  // the Owner's wish: the ten derived verb forms are SHOWN in the Roots & Patterns list (a copy, not only a link)
+  // The Owner's wish: the ten derived verb forms are SHOWN in the Roots & Patterns list. One home per part: they are READ from the Word Card's own table at render time,
+  // so the lists must hold NO copy of them (no entry, no cell), and the section must name that source.
   const nine = (data?.lists ?? []).find((l) => l.pillar === 9);
-  for (const n of VERB_FORM_NUMERALS) if (!nine?.entries.some((e) => e.id === `pe_p9_form_${n.toLowerCase()}`)) add(`the Roots & Patterns list lacks Form ${n}`);
+  const sec = (nine?.sections ?? []).find((x) => x.kind === "verbForms");
+  if (!sec) add("the Roots & Patterns list has no verb-forms section");
+  else {
+    if (sec.source?.module !== VERB_FORMS_SOURCE.module || sec.source?.export !== VERB_FORMS_SOURCE.export) add(`the verb-forms section must read from ${VERB_FORMS_SOURCE.module}#${VERB_FORMS_SOURCE.export}`);
+    for (const [n, id] of Object.entries(sec.termIdsByForm ?? {})) if (!termIds.has(id)) add(`verb-forms section names unknown term ${id} for form ${n}`);
+  }
+  if ((data?.lists ?? []).some((l) => l.entries.some((e) => /^pe_p9_form_/.test(e.id)))) add("a verb-form entry is stored in the lists (it must be read from the Word Card's table)");
+  if (formNames) {
+    const have = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => formNames[n]?.past).length;
+    if (have !== 10) add(`the Word Card's table holds only ${have} of forms I to X`);
+    const patterns = Object.values(formNames).flatMap((f) => [f.past, f.present, f.masdar].filter(Boolean));
+    for (const l of data?.lists ?? []) for (const e of l.entries) for (const [k, v] of Object.entries(e.cells ?? {})) if (patterns.includes(v)) add(`entry ${e.id} copies a verb-form pattern from the Word Card (${k})`);
+  }
   const walk = (o) => { let n = 0; if (Array.isArray(o)) o.forEach((x) => { n += walk(x); }); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (QURAN_KEYS.includes(k)) n++; n += walk(v); } return n; };
   if (walk(data) > 0) add("Qur'an text keys are stored in the lists");
   return problems;
