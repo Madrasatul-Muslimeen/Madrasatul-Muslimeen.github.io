@@ -25542,6 +25542,21 @@
       } catch { /* the link still opens the Notes page */ }
     }
 
+    /** The way-back law for the Word Card's link into Stumble to Unlock (decision 86): the open word (and the tab it was on) is written into THIS page's
+        address first, so ← Back (history.back()) reopens the Word Card -- read once by openPlaceFromQueryString() (qpWord, qpLevel). */
+    function rememberWordPlace() {
+      try {
+        const m = /^quran-word-occurrence:v1:(\d+):(\d+):(\d+)$/.exec(quranWordCardState?.occurrenceId ?? "");
+        if (!m) return;
+        const u = new URL(location.href);
+        u.searchParams.set("qpSurah", m[1]); u.searchParams.set("qpAyah", m[2]); u.searchParams.set("qpWord", `${m[1]}:${m[2]}:${m[3]}`);
+        if (quranWordCardState.level) u.searchParams.set("qpLevel", quranWordCardState.level);
+        u.searchParams.set("qpView", "read"); u.searchParams.delete("qpUnit"); u.searchParams.delete("qpCard");
+        history.replaceState(history.state, "", u);
+      } catch { /* the link still opens Stumble */ }
+    }
+    document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-forms]")) rememberWordPlace(); }, true);
+
     // ===== The intention reminder (PCF MSA J05). Shown when the Read view opens; never at start-up (I9). Per device, per person. =====
     const intentionStyleEl = document.createElement("style"); // "A page is a page" (shell round 17; the Architect, 4 Nov 2026): above a Mushaf page the card is ONE line (the intention clipped with …,
     // Bismillah beside it), so it never wraps to several lines and pushes the page down at 360px.
@@ -25995,6 +26010,7 @@
         },
         onStageChoice: (unitKey, approachId, statusId) => takeApproachForAyah(unitKey, approachId, statusId),
         onPoster: (unitKey) => openAyahPoster(unitKey, hasPosterNoteAtRenderTime),
+        onLeave: (unitKey) => rememberQuranPlace(unitKey), // Stumble link: ← Back (history.back()) reopens this card via qpCard
         onSeeOnWheel: () => focusWheelOnAyah(ayahNum),
         onHome: () => openApproachWheel(), // the Owner, 2 Dec 2026: 🏠 beside × on the card
         // The Owner, 13 Nov 2026: a word tapped here opened the Word Card with no way back. On a phone the Word Card covers the
@@ -28399,6 +28415,13 @@
         try { const u = new URL(location.href); u.searchParams.delete("qpCard"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
         const c = parseAyahUnitKey(card);
         if (c.surah === surah && c.ayah === ayah) openAyahActionSheet(`${c.surah}:${c.ayah}`, c.half);
+      }
+      // ...and the Word Card the reader left from (the ten-forms link into Stumble), once, on the tab it was on.
+      const word = /^(\d{1,3}):(\d{1,3}):(\d{1,3})$/.exec(params.get("qpWord") ?? "");
+      if (word && Number(word[1]) === surah && Number(word[2]) === ayah) {
+        const level = params.get("qpLevel");
+        try { const u = new URL(location.href); u.searchParams.delete("qpWord"); u.searchParams.delete("qpLevel"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
+        await openWordOccurrenceAt(surah, ayah, Number(word[3]), "read", level ? { level } : null);
       }
       const unit = params.get("qpUnit");
       if (params.get("qpView") === "note" && unit) {
