@@ -1607,7 +1607,7 @@ const FORMS_TEXT = Object.freeze({
     note: "Every person (I, you, they…) is in the Taṣrīf tab; the root's other words are in Family.",
     weak: "This root has a weak letter, so only the past form that occurs in the Qur'an is written out; the others are not written out yet.",
     groups: { masdar: "Verbal noun", doer: "Doer", done: "Done to", intens: "Intensive", elative: "Comparative" },
-    allForms: "All 10 form patterns", allFormsHint: "The ten ways Arabic builds a verb on a root. Lit up: this root has it in the Qur'an.", has: "in the Qur'an", hasNot: "not found in the Qur'an",
+    allForms: "All 10 form patterns", studyForms: "Study the ten forms as a list →", allFormsHint: "The ten ways Arabic builds a verb on a root. Lit up: this root has it in the Qur'an.", has: "in the Qur'an", hasNot: "not found in the Qur'an",
   },
   bn: {
     button: "রূপ", title: "{root} মূলের রূপ", back: "← শব্দে ফিরে যান", close: "বন্ধ করুন",
@@ -1618,7 +1618,7 @@ const FORMS_TEXT = Object.freeze({
     note: "প্রতিটি পুরুষ (আমি, তুমি, তারা…) তাসরীফ ট্যাবে; মূলের অন্য শব্দ পরিবার ট্যাবে।",
     weak: "এই মূলে একটি দুর্বল বর্ণ আছে, তাই কুরআনে যে অতীত রূপ আছে কেবল সেটিই লেখা হয়েছে; বাকিগুলো এখনো লেখা হয়নি।",
     groups: { masdar: "ক্রিয়াবাচক বিশেষ্য", doer: "কর্তাবাচক বিশেষ্য", done: "কর্মবাচক বিশেষ্য", intens: "আধিক্যবাচক", elative: "তুলনাবাচক" },
-    allForms: "১০টি রূপের সব ছাঁচ", allFormsHint: "মূল অক্ষরের ওপর আরবি যে দশ উপায়ে ক্রিয়া গড়ে। উজ্জ্বল: কুরআনে এই মূলে এটি আছে।", has: "কুরআনে আছে", hasNot: "কুরআনে পাওয়া যায়নি",
+    allForms: "১০টি রূপের সব ছাঁচ", studyForms: "দশটি রূপ তালিকা হিসেবে পড়ুন →", allFormsHint: "মূল অক্ষরের ওপর আরবি যে দশ উপায়ে ক্রিয়া গড়ে। উজ্জ্বল: কুরআনে এই মূলে এটি আছে।", has: "কুরআনে আছে", hasNot: "কুরআনে পাওয়া যায়নি",
   },
 });
 function formsText(context) { return FORMS_TEXT[context.meaningLang === "bn" ? "bn" : "en"]; }
@@ -1708,8 +1708,12 @@ function formsBodyHtml(word, forms, lf, vf, context, ft, lang, formatNumber) {
       `<span class="word-card-pat-ar" dir="rtl" lang="ar">${escapeHtml(fn.past)} · ${escapeHtml(fn.present)}</span>` +
       `<span class="word-card-pat-s">${escapeHtml(on ? ft.has : ft.hasNot)}</span></li>`;
   }).join("");
+  // Stumble to Unlock's verb-form list (its Roots & Patterns list reads FORM_NAMES, so it can never drift from this table). back=1: the way-back law.
+  const hereVerb = verbs.find((f) => f.lemma === myLemma);
+  const studyHref = `./stumble.html?list=9${hereVerb ? `&form=${vf[hereVerb.lemma].f}` : ""}&back=1`;
   const allForms = `<details class="word-card-allforms" data-word-card-allforms><summary>${escapeHtml(ft.allForms)}</summary>` +
-    `<p class="word-card-forms-note">${escapeHtml(ft.allFormsHint)}</p><ol class="word-card-pat-list">${patternRows}</ol></details>`;
+    `<p class="word-card-forms-note">${escapeHtml(ft.allFormsHint)}</p><ol class="word-card-pat-list">${patternRows}</ol>` +
+    `<p class="word-card-forms-note"><a class="word-card-study-forms" data-word-card-study-forms href="${studyHref}">${escapeHtml(ft.studyForms)}</a></p></details>`;
   return (verbItems ? `<h4>${escapeHtml(ft.verbs)}</h4><ol class="word-card-fv-list">${verbItems}</ol>` : "") +
     (nounItems ? `<h4>${escapeHtml(ft.nouns)}</h4><ul class="word-card-fn-list">${nounItems}</ul>` : "") +
     (weakShown ? `<p class="word-card-forms-note" data-word-card-forms-weak>${escapeHtml(ft.weak)}</p>` : "") +

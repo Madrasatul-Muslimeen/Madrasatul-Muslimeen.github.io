@@ -26,6 +26,8 @@ const MUT = {
   boxwide: [PAGE, "  .word-card-dpop-box { position: relative; min-width: 0; max-width: 100%; box-sizing: border-box; width: min(28rem, 100%);", "  .word-card-dpop-box { position: relative; width: min(28rem, 100%);"],
   smallar: [PAGE, "  .word-card-pat-ar { font-size: 0.92rem;", "  .word-card-pat-ar { font-size: 1.32rem;"],
   bigfc: [PAGE, "font-family: var(--quran-font); font-size: 2.03rem;", "font-family: var(--quran-font); font-size: 2.9rem;"],
+  nostudy: [CARD, 'data-word-card-study-forms href="${studyHref}"', 'data-word-card-study-forms'],
+  noback: [CARD, '&back=1`;\n  const allForms', '`;\n  const allForms'],
   nobn: [CARD, 'allForms: "১০টি রূপের সব ছাঁচ"', 'allForms: "All 10 form patterns"'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -73,6 +75,8 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 768, 1280])
   await page.click("#quranWordCardMount [data-word-card-allforms] summary"); await page.waitForTimeout(250);
   r = await q();
   check(`${tag} a tap opens it`, r.open, "");
+  const study = await page.evaluate(() => { const a = document.querySelector("#quranWordCardMount [data-word-card-study-forms]"); if (!a) return null; const b = a.getBoundingClientRect(), box = document.querySelector("#quranWordCardMount [data-word-card-allforms]").getBoundingClientRect(); return { href: a.getAttribute("href"), inside: b.width > 0 && b.left >= box.left - 1 && b.right <= box.right + 1 }; });
+  check(`${tag} the forms list links to Stumble's verb-form list with a way back (way-back law)`, !!study && /^\.\/stumble\.html\?list=9(&form=\d+)?&back=1$/.test(study.href) && study.inside, JSON.stringify(study));
   const arPx = await page.evaluate(() => { const e = document.querySelector("#quranWordCardMount .word-card-pat-ar"); return e ? parseFloat(getComputedStyle(e).fontSize) : 0; });
   // UPDATED IN PLACE (5 Dec 2026, "Too big. Reduce the size of Arabic text by 30%"): 1.32rem (21.1px after the 4 Dec +20%) x 0.7 = 0.92rem = 14.72px.
   check(`${tag} the pattern Arabic is 30% smaller than 21.1px (the Owner, 5 Dec 2026): about 14.7px`, arPx >= 14 && arPx <= 15.5, String(arPx));
