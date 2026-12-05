@@ -6,7 +6,8 @@
 //   termpref      a term's list ignores the term's own pillar            -> "a term opens its own pillar's list first"
 //   ayatall       every prompt counts as 'where I met this entry'       -> "an entry shows only the āyāt that brought its terms up"
 //   quizanswer    the quiz leaves out the right answer                   -> "the quiz always offers the right answer"
-// Data mutations (in memory): unknownterm, dupentry, missingform, livedraft, qurankey, missingcell, nopillar
+//   formrows      the verb-form rows skip a form read from the Word Card -> "the ten verb forms are read from the Word Card's own table"
+// Data mutations (in memory): unknownterm, dupentry, copyforms, nosection, badsource, livedraft, qurankey, missingcell, nopillar
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -18,9 +19,10 @@ const MUT = {
   prefsrestore: ['if (/^[1-9]$/.test(k) && v === true) p.off[k] = true;', "p.off[k] = true;"],
   termpref: ["return hits.find((l) => l.pillar === pillar) ?? hits[0] ?? null;", "return hits[0] ?? null;"],
   ayatall: ["if (p.terms.some((id) => want.has(id)))", "if (true)"],
+  formrows: ["for (let n = 1; n <= 10; n++) {", "for (let n = 1; n <= 9; n++) {"],
   quizanswer: ["const ids = [right.id, ...picks.map((e) => e.id)];", "const ids = [...picks.map((e) => e.id)];"],
 };
-const DATA_MUT = ["unknownterm", "dupentry", "missingform", "livedraft", "qurankey", "missingcell", "nopillar"];
+const DATA_MUT = ["unknownterm", "dupentry", "copyforms", "copycell", "nosection", "badsource", "livedraft", "qurankey", "missingcell", "nopillar"];
 if (MUTATE && !MUT[MUTATE] && !DATA_MUT.includes(MUTATE)) throw new Error(`unknown mutation ${MUTATE}`);
 let file = SRC;
 if (MUT[MUTATE]) {
@@ -34,25 +36,34 @@ const M = await import(pathToFileURL(path.resolve("app/js/stumble-model.js")).hr
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`check "${n}" was handed a promise`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${String(d).slice(0, 300)}`); } };
 const data = JSON.parse(fs.readFileSync("data/stumble/pillar-lists.json", "utf8"));
+const { FORM_NAMES } = await import(pathToFileURL(path.resolve("app/js/word-grammar-tables.js")).href);
 const registry = JSON.parse(fs.readFileSync("data/stumble/term-registry.json", "utf8"));
 const surah = JSON.parse(fs.readFileSync("data/stumble/surah-001.json", "utf8"));
 const nineOf = (d) => d.lists.find((l) => l.pillar === 9);
 if (MUTATE === "unknownterm") data.lists[0].entries[0].termIds.push("t_nope");
 if (MUTATE === "dupentry") data.lists[0].entries[1].id = data.lists[0].entries[0].id;
-if (MUTATE === "missingform") nineOf(data).entries = nineOf(data).entries.filter((e) => e.id !== "pe_p9_form_vii");
+if (MUTATE === "copyforms") nineOf(data).entries.push({ id: "pe_p9_form_x", status: "draft", title: "Form X", cells: { form: "X", pattern: "x", meaning: "x", example: "x" }, hint: { en: "x" }, termIds: [] });
+if (MUTATE === "copycell") nineOf(data).entries[0].cells.pattern = FORM_NAMES[10].past;
+if (MUTATE === "nosection") delete nineOf(data).sections;
+if (MUTATE === "badsource") nineOf(data).sections[0].source.export = "OTHER";
 if (MUTATE === "livedraft") data.lists[0].status = "live";
 if (MUTATE === "qurankey") data.lists[0].entries[0].cells.uthmaniText = "x";
 if (MUTATE === "missingcell") delete data.lists[0].entries[0].cells.example;
 if (MUTATE === "nopillar") data.lists = data.lists.filter((l) => l.pillar !== 4);
 
 // --- the data
-const problems = Lm.validateLists(data, registry);
+const problems = Lm.validateLists(data, registry, { formNames: FORM_NAMES });
 const has = (re) => problems.some((p) => re.test(p));
 check("the lists validate (no problems)", problems.length === 0, problems.join(" | "));
 check("every term id an entry names is in the registry (unknown ids fail)", !has(/unknown term/));
 check("entry ids are unique", !has(/duplicate entry id/));
 check("a list exists for each of the nine pillars", data.lists.length === 9 && !has(/no list for pillar/), String(data.lists.length));
-check("the ten derived verb forms are shown inside the Roots & Patterns list (a copy)", !has(/lacks Form/) && Lm.VERB_FORM_NUMERALS.every((n) => nineOf(data)?.entries.some((e) => e.id === `pe_p9_form_${n.toLowerCase()}`)));
+check("the lists hold no copy of the verb forms (no entry, no cell: one home, the Word Card's table)", !has(/verb-form entry is stored|copies a verb-form pattern/));
+check("the Roots & Patterns list has a verb-forms section that names the Word Card's own table", !has(/no verb-forms section|must read from/) && nineOf(data)?.sections?.[0]?.source?.module === Lm.VERB_FORMS_SOURCE.module);
+const rows = Lm.verbFormRows(FORM_NAMES, { termIdsByForm: nineOf(data)?.sections?.[0]?.termIdsByForm ?? {} });
+check("the ten verb forms are read from the Word Card's own table", rows.length === 10 && rows.map((r) => r.roman).join() === "I,II,III,IV,V,VI,VII,VIII,IX,X" && rows.every((r, i) => r.past === FORM_NAMES[i + 1].past && r.present === FORM_NAMES[i + 1].present), String(rows.length));
+check("a form ties to its lesson term (IV and X), so a row can open where it was met", rows[3]?.termId === "t_wazn_afala" && rows[9]?.termId === "t_wazn_istafala" && rows[0]?.termId === null);
+check("Bangla meaning is read from the same table", Lm.verbFormRows(FORM_NAMES, { lang: "bn" })[1].meaning === FORM_NAMES[2].bn);
 check("no live list holds a draft entry", !has(/live list .* holds draft entry/));
 check("every entry has a cell for every column (and no stray cell)", !has(/no cell for column|unknown column/));
 check("no Qur'an text keys are stored in the lists", !has(/Qur'an text keys/));
