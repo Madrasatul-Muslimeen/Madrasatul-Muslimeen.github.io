@@ -33,6 +33,7 @@ import { statusLabel } from "./unit-keys.js";
 import { wireUnitLadder } from "./unit-ladder.js";
 import { titleLineHtml } from "./title-line.js";
 import { STATUS_COLORS } from "./mastery-wheel.js";
+import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 
 function escapeHtml(s) {
   return (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -376,6 +377,18 @@ function relatedInfoHtml(related) {
     : body;
 }
 
+/** Stumble to Unlock: "Study this āyah's grammar" -- only when the module is public AND this āyah has a live lesson. The page opens with back=1 (way-back law). */
+function stumbleLinkHtml(unitKey, intro) {
+  if (intro || !isStumblePublic()) return "";
+  const m = /^ayah:(\d+):(\d+)$/.exec(unitKey ?? "");
+  if (!m || !hasStumbleLesson(+m[1], +m[2])) return "";
+  return `
+        <div class="ayah-status-block" data-ayah-sheet-stumble>
+          <h4 class="ayah-status-heading">${escapeHtml(t("Grammar"))}</h4>
+          <p><a class="ayah-stumble-link" data-ayah-sheet-stumble-link href="${stumbleLessonHref(+m[1], +m[2])}">${escapeHtml(t("Study this āyah's grammar"))} →</a></p>
+        </div>`;
+}
+
 /** PCF MSA J70 -- the left pane of the card as a window: the āyah's full text (Arabic, English, Bangla). */
 function fullTextPaneHtml(fullText) {
   if (!fullText) return `<p class="ayah-status-empty">${escapeHtml(t("Open the āyah's sūrah to see its full text here."))}</p>`;
@@ -582,7 +595,7 @@ export function renderAyahActionSheetHtml({
         <div class="ayah-status-block" data-ayah-sheet-connected>
           <h4 class="ayah-status-heading">${escapeHtml(t("Connected āyāt"))}</h4>
           ${connectedInfoHtml(connected)}
-        </div>
+        </div>${stumbleLinkHtml(unitKey, intro)}
       </div>
       </div>
       </div>
