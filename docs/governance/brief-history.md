@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v15.68 on `main`** (5 Dec 2026 Sydney, shown as "v15.68 - 05.Dec.2026"). Stumble to Unlock, phase 2: the hidden grammar page exists at `/app/stumble.html` (Fātiḥah 1:2 and 1:5, the Owner's own āyāt). It is not linked from any menu and not registered in the app; only someone with the address can open it. Progress is kept in this browser only; the draft āyāt show only behind a labelled Owner-review switch.
+
 **Previous milestone: v15.67 on `main`** (5 Dec 2026 Sydney, shown as "v15.67 - 05.Dec.2026"). Stumble to Unlock, phase 1 (nothing visible to readers yet): the data and the rules for the new Quranic-Arabic grammar module are in the repository, with no page and no change to any screen. The Owner's own āyāt 1:2 and 1:5 are live data; every draft is hidden unless the Owner-review switch is on.
 
 **Previous milestone: v15.66 on `main`** (5 Dec 2026 Sydney, shown as "v15.66 - 05.Dec.2026"). Quran Study, QCR pop-up: the Level list can now be edited by the admin, like the Group and Attach lists: add a Level, rename one (built-in ones too, keeping their ids), or hide one (hidden, never deleted); new Levels get their own permanent ids (`lv_...`) and a collection can carry them.

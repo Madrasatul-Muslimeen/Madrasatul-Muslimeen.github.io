@@ -5,6 +5,7 @@
 //   wrongnounlock  a wrong try-first guess does not unlock              -> "a wrong guess still unlocks"
 //   tinyword       the buttons shrink below finger size                 -> "word and tool buttons are at least 44px"
 //   noreview       the Owner-review switch does nothing                 -> "the Owner-review switch shows the drafts"
+//   gateoff        the review switch shows for everyone                  -> "an ordinary reader gets no review switch"
 //   retyped        the clue box shows retyped Arabic, not the Qur'an file -> "the Arabic shown in the clue comes from the Qur'an file"
 import { chromium, newContext, BASE } from "./harness.mjs";
 import fs from "node:fs";
@@ -16,6 +17,7 @@ const MUT = {
   wrongnounlock: [JS, "S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }", "if (prompt().terms.includes(g.dataset.guess)) S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }"],
   tinyword: [PAGE, ".btn { min-height: 44px;", ".btn { min-height: 18px;"],
   noreview: [JS, 'if (e.target.id === "rv") { S.review = e.target.checked;', 'if (e.target.id === "rv") { S.review = false;'],
+  gateoff: [JS, 'mayReview = M.canReviewDrafts(JSON.parse(read(CONTEXT_KEY) ?? "null"));', "mayReview = true;"],
   retyped: [JS, 'const segs = M.markSpans(qw?.arabic ?? "", P.spans)', 'const segs = M.markSpans("رَبِّ", P.spans)'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -28,6 +30,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 900 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "text/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
+  await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["owner"] })); } catch { /* none */ } });
   const P = await ctx.newPage();
   const errors = []; P.on("pageerror", (e) => errors.push(String(e)));
   await P.goto(`${BASE}/${PAGE}`, { waitUntil: "networkidle" });
@@ -35,6 +38,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   const ev = (f, a) => P.evaluate(f, a);
   const ayahBtns = () => ev(() => [...document.querySelectorAll("[data-ayah]")].map((b) => b.dataset.ayah).join());
   const pillarN = (id) => ev((id) => document.querySelectorAll(".pillar")[id - 1]?.querySelector(".note")?.textContent.trim(), id);
+  check(`${tag} an owner sees the Owner-review switch`, await ev(() => !!document.getElementById("rv")));
   check(`${tag} ordinary readers see only the Owner's two āyāt (1:2 and 1:5), no draft label`, (await ayahBtns()) === "2,5" && !(await ev(() => /✎/.test(document.body.innerText))), await ayahBtns());
   const word0 = await ev(() => document.querySelector(".ayah .word")?.textContent.trim());
   const expect0 = quran.ayahs[1].words[0].arabic;
@@ -78,6 +82,18 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   }
   const writes = await ev(() => (window.__stubWriteData || []).length);
   check(`${tag} nothing is written to Firestore, and no page errors`, writes === 0 && errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+{
+  // an ordinary reader (a student), even with a saved review flag, gets no switch and no drafts
+  const ctx = await newContext(browser, { banner: false, appLang: "en", viewport: { width: 390, height: 900 } });
+  await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["student"] })); localStorage.setItem("stumble.review.v1", "1"); } catch { /* none */ } });
+  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "text/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) })); }
+  const P = await ctx.newPage();
+  await P.goto(`${BASE}/${PAGE}`, { waitUntil: "networkidle" }); await P.waitForSelector(".ayah .word", { timeout: 10000 });
+  const seen = await P.evaluate(() => ({ rv: !!document.getElementById("rv"), ayat: [...document.querySelectorAll("[data-ayah]")].map((b) => b.dataset.ayah).join() }));
+  check("[plain reader] an ordinary reader gets no review switch", !seen.rv, JSON.stringify(seen));
+  check("[plain reader] a saved review flag never shows drafts to an ordinary reader", seen.ayat === "2,5", JSON.stringify(seen));
   await ctx.close();
 }
 console.log(`\n==== Stumble page: ${pass} passed, ${fail} failed${MUTATE ? ` [mutation ${MUTATE}]` : ""} ====`);
