@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.02",
+    "version": "16.03",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8057,8 +8057,20 @@
     {
       "version": "16.02",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Stumble pillar lists read verb forms from the Card",
+      "integration": {
+        "authorizedOn": "2026-12-05",
+        "integratedOn": "2026-12-05",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.03",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Stumble to Unlock Lists tab",
       "integration": {
         "authorizedOn": "2026-12-05",
         "integratedOn": "2026-12-05",
@@ -8067,8 +8079,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.03",
+  "nextUnallocated": "16.04",
   "nextUnallocatedNote": [
+    "v16.03 was allocated to Stumble Lists tab, 2026-12-05.",
     "v16.02 was allocated to Stumble verb forms read from the Word Card, 2026-12-05.",
     "v16.01 was allocated to v16 opens, legacy-v15 archived, 2026-12-05.",
     "v15.69 was allocated to Stumble review switch admin-only, 2026-12-05.",
