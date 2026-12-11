@@ -19446,14 +19446,16 @@
     // PCF J26 (Owner, 14 Oct 2026; layout B) -- "Before Al-Fātiḥah": Aʿūdhu billāh and the Bismillah as study items of
     // their own, NOT counted in Al-Fātiḥah's 7. Aʿūdhu billāh = `opening:taawwudh` (built with buildUnitKey.opening,
     // kept in chunk surah_1); the Bismillah = its existing `ayah:1:1`. With "Bismillah unnumbered" OFF the Bismillah IS
-    // āyah 1 of the 7, so the band shows Aʿūdhu billāh alone. Nothing here reads anything new: both records live in surah_1.
+    // āyah 1 of the 7; since QR A5 (5 Dec 2026) the band still shows its chip (the same ayah:1:1 card). Both records live in surah_1.
     // -----------------------------------------------------------------------
     const OPENING_TAAWWUDH_KEY = buildUnitKey.opening("taawwudh");
     const OPENING_TAAWWUDH_AR = "أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ";
     const OPENING_TAAWWUDH_EN = "I seek refuge in Allah from Shayṭān, the accursed.";
     function openingItems() {
       const items = [{ key: OPENING_TAAWWUDH_KEY, opening: true, ar: "أَعُوذُ بِٱللَّهِ", name: t("Aʿūdhu billāh") }];
-      if (fatihaCountApplies(1, fatihaOn())) items.push({ key: buildUnitKey.ayah(1, 1), opening: false, ar: "بِسْمِ ٱللَّهِ", name: t("Bismillah") });
+      // QR A5 (the Owner, 5 Dec 2026): the Bismillah chip shows whether or not "Bismillah unnumbered" is on, beside Aʿūdhu billāh (on its left), so
+      // the band is never half empty. Its record is ayah:1:1 either way, the same card.
+      items.push({ key: buildUnitKey.ayah(1, 1), opening: false, ar: "بِسْمِ ٱللَّهِ", name: t("Bismillah") });
       return items;
     }
     function openingStatusId(unitKey) {
@@ -22642,6 +22644,12 @@
         names. Real 40px button, both languages, never inside a
         .page-flow-ayah block (wireFlowInViewHighlight()/markPlayingAyah()
         both key off that class, so a marker sits BETWEEN blocks). */
+    /** QR A5 (the Owner, 5 Dec 2026): above Al-Fātiḥah's "Before Al-Fātiḥah" band the "Juz 1 begins" and "Hizb 1 begins" boxes only
+        repeated what the Qur'an's first page already says, so the start of 1:1 carries no Juz or Hizb marker. Every other marker stays. */
+    function withoutFatihaStartMarkers(surahNum, markers) {
+      if (surahNum !== 1) return markers;
+      return markers.filter((m) => !(m.ayahNum === 1 && m.position === "before" && (m.unitType === "juz" || m.unitType === "hizb")));
+    }
     function unitFlowMarkerHtml(marker) {
       return `<button type="button" class="unit-flow-marker" data-unit-marker="${escapeHtml(marker.unitKey)}">${escapeHtml(marker.label)}</button>`;
     }
@@ -23348,7 +23356,7 @@
       // cached after the first call anywhere in the app, no new fetch once
       // My Status/Explore/an earlier marker render has loaded them).
       const unitCardTables = await unitBoundaryTablesForReadView();
-      const boundaryMarkers = unitCardTables ? unitBoundaryMarkersInWindow(currentSurahNum, fromAyah, toAyah, unitCardTables) : [];
+      const boundaryMarkers = unitCardTables ? withoutFatihaStartMarkers(currentSurahNum, unitBoundaryMarkersInWindow(currentSurahNum, fromAyah, toAyah, unitCardTables)) : [];
       const markersByAyah = new Map();
       for (const mk of boundaryMarkers) {
         if (!markersByAyah.has(mk.ayahNum)) markersByAyah.set(mk.ayahNum, { before: [], after: [] });
@@ -24885,7 +24893,7 @@
       if (!tables) return;
       if (token !== singleAyahDecorToken || surah !== currentSurahNum || ayahNum !== currentAyahNum) return;
       if (ayahPanels.dataset.ayahCollapsibleFor !== buildUnitKey.ayah(surah, ayahNum)) return;
-      const markers = unitBoundaryMarkersInWindow(surah, ayahNum, ayahNum, tables);
+      const markers = withoutFatihaStartMarkers(surah, unitBoundaryMarkersInWindow(surah, ayahNum, ayahNum, tables));
       const before = unitMarkerRowHtml(surahFlowHeadingHtml(surah, ayahNum) + markers.filter((m) => m.position === "before").map(unitFlowMarkerHtml).join(""));
       const promptApproachId = endOfUnitApproachId();
       const prompt = getEndOfUnitPromptOn() && promptApproachId && isAtUnitEnd(surah, ayahNum, tables)
