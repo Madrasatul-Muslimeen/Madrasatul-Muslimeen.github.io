@@ -6,6 +6,7 @@
 //   twohome  the ONE Ayah view also shows the Read on 🏠              -> "exactly one 🏠" FAILS (plain)
 // (fitReadListWord's new ■ check guards a load-time race at 360px: in two full runs without it ■ dropped to the second line. It has no mutation here
 //  because the race does not come up on demand; the 360 one-line check covers it.)
+//   nofit    🏠 never steps aside                                     -> "the bare full-screen bar stays ONE row" FAILS
 //   noslim   ☰ keeps its wide padding                                -> "☰ keeps its word" FAILS at 390
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -15,7 +16,8 @@ const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice
 const PAGE = "app/quranrevival.html";
 const MUT = {
   nohome: ['h.classList.toggle("read-home-oneayah", view === "plain");', 'h.classList.toggle("read-home-oneayah", false);'],
-  nogap: ["#readBar:has(#readHomeBtn.read-home-oneayah) { column-gap: 4px; }", "#readBar:has(#readHomeBtn.read-home-oneayah) { }"],
+  nogap: ["#readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) { column-gap: 4px; }", "#readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) { }"],
+  nofit: ['home.classList.add("fit-off");', '/* no fit */'],
   noslim: ["> #readListBtn { margin-right: 0; padding-inline: 0.45rem; }", "> #readListBtn { margin-right: 0; }"],
   twohome: ['if (h) h.hidden = view !== "meaning"; }', 'if (h) h.hidden = view === "mushaf"; }'],
 };
@@ -58,6 +60,15 @@ for (const [lang, width] of [["en", 320], ["en", 360], ["en", 390], ["bn", 390],
     const n = await page.evaluate(() => { const t = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top); return { home: t("readHomeBtn"), stop: t("readStopBtn"), wordOff: document.getElementById("readListBtn").classList.contains("word-off") }; });
     check(`${tag} narrowed to 360 after drawing: ■ stays on 🏠's line (☰ gives up its word)`, n.home === n.stop, JSON.stringify(n));
     await page.setViewportSize({ width: 390, height: 780 }); await page.waitForTimeout(700);
+  }
+  if (phone) { // the bare full-screen bar (read-bar-asks (3)): ☰, Read on, 🔍 and 📜 fill the line, so 🏠 steps aside rather than cost a second row; it comes back after
+    const BARE = ["immersive-read", "fs-hide-banner", "fs-hide-topnav", "fs-hide-dock", "fs-hide-readbar", "fs-hide-transport"];
+    await page.evaluate((c) => { document.body.classList.add(...c); document.getElementById("readMushafBtn").hidden = false; }, BARE); await page.waitForTimeout(900);
+    const b = await page.evaluate(() => ({ barH: Math.round(document.getElementById("readBar").getBoundingClientRect().height), home: document.getElementById("readHomeBtn").getBoundingClientRect().width }));
+    check(`${tag} the bare full-screen bar stays ONE row (🏠 steps aside there)`, b.barH <= 41 && b.home === 0, JSON.stringify(b));
+    await page.evaluate((c) => { document.body.classList.remove(...c); }, BARE); await page.waitForTimeout(900);
+    const back = await page.evaluate(() => document.getElementById("readHomeBtn").getBoundingClientRect().width);
+    check(`${tag} leaving full screen, 🏠 is back after ☰`, back >= 40, String(back));
   }
   check(`${tag} exactly one 🏠 at most in the ONE Ayah view (plain)`, shown.length === (phone ? 1 : 0) && (!phone || shown[0] === "readHomeBtn"), JSON.stringify(shown));
   if (phone && m.home) {
