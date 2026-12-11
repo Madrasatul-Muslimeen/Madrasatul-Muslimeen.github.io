@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.14 on `main`** (11 Dec 2026 Sydney, shown as "v16.14 - 11.Dec.2026"). Grammar is now Approach 5 in the app's built-in Approach list, and Arabic Writing is Approach 6 (the Owner's choice, PCF J145). The permanent ids do not change: approach_05 is still Arabic Writing and approach_06 is still Grammar. Only new madrasahs and unedited copies take the new order; the Owner's live app keeps its own stored order until the Owner moves Grammar up with the app's existing Approach move. The Advanced Arabic note now says "Approach #5", in English and Bangla, and the old Bangla line stays so a stored copy still translates.
+**Current milestone: v16.15 on `main`** (12 Dec 2026 Sydney, shown as "v16.15 - 12.Dec.2026"). The Hadith Books chapter lists of 8 books (Muwatta, Musnad Ahmad, Sahih Muslim, Tirmidhi, Nasai Sughra, Nawawi's Adhkar, the Forty and Riyad al-Salihin) now show a DRAFT English name under each top-level Arabic title, marked "draft, to be checked" (PCF MSA J106 n106k part 1, stage 1: 320 names, translated from the Arabic). A name the Owner types in Hadith Books > Actions > Edit names always wins and hides the draft. The drafts are one small file per book in `tools/hadith-data-pull/output/chapter-en-draft/`, read when the book is opened (I9). The bab-level lists of the 6 large books are a later stage.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

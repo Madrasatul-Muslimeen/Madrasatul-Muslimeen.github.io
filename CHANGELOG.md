@@ -24645,3 +24645,13 @@ Built by the QR Lead; reviewed, merged and released together by the Architect. T
 ## v16.14 — 11 Dec 2026 (Sydney) — Approach 5 is Grammar in the built-in list (#1940)
 
 The Owner chose Grammar as Approach 5 (PCF J145). `app/js/catalogue-data.js` swaps the two built-in orders: approach_06 (Grammar) order 5, approach_05 (Arabic Writing) order 6. The ids are permanent and unchanged. Only new tenants and unedited copies take the new order; a live tenant keeps its stored order and changes it with the app's existing Approach move (no live data migrated). The Advanced Arabic gloss now says "Approach #5"; `bn.js` adds its Bangla and keeps the #6 line (additive). `stumble-grammar-walk-link-browser.mjs`'s id binding reads order 5. New check `tools/i18n-verify/approach-five-grammar-order.mjs`: 8/0, six mutations each fail by name. Measured: approach-walk 10/0, approach-coverage 55/0, catalogue-startup-seed 5/0, stumble-grammar-walk-link-browser 29/0, wheel-writing-slice-browser 25/0, kys-one-approach-wheel-browser 152/0, apps-build-check 59/0.
+
+## v16.15 — 12 Dec 2026 (Sydney) — Draft English chapter names for 8 Hadith books (#1943)
+
+The Owner answered J106 n106k part 1 "A, Draft them" (11 Dec). Stage 1 drafts English names for the 320 top-level chapter titles of Muwatta Malik (57), Musnad Ahmad (13), Sahih Muslim (56), Jami al-Tirmidhi (50), Sunan al-Nasai (52), Nawawi's Adhkar (30), the Forty (43) and Riyad al-Salihin (19), translated from the Arabic. Untitled chapters and two Musnad headings that are hadith text are left without one.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/<versionUri>.json`: one file per book, `status: "draft"`.
+- `app/js/hadith-chapter-en-draft.js`: the list of books and a cached loader; read the first time a book's chapter list is drawn, never at startup (I9).
+- `app/js/hadith-browser.js`: after the chapter list is drawn, a row with no English name gets the draft name and a dashed "draft, to be checked" mark (Bangla: "খসড়া, যাচাই করা হবে"). A madrasah English name (hadithNames) wins. Bukhari keeps its MyIndex English.
+- Checks: new `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`, 32 checks at 390 and 1280 in English and Bangla, 5 of 5 mutations caught (no mark, draft over the own name, no draft, eager read, Bukhari). hadith-myindex, hadith-names and hadith-books-bar suites unchanged and green.
+- Not done: the bab-level lists of Darimi, Adab al-Mufrad, Ibn Majah, Abu Dawud, Nasai Amal and Ibn Sunni (about 6,100 titles), staged on the Owner's answer. The drafts are not in the offline file list (English is a help; the Arabic row stands offline).

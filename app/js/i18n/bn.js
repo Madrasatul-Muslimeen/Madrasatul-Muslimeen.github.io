@@ -4773,6 +4773,7 @@ export const BN = {
   "MMSA — Hadith Study": "MMSA — হাদীস অধ্যয়ন", // ?
   "Hadith Books": "হাদীসের কিতাবসমূহ", // ?
   "All Hadith Books": "সব হাদীসের কিতাব", // ?
+  "draft, to be checked": "খসড়া, যাচাই করা হবে", // ? (PCF MSA J106 n106k: a drafted English chapter name)
   "The book's opening": "কিতাবের শুরু", // ? (the title page and Bismillah before a book's first heading)
   "Encyclopedia": "বিশ্বকোষ", // ?
   "Edit Subjects": "পাঠ্য বিষয় সম্পাদনা", // ? (J106 S3)

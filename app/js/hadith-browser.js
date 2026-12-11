@@ -25,6 +25,7 @@ import { SYNTHETIC_NOTICE, TAXONOMY_REVISION } from "./hadith-fixture-data.js";
 import { PANEL_TITLE, verifiedRegisterEntries, commentaryForOccurrence, renderPermission, NEVER_DO } from "./hadith-commentary.js";
 import { HADEETHENC_LANGS, HADEETHENC_STRUCTURE_LANG, loadHadeethEncCategories, childCategories, directHadithIds, resolveCategoryTitle, loadHadithRecords, hadithArabicText, hadeethEncSourceUrl } from "./hadeethenc-corpus.js";
 import { hasMyIndex, loadMyIndex, renderIndexSwitch, renderMyIndex } from "./hadith-myindex.js";
+import { hasDraftChapterEn, loadDraftChapterEn } from "./hadith-chapter-en-draft.js";
 import { OPENITI_CREDIT_URL, loadOpenitiBookSummaries, loadOpenitiBookIndex, loadOpenitiChapter, chapterForHadithNumber, loadOpenitiConcordance, loadOpenitiHadeethEncLinks, loadHadeethEncReferences, loadDuaIndex } from "./openiti-corpus.js";
 import { el, readFailedNote, langNameInProse, loadHadithStudyActions, openitiDisplayTitle, openitiArabicRowName, duaRefLabel, standardTranslationFolds, openitiTranslationFold } from "./hadith-shared-ui.js";
 import { bookPageButton, isShamelaBook, isKeyedByN } from "./hadith-book-viewer.js"; // the original printed page of a hadith (Owner, 11 Nov 2026)
@@ -1607,6 +1608,19 @@ function renderOpenitiChapterList(body, oi, index, localRefresh, conc = null, ba
         const row = list.querySelector(`[data-openiti-chapter="${c.id}"]`);
         if (!b?.en || !row || row.querySelector("[data-openiti-chapter-en]")) continue;
         const e = el("span", "hadith-row-en", b.en); e.dataset.openitiChapterEn = c.id; e.lang = "en";
+        row.insertBefore(e, row.querySelector(".hadith-row-meta"));
+      }
+    }).catch(() => { /* English is a help, not a need: the Arabic row stands */ });
+  }
+  if (versionUri && hasDraftChapterEn(versionUri)) { // PCF MSA J106 n106k: draft English, marked, only where the madrasah typed no English name
+    loadDraftChapterEn(versionUri).then((names) => {
+      for (const c of rows) {
+        const en = names[c.id];
+        const row = list.querySelector(`[data-openiti-chapter="${c.id}"]`);
+        if (!en || !row || row.querySelector("[data-openiti-chapter-en]")) continue;
+        const e = el("span", "hadith-row-en hadith-row-en-draft", en); e.dataset.openitiChapterEn = c.id; e.dataset.openitiChapterEnDraft = "true"; e.lang = "en";
+        const mark = el("span", "hadith-draft-mark", t("draft, to be checked"));
+        e.append(" ", mark);
         row.insertBefore(e, row.querySelector(".hadith-row-meta"));
       }
     }).catch(() => { /* English is a help, not a need: the Arabic row stands */ });
