@@ -590,9 +590,13 @@ let localCacheName = null; // the worker's recitation cache: told by recitation-
 export function setLocalRecitationCache(name) { localCacheName = name; }
 export function isLocalRecitationUrl(u) { return typeof u === "string" && LOCAL_RECITATION_RE.test(u); }
 async function prepareLocalSource(url) {
-  if (!isLocalRecitationUrl(url) || localBlobUrls.has(url) || typeof caches === "undefined" || !localCacheName) return;
+  // The Owner, 11 Dec 2026 (airplane mode, Al-Fātiḥah: "Recitation needs the internet" before the sūrah played): the Aʿūdhu clip is kept on the device by
+  // "Save for offline" (offline-files.json lists it), but nothing played it from there, so with no internet it went to the network and failed. It is looked
+  // up in whichever cache holds it; online and not kept, it streams as before.
+  const own = isLocalRecitationUrl(url) && localCacheName;
+  if ((!own && url !== AUDHU_AUDIO_URL) || localBlobUrls.has(url) || typeof caches === "undefined") return;
   try {
-    const hit = await caches.match(new URL(url, location.href).href, { cacheName: localCacheName });
+    const hit = await caches.match(new URL(url, location.href).href, own ? { cacheName: localCacheName } : undefined);
     if (hit) localBlobUrls.set(url, URL.createObjectURL(await hit.blob()));
   } catch { /* no kept copy: stream as usual */ }
 }
@@ -1269,7 +1273,7 @@ function playClipAndWait(url, signal) {
     function cleanup() { oneShotActive = false; el.removeEventListener("ended", onEnded); signal?.removeEventListener("abort", onAbort); }
     signal?.addEventListener("abort", onAbort);
     el.addEventListener("ended", onEnded);
-    playUrl(el, url).catch((err) => finish(reject, err));
+    prepareLocalSource(url).then(() => { if (!settled) return playUrl(el, url); }).catch((err) => finish(reject, err)); // a kept copy plays with no internet
   });
 }
 
