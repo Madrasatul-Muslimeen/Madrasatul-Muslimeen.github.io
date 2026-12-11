@@ -3433,3 +3433,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.15** (2026-12-11): draft English chapter names for 8 Hadith books (J106 n106k stage 1).
 - **v16.16** (2026-12-11): Al-Fatihah's A'udhu plays offline.
 - **v16.17** (2026-12-11): An Approach choice for older Notes.
+- **v16.18** (2026-12-11): Draft English chapter names for Nasai and Ibn al-Sunni Amal al-Yawm.
