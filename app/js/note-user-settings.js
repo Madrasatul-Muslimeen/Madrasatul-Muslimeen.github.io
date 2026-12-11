@@ -11,7 +11,7 @@
 import { sanitizeNoteHtml } from "./note-sanitize.js";
 
 export const SETTINGS_FIELD = "mmsaNotes";
-export const LIMITS = Object.freeze({ tabs: 20, tabName: 24, templates: 50, templateTitle: 80, templateBody: 20 * 1024, phrases: 100, phrase: 200, folds: 300, foldSections: 200 });
+export const LIMITS = Object.freeze({ tabs: 20, tabName: 24, templates: 50, templateTitle: 80, templateBody: 20 * 1024, phrases: 100, phrase: 200, folds: 300, foldSections: 200, noteApproaches: 1000 });
 export const HEADING_LEVELS = Object.freeze([1, 2, 3, 4]);
 
 /** The editor's own fixed palettes (text colours then highlights), lowercase. A colour outside this list never survives. */
@@ -98,9 +98,21 @@ export function cleanFolds(map) {
   return out;
 }
 
+/** PCF MSA J05 j05n6 (the Owner, 11 Dec 2026, answer A): the Approach the person picked for an older Note that kept none,
+    noteId -> "approach_NN". Only the question card reads it; the Note itself and its noteSources link are never changed. */
+export const isApproachId = (a) => typeof a === "string" && /^approach_\d{1,2}$/.test(a);
+export function cleanNoteApproaches(map) {
+  const out = {};
+  if (!map || typeof map !== "object") return out;
+  for (const [id, a] of Object.entries(map)) if (isSafeNoteId(id) && isApproachId(a)) out[id] = a;
+  const keys = Object.keys(out);
+  if (keys.length > LIMITS.noteApproaches) for (const k of keys.slice(0, keys.length - LIMITS.noteApproaches)) delete out[k];
+  return out;
+}
+
 export function cleanSettings(raw, sanitize = sanitizeNoteHtml) {
   const r = raw && typeof raw === "object" ? raw : {};
-  return { tabs: cleanTabs(r.tabs), templates: cleanTemplates(r.templates, sanitize), phrases: cleanPhrases(r.phrases), headingStyles: cleanHeadingStyles(r.headingStyles), folds: cleanFolds(r.folds) };
+  return { tabs: cleanTabs(r.tabs), templates: cleanTemplates(r.templates, sanitize), phrases: cleanPhrases(r.phrases), headingStyles: cleanHeadingStyles(r.headingStyles), folds: cleanFolds(r.folds), noteApproaches: cleanNoteApproaches(r.noteApproaches) };
 }
 export const emptySettings = () => cleanSettings({});
 
@@ -157,6 +169,7 @@ export function createSettingsStore({ readRemote, writeRemote, storage = null, u
           lsSet(MIGRATED, "1");
         }
         merged.folds = cleanFolds(merged.folds);
+        merged.noteApproaches = cleanNoteApproaches({ ...state.noteApproaches, ...r.noteApproaches }); // a pick made on this device before the read is kept
         state = merged; remember();
         if (Object.keys(up).length) { try { await writeRemote(up); } catch (e) { lastError = e?.message || String(e); } }
         onChange(state);
@@ -187,5 +200,14 @@ export function createSettingsStore({ readRemote, writeRemote, storage = null, u
       return l;
     },
     foldsFor: (noteId) => new Set(state.folds[noteId] ?? []),
+    /** J05 j05n6: the Approach picked for this Note, or null. */
+    approachFor: (noteId) => state.noteApproaches?.[noteId] ?? null,
+    /** J05 j05n6: only that Note's entry is written (merge), to the account only. Rejects when the save fails (I15). */
+    async setNoteApproach(noteId, approachId) {
+      if (!isSafeNoteId(noteId) || !isApproachId(approachId)) throw new Error("Not a Note or not an Approach");
+      state = { ...state, noteApproaches: cleanNoteApproaches({ ...state.noteApproaches, [noteId]: approachId }) }; remember(); onChange(state);
+      await writeRemote({ noteApproaches: { [noteId]: approachId } });
+      return approachId;
+    },
   };
 }

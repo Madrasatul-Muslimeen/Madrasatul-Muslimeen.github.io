@@ -958,6 +958,74 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     const questionGuidesReady = newApproachId
       ? import("./js/critical-reasoning-guides.js").then((m) => { questionGuides = m; }).catch((error) => { console.error("[question card]", error); /* the Note is written without it */ })
       : Promise.resolve();
+    /** J05 j05n6: the question table, loaded on first need only (a Note with a picked Approach, or the Approach… choice). */
+    function loadQuestionGuides() {
+      return questionGuides ? Promise.resolve(questionGuides) : import("./js/critical-reasoning-guides.js").then((m) => (questionGuides = m));
+    }
+    /** The Approach whose questions this Note shows: the new Note's own (?approach=), else the one picked for it, else null. */
+    function noteApproachOf(note) {
+      if (!note) return null;
+      if (newApproachId && note.noteId === newNoteId) return newApproachId;
+      return noteSettingsStore?.approachFor(note.noteId) ?? null;
+    }
+    function cardQuestionsFor(note) {
+      const approach = noteApproachOf(note);
+      if (!questionGuides || !approach) return [];
+      if (questionGuides.getQuestionCardMode(selectedPersonId || null) === "off") return [];
+      const bn = getAppLang() === "bn";
+      return questionGuides.questionsFor(approach).map((q) => ({ id: q.id, text: bn ? q.bn : q.en }));
+    }
+    // The table's look is gold on Quran Study's dark surface; this window is white, so its own palette follows (1.8:1 -> 6:1).
+    const cardCss = () => (questionGuides ? `${questionGuides.QUESTION_CARD_CSS}\n#notePane .question-card-btn { color: #7a5410; border-color: #c9a24a; background: #fdf7e8; }\n` : "");
+    /** The card above the toolbar, drawn again for a Note being written (the same markup note-window.js draws at edit start). */
+    function paintQuestionCard(v, note) {
+      const box = v?.questionCardEl;
+      if (!box || !v.ed || v.noteId !== note.noteId) return;
+      const qs = cardQuestionsFor(note);
+      if (qs.length && !document.getElementById("questionCardStyle")) { const st = document.createElement("style"); st.id = "questionCardStyle"; st.textContent = cardCss() + ".question-card[hidden]{display:none}"; document.head.appendChild(st); }
+      box.innerHTML = qs.map((q) => `<button type="button" class="question-card-btn" data-question-id="${escapeHtml(q.id)}" data-question-text="${escapeHtml(q.text)}">${escapeHtml(q.text)}</button>`).join("");
+      box.hidden = !qs.length;
+    }
+    /** ⋯ → 🧭 Approach…: the Approaches that have a question card, in the app's language. One tap keeps it for this Note only. */
+    async function pickNoteApproach(v, note) {
+      const store = noteSettings();
+      if (!store) { showPageStatus(t("Sign in to choose an Approach for this Note.")); return; }
+      let guides, templates;
+      try { [guides, { APPROACH_TEMPLATES: templates }] = await Promise.all([loadQuestionGuides(), import("./js/catalogue-data.js")]); }
+      catch (err) { showPageStatus(t("The Approaches could not be loaded: {why}", { why: err?.message || String(err) })); return; }
+      const bn = getAppLang() === "bn";
+      const choices = Object.keys(guides.QUESTIONS).map((n) => `approach_${String(n).padStart(2, "0")}`)
+        .map((id) => ({ id, name: langText(templates.find((x) => x.id === id)?.name, bn ? "bn" : "en", id) }));
+      document.getElementById("approachPicker")?.remove();
+      const overlay = document.createElement("div");
+      overlay.id = "approachPicker";
+      overlay.className = "folder-picker-overlay";
+      overlay.innerHTML = `<div class="folder-picker" role="dialog" aria-modal="true" aria-labelledby="approachPickerTitle" tabindex="-1">
+        <h2 id="approachPickerTitle" class="folder-picker-title">🧭 ${escapeHtml(t("Approach for this Note"))}</h2>
+        <p class="folder-picker-msg">${escapeHtml(t("Its questions show while you write this Note. Only this Note changes."))}</p>
+        <ul class="folder-picker-list">${choices.map((c) => `<li><button type="button" class="folder-picker-row" data-approach-pick="${escapeHtml(c.id)}"><span class="folder-row-name">${escapeHtml(c.name)}</span></button></li>`).join("")}</ul>
+        <div class="folder-picker-actions"><button type="button" class="secondary" data-approach-cancel>${escapeHtml(t("Cancel"))}</button></div>
+      </div>`;
+      addPickerHead(overlay);
+      document.body.appendChild(overlay);
+      const releaseFocus = trapModal(overlay);
+      const onKey = (e) => { if (e.key === "Escape") finish(); };
+      document.addEventListener("keydown", onKey);
+      function finish() { document.removeEventListener("keydown", onKey); overlay.remove(); releaseFocus(); }
+      overlay.addEventListener("click", async (e) => {
+        const pick = e.target.closest("[data-approach-pick]");
+        if (!pick) { if (e.target === overlay || e.target.closest("[data-approach-cancel], .fp-close")) finish(); return; }
+        const id = pick.dataset.approachPick, name = choices.find((c) => c.id === id)?.name ?? id;
+        finish();
+        try {
+          await store.setNoteApproach(note.noteId, id);
+          showPageStatus(t("Approach for this Note: {name}. Its questions show while you write it.", { name }));
+        } catch (err) {
+          showPageStatus(t("The Approach could not be saved to your account: {why}", { why: err?.message || String(err) })); // I15
+        }
+        paintQuestionCard(v, note);
+      });
+    }
     let currentView = unitMode ? "unit" : viewFromHash()
       ?? (VALID_VIEWS.includes(localStorage.getItem(VIEW_KEY)) ? localStorage.getItem(VIEW_KEY) : "folders");
 
@@ -1742,6 +1810,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       return filed.length === 1 ? filed[0] : null;
     }
     let noteSettingsStore = null;
+    const noteSettings = () => (auth.currentUser ? (noteSettingsStore ??= createFirestoreSettingsStore({ db, uid: auth.currentUser.uid })) : null);
     const noteViews = createNoteViews({
       paneEl: notePaneEl,
       winKey: "mmsa-journey-note-window",
@@ -1764,16 +1833,14 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       newNote: (v, tpl) => newNoteHere(v, tpl),
       // PCF MSA J05: the Note made in this window from Quran Study gets its Approach's questions (in the app's language), unless
       // that person's question card toggle is Off. Any other Note (or no Approach, or an Approach with no questions): none.
+      // J05 j05n6 (the Owner, 11 Dec 2026, answer A): an older Note with no Approach gets the one the person picked for it
+      // (⋯ → Approach…), kept in their note settings (userPrefs/{uid}.mmsaNotes.noteApproaches); from then on its card shows.
       questionCardFor: (note) => {
-        if (!questionGuides || !newApproachId || !note || note.noteId !== newNoteId) return [];
-        if (questionGuides.getQuestionCardMode(selectedPersonId || null) === "off") return [];
-        const bn = getAppLang() === "bn";
-        return questionGuides.questionsFor(newApproachId).map((q) => ({ id: q.id, text: bn ? q.bn : q.en }));
+        return cardQuestionsFor(note);
       },
-      // The table's look is gold on Quran Study's dark surface; this window is white, so its own palette follows (1.8:1 -> 6:1).
-      get questionCardCss() { return questionGuides ? `${questionGuides.QUESTION_CARD_CSS}\n#notePane .question-card-btn { color: #7a5410; border-color: #c9a24a; background: #fdf7e8; }\n` : ""; },
+      get questionCardCss() { return cardCss(); },
       // Part C3: the person's own note settings (userPrefs/{uid}.mmsaNotes). Built on first use; read only when a Note first shows (I9).
-      settings: () => (auth.currentUser ? (noteSettingsStore ??= createFirestoreSettingsStore({ db, uid: auth.currentUser.uid })) : null),
+      settings: () => noteSettings(),
       // Item 35: pictures in Notes. Firebase Storage is loaded only when a picture is first used or shown (I9).
       images: { uid: () => auth.currentUser?.uid, upload: (uid, file, o) => import("./js/note-image.js").then((m) => m.uploadNoteImage(uid, file, o)), url: (p) => import("./js/note-image.js").then((m) => m.noteImageUrl(p, auth.currentUser?.uid)) },
       copyNote: (note) => copyWholeNote(note),
@@ -1791,10 +1858,15 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         const fromId = paneFromFolderId(v, note);
         return `<button type="button" class="secondary tiny" data-pane-group="organise" data-pane-copy>${escapeHtml(t("Folders…"))}</button>
           <button type="button" class="secondary tiny" data-pane-group="organise" data-pane-move ${fromId ? "" : "disabled"}>${escapeHtml(t("Move to…"))}</button>
+          ${noteApproachOf(note) ? "" : `<button type="button" class="secondary tiny" data-pane-group="organise" data-pane-approach>🧭 ${escapeHtml(t("Approach…"))}</button>`}
           <button type="button" class="danger tiny" data-pane-group="danger" data-pane-delete>🗑 ${escapeHtml(t("Delete"))}</button>`;
       },
       menuEnd: () => (isEmbedded ? `<button type="button" class="secondary tiny" data-pane-group="read" data-pane-full data-pane-fullpage>${escapeHtml(t("Open full page"))}</button>` : ""),
-      onEditStart: (v, note) => { stagedFilings.delete(note.noteId); },
+      onEditStart: (v, note) => {
+        stagedFilings.delete(note.noteId);
+        // J05 j05n6: a Note with a picked Approach loads the question table now (only now: I9) and shows its card once loaded.
+        if (!questionGuides && noteApproachOf(note)) loadQuestionGuides().then(() => paintQuestionCard(v, note)).catch(() => {});
+      },
       onEditDone: (v, note) => applyStagedFilings(note),
       onMenu: (v, note, on) => {
         if (on("[data-pane-copy]")) { copyNoteTo(note, null, { editing: !!v.ed, anchor: v.el }); return true; }
@@ -1804,6 +1876,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           return true;
         }
         if (on("[data-pane-delete]")) { deleteNoteFromPane(v, note); return true; }
+        if (on("[data-pane-approach]")) { pickNoteApproach(v, note); return true; }
         if (on("[data-pane-fullpage]")) { window.open(`journey-map.html?note=${encodeURIComponent(note.noteId)}&back=1#${currentView}`, "_top"); return true; }
         return false;
       },
