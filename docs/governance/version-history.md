@@ -1230,3 +1230,4 @@ total). Allocated by the MMSA Architect.
 16.13: QuranRevival fixes: Aʿūdhu card, Bangla bookmark captions, offline list (#1936, #1938). Allocated by the MMSA Architect.
 16.14: Approach 5 is Grammar in the built-in list. Allocated by the MMSA Architect.
 16.15: draft English chapter names for 8 Hadith books (J106 n106k stage 1). Allocated by the MMSA Architect.
+16.16: Al-Fatihah's A'udhu plays offline. Allocated by the MMSA Architect.

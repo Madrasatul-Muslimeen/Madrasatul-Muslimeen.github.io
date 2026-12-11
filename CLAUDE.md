@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.15 on `main`** (12 Dec 2026 Sydney, shown as "v16.15 - 12.Dec.2026"). The Hadith Books chapter lists of 8 books (Muwatta, Musnad Ahmad, Sahih Muslim, Tirmidhi, Nasai Sughra, Nawawi's Adhkar, the Forty and Riyad al-Salihin) now show a DRAFT English name under each top-level Arabic title, marked "draft, to be checked" (PCF MSA J106 n106k part 1, stage 1: 320 names, translated from the Arabic). A name the Owner types in Hadith Books > Actions > Edit names always wins and hides the draft. The drafts are one small file per book in `tools/hadith-data-pull/output/chapter-en-draft/`, read when the book is opened (I9). The bab-level lists of the 6 large books are a later stage.
+**Current milestone: v16.16 on `main`** (12 Dec 2026 Sydney, shown as "v16.16 - 12.Dec.2026"). Al-Fatihah's A'udhu now plays with no internet: "Save for offline" already kept `audhu.mp3` on the device, but the player always asked the network for it, so a phone in airplane mode said "Recitation needs the internet" before the surah (the Owner's report, 11 Dec). `app/js/audio-player.js` (shared with Dua): `prepareLocalSource()` also finds the kept A'udhu clip in whichever cache holds it, and `playClipAndWait()` calls it before playing. Online and not kept, it streams as before. Suite `tools/i18n-verify/audhu-offline-browser.mjs` (5 checks, `--mutate=nokept`). QR Lead PR #1942.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

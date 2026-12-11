@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.15",
+    "version": "16.16",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8213,8 +8213,20 @@
     {
       "version": "16.15",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Draft English names for 320 top-level Hadith chapter titles, marked draft, shown only where no madrasah English name exists.",
+      "integration": {
+        "authorizedOn": "2026-12-11",
+        "integratedOn": "2026-12-11",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.16",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "A'udhu plays from the saved copy with no internet (#1942)",
       "integration": {
         "authorizedOn": "2026-12-11",
         "integratedOn": "2026-12-11",
@@ -8223,8 +8235,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.16",
+  "nextUnallocated": "16.17",
   "nextUnallocatedNote": [
+    "v16.16 was allocated to Al-Fatihah's A'udhu plays offline, 2026-12-11.",
     "v16.15 was allocated to draft English chapter names for 8 Hadith books (J106 n106k stage 1), 2026-12-11.",
     "v16.14 was allocated to Approach 5 is Grammar in the built-in list, 2026-12-11.",
     "v16.13 was allocated to QuranRevival fixes: Aʿūdhu card, Bangla bookmark captions, offline list (#1936, #1938), 2026-12-05.",

@@ -24655,3 +24655,13 @@ The Owner answered J106 n106k part 1 "A, Draft them" (11 Dec). Stage 1 drafts En
 - `app/js/hadith-browser.js`: after the chapter list is drawn, a row with no English name gets the draft name and a dashed "draft, to be checked" mark (Bangla: "খসড়া, যাচাই করা হবে"). A madrasah English name (hadithNames) wins. Bukhari keeps its MyIndex English.
 - Checks: new `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`, 32 checks at 390 and 1280 in English and Bangla, 5 of 5 mutations caught (no mark, draft over the own name, no draft, eager read, Bukhari). hadith-myindex, hadith-names and hadith-books-bar suites unchanged and green.
 - Not done: the bab-level lists of Darimi, Adab al-Mufrad, Ibn Majah, Abu Dawud, Nasai Amal and Ibn Sunni (about 6,100 titles), staged on the Owner's answer. The drafts are not in the offline file list (English is a help; the Arabic row stands offline).
+
+## v16.16 — 12 Dec 2026 (Sydney) — Al-Fatihah's A'udhu plays offline (#1944)
+
+The Owner, 11 Dec 2026 (a phone in airplane mode, Al-Fatihah): "Recitation needs the internet" came up after A'udhu, before the surah played. "Save for offline" keeps `audhu.mp3` on the device (offline-files.json lists it), but nothing played it from there.
+
+- `app/js/audio-player.js` (SHARED: Dua imports it): `prepareLocalSource()` also looks up `AUDHU_AUDIO_URL`'s kept copy in any cache; `playClipAndWait()` calls it before `playUrl()`. With no kept copy it streams as before. `sw.js` untouched.
+- New suite `tools/i18n-verify/audhu-offline-browser.mjs`: 5 passed, 0 failed; `--mutate=nokept` fails A by name, and so does the Architect's own mutation (the A'udhu lookup taken out of `prepareLocalSource()`).
+- Also passing: recitation-offline 61/0, waqiah-offline 9/0, waqiah-reciter-browser 20/0, recitation-mp3-download 14/0, dua-quran-play 7/0, apps-build-check 59/0, QR build OK. opening-audio check M fails identically on clean main.
+- `app/offline-files.json` regenerated (audio-player.js size only).
+- Built by the QR Lead (PR #1942), reviewed and released by the MSA Architect.
