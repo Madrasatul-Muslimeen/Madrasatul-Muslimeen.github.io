@@ -93,7 +93,7 @@ export const SUBJECT_TEMPLATES = [
 
   // 3. Arabic Language [Arabic]
   { id: "arabic_language", name: en("Arabic Language"), parentId: null, order: 3, moduleIds: ["arabic"] },
-  { id: "arabic_advanced_grammar", name: en("Language Learning (Advanced)"), gloss: en("Detailed Arabic language study. Basic Grammar is NOT here -- it lives in QuranRevival as Approach #6."), parentId: "arabic_language", order: 1, moduleIds: ["arabic"] },
+  { id: "arabic_advanced_grammar", name: en("Language Learning (Advanced)"), gloss: en("Detailed Arabic language study. Basic Grammar is NOT here -- it lives in QuranRevival as Approach #5."), parentId: "arabic_language", order: 1, moduleIds: ["arabic"] },
   { id: "arabic_speaking", name: en("Arabic Speaking"), parentId: "arabic_language", order: 2, moduleIds: ["arabic"] },
   { id: "arabic_daily_uses", name: en("Arabic Daily Uses"), gloss: en("Names of things, numbers, etc."), parentId: "arabic_language", order: 3, moduleIds: ["arabic"] },
 
@@ -268,10 +268,10 @@ export const APPROACH_TEMPLATES = [
   { id: "approach_04", order: 4, section: 1, name: nameLang("Reading — Word-by-Word Meaning", "শব্দে শব্দে অর্থসহ পাঠ"),
     guide: { what: en("Learning the meaning of each individual Arabic word in a passage."), how: en("Use the word-by-word panel to see each word's meaning underneath it while reading."), measure: en("How many of the words in the assigned portion you can translate without the panel.") },
     panels: ["text", "wordByWord"] },
-  { id: "approach_05", order: 5, section: 1, name: nameLang("Arabic Writing", "আরবি লিখন অনুশীলন"),
+  { id: "approach_05", order: 6, section: 1, name: nameLang("Arabic Writing", "আরবি লিখন অনুশীলন"),
     guide: { what: en("Practising writing the Arabic letters and words of the text by hand."), how: en("Copy the assigned text by hand, letter by letter, checking each word against the original."), measure: en("Whether the written copy matches the original accurately.") },
     panels: ["writing"] },
-  { id: "approach_06", order: 6, section: 1, name: nameLang("Language Learning (Basic Grammar)", "ভাষা শিক্ষা (মৌলিক ব্যাকরণ)"),
+  { id: "approach_06", order: 5, section: 1, name: nameLang("Language Learning (Basic Grammar)", "ভাষা শিক্ষা (মৌলিক ব্যাকরণ)"),
     guide: { what: en("Learning the basic Arabic grammar needed to read and understand Quranic text."), how: en("Study one grammar point at a time and find examples of it in the text being studied."), measure: en("Whether you can identify the grammar point being studied in a new, unseen ayah.") },
     panels: ["text", "notes"] },
 
