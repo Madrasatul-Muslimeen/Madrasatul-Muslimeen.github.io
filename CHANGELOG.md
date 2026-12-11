@@ -24675,3 +24675,20 @@ PCF MSA J05 j05n6. The Owner ticked A (11 Dec 2026): on an older Note (no Approa
 - `app/js/i18n/bn.js`: 7 Bangla strings.
 - Suites: new `note-approach-pick-browser.mjs` 52/0 at 390 and 1280, en and bn; mutations nomap (12 FAIL), nowrite (8 FAIL), eager (4 FAIL) each exit 1. `note-user-settings.mjs` 47/0 (closed-shape check updated in place for the new part, 4 new checks). Also green: note-question-card 10/0, note-question-card-wiring 106/0, question-card-toggle 6/0, note-menu-groups 92/0, journey-map-screen 47/0, apps-build-check 59/0, QR build OK.
 - `note-window.js` is NOT changed (QR's pinned copy is unaffected).
+
+## v16.18 — 12 Dec 2026 (Sydney) — Draft English chapter names: Nasa'i and Ibn al-Sunni, 'Amal al-Yawm wa'l-Layla (#1946)
+
+PCF MSA J106 n106l, stage 1. The Owner chose "In stages" (11 Dec 2026) for the six bab-level Hadith books.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0303Nasai.CamalYawmWaLayla.JK000735-ara1.json` (271 names) and `0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1.json` (439 names): every chapter (bab) title translated from the Arabic, status "draft".
+- `app/js/hadith-chapter-en-draft.js`: both books added to `DRAFT_EN_BOOKS`. Each draft shows with "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins. The file is read only when that book is opened (I9).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 38/0. New: every titled chapter of a bab-level book has its draft name; Nasa'i's book opened at 390px shows its drafts with no sideways overflow. Mutations 5/5, plus a hand mutation (one Ibn al-Sunni name removed) caught by name.
+- Next stages: Darimi (1373), Adab al-Mufrad (626), Ibn Majah (1536), Abu Dawud (1880).
+
+## v16.19 — 12 Dec 2026 (Sydney) — 🏠 Home in the ONE Ayah view on phones (#1948)
+
+QR Lead round A4, PR #1947. The Owner's phone screenshot (11 Dec 2026) circled the empty gap after "☰ Surah" in the ONE Ayah view.
+
+- `app/quranrevival.html`: on phones 360-599px the ONE Ayah view's bar shows 🏠 right after ☰, every tile 40x40. A 4px gap and a slimmer ☰ make the room; `fitReadListWord()` now also keeps ■ on the first line, and moves 🏠 aside (`.fit-off`) where it would still cost the bar a row (the bare full-screen bar). Under 360px 🏠 is left to the Mushaf and Read on. No view shows two 🏠.
+- `tools/i18n-verify/one-ayah-home-browser.mjs`: 53/0; mutations nohome, nogap, nofit, noslim, twohome each fail by name. Two Architect hand mutations (the 360px floor lowered to 300px; `order: -1` removed) changed nothing on screen, because the fit logic and the page order already do that work: belt-and-braces rules, recorded rather than removed.
+- `app/offline-files.json` regenerated after merging v16.18. No shared files changed.

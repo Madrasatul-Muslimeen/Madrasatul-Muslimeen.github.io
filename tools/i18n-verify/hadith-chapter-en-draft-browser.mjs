@@ -1,6 +1,8 @@
 // PCF MSA J106 n106k part 1 (the Owner's "A, Draft them", 11 Dec 2026): DRAFT English chapter names for the Hadith books other
 // than Sahih al-Bukhari, translated from the Arabic titles, each marked "draft, to be checked", shown only where the madrasah
 // typed no English name (Hadith Books > Actions > Edit names wins). Stage 1: the top-level titles of 8 books.
+// J106 n106l (the Owner: "In stages", 11 Dec 2026), bab-level stage 1: every titled chapter of Nasa'i's and Ibn al-Sunni's
+// 'Amal al-Yawm wa'l-Layla (271 + 439 names).
 // Run from the repository root; serve.js on :8080. --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -39,7 +41,7 @@ const SPLIT = "tools/hadith-data-pull/output/openiti-release/split/";
 const src = fs.readFileSync("app/js/hadith-chapter-en-draft.js", "utf8");
 const listed = [...src.matchAll(/^\s+"([^"]+-ara1)",$/gm)].map((m) => m[1]).sort();
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
-check(`the 8 books listed in the module are exactly the 8 draft files (positive control: ${listed.length} parsed)`, listed.length === 8 && listed.join() === files.join(), `${listed} | ${files}`);
+check(`the 10 books listed in the module are exactly the 10 draft files (positive control: ${listed.length} parsed)`, listed.length === 10 && listed.join() === files.join(), `${listed} | ${files}`);
 check("Sahih al-Bukhari has no draft file (it has the Owner's MyIndex English)", !files.some((f) => f.startsWith("0256Bukhari.Sahih")));
 let total = 0;
 for (const uri of files) {
@@ -49,7 +51,15 @@ for (const uri of files) {
   total += names.length;
   check(`${uri}: status "draft", every name is a real chapter id with non-empty English, no Arabic letters`, d.status === "draft" && d.versionUri === uri && names.length > 0 && names.every(([id, en]) => ids.has(id) && typeof en === "string" && en.trim() && !/[؀-ۿ]/.test(en)), String(names.length));
 }
-check(`stage 1 holds about 320 draft names (${total})`, total >= 300 && total <= 340, String(total));
+check(`the draft files hold about 1030 names: 320 top-level + 710 bab-level (${total})`, total >= 1010 && total <= 1050, String(total));
+// Bab-level books: EVERY chapter with an Arabic title has its draft name (a half-done book would look finished).
+const BAB = ["0303Nasai.CamalYawmWaLayla.JK000735-ara1", "0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1"];
+for (const uri of BAB) {
+  const titled = JSON.parse(fs.readFileSync(`${SPLIT}${uri}/index.json`, "utf8")).chapters.filter((c) => c.title.trim()).map((c) => c.id);
+  const have = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8")).chapters ?? {};
+  const missing = titled.filter((id) => !have[id]);
+  check(`${uri}: every one of its ${titled.length} titled chapters has a draft name`, titled.length > 200 && missing.length === 0, missing.slice(0, 5).join());
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const MUS = "0261Muslim.Sahih.Shamela0001727-ara1", BUK = "0256Bukhari.Sahih.JK000110-ara1";
@@ -97,6 +107,17 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
   const r3 = await P.$eval('[data-openiti-chapter="ch-3"]', (r) => !!r.querySelector("[data-openiti-chapter-en-draft]"));
   check("[seeded] a chapter with the madrasah's own English shows only that name, no draft beside it", r2.en.length === 1 && r2.en[0] === "Own Faith Name" && !r2.draft, JSON.stringify(r2));
   check("[seeded] ...while the next chapter still shows its draft", r3);
+  await ctx.close();
+}
+// A bab-level book: Nasa'i's 'Amal al-Yawm wa'l-Layla shows its draft names too, on a phone.
+{
+  const NA = BAB[0], ND = JSON.parse(fs.readFileSync(`${DIR}${NA}.json`, "utf8")).chapters;
+  const { ctx, P, fetched } = await openBook("en", 390, NA);
+  const rows = await P.$$eval("[data-openiti-chapter]", (rs) => rs.map((r) => { const e = r.querySelector("[data-openiti-chapter-en-draft]"); return [r.dataset.openitiChapter, e ? e.firstChild.textContent.trim() : null]; }));
+  const shown = rows.filter(([id]) => ND[id]);
+  check(`[Nasa'i Amal 390] its one draft file is read and its ${shown.length} titled rows show their draft names`, fetched.join() === `${NA}.json` && shown.length >= 50 && shown.every(([id, en]) => en === ND[id]), `${fetched.join()} ${JSON.stringify(rows.slice(0, 2))}`);
+  const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check("[Nasa'i Amal 390] no sideways overflow", ov <= 0, String(ov));
   await ctx.close();
 }
 // Bukhari keeps its MyIndex English and reads no draft file.

@@ -2772,6 +2772,18 @@
     #readBar:has(#readBackSlot .ayah-card-back-pill) #readBarHomeBtn:not([hidden]) { display: none; }
   }
   .read-home-btn { display: none; min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
+  /* The Owner, 11 Dec 2026 (a phone screenshot, the empty gap after "☰ Surah" circled): 🏠 Home in the ONE Ayah view too, right after ☰ (phones,
+     360-599px). The Read on flow keeps its own 🏠 (#readBarHomeBtn) and the Mushaf this same one, so no view shows two. Every tile stays 40x40 (audit
+     J29 fix 3); a 4px gap and a slimmer ☰ make the room, and where the line is still short ☰ gives up its word (fitReadListWord()). Under 360px
+     ☰ 🏠 chip ⏮ ⏭ ▶ ■ cannot share one line at 40px, so 🏠 is left to the Mushaf, Read on and the cards there. Where 🏠 would
+     still cost a row (the bare full-screen bar), it steps aside (.fit-off, set by fitReadListWord()). */
+  @media (min-width: 360px) and (max-width: 599.98px) {
+    #readBar #readHomeBtn.read-home-oneayah { display: inline-flex; align-items: center; justify-content: center; order: -1; margin-right: auto; }
+    #readBar #readHomeBtn.read-home-oneayah.fit-off { display: none; }
+    #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) { column-gap: 4px; }
+    body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn { margin-right: 0; padding-inline: 0.45rem; }
+    body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn.word-off { padding: 0; }
+  }
   #readBar:has(#mushafPageRef:not([hidden])) .read-home-btn { display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 599.98px) {
     #readBar:has(#mushafPageRef:not([hidden])) #mushafPageRef { display: none; }
@@ -22862,6 +22874,8 @@
       readMeaningBtn.dataset.readNext = view === "mushaf" ? (printedNow() ? "plain" : "printed") : "mushaf";
       paintReadOnSwitch();
       { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
+      { const h = document.getElementById("readHomeBtn"); // the Owner, 11 Dec 2026: 🏠 in the ONE Ayah view (phones); ☰'s word is fitted again when it comes or goes
+        if (h && h.classList.contains("read-home-oneayah") !== (view === "plain")) { h.classList.toggle("read-home-oneayah", view === "plain"); requestAnimationFrame(() => fitReadListWord()); } }
       readMeaningBtn.setAttribute("aria-label", tip);
       readMeaningBtn.title = tip;
       const mushafBtn = document.getElementById("readMushafBtn");
@@ -28513,11 +28527,25 @@
       const bar = document.getElementById("readBar"), list = document.getElementById("readListBtn");
       if (!bar || !list || !bar.offsetParent || list.hidden) return;
       const rows = () => new Set([...bar.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => Math.round(c.getBoundingClientRect().top))).size;
-      list.classList.remove("word-off");
-      const before = rows();
-      if (before < 2) return;
-      list.classList.add("word-off");
-      if (rows() >= before) list.classList.remove("word-off");
+      // the Owner, 11 Dec 2026: ■ falling onto the second line adds no row (that line has room), so it is checked by itself: ☰'s word gives way to keep ■ up
+      const stop = document.getElementById("readStopBtn");
+      const split = () => { const r = stop?.getBoundingClientRect(); return !!r && r.width > 0 && Math.abs(r.top - list.getBoundingClientRect().top) > 4; };
+      const fitWord = () => {
+        list.classList.remove("word-off");
+        const before = rows(), wasSplit = split();
+        if (before < 2 && !wasSplit) return;
+        list.classList.add("word-off");
+        if (rows() >= before && !(wasSplit && !split())) list.classList.remove("word-off");
+      };
+      // the ONE Ayah view's 🏠 (A4) gives way when it would cost the bar a row even with ☰'s word gone (the bare full-screen bar: ☰, Read on, 🔍, 📜 fill the line)
+      const home = document.getElementById("readHomeBtn"), oneAyahHome = !!home?.classList.contains("read-home-oneayah");
+      home?.classList.remove("fit-off");
+      fitWord();
+      if (!oneAyahHome || (rows() < 2 && !split())) return;
+      const withRows = rows(), withSplit = split();
+      home.classList.add("fit-off");
+      fitWord();
+      if (!(rows() < withRows || (withSplit && !split()))) { home.classList.remove("fit-off"); fitWord(); }
     }
     window.addEventListener("resize", () => requestAnimationFrame(fitReadListWord));
     new MutationObserver(() => requestAnimationFrame(fitReadListWord)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
