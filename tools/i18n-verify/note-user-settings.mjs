@@ -2,7 +2,7 @@
 // Plain Node, no browser. Run from the repository root:  node tools/i18n-verify/note-user-settings.mjs
 // MUTATE=palette-open | merge-off | startup-read  is refused by the browser suite; here MUTATE=limit-off proves a cap check can fail.
 import {
-  cleanText, cleanColour, cleanTabs, cleanTemplates, cleanPhrases, cleanHeadingStyles, cleanFolds, cleanFoldList, cleanSettings,
+  cleanText, cleanColour, cleanTabs, cleanTemplates, cleanPhrases, cleanHeadingStyles, cleanFolds, cleanFoldList, cleanSettings, cleanNoteApproaches,
   createSettingsStore, headingStyleCss, isSafeNoteId, LIMITS, PALETTE, SETTINGS_FIELD,
 } from "../../app/js/note-user-settings.js";
 import fs from "node:fs";
@@ -62,7 +62,10 @@ check("folds hold at most 300 Notes, dropping the oldest", Object.keys(cf).lengt
 
 console.log("cleanSettings");
 const all = cleanSettings(null, sanitize);
-check("an empty or hostile value becomes the closed empty shape", JSON.stringify(Object.keys(all).sort()) === JSON.stringify(["folds", "headingStyles", "phrases", "tabs", "templates"]) && all.tabs.length === 0);
+check("an empty or hostile value becomes the closed empty shape", JSON.stringify(Object.keys(all).sort()) === JSON.stringify(["folds", "headingStyles", "noteApproaches", "phrases", "tabs", "templates"]) && all.tabs.length === 0 && JSON.stringify(all.noteApproaches) === "{}");
+// J05 j05n6 (v16.17): the shape gained noteApproaches (noteId -> approach_NN), so the closed shape above names it; updated in place, not deleted.
+const na = cleanNoteApproaches({ n1: "approach_14", "bad/id": "approach_14", n2: "approach_x", n3: 14, n4: "approach_123", n5: "approach_27" });
+check("J05 j05n6: noteApproaches keeps only a safe Note id with an approach_NN value", JSON.stringify(na) === JSON.stringify({ n1: "approach_14", n5: "approach_27" }), JSON.stringify(na));
 check("the stored field is mmsaNotes", SETTINGS_FIELD === "mmsaNotes");
 
 console.log("the store");
@@ -85,6 +88,12 @@ console.log("the store");
   check("clearing a fold writes a delete marker for that Note only", JSON.stringify(writes[1]) === JSON.stringify({ folds: { n1: { del: true } } }));
   await s.setFold("n3", [4]);
   check("a new fold writes that Note's list only", JSON.stringify(writes[2]) === JSON.stringify({ folds: { n3: [4] } }));
+  writes.length = 0;
+  await s.setNoteApproach("n7", "approach_20");
+  check("J05 j05n6: picking an Approach writes only that Note's entry, under noteApproaches", writes.length === 1 && JSON.stringify(writes[0]) === JSON.stringify({ noteApproaches: { n7: "approach_20" } }), JSON.stringify(writes));
+  check("J05 j05n6: approachFor reads it back; a Note never picked gives null", s.approachFor("n7") === "approach_20" && s.approachFor("n8") === null);
+  let bad = false; try { await s.setNoteApproach("n7", "Tadabbur"); } catch { bad = true; }
+  check("J05 j05n6: a value that is no Approach id is refused and nothing is written", bad && writes.length === 1);
   let threw = false; try { await s.set("themeColors", { a: 1 }); } catch { threw = true; }
   check("only the five known parts can be written (themeColors is refused)", threw);
   // a second device

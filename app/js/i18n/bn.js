@@ -3951,6 +3951,14 @@ export const BN = {
   '"{title}" added to {folder}. It also stays in its other folders.': '"{title}" {folder}-এ যোগ হয়েছে। এটি অন্য ফোল্ডারগুলোতেও থাকছে।',
   // S10 -- the folder picker (tick boxes)
   "Folders…": "ফোল্ডার…",
+  // PCF MSA J05 j05n6 (v16.17): the Approach choice for an older Note (⋯ → 🧭 Approach…)
+  "Approach…": "পদ্ধতি…",
+  "Approach for this Note": "এই নোটের পদ্ধতি",
+  "Its questions show while you write this Note. Only this Note changes.": "এই নোট লেখার সময় এর প্রশ্নগুলো দেখা যাবে। শুধু এই নোটটি বদলাবে।",
+  "Approach for this Note: {name}. Its questions show while you write it.": "এই নোটের পদ্ধতি: {name}। লেখার সময় এর প্রশ্নগুলো দেখা যাবে।",
+  "The Approach could not be saved to your account: {why}": "পদ্ধতিটি আপনার অ্যাকাউন্টে রাখা গেল না: {why}",
+  "The Approaches could not be loaded: {why}": "পদ্ধতিগুলো খোলা গেল না: {why}",
+  "Sign in to choose an Approach for this Note.": "এই নোটের পদ্ধতি বেছে নিতে সাইন ইন করুন।",
   '"{title}" filed in {folder}.': '"{title}" {folder}-এ রাখা হয়েছে।',
   'Folders for "{title}"': '"{title}"-এর ফোল্ডার',
   'Notes filed in "{name}"': '"{name}" ফোল্ডারে রাখা নোট',
