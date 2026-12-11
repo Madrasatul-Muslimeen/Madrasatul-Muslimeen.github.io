@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.13 on `main`** (6 Dec 2026 Sydney, shown as "v16.13 - 06.Dec.2026"). Three QuranRevival faults found by its own checks are fixed. Tapping Aʿūdhu billāh in Al-Fātiḥah now opens only its own card (it used to open the Bismillah card on top). The Bookmarks menu now writes each saved bookmark's caption in Bangla when the app is in Bangla: the Bangla surah name, Bengali digits, the Bangla month and "পৃষ্ঠা" / "রুকু" words (it was always English). And QuranRevival now keeps the Bangla text-repair script for offline use with the rest of its Asma files. The Bangla month names come from the browser's own calendar, so the Owner should glance at them.
+**Current milestone: v16.14 on `main`** (11 Dec 2026 Sydney, shown as "v16.14 - 11.Dec.2026"). Grammar is now Approach 5 in the app's built-in Approach list, and Arabic Writing is Approach 6 (the Owner's choice, PCF J145). The permanent ids do not change: approach_05 is still Arabic Writing and approach_06 is still Grammar. Only new madrasahs and unedited copies take the new order; the Owner's live app keeps its own stored order until the Owner moves Grammar up with the app's existing Approach move. The Advanced Arabic note now says "Approach #5", in English and Bangla, and the old Bangla line stays so a stored copy still translates.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

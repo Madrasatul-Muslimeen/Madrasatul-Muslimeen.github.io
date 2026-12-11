@@ -1228,3 +1228,4 @@ total). Allocated by the MMSA Architect.
 16.11: Stumble to Unlock registered, lessons and lists live, account-save proposal, gate-proof tests (#1932, #1933, #1934). Allocated by the MMSA Architect.
 16.12: Stumble to Unlock gate open: the links into its lessons show on the Ayah Card, Word Card, Grammar walk and Hadith card. Allocated by the MMSA Architect.
 16.13: QuranRevival fixes: Aʿūdhu card, Bangla bookmark captions, offline list (#1936, #1938). Allocated by the MMSA Architect.
+16.14: Approach 5 is Grammar in the built-in list. Allocated by the MMSA Architect.
