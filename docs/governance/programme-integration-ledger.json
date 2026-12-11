@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.13",
+    "version": "16.14",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8189,7 +8189,7 @@
     {
       "version": "16.13",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Aʿūdhu tap opens only its own card; Bookmarks captions in Bangla; QR offline list has bn-text-repair.js (#1936, #1938).",
       "integration": {
         "authorizedOn": "2026-12-05",
@@ -8197,10 +8197,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "16.14",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Grammar becomes Approach 5 in the built-in Approach list (PCF J145); ids unchanged.",
+      "integration": {
+        "authorizedOn": "2026-12-11",
+        "integratedOn": "2026-12-11",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "16.14",
+  "nextUnallocated": "16.15",
   "nextUnallocatedNote": [
+    "v16.14 was allocated to Approach 5 is Grammar in the built-in list, 2026-12-11.",
     "v16.13 was allocated to QuranRevival fixes: Aʿūdhu card, Bangla bookmark captions, offline list (#1936, #1938), 2026-12-05.",
     "v16.12 was allocated to Stumble to Unlock gate open: the links into its lessons show on the Ayah Card, Word Card, Grammar walk and Hadith card, 2026-12-05.",
     "v16.11 was allocated to Stumble to Unlock registered, lessons and lists live, account-save proposal, gate-proof tests (#1932, #1933, #1934), 2026-12-05.",

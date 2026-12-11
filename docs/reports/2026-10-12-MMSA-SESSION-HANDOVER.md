@@ -3429,3 +3429,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.11** (2026-12-05): Stumble to Unlock registered, lessons and lists live, account-save proposal, gate-proof tests (#1932, #1933, #1934).
 - **v16.12** (2026-12-05): Stumble to Unlock gate open: the links into its lessons show on the Ayah Card, Word Card, Grammar walk and Hadith card.
 - **v16.13** (2026-12-05): QuranRevival fixes: Aʿūdhu card, Bangla bookmark captions, offline list (#1936, #1938).
+- **v16.14** (2026-12-11): Approach 5 is Grammar in the built-in list.
