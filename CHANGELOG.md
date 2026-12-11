@@ -24665,3 +24665,13 @@ The Owner, 11 Dec 2026 (a phone in airplane mode, Al-Fatihah): "Recitation needs
 - Also passing: recitation-offline 61/0, waqiah-offline 9/0, waqiah-reciter-browser 20/0, recitation-mp3-download 14/0, dua-quran-play 7/0, apps-build-check 59/0, QR build OK. opening-audio check M fails identically on clean main.
 - `app/offline-files.json` regenerated (audio-player.js size only).
 - Built by the QR Lead (PR #1942), reviewed and released by the MSA Architect.
+
+## v16.17 — 12 Dec 2026 (Sydney) — An Approach choice for older Notes (#1945)
+
+PCF MSA J05 j05n6. The Owner ticked A (11 Dec 2026): on an older Note (no Approach saved), a small "Approach" choice in the Note's own bar, picked once, after which that Approach's question card shows; only that Note changes, only when picked.
+
+- `app/journey-map.html`: the Note's ⋯ menu offers "🧭 Approach…" for a Note with no Approach. The sheet lists the 6 Approaches that have a question card (14, 15, 20, 21, 24, 27) in the app's language. A pick is saved and said; a refused save is said in words (I15). The card draws at once if the Note is being written. `critical-reasoning-guides.js` and `catalogue-data.js` load only when the choice is opened or a picked Note is edited (I9).
+- `app/js/note-user-settings.js`: new part `noteApproaches` (noteId -> approach_NN, max 1000), `setNoteApproach()` writes only that Note's entry (merge), `approachFor()`. No Rules change: `userPrefs/{uid}` is the owner's.
+- `app/js/i18n/bn.js`: 7 Bangla strings.
+- Suites: new `note-approach-pick-browser.mjs` 52/0 at 390 and 1280, en and bn; mutations nomap (12 FAIL), nowrite (8 FAIL), eager (4 FAIL) each exit 1. `note-user-settings.mjs` 47/0 (closed-shape check updated in place for the new part, 4 new checks). Also green: note-question-card 10/0, note-question-card-wiring 106/0, question-card-toggle 6/0, note-menu-groups 92/0, journey-map-screen 47/0, apps-build-check 59/0, QR build OK.
+- `note-window.js` is NOT changed (QR's pinned copy is unaffected).
