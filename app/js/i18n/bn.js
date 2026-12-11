@@ -924,6 +924,8 @@ export const BN = {
   // --- Arabic subjects -----------------------------------------------------
   "Detailed Arabic language study. Basic Grammar is NOT here -- it lives in QuranRevival as Approach #6.":
     "বিস্তারিত আরবি ভাষা অধ্যয়ন। মৌলিক ব্যাকরণ এখানে নেই — সেটি কুরআনরিভাইভালে ৬ নং পদ্ধতি হিসেবে আছে।",
+  "Detailed Arabic language study. Basic Grammar is NOT here -- it lives in QuranRevival as Approach #5.":
+    "বিস্তারিত আরবি ভাষা অধ্যয়ন। মৌলিক ব্যাকরণ এখানে নেই — সেটি কুরআনরিভাইভালে ৫ নং পদ্ধতি হিসেবে আছে।",
   "Arabic Speaking": "আরবি বলা",
   "Arabic Writing": "আরবি লেখা",
   "Arabic Daily Uses": "দৈনন্দিন আরবি ব্যবহার",

@@ -25,7 +25,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 
 // The id binding: the Grammar approach is whatever APPROACH_TEMPLATES calls approach_06, and the link hangs on that walk only (a renumber fails here).
 const cat = fs.readFileSync("app/js/catalogue-data.js", "utf8");
-check("bound to approach_06: APPROACH_TEMPLATES names approach_06 as the grammar Approach", /id: "approach_06", order: 6, section: 1, name: nameLang\("Language Learning \(Basic Grammar\)"/.test(cat));
+check("bound to approach_06: APPROACH_TEMPLATES names approach_06 as the grammar Approach", /id: "approach_06", order: 5, section: 1, name: nameLang\("Language Learning \(Basic Grammar\)"/.test(cat));
 const W = await import(`../../${MODF}?${Date.now()}`);
 const linked = Object.keys(W.WALKS).filter((id) => W.WALKS[id].steps.some((s) => s.opensStumble));
 check("bound to approach_06: the Stumble link hangs on that walk and on no other", linked.length === 1 && linked[0] === "approach_06" && W.WALKS.approach_06.steps[0].opensStumble && !W.WALKS.approach_06.steps.slice(1).some((s) => s.opensStumble), linked.join());
