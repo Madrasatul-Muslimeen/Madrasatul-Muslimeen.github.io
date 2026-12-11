@@ -807,6 +807,7 @@ body.book-page-open { overflow: hidden; }
 .hadith-bookinfo-list { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; margin: 0; }
 .hadith-bookinfo-list dt { color: var(--hadith-muted); } .hadith-bookinfo-list dd { margin: 0; font-weight: 600; }
 .hadith-row-en { display: block; font-size: 0.82rem; color: var(--hadith-muted); }
+.hadith-draft-mark { display: inline-block; margin-inline-start: 0.3em; padding: 0 0.35em; border: 1px dashed currentColor; border-radius: 4px; font-size: 0.72rem; font-style: italic; }
 [data-card-look="night"] .hadith-toolpanel { background: var(--card-bg-inset); border-color: var(--card-heading); color: var(--card-text); }
 [data-card-look="night"] .hadith-toolpanel-head { background: var(--card-bg-inset); border-color: var(--card-line); }
 [data-card-look="night"] .hadith-toolpanel-head .hadith-pane-btn, [data-card-look="night"] .hadith-toolpanel-title, [data-card-look="night"] .hadith-bookinfo-en { color: var(--card-text); }

@@ -1,0 +1,27 @@
+{
+ "schemaVersion": 1,
+ "versionUri": "0676Nawawi.RiyadSalihin.Shamela0012014-ara1",
+ "status": "draft",
+ "note": "DRAFT English chapter names, translated from the Arabic titles by Claude (PCF MSA J106 n106k, 11 Dec 2026). To be checked by the Owner; a name typed in the app (Hadith Books > Actions > Edit names) always wins.",
+ "chapters": {
+  "ch-1": "The Author's Introduction",
+  "ch-2": "Manners",
+  "ch-3": "Manners of Eating",
+  "ch-4": "Clothing",
+  "ch-5": "Manners of Sleeping",
+  "ch-6": "The Greeting of Peace",
+  "ch-7": "Visiting the Sick, Following the Funeral, Praying over the Dead and Burial",
+  "ch-8": "Manners of Travel",
+  "ch-9": "Virtues",
+  "ch-10": "I'tikaf (Retreat in the Mosque)",
+  "ch-11": "Hajj",
+  "ch-12": "Jihad",
+  "ch-13": "Knowledge",
+  "ch-14": "Praising and Thanking Allah",
+  "ch-15": "Blessings upon the Messenger of Allah, peace be upon him",
+  "ch-16": "Remembrances (Adhkar)",
+  "ch-17": "Supplications",
+  "ch-18": "Forbidden Matters",
+  "ch-19": "Miscellany and Pleasant Points"
+ }
+}

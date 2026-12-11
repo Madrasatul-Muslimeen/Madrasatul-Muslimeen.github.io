@@ -1,0 +1,110 @@
+// PCF MSA J106 n106k part 1 (the Owner's "A, Draft them", 11 Dec 2026): DRAFT English chapter names for the Hadith books other
+// than Sahih al-Bukhari, translated from the Arabic titles, each marked "draft, to be checked", shown only where the madrasah
+// typed no English name (Hadith Books > Actions > Edit names wins). Stage 1: the top-level titles of 8 books.
+// Run from the repository root; serve.js on :8080. --mutate=<name> serves one deliberate break; --prove runs them all.
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { chromium, newContext, openPage } from "./harness.mjs";
+
+let pass = 0, fail = 0;
+const check = (name, ok, detail = "") => {
+  if (typeof ok?.then === "function") throw new Error(`check "${name}" was given a promise`);
+  if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); }
+};
+const MUT = {
+  nomark: ["js/hadith-browser.js", 'e.append(" ", mark);', ""],
+  overown: ["js/hadith-browser.js", 'if (!en || !row || row.querySelector("[data-openiti-chapter-en]")) continue;\n        const e = el("span", "hadith-row-en hadith-row-en-draft"', 'if (!en || !row) continue;\n        const e = el("span", "hadith-row-en hadith-row-en-draft"'],
+  nodraft: ["js/hadith-browser.js", "if (versionUri && hasDraftChapterEn(versionUri)) {", "if (false) {"],
+  eager: ["js/hadith-chapter-en-draft.js", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);\nfor (const u of DRAFT_EN_BOOKS) fetch(`${BASE_URL}${encodeURIComponent(u)}.json`);"],
+  bukhari: ["js/hadith-chapter-en-draft.js", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);", "export const hasDraftChapterEn = (versionUri) => true;"],
+};
+const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
+const MUTATE = arg("mutate");
+if (process.argv.includes("--prove")) {
+  let caught = 0;
+  for (const name of Object.keys(MUT)) {
+    const r = spawnSync("node", [process.argv[1], `--mutate=${name}`], { encoding: "utf8", timeout: 900000 });
+    const failed = /FAIL/.test(r.stdout) && r.status === 1 && !/anchor missing/.test(r.stdout + r.stderr);
+    if (failed) caught++;
+    console.log(`  ${failed ? "CAUGHT " : "MISSED "} ${name}: ${(r.stdout.match(/FAIL .*/) || [r.stderr.split("\n")[0]])[0].slice(0, 110)}`);
+  }
+  console.log(`\n==== hadith-chapter-en-draft mutations: ${caught} of ${Object.keys(MUT).length} caught ====`);
+  process.exit(caught === Object.keys(MUT).length ? 0 : 1);
+}
+if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
+
+// ---- the data files, on disk
+const DIR = "tools/hadith-data-pull/output/chapter-en-draft/";
+const SPLIT = "tools/hadith-data-pull/output/openiti-release/split/";
+const src = fs.readFileSync("app/js/hadith-chapter-en-draft.js", "utf8");
+const listed = [...src.matchAll(/^\s+"([^"]+-ara1)",$/gm)].map((m) => m[1]).sort();
+const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
+check(`the 8 books listed in the module are exactly the 8 draft files (positive control: ${listed.length} parsed)`, listed.length === 8 && listed.join() === files.join(), `${listed} | ${files}`);
+check("Sahih al-Bukhari has no draft file (it has the Owner's MyIndex English)", !files.some((f) => f.startsWith("0256Bukhari.Sahih")));
+let total = 0;
+for (const uri of files) {
+  const d = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8"));
+  const ids = new Set(JSON.parse(fs.readFileSync(`${SPLIT}${uri}/index.json`, "utf8")).chapters.map((c) => c.id));
+  const names = Object.entries(d.chapters ?? {});
+  total += names.length;
+  check(`${uri}: status "draft", every name is a real chapter id with non-empty English, no Arabic letters`, d.status === "draft" && d.versionUri === uri && names.length > 0 && names.every(([id, en]) => ids.has(id) && typeof en === "string" && en.trim() && !/[؀-ۿ]/.test(en)), String(names.length));
+}
+check(`stage 1 holds about 320 draft names (${total})`, total >= 300 && total <= 340, String(total));
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const MUS = "0261Muslim.Sahih.Shamela0001727-ara1", BUK = "0256Bukhari.Sahih.JK000110-ara1";
+const MK = MUS.replace(/\./g, "_");
+const DRAFT = JSON.parse(fs.readFileSync(`${DIR}${MUS}.json`, "utf8")).chapters;
+const seed = `DATA.hadithNames = [{ _id: "t1", tenantId: "t1", schemaVersion: 1, createdBy: "test-uid", names: { "${MK}__ch-2": { en: "Own Faith Name", bn: "", status: "active" } } }];`;
+
+async function openBook(lang, width, uri, extraSeedJs = null) {
+  const ctx = await newContext(browser, { appLang: lang, viewport: { width, height: 900 }, extraSeedJs });
+  if (MUTATE) {
+    const [file, a, b] = MUT[MUTATE];
+    await ctx.route(`**/app/${file}*`, async (r) => { const s = fs.readFileSync(`app/${file}`, "utf8"); if (!s.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: s.split(a).join(b) }); });
+  }
+  const fetched = [];
+  ctx.on("request", (r) => { if (r.url().includes("/output/chapter-en-draft/")) fetched.push(decodeURIComponent(r.url().replace(/^.*\/chapter-en-draft\//, ""))); });
+  const { page: P, errors } = await openPage(ctx, "/app/hadith-study.html");
+  await P.waitForSelector(`[data-openiti-book="${uri}"]`, { state: "attached", timeout: 25000 });
+  await P.waitForTimeout(500);
+  const before = fetched.length;
+  await P.$eval(`[data-openiti-book="${uri}"]`, (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
+  await P.waitForSelector("[data-openiti-chapter]", { state: "attached", timeout: 20000 });
+  await P.waitForTimeout(1200);
+  return { ctx, P, errors, fetched, before };
+}
+
+for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
+  const tag = `[${lang} ${width}]`;
+  const { ctx, P, errors, fetched, before } = await openBook(lang, width, MUS);
+  check(`${tag} I9: no draft file is read before a book is opened`, before === 0, String(before));
+  check(`${tag} opening Sahih Muslim reads its one draft file, once`, fetched.join() === `${MUS}.json`, fetched.join());
+  const rows = await P.$$eval("[data-openiti-chapter]", (rs) => rs.map((r) => { const e = r.querySelector("[data-openiti-chapter-en-draft]"); const m = e?.querySelector(".hadith-draft-mark"); return [r.dataset.openitiChapter, e ? e.firstChild.textContent.trim() : null, m ? m.textContent : null, e?.lang ?? null]; }));
+  const want = rows.filter(([id]) => DRAFT[id]);
+  check(`${tag} every chapter row shown (${rows.length}) carries its draft English name, in English`, want.length === rows.length && want.length >= 10 && want.every(([id, en, , l]) => en === DRAFT[id] && l === "en"), JSON.stringify(rows.slice(0, 2)));
+  const mark = lang === "bn" ? "খসড়া, যাচাই করা হবে" : "draft, to be checked";
+  check(`${tag} each draft name is visibly marked "${mark}"`, want.length > 0 && want.every(([, , m]) => m === mark), JSON.stringify(want[0]));
+  const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check(`${tag} no sideways overflow`, ov <= 0, String(ov));
+  check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
+  await ctx.close();
+}
+// The madrasah's own English name wins: no draft beside it.
+{
+  const { ctx, P } = await openBook("en", 1280, MUS, seed);
+  const r2 = await P.$eval('[data-openiti-chapter="ch-2"]', (r) => ({ en: [...r.querySelectorAll("[data-openiti-chapter-en]")].map((e) => e.textContent), draft: !!r.querySelector("[data-openiti-chapter-en-draft]") }));
+  const r3 = await P.$eval('[data-openiti-chapter="ch-3"]', (r) => !!r.querySelector("[data-openiti-chapter-en-draft]"));
+  check("[seeded] a chapter with the madrasah's own English shows only that name, no draft beside it", r2.en.length === 1 && r2.en[0] === "Own Faith Name" && !r2.draft, JSON.stringify(r2));
+  check("[seeded] ...while the next chapter still shows its draft", r3);
+  await ctx.close();
+}
+// Bukhari keeps its MyIndex English and reads no draft file.
+{
+  const { ctx, P, fetched } = await openBook("en", 1280, BUK);
+  check("[Bukhari] no draft file is read and no row carries a draft mark", fetched.length === 0 && (await P.$("[data-openiti-chapter-en-draft]")) === null, fetched.join());
+  await ctx.close();
+}
+await browser.close();
+console.log(`\n==== hadith chapter English drafts: ${pass} passed, ${fail} failed ====`);
+process.exit(fail ? 1 : 0);

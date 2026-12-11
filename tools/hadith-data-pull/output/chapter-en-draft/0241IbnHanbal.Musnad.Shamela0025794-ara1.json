@@ -1,0 +1,21 @@
+{
+ "schemaVersion": 1,
+ "versionUri": "0241IbnHanbal.Musnad.Shamela0025794-ara1",
+ "status": "draft",
+ "note": "DRAFT English chapter names, translated from the Arabic titles by Claude (PCF MSA J106 n106k, 11 Dec 2026). To be checked by the Owner; a name typed in the app (Hadith Books > Actions > Edit names) always wins.",
+ "chapters": {
+  "ch-2": "Musnad of the Ten Promised Paradise",
+  "ch-3": "Musnad of the Companions after the Ten",
+  "ch-4": "Musnad of the People of the Prophet's Household",
+  "ch-5": "From the Musnad of Banu Hashim",
+  "ch-6": "Musnad of the Companions who Narrated Much",
+  "ch-7": "Musnad of the Makkans",
+  "ch-8": "Musnad of the Madinans",
+  "ch-11": "Musnad of the People of Syria",
+  "ch-12": "Musnad of the People of Kufa",
+  "ch-13": "Musnad of the People of Basra",
+  "ch-14": "Musnad of the Ansar",
+  "ch-15": "Appendix to the Musnad of the Ansar",
+  "ch-16": "Musnad of the Women"
+ }
+}
