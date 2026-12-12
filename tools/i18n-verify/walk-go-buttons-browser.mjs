@@ -29,6 +29,9 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const fixtureAlias = (src) => { const a = "export function walkFor(approachId) {"; if (src.split(a).length !== 2) throw new Error("alias anchor"); return src.replace(a, `${a}\n  if (approachId === "memorise") approachId = "approach_02";`); };
 
 for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 800], ["bn", 800], ["en", 1280], ["bn", 1280]]) {
+  try { await run(lang, width); } catch (err) { check(`[${lang} ${width}] the run went to the end`, false, String(err.message).split("\n")[0]); }
+}
+async function run(lang, width) {
   const tag = `[${lang} ${width}]`;
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 860 : 1000 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
@@ -104,7 +107,8 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 800], ["bn", 800],
   check(`${tag} Back from the Mushaf restores the Mushaf tick as it was and reopens the walk at the same screen`, s.open && s.dots === 2 && s.mushaf === wasMushaf && !s.readShown, JSON.stringify({ open: s.open, dots: s.dots, mushaf: s.mushaf, was: wasMushaf, read: s.readShown }));
 
   // paired: the same walk over a Whole Surah has no such buttons
-  await page.evaluate(() => { const sel = document.querySelector("#approachWalkHost [data-aw-unit]"); sel.value = "surah"; sel.dispatchEvent(new Event("change", { bubbles: true })); });
+  if (!(await state()).open) { await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back-dismiss]")?.click()); await page.evaluate(() => document.getElementById("tabApproachBtn")?.click()); await page.waitForTimeout(600); await openWalk(); } // a broken way back must not stop the paired check
+  await page.evaluate(() => { const sel = document.querySelector("#approachWalkHost [data-aw-unit]"); if (sel) { sel.value = "surah"; sel.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForTimeout(900); s = await state();
   check(`${tag} paired: on a Whole Surah the walk shows its pill and NO āyah buttons`, s.open && !!s.pill && s.go.length === 0, JSON.stringify({ open: s.open, pill: s.pill, go: s.go.length }));
   const real = errors.filter((e) => !/Failed to load resource|ERR_(TUNNEL_CONNECTION_FAILED|CERT_AUTHORITY_INVALID|FAILED)/.test(e));
