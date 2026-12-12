@@ -9,7 +9,7 @@
 //   --mutate=swap      the Bismillah first in the row (so Aʿūdhu billāh would sit LEFT of it)
 //   --mutate=ltrrow    the button row reads left to right again (Aʿūdhu billāh LEFT)
 //   --mutate=chunk     opening:* is stored in subject_quran instead of surah_1
-//   --mutate=always-bismillah  the band shows the Bismillah even with the count setting off
+//   --mutate=no-bismillah-off  the band drops the Bismillah when the count setting is off (as before QR A5)
 //   --mutate=small     the buttons shrink below 44px
 //   --mutate=nodot     the dot never follows the stage
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -25,7 +25,7 @@ const MUTATIONS = {
   swap: ["app/quranrevival.html", "**/app/quranrevival.html*", "const items = [{ key: OPENING_TAAWWUDH_KEY", "const items = [{ key: buildUnitKey.ayah(1, 1), opening: false, ar: \"بِسْمِ ٱللَّهِ\", name: t(\"Bismillah\") }, { key: OPENING_TAAWWUDH_KEY"],
   ltrrow: ["app/quranrevival.html", "**/app/quranrevival.html*", ".opening-chips { direction: rtl; display: grid;", ".opening-chips { display: grid;"],
   chunk: ["app/js/records.js", "**/app/js/records.js*", 'if (unitType === "opening") return "surah_1";', 'if (unitType === "opening") return `subject_${subjectId}`;'],
-  "always-bismillah": ["app/quranrevival.html", "**/app/quranrevival.html*", "if (fatihaCountApplies(1, fatihaOn())) items.push", "if (true) items.push"],
+  "no-bismillah-off": ["app/quranrevival.html", "**/app/quranrevival.html*", "      items.push({ key: buildUnitKey.ayah(1, 1), opening: false", "      if (fatihaCountApplies(1, fatihaOn())) items.push({ key: buildUnitKey.ayah(1, 1), opening: false"],
   small: ["app/quranrevival.html", "**/app/quranrevival.html*", ".opening-chip { min-width: 0; min-height: 44px;", ".opening-chip { min-width: 0; min-height: 20px; max-height: 20px; overflow: hidden;"],
   nodot: ["app/quranrevival.html", "**/app/quranrevival.html*", "function paintOpeningBandDots() {", "function paintOpeningBandDots() { return;"],
 };
@@ -129,12 +129,19 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   await ctx.close();
 }
 
-// count setting OFF: only Aʿūdhu billāh shows, Bismillah is āyah 1 of the 7
+// count setting OFF: the Bismillah is āyah 1 of the 7. UPDATED IN PLACE for QR A5 (the Owner, 5 Dec 2026): the band shows the
+// Bismillah anyway, on the LEFT of Aʿūdhu billāh (it used to show Aʿūdhu billāh alone, leaving the left half of the band empty),
+// and its button opens the same ayah:1:1 card.
 for (const lang of ["en", "bn"]) {
   const { ctx, page } = await start({ lang, width: 390, countOn: false });
   await openFatiha(page);
   const b = await bandInfo(page);
-  check(`[${lang}] count off: only Aʿūdhu billāh shows`, b.chips.length === 1 && b.chips[0].key === "opening:taawwudh", JSON.stringify(b.chips));
+  const ta = b.chips.find((c) => c.key === "opening:taawwudh"), bi = b.chips.find((c) => c.key === "ayah:1:1");
+  check(`[${lang}] count off: the band shows both, the Bismillah LEFT of Aʿūdhu billāh`, b.chips.length === 2 && !!ta && !!bi && bi.x + bi.w <= ta.x + 1, JSON.stringify(b.chips));
+  await page.evaluate(() => document.querySelector('[data-opening-open="ayah:1:1"]')?.click());
+  await waitSheet(page);
+  const unit = await page.evaluate(() => document.querySelector("[data-ayah-sheet]")?.dataset.unitKey ?? "");
+  check(`[${lang}] count off: the band's Bismillah opens its card (ayah:1:1)`, (await sheetOpen(page)) && unit === "ayah:1:1", unit);
   const seven = await page.evaluate(() => [...document.getElementById("ayahSelect").options].length);
   check(`[${lang}] count off: Al-Fātiḥah still has 7 āyāt`, seven === 7, String(seven));
   await ctx.close();
