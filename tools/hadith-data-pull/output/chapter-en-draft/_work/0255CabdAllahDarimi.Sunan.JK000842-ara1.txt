@@ -978,3 +978,163 @@
 979|Buyer and seller have the option until they part
 980|When buyer and seller disagree
 981|Do not sell over your brother's sale
+982|The option to cancel a sale and the seller's liability for defects
+983|Animals left unmilked to look productive (muhaffalat)
+984|The prohibition of sales involving uncertainty (gharar)
+985|The prohibition of selling fruit before it is clearly ripening
+986|Crops destroyed by a natural disaster
+987|Selling grain in the ear and fresh dates on the tree for dry (muhaqalah and muzabanah)
+988|The 'ariyyah exception (fresh dates on the tree for dry dates)
+989|The prohibition of selling food before taking possession of it
+990|The prohibition of two conditions in one sale
+991|One who sells a slave who has property
+992|The prohibition of sales by throwing or by touching (munabadhah and mulamasah)
+993|Sale by throwing a pebble
+994|The prohibition of selling an animal for an animal on credit
+995|Permission to borrow an animal
+996|The prohibition of meeting the traders before they reach the market
+997|Do not sell over your brother's sale (another chapter)
+998|The prohibition of the price of a dog
+999|The prohibition of selling wine
+1000|The prohibition of selling the right of patronage (wala')
+1001|Selling a slave promised freedom at his master's death (mudabbar)
+1002|Selling slave women who have borne their master's child
+1003|The sa' and the mudd of Madinah
+1004|The prohibition of selling foodstuffs except like for like
+1005|The prohibition of exchanging currency (with delay or excess)
+1006|There is no usury except in deferment
+1007|Permission to take silver in payment of a debt in gold
+1008|Pledges (rahn)
+1009|Advance payment (salaf)
+1010|Repaying debts well
+1011|Giving good measure in weighing
+1012|A rich man's delaying payment is injustice
+1013|Giving respite to one in hardship
+1014|One who gives respite to one in hardship
+1015|One who finds his goods with a bankrupt man
+1016|The severity of debt
+1017|Praying the funeral prayer over one who died in debt
+1018|Permission to pray over such a person
+1019|The debtor intent on repaying is helped by Allah
+1020|A borrowed item must be returned
+1021|Fulfilling trusts and avoiding betrayal
+1022|Whoever breaks something must replace it with its like
+1023|Lost property (luqatah)
+1024|The prohibition of picking up the lost property of pilgrims
+1025|Stray animals
+1026|One who takes a Muslim's wealth through a false oath
+1027|The false oath
+1028|One who takes a hand-span of land unjustly
+1029|Whoever brings dead land to life, it is his
+1030|Land grants
+1031|The virtue of planting
+1032|Reserved pasture (hima)
+1033|The prohibition of selling water
+1034|What it is not lawful to withhold
+1035|The Prophet (peace be upon him) dealt with the people of Khaybar for a share of the harvest
+1036|The prohibition of mukhabarah (sharecropping on fixed portions of land)
+1037|The prohibition of sharecropping for a third or a quarter
+1038|The prohibition of selling a land's crop for two years ahead
+1039|Permission to rent land for gold and silver
+1040|Estimating the yield of fruit (khars)
+1041|The prohibition of a slave woman's earnings (from immorality)
+1042|The prohibition of the cupper's earnings
+1043|Permission for the cupper's earnings
+1044|The prohibition of charging for a stallion's mating
+1045|One who sells a house and does not put its price into another like it
+1046|The protected area around a well
+1047|Pre-emption (shuf'ah)
+1048|Asking permission to enter is three times
+1049|How to ask permission to enter
+1050|The prohibition of a man coming home to his family unexpectedly at night
+1051|Spreading the greeting of salam
+1052|The right of a Muslim over a Muslim
+1053|The rider greets the one walking
+1054|Returning the greeting of the People of the Book
+1055|Greeting children
+1056|Greeting women
+1057|How to reply when someone sends you salam through another
+1058|Returning the greeting
+1059|The virtue of greeting and of returning the greeting
+1060|When a man is greeted while urinating
+1061|The prohibition of entering upon women
+1062|The sudden, unintended glance
+1063|The hems of women's garments
+1064|Dislike of displaying adornment
+1065|The prohibition of a woman wearing perfume when she goes out
+1066|The woman who adds hair extensions and the one who asks for them
+1067|The prohibition of two men or two women lying under one cover
+1068|The curse on effeminate men and masculine women
+1069|The thigh is 'awrah (to be covered)
+1070|The prohibition of women entering the public bath
+1071|No one should make his brother rise from his seat
+1072|One who rises from his seat and comes back has more right to it
+1073|The prohibition of sitting in the roads
+1074|Placing one leg over the other
+1075|Two should not whisper apart from the third
+1076|The expiation of a gathering
+1077|What a man says when he sneezes
+1078|If he does not praise Allah, do not bless him
+1079|How many times the sneezer is blessed
+1080|The prohibition of pictures
+1081|The angels do not enter a house in which there are pictures
+1082|Spending on one's dependants
+1083|Three riding on one animal
+1084|The owner of an animal has more right to ride at its front
+1085|On every camel's hump is a devil
+1086|The prohibition of using riding animals as chairs
+1087|Travel is a piece of torment
+1088|What to say when bidding someone farewell
+1089|Supplication when setting out on a journey
+1090|What to say when going up and going down
+1091|The prohibition of bells
+1092|The prohibition of cursing animals
+1093|A woman should not travel without a mahram (a close male relative)
+1094|One alone on a journey is a devil
+1095|What to say when stopping at a place
+1096|Two rak'ahs on stopping at a place
+1097|What to say when returning from a journey
+1098|Supplication at bedtime
+1099|Glorifying Allah at bedtime
+1100|What to say on waking from sleep
+1101|What to say in the morning
+1102|What to say when putting on a new garment
+1103|What to say on entering and leaving the mosque
+1104|What to say on entering the market
+1105|"Name yourselves with my name, but do not take my kunyah (my 'father of' name)"
+1106|Good names
+1107|The names that are liked
+1108|The names that are disliked
+1109|Changing names
+1110|The prohibition of saying "What Allah wills and so-and-so wills"
+1111|Grapes are not to be called "karm" (another chapter)
+1112|Joking
+1113|One who lies to make people laugh
+1114|Poetry
+1115|Some poetry is wisdom
+1116|"That the belly of one of you be filled (with pus is better than with poetry)"
+1117|Whomever Allah wishes good for, He gives understanding of the religion
+1118|Health and free time
+1119|Guarding the hearing
+1120|Guarding the tongue
+1121|Silence
+1122|What has come about backbiting (ghibah)
+1123|Lying
+1124|Guarding the hand
+1125|Eating what is wholesome
+1126|What suffices of this world
+1127|The passing away of the righteous
+1128|Keeping up fasting
+1129|Keeping up the prayer
+1130|Standing in prayer at night
+1131|Seeking forgiveness (istighfar)
+1132|Fear of Allah (taqwa)
+1133|Sins thought to be small
+1134|Repentance (tawbah)
+1135|Allah is more pleased with His servant's repentance
+1136|Hope and the appointed term of life
+1137|"Two hungry wolves (are not more harmful to a flock than greed to a man's religion)"
+1138|Thinking well of Allah
+1139|"And warn your nearest kinsfolk"
+1140|No one is saved by his deeds alone
+1141|Everyone has a companion from the jinn
