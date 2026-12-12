@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.19 on `main`** (12 Dec 2026 Sydney, shown as "v16.19 - 12.Dec.2026"). QR Lead round A4 (the Owner's phone screenshot, 11 Dec, the empty gap after "☰ Surah" circled): 🏠 Home in Quran Study's ONE Ayah view on phones 360-599px, right after ☰, every tile still 40x40. A 4px gap and a slimmer ☰ make the room; where the line is still short ☰ drops its word, and where 🏠 would still cost the bar a row it steps aside (`.fit-off`, set by `fitReadListWord()`). Read on keeps its own 🏠 and the Mushaf this same one, so no view shows two. `app/quranrevival.html` only. Suite `tools/i18n-verify/one-ayah-home-browser.mjs` (53 checks; mutations nohome, nogap, nofit, noslim, twohome).
+**Current milestone: v16.20 on `main`** (13 Dec 2026 Sydney, shown as "v16.20 - 13.Dec.2026"). PCF MSA J106 n106l stage 2 (the Owner: "In stages", 11 Dec): draft English chapter names for al-Bukhari's al-Adab al-Mufrad (`0256Bukhari.AdabMufrad.JK000011-ara1`, all 626 titled chapters), in `tools/hadith-data-pull/output/chapter-en-draft/` and `DRAFT_EN_BOOKS` (`app/js/hadith-chapter-en-draft.js`); 11 books now. Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` (40/0, --prove 5/5; 11 books, about 1656 names, Adab al-Mufrad in BAB). Remaining for stage 3+: Darimi 1373, Ibn Majah 1536, Abu Dawud 1880.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -24692,3 +24692,12 @@ QR Lead round A4, PR #1947. The Owner's phone screenshot (11 Dec 2026) circled t
 - `app/quranrevival.html`: on phones 360-599px the ONE Ayah view's bar shows 🏠 right after ☰, every tile 40x40. A 4px gap and a slimmer ☰ make the room; `fitReadListWord()` now also keeps ■ on the first line, and moves 🏠 aside (`.fit-off`) where it would still cost the bar a row (the bare full-screen bar). Under 360px 🏠 is left to the Mushaf and Read on. No view shows two 🏠.
 - `tools/i18n-verify/one-ayah-home-browser.mjs`: 53/0; mutations nohome, nogap, nofit, noslim, twohome each fail by name. Two Architect hand mutations (the 360px floor lowered to 300px; `order: -1` removed) changed nothing on screen, because the fit logic and the page order already do that work: belt-and-braces rules, recorded rather than removed.
 - `app/offline-files.json` regenerated after merging v16.18. No shared files changed.
+
+## v16.20 — 13 Dec 2026 (Sydney) — Draft English chapter names for al-Adab al-Mufrad (#1950)
+
+PCF MSA J106 n106l stage 2 (the Owner: "In stages", 11 Dec 2026). Built by the Architect.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0256Bukhari.AdabMufrad.JK000011-ara1.json` (new): 626 draft English names, one for every chapter with an Arabic title, translated from the bab titles. Two titles in the source carry stray text (ch-323 and ch-324 hold the next chapters' headings run together); their names follow the readable heading. Status "draft"; a name the Owner types in the app always wins.
+- `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (11 books).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 11 books, about 1656 names, Adab al-Mufrad added to the every-titled-chapter list. 40/0; --prove 5/5; a hand mutation (one name removed) failed that check by name.
+- `app/offline-files.json` regenerated. No shared files changed.

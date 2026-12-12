@@ -1234,3 +1234,4 @@ total). Allocated by the MMSA Architect.
 16.17: An Approach choice for older Notes. Allocated by the MMSA Architect.
 16.18: Draft English chapter names for Nasai and Ibn al-Sunni Amal al-Yawm. Allocated by the MMSA Architect.
 16.19: Home button in the ONE Ayah view on phones. Allocated by the MMSA Architect.
+16.20: Adab al-Mufrad draft chapter names. Allocated by the MMSA Architect.
