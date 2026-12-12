@@ -24701,3 +24701,12 @@ PCF MSA J106 n106l stage 2 (the Owner: "In stages", 11 Dec 2026). Built by the A
 - `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (11 books).
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 11 books, about 1656 names, Adab al-Mufrad added to the every-titled-chapter list. 40/0; --prove 5/5; a hand mutation (one name removed) failed that check by name.
 - `app/offline-files.json` regenerated. No shared files changed.
+
+## v16.21 — 13 Dec 2026 (Sydney) — Al-Fātiḥah start: no Juz 1/Hizb 1 boxes, Bismillah always in the band (#1951)
+
+QR Lead round A5, PR #1949. The Owner's screenshots (5 Dec 2026).
+
+- `app/quranrevival.html`: new `withoutFatihaStartMarkers()` drops only the "Juz 1 begins" and "Hizb 1 begins" markers before 1:1, in the page flow (`renderMeaningFlow`) and in the one-āyah view (`decorateSingleAyahWithUnitBoundaries`); every other marker stays. `openingItems()` always adds the Bismillah chip (ayah:1:1, the same record) beside Aʿūdhu billāh, so with "Bismillah unnumbered" off the band is no longer half empty.
+- `tools/i18n-verify/fatiha-start-markers-browser.mjs` (new): 140/0; mutations nofilter, allsurahs, nochip and notitle each fail. Architect hand mutation (the filter widened to every marker in 1:1-1:7) failed "Al-Fātiḥah keeps its other markers" by name.
+- `tools/i18n-verify/fatiha-opening-band-browser.mjs`: 134/0. Its "count off: only Aʿūdhu billāh shows" check described exactly what the Owner asked to change, so it was updated in place (both buttons, Bismillah on the left, opening ayah:1:1); its `always-bismillah` mutation became `no-bismillah-off`.
+- `app/offline-files.json` regenerated after merging v16.20. apps-build-check 59/0; the QR build is clean. No shared files changed.

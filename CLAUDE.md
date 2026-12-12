@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.20 on `main`** (13 Dec 2026 Sydney, shown as "v16.20 - 13.Dec.2026"). PCF MSA J106 n106l stage 2 (the Owner: "In stages", 11 Dec): draft English chapter names for al-Bukhari's al-Adab al-Mufrad (`0256Bukhari.AdabMufrad.JK000011-ara1`, all 626 titled chapters), in `tools/hadith-data-pull/output/chapter-en-draft/` and `DRAFT_EN_BOOKS` (`app/js/hadith-chapter-en-draft.js`); 11 books now. Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` (40/0, --prove 5/5; 11 books, about 1656 names, Adab al-Mufrad in BAB). Remaining for stage 3+: Darimi 1373, Ibn Majah 1536, Abu Dawud 1880.
+**Current milestone: v16.21 on `main`** (13 Dec 2026 Sydney, shown as "v16.21 - 13.Dec.2026"). QR Lead round A5 (the Owner's screenshots, 5 Dec): at the start of Al-Fātiḥah in Quran Study's Read view the "Juz 1 begins" and "Hizb 1 begins" boxes are gone (`withoutFatihaStartMarkers()`, used by the flow and by the one-āyah view; every other marker stays), and the "Before Al-Fātiḥah" band always shows the Bismillah button (left) beside Aʿūdhu billāh, opening the same ayah:1:1 card. `app/quranrevival.html` only. Suite `tools/i18n-verify/fatiha-start-markers-browser.mjs` (140 checks; mutations nofilter, allsurahs, nochip, notitle); `fatiha-opening-band-browser.mjs` 134/0 (its count-off check updated in place).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

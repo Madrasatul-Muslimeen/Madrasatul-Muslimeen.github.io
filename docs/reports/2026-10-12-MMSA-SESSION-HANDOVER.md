@@ -3436,3 +3436,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.18** (2026-12-11): Draft English chapter names for Nasai and Ibn al-Sunni Amal al-Yawm.
 - **v16.19** (2026-12-11): Home button in the ONE Ayah view on phones.
 - **v16.20** (2026-12-12): Adab al-Mufrad draft chapter names.
+- **v16.21** (2026-12-12): Al-Fatihah start markers and Bismillah.
