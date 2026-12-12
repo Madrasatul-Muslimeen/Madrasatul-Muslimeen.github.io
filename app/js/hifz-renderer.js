@@ -628,7 +628,9 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
       // two blocks of ONE line's height. Side by side where the page is wide, one above the other where it is narrow (CSS container query on the page);
       // a sūrah with no Basmalah line here (Al-Fātiḥah, At-Tawbah) gets Aʿūdhu alone, at the Basmalah's size.
       lineEl.classList.add("hifz-opening", "centered", line.basmalah ? "both" : "solo");
-      lineEl.style.fontFamily = "'Amiri','Traditional Arabic',serif";
+      // QR B1 (the Owner, 5 Dec 2026): on Al-Fātiḥah's page the Aʿūdhu line is in the app's Qur'an font (the āyāt's own font where the page's print glyphs
+      // have no Aʿūdhu letters), at half its old size (CSS: .hifz-opening.solo[data-opening-surah="1"]); the line keeps its height.
+      lineEl.style.fontFamily = Number(line.surah) === 1 && !line.basmalah ? "var(--quran-font, 'Amiri', serif)" : "'Amiri','Traditional Arabic',serif";
       lineEl.dataset.openingSurah = String(line.surah);
       const mk = (cls, text, label) => { const sp = document.createElement("span"); sp.className = cls; sp.lang = "ar"; sp.dir = "rtl"; sp.dataset.openingLine = label; sp.textContent = text; return sp; };
       lineEl.appendChild(mk("hifz-opening-audhu", AUDHU_AR, "taawwudh"));
