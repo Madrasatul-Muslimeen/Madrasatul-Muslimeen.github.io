@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.22",
+    "version": "16.23",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8297,8 +8297,20 @@
     {
       "version": "16.22",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J106 n106l stage 3: draft English chapter names for al-Darimi's Sunan (1373)",
+      "integration": {
+        "authorizedOn": "2026-12-12",
+        "integratedOn": "2026-12-12",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.23",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR B1: Al-Fatihah's A'udhu line on the Mushaf page at half size, in the Qur'an font",
       "integration": {
         "authorizedOn": "2026-12-12",
         "integratedOn": "2026-12-12",
@@ -8307,8 +8319,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.23",
+  "nextUnallocated": "16.24",
   "nextUnallocatedNote": [
+    "v16.23 was allocated to Fatiha Audhu line half size, 2026-12-12.",
     "v16.22 was allocated to Darimi draft chapter names, 2026-12-12.",
     "v16.21 was allocated to Al-Fatihah start markers and Bismillah, 2026-12-12.",
     "v16.20 was allocated to Adab al-Mufrad draft chapter names, 2026-12-12.",

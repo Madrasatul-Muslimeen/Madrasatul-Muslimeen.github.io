@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.22 on `main`** (13 Dec 2026 Sydney, shown as "v16.22 - 13.Dec.2026"). PCF MSA J106 n106l stage 3, built by the Architect: every titled chapter of al-Darimi's Sunan (1373) gets a DRAFT English chapter name, shown only where the madrasah typed none (`tools/hadith-data-pull/output/chapter-en-draft/0255CabdAllahDarimi.Sunan.JK000842-ara1.json`, added to `DRAFT_EN_BOOKS`; 12 books). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 42/0 (12 books, about 3029 names, Darimi in the every-titled-chapter list); --prove 5/5; a hand mutation (one name removed) failed by name.
+**Current milestone: v16.23 on `main`** (13 Dec 2026 Sydney, shown as "v16.23 - 13.Dec.2026"). QR Lead round B1 (the Owner's screenshot, 5 Dec): on the Mushaf's page 1 the Aʿūdhu billāh line between Al-Fātiḥah's banner and the Bismillah is half its old size (2.8cqw, was 5.6cqw) and in the app's Qur'an font (`var(--quran-font)`), keeping a full line's height so the page keeps its 15 even lines; At-Tawbah's line and every Aʿūdhu + Basmalah line are unchanged. `app/js/hifz-renderer.js` and `app/quranrevival.html`. Suite `tools/i18n-verify/fatiha-audhu-size-browser.mjs` 48/0 (mutations nosize, nofont, allsurahs, squash; an Architect hand mutation giving At-Tawbah the new font failed ×6).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

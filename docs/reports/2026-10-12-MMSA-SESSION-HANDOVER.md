@@ -3438,3 +3438,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.20** (2026-12-12): Adab al-Mufrad draft chapter names.
 - **v16.21** (2026-12-12): Al-Fatihah start markers and Bismillah.
 - **v16.22** (2026-12-12): Darimi draft chapter names.
+- **v16.23** (2026-12-12): Fatiha Audhu line half size.
