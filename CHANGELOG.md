@@ -24710,3 +24710,11 @@ QR Lead round A5, PR #1949. The Owner's screenshots (5 Dec 2026).
 - `tools/i18n-verify/fatiha-start-markers-browser.mjs` (new): 140/0; mutations nofilter, allsurahs, nochip and notitle each fail. Architect hand mutation (the filter widened to every marker in 1:1-1:7) failed "Al-Fātiḥah keeps its other markers" by name.
 - `tools/i18n-verify/fatiha-opening-band-browser.mjs`: 134/0. Its "count off: only Aʿūdhu billāh shows" check described exactly what the Owner asked to change, so it was updated in place (both buttons, Bismillah on the left, opening ayah:1:1); its `always-bismillah` mutation became `no-bismillah-off`.
 - `app/offline-files.json` regenerated after merging v16.20. apps-build-check 59/0; the QR build is clean. No shared files changed.
+
+## v16.22 — 13 Dec 2026 (Sydney) — Draft English chapter names for al-Darimi's Sunan (#1953)
+
+PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the Architect.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0255CabdAllahDarimi.Sunan.JK000842-ara1.json` (new): 1373 draft English names, one for every chapter with an Arabic title (ch-2 to ch-1374), translated from the bab titles. Islamic terms carry a short gloss on first use; titles the book repeats are marked "(another chapter)". ch-65 is a stray narrator line in the source, named "A further report (narrated by Amr ibn Awn)". Status "draft"; a name the Owner types in the app always wins. The work file used while drafting is removed.
+- `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (12 books).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 12 books, about 3029 names, al-Darimi added to the every-titled-chapter list. 42/0; --prove 5/5; a hand mutation (ch-900 removed) failed that check by name.
