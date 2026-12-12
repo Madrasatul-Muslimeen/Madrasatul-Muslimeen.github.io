@@ -1297,3 +1297,77 @@
 1298|What is liked in a will: the testimony of faith and words of counsel
 1299|Those who saw no need for a will when wealth is small
 1300|One who wills more than a third
+1301|Willing a third
+1302|Willing less than a third
+1303|What the executor may and may not do
+1304|One who wills half to one man and a third to another
+1305|Withdrawing a will
+1306|An executor under suspicion
+1307|The will of a sick person
+1308|One who gives back to the heirs from the third
+1309|When two of the heirs bear witness
+1310|Cash and debts in a will
+1311|Those who liked making a will and those who disliked it
+1312|Which bequests are paid first
+1313|One who wills a share of his wealth to the sons of so-and-so
+1314|When a man gives charity to some of his heirs
+1315|Those who said the shroud comes out of the whole estate
+1316|When a man appoints an absent man as his executor
+1317|A bequest to one who has died
+1318|A bequest to a slave
+1319|Those who disliked dividing up one's wealth at death
+1320|A man who wills the like of one heir's share
+1321|A man who wills the earnings of his slave
+1322|A bequest to an heir
+1323|A bequest to a rich person
+1324|A man who wills to so-and-so, and if he dies, to so-and-so
+1325|A man who wills to those who are not his relatives
+1326|When he says "One of my two slaves is free" and dies without saying which
+1327|When he wills freeing a slave in his illness and then recovers
+1328|When he frees his slave at death and has no other wealth
+1329|Those who said the mudabbar is freed from the third
+1330|Those who said: do not witness a will until it is read to you
+1331|One who wills to the mothers of his children
+1332|The will of a boy
+1333|Those who said a boy's will is not valid
+1334|When he wills the freeing of a slave of his who has run away
+1335|Bequests to women
+1336|Bequests to non-Muslims under Muslim protection (ahl al-dhimmah)
+1337|Endowment (waqf)
+1338|When the beneficiary dies before the one making the will
+1339|When he wills something in the path of Allah
+1340|The virtue of one who recites the Qur'an
+1341|The best of you are those who learn the Qur'an and teach it
+1342|One who learns the Qur'an and then forgets it
+1343|Keeping up with the Qur'an (another chapter)
+1344|The Qur'an is the speech of Allah
+1345|The superiority of Allah's speech over all other speech
+1346|When you differ over the Qur'an, get up
+1347|The likeness of the believer who recites the Qur'an
+1348|Allah raises some people by this Qur'an and lowers others
+1349|The virtue of one who listens to the Qur'an
+1350|The virtue of one who recites the Qur'an with difficulty
+1351|The virtue of al-Fatihah (the Opening of the Book)
+1352|The virtue of Surat al-Baqarah
+1353|The virtue of the beginning of al-Baqarah and the Verse of the Throne (Ayat al-Kursi)
+1354|The virtue of al-Baqarah and Al Imran
+1355|The virtue of Al Imran
+1356|The virtues of al-An'am and other surahs
+1357|The virtue of Surat al-Kahf
+1358|The virtue of Tanzil al-Sajdah and Tabarak
+1359|The virtue of Ta Ha and Ya Sin
+1360|The virtue of Ya Sin
+1361|The virtue of Ha Mim al-Dukhan, the Ha Mim surahs and the surahs of glorification
+1362|The virtue of "Say: O disbelievers"
+1363|The virtue of "Say: He is Allah, the One"
+1364|The virtue of the two surahs of refuge (al-Mu'awwidhatan)
+1365|The virtue of one who recites ten verses
+1366|One who recites fifty verses
+1367|One who recites a hundred verses
+1368|One who recites two hundred verses
+1369|One who recites from a hundred verses to a thousand
+1370|One who recites a thousand verses
+1371|How much a qintar is
+1372|Completing the Qur'an
+1373|Reciting the Qur'an in a beautiful voice
+1374|Dislike of singing melodies in reciting the Qur'an
