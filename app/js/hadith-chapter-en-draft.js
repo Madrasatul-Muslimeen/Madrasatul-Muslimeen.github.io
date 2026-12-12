@@ -3,6 +3,7 @@
 // madrasah has no English name of its own: a name the Owner types in Hadith Books > Actions > Edit names always wins.
 // One small file per book, read the first time that book's chapter list is drawn (I9: nothing at startup).
 export const DRAFT_EN_BOOKS = new Set([
+  "0255CabdAllahDarimi.Sunan.JK000842-ara1",
   "0256Bukhari.AdabMufrad.JK000011-ara1",
   "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1",
   "0241IbnHanbal.Musnad.Shamela0025794-ara1",
