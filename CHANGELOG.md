@@ -24718,3 +24718,12 @@ PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the A
 - `tools/hadith-data-pull/output/chapter-en-draft/0255CabdAllahDarimi.Sunan.JK000842-ara1.json` (new): 1373 draft English names, one for every chapter with an Arabic title (ch-2 to ch-1374), translated from the bab titles. Islamic terms carry a short gloss on first use; titles the book repeats are marked "(another chapter)". ch-65 is a stray narrator line in the source, named "A further report (narrated by Amr ibn Awn)". Status "draft"; a name the Owner types in the app always wins. The work file used while drafting is removed.
 - `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (12 books).
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 12 books, about 3029 names, al-Darimi added to the every-titled-chapter list. 42/0; --prove 5/5; a hand mutation (ch-900 removed) failed that check by name.
+
+## v16.23 — 13 Dec 2026 (Sydney) — Al-Fātiḥah's Aʿūdhu line on the Mushaf page at half size (#1955)
+
+QR Lead round B1 (PR #1952; the Owner's screenshot of 5 Dec 2026 on v15.63). Reviewed and released by the Architect.
+
+- `app/js/hifz-renderer.js`: Al-Fātiḥah's lone opening line uses the app's Qur'an font (`var(--quran-font, 'Amiri', serif)`) instead of Amiri. The page's own print (QCF) glyph font has no Aʿūdhu letters, so the āyāt's app font is the closest match.
+- `app/quranrevival.html`: `.hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; }` (was 5.6cqw): 14.8px at 800 and 1280 (was 29.6px), 9.1px on a 390px phone. The line keeps its height. At-Tawbah's lone line and every Aʿūdhu + Basmalah line are unchanged.
+- `tools/i18n-verify/fatiha-audhu-size-browser.mjs` (new): 48/0 at 390/800/1280 in en and bn; mutations nosize (12 FAIL), nofont (6), allsurahs (12), squash (6), each failing by name. Architect hand mutation (the font given to At-Tawbah too) failed its paired-allow check ×6. `apps-build-check` 59/0; QR build clean.
+- Possible follow-ups the Lead offered, not done: a minimum size on phones (e.g. 12px); composing Aʿūdhu from the exact QCF glyphs.
