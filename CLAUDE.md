@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.21 on `main`** (13 Dec 2026 Sydney, shown as "v16.21 - 13.Dec.2026"). QR Lead round A5 (the Owner's screenshots, 5 Dec): at the start of Al-Fātiḥah in Quran Study's Read view the "Juz 1 begins" and "Hizb 1 begins" boxes are gone (`withoutFatihaStartMarkers()`, used by the flow and by the one-āyah view; every other marker stays), and the "Before Al-Fātiḥah" band always shows the Bismillah button (left) beside Aʿūdhu billāh, opening the same ayah:1:1 card. `app/quranrevival.html` only. Suite `tools/i18n-verify/fatiha-start-markers-browser.mjs` (140 checks; mutations nofilter, allsurahs, nochip, notitle); `fatiha-opening-band-browser.mjs` 134/0 (its count-off check updated in place).
+**Current milestone: v16.22 on `main`** (13 Dec 2026 Sydney, shown as "v16.22 - 13.Dec.2026"). PCF MSA J106 n106l stage 3, built by the Architect: every titled chapter of al-Darimi's Sunan (1373) gets a DRAFT English chapter name, shown only where the madrasah typed none (`tools/hadith-data-pull/output/chapter-en-draft/0255CabdAllahDarimi.Sunan.JK000842-ara1.json`, added to `DRAFT_EN_BOOKS`; 12 books). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 42/0 (12 books, about 3029 names, Darimi in the every-titled-chapter list); --prove 5/5; a hand mutation (one name removed) failed by name.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -1236,3 +1236,4 @@ total). Allocated by the MMSA Architect.
 16.19: Home button in the ONE Ayah view on phones. Allocated by the MMSA Architect.
 16.20: Adab al-Mufrad draft chapter names. Allocated by the MMSA Architect.
 16.21: Al-Fatihah start markers and Bismillah. Allocated by the MMSA Architect.
+16.22: Darimi draft chapter names. Allocated by the MMSA Architect.
