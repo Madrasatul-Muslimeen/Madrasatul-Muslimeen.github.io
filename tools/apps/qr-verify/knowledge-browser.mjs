@@ -106,7 +106,9 @@ try {
           for (const el of document.querySelectorAll("body *")) {
             if (el.offsetParent === null || !bad.test(el.textContent)) continue;
             if ([...el.children].some((c) => bad.test(c.textContent))) continue;
-            (el.closest('[role="alert"], [role="status"], [class*="toast"], [class*="error"], [class*="msg"]') || el).style.display = "none";
+            let box = el;  // the whole message box (its Ref line and ✕ too), never a larger panel
+            while (box.parentElement && box.parentElement !== document.body && box.parentElement.textContent.trim().length < 300) box = box.parentElement;
+            box.style.display = "none";
           }
         }).catch(() => {});
       }
