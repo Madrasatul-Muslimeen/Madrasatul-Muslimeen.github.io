@@ -33,12 +33,20 @@ merge_method=merge), wait for main checks with an until-loop, update p/mmsa.moni
 the coordinating chat. NEXT FREE VERSION: v16.26.
 
 OPEN, in order:
-0. Tell your session id to the QR Lead (session_01PL2xbKeoLdpH57MdFuywPo) and the coordinating chat
+0. Tell your session id to the QR Lead (successor 5, session_01PL2xbLZ1rt29H8tg6E8dMn; NOT the old session_01PL2xbKeoLdpH57MdFuywPo) and the coordinating chat
    (session_01PL2xbNGSWGsvrb9cMHtxFq). QR Lead order: A3 (SHARED ayah-action-sheet.js sections, on/off starting
    closed; every shared file named in the PR; Dua/Hadith suites must show no change), B3, B2, B4, B5. Review
    each PR by measurement: fetch pull/N/head, merge into a test branch from origin/main, read the diff, run its
    suite and every mutation by exit code, add one hand mutation of your own, run
    node tools/apps/apps-build-check.mjs (59/0) and node tools/apps/build-app.mjs qr, then release one version.
+   A3 HEADS-UP (from Architect 7, 05:20 UTC 13 Dec): branch claude/qr-a3-ayah-sections. SHARED
+   app/js/ayah-action-sheet.js gets a private ayahSectionHtml() helper and an OPTIONAL `sections` param on
+   renderApproachStagePickerHtml(), used only by renderAyahActionSheetHtml: CHECK the Page and Unit cards render
+   unchanged (run the page-approach-card and unit-card suites, compare with clean main). The old per-device WbW
+   switch (localStorage WBW_SECTION_KEY) is no longer read and not cleared: note it in the changelog.
+   quranrevival.html: 8 .ayah-wbw-* rules replaced by 25 rules under .ayah-sheet .ayah-sec*. Suites changed in
+   place: ayah-action-sheet-boundary, ayah-menu-card, quran-ayah-action-sheet, ayah-card-window. New suite
+   ayah-card-sections-browser 112/0 with 8 mutations. No bn.js change.
 1. J106 n106l stage 3, ABU DAWUD (0275AbuDawudSijistani.Sunan.JK000142-ara1, 1880 titled chapters ch-2..ch-1881).
    IN PROGRESS on branch j106-stage3-abudawud: the work file
    tools/hadith-data-pull/output/chapter-en-draft/_work/0275AbuDawudSijistani.Sunan.JK000142-ara1.txt holds
