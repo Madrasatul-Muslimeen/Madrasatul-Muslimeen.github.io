@@ -359,6 +359,8 @@ console.log(`\n=== Ayah Card -- number badge, Take an Approach, Status B (issue 
     chipContrast.length > 0 && chipContrast.every((r) => r >= 4.5), JSON.stringify(chipContrast.map((r) => r.toFixed(2))));
 
   // --- tapping a Word by Word chip still opens the Word Card ---
+  // UPDATED in place, QR A3 (12 Dec 2026): Word by Word is a section that starts closed; open it as a reader does.
+  await page.evaluate(() => { const t = document.querySelector('[data-ayah-sec-head="wbw"] [data-ayah-sec-toggle]'); if (t?.getAttribute("aria-expanded") === "false") t.click(); });
   await clickSafely(page, ".ayah-wbw-row .ayah-wbw-chip:not(.is-known)");
   await page.waitForTimeout(500);
   const wordCardFromChip = await page.evaluate(() =>
