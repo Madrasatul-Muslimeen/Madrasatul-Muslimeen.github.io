@@ -8,3 +8,9 @@ export const HIDDEN_FROM_QR = ["general", "naturelife", "lifeskill", "health"];
 export function isHiddenFromQr(moduleId) {
   return HIDDEN_FROM_QR.includes(moduleId);
 }
+
+// The Owner, 13 Dec 2026 (QR): "hide/ block all approaches except 'Writing' to function ... Plan is to release approaches one by
+// one upon completing of their proper functions". The catalogue ids of the Approaches that work; every other Approach is shown
+// locked with a coming-soon card. null (MSA) locks nothing. QR's build sets its own list (apps/qr/edits.json): to open an
+// Approach in QR, add its catalogue id there.
+export const OPEN_APPROACHES = null;

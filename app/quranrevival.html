@@ -1416,6 +1416,19 @@
   .aa-strip { grid-column: 1 / -1; display: grid; gap: 1px; min-width: 0; }
   .aa-strip i { height: 8px; border-radius: 2px; min-width: 0; }
   .aa-take { background: linear-gradient(#ecd497, #c9a24b); color: #1d2a44; border: 0; padding: 0 14px; font-weight: 700; white-space: nowrap; }
+  /* The Owner, 13 Dec 2026 (QR): "hide/ block all approaches except 'Writing' to function". A locked Approach stays in the
+     list and on the wheel, dimmed with a small lock; tapping it opens the coming-soon card. Nothing is locked in MSA. */
+  .qr-approach-locked { opacity: .45; }
+  .way-row.qr-approach-locked .name::after, .qr-approach-locked[data-approach-id]::after { content: " 🔒"; opacity: 1; }
+  #approachLockHost .al-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1100; }
+  #approachLockHost .al-card { position: relative; background: #fbf8f0; color: #1c2433; width: 100%; max-width: 380px; border-radius: 18px; border: 2px solid #c9a24b; padding: 22px 18px 18px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  #approachLockHost .al-ico { font-size: 1.8rem; line-height: 1; }
+  #approachLockHost h4 { margin: 8px 0 6px; font-size: 1.1rem; color: #1F3A6E; }
+  #approachLockHost p { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.5; color: #3a4558; }
+  #approachLockHost button { font-family: 'Inter', sans-serif; min-height: 44px; border-radius: 12px; cursor: pointer; }
+  #approachLockHost .al-go { width: 100%; border: 0; background: #1F3A6E; color: #fff; font-size: 0.95rem; font-weight: 600; }
+  #approachLockHost .al-x { position: absolute; top: 6px; right: 6px; min-width: 44px; border: 0; background: transparent; color: #4a5568; font-size: 1.1rem; }
+  #approachLockHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   /* The Approach Walk (the Owner, 3 Dec 2026): question, ways, check, record -- one Approach, one unit, one screen at a time. */
   #approachWalkHost .aw-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
   #approachWalkHost .aw-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: grid; gap: 10px; min-width: 0; }
@@ -8441,6 +8454,8 @@
 
   <script type="module">
     import { auth, db } from "./js/firebase-init.js";
+    // The Owner, 13 Dec 2026 (QR): only the Writing Approach works for now; OPEN_APPROACHES is null in MSA, so nothing is locked there.
+    import { OPEN_APPROACHES } from "./js/hidden-modules.js";
     import {
       GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -11444,7 +11459,7 @@
       // claims against, for the Note view's own Track/Guide embed.
       asmaTrackable = allTrackables.find((t) => t.id === ASMA_TRACKABLE_ID) ?? null;
       renderTrackableSelectOptions();
-      currentTrackableId = quranTrackables[0]?.id ?? null;
+      currentTrackableId = firstOpenApproachId();
 
       surahIndex = loadedSurahIndex;
       fillSurahSelect();
@@ -12677,6 +12692,7 @@
         Track/Guide/Breakdown/Coverage card) is rebuilt against the new
         Approach. */
     function changeCurrentTrackable(id) {
+      if (isApproachLocked(id)) { trackableSelect.value = currentTrackableId ?? ""; showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
       currentTrackableId = id;
       trackableSelect.value = id;
       renderWheel();
@@ -13554,6 +13570,7 @@
       setAppReturn(t("Back to the walk"), "", backToWalk);
     }
     function openApproachWalk(approachId, backLabel, back) {
+      if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
       currentTrackableId = approachId;
       trackableSelect.value = approachId;
       approachWalk = { approachId, at: 0, saved: null, covered: true, backLabel, back };
@@ -13694,6 +13711,84 @@
     const WRITING_APPROACH_ID = "approach_05";
     function isWritingApproach(key) {
       return key === WRITING_APPROACH_ID || quranTrackables.find((t) => t.id === key)?.sourceTemplateId === WRITING_APPROACH_ID;
+    }
+    /** The Owner, 13 Dec 2026 (QR): "hide/ block all approaches except 'Writing' to function ... Plan is to release approaches one
+        by one upon completing of their proper functions". OPEN_APPROACHES (hidden-modules.js) lists the catalogue ids that work;
+        null (MSA) locks nothing. An Approach is open by its own id or by the template a tenant's copy came from. To open one in
+        QR, add its catalogue id to QR's list. */
+    function isApproachLocked(key) {
+      if (!Array.isArray(OPEN_APPROACHES) || !key) return false;
+      const tr = quranTrackables.find((x) => x.id === key);
+      if (!tr) return false; // not an Approach: nothing to lock
+      return !OPEN_APPROACHES.includes(key) && !OPEN_APPROACHES.includes(tr.sourceTemplateId);
+    }
+    /** The Approach a page starts on: the first one, or in QR the first that is open (the Writing Approach). */
+    function firstOpenApproachId() {
+      return (quranTrackables.find((x) => !isApproachLocked(x.id)) ?? quranTrackables[0])?.id ?? null;
+    }
+    /** The coming-soon card shown in place of a locked Approach (wording given to the Owner, 13 Dec 2026). */
+    function showApproachLockedCard() {
+      let host = document.getElementById("approachLockHost");
+      if (!host) { host = document.createElement("div"); host.id = "approachLockHost"; document.body.append(host); }
+      host.innerHTML = `<div class="al-veil" data-al-veil><div class="al-card" role="dialog" aria-modal="true" aria-labelledby="alTitle">
+        <button type="button" class="al-x" data-al="close" aria-label="${escapeHtml(t("Close"))}">✕</button>
+        <div class="al-ico" aria-hidden="true">🔒</div>
+        <h4 id="alTitle">${escapeHtml(t("Coming soon, En Shaa Allah"))}</h4>
+        <p>${escapeHtml(t("This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases."))}</p>
+        <button type="button" class="al-go" data-al="writing">✍ ${escapeHtml(t("Go to Writing"))}</button>
+      </div></div>`;
+      host.querySelector(".al-go")?.focus();
+    }
+    function closeApproachLockedCard() { const host = document.getElementById("approachLockHost"); if (host) host.innerHTML = ""; }
+    /** Dims every locked Approach where it is listed: wheel slices, list rows, Explore's Approach list, and pull-down options. */
+    function markLockedApproaches() {
+      const locked = new Set(quranTrackables.filter((x) => isApproachLocked(x.id)).map((x) => x.id));
+      if (!locked.size) return;
+      for (const el of document.querySelectorAll(".wheel-seg[data-key], .way-row[data-key], [data-approach-id]")) {
+        el.classList.toggle("qr-approach-locked", locked.has(el.dataset.key ?? el.dataset.approachId));
+      }
+      for (const id of locked) {
+        for (const o of document.querySelectorAll(`select option[value="${CSS.escape(id)}"]`)) {
+          if (!o.dataset.qrLock) { o.dataset.qrLock = "1"; o.textContent = `🔒 ${o.textContent}`; }
+        }
+      }
+    }
+    if (Array.isArray(OPEN_APPROACHES)) {
+      // Taps on a locked Approach (a wheel slice, a list row, Explore's Approach list, a button on its ring panel) open the card instead.
+      document.addEventListener("click", (e) => {
+        const tg = e.target;
+        if (!(tg instanceof Element)) return;
+        const al = tg.closest("#approachLockHost [data-al]")?.dataset.al;
+        if (al === "close") { closeApproachLockedCard(); return; }
+        if (al === "writing") {
+          closeApproachLockedCard();
+          const w = quranTrackables.find((x) => isWritingApproach(x.id))?.id;
+          if (approachWalk) closeApproachWalk();
+          if (w) { currentTrackableId = w; trackableSelect.value = w; renderWheel(); }
+          openWritingSheetForCurrentUnit();
+          return;
+        }
+        if (tg.matches("#approachLockHost [data-al-veil]")) { closeApproachLockedCard(); return; }
+        const key = tg.closest(".wheel-seg[data-key], .way-row[data-key]")?.dataset.key
+          ?? tg.closest("[data-approach-id]")?.dataset.approachId
+          ?? (tg.closest("button") ? tg.closest("[data-trackable-id]")?.dataset.trackableId : undefined);
+        if (key && isApproachLocked(key)) { e.preventDefault(); e.stopImmediatePropagation(); showApproachLockedCard(); }
+      }, true);
+      // Choosing a locked Approach in any pull-down puts the pull-down back and opens the card.
+      document.addEventListener("change", (e) => {
+        const sel = e.target;
+        if (!(sel instanceof HTMLSelectElement) || !isApproachLocked(sel.value)) return;
+        e.stopImmediatePropagation();
+        sel.value = currentTrackableId && !isApproachLocked(currentTrackableId) ? currentTrackableId : (firstOpenApproachId() ?? "");
+        showApproachLockedCard();
+      }, true);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.querySelector("#approachLockHost .al-veil")) closeApproachLockedCard(); });
+      let marking = false;
+      new MutationObserver(() => {
+        if (marking) return;
+        marking = true;
+        requestAnimationFrame(() => { marking = false; markLockedApproaches(); });
+      }).observe(document.body, { childList: true, subtree: true });
     }
     async function openWritingSheetForCurrentUnit() {
       if (!currentSurahData) return;
@@ -16272,6 +16367,7 @@
     function openExploreTake(approachId, unit) {
       const tr = quranTrackables.find((x) => x.id === approachId);
       if (!tr || exploreSurahNum == null) return;
+      if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
       if (unit === "ayah" && !exploreUnitsCache?.units[exploreAyahIdx]) return;
       exploreTake = { approachId, unit, sn: exploreSurahNum, idx: unit === "ayah" ? exploreAyahIdx : null };
       paintExploreTake("");
@@ -27163,7 +27259,7 @@
         if (typeof settings.rootsOn === "boolean") rootsToggle.checked = settings.rootsOn;
         if (typeof settings.derivativesOn === "boolean") derivativesToggle.checked = settings.derivativesOn;
         if (typeof settings.mushafOn === "boolean") mushafToggle.checked = settings.mushafOn;
-        if (typeof settings.trackableId === "string" && quranTrackables.some((tr) => tr.id === settings.trackableId)) {
+        if (typeof settings.trackableId === "string" && quranTrackables.some((tr) => tr.id === settings.trackableId) && !isApproachLocked(settings.trackableId)) {
           currentTrackableId = settings.trackableId;
           trackableSelect.value = settings.trackableId;
         }
@@ -28641,7 +28737,7 @@
       if (walkKey) {
         try { const u = new URL(location.href); u.searchParams.delete("qpWalk"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
         const wk = walkFor(walkKey[1]);
-        if (wk && Number(walkKey[2]) < walkScreens(wk).length) { openApproachWalk(walkKey[1], t("Back"), openApproachWheel); approachWalk.at = Number(walkKey[2]); paintApproachWalk(); }
+        if (wk && Number(walkKey[2]) < walkScreens(wk).length && !isApproachLocked(walkKey[1])) { openApproachWalk(walkKey[1], t("Back"), openApproachWheel); approachWalk.at = Number(walkKey[2]); paintApproachWalk(); }
       }
       const unit = params.get("qpUnit");
       if (params.get("qpView") === "note" && unit) {
@@ -29208,6 +29304,7 @@
         Take, Explore's 🧭 Guide): the Read view on the unit, the pane on its Track tab with `approachId` chosen, and a
         way back to `backLabel` (decision 86). */
     async function openApproachCardInPane(approachId, backLabel, back) {
+      if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
       currentTrackableId = approachId;
       trackableSelect.value = approachId;
       await openNotesPaneForKey(currentUnitInfo().unitKey, { tab: "track", backLabel }, () => { paintReadNotesBtn(); back(); });

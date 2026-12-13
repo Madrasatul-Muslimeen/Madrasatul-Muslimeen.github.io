@@ -3455,3 +3455,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.37** (2026-12-13): Track tab: Approach pull-down first.
 - **v16.38** (2026-12-13): Draft bab names: Riyad al-Salihin.
 - **v16.39** (2026-12-13): LDOG off QR.
+- **v16.40** (2026-12-13): Only Writing works in QR.

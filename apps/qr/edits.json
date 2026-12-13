@@ -294,5 +294,13 @@
   "from": "<head>\n",
   "to": "<head>\n<script>location.replace(\"index.html\");</script>\n",
   "exact": 1
+ },
+ {
+  "id": "app/js/hidden-modules.js#open-approaches",
+  "file": "app/js/hidden-modules.js",
+  "why": "The Owner, 13 Dec 2026: in QR only the Writing Approach works for now; every other Approach is shown locked with a coming-soon card. To open one later, add its catalogue id to this list.",
+  "from": "export const OPEN_APPROACHES = null;",
+  "to": "export const OPEN_APPROACHES = [\"approach_05\"];",
+  "exact": 1
  }
 ]
