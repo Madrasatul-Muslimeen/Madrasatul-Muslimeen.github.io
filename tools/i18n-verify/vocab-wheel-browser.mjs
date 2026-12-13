@@ -229,13 +229,15 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
       tile: s.querySelector('[data-ln-tile][aria-pressed="true"]')?.dataset.lnTile ?? null,
       onlyNew: s.querySelector('[data-ln-new="1"]')?.getAttribute("aria-pressed"),
       // UPDATED IN PLACE 15 Nov 2026: since J133 the level switch (WbW | Root | Family | Taṣrīf | Depth) is the first child; the badge is the first thing after it (red on main for the same reason).
-      badgeFirst: !!badge && [...body.children].find((e) => !e.matches("[data-ln-levels]")) === badge,
+      // UPDATED IN PLACE, QR B2 (12 Dec 2026, the Owner's order): the WbW tab is now About (the intro), then the Vocabulary block
+      // holding this badge, then Coverage; so the badge is the first thing in the first block after About.
+      badgeFirst: !!badge && [...body.children].filter((e) => !e.matches("[data-ln-levels]"))[1]?.matches('[data-ln-blk="badge"]') && badge.closest('[data-ln-blk="badge"]') != null,
       words: badge?.dataset.vbWords, big: badge?.querySelector(".vb-big")?.textContent, sum: badge?.querySelector("[data-vb-sum]")?.textContent,
       passed: badge ? [...badge.querySelectorAll("[data-vb-passed]")].map((e) => e.dataset.vbStep).join() : null,
     };
   });
   check(`${tag} (5) the First 50 segment opens Learn next on that step, its new words only`, ln?.tile === "50" && ln?.onlyNew === "true", JSON.stringify(ln));
-  check(`${tag} (6) the badge is the first thing in Learn next`, !!ln?.badgeFirst, JSON.stringify(ln));
+  check(`${tag} (6) the badge is the first thing in Learn next after About (its Vocabulary block)`, !!ln?.badgeFirst, JSON.stringify(ln));
   check(`${tag} (6) the badge: ${words} words, ${share.toFixed(1)}%`, Number(ln?.words) === words && digits(ln?.big ?? "").includes(`${share.toFixed(1)}%`) && digits(ln?.big ?? "").replace(/,/g, "").includes(String(words)), ln?.big);
   const sumNums = digits(ln?.sum ?? "").replace(/[^\d]+/g, " ").trim().split(" ").sort().join();
   check(`${tag} (6) the badge: 1 of 9 steps passed, next First 25, First 10 ticked`, ln?.passed === "10" && sumNums === ["1", "9", "25"].sort().join(), `${ln?.sum} ${ln?.passed}`);

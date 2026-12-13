@@ -24803,3 +24803,10 @@ QR A3 (QR Lead; the Owner's 12 Dec ask, via the Architect): the Āyah card's App
 - The old per-device Word by Word switch (localStorage `qr.ayahSheet.wbwSection`, the Owner, 2 Dec 2026) is no longer read and is NOT cleared: Word by Word is now one of the four sections and starts closed like the others.
 - `app/quranrevival.html`: 8 `.ayah-wbw-*` rules replaced by the `.ayah-sheet .ayah-sec*` rules. No `bn.js` change.
 - Suites: new `tools/i18n-verify/ayah-card-sections-browser.mjs` 157/0 (320 to 1280, English and Bangla), 9 mutations fail by name, plus an Architect hand mutation (the section not reset for the next āyah) failing by name. Updated in place: ayah-action-sheet-boundary, ayah-menu-card, quran-ayah-action-sheet, ayah-card-window, audit-part13-recording.
+
+## v16.33 — 13 Dec 2026 (Sydney) — Learn next's WbW tab as three blocks (#1961, #1973)
+
+QR B2 (QR Lead; the Owner's 5 Dec 2026 screenshots, via the Architect): Learn next's WbW tab as three blocks with their own on/off switch.
+
+- `app/quranrevival.html`: on the WbW tab, `lnBlockHtml()` draws About (the intro sentence), Vocabulary (the "You know N words" badge with its steps) and Coverage (the step tiles), in that order, each a `<section>` with a 44px title button (`aria-expanded`) and a switch drawn on the right. `LN_BLOCKS_START` opens About only; `learnNextBlocks` keeps the reader's choice across the sheet's own redraws (a step tapped, 100 more) and is reset on every `openLearnNextSheet()`. A switch toggles its block in place, with no redraw, so the list keeps its scroll. The Root and Family tabs are unchanged. The titles About, Vocabulary and Coverage already have Bangla, so `bn.js` is unchanged.
+- Suites: new `tools/i18n-verify/learn-next-blocks-browser.mjs` 92/0 (English and Bangla, phone to computer); its 7 mutations fail by name, plus an Architect hand mutation (a switch no longer updates `aria-expanded`). Updated in place: `learn-known-steps-browser` and `vocab-wheel-browser` (both pass).
