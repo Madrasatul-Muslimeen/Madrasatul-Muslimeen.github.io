@@ -10,7 +10,8 @@ import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const PG = "app/quranrevival.html", MODF = "app/js/approach-walk.js";
 const MUT = {
-  nopickers: [PG, '<div class="aw-pickers">', '<div class="aw-pickers" hidden data-x="'],
+  // Updated in place (QR B5, 13 Dec 2026): the pickers are now the title itself (Approach) and the Unit row where the chip was; hide the row.
+  nopickers: [PG, '<div class="aw-unitpick" data-aw-unitpick>', '<div class="aw-unitpick" style="display:none" data-x="'],
   noaskayah: [PG, 'if (walkNeedsAyahChoice(walk, info.unitType)) {', 'if (false) {'],
   nowordcard: [PG, '${way.opensWordCard && ay?.words?.length ?', '${false ?'],
   norow: [PG, '#wbPanelUnit { flex-direction: row; flex-wrap: wrap;', '#wbPanelUnit { flex-direction: column; flex-wrap: wrap;'],
@@ -48,12 +49,12 @@ for (const [width] of [[1024], [390]]) {
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(600);
   const txt = () => page.evaluate(() => document.querySelector("#approachWalkHost .aw-sheet")?.innerText ?? "");
-  const pickers = await page.evaluate(() => { const h = document.getElementById("approachWalkHost"); const a = h.querySelector("[data-aw-approach]"), u = h.querySelector("[data-aw-unit]"); const vis = (e) => !!e && e.getBoundingClientRect().height > 0; return { a: vis(a), u: vis(u), au: u?.value, ao: a?.options.length }; });
+  const pickers = await page.evaluate(() => { const h = document.getElementById("approachWalkHost"); const a = h.querySelector("[data-aw-approach]"), u = h.querySelector('[data-aw-src="unitTypeSelect"]'); const vis = (e) => !!e && e.getBoundingClientRect().height > 0; return { a: vis(a), u: vis(u), au: u?.value, ao: a?.options.length }; });
   check(`A ${tag}: the walk header has an Approach pull-down and a Unit pull-down`, pickers.a && pickers.u && pickers.ao >= 1, JSON.stringify(pickers));
   check(`B ${tag}: Word by Word on a Range first asks WHICH āyah (a choose-āyah screen, not the question)`, /choose an āyah/i.test(await txt()) && !/Do I know what each word/.test(await txt()), (await txt()).slice(0, 200));
   await page.evaluate(() => { const s = document.querySelector("#approachWalkHost [data-aw-ayah]"); if (s) s.value = s.options[Math.min(1, s.options.length - 1)].value; });
   await press('[data-aw="pickayah"]');
-  check(`B ${tag}: choosing an āyah goes to the question on that one āyah`, /Do I know what each word/.test(await txt()) && /Ayah/.test(await page.evaluate(() => document.querySelector("#approachWalkHost .aw-unit")?.innerText ?? "")), (await txt()).slice(0, 200));
+  check(`B ${tag}: choosing an āyah goes to the question on that one āyah`, /Do I know what each word/.test(await txt()) && (await page.evaluate(() => !!document.querySelector('#approachWalkHost [data-aw-src="ayahSelect"]'))) /* B5: the Unit row now shows the Ayah pull-down where the "Ayah N" chip was */, (await txt()).slice(0, 200));
   await press('[data-aw="next"]'); await press('[data-aw="next"]');
   const btn = await page.evaluate(() => !!document.querySelector('#approachWalkHost [data-aw="wordcard"]'));
   check(`C ${tag}: step 2 offers "Open the Word Card"`, btn && /Learn each word/.test(await txt()));

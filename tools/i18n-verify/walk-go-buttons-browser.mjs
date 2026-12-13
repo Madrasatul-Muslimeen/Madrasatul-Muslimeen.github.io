@@ -48,7 +48,8 @@ async function run(lang, width) {
   const state = () => page.evaluate(() => {
     const h = document.getElementById("approachWalkHost"), sh = h?.querySelector(".aw-sheet");
     const r = (el) => { const b = el.getBoundingClientRect(); return { x: Math.round(b.left), y: Math.round(b.top), r: Math.round(b.right), b: Math.round(b.bottom), h: Math.round(b.height), w: Math.round(b.width) }; };
-    const pill = h?.querySelector(".aw-unit");
+    // Updated in place (QR B5, the Owner's tick 13 Dec 2026): the "Ayah N" chip became the card's Unit row of pull-downs; the three buttons sit as one group under it.
+    const pill = h?.querySelector("[data-aw-unitpick]");
     const go = [...(h?.querySelectorAll("[data-aw-go]") ?? [])].map((b) => ({ go: b.dataset.awGo, text: b.textContent.trim(), label: b.getAttribute("aria-label"), ...r(b) }));
     const back = document.querySelector("#ayahCardBackPill:not([hidden]) [data-ayah-card-back]");
     return {
@@ -108,7 +109,7 @@ async function run(lang, width) {
 
   // paired: the same walk over a Whole Surah has no such buttons
   if (!(await state()).open) { await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back-dismiss]")?.click()); await page.evaluate(() => document.getElementById("tabApproachBtn")?.click()); await page.waitForTimeout(600); await openWalk(); } // a broken way back must not stop the paired check
-  await page.evaluate(() => { const sel = document.querySelector("#approachWalkHost [data-aw-unit]"); if (sel) { sel.value = "surah"; sel.dispatchEvent(new Event("change", { bubbles: true })); } });
+  await page.evaluate(() => { const sel = document.querySelector('#approachWalkHost [data-aw-src="unitTypeSelect"]'); if (sel) { sel.value = "surah"; sel.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForTimeout(900); s = await state();
   check(`${tag} paired: on a Whole Surah the walk shows its pill and NO āyah buttons`, s.open && !!s.pill && s.go.length === 0, JSON.stringify({ open: s.open, pill: s.pill, go: s.go.length }));
   const real = errors.filter((e) => !/Failed to load resource|ERR_(TUNNEL_CONNECTION_FAILED|CERT_AUTHORITY_INVALID|FAILED)/.test(e));

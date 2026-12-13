@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.32",
+    "version": "16.36",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8417,8 +8417,56 @@
     {
       "version": "16.32",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR A3 (#1960): the Ayah card's Approach panel as four titled sections, closed at first, one open at a time.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.33",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "QR B2 (#1961): Learn next's WbW tab as three blocks with their own switch.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.34",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "QR B4 (#1962): Choose a Unit fields sized to their widest option on tablet and computer.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.35",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "QR B5 (#1969): walk card title is the Approach pull-down; Unit pull-downs replace the chip.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.36",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Owner 13 Dec 2026: Study menu icons, Read book, Notes notebook, Vocabulary language, Options gear; Writing unchanged",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8427,8 +8475,12 @@
       }
     }
   ],
-  "nextUnallocated": "16.33",
+  "nextUnallocated": "16.37",
   "nextUnallocatedNote": [
+    "v16.36 was allocated to Icons for every Study menu item, 2026-12-13.",
+    "v16.35 was allocated to QR B5 walk card pickers, 2026-12-13.",
+    "v16.34 was allocated to QR B4 Choose a Unit fit, 2026-12-13.",
+    "v16.33 was allocated to QR B2 Learn next blocks, 2026-12-13.",
     "v16.32 was allocated to QR A3 Ayah card sections, 2026-12-13.",
     "v16.31 was allocated to Room for the harakāt in the Aʿūdhu/Basmalah band, 2026-12-13.",
     "v16.30 was allocated to The view button is a tile: icon above its name, 2026-12-13.",

@@ -24803,3 +24803,32 @@ QR A3 (QR Lead; the Owner's 12 Dec ask, via the Architect): the Āyah card's App
 - The old per-device Word by Word switch (localStorage `qr.ayahSheet.wbwSection`, the Owner, 2 Dec 2026) is no longer read and is NOT cleared: Word by Word is now one of the four sections and starts closed like the others.
 - `app/quranrevival.html`: 8 `.ayah-wbw-*` rules replaced by the `.ayah-sheet .ayah-sec*` rules. No `bn.js` change.
 - Suites: new `tools/i18n-verify/ayah-card-sections-browser.mjs` 157/0 (320 to 1280, English and Bangla), 9 mutations fail by name, plus an Architect hand mutation (the section not reset for the next āyah) failing by name. Updated in place: ayah-action-sheet-boundary, ayah-menu-card, quran-ayah-action-sheet, ayah-card-window, audit-part13-recording.
+
+## v16.33 — 13 Dec 2026 (Sydney) — Learn next's WbW tab as three blocks (#1961, #1973)
+
+QR B2 (QR Lead; the Owner's 5 Dec 2026 screenshots, via the Architect): Learn next's WbW tab as three blocks with their own on/off switch.
+
+- `app/quranrevival.html`: on the WbW tab, `lnBlockHtml()` draws About (the intro sentence), Vocabulary (the "You know N words" badge with its steps) and Coverage (the step tiles), in that order, each a `<section>` with a 44px title button (`aria-expanded`) and a switch drawn on the right. `LN_BLOCKS_START` opens About only; `learnNextBlocks` keeps the reader's choice across the sheet's own redraws (a step tapped, 100 more) and is reset on every `openLearnNextSheet()`. A switch toggles its block in place, with no redraw, so the list keeps its scroll. The Root and Family tabs are unchanged. The titles About, Vocabulary and Coverage already have Bangla, so `bn.js` is unchanged.
+- Suites: new `tools/i18n-verify/learn-next-blocks-browser.mjs` 92/0 (English and Bangla, phone to computer); its 7 mutations fail by name, plus an Architect hand mutation (a switch no longer updates `aria-expanded`). Updated in place: `learn-known-steps-browser` and `vocab-wheel-browser` (both pass).
+
+## v16.34 — 13 Dec 2026 (Sydney) — Choose a Unit fields sized to their widest option (#1962, #1974)
+
+QR B4 (QR Lead; the Owner's 5 Dec 2026 screenshots): in the landing Choose a Unit panel on a tablet or computer, each field is only as wide as its widest option, not a share of the row.
+
+- `app/quranrevival.html` (CSS only): `#wbPanelUnit` sits its fields together from the left (`justify-content: flex-start`, a 0.9rem gap); the rows, the unit line and the selects take their content size (`flex: 0 1 auto`, `width: auto`) with `min-width: 0` down the chain, so a too-narrow panel still shrinks rather than overflows. Study Unit keeps its place when the unit type changes. A phone keeps its own two-row layout.
+- Suites: new `tools/i18n-verify/choose-unit-fit-browser.mjs` 108/0 (320 to 1280, English and Bangla); its 4 mutations fail by name, plus an Architect hand mutation (a 6.5rem gap between fields) failing "the fields sit together". `unit-two-rows-browser.mjs` updated in place: the closed select's arrow allowance went from 22px to the measured 20px (Chromium draws it in 20.8px; "63. Al-Munaafiqoon" is fully shown in its 157.2px select). Its 2 failures ("[en 768] / [en 1280] Study Unit is its own row, above the line") are the same on clean `main` (stale since the 5 Dec one-row tablet layout).
+
+## v16.35 — 13 Dec 2026 (Sydney) — The walk card's title is the Approach pull-down; Unit pull-downs replace the chip (#1969, #1975)
+
+QR B5 (QR Lead; the Owner ticked option B, "pull-downs in place", 13 Dec 2026).
+
+- `app/quranrevival.html`: the Approach walk card's title is a `<select class="aw-title" data-aw-approach>` in the title's own face (bold navy, at least 44px). `walkUnitPickersHtml()` draws a pill-tinted row of labelled pull-downs where the unit chip was, shown by unit type exactly as the Choose a Unit panel shows them; each mirrors a canonical control (`data-aw-src`), so a change sets that control, re-fires its change, waits for a new Surah's data, then re-draws the card at its first screen and puts focus back on the changed pull-down. `syncWalkUnitPickers()` refills the row in place when a late list (Juz, Hizb, Page numbers) arrives.
+- Suites: new `tools/i18n-verify/walk-unit-pickers-browser.mjs` 66/0; its 6 mutations fail by name, plus an Architect hand mutation (no option marked selected in the Unit row) failing "the card shows Al-Kahf" and "on the page's Juz". Updated in place: `approach-walk-choice-browser` and `walk-go-buttons-browser` (both pass).
+
+## v16.36 — 13 Dec 2026 (Sydney) — Icons for every Study menu item
+
+The Owner, 13 Dec 2026, picking from the demo: "Read1 Note2, Leave writing as it is now, vocab1, option1".
+
+- `app/quranrevival.html`: the Study menu's Read (open book), Notes (notebook), Vocabulary (language mark) and Options (gear) each get an inline SVG line icon in gold, drawn from Tabler's shapes (no new library is loaded). Writing sheet keeps its ✍, unchanged, in the same 1.5em slot, so the five line up. The words stay text, so Bangla still translates them.
+
+Browser suites were not run here (no browser in this session); apps-build-check passed.

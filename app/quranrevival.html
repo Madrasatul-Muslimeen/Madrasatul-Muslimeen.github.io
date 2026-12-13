@@ -288,6 +288,12 @@
   #studyPillarMenu[hidden] { display: none; }
   .study-pillar-action { background: white; color: #1F3A6E; border: 0; border-radius: 0.35rem; padding: 0.5rem; text-align: left; font-weight: 700; }
   .study-pillar-action:hover, .study-pillar-action:focus-visible { background: #eef3fb; }
+  /* The Owner, 13 Dec 2026 ("Read1 Note2, Leave writing as it is now, vocab1, option1"): each Study menu item has an icon, drawn inline
+     (Tabler's book, notebook, language and settings shapes), gold line icons in the same 1.5em slot as Writing's ✍, which is unchanged. */
+  .study-pillar-action { display: flex; align-items: center; gap: 0.45rem; }
+  .study-pillar-action .spa-ico { flex: 0 0 1.5em; width: 1.5em; display: inline-flex; align-items: center; justify-content: center; color: #B8862F; line-height: 1; }
+  .study-pillar-action .spa-ico svg { width: 1.15em; height: 1.15em; display: block; }
+  .study-pillar-action[hidden] { display: none; }
   /* Same border/radius/weight/caret language as the nav bar's own category
      buttons and shell round 5's disclosure -- one collapsible idiom on this
      page, not a third novelty. */
@@ -791,12 +797,15 @@
   /* The Owner, 5 Dec 2026 ("unit choice fields can be easily fit in one row in pc n tab"): in the Choose a Unit panel (#wbPanelUnit) Study Unit, its number, Surah and Ayah / From / To
      share ONE row from a tablet up; a phone keeps its two rows (the rule above). The pills, the "Tracking" line and Read / Play keep a full row each. */
   @media (min-width: 600px) {
-    #wbPanelUnit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
+    #wbPanelUnit { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0.45rem 0.9rem; } /* B4: the fields sit together from the left, so Study Unit never moves when the unit changes */
     #wbPanelUnit > #wheelShowSwitch, #wbPanelUnit > #wheelUnitNowLine, #wbPanelUnit > .wheel-unit-go { flex: 1 1 100%; }
-    #wbPanelUnit > .wheel-unit-row { flex: 1 1 12rem; margin: 0; }
-    #wbPanelUnit > #wheelUnitNumRow { flex: 0 1 9rem; }
-    #wbPanelUnit > .wheel-unit-line { flex: 3 1 22rem; flex-wrap: nowrap; margin: 0; }
-    #wbPanelUnit .wheel-unit-row select { max-width: none; }
+    /* B4 (the Owner, 5 Dec 2026 screenshots, QR Lead 13 Dec): each field is only as wide as its widest option, not a share of the row.
+       A <select>'s own auto width IS its widest option in its real font and padding, so the rows and selects take their content size
+       (flex 0 1 auto) and sit together from the left; min-width: 0 down the chain still lets a too-narrow panel shrink rather than overflow. */
+    #wbPanelUnit > .wheel-unit-row { flex: 0 1 auto; margin: 0; min-width: 0; }
+    #wbPanelUnit > .wheel-unit-line { flex: 0 1 auto; flex-wrap: wrap; margin: 0; min-width: 0; }
+    #wbPanelUnit .wheel-unit-line > .wheel-unit-row { flex: 0 1 auto; }
+    #wbPanelUnit .wheel-unit-row select { flex: 0 1 auto; width: auto; max-width: none; }
   }
   /* Decision 64: the next step after choosing a unit -- Read or Play it. */
   .wheel-unit-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5rem 0 0.4rem; }
@@ -1412,6 +1421,13 @@
   #approachWalkHost .aw-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: grid; gap: 10px; min-width: 0; }
   #approachWalkHost .aw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   #approachWalkHost .aw-head h4 { margin: 0; font-size: 1.05rem; color: #1F3A6E; overflow-wrap: anywhere; }
+  /* QR B5: the title IS the Approach pull-down -- the title's own face (bold navy, 1.05rem), at least 44px to tap, never wider than the head */
+  #approachWalkHost .aw-head .aw-title { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 1.05rem; font-weight: 700; color: #1F3A6E; padding: 0 10px; text-overflow: ellipsis; }
+  /* QR B5: the Unit row where the chip was -- one pill-tinted row of small labelled pull-downs that wrap as whole fields */
+  #approachWalkHost .aw-unitpick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; min-width: 0; background: #e8eef7; border-radius: 14px; padding: 6px 10px 8px; }
+  #approachWalkHost .aw-upick { display: grid; gap: 2px; font-size: 0.72rem; font-weight: 600; color: #4a5568; flex: 0 1 auto; min-width: 0; }
+  #approachWalkHost .aw-upick-surah { flex: 1 1 9rem; }
+  #approachWalkHost .aw-upick select { width: 100%; }
   #approachWalkHost button { font-family: 'Inter', sans-serif; font-size: 0.9rem; min-height: 44px; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; cursor: pointer; padding: 0 14px; }
   #approachWalkHost button.aw-primary { background: #1F3A6E; color: #fff; font-weight: 600; }
   #approachWalkHost button.aw-link { border: 0; background: transparent; text-decoration: underline; color: #4a5568; }
@@ -1419,14 +1435,10 @@
   #approachWalkHost a.aw-stumble:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   #approachWalkHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
   #approachWalkHost .aw-x { min-width: 44px; }
-  #approachWalkHost .aw-pickers { display: flex; gap: 8px; flex-wrap: wrap; }
-  #approachWalkHost .aw-pickers label { display: grid; gap: 2px; font-size: 0.72rem; font-weight: 600; color: #4a5568; flex: 1 1 9rem; min-width: 0; }
   #approachWalkHost select { min-height: 40px; max-width: 100%; min-width: 0; border-radius: 10px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; font-size: 0.9rem; padding: 0 8px; }
   #approachWalkHost .aw-nav select { flex: 1 1 6rem; }
-  #approachWalkHost .aw-unit { justify-self: start; background: #e8eef7; border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 600; }
   /* QR A2 (the Owner, 5 Dec 2026): beside the "Ayah N" pill, three ways to the āyah itself; the three keep one row and wrap under the pill as a group */
   #approachWalkHost .aw-unitrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
-  #approachWalkHost .aw-unitrow .aw-unit { flex: 0 0 auto; }
   #approachWalkHost .aw-go { display: flex; gap: 6px; flex: 0 1 auto; min-width: 0; }
   #approachWalkHost .aw-go button { min-height: 44px; padding: 0 10px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
   #approachWalkHost .aw-dots { display: flex; gap: 5px; } #approachWalkHost .aw-dots i { flex: 1; height: 6px; border-radius: 3px; background: #d6dbe4; } #approachWalkHost .aw-dots i.on { background: #1F3A6E; }
@@ -4546,6 +4558,20 @@
   .ln-title { margin: 0; font-size: 1.15rem; }
   .ln-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin-inline-start: auto; border: 1px solid #a98bdc; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
   .ln-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 0.6rem 0.75rem 1.5rem; }
+  /* QR B2: the WbW tab's three blocks -- one title face, a 44px row with a small on/off switch on the right, in Learn next's purple. */
+  .ln-blk { border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; margin: 0 0 0.6rem; overflow: hidden; }
+  .ln-blk-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0; padding: 0.2rem 0.3rem 0.2rem 0.75rem; border: 0; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.95rem; font-weight: 700; text-align: start; cursor: pointer; }
+  .ln-blk-head:focus-visible { outline: 2px solid #4b2a85; outline-offset: -3px; }
+  .ln-blk-title { flex: 1 1 auto; min-width: 0; }
+  .ln-blk-switch { flex: 0 0 auto; position: relative; width: 44px; height: 40px; }
+  .ln-blk-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #8a7fa3; transition: background 0.15s; }
+  .ln-blk-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+  .ln-blk.is-open .ln-blk-switch > span { background: #5b34a0; }
+  .ln-blk.is-open .ln-blk-switch > span::after { left: 18px; }
+  .ln-blk-body { padding: 0.5rem 0.55rem 0.1rem; }
+  .ln-blk-body[hidden] { display: none !important; }
+  .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge, .ln-blk-body > .ln-tiles { margin-bottom: 0.5rem; }
+  .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge { border-color: transparent; } /* the block is the box now; each keeps its own tint */
   .ln-note { margin: 0 0 0.6rem; padding: 0.45rem 0.65rem; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; border: 1px solid #a98bdc; font-size: 0.86rem; line-height: 1.35; }
   /* J47: seven step tiles, each a toggle; four to a row on a phone. */
   /* J55: nine steps -- one row of nine on a wide screen, 5 + 4 on a tablet, three rows of three on a phone. */
@@ -8194,15 +8220,15 @@
         <div id="studyPillarWrap">
           <button type="button" class="qr-tab" id="tabStudyBtn" aria-haspopup="menu" aria-controls="studyPillarMenu" aria-expanded="false" aria-pressed="false">Study</button>
           <div id="studyPillarMenu" role="menu" aria-labelledby="tabStudyBtn" hidden>
-            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView">Read</button>
-            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView">Notes</button>
+            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span>Read</button>
+            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18"/><path d="M13 8l2 0"/><path d="M13 12l2 0"/></svg></span>Notes</button>
             <!-- Issue #421, Owner's answer 30 Sep 2026 ("Both"): the Writing sheet
                  lives here for every reader at every width, and ALSO on the Read
                  and Note bars wherever the bar can hold it without a new line
                  (fitBarButton() below). -->
-            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span aria-hidden="true">✍ </span>Writing sheet</button>
-            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem">Vocabulary</button>
-            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false">Options</button>
+            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span class="spa-ico spa-ico-emoji" aria-hidden="true">✍ </span>Writing sheet</button>
+            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span>Vocabulary</button>
+            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span>Options</button>
           </div>
         </div>
         <!-- Ayah Collections round 2 -- Explore stops being a small drawer
@@ -10779,6 +10805,7 @@
       // reading screen shows an empty number cell for those three units.
       syncReadPickers();
       syncWheelUnitPalette(); // and the Approach view's copy, for the same reason
+      syncWalkUnitPickers(); // QR B5: and the Approach walk card's Unit row, when the card is open
     }
 
     /** What the chosen unit covers, in words. The owner's own rule for a unit
@@ -13433,15 +13460,17 @@
       const tr = quranTrackables.find((x) => x.id === w.approachId);
       // The Owner, 5 Dec 2026: the Approach AND the Unit can be chosen again in the walk's own header.
       const approachOpts = quranTrackables.filter((x) => walkFor(x.id)).map((x) => `<option value="${escapeHtml(x.id)}"${x.id === w.approachId ? " selected" : ""}>${escapeHtml(exploreApproachName(x))}</option>`).join("");
-      const unitOpts = [...unitTypeSelect.options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === currentUnitType ? " selected" : ""}>${escapeHtml(o.textContent)}</option>`).join("");
-      const pickers = `<div class="aw-pickers"><label>${escapeHtml(t("Approach"))}<select data-aw-approach>${approachOpts}</select></label><label>${escapeHtml(t("Unit"))}<select data-aw-unit>${unitOpts}</select></label></div>`;
-      const headHtml = `<div class="aw-head"><h4>${escapeHtml(tr ? exploreApproachName(tr) : "")}</h4><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>${pickers}`;
+      // QR B5 (the Owner, 13 Dec 2026, tick "B: pull-downs in place"): the TITLE is the Approach pull-down, and the unit chip is a row of the
+      // Unit pull-downs (Study Unit, its number, Surah, Ayah / From / To). Each mirrors the canonical Study-options control (the same shape as the
+      // Choose a Unit panel's WHEEL_HUB_MIRRORS): a change sets that control and re-fires its own change, then the card re-draws for the new choice.
+      const headHtml = `<div class="aw-head"><select class="aw-title" data-aw-approach aria-label="${escapeHtml(t("Approach"))}">${approachOpts}</select><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>`;
+      const unitPickersHtml = walkUnitPickersHtml();
       if (walkNeedsAyahChoice(walk, info.unitType)) {
         // Word by Word studies ONE āyah's words at a time: choose which āyah of the unit, then walk it.
         const [from, to] = currentUnitAyahBounds();
         const opts = (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => `<option value="${a.ayah}"${a.ayah === currentAyahNum ? " selected" : ""}>${escapeHtml(num(a.ayah))}</option>`).join("");
         approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">${headHtml}
-          <span class="aw-unit">${escapeHtml(unitChipText(info))}</span>
+          ${unitPickersHtml}
           <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("Choose an āyah"))}</div>
           <p class="aw-q">${escapeHtml(t("Word by Word studies one āyah at a time. Which āyah of this unit?"))}</p>
           <div class="aw-nav"><select data-aw-ayah aria-label="${escapeHtml(t("Choose an āyah"))}">${opts}</select><button type="button" class="aw-primary" data-aw="pickayah">${escapeHtml(t("Study this āyah"))}</button></div></div></div>`;
@@ -13471,11 +13500,24 @@
       else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
       approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">
         ${headHtml}
-        <div class="aw-unitrow"><span class="aw-unit">${escapeHtml(unitChipText(info))}</span>${ay ? walkGoButtonsHtml() : ""}</div>
+        ${unitPickersHtml}${ay ? `<div class="aw-unitrow">${walkGoButtonsHtml()}</div>` : ""}
         <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
         ${text}${body}<p class="aw-result" role="alert" data-aw-result>${escapeHtml(resultText)}</p>${nav}</div></div>`;
       if (screen.kind === "record" && w.saved === null) mountClaimForPicker(approachWalkHost, "[data-aw-record-title]"); // 👥 who this records for
       (approachWalkHost.querySelector(".aw-primary") ?? approachWalkHost.querySelector("[data-aw-stage], [data-aw]"))?.focus();
+    }
+    /** QR B5: the walk's Unit row, mirrors of the canonical unit controls (shown by unit type exactly as the Choose a Unit panel shows them). */
+    function walkUnitPickersHtml() {
+      const numbered = NUMBERED_UNITS.includes(currentUnitType);
+      const pick = (src, label, cls = "") => `<label class="aw-upick${cls}">${escapeHtml(label)}<select data-aw-src="${src.id}">${[...src.options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === src.value ? " selected" : ""}>${escapeHtml(o.textContent)}</option>`).join("")}</select></label>`;
+      return `<div class="aw-unitpick" data-aw-unitpick>${pick(unitTypeSelect, t("Study Unit"))}${numbered ? pick(unitNumSelect, t(UNIT_NUM_LABELS[currentUnitType])) : ""}${pick(surahSelect, t("Surah"), " aw-upick-surah")}${currentUnitType === "ayah" ? pick(ayahSelect, t("Ayah")) : ""}${currentUnitType === "range" ? pick(rangeFromSelect, t("From")) + pick(rangeToSelect, t("To")) : ""}</div>`;
+    }
+    /** QR B5: re-fills the open walk card's Unit row in place (no re-draw of the card) once a late list arrives -- Juz/Hizb/Page numbers
+        fill only after their boundary table loads, the same reason renderUnitNumberPicker() re-syncs the other mirrors. */
+    function syncWalkUnitPickers() {
+      let row;
+      try { row = approachWalk && !approachWalk.hidden ? approachWalkHost.querySelector("[data-aw-unitpick]") : null; } catch { return; } // before the walk's own state exists at start-up
+      if (row) row.outerHTML = walkUnitPickersHtml();
     }
     /** QR A2 (the Owner, 5 Dec 2026): on a walk over ONE āyah, three buttons beside its "Ayah N" pill: its Āyah card, the ONE Ayah View, its Mushaf page. */
     function walkGoButtonsHtml() {
@@ -13557,15 +13599,21 @@
       if (act === "reading") { closeApproachWalk(); closeAllPanels(); tabReadBtn.click(); return; }
       if (act === "nextayah") { setAyahNum(currentAyahNum + 1); w.at = 0; w.saved = null; w.covered = true; renderStudyScreen(); paintApproachWalk(); }
     });
-    approachWalkHost.addEventListener("change", (e) => {
+    approachWalkHost.addEventListener("change", async (e) => {
       const w = approachWalk;
       if (!w) return;
       if (e.target.matches("[data-aw-approach]")) {
         w.approachId = e.target.value; currentTrackableId = w.approachId; trackableSelect.value = w.approachId;
         w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
-      } else if (e.target.matches("[data-aw-unit]")) {
-        unitTypeSelect.value = e.target.value; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      } else if (e.target.matches("[data-aw-src]")) {
+        const srcId = e.target.dataset.awSrc, src = document.getElementById(srcId), want = e.target.value;
+        if (!src) return;
+        src.value = want; src.dispatchEvent(new Event("change", { bubbles: true }));
+        // A new Surah (or a numbered unit in another Surah) loads its āyahs first: re-draw once the page holds the chosen Surah's data.
+        for (let i = 0; i < 100 && approachWalk === w && currentSurahData?.surahNumber !== currentSurahNum; i++) await new Promise((r) => setTimeout(r, 50));
+        if (approachWalk !== w) return;
         w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
+        approachWalkHost.querySelector(`[data-aw-src="${srcId}"]`)?.focus();
       }
     });
     document.addEventListener("keydown", (e) => {
@@ -21892,6 +21940,15 @@
         document.body.appendChild(el);
         el.addEventListener("click", (e) => {
           if (e.target.closest("[data-ln-back]")) { closeLearnNextSheet(); return; }
+          const blk = e.target.closest("[data-ln-blk-toggle]");
+          if (blk) { // QR B2: a block's switch opens or closes it in place (no redraw, so the list keeps its scroll)
+            const id = blk.dataset.lnBlkToggle, open = !learnNextBlocks[id];
+            learnNextBlocks[id] = open;
+            blk.setAttribute("aria-expanded", String(open));
+            blk.closest("[data-ln-blk]")?.classList.toggle("is-open", open);
+            const body = el.querySelector(`[data-ln-blk-body="${id}"]`); if (body) body.hidden = !open;
+            return;
+          }
           if (e.target.closest("[data-ln-more]")) { learnNextShown += LEARN_NEXT_PAGE; renderLearnNextSheet(true); return; }
           if (e.target.closest("[data-ln-review-go]")) {
             openVocabulary({ mode: "menu", step: null, onlyNew: false }).then(() => vocabAction("review")).catch((error) => console.warn("Vocabulary", error));
@@ -22008,9 +22065,15 @@
       el.innerHTML = `<div class="ln-head"><button type="button" class="ln-back" data-ln-back>←<span class="ln-back-w"> ${escapeHtml(t("Back"))}</span></button><h2 class="ln-title">${escapeHtml(t("Learn next"))}</h2>${isWbw ? `<div class="ln-review" data-ln-review>${learnNextReviewHtml()}</div>` : ""}<button type="button" class="ln-close" data-ln-back aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>
         <div class="ln-body" data-ln-scroll>
           ${levelSwitch}
-          ${isWbw ? vocabBadgeHtml() : ""}
-          <p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
-          <div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>
+          ${isWbw
+            // QR B2 (the Owner's 5 Dec screenshots, via the Architect): on the WbW tab three blocks, each with its own on/off
+            // switch, in this order -- (1) the intro sentence (open at first), (2) "You know N words …" with its steps (closed),
+            // (3) the coverage grid (closed). The other tabs keep their open layout.
+            ? lnBlockHtml("intro", t("About"), `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>`)
+              + lnBlockHtml("badge", t("Vocabulary"), vocabBadgeHtml())
+              + lnBlockHtml("grid", t("Coverage"), `<div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`)
+            : `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
+          <div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`}
           ${groupsOn ? knownPanelHtml() : showing}
           ${groupsOn ? "" : `<div class="ln-hide-row"><label class="ln-hide"><input type="checkbox" data-ln-hide${learnNextHide ? " checked" : ""}> <span>${escapeHtml(unit === "word" ? t("Hide words I know ({n} known)", { n: grouped(knownTotal) }) : unit === "root" ? t("Hide roots I have studied ({n} studied)", { n: grouped(knownTotal) }) : t("Hide families I know ({n} known)", { n: grouped(knownTotal) }))}</span></label>${range ? (() => { const left = rows.reduce((n, r) => n + (r.r >= range.from && r.r <= range.to && !lnIsKnown(r) ? 1 : 0), 0); return `<span class="ln-left" data-ln-left>${escapeHtml(unit === "root" ? t("{n} roots left to learn in this range", { n: grouped(left) }) : unit === "family" ? t("{n} families left to learn in this range", { n: grouped(left) }) : t("{n} words left to learn in this range", { n: grouped(left) }))}</span>`; })() : ""}</div>`}
           ${groupsOn ? "" : `<div class="ln-list" data-ln-list>${list}</div>${more}`}
@@ -22018,7 +22081,19 @@
       const next = el.querySelector("[data-ln-scroll]");
       if (next && keep) next.scrollTop = keep;
     }
+    /** QR B2: the WbW tab's three blocks and whether each is open. Every opening of Learn next starts them as the Owner asked
+     *  (the intro open, the other two closed); the sheet's own redraws (a step tapped, 100 more) keep what the reader chose. */
+    const LN_BLOCKS_START = { intro: true, badge: false, grid: false };
+    let learnNextBlocks = { ...LN_BLOCKS_START };
+    function lnBlockHtml(id, title, body) {
+      const open = !!learnNextBlocks[id];
+      return `<section class="ln-blk${open ? " is-open" : ""}" data-ln-blk="${id}">
+            <button type="button" class="ln-blk-head" data-ln-blk-toggle="${id}" aria-expanded="${open}" aria-controls="lnBlk-${id}"><span class="ln-blk-title">${escapeHtml(title)}</span><span class="ln-blk-switch" aria-hidden="true"><span></span></span></button>
+            <div class="ln-blk-body" id="lnBlk-${id}" data-ln-blk-body="${id}"${open ? "" : " hidden"}>${body}</div>
+          </section>`;
+    }
     async function openLearnNextSheet() {
+      learnNextBlocks = { ...LN_BLOCKS_START };
       const { tenantId, subjectPersonId } = wordProgressActor();
       if (!tenantId || !subjectPersonId) return;
       await ensureLearnNext({ tenantId, personId: subjectPersonId, confirmationRequired: !!wordProgressConfirmRequired });
