@@ -108,7 +108,7 @@ try {
             if ([...el.children].some((c) => bad.test(c.textContent))) continue;
             let box = el;  // the whole message box (its Ref line and ✕ too), never a larger panel
             const extra = (n) => n.textContent.replace(el.textContent, "").trim().length;  // text that is not the message itself
-            while (box.parentElement && box.parentElement !== document.body && extra(box.parentElement) < 80) box = box.parentElement;
+            while (box.parentElement && box.parentElement !== document.body && extra(box.parentElement) < 80 && !box.parentElement.querySelector("iframe, input, textarea, h1, h2, h3")) box = box.parentElement;
             box.style.display = "none";
           }
         }).catch(() => {});
