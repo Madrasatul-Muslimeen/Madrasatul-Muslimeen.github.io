@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.26",
+    "version": "16.27",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8345,8 +8345,20 @@
     {
       "version": "16.26",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Surah list header's plain Read title (not a button) is now screen-reader only; the Writing sheet measures row 1 and drops the title, then the button words, when they do not fit, so Close no longer sits on Clear.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.27",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Every sūrah's Aʿūdhu and Basmalah line in the Mushaf (and the Writing sheet's Basmalah) now uses the reader's Qur'an font, the one Read on uses, instead of the never-shipped Amiri.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8355,8 +8367,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.27",
+  "nextUnallocated": "16.28",
   "nextUnallocatedNote": [
+    "v16.27 was allocated to QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font, 2026-12-13.",
     "v16.26 was allocated to QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps, 2026-12-13.",
     "v16.25 was allocated to J106 Ibn Majah draft chapter names, 2026-12-13.",
     "v16.24 was allocated to QR A2 walk card ways to its ayah, 2026-12-13.",
