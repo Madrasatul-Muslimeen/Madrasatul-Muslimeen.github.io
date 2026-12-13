@@ -93,7 +93,8 @@ try {
     const seed = 'DATA.tenantMemberUids[0].roles = ["student"];\nDATA.tenantPeople[0].roles = ["student"];\n';
     const sctx = await newContext(browser, { appLang: "en", viewport: { width: 390, height: 844 }, extraSeedJs: seed });
     const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"').replaceAll('"Ahsan"', '"Student"').replaceAll('"আহসান"', '"ছাত্র"').replaceAll('"Maryam"', '"Child"').replaceAll('"মারইয়াম"', '"শিশু"');
-    await sctx.route("https://www.gstatic.com/firebasejs/*/firebase-auth.js", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub }));
+    // Every Firebase module (auth, firestore, ...) gets the renamed stub; firebase-app.js keeps the harness's re-export.
+    await sctx.route("https://www.gstatic.com/firebasejs/**", (r) => /firebase-app\.js$/.test(r.request().url()) ? r.fallback() : r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub }));
     await sctx.route("**/archive.org/**", (r) => r.abort());
     page = await sctx.newPage();
     const read = async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabReadBtn"); await page.waitForTimeout(3000); };
