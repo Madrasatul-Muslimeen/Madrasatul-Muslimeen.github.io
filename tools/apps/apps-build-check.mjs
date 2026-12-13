@@ -178,11 +178,12 @@ check("files no rule touches are copied exactly (only the expected files differ)
 // 35 -> 36 (15 Nov 2026, v15.02, J120): app/js/sw-register.js#1 keeps MSA's front-door worker registration out of QR's build.
 // 36 -> 37 (13 Dec 2026, the Owner: LDOG off QR): app/ldog-study.html#redirect sends any visit to QR's front page.
 // 37 -> 38 (13 Dec 2026, the Owner: only Writing works in QR): app/js/hidden-modules.js#open-approaches.
-check("every one of QR's edits is in the built file (and there are 38)", () => {
+// 38 -> 39 (13 Dec 2026, the Owner: Explore blocked in QR for now): app/js/hidden-modules.js#explore-locked.
+check("every one of QR's edits is in the built file (and there are 39)", () => {
   const edits = JSON.parse(read(SRC, qs.edits));
   const missing = edits.filter((e) => !read(qrPre, e.file).includes(e.to));
   if (missing.length) throw new Error(missing.map((e) => e.id).join(", "));
-  return edits.length === 38;
+  return edits.length === 39;
 });
 // The Owner, 13 Dec 2026 ("take LDOG module to take off/ hide/ unaccessible for users"): QR shows no LDOG card or menu link,
 // hides it from Continue, and its page sends any visit back to the front page. MSA keeps LDOG (msa.json hides only the four).
@@ -198,7 +199,17 @@ check("QR opens only the Writing Approach; MSA locks none, and quranrevival.html
   const msaHid = read(SRC, "app/js/hidden-modules.js"), qrHid = read(qrPre, "app/js/hidden-modules.js"), page = read(qrPre, "app/quranrevival.html");
   if (!msaHid.includes("export const OPEN_APPROACHES = null;")) throw new Error("MSA's hidden-modules.js does not leave every Approach open");
   if (!qrHid.includes('export const OPEN_APPROACHES = ["approach_05"];')) throw new Error("QR's hidden-modules.js does not open only approach_05");
-  const gates = ["function openApproachWalk(approachId, backLabel, back) {\n      if (isApproachLocked(approachId))", "async function openApproachCardInPane(approachId, backLabel, back) {\n      if (isApproachLocked(approachId))", "function changeCurrentTrackable(id) {\n      if (isApproachLocked(id))", "if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card\n      if (unit === \"ayah\"", 'import { OPEN_APPROACHES } from "./js/hidden-modules.js";', "currentTrackableId = firstOpenApproachId();"];
+  const gates = ["function openApproachWalk(approachId, backLabel, back) {\n      if (isApproachLocked(approachId))", "async function openApproachCardInPane(approachId, backLabel, back) {\n      if (isApproachLocked(approachId))", "function changeCurrentTrackable(id) {\n      if (isApproachLocked(id))", "if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card\n      if (unit === \"ayah\"", 'import { OPEN_APPROACHES, EXPLORE_LOCKED } from "./js/hidden-modules.js";', "currentTrackableId = firstOpenApproachId();"];
+  const missing = gates.filter((g) => !page.includes(g));
+  if (missing.length) throw new Error(`missing: ${missing.map((g) => g.slice(0, 60)).join(" | ")}`);
+  return true;
+});
+// The Owner, 13 Dec 2026 ("block everything on 'Explore' for all users in QR for now"): QR locks Explore; MSA does not.
+check("QR locks Explore (MSA does not), and quranrevival.html stops Explore from opening while it is locked", () => {
+  const msaHid = read(SRC, "app/js/hidden-modules.js"), qrHid = read(qrPre, "app/js/hidden-modules.js"), page = read(qrPre, "app/quranrevival.html");
+  if (!msaHid.includes("export const EXPLORE_LOCKED = false;")) throw new Error("MSA's hidden-modules.js locks Explore");
+  if (!qrHid.includes("export const EXPLORE_LOCKED = true;")) throw new Error("QR's hidden-modules.js does not lock Explore");
+  const gates = ['function setStageView(view) {\n      if (view === "explore" && EXPLORE_LOCKED) { showApproachLockedCard("explore"); return; }', "async function openExplore() {\n      if (EXPLORE_LOCKED) return;"];
   const missing = gates.filter((g) => !page.includes(g));
   if (missing.length) throw new Error(`missing: ${missing.map((g) => g.slice(0, 60)).join(" | ")}`);
   return true;

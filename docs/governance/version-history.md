@@ -1255,3 +1255,4 @@ total). Allocated by the MMSA Architect.
 16.38: Draft bab names: Riyad al-Salihin. Allocated by the MMSA Architect.
 16.39: LDOG off QR. Allocated by the MMSA Architect.
 16.40: Only Writing works in QR. Allocated by the MMSA Architect.
+16.41: Explore locked in QR. Allocated by the MMSA Architect.
