@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.24 on `main`** (13 Dec 2026 Sydney, shown as "v16.24 - 13.Dec.2026"). QR Lead round A2 (the Owner, 5 Dec): the Approach walk card over ONE āyah shows three 44px buttons beside its "Ayah N" pill: 🎴 Ayah Card (this āyah's card), 📖 Read (the ONE Ayah View) and 📜 Mushaf (its Mushaf page), each leaving "Back to the walk", which restores the view, the Mushaf tick and Read on, and reopens the walk at the same step; on any other unit no āyah buttons show. `app/quranrevival.html` only. Suite `tools/i18n-verify/walk-go-buttons-browser.mjs` 102/0 (mutations nogo, noback, nomushaf, norestore, everyunit; an Architect hand mutation opening the next āyah's card failed ×6).
+**Current milestone: v16.25 on `main`** (13 Dec 2026 Sydney, shown as "v16.25 - 13.Dec.2026"). PCF MSA J106 n106l stage 3: draft English chapter names for all 1536 titled chapters of Ibn Majah's Sunan (Hadith Books > Ibn Majah), shown only where the madrasah has no English name of its own. `tools/hadith-data-pull/output/chapter-en-draft/0273IbnMaja.Sunan.JK000141-ara1.json` (new) and `DRAFT_EN_BOOKS` in `app/js/hadith-chapter-en-draft.js` (13 books, 4565 names). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 44/0, --prove 5/5; an Architect hand mutation (ch-777 removed) failed by name. Next: Abu Dawud (1880 chapters).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
