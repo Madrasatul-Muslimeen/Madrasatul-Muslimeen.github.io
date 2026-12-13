@@ -5983,13 +5983,17 @@
   /* The Mushaf's opening line (hifz-renderer.js); placed AFTER the .hifz-line base rule so its size and padding win: Aʿūdhu and the Basmalah in ONE line's height. Narrow page: one above the other; wide page: side by side, Aʿūdhu on the right as Arabic reads. */
   .hifz-opening { flex-direction: row; justify-content: center; align-items: center; height: 14.26cqw; padding: 0; gap: 0; line-height: 1.15; font-size: 4.2cqw; }
   /* The Owner, 13 Dec 2026 (style C, "Auju on the right side"): the line's words sit in ONE framed band, a thin gold border, rounded corners, centred.
-     Narrow page: Aʿūdhu above, a small gold ۞, the Basmalah below; wide page: one row, Aʿūdhu right, ۞, the Basmalah left. The band never grows the line. */
-  .hifz-opening-band { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; max-width: 100%; max-height: 100%; box-sizing: border-box; border: 1px solid #c9a24b; border-radius: 12px; padding: 0.35cqw 3cqw; background: rgba(201,162,75,0.06); }
-  .hifz-opening-band > span { display: block; white-space: nowrap; }
-  .hifz-opening-orn { font-style: normal; font-size: 0.6em; line-height: 1; color: #b08a2e; }
+     One row: Aʿūdhu right, a small gold ۞, the Basmalah left (until 16.31 a narrow page stacked them; see the note below). The band never grows the line. */
+  /* The Owner, 13 Dec 2026 ("the border should be little more wider so the Harakah don't get cut"): the Qur'an font's marks reach 1.37em above the
+     baseline and 0.69em below (measured in fonts/scheherazade.woff2), so each line is 2.1em tall and the band has room inside its border. Two lines
+     stacked that tall would not fit the line's 14.26cqw at a readable size, so the band is ONE row at every width (Aʿūdhu right, ۞, the Basmalah
+     left): 4.2cqw on a narrow page (about 89% of the width), 3.3cqw from 500px. */
+  .hifz-opening-band { display: inline-flex; flex-direction: row; justify-content: center; align-items: center; gap: 2.2cqw; max-width: 100%; max-height: 100%; box-sizing: border-box; border: 1px solid #c9a24b; border-radius: 12px; padding: 0.6cqw 3cqw; background: rgba(201,162,75,0.06); }
+  .hifz-opening-band > span { display: block; white-space: nowrap; line-height: 2.1; }
+  .hifz-opening-orn { font-style: normal; font-size: 0.75em; line-height: 1; color: #b08a2e; }
   .hifz-opening.solo { font-size: 5.6cqw; line-height: 1; }
   .hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; } /* QR B1 (the Owner, 5 Dec 2026): Al-Fātiḥah's Aʿūdhu line at half size, in the Qur'an font (hifz-renderer.js); same line height */
-  @container (min-width: 500px) { .hifz-opening.both { font-size: 3.3cqw; line-height: 1; } .hifz-opening.both .hifz-opening-band { flex-direction: row; gap: 2.2cqw; padding: 1cqw 3cqw; } .hifz-opening.both .hifz-opening-orn { font-size: 0.75em; } }
+  @container (min-width: 500px) { .hifz-opening.both { font-size: 3.3cqw; line-height: 1; } }
   .hifz-line-error { font-size: 13px; color: #a33; text-align: center; }
   .page-flow-ayah { border-bottom: 1px solid #eee; padding-bottom: 0.6rem; margin-bottom: 0.6rem; }
   /* Round 27 -- the ayah that is sounding. A tinted band and a coloured edge

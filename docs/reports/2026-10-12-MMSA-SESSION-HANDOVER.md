@@ -3446,3 +3446,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.28** (2026-12-13): Aʿūdhu and Basmalah in one gold-framed band.
 - **v16.29** (2026-12-13): Abu Dawud chapter names.
 - **v16.30** (2026-12-13): The view button is a tile: icon above its name.
+- **v16.31** (2026-12-13): Room for the harakāt in the Aʿūdhu/Basmalah band.
