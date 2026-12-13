@@ -1,7 +1,8 @@
 // QR B1 (the Owner, 5 Dec 2026; the Architect OKed it 11 Dec 2026): on the Mushaf's page 1 (Al-Fātiḥah) the Aʿūdhu line between the sūrah banner and
 // the Basmalah is AT MOST HALF its old size (5.6cqw -> 2.8cqw) and in the app's Qur'an font (var(--quran-font), the āyāt's font where the page's print
 // glyphs have no Aʿūdhu letters). The line keeps its height, so the page keeps its 15 even lines.
-//   paired allow (ONE fact different, the sūrah): At-Tawbah's lone Aʿūdhu line keeps 5.6cqw and Amiri.
+//   paired allow (ONE fact different, the sūrah): At-Tawbah's lone Aʿūdhu line keeps 5.6cqw. Since v16.27 (the Owner, 13 Dec 2026)
+//   every sūrah's opening line is in the Qur'an font, so At-Tawbah's is too.
 // Widths 390, 800 (tablet), 1280; en and bn. Run from the repository root with serve.js on :8080.
 //
 // Mutations (each makes named checks FAIL):
@@ -21,7 +22,7 @@ function check(name, ok, detail = "") {
 const RULE = '  .hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; }';
 const MUTATIONS = {
   nosize: ["app/quranrevival.html", RULE, ""],
-  nofont: ["app/js/hifz-renderer.js", `Number(line.surah) === 1 && !line.basmalah ? "var(--quran-font, 'Amiri', serif)"`, `Number(line.surah) === 1 && !line.basmalah ? "'Amiri','Traditional Arabic',serif"`],
+  nofont: ["app/js/hifz-renderer.js", `lineEl.style.fontFamily = "var(--quran-font, 'QR Scheherazade', serif)";\n      lineEl.dataset.openingSurah`, `lineEl.style.fontFamily = "'Amiri','Traditional Arabic',serif";\n      lineEl.dataset.openingSurah`],
   allsurahs: ["app/quranrevival.html", RULE, "  .hifz-opening.solo { font-size: 2.8cqw; }"],
   squash: ["app/quranrevival.html", RULE, '  .hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; height: 7.13cqw; }'],
 };
@@ -87,7 +88,7 @@ for (const width of [390, 800, 1280]) {
     const f = await facts(page, 1);
     check(`${tag} precondition: Al-Fātiḥah's page drew its Aʿūdhu line`, !!f, String(f));
     // the paired allow tells the old size: At-Tawbah's line is the same .hifz-opening.solo at 5.6cqw
-    check(`${tag} paired allow: At-Tawbah's lone Aʿūdhu line keeps its size and Amiri`, !!t9 && /Amiri/.test(t9.ff) && !!f && t9.fs > 1.9 * f.fs, JSON.stringify({ t9: t9 && { fs: t9.fs, ff: t9.ff }, f1: f && f.fs }));
+    check(`${tag} paired allow: At-Tawbah's lone Aʿūdhu line keeps its size, in the Qur'an font too`, !!t9 && /QR Scheherazade/.test(t9.ff) && !!f && t9.fs > 1.9 * f.fs, JSON.stringify({ t9: t9 && { fs: t9.fs, ff: t9.ff }, f1: f && f.fs }));
     check(`${tag} Al-Fātiḥah's Aʿūdhu is at most HALF its old size (At-Tawbah's, same page width)`, !!f && !!t9 && f.fs <= t9.fs / 2 + 0.05, JSON.stringify({ f1: f?.fs, t9: t9?.fs }));
     check(`${tag} Al-Fātiḥah's Aʿūdhu is in the app's Qur'an font (QR Scheherazade), not Amiri`, !!f && /QR Scheherazade/.test(f.aff) && !/Amiri/.test(f.aff.split(",")[0]), f?.aff);
     check(`${tag} the line keeps a text line's height (the page keeps its even lines)`, !!f && f.textH > 0 && Math.abs(f.h - f.textH) <= 1, JSON.stringify({ h: f?.h, textH: f?.textH }));

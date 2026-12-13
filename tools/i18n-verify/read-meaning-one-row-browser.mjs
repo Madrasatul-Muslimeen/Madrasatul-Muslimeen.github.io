@@ -115,7 +115,7 @@ for (const lang of ["en", "bn"]) {
     const mids = items.map((e) => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.bottom) / 2); });
     return { mids, surah: document.querySelector("#readListBtn .read-list-word")?.innerText.trim(), eng: document.querySelector('#readMeaningLayersSlot [data-meaning-layer="en"]')?.parentElement.innerText.trim(), mushafWord: document.querySelector("#readMeaningBtn .read-meaning-word")?.getBoundingClientRect().width ?? 0, sw: document.documentElement.scrollWidth };
   });
-  check(`${tag} ☰ "${lang === "en" ? "Surah" : "সূরা"}" (no " list") and the English switch "${lang === "en" ? "Eng" : "ইংরেজি"}"; 📖 an icon alone`, m.surah === (lang === "en" ? "Surah" : "সূরা") && m.eng === (lang === "en" ? "Eng" : "ইংরেজি") && m.mushafWord === 0, JSON.stringify(m));
+  check(`${tag} ☰ "${lang === "en" ? "Surah" : "সূরা"}" (no " list") and the English switch "${lang === "en" ? "Eng" : "ইংরেজি"}"; 📖 a tile with its name (UPDATED IN PLACE 13 Dec 2026: the Owner picked style C for the view button, icon above name, "for all of them", in place of 22 Oct's "Mushaf only icon")`, m.surah === (lang === "en" ? "Surah" : "সূরা") && m.eng === (lang === "en" ? "Eng" : "ইংরেজি") && m.mushafWord > 0, JSON.stringify(m));
   check(`${tag} ☰ Surah, the switches and the tools are ONE row, no sideways scroll`, m.mids.every((y) => Math.abs(y - m.mids[0]) < 6) && m.sw <= 412, JSON.stringify(m));
   await ctx.close();
 }
