@@ -3,8 +3,10 @@
 //   - qr-links.js: the links to pages QR does not hold (J02 S4);
 //   - qr-explore-asma-fit.js: on Quran Study, Explore → Asma ul Husna's wheel labels kept inside their slices (J02 S4c).
 import { startQrLinks } from "./qr-links.js";
+import { startKnowledgeLinks } from "./qr-knowledge-links.js";
 
 startQrLinks();
+startKnowledgeLinks(); // "QuranRevival Knowledge" in the Home menu; the version number opens What's new (the Owner, 14 Dec 2026)
 if (document.getElementById("asmaXWheelContainer")) {
   import("./qr-explore-asma-fit.js").then((m) => m.startExploreAsmaFit()).catch((err) => console.warn("Asma wheel fit not started:", err.message));
 }

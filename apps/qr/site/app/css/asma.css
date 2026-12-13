@@ -273,5 +273,6 @@ body.qa-poster-open { overflow: hidden; }
   font-size: 0.9rem;
 }
 .qa-update[hidden] { display: none; }
+.qa-update .qa-update-new { display: inline-flex; align-items: center; min-height: 40px; color: inherit; } /* QuranRevival Knowledge */
 .qa-update button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--gold); color: var(--on-gold); font-weight: 700; cursor: pointer; }
 .qa-noscript { padding: 16px; text-align: center; }

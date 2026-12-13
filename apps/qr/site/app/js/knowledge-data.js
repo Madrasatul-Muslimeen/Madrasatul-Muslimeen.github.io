@@ -1,0 +1,163 @@
+// QR-only (the Owner, 14 Dec 2026 Sydney: "QuranRevival Knowledge"): what app/knowledge.html shows.
+//   HOWTO    one entry per part of the app a reader can use today: a picture (img/knowledge/<id>.jpg, taken by
+//            tools/apps/qr-verify/knowledge-browser.mjs with SHOTS=…, refreshed after each release by the
+//            qr-knowledge-shots workflow) and two or three plain steps. A part that is locked for now goes in SOON.
+//   SOON     parts that show a lock or are gone for now: one line each, no picture.
+//   RELEASES newest first. A release that changes what a QR reader sees adds ONE plain line here (or two), in the
+//            same PR; MSA-only changes (Hadith books, Stumble, other modules) are left out. Older months are grouped.
+// English only for now: the page says so in Bangla. Keep every step true to the screen it describes.
+
+export const HOWTO = [
+  {
+    group: "Getting started",
+    items: [
+      { id: "front", title: "The front page", steps: [
+        "Tap Quran Study or Asma ul Husna to open it.",
+        "EN / বাং changes the language everywhere in the app; Night / Light changes the look.",
+        "The version number at the bottom opens What's new.",
+      ] },
+      { id: "home-menu", title: "The Home menu", steps: [
+        "In Quran Study, tap Home at the top left.",
+        "Sign in with Google here to keep your progress and notes in your account.",
+        "QuranRevival Knowledge and the Screensaver settings are here too.",
+      ] },
+    ],
+  },
+  {
+    group: "Quran Study",
+    items: [
+      { id: "approach", title: "The Approach wheel", steps: [
+        "Quran Study opens on the wheel of Approaches: the ways to study an āyah.",
+        "Tap Writing to study by writing. The other Approaches show a lock for now.",
+      ] },
+      { id: "study-menu", title: "The Study menu", steps: [
+        "Tap Study in the bottom bar.",
+        "Choose Read, Notes, Writing sheet, Vocabulary or Options.",
+      ] },
+      { id: "read", title: "Reading an āyah", steps: [
+        "Tap Study, then Read.",
+        "◂ ▸ move one āyah; ⏮ ⏭ move one unit. ▶ plays the recitation and ■ stops it.",
+        "Show chooses English, Bangla and Word by Word under the Arabic.",
+      ] },
+      { id: "mushaf", title: "The printed Mushaf page", steps: [
+        "On the Read bar, tap 📜 Mushaf to see the printed page.",
+        "‹ › turn one page back or on.",
+      ] },
+      { id: "where", title: "Where this āyah is", steps: [
+        "Tap 📍 on the Read bar.",
+        "It lists the āyah's Ruku', Page, Hizb, Juz and Surah; tap one to open its card.",
+      ] },
+      { id: "search", title: "Search the Qur'an", steps: [
+        "Tap 🔍 on the Read bar.",
+        "Type a word, a surah's name or an āyah number to go there.",
+      ] },
+      { id: "word-card", title: "The Word card", steps: [
+        "Tap an Arabic word while reading to open its Word card.",
+        "It shows the word's meaning, its root and its forms, level by level.",
+        "Mark how well you know the word; Vocabulary keeps the count.",
+      ] },
+      { id: "notes", title: "Notes", steps: [
+        "Tap Study, then Notes.",
+        "Write what you learned from the āyah on screen. Sign in to keep your notes.",
+      ] },
+      { id: "writing", title: "Writing sheet", steps: [
+        "Tap Study, then Writing sheet.",
+        "Practise writing the Arabic of the āyah on screen.",
+      ] },
+      { id: "vocabulary", title: "Vocabulary", steps: [
+        "Tap Study, then Vocabulary.",
+        "Learn next lists the Qur'an's words, the most frequent first, and shows how many you know.",
+      ] },
+      { id: "options", title: "Options", steps: [
+        "Tap Study, then Options.",
+        "Choose what to study (surah or unit) and how the reading shows.",
+      ] },
+      { id: "journey", title: "Mapping My Journey", steps: [
+        "Tap Mapping My Journey in the bottom bar.",
+        "Your notes, kept in folders. You need to be signed in.",
+      ] },
+    ],
+  },
+  {
+    group: "Asma ul Husna",
+    items: [
+      { id: "asma", title: "The 99 Names", steps: [
+        "On the front page, tap Asma ul Husna.",
+        "Tap a Name for its meaning, its poster, and the āyāt and hadith it is named in.",
+        "Mark a Name as studied; the ticks stay on this device. No sign-in needed.",
+      ] },
+      { id: "asma-groups", title: "Groups", steps: [
+        "Tap Groups to see the Names in their groups, on a wheel.",
+      ] },
+    ],
+  },
+];
+
+export const SOON = [
+  "Explore: locked for now. It opens for the next level of study, once you've understood at least half of the Vocabulary and studied the Āyāt Word by Word.",
+  "The Approaches other than Writing: locked for now. They open one by one, En Shaa Allah.",
+];
+
+export const RELEASES = [
+  { v: "16.45", date: "14 Dec 2026", lines: [
+    "New: QuranRevival Knowledge, with how to use each part of the app and what each release brings. Find it in the Home menu, on the front page, under Asma ul Husna, or tap the version number.",
+  ] },
+  { v: "16.44", date: "14 Dec 2026", lines: ["Explore's card explains when it opens, with buttons to the Vocabulary List and the Word Cards."] },
+  { v: "16.43", date: "14 Dec 2026", lines: ["Asma ul Husna's hadith now say Rasulullah Sallallahu A'laihi Wa Sallam, and Rabb where it means Allah."] },
+  { v: "16.42", date: "14 Dec 2026", lines: ["The hadith shown with an āyah use the same words."] },
+  { v: "16.41", date: "14 Dec 2026", lines: ["Explore is locked for now."] },
+  { v: "16.40", date: "14 Dec 2026", lines: ["Only the Writing Approach works for now; the others show a lock and open one by one."] },
+  { v: "16.39", date: "14 Dec 2026", lines: ["Learn Deen On-the-Go is no longer part of QuranRevival."] },
+  { v: "16.37", date: "14 Dec 2026", lines: ["Track: choose the Approach first."] },
+  { v: "16.36", date: "13 Dec 2026", lines: ["Every item in the Study menu has its own icon."] },
+  { v: "16.32 to 16.35", date: "13 Dec 2026", lines: [
+    "The Āyah card's Approach panel in four titled parts; Learn next's Word by Word in three blocks.",
+    "Choose a Unit: the boxes fit their choices, and pull-downs replace the chip.",
+  ] },
+  { v: "16.30", date: "13 Dec 2026", lines: ["The view buttons are tiles, with the icon above the name."] },
+  { v: "16.27 to 16.31", date: "13 Dec 2026", lines: ["In the Mushaf, Aʿūdhu billāh and the Bismillah sit in one gold-framed band, in the Qur'an's font, with room for the ḥarakāt."] },
+  { v: "16.26", date: "13 Dec 2026", lines: ["The surah list's top bar is tidier, and the Writing sheet's buttons no longer overlap."] },
+  { v: "16.21 to 16.24", date: "13 Dec 2026", lines: [
+    "Al-Fātiḥah starts with the Bismillah always in its band.",
+    "The Approach walk card gives three ways to its āyah.",
+  ] },
+  { v: "16.19", date: "12 Dec 2026", lines: ["🏠 Home is in the Ayah view on phones."] },
+  { v: "16.16", date: "12 Dec 2026", lines: ["Al-Fātiḥah's Aʿūdhu billāh plays offline."] },
+  { v: "16.13", date: "6 Dec 2026", lines: ["Fixes: the Aʿūdhu card, Bangla bookmark captions and the offline list."] },
+  { v: "15.62 to 15.66", date: "5 Dec 2026", lines: ["A text-size sheet; the Approach walk gets pull-downs and a Word card link."] },
+  { v: "15.55 to 15.61", date: "3 to 4 Dec 2026", lines: [
+    "Aʿūdhu billāh and the Bismillah open their Āyah card, and their words open the Word card.",
+    "Words you are learning get a tint; a new Mastered stage; tappable Already-known chips.",
+  ] },
+  { v: "15.51 to 15.54", date: "3 Dec 2026", lines: [
+    "The Approach walk: a question, ways to study, a check and a record.",
+    "English, Bangla and Word by Word on the Read bar menu in every view; 44 Bangla āyāt corrected by hand.",
+  ] },
+  { v: "15.29 to 15.50", date: "30 Nov to 3 Dec 2026", lines: [
+    "Aʿūdhu billāh and the Bismillah at the start of every sūrah, on screen and in the recitation.",
+    "Built-in bookmarks under \"Bookmark Set for You\".",
+    "Choose the order of reciters; a refresh brings you back to where you were reading.",
+    "The al-Wāqiʿah recording can be saved for offline and downloaded.",
+    "Invites can open in QuranRevival.",
+  ] },
+  { month: "November 2026", lines: [
+    "One Ayah view with \"Read on\", and the printed Mushaf page.",
+    "The Word card: five levels, Root and Forms, and marks for how well you know a word.",
+    "Learn next: the words left to learn in the range you choose, and \"Already known\".",
+    "Notes written offline are kept and saved later; recitation can be saved for offline, a sūrah at a time or the whole Qur'an.",
+    "Each āyah shows a status stripe; the Āyah card gains Eras and Tafsīr tabs.",
+    "Pop-ups can be minimised, made full screen, moved and resized.",
+    "The Bewley English translation, and a choice of English translation.",
+    "QuranRevival installs as its own app; Google sign-in works in Brave, Safari and Firefox.",
+  ] },
+  { month: "October 2026 (from v11.39)", lines: [
+    "QuranRevival is built from the same source as the Madrasah's app, so both get each fix together.",
+    "The Word card's five levels, and Go to its āyah.",
+    "Bookmarks for the whole family, with a choice of unit.",
+    "Learn next: the Qur'an's words in order of how often they occur, and the Vocabulary review schedule kept in your account.",
+    "Āyah posters; Bangla transliteration everywhere.",
+    "The Notes pane as a window beside the reading.",
+    "QuranRevival opens offline and its first visit is about 2 seconds faster.",
+    "Large text sizes fit across Quran Study.",
+  ] },
+];
