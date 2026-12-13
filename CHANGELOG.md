@@ -24776,3 +24776,12 @@ PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the A
 - `tools/hadith-data-pull/output/chapter-en-draft/0275AbuDawudSijistani.Sunan.JK000142-ara1.json` (new): 1880 draft English names, one for every chapter with an Arabic title (ch-2 to ch-1881), translated from the bab titles. Islamic terms carry a short gloss on first use; no two names are identical (repeated titles are marked "(another chapter)" or name their book), and untitled chapters read "<Book> (an untitled chapter)".
 - `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (14 books).
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 14 books, about 6445 names, Abu Dawud added to the every-titled-chapter list. 46/0; --prove 5/5; a hand mutation (ch-1500 removed) failed that check by name.
+
+## v16.30 — 13 Dec 2026 (Sydney) — The view button is a tile: icon above its name
+
+The Owner, 13 Dec 2026: "The buttons of all three view mode, can you build some other prominent, elegant look button for all of them?" They picked style C.
+
+- `app/quranrevival.html`: `#readMeaningBtn` is a tile: the view's icon (16px) above its name (11px), about 58px wide, 12px corners, a thin border, white face with a light shadow; the pressed state stays navy. It stays 40px tall. A two-word name ("ONE Ayah View", "Printed page") sits on two short lines at 10px with a 14px icon. Its width comes from the name, so where a rule hides the name for room (under 360px, the bare full screen with ‹ ›, the switches on the bar, the back slot) it is the 40px tile as before. The rule that made it the icon alone below 600px is gone.
+- `tools/i18n-verify/read-meaning-one-row-browser.mjs`: at 412 📖 now shows its name (updated in place, reason recorded).
+
+Browser suites were not run here (no browser in this session); apps-build-check passed.
