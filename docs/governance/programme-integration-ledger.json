@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.33",
+    "version": "16.34",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8429,8 +8429,20 @@
     {
       "version": "16.33",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR B2 (#1961): Learn next's WbW tab as three blocks with their own switch.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.34",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR B4 (#1962): Choose a Unit fields sized to their widest option on tablet and computer.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8439,8 +8451,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.34",
+  "nextUnallocated": "16.35",
   "nextUnallocatedNote": [
+    "v16.34 was allocated to QR B4 Choose a Unit fit, 2026-12-13.",
     "v16.33 was allocated to QR B2 Learn next blocks, 2026-12-13.",
     "v16.32 was allocated to QR A3 Ayah card sections, 2026-12-13.",
     "v16.31 was allocated to Room for the harakāt in the Aʿūdhu/Basmalah band, 2026-12-13.",
