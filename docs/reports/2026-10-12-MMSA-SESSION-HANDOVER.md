@@ -3439,3 +3439,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.21** (2026-12-12): Al-Fatihah start markers and Bismillah.
 - **v16.22** (2026-12-12): Darimi draft chapter names.
 - **v16.23** (2026-12-12): Fatiha Audhu line half size.
+- **v16.24** (2026-12-13): QR A2 walk card ways to its ayah.

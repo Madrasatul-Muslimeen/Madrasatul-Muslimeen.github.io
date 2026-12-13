@@ -24727,3 +24727,10 @@ QR Lead round B1 (PR #1952; the Owner's screenshot of 5 Dec 2026 on v15.63). Rev
 - `app/quranrevival.html`: `.hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; }` (was 5.6cqw): 14.8px at 800 and 1280 (was 29.6px), 9.1px on a 390px phone. The line keeps its height. At-Tawbah's lone line and every Aʿūdhu + Basmalah line are unchanged.
 - `tools/i18n-verify/fatiha-audhu-size-browser.mjs` (new): 48/0 at 390/800/1280 in en and bn; mutations nosize (12 FAIL), nofont (6), allsurahs (12), squash (6), each failing by name. Architect hand mutation (the font given to At-Tawbah too) failed its paired-allow check ×6. `apps-build-check` 59/0; QR build clean.
 - Possible follow-ups the Lead offered, not done: a minimum size on phones (e.g. 12px); composing Aʿūdhu from the exact QCF glyphs.
+
+## v16.24 — 13 Dec 2026 (Sydney) — The Approach walk card's three ways to its āyah (#1956)
+
+QR Lead round A2 (PR #1954; the Owner, 5 Dec 2026). Reviewed and released by the Architect.
+
+- `app/quranrevival.html`: on a walk over ONE āyah, `walkGoButtonsHtml()` draws three buttons beside the "Ayah N" pill (🎴 Ayah Card, 📖 Read, 📜 Mushaf; 44px, wrapping under the pill as one group on a 390px phone). `walkGoTo()` opens the āyah's card, the ONE Ayah View (Read on switched off) or its Mushaf page, and leaves "Back to the walk" (`setAppReturn()`, the way-back law): Back restores the screen, the Mushaf tick and Read on as they were and reopens the walk at the same step. On a Range, Surah, Juz etc. no āyah buttons show. Labels reuse strings that already have Bangla; bn.js untouched.
+- `tools/i18n-verify/walk-go-buttons-browser.mjs` (new): 102/0 at 390/800/1280 in en and bn; mutations nogo (60 FAIL), noback (48), nomushaf (6), norestore (6), everyunit (6), each failing by name. Architect hand mutation (Ayah Card opening the next āyah) failed ×6. `approach-walk-browser` 33/0; `apps-build-check` 59/0; QR build clean.
