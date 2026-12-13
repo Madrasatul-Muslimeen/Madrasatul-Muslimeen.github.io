@@ -2,20 +2,19 @@
 # service: GitHub minutes on this public repository.
 #
 # Builds QR, runs tools/apps/qr-verify/knowledge-browser.mjs with SHOTS=apps/qr/site/app/img/knowledge, and:
-#   - after a release (a push to main that changes app/js/version.js) or when run by hand on main: opens a small PR
-#     with the new pictures, so the How to use pictures follow the app. They go live with the next QR build.
+#   - when run by hand on main: pushes the new pictures to an auto/qr-knowledge-shots-<sha> branch (GitHub Actions may
+#     not open PRs in this repository, so a session opens one from that branch).
 #   - on a pull request from this repository that changes the page's words, the pictures' script or this file: adds the
 #     new pictures to the pull request's own branch as one commit (and keeps them as a run artifact), so they ride with
 #     the change and a reviewer sees them. A push made with this token starts no other workflow.
+#     Every release that changes what a QR reader sees adds a line to knowledge-data.js, so its PR refreshes the pictures.
+#     (Until 14 Dec 2026 a release on main also ran this, but the bot cannot open PRs here, so that only left branches.)
 #
 # THE WAY BACK: delete this file. Nothing else depends on it; the page shows its steps without pictures.
 
 name: qr-knowledge-shots
 
 on:
-  push:
-    branches: [main]
-    paths: [app/js/version.js]
   pull_request:
     paths:
       - apps/qr/site/app/js/knowledge-data.js
