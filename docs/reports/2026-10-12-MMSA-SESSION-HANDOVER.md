@@ -3457,3 +3457,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.39** (2026-12-13): LDOG off QR.
 - **v16.40** (2026-12-13): Only Writing works in QR.
 - **v16.41** (2026-12-13): Explore locked in QR.
+- **v16.42** (2026-12-13): Rasulullah and Rabb in every Hadith book.
