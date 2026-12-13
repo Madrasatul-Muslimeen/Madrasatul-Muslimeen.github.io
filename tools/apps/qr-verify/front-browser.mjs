@@ -16,8 +16,9 @@ const check = (ok, what) => { ok ? pass++ : fail++; console.log(`${ok ? "ok  " :
 
 check(fs.readFileSync("index.html", "utf8") === fs.readFileSync("app/index.html", "utf8"), "index.html and app/index.html are the same file");
 
-const CARDS = { qfQuran: "/app/quranrevival.html", qfAsma: "/app/asma.html", qfLdog: "/app/ldog-study.html" };
-const TITLES = { en: ["Quran Study", "Asma ul Husna", "Learn Deen On-the-Go"], bn: ["কুরআন অধ্যয়ন", "আসমাউল হুসনা", "চলার পথে দ্বীন শিক্ষা"] };
+// UPDATED IN PLACE (13 Dec 2026, the Owner: LDOG off QR): two cards now, Quran Study and Asma.
+const CARDS = { qfQuran: "/app/quranrevival.html", qfAsma: "/app/asma.html" };
+const TITLES = { en: ["Quran Study", "Asma ul Husna"], bn: ["কুরআন অধ্যয়ন", "আসমাউল হুসনা"] };
 const browser = await chromium.launch();
 try {
   for (const width of [390, 1400]) for (const lang of ["en", "bn"]) {
@@ -48,8 +49,8 @@ try {
       bg: getComputedStyle(document.body).backgroundColor,
     }));
     check(r.lang === lang && r.stored === lang, `${tag} the language switch sets the page and mm_app_lang (${r.lang}, ${r.stored})`);
-    check(JSON.stringify(r.titles) === JSON.stringify(TITLES[lang]), `${tag} three cards: ${r.titles.join(" · ")}`);
-    check(r.cards.length === 3 && r.cards.every((c) => CARDS[c.id] === c.href), `${tag} the cards open Quran Study, Asma and LDOG (${r.cards.map((c) => c.href).join(", ")})`);
+    check(JSON.stringify(r.titles) === JSON.stringify(TITLES[lang]), `${tag} two cards: ${r.titles.join(" · ")}`);
+    check(r.cards.length === 2 && r.cards.every((c) => CARDS[c.id] === c.href), `${tag} the cards open Quran Study and Asma (${r.cards.map((c) => c.href).join(", ")})`);
     const big = width < 600 ? r.cards.every((c) => c.w >= width - 40 && c.h >= 120) : r.cards.every((c) => c.w >= 300 && c.h >= 220) && new Set(r.cards.map((c) => Math.round(c.h))).size === 1;
     check(big, `${tag} the cards are large and even (${r.cards.map((c) => `${Math.round(c.w)}x${Math.round(c.h)}`).join(", ")})`);
     for (const c of r.cards) { const s = await (await fetch(base + c.href)).status; if (s !== 200) check(false, `${tag} ${c.href} exists (${s})`); }

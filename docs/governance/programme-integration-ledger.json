@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.38",
+    "version": "16.39",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8489,8 +8489,20 @@
     {
       "version": "16.38",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J106 n106m stage 1",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.39",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR only: LDOG is taken off QuranRevival's front page, menu and Continue strip, and its page sends any visit to the front page; MSA unchanged.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8499,8 +8511,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.39",
+  "nextUnallocated": "16.40",
   "nextUnallocatedNote": [
+    "v16.39 was allocated to LDOG off QR, 2026-12-13.",
     "v16.38 was allocated to Draft bab names: Riyad al-Salihin, 2026-12-13.",
     "v16.37 was allocated to Track tab: Approach pull-down first, 2026-12-13.",
     "v16.36 was allocated to Icons for every Study menu item, 2026-12-13.",

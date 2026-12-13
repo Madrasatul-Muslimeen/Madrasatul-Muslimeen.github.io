@@ -87,7 +87,7 @@ const STUDY_LINKS = [
   { href: "naturelife-study.html", moduleId: "naturelife", label: "Nature-Life" },
   { href: "life-skill.html", moduleId: "lifeskill", label: "Life Skill" },
   { href: "health-study.html", moduleId: "health", label: "Health" },
-  { href: "ldog-study.html", label: "Learn Deen On-the-Go" },
+  { href: "ldog-study.html", moduleId: "ldog", label: "Learn Deen On-the-Go" }, // moduleId so an app can hide it (QR hides LDOG, the Owner 13 Dec 2026); MSA shows it as before
   { href: "asma-study.html", label: "Asma ul Husna" }, // Phase 13 round 1
 ];
 
