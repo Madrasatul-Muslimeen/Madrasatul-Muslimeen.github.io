@@ -96,6 +96,8 @@ for (const [w, h] of [[390, 844], [1280, 900]]) {
   const back = await read();
   check(`${tag} unticking brings it back to First 10, and the % returns (${back.first10})`, back.list.some((x) => x.normalize("NFC").includes(allahTxt.normalize("NFC"))) && back.list.length === 10 && back.first10 === before.first10, JSON.stringify([back.first10, back.list]));
   if (w === 390) {
+    // UPDATED IN PLACE, QR B2: the tiles are in the Coverage block, which starts closed; open it as a reader does.
+    await page.evaluate(() => { const b = document.querySelector('#learnNextSheet [data-ln-blk-toggle="grid"]'); if (b?.getAttribute("aria-expanded") === "false") b.click(); });
     const rows = await page.evaluate(() => { const t = [...document.querySelectorAll("#learnNextSheet .ln-tiles > .ln-tile")].map((e) => Math.round(e.getBoundingClientRect().top)); const ys = [...new Set(t)]; return ys.map((y) => t.filter((v) => v === y).length); });
     check(`${tag} the phone tile row is 1 + 3+3+3 (rows: ${rows.join("+")})`, JSON.stringify(rows) === "[1,3,3,3]", JSON.stringify(rows));
   }
