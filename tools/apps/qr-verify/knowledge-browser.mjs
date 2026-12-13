@@ -98,6 +98,20 @@ try {
     await sctx.route("**/archive.org/**", (r) => r.abort());
     page = await sctx.newPage();
     const read = async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabReadBtn"); await page.waitForTimeout(3000); };
+    // The stub cannot save a new Note, so the Notes picture would show two save errors no reader sees: hide just those messages.
+    const hideStubSaveErrors = async () => {
+      for (const f of page.frames()) {
+        await f.evaluate(() => {
+          const bad = /could not be made just now|did not go through/;
+          for (const el of document.querySelectorAll("body *")) {
+            if (el.offsetParent === null || !bad.test(el.textContent)) continue;
+            if ([...el.children].some((c) => bad.test(c.textContent))) continue;
+            (el.closest('[role="alert"], [role="status"], [class*="toast"], [class*="error"], [class*="msg"]') || el).style.display = "none";
+          }
+        }).catch(() => {});
+      }
+      await page.waitForTimeout(300);
+    };
     const RECIPES = {
       front: async () => { await page.goto(base + "/", { waitUntil: "load" }); },
       "home-menu": async () => { await study(); await tap("#topNav .nav-cat-home > summary"); },
@@ -108,7 +122,7 @@ try {
       where: async () => { await read(); await tap("#readLocBtn"); },
       search: async () => { await read(); await tap("#readSearchBtn"); },
       "word-card": async () => { await read(); await page.$$eval(".ayah-word-clickable", (els) => { const shown = els.filter((e) => e.offsetParent); shown[shown.length - 1]?.click(); }); await page.waitForTimeout(2500); },
-      notes: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabNoteBtn"); await page.waitForTimeout(2500); },
+      notes: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabNoteBtn"); await page.waitForTimeout(2500); await hideStubSaveErrors(); },
       writing: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabWritingBtn"); await page.waitForTimeout(2500); },
       vocabulary: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabVocabularyBtn"); await page.waitForTimeout(2500); },
       options: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabStudyOptionsBtn"); await page.waitForTimeout(1000); },
