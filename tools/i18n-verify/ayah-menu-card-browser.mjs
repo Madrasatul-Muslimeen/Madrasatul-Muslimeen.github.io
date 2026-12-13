@@ -9,6 +9,9 @@
 //   cardorder   the Approach block is back below the status blocks            -> "Approach first" FAILS
 //   nocardhome  no 🏠 on the card's header                                   -> the card-home checks FAIL
 //   nowbwswitch the section has no switch                                    -> the switch checks FAIL
+// UPDATED in place, QR A3 (the Owner via the Architect, 12 Dec 2026): Word by Word is now one of the card's titled sections. Its
+// switch (the 44px row with the switch drawn on its right) starts OFF, like every section, and a reopened card starts closed
+// again, so the old "on by default" and "kept on this device" checks now read "off at first" and "a reopened card starts closed".
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 let pass = 0, fail = 0;
@@ -22,7 +25,7 @@ const MUT = {
   nobarhome: [PAGE, '{ const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }', '{ const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = true; }'],
   cardorder: [SHEET, '      <div class="ayah-sheet-body">${pickerHtml}</div>\n      <div class="ayah-sheet-status" data-ayah-sheet-status>', '      <div class="ayah-sheet-status" data-ayah-sheet-status>', '        </div>${statusBlocksHtml}\n      </div>\n', '        </div>${statusBlocksHtml}\n      </div>\n      <div class="ayah-sheet-body">${pickerHtml}</div>\n'],
   nocardhome: [SHEET, '${intro?.opening ? "" : `<button type="button" class="ayah-sheet-homebtn"', '${true ? "" : `<button type="button" class="ayah-sheet-homebtn"'],
-  nowbwswitch: [SHEET, '<button type="button" class="ayah-wbw-switch', '<button hidden type="button" class="ayah-wbw-switch'],
+  nowbwswitch: [SHEET, '<span class="ayah-sec-switch" aria-hidden="true"><span></span></span>', ''],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -71,23 +74,26 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
     const s = document.querySelector("[data-ayah-sheet]"); if (!s) return null; const r = (e) => { if (!e) return null; const x = e.getBoundingClientRect(); return { l: x.left, r: x.right, t: x.top, b: x.bottom, w: x.width, h: x.height }; };
     const body = s.querySelector(".ayah-sheet-body"), status = s.querySelector("[data-ayah-sheet-status]"), head = s.querySelector(".ayah-sheet-header"), tools = s.querySelector(".ayah-sheet-head-tools");
     return { key: s.dataset.unitKey, body: r(body), status: r(status), home: r(s.querySelector("[data-ayah-sheet-home]")), close: r(s.querySelector(".ayah-sheet-close")), back: r(s.querySelector(".ayah-sheet-homeback")), tools: r(tools), head: r(head),
-      sw: r(s.querySelector("[data-ayah-sheet-wbw-switch]")), swOn: s.querySelector("[data-ayah-sheet-wbw-switch]")?.getAttribute("aria-checked"), wbwBodyHidden: s.querySelector("[data-ayah-sheet-wbwbody]")?.hidden, order: body && status ? !!(body.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING) : null };
+      sw: r(s.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch')), swOn: s.querySelector('[data-ayah-sec-head="wbw"] [data-ayah-sec-toggle]')?.getAttribute("aria-expanded"), wbwBodyHidden: s.querySelector('[data-ayah-sec-body="wbw"]')?.hidden, order: body && status ? !!(body.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING) : null };
   });
   check(`${tag} the Ayah Card tile opens the card of āyah 1:3`, !!card && /1:3/.test(card.key ?? ""), JSON.stringify(card?.key));
   if (card) {
     check(`${tag} the card: the Approach block comes first, under the two top bars (before the status blocks)`, card.order === true && !!card.body && !!card.tools && card.body.t >= card.tools.b - 2 && card.body.t < card.status.t, JSON.stringify({ o: card.order, body: card.body, tools: card.tools, status: card.status }));
     check(`${tag} the card: 🏠 Home is in the top bar beside ×, a ≥40px target, left of ×`, !!card.home && !!card.close && card.home.w >= 40 && card.home.h >= 40 && card.home.r <= card.close.l + 1 && Math.abs(card.home.t - card.close.t) < 6, JSON.stringify({ home: card.home, close: card.close, back: card.back }));
-    check(`${tag} the card's Word by Word section has an on/off switch (a ≥40px target), on by default`, !!card.sw && card.sw.h >= 40 && card.swOn === "true" && card.wbwBodyHidden === false, JSON.stringify({ sw: card.sw, on: card.swOn, hidden: card.wbwBodyHidden }));
+    check(`${tag} the card's Word by Word section has an on/off switch (a ≥40px target), off at first`, !!card.sw && card.sw.h >= 40 && card.sw.w >= 40 && card.swOn === "false" && card.wbwBodyHidden === true, JSON.stringify({ sw: card.sw, on: card.swOn, hidden: card.wbwBodyHidden }));
     if (card.sw) {
-      await page.evaluate(() => document.querySelector("[data-ayah-sheet-wbw-switch]").click()); await page.waitForTimeout(300);
-      const off = await page.evaluate(() => ({ on: document.querySelector("[data-ayah-sheet-wbw-switch]").getAttribute("aria-checked"), hidden: document.querySelector("[data-ayah-sheet-wbwbody]").hidden, vis: document.querySelector("[data-ayah-sheet-wbwbody]").getClientRects().length }));
+      await page.evaluate(() => document.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch').click()); await page.waitForTimeout(300);
+      const on = await page.evaluate(() => ({ on: document.querySelector('[data-ayah-sec-head="wbw"] [data-ayah-sec-toggle]').getAttribute("aria-expanded"), vis: document.querySelector("[data-ayah-sheet-wbwbody]").getClientRects().length }));
+      check(`${tag} switched on: the section's words show and the switch reads on`, on.on === "true" && on.vis > 0, JSON.stringify(on));
+      await page.evaluate(() => document.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch').click()); await page.waitForTimeout(300);
+      const off = await page.evaluate(() => ({ on: document.querySelector('[data-ayah-sec-head="wbw"] [data-ayah-sec-toggle]').getAttribute("aria-expanded"), hidden: document.querySelector('[data-ayah-sec-body="wbw"]').hidden, vis: document.querySelector("[data-ayah-sheet-wbwbody]").getClientRects().length }));
       check(`${tag} switched off: the section's words are hidden and the switch reads off`, off.on === "false" && off.hidden === true && off.vis === 0, JSON.stringify(off));
+      await page.evaluate(() => document.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch').click()); await page.waitForTimeout(300);
       await page.evaluate(() => document.querySelector(".ayah-sheet-close").click()); await page.waitForTimeout(500);
       await page.evaluate(() => document.querySelector('.meaning-ayah[data-meaning-key="1:3"] .ayah-quick-btn').click()); await page.waitForTimeout(400);
       await page.evaluate(() => document.querySelector('.meaning-ayah[data-meaning-key="1:3"] [data-qm-ayahcard]')?.click()); await page.waitForTimeout(1500);
-      const kept = await page.evaluate(() => document.querySelector("[data-ayah-sheet-wbwbody]")?.hidden);
-      check(`${tag} the choice is kept on this device (the card opens again with the section off)`, kept === true, String(kept));
-      await page.evaluate(() => document.querySelector("[data-ayah-sheet-wbw-switch]").click()); await page.waitForTimeout(300);
+      const kept = await page.evaluate(() => document.querySelector('[data-ayah-sec-body="wbw"]')?.hidden);
+      check(`${tag} a reopened card starts with the section closed again`, kept === true, String(kept));
     }
     await page.evaluate(() => document.querySelector("[data-ayah-sheet-home]")?.click()); await page.waitForTimeout(1200);
     const away = await page.evaluate(() => ({ sheet: !!document.querySelector("[data-ayah-sheet]")?.getClientRects().length, wheel: !!document.getElementById("wheelSection")?.getClientRects().length }));

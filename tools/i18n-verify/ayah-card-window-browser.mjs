@@ -179,6 +179,8 @@ for (const look of ["night", "light"]) for (const lang of ["en", "bn"]) {
     check(`${tag} wide (${Math.round(cs.w)}px): two columns -- the rest beside the full text`, cs.w >= 560 && cs.wide && cs.bx > cs.ax + cs.aw * 0.9 && near(cs.by, cs.ay, 12), JSON.stringify(cs));
     // UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): the nine tiles are the ⋮ menu now, shown only while ⋮ is open, so open it as a reader does.
     await P.evaluate(() => { const b = document.querySelector("[data-ayah-sheet-more]"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); }); await P.waitForTimeout(300);
+    // UPDATED in place, QR A3 (12 Dec 2026): the Approach pull-down is inside "Take an Approach", a section that starts closed.
+    await P.evaluate(() => { const t = document.querySelector('[data-ayah-sec-head="approach"] [data-ayah-sec-toggle]'); if (t?.getAttribute("aria-expanded") === "false") t.click(); }); await P.waitForTimeout(150);
     const fit = await P.evaluate(() => {
       const s = document.querySelector("[data-ayah-sheet]"), tiles = [...s.querySelectorAll(".ayah-sheet-act")], bad = [];
       for (const t of tiles) { const l = t.querySelector(".ayah-sheet-act-label"), b = t.getBoundingClientRect();

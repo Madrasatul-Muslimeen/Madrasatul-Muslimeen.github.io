@@ -1246,3 +1246,4 @@ total). Allocated by the MMSA Architect.
 16.29: Abu Dawud chapter names. Allocated by the MMSA Architect.
 16.30: The view button is a tile: icon above its name. Allocated by the MMSA Architect.
 16.31: Room for the harakāt in the Aʿūdhu/Basmalah band. Allocated by the MMSA Architect.
+16.32: QR A3 Ayah card sections. Allocated by the MMSA Architect.

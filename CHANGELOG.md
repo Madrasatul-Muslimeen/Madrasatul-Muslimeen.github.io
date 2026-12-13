@@ -24794,3 +24794,12 @@ The Owner, 13 Dec 2026, with a photo of Hūd's opening line: "May be the border 
 - `tools/i18n-verify/opening-blocks-browser.mjs`: checks each line is at least 2em tall with the band inside the line, and one row at 430 and 1100; mutations `tight` and `column` added, `nowide` retired.
 
 Browser suites were not run here (no browser in this session); apps-build-check passed.
+
+## v16.32 — 13 Dec 2026 (Sydney) — The Āyah card's Approach panel as four titled sections (#1960, #1972)
+
+QR A3 (QR Lead; the Owner's 12 Dec ask, via the Architect): the Āyah card's Approach panel in four titled sections, all closed at first, one open at a time.
+
+- `app/js/ayah-action-sheet.js` (SHARED): a private `ayahSectionHtml()` (a title button with `aria-expanded`, an on/off switch drawn on the right, a body hidden while closed) and an OPTIONAL `sections` param on `renderApproachStagePickerHtml()`, passed only by `renderAyahActionSheetHtml()`. The Page and Unit cards pass nothing and keep their open layout (unit-card, global-approach-card and claim-for-family suites pass unchanged). The open section is kept in `uiOpen.sec` across the card's own redraws and reset on a new āyah, a close or an action. Choosing an Approach opens Record Your Progress; with no Approach chosen, Record's note is a button that opens Take an Approach. The 👥 picker beside the Record title does not toggle the section.
+- The old per-device Word by Word switch (localStorage `qr.ayahSheet.wbwSection`, the Owner, 2 Dec 2026) is no longer read and is NOT cleared: Word by Word is now one of the four sections and starts closed like the others.
+- `app/quranrevival.html`: 8 `.ayah-wbw-*` rules replaced by the `.ayah-sheet .ayah-sec*` rules. No `bn.js` change.
+- Suites: new `tools/i18n-verify/ayah-card-sections-browser.mjs` 157/0 (320 to 1280, English and Bangla), 9 mutations fail by name, plus an Architect hand mutation (the section not reset for the next āyah) failing by name. Updated in place: ayah-action-sheet-boundary, ayah-menu-card, quran-ayah-action-sheet, ayah-card-window, audit-part13-recording.
