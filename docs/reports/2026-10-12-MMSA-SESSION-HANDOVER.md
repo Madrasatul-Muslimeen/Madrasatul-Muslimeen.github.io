@@ -3459,3 +3459,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.41** (2026-12-13): Explore locked in QR.
 - **v16.42** (2026-12-13): Rasulullah and Rabb in every Hadith book.
 - **v16.43** (2026-12-13): Rasulullah and Rabb in the Asma cited hadith.
+- **v16.44** (2026-12-13): New words on QR's Explore card.

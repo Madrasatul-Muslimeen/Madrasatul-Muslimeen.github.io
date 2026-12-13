@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.43 on `main`** (14 Dec 2026 Sydney, shown as "v16.43 - 14.Dec.2026"). Rasulullah and Rabb in the hadith cited under the Asma Names (the Owner's "globally across all the Hadith", 13 Dec 2026): `app/js/asma-cited-hadith.js` shows the English through the same display-time fold as the Hadith books (`foldedText` of `app/js/hadith-terms.js`, v16.42); Bangla and Arabic untouched; QR's worker (`apps/qr/site/app/sw.js`) now precaches `js/hadith-terms.js` and `js/hadith-words.js` so the Asma app stays whole offline. All 14 English cited hadith render with no old title or Lord left. `apps-build-check` 62/0; browser suites not run here (no browser).
+**Current milestone: v16.44 on `main`** (14 Dec 2026 Sydney, shown as "v16.44 - 14.Dec.2026"). QR's Explore lock card has the Owner's new words (14 Dec 2026): "Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:", with Vocabulary List (the Vocabulary window) and Word Cards (the Word Card on the first word of the āyah on screen) buttons and ✕. Explore stays locked for everyone; nothing unlocks it at 50%. Text and buttons only, in `app/quranrevival.html` and `app/js/i18n/bn.js`; MSA never shows the card. `apps-build-check` 62/0; browser suites not run here (no browser).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
