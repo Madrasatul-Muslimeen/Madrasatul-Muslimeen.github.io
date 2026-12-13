@@ -94,14 +94,15 @@ export const HOWTO = [
 ];
 
 export const SOON = [
-  "Explore: locked for now. It opens for the next level of study, once you've understood at least half of the Vocabulary and studied the Āyāt Word by Word.",
-  "The Approaches other than Writing: locked for now. They open one by one, En Shaa Allah.",
+  "Explore: it opens once every level of Understanding Words (Word by Word, Family words, Root, Taṣrīf and Depth) is at 50% or more. Its card has buttons to the Vocabulary List and the Word Cards.",
+  "The Approaches other than Writing: locked for now. Each opens once it is released and your word levels are at 50%, En Shaa Allah.",
 ];
 
 export const RELEASES = [
-  { v: "16.45", date: "14 Dec 2026", lines: [
+  { v: "16.46", date: "14 Dec 2026", lines: [
     "New: QuranRevival Knowledge, with how to use each part of the app and what each release brings. Find it in the Home menu, on the front page, under Asma ul Husna, or tap the version number.",
   ] },
+  { v: "16.45", date: "14 Dec 2026", lines: ["Explore opens once every word level is at 50%. The other Approaches need the same, once each is released."] },
   { v: "16.44", date: "14 Dec 2026", lines: ["Explore's card explains when it opens, with buttons to the Vocabulary List and the Word Cards."] },
   { v: "16.43", date: "14 Dec 2026", lines: ["Asma ul Husna's hadith now say Rasulullah Sallallahu A'laihi Wa Sallam, and Rabb where it means Allah."] },
   { v: "16.42", date: "14 Dec 2026", lines: ["The hadith shown with an āyah use the same words."] },
