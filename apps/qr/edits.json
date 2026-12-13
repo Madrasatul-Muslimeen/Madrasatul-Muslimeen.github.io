@@ -286,5 +286,13 @@
   "from": "        navigator.serviceWorker.register(\"/root-sw.js\", { scope: \"/\" }).catch(() => {});",
   "to": "        /* QR: its own /root-sw.js is registered by qr-front.js on its address only. */",
   "exact": 1
+ },
+ {
+  "id": "app/ldog-study.html#redirect",
+  "file": "app/ldog-study.html",
+  "why": "The Owner, 13 Dec 2026: LDOG is off QR and must not be reachable, by link, bookmark or saved Continue chip. The page and its code stay; any visit goes straight back to QR's front page.",
+  "from": "<head>\n",
+  "to": "<head>\n<script>location.replace(\"index.html\");</script>\n",
+  "exact": 1
  }
 ]

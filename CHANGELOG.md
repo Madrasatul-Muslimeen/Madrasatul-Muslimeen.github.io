@@ -24851,3 +24851,12 @@ PCF MSA J106 n106m stage 1 (the Owner: "A, Draft them in stages", 13 Dec 2026, r
 - `app/js/hadith-chapter-en-draft.js` passes the bab names through (`__babs`); `app/js/hadith-browser.js` puts them on each bab row, marked. A chapter's own opening passages (a one-heading path, e.g. "The Author's Introduction") take the chapter's draft name.
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 51/0: every listed bab has a name, no extra key, no Arabic letters, no shared English; on a phone every bab row of chapter 1 shows its name, marked, with no sideways overflow. `--prove` 7 of 7 mutations caught (two new: no bab lookup, no bab mark); hand mutation (one bab name deleted) failed the completeness check by name. `openiti-browser` 78/0 and `hadith-book-pages-browser` 109/0, the same as clean main. `apps-build-check` 59/0; the QR build succeeds.
 - Seen during the work, for the audit: a bab that crosses a shard boundary is listed twice in the reader (5 such in Riyad).
+
+## v16.39 — 14 Dec 2026 (Sydney) — LDOG off QR
+
+The Owner, 13 Dec 2026: "I want you to take LDOG module to take off/ hide/ unaccessible for users." QR only.
+
+- QR's front page (`apps/qr/site/index.html`, `apps/qr/site/app/index.html`): the LDOG card is gone; Quran Study and Asma now share the row as two cards (`qr-front.css`).
+- `app/apps/qr.json`: `ldog` is in `hiddenModules`, and `app/js/nav.js` tags the LDOG menu entry `moduleId: "ldog"`, so QR's menu and Continue strip leave it out. MSA shows it as before.
+- `apps/qr/edits.json`: new edit `app/ldog-study.html#redirect` sends any visit to LDOG's page (a link, a bookmark, a saved Continue chip) straight to QR's front page. LDOG's page and code stay in the build.
+- `tools/apps/apps-build-check.mjs` 60/0: QR's edit count is 37, and a new check confirms QR has no way into LDOG while MSA does not hide it. `tools/apps/qr-verify/front-browser.mjs` and `quran-ldog-browser.mjs` updated in place to expect two cards and the redirect; not run here (no browser in this session).

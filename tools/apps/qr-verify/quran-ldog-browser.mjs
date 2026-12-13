@@ -95,33 +95,16 @@ async function quran(width) {
 }
 
 async function ldog(width) {
+  // UPDATED IN PLACE (13 Dec 2026, the Owner: "take LDOG module to take off/ hide/ unaccessible for users"): LDOG is off QR.
+  // Its page is still in the build, but any visit (a link, a bookmark, a Continue chip with resume and back=1) lands on QR's front page.
   const tag = `ldog-study.html @${width}`;
-  // MMSA's stub seeds no LDOG subjects; these two follow catalogue-data.js's own LDOG rows (root + first child).
-  const extraSeedJs = `
-DATA.subjects.push(
-  { _id: TENANT_ID + "__ldog", tenantId: TENANT_ID, subjectId: "ldog", parentId: null, name: lang("Learn Deen On-the-Go"), moduleIds: ["ldog"], ancestorIds: [], status: "active", order: 9 },
-  { _id: TENANT_ID + "__daily_deen_habit", tenantId: TENANT_ID, subjectId: "daily_deen_habit", parentId: "ldog", name: lang("Daily Deen Learning Habit for Life"), moduleIds: ["ldog"], ancestorIds: ["ldog"], status: "active", order: 1, isTrackable: true }
-);`;
-  const ctx = await newContext(browser, { viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs });
+  const ctx = await newContext(browser, { viewport: { width, height: width < 600 ? 844 : 900 } });
   const page = await ctx.newPage();
-  const pageErrors = track(page);
-  await page.goto(`${process.env.QR_BASE}/app/ldog-study.html`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(1200);
-  await page.waitForFunction(() => getComputedStyle(document.getElementById("app")).display !== "none", null, { timeout: 15000 }).catch(() => {});
-  check(await page.evaluate(() => getComputedStyle(document.getElementById("app")).display !== "none"), `${tag} the signed-in app shows (faked sign-in)`);
-  await page.waitForFunction(() => (document.getElementById("listContainer")?.textContent.trim().length ?? 0) > 20, null, { timeout: 15000 }).catch(() => {});
-  const list = await page.evaluate(() => ({ text: document.getElementById("listContainer")?.textContent.trim() ?? "", items: document.querySelectorAll("#listContainer button, #listContainer a, #listContainer [data-key], #listContainer li").length }));
-  check(list.text.length > 20 && list.items > 0, `${tag} the routine list shows (${list.items} items: "${list.text.slice(0, 60)}…")`);
-  const { sw, cw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
-  check(sw <= cw, `${tag} no sideways scroll (${sw} <= ${cw})`);
-  check(pageErrors.length === 0, `${tag} no page errors${pageErrors.length ? ": " + pageErrors.join(" | ") : ""}`);
-  // QR J05: the way-back law. Opened from the menu (no back=1): no ← Back. Opened by a Continue chip (back=1): ← Back.
-  check(await page.locator(".bm-back-row").count() === 0, `${tag} no ← Back when opened from the menu`);
-  await page.goto(`${process.env.QR_BASE}/app/ldog-study.html?resume=daily_deen_habit&back=1`, { waitUntil: "networkidle", referer: `${process.env.QR_BASE}/app/index.html` });
-  await page.waitForSelector(".bm-back-row", { timeout: 15000 }).catch(() => {});
-  const back = await page.evaluate(() => [...document.querySelectorAll(".bm-back-row")].map((r) => ({ text: r.textContent.trim(), href: r.querySelector("a")?.getAttribute("href") ?? "", w: r.getBoundingClientRect().width })));
-  check(back.length === 1 && back[0].text.startsWith("←") && back[0].w > 0, `${tag} a Continue chip (back=1) gives one ← Back (${JSON.stringify(back)})`);
-  check(back[0]?.href.endsWith("/app/index.html"), `${tag} ← Back goes to the page the chip was on`);
+  for (const q of ["", "?resume=daily_deen_habit&back=1"]) {
+    await page.goto(`${process.env.QR_BASE}/app/ldog-study.html${q}`, { waitUntil: "networkidle" });
+    const at = new URL(page.url()).pathname;
+    check(at === "/app/index.html" && await page.locator("#qfQuran").count() === 1, `${tag}${q} goes straight to QR's front page (${at})`);
+  }
   await ctx.close();
 }
 
