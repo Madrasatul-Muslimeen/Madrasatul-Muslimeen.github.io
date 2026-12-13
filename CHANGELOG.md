@@ -24832,3 +24832,12 @@ The Owner, 13 Dec 2026, picking from the demo: "Read1 Note2, Leave writing as it
 - `app/quranrevival.html`: the Study menu's Read (open book), Notes (notebook), Vocabulary (language mark) and Options (gear) each get an inline SVG line icon in gold, drawn from Tabler's shapes (no new library is loaded). Writing sheet keeps its ✍, unchanged, in the same 1.5em slot, so the five line up. The words stay text, so Bangla still translates them.
 
 Browser suites were not run here (no browser in this session); apps-build-check passed.
+
+## v16.37 — 14 Dec 2026 (Sydney) — Track tab: the Approach pull-down comes first (#1977)
+
+QR B3 (QR Lead; the Owner ticked layout B, 13 Dec 2026).
+
+- The Notes pane's "✅ Track this āyah" tab no longer shows the intro sentence once the Approach card is drawn, so the Approach pull-down is the first thing under the Study Unit pull-down. With no card drawn the sentence still shows.
+- Phone: the Approach pull-down takes the whole first line (its name is not cut); the āyah reference (left) and the 👥 pill (right) share the next line. Tablet and computer (800, 1280): all three on one line. The pull-down and the pill are at least 40px tall.
+- CSS only, in `app/quranrevival.html`, scoped to `.rnp-track`: the Unit card and Asma keep their header. No shared file changed.
+- New suite `tools/i18n-verify/track-tab-top-browser.mjs` 80/0, seeded with real-length names; all 7 mutations fail by name, and an Architect hand mutation (the 👥 pill's 40px height removed) failed "the 👥 pill is >= 40px tall". `apps-build-check` 59/0; the QR build succeeds.

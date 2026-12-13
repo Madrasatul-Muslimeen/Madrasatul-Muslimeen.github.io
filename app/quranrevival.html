@@ -5035,6 +5035,22 @@
   .way-embed-header .note-approach-wrap { flex: 1 1 10rem; min-width: 7rem; }
   .way-embed-ref { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 0.98rem; color: #1F3A6E; white-space: nowrap; }
   .way-embed-header .assign-trigger-wrap { margin-left: auto; }
+  /* QR B3 (the Owner's 5 Dec screenshots; layout B ticked 13 Dec 2026): the Notes pane's "Track this āyah" tab. The intro
+     sentence ("Choose an Approach for 2:158, record your progress … or see your status.") goes once the card below it is
+     drawn, so the Approach pull-down is the first thing under the Study Unit pull-down. Where the row has room (tablet,
+     computer) the Approach pull-down, "Surah 2, Ayah 158" and the 👥 pill share one line; where it has not (a phone), the
+     Approach pull-down takes the whole first line, never cut, and "Surah 2, Ayah 158" (left) and 👥 (right) share the next.
+     Without a card (no Approach to show) the sentence stays. Scoped to the pane: the Unit card and Asma keep their header. */
+  .rnp-track > p:has(+ .rnp-approach-card .way-embed) { display: none; }
+  .rnp-track .way-embed-header { flex-wrap: wrap; gap: 0.5rem 0.6rem; }
+  .rnp-track .way-embed-header .note-approach-wrap { flex: 1 1 18rem; min-width: 0; }
+  .rnp-track .way-embed-header .note-approach-select { min-height: 40px; }
+  .rnp-track .way-embed-ref { flex: 0 1 auto; min-width: 0; }
+  /* A very long name shortens with "…" inside the pill (the whole name is in its list) rather than push it off the card or
+     onto a third line: its basis is 0 (so it always joins the ref's line), and it grows back to its own width first (grow 100). */
+  .rnp-track .way-embed-header .assign-trigger-wrap { flex: 100 1 0; min-width: 4.5rem; max-width: max-content; margin-left: auto; }
+  .rnp-track .way-embed-header .assign-trigger { min-height: 40px; max-width: 100%; box-sizing: border-box; }
+  .rnp-track .way-embed-header [data-assign-trigger-label] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
   /* "Assign to" -- one Claim recorded for several people at once. A compact
      dropdown pinned top-right of the card (Track/way-modal.js) rather than a
