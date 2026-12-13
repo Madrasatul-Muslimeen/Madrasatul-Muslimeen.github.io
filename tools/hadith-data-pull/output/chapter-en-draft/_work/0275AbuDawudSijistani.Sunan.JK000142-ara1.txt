@@ -498,3 +498,173 @@
 499|The two Muawwidhat (surahs of seeking refuge)
 500|Reciting the Quran slowly and clearly
 501|The stern warning to one who learned the Quran and then forgot it
+502|The Quran was revealed in seven ahruf (modes)
+503|Dua (supplication)
+504|Glorifying Allah counting on pebbles
+505|What to say after the salam
+506|Seeking forgiveness
+507|Forbidden: praying against one's family and wealth
+508|Sending blessings on someone other than the Prophet (peace be upon him)
+509|Praying for someone in his absence
+510|What to say when one fears a people
+511|Istikharah (asking Allah for guidance in a choice)
+512|Seeking refuge in Allah
+513|Zakah (an untitled opening chapter)
+514|What zakah is due on
+515|Goods for trade: is zakah due on them?
+516|What hoarded wealth is, and zakah on jewellery
+517|Zakah on grazing livestock
+518|Pleasing the zakah collector
+519|The collector's dua for those who give
+520|The ages of camels explained
+521|Where wealth is assessed for zakah
+522|Buying back one's own charity
+523|Zakah on slaves
+524|Zakah on crops
+525|Zakah on honey
+526|Estimating grapes on the vine
+527|Estimating the crop
+528|When dates are estimated
+529|Fruit that may not be given in zakah
+530|Zakat al-Fitr (the charity at the end of Ramadan)
+531|When Zakat al-Fitr is paid
+532|How much is paid in Zakat al-Fitr
+533|Those who narrate half a sa of wheat
+534|Paying zakah early
+535|May zakah be carried from one land to another?
+536|Who is given charity, and how rich is rich
+537|Who may take charity though rich
+538|How much zakah one man may be given
+539|When asking is allowed
+540|Disliked: asking people for things
+541|Refraining from asking
+542|Charity to Banu Hashim (the Prophet's clan)
+543|A poor man giving a rich man a gift from charity
+544|Giving charity and then inheriting it back
+545|The rights due on wealth
+546|The right of one who asks
+547|Charity to non-Muslims living under Muslim protection
+548|What may not be withheld
+549|Asking in the mosques
+550|Disliked: asking by the Face of Allah
+551|Giving to one who asks by Allah
+552|Giving away all one's wealth
+553|The concession to give away all one's wealth
+554|The virtue of giving water to drink
+555|Lending an animal for its milk (manihah)
+556|The reward of the storekeeper
+557|A woman giving charity from her husband's house
+558|Keeping ties of kinship
+559|Greed
+560|The Book of Lost Property (luqatah)
+561|Hajj is obligatory
+562|A woman going on Hajj without a mahram (close male relative)
+563|No staying unmarried and without Hajj in Islam
+564|Taking provisions for Hajj
+565|Trading during Hajj
+566|Hajj (an untitled chapter)
+567|Hiring out animals for Hajj
+568|A child performing Hajj
+569|The miqats (places to enter ihram)
+570|A menstruating woman entering ihram for Hajj
+571|Perfume when entering ihram (the state of pilgrim sanctity)
+572|Matting the hair for ihram
+573|The hady (sacrificial animal)
+574|Cattle as hady
+575|Marking the hady
+576|Exchanging the hady
+577|One who sends his hady and stays at home
+578|Riding the sacrificial camels
+579|The hady that breaks down before reaching its place
+580|How camels are sacrificed
+581|When to enter ihram
+582|Making a condition in Hajj
+583|Hajj on its own (ifrad)
+584|Hajj and Umrah joined (qiran)
+585|Entering ihram for Hajj and then making it an Umrah
+586|Performing Hajj for someone else
+587|How to say the talbiyah
+588|When to stop the talbiyah
+589|When one doing Umrah stops the talbiyah
+590|One in ihram disciplining his servant
+591|Entering ihram in one's own clothes
+592|What one in ihram may wear
+593|One in ihram carrying weapons
+594|A woman in ihram covering her face
+595|One in ihram taking shade
+596|One in ihram being cupped
+597|One in ihram using kohl
+598|One in ihram bathing
+599|One in ihram marrying
+600|Animals one in ihram may kill
+601|Game meat for one in ihram
+602|Locusts for one in ihram
+603|The fidyah (ransom)
+604|Being prevented from completing Hajj
+605|Entering Makkah
+606|Raising the hands on seeing the House (the Kabah)
+607|Kissing the Black Stone
+608|Touching the corners of the Kabah
+609|The obligatory tawaf (circling the Kabah)
+610|Baring the right shoulder in tawaf
+611|Ramal (brisk walking) in tawaf
+612|Dua in tawaf
+613|Tawaf after Asr
+614|The tawaf of one doing qiran
+615|The Multazam (the wall between the Stone and the door)
+616|Safa and Marwah
+617|How the Prophet (peace be upon him) performed his Hajj
+618|Standing at Arafah
+619|Going out to Mina
+620|Going out to Arafah
+621|Setting off to Arafah
+622|The khutbah on the minbar at Arafah
+623|Where to stand at Arafah
+624|Leaving Arafah
+625|The prayer at Jam (Muzdalifah)
+626|Leaving Jam early
+627|The Day of the Greater Hajj
+628|The sacred months
+629|One who misses Arafah
+630|Staying at Mina
+631|On which day the khutbah is given at Mina
+632|Those who say he gave a khutbah on the Day of Sacrifice
+633|At what time the khutbah is given on the Day of Sacrifice
+634|What the imam mentions in his khutbah at Mina
+635|Spending the nights of Mina in Makkah
+636|Praying at Mina
+637|Shortening the prayer for the people of Makkah
+638|Stoning the jamarat (pillars)
+639|Shaving or cutting the hair
+640|Umrah
+641|A woman in ihram for Umrah who menstruates and Hajj comes: does she make up the Umrah?
+642|Staying on during Umrah
+643|Tawaf al-Ifadah in Hajj
+644|The farewell
+645|A menstruating woman leaving after Tawaf al-Ifadah
+646|The farewell tawaf
+647|Stopping at al-Muhassab
+648|One who does one rite before another in his Hajj
+649|Makkah
+650|The sanctity of the Haram of Makkah
+651|The nabidh of the drinking place at the Kabah
+652|Staying in Makkah
+653|Entering the Kabah
+654|The Hijr (the semicircle beside the Kabah)
+655|The wealth of the Kabah
+656|Coming to Madinah
+657|The sanctity of Madinah
+658|Visiting graves
+659|Encouraging marriage
+660|The command to marry a religious woman
+661|Marrying virgins
+662|Forbidden: marrying women who cannot bear children
+663|The words of Allah: "The fornicator marries none but a fornicatress"
+664|Freeing one's slave woman and then marrying her
+665|Breastfeeding makes unlawful what kinship makes unlawful
+666|The milk relationship through the husband
+667|Breastfeeding an adult
+668|Those who hold it makes marriage unlawful
+669|Do fewer than five feedings make marriage unlawful?
+670|A gift to the wet-nurse at weaning
+671|Women who may not be married together
