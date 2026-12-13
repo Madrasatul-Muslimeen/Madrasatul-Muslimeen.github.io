@@ -128,3 +128,163 @@
 128|Praying in the garment worn during intimacy
 129|Wiping over leather socks (khuffs)
 130|Wiping the top and the bottom of the khuff
+131|The time limit for wiping over the khuff, for the resident and the traveller
+132|Wiping over the khuff without a time limit
+133|Wiping over socks and sandals
+134|Wiping over the turban
+135|The reason (for the ruling on wiping)
+136|Tayammum (dry ablution) with one strike
+137|Tayammum with two strikes
+138|The wounded person in janabah who fears for himself if he bathes
+139|Ghusl (the full bath) after janabah (major impurity)
+140|Ghusl after janabah (another chapter)
+141|Wudu after ghusl
+142|The person in janabah warming himself against his wife before she has bathed
+143|The person in janabah sleeping as he is, without touching water
+144|Whoever said the person in janabah should not sleep until he makes wudu as for prayer
+145|The person in janabah makes wudu when he wants to return (to his wife)
+146|Whoever bathes once after being with all his wives
+147|Whoever bathes after being with each one
+148|The person in janabah eating and drinking
+149|Whoever said washing his hands is enough
+150|Reciting the Qur'an without purity
+151|Under every hair there is janabah
+152|The woman who sees in her dream what a man sees
+153|Women's ghusl after janabah
+154|Does it suffice for the person in janabah to plunge into still water?
+155|Water (ghusl) is due because of water (emission)
+156|Ghusl is obligatory when the two circumcised parts meet
+157|Whoever has a wet dream but sees no wetness
+158|Screening oneself while bathing
+159|The prohibition of praying while holding back urine
+160|The woman with istihadah (bleeding outside her period) who counts the days of her usual periods before the bleeding continued
+161|The woman with istihadah whose bleeding is mixed so that she cannot tell the days of her period
+162|The young woman who begins with istihadah, or who had period days and forgot them
+163|Menstrual blood that gets on clothing
+164|The menstruating woman does not make up the prayer
+165|The menstruating woman taking something from the mosque
+166|What a man may enjoy of his wife when she is menstruating
+167|The prohibition of intercourse with a menstruating woman
+168|The expiation for having intercourse with a menstruating woman
+169|How the menstruating woman bathes
+170|Eating with a menstruating woman, and what she leaves over
+171|The menstruating woman keeping away from the mosque
+172|The menstruating woman who sees yellowish or brownish discharge after becoming pure
+173|How long the woman after childbirth waits
+174|Whoever has intercourse with his wife while she is menstruating
+175|Eating with a menstruating woman (another chapter)
+176|Praying in the garment of a menstruating woman
+177|When a girl reaches puberty she prays only with a head-covering
+178|The menstruating woman dyeing with henna
+179|Wiping over splints
+180|Saliva that gets on clothing
+181|Spitting water back into the vessel
+182|The prohibition of looking at one's brother's private parts
+183|Whoever bathed after janabah and left a spot on his body the water did not reach: what he should do
+184|Whoever made wudu and left a place the water did not reach
+185|The chapters on the times of prayer
+186|The time of the Fajr (dawn) prayer
+187|The time of the Zuhr (noon) prayer
+188|Delaying Zuhr until it is cooler in intense heat
+189|The time of the Asr (afternoon) prayer
+190|Guarding the Asr prayer
+191|The time of the Maghrib (sunset) prayer
+192|The time of the Isha (night) prayer
+193|The time of prayer on a cloudy day
+194|Whoever sleeps through a prayer or forgets it
+195|The time of prayer for one with an excuse or in necessity
+196|The prohibition of sleeping before Isha and of talking after it
+197|The prohibition of calling it the prayer of al-Atamah
+198|How the adhan (call to prayer) began
+199|Repeating the testimonies (tarji) in the adhan
+200|The Sunnah in the adhan
+201|What is said when the muadhdhin (caller) calls the adhan
+202|The virtue of the adhan and the reward of the callers
+203|Saying the iqamah (second call) once each
+204|When the adhan is called and you are in the mosque, do not leave
+205|Whoever builds a mosque for Allah
+206|Building mosques tall and ornate
+207|Where it is permitted to build mosques
+208|Places where praying is disliked
+209|What is disliked in mosques
+210|Sleeping in the mosque
+211|Which mosque was built first
+212|Mosques in homes
+213|Cleaning mosques and perfuming them
+214|The dislike of spitting phlegm in the mosque
+215|The prohibition of announcing lost property in the mosque
+216|Praying where camels kneel and where sheep rest
+217|The supplication on entering the mosque
+218|Walking to the prayer
+219|The farther from the mosque, the greater the reward
+220|The virtue of praying in congregation
+221|The severe warning against staying away from the congregation
+222|Praying Isha and Fajr in congregation
+223|Staying in the mosques and waiting for the prayer
+224|Starting the prayer
+225|Seeking refuge (with Allah) in the prayer
+226|Placing the right hand over the left in the prayer
+227|Starting the recitation
+228|The recitation in the Fajr prayer
+229|The recitation in the Fajr prayer on Friday
+230|The recitation in Zuhr and Asr
+231|Reciting a verse aloud at times in Zuhr and Asr
+232|The recitation in the Maghrib prayer
+233|The recitation in the Isha prayer
+234|Reciting behind the imam
+235|The imam's two pauses
+236|When the imam recites, listen in silence
+237|Saying Amin aloud
+238|Raising the hands on bowing and on rising from bowing
+239|Bowing (ruku) in the prayer
+240|Placing the hands on the knees
+241|What one says on rising from bowing
+242|Prostration (sujud)
+243|Glorifying Allah (tasbih) in bowing and prostration
+244|Keeping balanced in prostration
+245|Sitting between the two prostrations
+246|What one says between the two prostrations
+247|The tashahhud (testimony while sitting)
+248|Sending blessings on the Prophet (peace be upon him)
+249|What is said in the tashahhud and in the blessings on the Prophet (peace be upon him)
+250|Pointing (with the finger) in the tashahhud
+251|The taslim (closing salam)
+252|Whoever gives one taslim only
+253|Returning the salam to the imam
+254|The imam should not single himself out in supplication
+255|What is said after the taslim
+256|Leaving after the prayer
+257|When the prayer is due and the evening meal is served
+258|Praying in congregation on a rainy night
+259|What screens the one praying (sutrah)
+260|Passing in front of the one praying
+261|What cuts off the prayer
+262|Ward off (whoever passes) as much as you can
+263|Whoever prays with something between him and the qiblah (direction of prayer)
+264|The prohibition of going ahead of the imam in bowing and prostration
+265|What is disliked in the prayer
+266|Whoever leads people in prayer while they dislike him
+267|Two make a congregation
+268|Who should stand next to the imam
+269|Who has most right to lead the prayer
+270|What is due from the imam
+271|Whoever leads people should keep it light
+272|The imam shortening the prayer when something happens
+273|Straightening the rows
+274|The virtue of the front row
+275|The women's rows
+276|Praying between the pillars in a row
+277|A man praying alone behind the row
+278|The virtue of the right side of the row
+279|The qiblah
+280|Whoever enters the mosque should not sit until he prays two rakahs
+281|Whoever has eaten garlic should not come near the mosque
+282|How the one praying returns a greeting
+283|Whoever prays facing away from the qiblah without knowing
+284|The one praying who needs to spit out phlegm
+285|Smoothing the pebbles during the prayer
+286|Praying on a small mat (khumrah)
+287|Prostrating on one's clothes in heat and cold
+288|Saying Subhan Allah for men and clapping for women (to alert the imam) in the prayer
+289|Praying in sandals
+290|Holding back one's hair and clothes in the prayer
