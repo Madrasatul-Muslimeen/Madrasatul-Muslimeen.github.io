@@ -105,6 +105,23 @@ function withSelectedOption(optionsHtml, selectedId) {
 }
 
 /**
+ * QR A3 -- one titled section of the Āyah card: a header row (icon, title, a short note of what is chosen, an on/off switch
+ * drawn on the right) over a body that is hidden while the section is closed. The title is a real button (aria-expanded);
+ * a tap anywhere on the row toggles it, except on the 👥 picker that mountClaimForPicker() puts beside the Record title
+ * (`recordAnchor` marks that title as its anchor, data-gac-record-title, exactly as the old title was).
+ */
+function ayahSectionHtml({ id, icon, title, open = false, sub = "", body = "", recordAnchor = false }) {
+  const bodyId = `ayahSec-${id}`;
+  return `<section class="ayah-sec${open ? " is-open" : ""}" data-ayah-sec="${id}">
+            <div class="ayah-sec-head" data-ayah-sec-head="${id}">
+              <button type="button" class="ayah-sec-toggle" data-ayah-sec-toggle="${id}" aria-expanded="${open ? "true" : "false"}" aria-controls="${bodyId}"${recordAnchor ? " data-gac-record-title" : ""}><span class="ayah-sec-icon" aria-hidden="true">${icon}</span><span class="ayah-sec-title">${escapeHtml(title)}</span>${sub ? `<span class="ayah-sec-sub" data-ayah-sec-sub>${escapeHtml(sub)}</span>` : ""}</button>
+              <span class="ayah-sec-switch" aria-hidden="true"><span></span></span>
+            </div>
+            <div class="ayah-sec-body" id="${bodyId}" data-ayah-sec-body="${id}"${open ? "" : " hidden"}>${body}</div>
+          </section>`;
+}
+
+/**
  * "Take an Approach" (issue #295), grown into the full four-stage picker
  * (issue #325) -- `approachOptionsHtml` is whatever <option>/<optgroup>
  * markup the caller's own buildTrackableOptionsHtml() already builds for the
@@ -129,6 +146,10 @@ function withSelectedOption(optionsHtml, selectedId) {
 export function renderApproachStagePickerHtml({
   approachOptionsHtml = "", selectedApproachId = null, selectedApproachStatusId = "not_started",
   selectId = "ayahSheetApproachSelect", approachSummary = null, canConfirm = false,
+  // QR A3 (the Owner, via the Architect, 12 Dec 2026): the Āyah card gives each part its own titled on/off section, all
+  // closed at first, one open at a time. `sections` = { open } turns that on (the Āyah card only); the Page and Unit
+  // cards pass nothing and keep today's open layout.
+  sections = null,
 } = {}) {
   // Issue #370 (Global Approach Card): "Mastered is confirmed by a teacher"
   // under the four stages -- the fifth stage is never a button here.
@@ -157,6 +178,28 @@ export function renderApproachStagePickerHtml({
   const summaryHtml = approachSummary
     ? `<p class="gac-approach-summary" data-gac-approach-summary><span class="gac-approach-name">${escapeHtml(approachSummary.name)}</span>${approachSummary.section ? `<span class="gac-approach-section">${escapeHtml(approachSummary.section)}</span>` : ""}</p>`
     : "";
+  const selectHtml = `
+          <div class="gac-approach-pick">
+          <select class="ayah-sheet-approach-select" id="${selectId}" data-approach-stage-select aria-label="${escapeHtml(t("Take an Approach"))}">
+            <option value="" ${selectedApproachId ? "" : "selected"} disabled hidden>${escapeHtml(t("Choose an Approach…"))}</option>
+            ${withSelectedOption(approachOptionsHtml, selectedApproachId)}
+          </select>
+          <button type="button" class="gac-approach-pick-btn" data-approach-list-open tabindex="-1" aria-hidden="true"></button>
+          </div>`;
+  if (sections) {
+    // The stage buttons and their note, without the old title (the section's own title names them now). With no Approach
+    // chosen, the note is a button that opens "Take an Approach", since that section is closed while this one is open.
+    const stagesHtml = selectedApproachId
+      ? approachStageButtonsHtml(selectedApproachStatusId, false, canConfirm)
+        + (canConfirm ? "" : `<p class="gac-mastered-note">${escapeHtml(t("Mastered is confirmed by a teacher."))}</p>`)
+      : approachStageButtonsHtml(null, true, canConfirm)
+        + `<button type="button" class="gac-mastered-note ayah-sec-goto" data-gac-record-needs-approach data-ayah-sec-goto="approach">${escapeHtml(t("Choose an Approach above first, then tap your stage."))}</button>`;
+    return `
+        <div class="ayah-sheet-item ayah-sheet-select-item ayah-sec-group">
+          ${ayahSectionHtml({ id: "approach", icon: "🎯", title: t("Take an Approach"), open: sections.open === "approach", sub: approachSummary?.name ?? "", body: summaryHtml + selectHtml })}
+          ${ayahSectionHtml({ id: "record", icon: "✅", title: t("Record Your Progress"), open: sections.open === "record", recordAnchor: true, body: stagesHtml })}
+        </div>`;
+  }
   return `
         <div class="ayah-sheet-item ayah-sheet-select-item">
           <label class="ayah-sheet-select-label" for="${selectId}">🎯 ${escapeHtml(t("Take an Approach"))}</label>
@@ -494,13 +537,11 @@ function connectedInfoHtml(connected) {
 // actions (Play, Copy, Share, ...), then Info.
 /** MSA · QR phone layout part 2: whether the Location card and the ⋮ menu are open. Kept here so the card's later redraws (as its data
  *  arrives) keep them as the reader left them; a new āyah (‹ ›), a close, or an action puts both away. */
-const uiOpen = { loc: false, menu: false, key: null };
+const uiOpen = { loc: false, menu: false, key: null, sec: null };
 
-/** The Owner, 2 Dec 2026 ("Enable the WbW section toggle on/off"): the Āyah card's Word by Word section can be switched off and on.
-    Kept on this device (a per-reader convenience, nothing saved to the record); on unless switched off. */
-const WBW_SECTION_KEY = "qr.ayahSheet.wbwSection";
-function wbwSectionOn() { try { return localStorage.getItem(WBW_SECTION_KEY) !== "0"; } catch { return true; } }
-function setWbwSection(on) { try { localStorage.setItem(WBW_SECTION_KEY, on ? "1" : "0"); } catch { /* per device only */ } }
+/* The Owner, 2 Dec 2026 ("Enable the WbW section toggle on/off") gave Word by Word its own switch, kept per device under
+   "qr.ayahSheet.wbwSection". QR A3 (12 Dec 2026) folds it into the card's sections: every section has the same switch,
+   all start closed and one is open at a time (uiOpen.sec), so that device setting is no longer read (it is left as it is). */
 
 export function renderAyahActionSheetHtml({
   unitKey, ref = "", hasNote = false, isBookmarked = false, isSelf = true,
@@ -516,7 +557,7 @@ export function renderAyahActionSheetHtml({
   // "" when the card has none to show (the Before Al-Fātiḥah item, or the marks not loaded yet).
   marksHtml = ""
 } = {}) {
-  if (uiOpen.key !== unitKey) { uiOpen.loc = false; uiOpen.menu = false; uiOpen.key = unitKey; }
+  if (uiOpen.key !== unitKey) { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; uiOpen.key = unitKey; }
   void hasNote; // kept for callers that already pass it (icon/wording decisions belong to isBookmarked/isSelf above, not this flag)
   const noteWhy = t("Only your own record can create or file a Note.");
   const actionRow = actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookmarkAndNote: !!intro?.opening });
@@ -527,16 +568,14 @@ export function renderAyahActionSheetHtml({
         <p class="ayah-sheet-intro-tr">${escapeHtml(intro.translation)}</p>
       </div>` : "";
   const statusBlocksHtml = intro?.opening ? "" : `
-        <div class="ayah-status-block" data-ayah-sheet-wbwblock>
-          <div class="ayah-wbw-head"><h4 class="ayah-status-heading">${escapeHtml(t("Word by Word"))}</h4>
-            <button type="button" class="ayah-wbw-switch${wbwSectionOn() ? " is-on" : ""}" data-ayah-sheet-wbw-switch role="switch" aria-checked="${wbwSectionOn() ? "true" : "false"}" aria-label="${escapeHtml(t("Show the Word by Word section"))}" title="${escapeHtml(t("Show the Word by Word section"))}"><span aria-hidden="true"></span></button></div>
-          <div data-ayah-sheet-wbwbody${wbwSectionOn() ? "" : " hidden"}>${wordByWordStatusHtml(wordStatus)}</div>
+        <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-wbwblock>
+          ${ayahSectionHtml({ id: "wbw", icon: "🔤", title: t("Word by Word"), open: uiOpen.sec === "wbw", body: `<div data-ayah-sheet-wbwbody>${wordByWordStatusHtml(wordStatus)}</div>` })}
         </div>
         <div class="ayah-status-block">
           <h4 class="ayah-status-heading">${escapeHtml(t("Status of Hifz:"))}</h4>
           ${hifzStatusHtml(hifzStatus)}
         </div>`;
-  const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm });
+  const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm, sections: { open: uiOpen.sec } });
   return `
     <div class="ayah-sheet" data-ayah-sheet data-unit-key="${escapeHtml(unitKey)}" role="dialog" aria-modal="true" aria-label="${escapeHtml(ref || t("This āyah"))}">
       <div class="ayah-sheet-handle" aria-hidden="true"></div>
@@ -576,10 +615,9 @@ export function renderAyahActionSheetHtml({
           ${titleLineHtml({ key: "difficulty", translit: "Mustawa al-Ṣuʿūbah", ar: "مستوى الصعوبة", label: t("Level of Difficulty") })}
           ${marksHtml}
         </div>` : ""}
-        <div class="ayah-status-block">
-          <h4 class="ayah-status-heading">${escapeHtml(t("Status of Approach:"))}</h4>
-          ${approachStatusRowHtml(approachStatuses)}
-          ${intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel>${escapeHtml(t("See on the wheel"))}</button>`}
+        <div class="ayah-status-block ayah-sec-group">
+          ${ayahSectionHtml({ id: "status", icon: "📊", title: t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
+            + (intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel><span aria-hidden="true">🎡</span> ${escapeHtml(t("See on the wheel"))}</button>`) })}
         </div>${statusBlocksHtml}
       </div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
@@ -697,7 +735,7 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   watchAyahActionRow(sheet.querySelector("[data-ayah-sheet-actions]"));
   watchAyahSheetHeader(sheet.querySelector(".ayah-sheet-header"));
   const unitKey = sheet.dataset.unitKey;
-  const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; };
+  const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; };
   const fire = (fn) => { putAway(); callbacks.onClose?.(); fn?.(unitKey); };
   const fireUnlessDisabled = (btn, fn) => {
     if (!btn) return;
@@ -711,12 +749,22 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   // Stumble to Unlock's "Study this āyah's grammar" leaves the page: the page writes this card's place into its own address first (the way-back law, decision 86), so ← Back reopens this card.
   sheet.querySelector("[data-ayah-sheet-stumble-link]")?.addEventListener("click", () => callbacks.onLeave?.(unitKey));
   sheet.querySelector("[data-ayah-sheet-home]")?.addEventListener("click", () => { putAway(); callbacks.onClose?.(); callbacks.onHome?.(); });
-  // The Word by Word section's on/off switch (kept per device); the section's body is hidden or shown in place.
-  sheet.querySelector("[data-ayah-sheet-wbw-switch]")?.addEventListener("click", (e) => {
-    const on = !wbwSectionOn(); setWbwSection(on);
-    e.currentTarget.classList.toggle("is-on", on); e.currentTarget.setAttribute("aria-checked", on ? "true" : "false");
-    const body = sheet.querySelector("[data-ayah-sheet-wbwbody]"); if (body) body.hidden = !on;
+  // QR A3: the card's titled sections (Take an Approach, Record Your Progress, Status of Approach, Word by Word). A tap on a
+  // section's row opens it and closes the others; a second tap closes it. Painted in place (no redraw), and remembered in
+  // uiOpen.sec so the card's own redraws (data arriving, a stage pressed) keep the reader's section open.
+  const paintSections = () => sheet.querySelectorAll("[data-ayah-sec]").forEach((sec) => {
+    const open = sec.dataset.ayahSec === uiOpen.sec;
+    sec.classList.toggle("is-open", open);
+    sec.querySelector("[data-ayah-sec-toggle]")?.setAttribute("aria-expanded", String(open));
+    const body = sec.querySelector("[data-ayah-sec-body]"); if (body) body.hidden = !open;
   });
+  const openSection = (id) => { uiOpen.sec = id; paintSections(); };
+  sheet.querySelectorAll("[data-ayah-sec-head]").forEach((head) => head.addEventListener("click", (e) => {
+    if (e.target.closest("[data-claim-for]")) return; // the 👥 picker beside the Record title is its own control
+    const id = head.dataset.ayahSecHead;
+    openSection(uiOpen.sec === id ? null : id);
+  }));
+  sheet.querySelectorAll("[data-ayah-sec-goto]").forEach((b) => b.addEventListener("click", () => openSection(b.dataset.ayahSecGoto)));
   // The Location card (the six unit buttons) and the ⋮ menu: each opens under the row; opening one puts the other away.
   const locBtn = sheet.querySelector("[data-ayah-sheet-location-btn]"), locBox = sheet.querySelector("[data-ayah-sheet-location]");
   const moreBtn = sheet.querySelector("[data-ayah-sheet-more]"), menuBox = sheet.querySelector("[data-ayah-sheet-menu]");
@@ -769,7 +817,8 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   // place after a stage write lands, so the just-pressed button shows as
   // pressed without the card ever disappearing.
   wireApproachStagePicker(sheet, {
-    onApproachPicked: (approachId) => callbacks.onApproachPicked?.(unitKey, approachId),
+    // QR A3: choosing an Approach is step one; Record Your Progress (step two) opens next.
+    onApproachPicked: (approachId) => { if (sheet.querySelector('[data-ayah-sec="record"]')) openSection("record"); callbacks.onApproachPicked?.(unitKey, approachId); },
     onStageChoice: (approachId, statusId) => callbacks.onStageChoice?.(unitKey, approachId, statusId),
   });
   sheet.querySelector("[data-ayah-sheet-poster]")?.addEventListener("click", () => fire(callbacks.onPoster));
