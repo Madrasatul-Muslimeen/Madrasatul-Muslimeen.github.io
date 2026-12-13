@@ -448,3 +448,163 @@
 448|Praising the dead
 449|Where the imam stands when he prays over a body
 450|The recitation in the funeral prayer
+451|The supplication in the funeral prayer
+452|Saying Allahu Akbar four times over the bier
+453|Whoever said Allahu Akbar five times
+454|The funeral prayer for a child
+455|The prayer over the son of the Messenger of Allah (peace be upon him), and mention of his death
+456|The prayer over the martyrs and their burial
+457|The funeral prayer in the mosque
+458|The times in which the dead are not prayed over or buried
+459|Praying over the people of the qiblah (all Muslims)
+460|Praying at the grave
+461|The prayer over the Negus (al-Najashi)
+462|The reward of one who prays over a body and of one who waits for its burial
+463|Standing up for a funeral
+464|What is said on entering the graveyard
+465|Sitting in the graveyards
+466|Placing the dead in the grave
+467|The preference for the lahd (side-niche grave)
+468|The shaqq (trench grave)
+469|Digging the grave
+470|A marker on the grave
+471|The prohibition of building over graves, plastering them and writing on them
+472|Scattering earth into the grave
+473|The prohibition of walking on graves and sitting on them
+474|Taking off the sandals in the graveyards
+475|Visiting the graves
+476|Visiting the graves of the idolaters
+477|The prohibition of women visiting the graves
+478|Women following funerals
+479|The prohibition of wailing
+480|The prohibition of striking the cheeks and tearing the garments
+481|Weeping over the dead
+482|The dead is punished for the wailing over him
+483|Patience in calamity
+484|The reward of one who consoles the bereaved
+485|The reward of one who loses a child
+486|Whoever loses a miscarried child
+487|Food sent to the family of the dead
+488|The prohibition of gathering at the family of the dead and preparing food
+489|Whoever dies far from home
+490|Whoever dies while ill
+491|The prohibition of breaking the bones of the dead
+492|The illness of the Messenger of Allah (peace be upon him)
+493|His death and burial (peace be upon him)
+494|The virtue of fasting
+495|The virtue of the month of Ramadan
+496|Fasting on the day of doubt
+497|Joining Shaban to Ramadan (by fasting)
+498|The prohibition of fasting just before Ramadan, unless it falls on one's usual fast
+499|Testimony to sighting the new moon
+500|Fast when you see it and break the fast when you see it
+501|The month may be twenty-nine days
+502|The two months of Eid (are not both short)
+503|Fasting while travelling
+504|Breaking the fast while travelling
+505|Breaking the fast for the pregnant and the nursing woman
+506|Making up Ramadan
+507|The expiation for breaking a fast of Ramadan
+508|Whoever eats forgetfully while fasting
+509|The fasting person who vomits
+510|The siwak (tooth-stick) and kohl for the fasting person
+511|Cupping for the fasting person
+512|Kissing for the fasting person
+513|Embracing for the fasting person
+514|Backbiting and obscene talk for the fasting person
+515|The suhur (pre-dawn meal)
+516|Delaying the suhur
+517|Hastening to break the fast
+518|What it is recommended to break the fast with
+519|Making the intention to fast from the night, and the choice in (voluntary) fasting
+520|A man who wakes in janabah while intending to fast
+521|Fasting continually
+522|Fasting three days of every month
+523|The fasting of the Prophet (peace be upon him)
+524|The fasting of Dawud (peace be upon him)
+525|The fasting of Nuh (peace be upon him)
+526|Fasting six days of Shawwal
+527|Fasting a day in the way of Allah
+528|The prohibition of fasting on the days of tashriq (after the Eid of sacrifice)
+529|The prohibition of fasting on the day of Fitr and of Adha
+530|Fasting on Friday
+531|Fasting on Saturday
+532|Fasting the ten (days of Dhul Hijjah)
+533|Fasting the day of Arafah
+534|Fasting the day of Ashura
+535|Fasting Monday and Thursday
+536|Fasting the sacred months
+537|Fasting is the zakah (purification) of the body
+538|The reward of one who gives a fasting person food to break his fast
+539|The fasting person when others eat in his presence
+540|Whoever is invited to food while fasting
+541|The supplication of the fasting person is not rejected
+542|Eating on the day of Fitr before going out
+543|Whoever dies owing fasts of Ramadan that he neglected
+544|Whoever dies owing fasts from a vow
+545|Whoever becomes Muslim in the month of Ramadan
+546|A woman fasting without her husband's permission
+547|Whoever stays with people should fast only with their permission
+548|Whoever said the grateful eater is like the patient faster
+549|Laylat al-Qadr (the Night of Decree)
+550|The virtue of the last ten nights of Ramadan
+551|Itikaf (retreat in the mosque)
+552|Starting the itikaf, and making up the itikaf
+553|Itikaf for one day or one night
+554|The person in itikaf keeps to one place in the mosque
+555|Itikaf in a tent in the mosque
+556|The person in itikaf visiting the sick and attending funerals
+557|The person in itikaf washing and combing his hair
+558|The person in itikaf visited by his family in the mosque
+559|The woman with istihadah making itikaf
+560|The reward of itikaf
+561|Whoever stands in prayer on the nights of the two Eids
+562|The obligation of zakah
+563|Withholding zakah
+564|Wealth whose zakah is paid is not a hoarded treasure
+565|The zakah of silver and gold
+566|Whoever acquires wealth (during the year)
+567|The kinds of wealth on which zakah is due
+568|Paying zakah early, before it falls due
+569|What is said when paying zakah
+570|The zakah of camels
+571|When the collector takes an animal younger or older (than is due)
+572|What the collector takes of camels
+573|The zakah of cattle
+574|The zakah of sheep
+575|The zakah collectors
+576|Zakah on horses and slaves
+577|The kinds of wealth on which zakah is due (another chapter)
+578|The zakah of crops and fruits
+579|Estimating (the yield of) date palms and grapes
+580|The prohibition of giving the worst of one's wealth in zakah
+581|The zakah of honey
+582|Sadaqat al-Fitr (the charity at the end of Ramadan)
+583|The tenth (ushr) and the land tax (kharaj)
+584|The wasq is sixty sa (measures)
+585|Charity to relatives
+586|The dislike of begging
+587|Whoever begs while having enough
+588|Who may receive charity
+589|The virtue of charity
+590|The virtue of marriage
+591|The prohibition of celibacy
+592|The wife's right over the husband
+593|The husband's right over the wife
+594|The best of women
+595|Marrying a religious woman
+596|Marrying virgins
+597|Marrying free women and those who bear many children
+598|Looking at a woman when one wants to marry her
+599|A man should not propose when his brother has already proposed
+600|Consulting the virgin and the previously married woman
+601|Whoever marries off his daughter against her will
+602|The marriage of young girls given by their fathers
+603|The marriage of young girls given by others than their fathers
+604|There is no marriage without a guardian (wali)
+605|The prohibition of shighar (exchange marriage without dowry)
+606|The dowry (mahr) of women
+607|A man who marries without fixing her dowry and dies so
+608|The sermon of marriage
+609|Announcing the marriage
+610|Singing and the daff (hand drum)
