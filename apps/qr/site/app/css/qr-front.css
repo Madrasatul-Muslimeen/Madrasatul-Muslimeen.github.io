@@ -83,6 +83,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-
 .qf-quiet { margin: 32px 0 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
 .qf-quiet a { display: inline-flex; align-items: center; min-height: 40px; overflow-wrap: anywhere; }
 .qf-version { margin: 4px 0 0; text-align: center; color: var(--muted); font-size: 0.8rem; opacity: 0.8; }
+.qf-version a { display: inline-flex; align-items: center; min-height: 40px; color: inherit; } /* opens What's new (QuranRevival Knowledge) */
+.qf-knowledge { margin-top: 24px; }
 
 @media (min-width: 760px) {
   .qf-main { padding-top: 56px; }

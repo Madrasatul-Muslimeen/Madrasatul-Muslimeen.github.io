@@ -24911,3 +24911,13 @@ The Owner, 14 Dec 2026: "Yes, only when all levels of Understanding Words (upto 
 - Approaches (QR only): Writing is always open. Any other Approach opens for a person only when it is released (in QR's `OPEN_APPROACHES`, today Writing alone) AND every Word Card level of theirs is at 50%, so an unfinished Approach never opens early. Its lock card now reads "This approach is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:" with Vocabulary List, Word Cards and Go to Writing, and ✕. The Explore card has the same two study buttons and ✕.
 - The Word Card's per-level figures now come from one shared function, `loadWordLevelTotals()`, so the box and the unlock count the same way. The Word Card shows the same figures as before.
 - `tools/apps/apps-build-check.mjs` 62/0: the Explore check now looks for the 50% rule. Browser suites not run here (no browser in this session).
+
+## v16.46 — 14 Dec 2026 (Sydney) — QuranRevival Knowledge: how to use each part, and what each release brings
+
+The Owner asked for a "QuranRevival Knowledge" section with a visual how-to for each function and what every release brings, and picked "Home menu, screenshots".
+
+- New QR-only page `knowledge.html`: How to use (16 parts with a picture and two or three steps, plus what is locked for now) and What's new (QR-relevant lines from v11.39, newest first, older months grouped). English only for now, with a Bangla note saying so.
+- Ways in: the Home menu of every Quran Study page in QR, the front page, the Asma footer and its update note, and the version number on the front page and in Quran Study (opens What's new).
+- Pictures are taken in GitHub Actions (`qr-knowledge-shots.yml`): on a PR they are committed to its branch; after a release on main a small PR brings fresh ones.
+- Each release that changes what a QR reader sees adds one line to `knowledge-data.js` RELEASES in the same PR.
+- Checks: `knowledge-browser.mjs` 13/13 in CI; `apps-build-check` (MSA byte for byte). The other browser suites were not run here (no browser in this session).

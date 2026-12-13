@@ -36,6 +36,7 @@ const BN = Object.freeze({
   "Some could not be saved. Check the connection and try again.": "কিছু রাখা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
   "The Names work offline. The āyāt you have opened are saved too.": "নামগুলো অফলাইনে চলে। যে আয়াতগুলো খুলেছেন সেগুলোও রাখা আছে।",
   "A new version is ready": "নতুন সংস্করণ প্রস্তুত",
+  "What's new": "নতুন কী এসেছে",
 });
 
 /** Like t(), with the QR-only Bangla above; {name}-style placeholders are filled the same way. */

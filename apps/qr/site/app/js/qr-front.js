@@ -19,6 +19,7 @@ const TEXT = {
     full: "The full Madrasah:",
     Night: "Night", Light: "Light", Language: "Language", "Card look": "Card look",
     version: "Version {v}",
+    whatsNew: "What's new",
   },
   bn: {
     lead: "প্রতিদিন একটু একটু করে কুরআন, আল্লাহর নামসমূহ ও আপনার দ্বীন শিখুন।",
@@ -31,6 +32,7 @@ const TEXT = {
     full: "পূর্ণ মাদ্রাসা:",
     Night: "রাত", Light: "হালকা", Language: "ভাষা", "Card look": "কার্ডের রূপ",
     version: "সংস্করণ {v}",
+    whatsNew: "নতুন কী এসেছে",
   },
 };
 
@@ -43,6 +45,7 @@ function paint() {
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   document.querySelectorAll("[data-look]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.look === getCardLook())));
   document.getElementById("qfVersion").textContent = tx("version").replace("{v}", APP_VERSION);
+  document.getElementById("qfVersion").title = tx("whatsNew"); // it opens What's new in QuranRevival Knowledge
 }
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { setAppLang(b.dataset.lang); paint(); }));

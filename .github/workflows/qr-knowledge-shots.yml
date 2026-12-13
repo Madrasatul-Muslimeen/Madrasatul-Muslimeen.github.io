@@ -1,0 +1,92 @@
+# QuranRevival Knowledge pictures (the Owner, 14 Dec 2026 Sydney: "Home menu, screenshots"). No Claude, no paid
+# service: GitHub minutes on this public repository.
+#
+# Builds QR, runs tools/apps/qr-verify/knowledge-browser.mjs with SHOTS=apps/qr/site/app/img/knowledge, and:
+#   - after a release (a push to main that changes app/js/version.js) or when run by hand on main: opens a small PR
+#     with the new pictures, so the How to use pictures follow the app. They go live with the next QR build.
+#   - on a pull request from this repository that changes the page's words, the pictures' script or this file: adds the
+#     new pictures to the pull request's own branch as one commit (and keeps them as a run artifact), so they ride with
+#     the change and a reviewer sees them. A push made with this token starts no other workflow.
+#
+# THE WAY BACK: delete this file. Nothing else depends on it; the page shows its steps without pictures.
+
+name: qr-knowledge-shots
+
+on:
+  push:
+    branches: [main]
+    paths: [app/js/version.js]
+  pull_request:
+    paths:
+      - apps/qr/site/app/js/knowledge-data.js
+      - tools/apps/qr-verify/knowledge-browser.mjs
+      - .github/workflows/qr-knowledge-shots.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qr-knowledge-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A pull request: its own branch (not the merge with main), so the pictures can be committed back to it.
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Build QR and take the pictures
+        run: |
+          set -uo pipefail
+          node tools/apps/build-app.mjs qr > /tmp/qr-build.log 2>&1 || { tail -20 /tmp/qr-build.log; exit 1; }
+          node tools/apps/serve-app.mjs build/qr > /tmp/serve.log 2>&1 &
+          sleep 2
+          SHOTS=apps/qr/site/app/img/knowledge node tools/apps/qr-verify/knowledge-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qr-knowledge-pictures
+          path: apps/qr/site/app/img/knowledge/
+          if-no-files-found: warn
+      - name: Open a PR with the new pictures
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git add -A apps/qr/site/app/img/knowledge
+          if git diff --cached --quiet; then echo "The pictures are current."; exit 0; fi
+          short=$(git rev-parse --short HEAD)
+          br="auto/qr-knowledge-shots-$short"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$br"
+          git commit -q -m "QuranRevival Knowledge: pictures after $short"
+          git push -q origin "$br"
+          printf '%s\n' "The How to use pictures of QuranRevival Knowledge, taken from QR built at main $short by \`tools/apps/qr-verify/knowledge-browser.mjs\`. Pictures only." "" "Opened by the qr-knowledge-shots workflow (no Claude)." > /tmp/body.md
+          gh pr create --base main --head "$br" --title "QuranRevival Knowledge pictures after $short" --body-file /tmp/body.md \
+            || echo "::warning::Could not open the PR (repository setting 'Allow GitHub Actions to create pull requests' may be off). Branch $br is pushed."
+      - name: Add the pictures to the pull request's branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          git add -A apps/qr/site/app/img/knowledge
+          if git diff --cached --quiet; then echo "The pictures are current."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "QuranRevival Knowledge: pictures for this pull request"
+          git push -q origin "HEAD:${{ github.head_ref }}"

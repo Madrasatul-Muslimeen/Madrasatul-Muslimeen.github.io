@@ -196,6 +196,9 @@ const SURAH_PATH = "/tools/quran-data-pull/output/surahs/";
 const PRECACHE = [
   "asma.html",
   "asma-about.html",
+  "knowledge.html",
+  "js/knowledge.js",
+  "js/knowledge-data.js",
   "asma.webmanifest",
   "css/asma.css",
   "css/qr-fonts.css",
@@ -503,7 +506,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 // J02 S4: QR's own pages (the Asma app, the front page) have no MMSA links; every other page under /app/ is a copy.
-const QR_OWN_PAGES = new Set(["asma.html", "asma-about.html", "index.html", ""]);
+const QR_OWN_PAGES = new Set(["asma.html", "asma-about.html", "index.html", "knowledge.html", ""]);
 // J02 S4c: one QR module for the copied pages (it starts qr-links.js and, on Quran Study, the Asma wheel fit).
 const QR_LINKS_TAG = '<script type="module" src="/app/js/qr-copied-page.js"></script>';
 
