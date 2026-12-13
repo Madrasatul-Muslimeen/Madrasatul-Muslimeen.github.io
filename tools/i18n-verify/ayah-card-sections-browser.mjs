@@ -2,7 +2,7 @@
 // consistent title style (Take an Approach, Record Your Progress, Status of Approach, See on the wheel, Word by Word).
 // Each section has its own on/off switch, and ALL start closed. Opening one closes the others."
 // (See on the wheel is the button inside Status of Approach, so it opens and closes with that section.)
-// Real card at 2:255, at 390 (phone), 800 (tablet) and 1280 (computer), in English and Bangla. Run from the repository root
+// Real card at 2:255, at 320 and 390 (phones), 800 (tablet) and 1280 (computer), in English and Bangla. Run from the repository root
 // with serve.js on :8080 (or QR_BASE=...). Every mutation (--mutate=NAME) must make the suite exit 1, failing by name:
 //   startopen   the card opens with Take an Approach already open      -> "all four start closed" fails
 //   noaccord    opening a section leaves the one before it open        -> "opening one closes the others" fails
@@ -12,6 +12,7 @@
 //   nopill      a tap on the 👥 picker also toggles Record             -> "the 👥 picker does not toggle" fails
 //   nogoto      the "Choose an Approach above first" line does nothing  -> "the note opens Take an Approach" fails
 //   nokeepclose a closed and reopened card keeps the section open      -> "a reopened card starts closed" fails
+//   pillleft    a 👥 that wraps under its title (320px) sits at the left  -> "the 👥 list opens on screen" fails
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "fs";
 
@@ -21,10 +22,11 @@ const MUT = {
   startopen: [S, "sections: { open: uiOpen.sec } });", 'sections: { open: "approach" } });'],
   noaccord: [S, "const open = sec.dataset.ayahSec === uiOpen.sec;", 'const open = sec.dataset.ayahSec === uiOpen.sec || sec.classList.contains("is-open");'],
   nostyle: [H, ".ayah-sheet .ayah-sec-title { min-width: 0; }", '.ayah-sheet .ayah-sec-title { min-width: 0; } .ayah-sheet [data-ayah-sec="wbw"] .ayah-sec-title { font-size: 0.76rem; text-transform: uppercase; color: var(--card-text-muted); }'],
-  smallrow: [H, ".ayah-sheet .ayah-sec-head { display: flex; align-items: center; gap: 0.5rem; min-height: 44px;", ".ayah-sheet .ayah-sec-head { display: flex; align-items: center; gap: 0.5rem; min-height: 30px; } .ayah-sheet .ayah-sec-head .ayah-sec-toggle { min-height: 30px !important; } .ayah-sheet .ayah-sec-head .ayah-sec-switch { height: 30px !important; } .x-y {"],
+  smallrow: [H, ".ayah-sheet .ayah-sec-head { display: flex; align-items: flex-start; gap: 0.5rem; min-height: 44px;", ".ayah-sheet .ayah-sec-head { display: flex; align-items: flex-start; gap: 0.5rem; min-height: 30px; } .ayah-sheet .ayah-sec-head .ayah-sec-toggle { min-height: 30px !important; } .ayah-sheet .ayah-sec-head .ayah-sec-switch { height: 30px !important; } .x-y {"],
   nopick: [S, "if (sheet.querySelector('[data-ayah-sec=\"record\"]')) openSection(\"record\"); callbacks", "callbacks"],
   nopill: [S, 'if (e.target.closest("[data-claim-for]")) return;', "void 0;"],
   nogoto: [S, 'sheet.querySelectorAll("[data-ayah-sec-goto]").forEach((b) => b.addEventListener("click", () => openSection(b.dataset.ayahSecGoto)));', "void 0;"],
+  pillleft: [H, ".ayah-sheet .ayah-sec-head > .claim-for-line > .claim-for-row { margin: 0 0 0 auto; }", ".ayah-sheet .ayah-sec-head > .claim-for-line > .claim-for-row { margin: 0; }"],
   nokeepclose: [S, "const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; };", "const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; };"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -82,7 +84,7 @@ const secs = (P) => P.evaluate(() => {
 const openIds = (list) => list.filter((s) => s.shown).map((s) => s.id).join(",");
 const tapHead = (P, id) => P.evaluate((i) => document.querySelector(`[data-ayah-sec-head="${i}"] [data-ayah-sec-toggle]`).click(), id);
 
-for (const [width, height] of [[390, 844], [800, 1000], [1280, 900]]) {
+for (const [width, height] of [[320, 640], [390, 844], [800, 1000], [1280, 900]]) {
   for (const lang of ["en", "bn"]) {
     const tag = `${width} ${lang}`;
     let ctx;
@@ -113,6 +115,8 @@ for (const [width, height] of [[390, 844], [800, 1000], [1280, 900]]) {
       if (pill) {
         await P.evaluate(() => document.querySelector('[data-ayah-sec-head="record"] [data-assign-trigger]').click()); s = await secs(P);
         check(`${tag}: the 👥 picker does not toggle Record Your Progress`, openIds(s) === "", openIds(s));
+        const pop = await P.evaluate(() => { const p = document.querySelector('[data-ayah-sec-head="record"] .assign-popover'); const b = p?.getBoundingClientRect(); return b ? { l: b.left, r: b.right, w: b.width, vw: innerWidth } : null; });
+        check(`${tag}: the 👥 list opens on screen`, !!pop && pop.w > 0 && pop.l >= -1 && pop.r <= pop.vw + 1, JSON.stringify(pop));
         await P.evaluate(() => document.querySelector('[data-ayah-sec-head="record"] [data-assign-trigger]').click()); // the list closes again (Escape would close the card)
         await P.waitForTimeout(150);
       }

@@ -5267,9 +5267,9 @@
   .ayah-sheet .ayah-sec-group { margin: 0 0 0.2rem; padding: 0; }
   .ayah-sheet .ayah-sec { border-top: 1px solid var(--card-line); }
   .ayah-sheet .ayah-sec-group:first-child > .ayah-sec:first-child { border-top: 0; }
-  .ayah-sheet .ayah-sec-head { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; cursor: pointer; }
+  .ayah-sheet .ayah-sec-head { display: flex; align-items: flex-start; gap: 0.5rem; min-height: 44px; cursor: pointer; } /* flex-start: the switch stays on the title's line when 👥 wraps under it */
   .ayah-sheet .ayah-sec-head > .claim-for-line { flex: 1 1 auto; min-width: 0; align-items: center; }
-  .ayah-sheet .ayah-sec-head > .claim-for-line > .claim-for-row { margin: 0; }
+  .ayah-sheet .ayah-sec-head > .claim-for-line > .claim-for-row { margin: 0 0 0 auto; } /* a 👥 that wraps under the title (320px) stays at the right, so its right-anchored list opens on screen */
   .ayah-sheet .ayah-sec-toggle { flex: 1 1 auto; min-width: 0; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; column-gap: 0.45rem; row-gap: 0; padding: 0.2rem 0.2rem; margin: 0; border: 0; background: transparent; color: var(--card-heading); font: inherit; font-size: 0.95rem; font-weight: 600; line-height: 1.3; text-align: start; cursor: pointer; }
   .ayah-sheet .ayah-sec-toggle:focus-visible { outline: 2px solid #B8862F; outline-offset: -2px; border-radius: 6px; }
   .ayah-sheet .ayah-sec-icon { flex: 0 0 auto; font-size: 1rem; }

@@ -104,7 +104,11 @@ const writeCount = (page) => ev(page, () => (window.__stubWriteData || []).lengt
 const inside = (r, vw, vh) => !!r && r.width > 0 && r.left >= -1 && r.right <= vw + 1 && r.top >= -1 && r.bottom <= vh + 1;
 const rectOf = (page, sel) => ev(page, (s) => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; }, sel);
 const closeSheet = async (page) => { await ev(page, () => document.querySelectorAll("#ayahActionSheetOverlay.open [data-ayah-sheet-close]").forEach((b) => b.click())); await settle(page, 300); };
-const pickApproach = async (page, id) => { await page.selectOption("#ayahSheetApproachSelect", id); await settle(page, 500); };
+// UPDATED in place, QR A3 (12 Dec 2026): the pull-down is inside the Āyah card's "Take an Approach" section, which starts closed; open it as a reader does.
+const pickApproach = async (page, id) => {
+  await page.evaluate(() => { const t = document.querySelector('[data-ayah-sec-head="approach"] [data-ayah-sec-toggle]'); if (t?.getAttribute("aria-expanded") === "false") t.click(); });
+  await page.selectOption("#ayahSheetApproachSelect", id); await settle(page, 500);
+};
 const stageState = (page) => ev(page, () => [...document.querySelectorAll("[data-ayah-sheet] [data-approach-stage-btn]")].map((b) => [b.dataset.approachStageBtn, b.disabled, b.getAttribute("aria-pressed")]));
 
 const WIDTHS = [320, 390, 820, 1440].filter((w) => !WONLY || w === WONLY);
@@ -168,6 +172,8 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     await pickApproach(page, "recite");
     st = await stageState(page);
     check(`${t}: reopened, the card still shows Practising for that Approach`, st.find(([s]) => s === "practising")?.[2] === "true", JSON.stringify(st));
+    // UPDATED in place, QR A3: the status line is inside the "Status of Approach" section, which starts closed; open it first.
+    await ev(page, () => { const t = document.querySelector('[data-ayah-sec-head="status"] [data-ayah-sec-toggle]'); if (t?.getAttribute("aria-expanded") === "false") t.click(); });
     const summary = await ev(page, () => document.querySelector("[data-ayah-sheet]").innerText);
     check(`${t}: the card's status line names the new stage for Recite correctly`, lang === "bn" ? true : /Recite correctly: Practising/.test(summary), summary.slice(0, 300));
     await closeSheet(page);
