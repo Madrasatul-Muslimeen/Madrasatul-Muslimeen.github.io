@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.25",
+    "version": "16.30",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8333,8 +8333,68 @@
     {
       "version": "16.25",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J106 n106l stage 3: draft English chapter names for all 1536 chapters of Ibn Majah's Sunan.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.26",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "The Surah list header's plain Read title (not a button) is now screen-reader only; the Writing sheet measures row 1 and drops the title, then the button words, when they do not fit, so Close no longer sits on Clear.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.27",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Every sūrah's Aʿūdhu and Basmalah line in the Mushaf (and the Writing sheet's Basmalah) now uses the reader's Qur'an font, the one Read on uses, instead of the never-shipped Amiri.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.28",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Owner 13 Dec 2026: style C, Aʿūdhu on the right, ۞, Basmalah on the left, in one framed band",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.29",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "J106 n106l stage 3: draft English chapter names for Abu Dawud's Sunan",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.30",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Owner 13 Dec 2026: style C view button, icon above name, 58px tile, for all three views",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8343,8 +8403,13 @@
       }
     }
   ],
-  "nextUnallocated": "16.26",
+  "nextUnallocated": "16.31",
   "nextUnallocatedNote": [
+    "v16.30 was allocated to The view button is a tile: icon above its name, 2026-12-13.",
+    "v16.29 was allocated to Abu Dawud chapter names, 2026-12-13.",
+    "v16.28 was allocated to Aʿūdhu and Basmalah in one gold-framed band, 2026-12-13.",
+    "v16.27 was allocated to QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font, 2026-12-13.",
+    "v16.26 was allocated to QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps, 2026-12-13.",
     "v16.25 was allocated to J106 Ibn Majah draft chapter names, 2026-12-13.",
     "v16.24 was allocated to QR A2 walk card ways to its ayah, 2026-12-13.",
     "v16.23 was allocated to Fatiha Audhu line half size, 2026-12-12.",

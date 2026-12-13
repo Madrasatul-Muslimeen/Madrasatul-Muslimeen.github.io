@@ -24742,3 +24742,46 @@ PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the A
 - `tools/hadith-data-pull/output/chapter-en-draft/0273IbnMaja.Sunan.JK000141-ara1.json` (new): 1536 draft English names, one for every chapter with an Arabic title (ch-1 to ch-1536), translated from the bab titles. Islamic terms carry a short gloss on first use; titles the book repeats are marked "(another chapter)", and where two identical titles mean different things (ch-109/111, ch-611/919) the name says which. ch-653 and ch-840 carry only a narrator line in the source and are named after their book (Divorce, Pledges) and narrator. Status "draft"; a name the Owner types in the app always wins. The work file used while drafting is removed.
 - `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (13 books).
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 13 books, about 4565 names, Ibn Majah added to the every-titled-chapter list. 44/0; --prove 5/5; a hand mutation (ch-777 removed) failed that check by name.
+
+## v16.26 — 13 Dec 2026 (Sydney) — Surah list "Read" label hidden; Writing sheet toolbar no longer overlaps
+
+The Owner (phone photos, 13 Dec 2026): "what's the function of the 'read' there? if not something, remove it" and "Fix this overlapping". Made by the main coordinating session while the QR Lead and builders were out of usage.
+
+- `app/quranrevival.html`: the Read contents header's `<h2 id="readContentsTitle">Read</h2>` was only the dialog's title (no action); it is now `class="sr-only"`, so it still names the dialog (`aria-labelledby`) and its translation still updates, but no longer shows between Back and Last read.
+- `app/js/writing-sheet.js`: row 1 (title, Write, Pen, Eraser, Undo, Clear, Close, Tools) is measured by `fitRow1()` on open, on every toolbar repaint, on resize and when fonts load. If it does not fit, `.ws-fit1` hides the "Writing sheet" title; if it still does not fit, `.ws-fit2` drops row 1's buttons to their icons, as below 600px. Phones below 600px are unchanged. Not checked in a browser in this session (no browser could be installed here); checked on the live site after release.
+
+## v16.27 — 13 Dec 2026 (Sydney) — The Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font
+
+The Owner (two photos, 13 Dec 2026): "The Auju n Bism fonts, (image1) should be the same font at image2, all over the Quran." Made by the main coordinating session while the QR Lead and builders were out of usage.
+
+- `app/js/hifz-renderer.js`: the Mushaf's opening line (Aʿūdhu, with the Basmalah where the sūrah has one) and its separate Basmalah line now use `var(--quran-font, 'QR Scheherazade', serif)`, the reader's Qur'an font that Read on uses, for every sūrah. Before, only Al-Fātiḥah's Aʿūdhu did (QR B1); the rest asked for 'Amiri', which the app never ships, so phones showed a plain system font. Sizes are unchanged.
+- `app/js/writing-sheet.js`: the Writing sheet's Basmalah line is drawn in the same font (read from `--quran-font`), loaded before the page is drawn.
+- `tools/i18n-verify/fatiha-audhu-size-browser.mjs`: the paired allow now expects At-Tawbah's line in the Qur'an font too; the nofont mutation is re-anchored. Not run here (no browser could be installed in this session).
+
+## v16.28 — 13 Dec 2026 (Sydney) — The Mushaf's Aʿūdhu and Basmalah in one gold-framed band
+
+The Owner, 13 Dec 2026, picking style C: "C, but Auju on the right side".
+
+- `app/js/hifz-renderer.js`: the opening line's spans now sit in one `.hifz-opening-band`; Aʿūdhu first (right, in RTL), then a `۞` ornament, then the Basmalah. A lone Aʿūdhu (At-Tawbah) gets the band with no ornament.
+- `app/quranrevival.html`: the band has a 1px gold border, 12px corners, light padding, centred, inside the one text line's height. Wide pages: one row. Narrow pages: Aʿūdhu above, ۞, the Basmalah below. Both lines keep the Qur'an font at one size.
+- `tools/i18n-verify/opening-blocks-browser.mjs`: checks the framed band, the ornament between the two lines, and adds `noframe` and `noorn` mutations.
+- The Writing sheet draws only the Basmalah (no Aʿūdhu), so it is unchanged.
+
+Browser suites were not run here (no browser in this session); syntax checks and apps-build-check passed.
+
+## v16.29 — 13 Dec 2026 (Sydney) — Draft English chapter names for Abu Dawud's Sunan (#1966)
+
+PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the Architect.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0275AbuDawudSijistani.Sunan.JK000142-ara1.json` (new): 1880 draft English names, one for every chapter with an Arabic title (ch-2 to ch-1881), translated from the bab titles. Islamic terms carry a short gloss on first use; no two names are identical (repeated titles are marked "(another chapter)" or name their book), and untitled chapters read "<Book> (an untitled chapter)".
+- `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (14 books).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 14 books, about 6445 names, Abu Dawud added to the every-titled-chapter list. 46/0; --prove 5/5; a hand mutation (ch-1500 removed) failed that check by name.
+
+## v16.30 — 13 Dec 2026 (Sydney) — The view button is a tile: icon above its name
+
+The Owner, 13 Dec 2026: "The buttons of all three view mode, can you build some other prominent, elegant look button for all of them?" They picked style C.
+
+- `app/quranrevival.html`: `#readMeaningBtn` is a tile: the view's icon (16px) above its name (11px), about 58px wide, 12px corners, a thin border, white face with a light shadow; the pressed state stays navy. It stays 40px tall. A two-word name ("ONE Ayah View", "Printed page") sits on two short lines at 10px with a 14px icon. Its width comes from the name, so where a rule hides the name for room (under 360px, the bare full screen with ‹ ›, the switches on the bar, the back slot) it is the 40px tile as before. The rule that made it the icon alone below 600px is gone.
+- `tools/i18n-verify/read-meaning-one-row-browser.mjs`: at 412 📖 now shows its name (updated in place, reason recorded).
+
+Browser suites were not run here (no browser in this session); apps-build-check passed.

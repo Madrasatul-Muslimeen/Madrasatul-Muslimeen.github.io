@@ -3441,3 +3441,8 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.23** (2026-12-12): Fatiha Audhu line half size.
 - **v16.24** (2026-12-13): QR A2 walk card ways to its ayah.
 - **v16.25** (2026-12-13): J106 Ibn Majah draft chapter names.
+- **v16.26** (2026-12-13): QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps.
+- **v16.27** (2026-12-13): QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font.
+- **v16.28** (2026-12-13): Aʿūdhu and Basmalah in one gold-framed band.
+- **v16.29** (2026-12-13): Abu Dawud chapter names.
+- **v16.30** (2026-12-13): The view button is a tile: icon above its name.
