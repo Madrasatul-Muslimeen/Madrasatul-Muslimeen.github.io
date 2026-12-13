@@ -2,7 +2,7 @@
 3|Choosing a suitable spot to urinate
 4|What to say on entering the toilet
 5|Disliked: facing the qiblah (the direction of prayer) when relieving oneself
-6|The concession in that
+6|The concession to face the qiblah when relieving oneself
 7|How to uncover oneself when relieving oneself
 8|Disliked: talking while relieving oneself
 9|Should one return a greeting of salam while urinating?
@@ -37,7 +37,7 @@
 38|Wudu with water a dog has drunk from
 39|Water a cat has drunk from
 40|Wudu with water left over from a woman's wudu
-41|The prohibition of that
+41|Forbidden: wudu with water left over from a woman
 42|Wudu with sea water
 43|Wudu with nabidh (date drink)
 44|Praying while needing to urinate
@@ -68,14 +68,14 @@
 69|When one doubts whether wudu was broken
 70|Wudu after a kiss
 71|Wudu after touching the private part
-72|The concession in that
+72|The concession: no wudu after touching the private part
 73|Wudu after eating camel meat
 74|Wudu after touching raw meat, and washing it
 75|No wudu needed after touching a dead animal
 76|No wudu needed after eating food cooked on a fire
-77|The stricter view on that
+77|The stricter view: wudu after food cooked on a fire
 78|Wudu after drinking milk
-79|The concession in that
+79|The concession: no wudu after drinking milk
 80|Wudu after bleeding
 81|Wudu after sleep
 82|Stepping on filth
@@ -132,7 +132,7 @@
 133|A woman washing the garment she wore during her period
 134|Praying in the garment in which one was intimate
 135|Praying in women's garments
-136|The concession in that
+136|The concession to pray in women's garments
 137|Semen getting on a garment
 138|A baby boy's urine getting on a garment
 139|Ground that urine falls on
@@ -158,3 +158,173 @@
 159|Pebbles in the mosque
 160|Sweeping the mosque
 161|Women keeping apart from men in mosques
+162|What to say on entering the mosque
+163|Praying on entering the mosque
+164|The virtue of sitting in the mosque
+165|Disliked: calling out for lost property in the mosque
+166|Disliked: spitting in the mosque
+167|A mushrik (idolater) entering the mosque
+168|Places where prayer is not allowed
+169|Forbidden: praying where camels kneel
+170|When a boy is told to pray
+171|How the adhan (call to prayer) began
+172|How the adhan is made
+173|The iqamah (the call that starts the prayer)
+174|One man making the adhan and another the iqamah
+175|Raising the voice in the adhan
+176|The muadhdhin (caller) must keep watch on the times
+177|Making the adhan from a high place
+178|The muadhdhin turning in his adhan
+179|Dua (supplication) between the adhan and the iqamah
+180|What to say on hearing the muadhdhin
+181|What to say on hearing the iqamah
+182|Dua at the adhan
+183|What to say at the Maghrib adhan
+184|Taking pay for making the adhan
+185|The adhan before the time has come
+186|A blind man making the adhan
+187|Leaving the mosque after the adhan
+188|The muadhdhin waiting for the imam
+189|The tathwib (adding "prayer is better than sleep")
+190|The prayer is called but the imam has not come: they wait seated
+191|The stern warning against missing the congregation
+192|The virtue of praying in congregation
+193|The virtue of walking to the prayer
+194|Walking to the prayer in the dark
+195|The right manner of walking to the prayer
+196|One who sets out for the prayer and finds it already prayed
+197|Women going out to the mosque
+198|The stricter view on women going out to the mosque
+199|Hurrying to the prayer
+200|Praying in congregation twice in one mosque
+201|One who prayed at home and then finds the congregation: he prays with them
+202|If one has prayed and then finds a congregation, he repeats it
+203|Leading the prayer and its virtue
+204|Disliked: pushing one another to lead the prayer
+205|Who has most right to lead the prayer
+206|Women leading the prayer
+207|A man leading people who dislike him
+208|The prayer behind a righteous or a sinful imam
+209|A blind man leading the prayer
+210|A visitor leading the prayer
+211|The imam standing higher than the people
+212|Leading people in a prayer one has already prayed
+213|The imam praying sitting down
+214|Two men, one leading the other: how they stand
+215|Three people: how they stand
+216|The imam turning round after the salam
+217|The imam praying voluntary prayer in his place
+218|The imam breaking wudu after raising his head in the last rakah
+219|The follower is told to follow the imam
+220|The stern warning against rising or going down before the imam
+221|Leaving before the imam
+222|The garments one may pray in
+223|Tying the garment at the back of the neck to pray
+224|Praying in one garment, part of it over someone else
+225|Praying in a single shirt
+226|If the garment is tight, wrap it round the waist
+227|Those who say wrap it round the waist if it is tight
+228|Letting the garment trail in prayer
+229|How many garments a woman prays in
+230|A woman praying without a khimar (head covering)
+231|Letting the garment hang loose (sadl) in prayer
+232|Praying in women's garments (another chapter)
+233|Praying with the hair tied back
+234|Praying in sandals
+235|Where the one praying puts his sandals when he takes them off
+236|Praying on a small mat (khumrah)
+237|Praying on a reed mat
+238|Prostrating on one's garment
+239|The rows: straightening the rows
+240|Rows between the pillars
+241|Who should stand next to the imam, and disliked: hanging back
+242|Where boys stand in the rows
+243|The women's row, and disliked: staying back from the first row
+244|Where the imam stands in front of the row
+245|Praying alone behind the row
+246|Bowing before reaching the row
+247|What screens the one praying (sutrah)
+248|Drawing a line when no stick is found
+249|Praying towards a riding animal
+250|Praying towards a pillar: where to place it
+251|Praying towards people talking or sleeping
+252|Standing close to the sutrah
+253|The one praying is told to stop someone passing in front of him
+254|Forbidden: passing in front of someone praying
+255|What cuts off the prayer
+256|The imam's sutrah is the sutrah for those behind him
+257|Those who say a woman does not cut off the prayer
+258|Those who say a donkey does not cut off the prayer
+259|Those who say a dog does not cut off the prayer
+260|Those who say nothing cuts off the prayer
+261|Opening the prayer: raising the hands in prayer
+262|Starting the prayer
+263|Opening the prayer (an untitled chapter)
+264|Those who do not mention raising the hands at bowing
+265|Placing the right hand on the left in prayer
+266|The dua that opens the prayer
+267|Those who open with "Glory be to You, O Allah, and praise"
+268|The pause at the opening
+269|Those who do not say Bismillah aloud
+270|Those who say it aloud
+271|Shortening the prayer when something happens
+272|Keeping the prayer light
+273|Falling short in the prayer
+274|The recitation in Zuhr
+275|Keeping the last two rakahs short
+276|How much to recite in Zuhr and Asr
+277|How much to recite in Maghrib
+278|Those who keep it short in Maghrib
+279|Repeating one surah in both rakahs
+280|The recitation in Fajr
+281|One who leaves out the Fatihah in his prayer
+282|Those who dislike reciting the Fatihah when the imam recites aloud
+283|Those who recite when the imam does not recite aloud
+284|What recitation suffices for one who cannot read or speak Arabic
+285|Saying the takbir in full
+286|Placing the knees down before the hands
+287|Rising from an odd rakah
+288|Iqa (sitting on the heels) between the two prostrations
+289|What to say on rising from bowing
+290|Dua between the two prostrations
+291|Women praying with men raising their heads from prostration
+292|Standing long after bowing and between the prostrations
+293|The prayer of one who does not straighten his back in bowing and prostration
+294|The Prophet's words (peace be upon him): a prayer left incomplete is made up from voluntary prayer
+295|Bowing and prostrating: placing the hands on the knees
+296|What to say in bowing and prostration
+297|Dua in bowing and prostration
+298|Dua in the prayer
+299|How long to bow and prostrate
+300|The limbs of prostration
+301|Finding the imam in prostration: what to do
+302|Prostrating on the nose and the forehead
+303|How to prostrate
+304|The concession to prostrate differently when in need
+305|Hands on the hips, and iqa, in prayer
+306|Weeping in prayer
+307|Disliked: whispering thoughts in prayer
+308|Prompting the imam in prayer
+309|Forbidden: prompting from outside the prayer
+310|Looking around in prayer
+311|Prostrating on the nose
+312|Where to look in prayer
+313|The concession to glance in prayer
+314|Movement in prayer
+315|Returning a greeting in prayer
+316|Answering a sneeze in prayer
+317|Saying Amin behind the imam
+318|Clapping in prayer
+319|Gesturing in prayer
+320|Smoothing the pebbles in prayer
+321|Praying with hands on the hips
+322|Leaning on a stick in prayer
+323|Forbidden: talking in prayer
+324|Praying sitting down
+325|How to sit in the tashahhud (the testimony sitting)
+326|Those who mention sitting on the hip in the fourth rakah
+327|The tashahhud
+328|Blessings on the Prophet (peace be upon him) after the tashahhud
+329|What to say after the tashahhud
+330|Saying the tashahhud quietly
+331|Pointing with the finger in the tashahhud
