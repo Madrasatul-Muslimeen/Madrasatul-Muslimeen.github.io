@@ -1252,3 +1252,4 @@ total). Allocated by the MMSA Architect.
 16.35: QR B5 walk card pickers. Allocated by the MMSA Architect.
 16.36: Icons for every Study menu item. Allocated by the MMSA Architect.
 16.37: Track tab: Approach pull-down first. Allocated by the MMSA Architect.
+16.38: Draft bab names: Riyad al-Salihin. Allocated by the MMSA Architect.

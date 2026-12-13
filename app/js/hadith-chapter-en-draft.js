@@ -23,14 +23,15 @@ const cache = new Map();
 
 export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);
 
-/** Resolves to { "<chapter id>": "English name" } for a book that has a draft file; rejects for any other book. */
+/** Resolves to { "<chapter id>": "English name", __babs: { "<chapter id>:<path index>": "English name" } } (J106 n106m: the
+ *  bab names inside the chapter files) for a book that has a draft file; rejects for any other book. */
 export function loadDraftChapterEn(versionUri, { fetchImpl = fetch, baseUrl = BASE_URL } = {}) {
   if (!hasDraftChapterEn(versionUri)) return Promise.reject(new Error("No draft English names for this book."));
   if (!cache.has(versionUri)) {
     cache.set(versionUri, fetchImpl(`${baseUrl}${encodeURIComponent(versionUri)}.json`).then((res) => {
       if (!res.ok) throw new Error(`Could not load the draft names (${res.status}).`);
       return res.json();
-    }).then((doc) => doc?.chapters ?? {}).catch((err) => { cache.delete(versionUri); throw err; }));
+    }).then((doc) => ({ ...(doc?.chapters ?? {}), __babs: doc?.babs ?? {} })).catch((err) => { cache.delete(versionUri); throw err; }));
   }
   return cache.get(versionUri);
 }

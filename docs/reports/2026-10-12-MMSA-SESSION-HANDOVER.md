@@ -3453,3 +3453,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.35** (2026-12-13): QR B5 walk card pickers.
 - **v16.36** (2026-12-13): Icons for every Study menu item.
 - **v16.37** (2026-12-13): Track tab: Approach pull-down first.
+- **v16.38** (2026-12-13): Draft bab names: Riyad al-Salihin.

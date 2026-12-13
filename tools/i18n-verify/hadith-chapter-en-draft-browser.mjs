@@ -8,7 +8,7 @@
 // J106 n106l stage 3 (13 Dec 2026): every titled chapter of Abu Dawud's Sunan (1880 names; 14 books, about 6445 names).
 // Run from the repository root; serve.js on :8080. --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
-import { spawnSync } from "node:child_process";
+import { spawnSync, execSync } from "node:child_process";
 import { chromium, newContext, openPage } from "./harness.mjs";
 
 let pass = 0, fail = 0;
@@ -21,6 +21,8 @@ const MUT = {
   overown: ["js/hadith-browser.js", 'if (!en || !row || row.querySelector("[data-openiti-chapter-en]")) continue;\n        const e = el("span", "hadith-row-en hadith-row-en-draft"', 'if (!en || !row) continue;\n        const e = el("span", "hadith-row-en hadith-row-en-draft"'],
   nodraft: ["js/hadith-browser.js", "if (versionUri && hasDraftChapterEn(versionUri)) {", "if (false) {"],
   eager: ["js/hadith-chapter-en-draft.js", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);\nfor (const u of DRAFT_EN_BOOKS) fetch(`${BASE_URL}${encodeURIComponent(u)}.json`);"],
+  nobab: ["js/hadith-browser.js", "babNames[`${oi.chapterId}:${bb.dataset.openitiBab}`];", "undefined;"],
+  babmark: ["js/hadith-browser.js", 'e.append(" ", el("span", "hadith-draft-mark", t("draft, to be checked")));\n        bb.insertBefore', 'bb.insertBefore'],
   bukhari: ["js/hadith-chapter-en-draft.js", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);", "export const hasDraftChapterEn = (versionUri) => true;"],
 };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -62,6 +64,21 @@ for (const uri of BAB) {
   const have = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8")).chapters ?? {};
   const missing = titled.filter((id) => !have[id]);
   check(`${uri}: every one of its ${titled.length} titled chapters has a draft name`, titled.length > 200 && missing.length === 0, missing.slice(0, 5).join());
+}
+
+// J106 n106m (the Owner: "A, Draft them in stages", 13 Dec 2026): bab names INSIDE the chapter files, keyed
+// "<chapter id>:<path index>" by tools/hadith-data-pull/list-bab-titles.mjs. A book that has them has ALL of them.
+const BABS_IN = ["0676Nawawi.RiyadSalihin.Shamela0012014-ara1"];
+for (const uri of BABS_IN) {
+  const want = execSync(`node tools/hadith-data-pull/list-bab-titles.mjs ${uri}`, { encoding: "utf8" }).trim().split("\n").map((l) => l.split("|"));
+  const have = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8")).babs ?? {};
+  const missing = want.filter(([k]) => !have[k]).map(([k]) => k);
+  const extra = Object.keys(have).filter((k) => !want.some(([w]) => w === k));
+  const bad = Object.entries(have).filter(([, en]) => typeof en !== "string" || !en.trim() || /[\u0600-\u06FF]/.test(en));
+  check(`${uri}: every one of its ${want.length} bab titles has a draft name, no extra key, no Arabic letters`, want.length > 300 && !missing.length && !extra.length && !bad.length, `${missing.slice(0, 3)} ${extra.slice(0, 3)} ${bad.length}`);
+  const byAr = new Map(); for (const [k, ar] of want) byAr.set(have[k], (byAr.get(have[k]) ?? new Set()).add(ar));
+  const clash = [...byAr].filter(([, ars]) => ars.size > 1).map(([en]) => en);
+  check(`${uri}: no two different bab titles share one English name`, clash.length === 0, clash.slice(0, 3).join(" | "));
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -121,6 +138,21 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
   check(`[Nasa'i Amal 390] its one draft file is read and its ${shown.length} titled rows show their draft names`, fetched.join() === `${NA}.json` && shown.length >= 50 && shown.every(([id, en]) => en === ND[id]), `${fetched.join()} ${JSON.stringify(rows.slice(0, 2))}`);
   const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check("[Nasa'i Amal 390] no sideways overflow", ov <= 0, String(ov));
+  await ctx.close();
+}
+// Riyad al-Salihin on a phone: open a chapter; each of its bab rows shows its draft English, marked.
+{
+  const RS = BABS_IN[0], RB = JSON.parse(fs.readFileSync(`${DIR}${RS}.json`, "utf8")).babs;
+  const { ctx, P } = await openBook("en", 390, RS);
+  await P.$eval('[data-openiti-chapter="ch-1"]', (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
+  await P.waitForSelector("[data-openiti-bab]", { state: "attached", timeout: 20000 });
+  await P.waitForTimeout(1500);
+  const babs = await P.$$eval("[data-openiti-bab]", (bs) => bs.map((b) => { const e = b.querySelector("[data-openiti-bab-en]"); return [b.dataset.openitiBab, e ? e.firstChild.textContent.trim() : null, e?.querySelector(".hadith-draft-mark")?.textContent.trim() ?? null, !!b.dataset.openitiBabTop]; }));
+  const CH = JSON.parse(fs.readFileSync(`${DIR}${RS}.json`, "utf8")).chapters;
+  check(`[Riyad 390] each of the ${babs.length} bab rows of chapter 1 shows its draft English name (the chapter\'s own opening row: the chapter\'s name)`, babs.length >= 10 && babs.some(([, , , top]) => !top) && babs.every(([p, en, , top]) => en && en === (top ? CH["ch-1"] : RB[`ch-1:${p}`])), JSON.stringify(babs.slice(0, 2)));
+  check("[Riyad 390] each bab draft name is marked \"draft, to be checked\"", babs.length > 0 && babs.every(([, , m]) => m === "draft, to be checked"), JSON.stringify(babs[0]));
+  const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check("[Riyad 390] no sideways overflow with the bab names", ov <= 0, String(ov));
   await ctx.close();
 }
 // Bukhari keeps its MyIndex English and reads no draft file.

@@ -1311,7 +1311,7 @@ function chapterBabs(loaded, chapter) {
   for (const h of loaded.hadiths) {
     if (seen.has(h.p)) { seen.get(h.p).count += (h.kind === "hadith" || h.kind === "passage") ? 1 : 0; continue; }
     const path = loaded.paths[h.p] ?? [];
-    seen.set(h.p, { p: h.p, title: path.length > 1 ? path[path.length - 1] : (path[0] ?? chapter.title), count: (h.kind === "hadith" || h.kind === "passage") ? 1 : 0 });
+    seen.set(h.p, { p: h.p, top: path.length <= 1, title: path.length > 1 ? path[path.length - 1] : (path[0] ?? chapter.title), count: (h.kind === "hadith" || h.kind === "passage") ? 1 : 0 });
   }
   return [...seen.values()];
 }
@@ -1590,6 +1590,7 @@ function renderOpenitiChapterList(body, oi, index, localRefresh, conc = null, ba
         const bb = el("button", `hadith-bab${on ? " on" : ""}`);
         bb.type = "button";
         bb.dataset.openitiBab = String(b.p);
+        if (b.top) bb.dataset.openitiBabTop = "true"; // the chapter's own opening passages, titled with the chapter
         if (on) bb.setAttribute("aria-current", "true");
         bb.appendChild(openitiArabicRowName(openitiDisplayTitle(b.title)));
         if (b.count) bb.appendChild(el("span", "hadith-row-meta", num(b.count)));
@@ -1622,6 +1623,16 @@ function renderOpenitiChapterList(body, oi, index, localRefresh, conc = null, ba
         const mark = el("span", "hadith-draft-mark", t("draft, to be checked"));
         e.append(" ", mark);
         row.insertBefore(e, row.querySelector(".hadith-row-meta"));
+      }
+      // PCF MSA J106 n106m (the Owner: "A, Draft them in stages", 13 Dec 2026): the open chapter's own bab rows, keyed
+      // "<chapter id>:<path index>" (tools/hadith-data-pull/list-bab-titles.mjs), marked the same way.
+      const babNames = names.__babs ?? {};
+      for (const bb of list.querySelectorAll("[data-openiti-bab]")) {
+        const en = bb.dataset.openitiBabTop ? names[oi.chapterId] : babNames[`${oi.chapterId}:${bb.dataset.openitiBab}`];
+        if (!en || bb.querySelector("[data-openiti-bab-en]")) continue;
+        const e = el("span", "hadith-row-en hadith-row-en-draft", en); e.dataset.openitiBabEn = bb.dataset.openitiBab; e.dataset.openitiChapterEnDraft = "true"; e.lang = "en";
+        e.append(" ", el("span", "hadith-draft-mark", t("draft, to be checked")));
+        bb.insertBefore(e, bb.querySelector(".hadith-row-meta"));
       }
     }).catch(() => { /* English is a help, not a need: the Arabic row stands */ });
   }

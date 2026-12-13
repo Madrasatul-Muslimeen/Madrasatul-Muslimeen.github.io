@@ -24841,3 +24841,13 @@ QR B3 (QR Lead; the Owner ticked layout B, 13 Dec 2026).
 - Phone: the Approach pull-down takes the whole first line (its name is not cut); the āyah reference (left) and the 👥 pill (right) share the next line. Tablet and computer (800, 1280): all three on one line. The pull-down and the pill are at least 40px tall.
 - CSS only, in `app/quranrevival.html`, scoped to `.rnp-track`: the Unit card and Asma keep their header. No shared file changed.
 - New suite `tools/i18n-verify/track-tab-top-browser.mjs` 80/0, seeded with real-length names; all 7 mutations fail by name, and an Architect hand mutation (the 👥 pill's 40px height removed) failed "the 👥 pill is >= 40px tall". `apps-build-check` 59/0; the QR build succeeds.
+
+## v16.38 — 14 Dec 2026 (Sydney) — Draft English bab names inside the chapters: Riyad al-Salihin
+
+PCF MSA J106 n106m stage 1 (the Owner: "A, Draft them in stages", 13 Dec 2026, relayed by the coordinating chat).
+
+- Six books list only their top-level chapters; their smaller bab titles sit inside the chapter files. These now get draft English names too, book by book, marked "draft, to be checked"; a name the madrasah types in Hadith Books > Actions > Edit names still wins. Stage 1: Riyad al-Salihin, 377 bab rows (372 distinct titles), no two different titles sharing one name.
+- New tool `tools/hadith-data-pull/list-bab-titles.mjs` lists a book's bab titles as "<chapter id>:<path index>|Arabic", the index built exactly as `loadOpenitiChapter` concatenates shards, so a name lands on the row the reader sees. The draft file gains a `babs` object (additive; the `chapters` object and every data path are unchanged, so QR reading MMSA's Hadith data is unaffected).
+- `app/js/hadith-chapter-en-draft.js` passes the bab names through (`__babs`); `app/js/hadith-browser.js` puts them on each bab row, marked. A chapter's own opening passages (a one-heading path, e.g. "The Author's Introduction") take the chapter's draft name.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 51/0: every listed bab has a name, no extra key, no Arabic letters, no shared English; on a phone every bab row of chapter 1 shows its name, marked, with no sideways overflow. `--prove` 7 of 7 mutations caught (two new: no bab lookup, no bab mark); hand mutation (one bab name deleted) failed the completeness check by name. `openiti-browser` 78/0 and `hadith-book-pages-browser` 109/0, the same as clean main. `apps-build-check` 59/0; the QR build succeeds.
+- Seen during the work, for the audit: a bab that crosses a shard boundary is listed twice in the reader (5 such in Riyad).
