@@ -948,3 +948,173 @@
 948|Whoever mutilates his slave, the slave is free
 949|The most restrained of people in killing are the people of faith
 950|The blood of Muslims is equal
+951|Whoever kills a non-Muslim under a covenant
+952|Whoever gives a man safety for his life and then kills him
+953|Pardoning the killer
+954|Pardoning in retaliation
+955|The pregnant woman liable to retaliation
+956|Did the Messenger of Allah (peace be upon him) make a will?
+957|Encouragement to make a will
+958|Injustice in a will
+959|The prohibition of holding back in life and squandering at death
+960|A will of one third
+961|No will for an heir
+962|Debt comes before the will
+963|Whoever dies without a will: may charity be given for him?
+964|His words: Whoever is poor, let him eat what is reasonable
+965|Encouragement to learn the shares of inheritance (faraid)
+966|The shares of one's own children
+967|The shares of the grandfather
+968|The inheritance of the grandmother
+969|Kalalah (one who leaves neither parent nor child)
+970|Inheritance between Muslims and idolaters
+971|Inheritance through wala (the tie of a freed slave)
+972|The inheritance of the killer
+973|Relatives through the womb (dhawu al-arham)
+974|The inheritance of the male kin (asabah)
+975|Whoever has no heir
+976|A woman may take three inheritances
+977|Whoever denies his child
+978|Claiming a child
+979|The prohibition of selling or giving away the wala
+980|Dividing inheritances
+981|When the newborn cries out, it inherits
+982|A man who becomes Muslim at the hands of another
+983|The virtue of jihad in the way of Allah
+984|The virtue of setting out in the morning and the evening in the way of Allah
+985|Whoever equips a fighter
+986|The virtue of spending in the way of Allah
+987|The severe warning against abandoning jihad
+988|Whoever is kept back from jihad by an excuse
+989|The virtue of guarding the frontier (ribat) in the way of Allah
+990|The virtue of keeping watch and saying Allahu Akbar in the way of Allah
+991|Going out when called to arms
+992|The virtue of fighting at sea
+993|Mention of the Daylam and the virtue of Qazwin
+994|A man who goes to fight while his parents are living
+995|The intention in fighting
+996|Keeping horses in the way of Allah
+997|Fighting in the way of Allah
+998|The virtue of martyrdom in the way of Allah
+999|What gives hope of martyrdom
+1000|Weapons
+1001|Archery in the way of Allah
+1002|Banners and standards
+1003|Wearing silk and brocade in war
+1004|Wearing turbans in war
+1005|Buying and selling on a campaign
+1006|Seeing off the fighters and bidding them farewell
+1007|Expeditions (sariyyah)
+1008|Eating from the cooking pots of the idolaters
+1009|Seeking the help of idolaters
+1010|Deception in war
+1011|Single combat and the spoils of the slain (salab)
+1012|Raids, night attacks, and killing women and children
+1013|Burning in the enemy's land
+1014|Ransoming captives
+1015|What the enemy seized and the Muslims then recovered
+1016|Stealing from the war booty (ghulul)
+1017|Extra shares of booty (nafl)
+1018|Dividing the war booty
+1019|Slaves and women who take part with the Muslims
+1020|The leader's instructions (to his army)
+1021|Obeying the leader
+1022|No obedience in disobedience to Allah
+1023|The pledge of allegiance (bayah)
+1024|Keeping the pledge of allegiance
+1025|The pledge of allegiance of women
+1026|Racing and wagers
+1027|The prohibition of travelling with the Qur'an to the enemy's land
+1028|Dividing the fifth (khumus)
+1029|Setting out for Hajj
+1030|The obligation of Hajj
+1031|The virtue of Hajj and Umrah
+1032|Making Hajj on a camel saddle
+1033|The virtue of the pilgrim's supplication
+1034|What makes Hajj obligatory
+1035|A woman making Hajj without a guardian
+1036|Hajj is the jihad of women
+1037|Hajj on behalf of the dead
+1038|Hajj on behalf of a living person who is unable
+1039|The Hajj of a child
+1040|The woman after childbirth or in her period entering ihram for Hajj
+1041|The miqats (places of ihram) for people from other lands
+1042|Ihram
+1043|The talbiyah (Labbayk Allahumma)
+1044|Raising the voice in the talbiyah
+1045|Shade for the person in ihram
+1046|Perfume at the time of ihram
+1047|The clothes the person in ihram may wear
+1048|Trousers and khuffs for the person in ihram who finds no waist-wrap or sandals
+1049|Being careful in ihram
+1050|The person in ihram washing his head
+1051|The woman in ihram letting her garment down over her face
+1052|Making a condition in Hajj
+1053|Entering the Haram (sacred precinct)
+1054|Entering Makkah
+1055|Touching the (Black) Stone
+1056|Whoever touched the corner with his crooked staff
+1057|Walking briskly (raml) around the House
+1058|Uncovering the right shoulder (idtiba)
+1059|Going round outside the Hijr
+1060|The virtue of tawaf (going round the House)
+1061|The two rakahs after tawaf
+1062|The sick person making tawaf riding
+1063|The Multazam (the wall between the Stone and the door)
+1064|The menstruating woman performs all the rites except tawaf
+1065|Hajj alone (ifrad)
+1066|Whoever joins Hajj and Umrah (qiran)
+1067|The tawaf of the one joining Hajj and Umrah
+1068|Umrah followed by Hajj (tamattu)
+1069|Changing the Hajj (into Umrah)
+1070|Whoever said changing the Hajj was for them alone
+1071|Going between al-Safa and al-Marwah (sai)
+1072|Umrah
+1073|Umrah in Ramadan
+1074|Umrah in Dhul Qadah
+1075|Umrah in Rajab
+1076|Umrah from al-Tanim
+1077|Whoever enters ihram for Umrah from Bayt al-Maqdis
+1078|How many times the Prophet (peace be upon him) made Umrah
+1079|Going out to Mina
+1080|Staying at Mina
+1081|Going in the morning from Mina to Arafat
+1082|Where to stay at Arafah
+1083|The place of standing at Arafat
+1084|The supplication at Arafah
+1085|Whoever reaches Arafah before dawn on the night of Jam (Muzdalifah)
+1086|Moving on from Arafah
+1087|Stopping between Arafat and Jam for one who has a need
+1088|Combining the two prayers at Jam
+1089|Standing at Jam
+1090|Whoever goes ahead from Jam to Mina to stone the pillars
+1091|The size of the stoning pebbles
+1092|From where to stone Jamrat al-Aqabah
+1093|After stoning Jamrat al-Aqabah one does not stand there
+1094|Stoning the pillars riding
+1095|Delaying the stoning of the pillars for an excuse
+1096|Stoning on behalf of children
+1097|When the pilgrim stops the talbiyah
+1098|What becomes lawful for a man once he has stoned Jamrat al-Aqabah
+1099|Shaving the head
+1100|Whoever matted his hair (with gum)
+1101|Sacrificing
+1102|Whoever does one rite before another
+1103|Stoning the pillars on the days of tashriq
+1104|The sermon on the day of sacrifice
+1105|Visiting the House (tawaf al-ifadah)
+1106|Drinking from Zamzam
+1107|Entering the Kabah
+1108|Spending the nights of Mina in Makkah
+1109|Stopping at al-Muhassab
+1110|The farewell tawaf
+1111|The menstruating woman who leaves before the farewell (tawaf)
+1112|The Hajj of the Messenger of Allah (peace be upon him)
+1113|The pilgrim who is prevented (muhsar)
+1114|The ransom of the one prevented
+1115|Cupping for the person in ihram
+1116|What oil the person in ihram may use
+1117|The person in ihram who dies
+1118|The penalty for game killed by the person in ihram
+1119|What the person in ihram may kill
+1120|The game forbidden to the person in ihram
