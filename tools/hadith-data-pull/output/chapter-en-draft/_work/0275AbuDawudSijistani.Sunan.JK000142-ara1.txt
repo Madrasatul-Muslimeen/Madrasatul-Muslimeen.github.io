@@ -328,3 +328,173 @@
 329|What to say after the tashahhud
 330|Saying the tashahhud quietly
 331|Pointing with the finger in the tashahhud
+332|Disliked: leaning on the hand in prayer
+333|Keeping the sitting short
+334|The salam (closing greeting)
+335|Answering the imam's salam
+336|The takbir after the prayer
+337|Saying the salam briefly
+338|Breaking wudu in the prayer: one starts again
+339|Voluntary prayer in the place where one prayed the obligatory one
+340|The two prostrations of forgetfulness
+341|If one prays five rakahs
+342|Doubting between two and three: those who say drop the doubt
+343|Those who say go by what one thinks most likely
+344|Those who say prostrate after the salam
+345|One who stands up after two rakahs without the tashahhud
+346|One who forgets the tashahhud while sitting
+347|The two prostrations of forgetfulness have a tashahhud and salam
+348|Women leaving the prayer before men
+349|How to turn away after the prayer
+350|Praying voluntary prayer at home
+351|One who prayed away from the qiblah and then learns of it
+352|Friday: the virtue of Friday and the night before it
+353|Which hour on Friday dua is answered
+354|The virtue of Jumuah (the Friday prayer)
+355|The stern warning against missing Jumuah
+356|The expiation for missing it
+357|Who must attend Jumuah
+358|Jumuah on a rainy day
+359|Staying away from the congregation on a cold night
+360|Jumuah for the slave and the woman
+361|Jumuah in villages
+362|When Friday falls on an Eid day
+363|What to recite in Subh on Friday
+364|Dressing for Jumuah
+365|Sitting in circles on Friday before the prayer
+366|Making the minbar (pulpit)
+367|Where the minbar stands
+368|Praying on Friday before noon
+369|The time of Jumuah
+370|The call on Friday
+371|The imam speaking to a man during his khutbah (sermon)
+372|Sitting when he has climbed the minbar
+373|Giving the khutbah standing
+374|Giving the khutbah leaning on a bow
+375|Raising the hands on the minbar
+376|Keeping the khutbahs short
+377|Sitting close to the imam during the sermon
+378|The imam breaking off the khutbah when something happens
+379|Sitting with knees drawn up while the imam gives the khutbah
+380|Talking while the imam gives the khutbah
+381|One whose wudu breaks asking the imam's leave
+382|Coming in while the imam gives the khutbah
+383|Stepping over people's necks on Friday
+384|Dozing while the imam gives the khutbah
+385|The imam speaking after coming down from the minbar
+386|One who catches one rakah of Jumuah
+387|What to recite at Jumuah
+388|Following the imam with a wall between them
+389|Praying after Jumuah
+390|The prayer of the two Eids
+391|When to go out for Eid
+392|Women going out on Eid
+393|The khutbah on Eid day
+394|Giving the Eid khutbah leaning on a bow
+395|No adhan at Eid
+396|The takbirs in the two Eid prayers
+397|What to recite at Eid al-Adha and Eid al-Fitr
+398|Sitting for the Eid khutbah
+399|Going to Eid by one road and returning by another
+400|If the imam does not go out for Eid that day, he goes out the next day
+401|Praying after the Eid prayer
+402|Praying Eid in the mosque on a rainy day
+403|The prayer for rain (istisqa)
+404|When to turn the cloak round in the prayer for rain
+405|Raising the hands in the prayer for rain
+406|The eclipse prayer
+407|Those who say four rukus (bowings)
+408|The recitation in the eclipse prayer
+409|Calling people to the eclipse prayer
+410|Giving charity at an eclipse
+411|Freeing slaves at an eclipse
+412|Those who say two rakahs
+413|Praying when darkness and the like come
+414|Prostrating at signs of Allah
+415|The traveller's prayer
+416|When the traveller shortens
+417|The adhan on a journey
+418|The traveller praying while unsure of the time
+419|Joining two prayers
+420|Shortening the recitation on a journey
+421|Voluntary prayer on a journey
+422|Voluntary prayer and witr on a riding animal
+423|The obligatory prayer on a riding animal for a good excuse
+424|When the traveller prays in full
+425|Staying in enemy land, one shortens
+426|The fear prayer: those who say the imam leads both rows together, saying the takbir and bowing with all
+427|The fear prayer: one row with the imam and one facing the enemy, the imam staying standing
+428|The fear prayer: after one rakah the imam stays standing and they complete a rakah on their own
+429|The fear prayer: all say the takbir together, even with their backs to the qiblah
+430|The fear prayer: one rakah with each group, then each row completes a rakah on its own
+431|The fear prayer: one rakah with each group, then the groups change places to complete
+432|The fear prayer: one rakah with each group, and they do not make up
+433|The fear prayer: two rakahs with each group
+434|The prayer of one pursuing the enemy
+435|Voluntary prayers and the sunnah rakahs
+436|The two rakahs of Fajr
+437|Keeping them short
+438|Lying down after them
+439|Finding the imam praying before one has prayed the two rakahs of Fajr
+440|One who misses them: when to make them up
+441|Four rakahs before Zuhr and after it
+442|Praying before Asr
+443|Praying after Asr
+444|Those who allow them while the sun is still high
+445|Praying before Maghrib
+446|The Duha (forenoon) prayer
+447|Prayer in the daytime
+448|Salat al-Tasbih (the prayer of glorification)
+449|Where to pray the two rakahs after Maghrib
+450|Praying after Isha
+451|Night prayer: its abrogation as a duty, and making it easy
+452|Standing in prayer at night
+453|Dozing in prayer
+454|One who sleeps through his portion of night prayer
+455|One who intends to pray at night but sleeps
+456|Which part of the night is best
+457|When the Prophet (peace be upon him) rose to pray at night
+458|Opening the night prayer with two rakahs
+459|The night prayer is two by two
+460|Reciting aloud in the night prayer
+461|The night prayer
+462|Moderation in prayer
+463|The month of Ramadan: standing in prayer in Ramadan
+464|Laylat al-Qadr (the Night of Decree)
+465|Those who say it is the twenty-first night
+466|Those who narrate it is the seventeenth night
+467|Those who narrate it is in the last seven nights
+468|Those who say it is the twenty-seventh
+469|Those who say it is in every Ramadan
+470|Reciting the Quran: in how many days to complete it
+471|Dividing the Quran into portions
+472|The number of ayahs
+473|The prostrations of recitation: how many in the Quran
+474|Those who see no prostration in the Mufassal (the short surahs)
+475|Those who see prostration in them
+476|Prostrating in "When the sky is split" and "Recite"
+477|Prostrating in Sad
+478|Hearing an ayah of prostration while riding, or outside prayer
+479|What to say in the prostration of recitation
+480|Reciting an ayah of prostration after Subh
+481|Witr (the odd-numbered night prayer): it is recommended
+482|One who does not pray witr
+483|How many rakahs witr is
+484|What to recite in witr
+485|Qunut (standing dua) in witr
+486|Dua after witr
+487|Witr before sleeping
+488|The time of witr
+489|Undoing the witr
+490|Qunut in the prayers
+491|The virtue of voluntary prayer at home
+492|Prayer at home (an untitled chapter)
+493|Urging night prayer
+494|The reward of reciting the Quran
+495|The Fatihah (the Opening of the Book)
+496|Those who say it is one of the long ones
+497|Ayat al-Kursi (the Verse of the Throne)
+498|Surat al-Samad (al-Ikhlas)
+499|The two Muawwidhat (surahs of seeking refuge)
+500|Reciting the Quran slowly and clearly
+501|The stern warning to one who learned the Quran and then forgot it
