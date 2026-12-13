@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.23",
+    "version": "16.24",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8309,7 +8309,7 @@
     {
       "version": "16.23",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR B1: Al-Fatihah's A'udhu line on the Mushaf page at half size, in the Qur'an font",
       "integration": {
         "authorizedOn": "2026-12-12",
@@ -8317,10 +8317,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "16.24",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR Lead round A2: the Approach walk card's Ayah Card, Read and Mushaf buttons with Back to the walk.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "16.24",
+  "nextUnallocated": "16.25",
   "nextUnallocatedNote": [
+    "v16.24 was allocated to QR A2 walk card ways to its ayah, 2026-12-13.",
     "v16.23 was allocated to Fatiha Audhu line half size, 2026-12-12.",
     "v16.22 was allocated to Darimi draft chapter names, 2026-12-12.",
     "v16.21 was allocated to Al-Fatihah start markers and Bismillah, 2026-12-12.",

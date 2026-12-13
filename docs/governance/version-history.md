@@ -1238,3 +1238,4 @@ total). Allocated by the MMSA Architect.
 16.21: Al-Fatihah start markers and Bismillah. Allocated by the MMSA Architect.
 16.22: Darimi draft chapter names. Allocated by the MMSA Architect.
 16.23: Fatiha Audhu line half size. Allocated by the MMSA Architect.
+16.24: QR A2 walk card ways to its ayah. Allocated by the MMSA Architect.

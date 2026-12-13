@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.23 on `main`** (13 Dec 2026 Sydney, shown as "v16.23 - 13.Dec.2026"). QR Lead round B1 (the Owner's screenshot, 5 Dec): on the Mushaf's page 1 the Aʿūdhu billāh line between Al-Fātiḥah's banner and the Bismillah is half its old size (2.8cqw, was 5.6cqw) and in the app's Qur'an font (`var(--quran-font)`), keeping a full line's height so the page keeps its 15 even lines; At-Tawbah's line and every Aʿūdhu + Basmalah line are unchanged. `app/js/hifz-renderer.js` and `app/quranrevival.html`. Suite `tools/i18n-verify/fatiha-audhu-size-browser.mjs` 48/0 (mutations nosize, nofont, allsurahs, squash; an Architect hand mutation giving At-Tawbah the new font failed ×6).
+**Current milestone: v16.24 on `main`** (13 Dec 2026 Sydney, shown as "v16.24 - 13.Dec.2026"). QR Lead round A2 (the Owner, 5 Dec): the Approach walk card over ONE āyah shows three 44px buttons beside its "Ayah N" pill: 🎴 Ayah Card (this āyah's card), 📖 Read (the ONE Ayah View) and 📜 Mushaf (its Mushaf page), each leaving "Back to the walk", which restores the view, the Mushaf tick and Read on, and reopens the walk at the same step; on any other unit no āyah buttons show. `app/quranrevival.html` only. Suite `tools/i18n-verify/walk-go-buttons-browser.mjs` 102/0 (mutations nogo, noback, nomushaf, norestore, everyunit; an Architect hand mutation opening the next āyah's card failed ×6).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
