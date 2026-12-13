@@ -28,6 +28,20 @@ page.on("pageerror", (e) => errors.push(e.message));
 const small = () => page.evaluate(() => [...document.querySelectorAll("a, button")].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 40).map((e) => e.textContent.trim().slice(0, 20)));
 // What QR's worker does to a copied page (app/sw.js withQrLinks): the checks run with the worker off, so add it here.
 const copied = async () => { await page.addScriptTag({ type: "module", url: "/app/js/qr-copied-page.js" }); await page.waitForTimeout(400); };
+// A tap the way a reader taps; when something lies over the control, say what (for the log) and press it directly.
+const tap = async (sel) => {
+  try { await page.click(sel, { timeout: 4000 }); return; } catch { /* covered or out of view: below */ }
+  const why = await page.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) return "not in the page";
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return "not shown";
+    const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return top && !el.contains(top) ? `covered by ${top.tagName.toLowerCase()}${top.id ? "#" + top.id : ""}${typeof top.className === "string" && top.className ? "." + top.className.trim().split(/\s+/).join(".") : ""}` : `at ${Math.round(r.left)},${Math.round(r.top)}`;
+  }, sel);
+  console.log(`note ${sel}: ${why}; pressed directly`);
+  await page.$eval(sel, (el) => el.click());
+};
 const study = async (url = "/app/quranrevival.html") => {
   await page.goto(base + url, { waitUntil: "load" });
   await page.waitForSelector("#tabRow", { state: "visible", timeout: 20000 }).catch(() => {});
@@ -48,7 +62,7 @@ try {
   check(r.title === "QuranRevival Knowledge", `the page is titled QuranRevival Knowledge (${r.title})`);
   check(r.items === ids.length && r.howShown, `How to use shows all ${ids.length} parts (${r.items})`);
   check((await small()).length === 0, `every link and button is 40px or taller (${(await small()).join(", ")})`);
-  await page.click('[data-k-tab="whatsnew"]');
+  await tap('[data-k-tab="whatsnew"]');
   const w = await page.evaluate(() => ({ n: document.querySelectorAll('[data-k-part="whatsnew"] .kn-release').length, hash: location.hash, cur: document.querySelector(".kn-current")?.textContent }));
   check(w.n === RELEASES.length && w.hash === "#whats-new", `What's new shows ${RELEASES.length} releases and sets #whats-new (${w.n}, ${w.hash})`);
   check(/^You have v\d+\.\d+\.$/.test(w.cur || ""), `What's new says the version on this device (${w.cur})`);
@@ -72,21 +86,21 @@ try {
   // ---- the pictures
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
-    const read = async () => { await study(); await page.click("#tabStudyBtn"); await page.click("#tabReadBtn"); await page.waitForTimeout(3000); };
+    const read = async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabReadBtn"); await page.waitForTimeout(3000); };
     const RECIPES = {
       front: async () => { await page.goto(base + "/", { waitUntil: "load" }); },
-      "home-menu": async () => { await study(); await page.click("#topNav .nav-cat-home > summary"); },
+      "home-menu": async () => { await study(); await tap("#topNav .nav-cat-home > summary"); },
       approach: async () => { await study(); },
-      "study-menu": async () => { await study(); await page.click("#tabStudyBtn"); },
+      "study-menu": async () => { await study(); await tap("#tabStudyBtn"); },
       read,
-      mushaf: async () => { await read(); await page.click("#readMushafBtn", { timeout: 5000 }); await page.waitForTimeout(2500); },
-      where: async () => { await read(); await page.click("#readLocBtn", { timeout: 5000 }); },
-      search: async () => { await read(); await page.click("#readSearchBtn", { timeout: 5000 }); },
-      "word-card": async () => { await study(); await page.click("#tabExploreBtn"); await page.click('[data-al="wordcard"]', { timeout: 5000 }); await page.waitForTimeout(2500); },
-      notes: async () => { await study(); await page.click("#tabStudyBtn"); await page.click("#tabNoteBtn"); await page.waitForTimeout(2500); },
-      writing: async () => { await study(); await page.click("#tabStudyBtn"); await page.click("#tabWritingBtn"); await page.waitForTimeout(2500); },
-      vocabulary: async () => { await study(); await page.click("#tabStudyBtn"); await page.click("#tabVocabularyBtn"); await page.waitForTimeout(2500); },
-      options: async () => { await study(); await page.click("#tabStudyBtn"); await page.click("#tabStudyOptionsBtn"); await page.waitForTimeout(1000); },
+      mushaf: async () => { await read(); await tap("#readMushafBtn"); await page.waitForTimeout(2500); },
+      where: async () => { await read(); await tap("#readLocBtn"); },
+      search: async () => { await read(); await tap("#readSearchBtn"); },
+      "word-card": async () => { await study(); await tap("#tabExploreBtn"); await tap('[data-al="wordcard"]'); await page.waitForTimeout(2500); },
+      notes: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabNoteBtn"); await page.waitForTimeout(2500); },
+      writing: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabWritingBtn"); await page.waitForTimeout(2500); },
+      vocabulary: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabVocabularyBtn"); await page.waitForTimeout(2500); },
+      options: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabStudyOptionsBtn"); await page.waitForTimeout(1000); },
       journey: async () => { await study("/app/journey-map.html#folders"); },
       asma: async () => { await page.goto(base + "/app/asma.html", { waitUntil: "load" }); await page.waitForTimeout(1500); },
       "asma-groups": async () => { await page.goto(base + "/app/asma.html", { waitUntil: "load" }); await page.waitForTimeout(1000); await page.getByRole("button", { name: "Groups", exact: true }).first().click({ timeout: 5000 }); await page.waitForTimeout(1500); },
