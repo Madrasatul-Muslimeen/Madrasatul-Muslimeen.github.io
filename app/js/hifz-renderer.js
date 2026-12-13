@@ -635,8 +635,19 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
       lineEl.style.fontFamily = "var(--quran-font, 'QR Scheherazade', serif)";
       lineEl.dataset.openingSurah = String(line.surah);
       const mk = (cls, text, label) => { const sp = document.createElement("span"); sp.className = cls; sp.lang = "ar"; sp.dir = "rtl"; sp.dataset.openingLine = label; sp.textContent = text; return sp; };
-      lineEl.appendChild(mk("hifz-opening-audhu", AUDHU_AR, "taawwudh"));
-      if (line.basmalah) lineEl.appendChild(mk("hifz-opening-basmalah", BASMALAH_AR, "basmalah"));
+      // The Owner, 13 Dec 2026 ("C, but Auju on the right side"): one framed band, a thin gold border with rounded corners, centred in the
+      // line: Aʿūdhu on the RIGHT, a small gold ۞, the Basmalah on the LEFT (the line is rtl, so the first child sits on the right).
+      // A narrow page stacks them, Aʿūdhu above, ۞ between, the Basmalah below, all inside the one line's height (CSS .hifz-opening-band).
+      const band = document.createElement("div");
+      band.className = "hifz-opening-band";
+      band.appendChild(mk("hifz-opening-audhu", AUDHU_AR, "taawwudh"));
+      if (line.basmalah) {
+        const orn = document.createElement("i");
+        orn.className = "hifz-opening-orn"; orn.setAttribute("aria-hidden", "true"); orn.textContent = "۞";
+        band.appendChild(orn);
+        band.appendChild(mk("hifz-opening-basmalah", BASMALAH_AR, "basmalah"));
+      }
+      lineEl.appendChild(band);
     } else if (line.type === "basmallah") {
       // The dedicated Basmala glyph font isn't wired up here yet (separate
       // QUL resource from the per-page QCF V2 fonts) -- plain Unicode

@@ -10,6 +10,8 @@
 //   --mutate=endmarker   the Basmalah block shows 1:1's āyah-end number with Tajweed on  -> "with Tajweed on the Basmalah block carries no āyah-end number" FAILS
 //   --mutate=mushaf      the Mushaf draws no opening line                                   -> "the Mushaf's opening line" FAILS
 //   --mutate=nowide      the Mushaf's wide layout is removed                                -> "side by side on a wide page" FAILS
+//   --mutate=noframe     the opening band loses its gold border                             -> "one framed band inside its line" FAILS
+//   --mutate=noorn       the Mushaf draws no ۞ between Aʿūdhu and the Basmalah              -> "one framed band inside its line" FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -23,6 +25,8 @@ const MUT = {
   endmarker: ["app/js/opening-blocks.js", "مِ\",\n \"translations\"", "مِ <span class=end>١</span>\",\n \"translations\""],
   mushaf: ["app/js/opening-blocks.js", "export function withOpeningMushafLines(lines) {", "export function withOpeningMushafLines(lines) {\n  return lines;"],
   nowide: ["app/quranrevival.html", "@container (min-width: 500px) { .hifz-opening.both {", "@container (min-width: 5000px) { .hifz-opening.both {"],
+  noframe: ["app/quranrevival.html", "border: 1px solid #c9a24b; border-radius: 12px;", "border: 0; border-radius: 12px;"],
+  noorn: ["app/js/hifz-renderer.js", "        band.appendChild(orn);\n", ""],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
@@ -117,10 +121,15 @@ for (const [width, wide] of [[430, false], [1100, true]]) {
     state[s] = await page.evaluate(() => { const o = document.querySelector("#pageViewContainer .hifz-opening"); if (!o) return null;
       const spans = [...o.querySelectorAll("span")].map((x) => ({ k: x.dataset.openingLine, l: Math.round(x.getBoundingClientRect().left), r: Math.round(x.getBoundingClientRect().right), t: Math.round(x.getBoundingClientRect().top) }));
       const prev = o.previousElementSibling, next = o.nextElementSibling;
-      return { cls: o.className, spans, dir: getComputedStyle(o).flexDirection, within: spans.every((x) => x.l >= o.getBoundingClientRect().left - 1 && x.r <= o.getBoundingClientRect().right + 1), afterBanner: !!prev?.classList.contains("hifz-surah-header"), hasPlainBasmalah: !!document.querySelector("#pageViewContainer .hifz-basmallah"), nextIsText: !!next && !next.classList.contains("hifz-opening") }; });
+      return { cls: o.className, spans, dir: getComputedStyle(o.querySelector(".hifz-opening-band") || o).flexDirection, band: (() => { const b = o.querySelector(".hifz-opening-band"); if (!b) return null; const cs = getComputedStyle(b), r = b.getBoundingClientRect(), orn = b.querySelector(".hifz-opening-orn"), or = orn && orn.getBoundingClientRect(); return { bw: parseFloat(cs.borderTopWidth), rad: parseFloat(cs.borderTopLeftRadius), inLine: r.top >= o.getBoundingClientRect().top - 1 && r.bottom <= o.getBoundingClientRect().bottom + 1, orn: !!orn, ornX: or ? Math.round(or.left + or.width / 2) : null, ornY: or ? Math.round(or.top + or.height / 2) : null }; })(), within: spans.every((x) => x.l >= o.getBoundingClientRect().left - 1 && x.r <= o.getBoundingClientRect().right + 1), afterBanner: !!prev?.classList.contains("hifz-surah-header"), hasPlainBasmalah: !!document.querySelector("#pageViewContainer .hifz-basmallah"), nextIsText: !!next && !next.classList.contains("hifz-opening") }; });
   }
   check(`${tag} the Mushaf's opening line: sūrah 2 has Aʿūdhu and the Basmalah in one line, right after the banner, and no separate Basmalah line`, !!state[2] && state[2].spans.map((x) => x.k).join() === "taawwudh,basmalah" && state[2].afterBanner && !state[2].hasPlainBasmalah, JSON.stringify(state[2]));
   check(`${tag} sūrah 9 and sūrah 1 get Aʿūdhu alone`, !!state[9] && !!state[1] && state[9].spans.length === 1 && state[1].spans.length === 1 && state[9].afterBanner && state[1].afterBanner, JSON.stringify([state[9], state[1]]));
+  // The Owner, 13 Dec 2026 (style C): the line's words sit in one framed band (thin gold border, rounded corners) inside the line's own height; sūrah 2's band has a ۞ between Aʿūdhu and the Basmalah.
+  check(`${tag} sūrah 2's opening is one framed band inside its line, with the ۞ ornament`, !!state[2]?.band && state[2].band.bw >= 1 && state[2].band.rad >= 8 && state[2].band.inLine && state[2].band.orn, JSON.stringify(state[2]?.band));
+  check(`${tag} a lone Aʿūdhu (sūrah 9) is framed too, with no ornament`, !!state[9]?.band && state[9].band.bw >= 1 && !state[9].band.orn, JSON.stringify(state[9]?.band));
+  if (wide) check(`${tag} the ۞ sits between Aʿūdhu (right) and the Basmalah (left)`, !!state[2]?.band && state[2].band.ornX < state[2].spans[0].l && state[2].band.ornX > state[2].spans[1].r, JSON.stringify(state[2]));
+  else check(`${tag} the ۞ sits between Aʿūdhu (above) and the Basmalah (below)`, !!state[2]?.band && state[2].band.ornY > state[2].spans[0].t && state[2].band.ornY < state[2].spans[1].t + 4, JSON.stringify(state[2]));
   if (wide) check(`${tag} side by side on a wide page, Aʿūdhu on the right as Arabic reads`, !!state[2] && state[2].dir === "row" && state[2].spans[0].l > state[2].spans[1].l && Math.abs(state[2].spans[0].t - state[2].spans[1].t) < 6 && state[2].within, JSON.stringify(state[2]));
   else check(`${tag} one above the other on a narrow page, inside the line`, !!state[2] && state[2].dir === "column" && state[2].spans[1].t > state[2].spans[0].t && state[2].within, JSON.stringify(state[2]));
   check(`${tag} no page errors in the Mushaf`, errs.length === 0, errs.join(" | "));

@@ -24757,3 +24757,14 @@ The Owner (two photos, 13 Dec 2026): "The Auju n Bism fonts, (image1) should be 
 - `app/js/hifz-renderer.js`: the Mushaf's opening line (Aʿūdhu, with the Basmalah where the sūrah has one) and its separate Basmalah line now use `var(--quran-font, 'QR Scheherazade', serif)`, the reader's Qur'an font that Read on uses, for every sūrah. Before, only Al-Fātiḥah's Aʿūdhu did (QR B1); the rest asked for 'Amiri', which the app never ships, so phones showed a plain system font. Sizes are unchanged.
 - `app/js/writing-sheet.js`: the Writing sheet's Basmalah line is drawn in the same font (read from `--quran-font`), loaded before the page is drawn.
 - `tools/i18n-verify/fatiha-audhu-size-browser.mjs`: the paired allow now expects At-Tawbah's line in the Qur'an font too; the nofont mutation is re-anchored. Not run here (no browser could be installed in this session).
+
+## v16.28 — 13 Dec 2026 (Sydney) — The Mushaf's Aʿūdhu and Basmalah in one gold-framed band
+
+The Owner, 13 Dec 2026, picking style C: "C, but Auju on the right side".
+
+- `app/js/hifz-renderer.js`: the opening line's spans now sit in one `.hifz-opening-band`; Aʿūdhu first (right, in RTL), then a `۞` ornament, then the Basmalah. A lone Aʿūdhu (At-Tawbah) gets the band with no ornament.
+- `app/quranrevival.html`: the band has a 1px gold border, 12px corners, light padding, centred, inside the one text line's height. Wide pages: one row. Narrow pages: Aʿūdhu above, ۞, the Basmalah below. Both lines keep the Qur'an font at one size.
+- `tools/i18n-verify/opening-blocks-browser.mjs`: checks the framed band, the ornament between the two lines, and adds `noframe` and `noorn` mutations.
+- The Writing sheet draws only the Basmalah (no Aʿūdhu), so it is unchanged.
+
+Browser suites were not run here (no browser in this session); syntax checks and apps-build-check passed.
