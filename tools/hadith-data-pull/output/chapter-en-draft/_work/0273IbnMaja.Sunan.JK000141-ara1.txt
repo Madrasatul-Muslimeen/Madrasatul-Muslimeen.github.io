@@ -288,3 +288,163 @@
 288|Saying Subhan Allah for men and clapping for women (to alert the imam) in the prayer
 289|Praying in sandals
 290|Holding back one's hair and clothes in the prayer
+291|Humility (khushu) in the prayer
+292|Praying in a single garment
+293|The prostrations of the Qur'an (sajdah at verses of prostration)
+294|The number of the Qur'an's prostrations
+295|Completing the prayer
+296|Shortening the prayer while travelling
+297|Combining two prayers while travelling
+298|Voluntary prayers while travelling
+299|How long the traveller shortens the prayer when staying in a town
+300|Whoever abandons the prayer
+301|The obligation of Jumuah (the Friday prayer)
+302|The virtue of Friday
+303|Ghusl on Friday
+304|The concession on that (not bathing on Friday)
+305|Going early to Jumuah
+306|Adorning oneself on Friday
+307|The time of Jumuah
+308|The sermon (khutbah) on Friday
+309|Listening to the sermon and keeping silent for it
+310|Whoever enters the mosque while the imam is giving the sermon
+311|The prohibition of stepping over people on Friday
+312|Speaking after the imam comes down from the pulpit
+313|The recitation in the prayer on Friday
+314|Whoever catches one rakah of Jumuah
+315|From how far people should come to Jumuah
+316|Whoever misses Jumuah without an excuse
+317|Praying before Jumuah
+318|Praying after Jumuah
+319|Sitting in circles on Friday before the prayer, and sitting with knees drawn up while the imam gives the sermon
+320|The adhan on Friday
+321|Facing the imam while he gives the sermon
+322|The hour on Friday in which (an answer) is hoped for
+323|The twelve rakahs of the Sunnah
+324|The two rakahs before Fajr
+325|What is recited in the two rakahs before Fajr
+326|When the iqamah is called there is no prayer but the obligatory one
+327|Whoever misses the two rakahs before Fajr: when he makes them up
+328|The four rakahs before Zuhr
+329|Whoever misses the four before Zuhr
+330|Whoever misses the two rakahs after Zuhr
+331|Whoever prays four before Zuhr and four after it
+332|The recommended voluntary prayers in the daytime
+333|The two rakahs before Maghrib
+334|The two rakahs after Maghrib
+335|What is recited in the two rakahs after Maghrib
+336|The six rakahs after Maghrib
+337|The witr (odd-numbered night) prayer
+338|What is recited in the witr
+339|Witr with one rakah
+340|Qunut (the standing supplication) in the witr
+341|Whoever did not raise his hands in the qunut
+342|Whoever raised his hands in supplication and wiped his face with them
+343|Qunut before bowing and after it
+344|Witr at the end of the night
+345|Whoever sleeps through the witr or forgets it
+346|Witr with three, five, seven and nine rakahs
+347|Witr while travelling
+348|The two rakahs after the witr, sitting
+349|Lying down after the witr and after the two rakahs of Fajr
+350|Witr on one's mount
+351|Witr at the start of the night
+352|Forgetfulness (sahw) in the prayer
+353|Whoever prayed Zuhr as five rakahs by mistake
+354|Whoever stood up after two rakahs by mistake
+355|Whoever is in doubt in his prayer and goes back to what is certain
+356|Whoever is in doubt in his prayer and seeks what is correct
+357|Whoever gave the salam after two or three rakahs by mistake
+358|The two prostrations of forgetfulness before the salam
+359|Whoever made them after the salam
+360|Continuing the prayer (after an interruption)
+361|Whoever loses his wudu in the prayer: how he leaves
+362|The prayer of the sick person
+363|Praying voluntary prayers sitting
+364|The prayer of one sitting is half the prayer of one standing
+365|The prayer of the Messenger of Allah (peace be upon him) in his illness
+366|The Messenger of Allah (peace be upon him) praying behind a man of his community
+367|The imam is appointed only to be followed
+368|Qunut in the Fajr prayer
+369|Killing the snake and the scorpion during the prayer
+370|The prohibition of praying after Fajr and after Asr
+371|The hours in which praying is disliked
+372|The concession for praying in Makkah at any time
+373|When (rulers) delay the prayer past its time
+374|The prayer of fear (in battle)
+375|The prayer of the eclipse
+376|The prayer for rain (istisqa)
+377|The supplication in the prayer for rain
+378|The prayer of the two Eids
+379|How many times the imam says Allahu Akbar in the Eid prayer
+380|The recitation in the Eid prayer
+381|The sermon on the two Eids
+382|Waiting for the sermon after the prayer
+383|Praying before the Eid prayer and after it
+384|Going to the Eid on foot
+385|Going out on Eid day by one road and returning by another
+386|Festive play (taqlis) on Eid day
+387|The short spear on Eid day
+388|Women going out for the two Eids
+389|When two Eids (Eid and Friday) fall on one day
+390|Praying Eid in the mosque when it rains
+391|Carrying weapons on Eid day
+392|Bathing for the two Eids
+393|The time of the Eid prayer
+394|Praying the night prayer two rakahs at a time
+395|The night and day prayer is two by two
+396|Standing in prayer in the month of Ramadan
+397|Standing in prayer at night (qiyam al-layl)
+398|Whoever wakes his family at night (to pray)
+399|A beautiful voice with the Qur'an
+400|Whoever sleeps through his portion (of recitation) at night
+401|In how long it is recommended to complete the Qur'an
+402|The recitation in the night prayer
+403|The supplication when a man gets up at night
+404|How many rakahs are prayed at night
+405|Which hours of the night are best
+406|What is hoped to suffice of the night prayer
+407|The one praying who becomes drowsy
+408|Praying between Maghrib and Isha
+409|Voluntary prayer at home
+410|The Duha (forenoon) prayer
+411|The prayer of istikharah (asking Allah for guidance)
+412|The prayer of need
+413|The prayer of tasbih
+414|The night of the middle of Shaban
+415|Praying and prostrating in thanks
+416|The prayer is an expiation (for sins)
+417|The obligation of the five prayers and guarding them
+418|The virtue of praying in al-Masjid al-Haram and in the Prophet's Mosque (peace be upon him)
+419|Praying in the mosque of Bayt al-Maqdis (Jerusalem)
+420|Praying in the mosque of Quba
+421|Praying in the congregational (Friday) mosque
+422|How the pulpit (minbar) began
+423|Standing long in the prayers
+424|Prostrating much
+425|The first thing a servant is held to account for is the prayer
+426|Praying a voluntary prayer where the obligatory one was prayed
+427|Keeping one fixed place in the mosque to pray in
+428|Where the sandals are put when taken off for the prayer
+429|Visiting the sick
+430|The reward of one who visits the sick
+431|Prompting the dying person with La ilaha illa Allah
+432|What is said beside the sick person when death comes
+433|The believer is rewarded in the throes of death
+434|Closing the eyes of the dead
+435|Kissing the dead
+436|Washing the dead
+437|A man washing his wife and a woman washing her husband
+438|The washing of the Prophet (peace be upon him)
+439|The shroud of the Prophet (peace be upon him)
+440|The recommended shroud
+441|Looking at the dead once wrapped in the shroud
+442|The prohibition of announcing a death (in the manner of the Jahiliyyah)
+443|Attending funerals
+444|Walking in front of the bier
+445|The prohibition of wearing mourning clothes with the funeral
+446|The funeral is not delayed when ready, and not followed by fire
+447|Whoever is prayed over by a group of Muslims
+448|Praising the dead
+449|Where the imam stands when he prays over a body
+450|The recitation in the funeral prayer
