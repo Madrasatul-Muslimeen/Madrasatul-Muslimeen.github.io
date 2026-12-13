@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.36 on `main`** (13 Dec 2026 Sydney, shown as "v16.36 - 13.Dec.2026"). The Owner, 13 Dec 2026 ("Read1 Note2, Leave writing as it is now, vocab1, option1"): every item of the Study menu (`#studyPillarMenu` in `app/quranrevival.html`) has an icon: Read an open book, Notes a notebook, Vocabulary the language mark, Options a gear (Tabler's shapes, drawn inline as gold line icons); Writing keeps its ✍, in the same slot so the five line up. Made by the main coordinating session. Next: the QR PRs await the Architect.
+**Current milestone: v16.37 on `main`** (14 Dec 2026 Sydney, shown as "v16.37 - 14.Dec.2026"). QR B3 (PR #1977, QR Lead; the Owner ticked layout B, 13 Dec 2026): in the Notes pane's "Track this ayah" tab the intro sentence is hidden once the Approach card is drawn, so the Approach pull-down sits right under the Study Unit pull-down; on a phone the pull-down has its own line with the ayah reference and the 👥 pill on the next, and on tablet and computer all three share one line. CSS only in `app/quranrevival.html`, scoped to `.rnp-track`. Suite `tools/i18n-verify/track-tab-top-browser.mjs` 80/0; 7 mutations plus an Architect hand mutation fail by name. Next: the Hadith, Dua, Seerah and shared-tools audit.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
