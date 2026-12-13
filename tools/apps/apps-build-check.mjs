@@ -209,7 +209,7 @@ check("QR locks Explore (MSA does not), and quranrevival.html stops Explore from
   const msaHid = read(SRC, "app/js/hidden-modules.js"), qrHid = read(qrPre, "app/js/hidden-modules.js"), page = read(qrPre, "app/quranrevival.html");
   if (!msaHid.includes("export const EXPLORE_LOCKED = false;")) throw new Error("MSA's hidden-modules.js locks Explore");
   if (!qrHid.includes("export const EXPLORE_LOCKED = true;")) throw new Error("QR's hidden-modules.js does not lock Explore");
-  const gates = ['function setStageView(view) {\n      if (view === "explore" && EXPLORE_LOCKED && !exploreUnlocked) {', "async function openExplore() {\n      if (EXPLORE_LOCKED && !exploreUnlocked) return;", "every((r) => Number(r.total?.total) > 0 && Number(r.total.known ?? 0) / Number(r.total.total) >= 0.5)"];
+  const gates = ['function setStageView(view) {\n      if (view === "explore" && EXPLORE_LOCKED && !wordLevelsHalfway) {', "async function openExplore() {\n      if (EXPLORE_LOCKED && !wordLevelsHalfway) return;", "every((r) => Number(r.total?.total) > 0 && Number(r.total.known ?? 0) / Number(r.total.total) >= 0.5)"];
   const missing = gates.filter((g) => !page.includes(g));
   if (missing.length) throw new Error(`missing: ${missing.map((g) => g.slice(0, 60)).join(" | ")}`);
   return true;

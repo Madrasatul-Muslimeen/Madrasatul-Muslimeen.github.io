@@ -5457,7 +5457,7 @@ export const BN = {
   "A bookmark starts at this āyah": "এই আয়াত থেকে একটি বুকমার্ক শুরু হয়েছে",
   // The Owner, 13 Dec 2026 (QR): the card shown on an Approach that is locked for now.
   "Coming soon, En Shaa Allah": "শীঘ্রই আসছে, ইন শা আল্লাহ",
-  "This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases.": "এই পদ্ধতিটি এখনও প্রস্তুত হচ্ছে। আপাতত আপনি লিখন পদ্ধতিতে অধ্যয়ন করতে পারেন। বাকিগুলো আগামী রিলিজগুলোতে একে একে খুলবে।",
+  "This approach is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:": "এই পদ্ধতিটি অধ্যয়নের পরবর্তী স্তরের জন্য। শব্দভান্ডারের অন্তত ৫০% বুঝে নিলে এবং আয়াতগুলো শব্দে শব্দে অধ্যয়ন করলে এটি খুলবে। এগুলো এখানে অধ্যয়ন করুন:",
   "Go to Writing": "লিখনে যান",
   "Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:": "এক্সপ্লোর অধ্যয়নের পরবর্তী স্তরের জন্য। শব্দভান্ডারের অন্তত ৫০% বুঝে নিলে এবং আয়াতগুলো শব্দে শব্দে অধ্যয়ন করলে এটি খুলবে। এগুলো এখানে অধ্যয়ন করুন:",
   "Vocabulary List": "শব্দ তালিকা",

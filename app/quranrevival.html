@@ -1430,6 +1430,7 @@
   #approachLockHost p { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.5; color: #3a4558; }
   #approachLockHost button { font-family: 'Inter', sans-serif; min-height: 44px; border-radius: 12px; cursor: pointer; }
   #approachLockHost .al-two { display: flex; gap: 8px; }
+  #approachLockHost .al-writing { margin-top: 8px; }
   #approachLockHost .al-two .al-go { flex: 1 1 0; min-width: 0; }
   #approachLockHost .al-go { width: 100%; border: 0; background: #1F3A6E; color: #fff; font-size: 0.95rem; font-weight: 600; }
   #approachLockHost .al-x { position: absolute; top: 6px; right: 6px; min-width: 44px; border: 0; background: transparent; color: #4a5568; font-size: 1.1rem; }
@@ -8461,8 +8462,9 @@
     import { auth, db } from "./js/firebase-init.js";
     // The Owner, 13 Dec 2026 (QR): only the Writing Approach works for now; OPEN_APPROACHES is null in MSA, so nothing is locked there.
     import { OPEN_APPROACHES, EXPLORE_LOCKED } from "./js/hidden-modules.js";
-    // The Owner, 14 Dec 2026 (QR): Explore opens for a person once every Word Card level is at 50% (checkExploreUnlock). Set once, for the visit.
-    let exploreUnlocked = false;
+    // The Owner, 14 Dec 2026 (QR): Explore, and each released Approach, opens for a person once every Word Card level is at 50%
+    // (checkWordLevelsHalfway). Set once, for the visit.
+    let wordLevelsHalfway = false;
     import {
       GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -12921,7 +12923,7 @@
     }
 
     async function openExplore() {
-      if (EXPLORE_LOCKED && !exploreUnlocked) return; // QR: Explore is locked until every Word Card level is at 50% (setStageView shows the card)
+      if (EXPLORE_LOCKED && !wordLevelsHalfway) return; // QR: Explore is locked until every Word Card level is at 50% (setStageView shows the card)
       exploreLevel = "quran";
       exploreJuzNum = null;
       exploreHizbNum = null;
@@ -13009,9 +13011,9 @@
     // place that decides which, so a tab's pressed state can never drift
     // from what #stage is actually showing.
     function setStageView(view) {
-      if (view === "explore" && EXPLORE_LOCKED && !exploreUnlocked) { // QR: Explore is locked until every Word Card level is at 50%
+      if (view === "explore" && EXPLORE_LOCKED && !wordLevelsHalfway) { // QR: Explore is locked until every Word Card level is at 50%
         showApproachLockedCard("explore");
-        checkExploreUnlock().then((ok) => {
+        checkWordLevelsHalfway().then((ok) => {
           if (!ok || !document.querySelector("#approachLockHost .al-veil")) return;
           closeApproachLockedCard(); closeAllPanels(); setStageView("explore"); openExplore();
         }).catch(() => {});
@@ -13732,11 +13734,18 @@
         by one upon completing of their proper functions". OPEN_APPROACHES (hidden-modules.js) lists the catalogue ids that work;
         null (MSA) locks nothing. An Approach is open by its own id or by the template a tenant's copy came from. To open one in
         QR, add its catalogue id to QR's list. */
+    // The Owner, 14 Dec 2026 ("Same for Approaches as well"): Writing is always open; any other Approach opens for a person only when it
+    // is released (in OPEN_APPROACHES) AND every Word Card level of theirs is at 50% (checkWordLevelsHalfway), so an unfinished one never opens early.
+    function isApproachReleased(key) {
+      const tr = quranTrackables.find((x) => x.id === key);
+      return !!tr && (OPEN_APPROACHES.includes(key) || OPEN_APPROACHES.includes(tr.sourceTemplateId));
+    }
     function isApproachLocked(key) {
       if (!Array.isArray(OPEN_APPROACHES) || !key) return false;
       const tr = quranTrackables.find((x) => x.id === key);
       if (!tr) return false; // not an Approach: nothing to lock
-      return !OPEN_APPROACHES.includes(key) && !OPEN_APPROACHES.includes(tr.sourceTemplateId);
+      if (isWritingApproach(key)) return false;
+      return !isApproachReleased(key) || !wordLevelsHalfway;
     }
     /** The Approach a page starts on: the first one, or in QR the first that is open (the Writing Approach). */
     function firstOpenApproachId() {
@@ -13752,18 +13761,16 @@
         <h4 id="alTitle">${escapeHtml(t("Coming soon, En Shaa Allah"))}</h4>
         <p>${escapeHtml(kind === "explore"
           ? t("Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:")
-          : t("This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases."))}</p>
-        ${kind === "explore"
-          // The Owner, 14 Dec 2026: "Direct to Vocab List and Word Card through their links". Explore itself stays locked.
-          ? `<div class="al-two"><button type="button" class="al-go" data-al="vocab">${escapeHtml(t("Vocabulary List"))}</button><button type="button" class="al-go" data-al="wordcard">${escapeHtml(t("Word Cards"))}</button></div>`
-          : `<button type="button" class="al-go" data-al="writing">✍ ${escapeHtml(t("Go to Writing"))}</button>`}
+          : t("This approach is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:"))}</p>
+        <div class="al-two"><button type="button" class="al-go" data-al="vocab">${escapeHtml(t("Vocabulary List"))}</button><button type="button" class="al-go" data-al="wordcard">${escapeHtml(t("Word Cards"))}</button></div>
+        ${kind === "explore" ? "" : `<button type="button" class="al-go al-writing" data-al="writing">✍ ${escapeHtml(t("Go to Writing"))}</button>`}
       </div></div>`;
       (host.querySelector(".al-go") ?? host.querySelector(".al-x"))?.focus(); // the Explore card has only ✕ (the Owner, 13 Dec 2026)
     }
     function closeApproachLockedCard() { const host = document.getElementById("approachLockHost"); if (host) host.innerHTML = ""; }
     /** Dims every locked Approach where it is listed: wheel slices, list rows, Explore's Approach list, and pull-down options. */
     function markLockedApproaches() {
-      if (EXPLORE_LOCKED && !exploreUnlocked) {
+      if (EXPLORE_LOCKED && !wordLevelsHalfway) {
         for (const el of document.querySelectorAll('#tabExploreBtn, #myStatusSeeInExploreBtn, [data-ring-action="explore"]')) el.classList.add("qr-explore-locked");
       }
       const locked = new Set(quranTrackables.filter((x) => isApproachLocked(x.id)).map((x) => x.id));
@@ -13775,6 +13782,10 @@
         for (const o of document.querySelectorAll(`select option[value="${CSS.escape(id)}"]`)) {
           if (!o.dataset.qrLock) { o.dataset.qrLock = "1"; o.textContent = `🔒 ${o.textContent}`; }
         }
+      }
+      // An Approach that opened (released, and the person reached 50%) loses its 🔒 in the pull-downs.
+      for (const o of document.querySelectorAll("select option[data-qr-lock]")) {
+        if (!locked.has(o.value)) { delete o.dataset.qrLock; o.textContent = o.textContent.replace(/^🔒 /, ""); }
       }
     }
     if (Array.isArray(OPEN_APPROACHES) || EXPLORE_LOCKED) {
@@ -13805,7 +13816,11 @@
         const key = tg.closest(".wheel-seg[data-key], .way-row[data-key]")?.dataset.key
           ?? tg.closest("[data-approach-id]")?.dataset.approachId
           ?? (tg.closest("button") ? tg.closest("[data-trackable-id]")?.dataset.trackableId : undefined);
-        if (key && isApproachLocked(key)) { e.preventDefault(); e.stopImmediatePropagation(); showApproachLockedCard(); }
+        if (key && isApproachLocked(key)) {
+          e.preventDefault(); e.stopImmediatePropagation(); showApproachLockedCard();
+          // A released Approach opens once the person reaches 50%: check, and if they have, put the card away and redraw so it shows open.
+          if (isApproachReleased(key) && !wordLevelsHalfway) checkWordLevelsHalfway().then((ok) => { if (ok) { closeApproachLockedCard(); renderWheel(); } }).catch(() => {});
+        }
       }, true);
       // Choosing a locked Approach in any pull-down puts the pull-down back and opens the card.
       document.addEventListener("change", (e) => {
@@ -20398,11 +20413,12 @@
           return [...wordRows, ...rootRows].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
       } catch { return undefined; }
     }
-    /** QR's Explore unlock (the Owner, 14 Dec 2026: "only when all levels of Understanding Words (upto depth) goes 50%"): every level in the
+    /** QR's 50% rule for Explore and the Approaches (the Owner, 14 Dec 2026: "only when all levels of Understanding Words (upto depth) goes
+        50%", then "Same for Approaches as well"): every level in the
         Word Card's whole-Qur'an box (WbW and Family words known, Root, Taṣrīf and Depth roots studied) at 50% or more, each on its own,
         for the person whose words these are. While any level is below 50%, or the figures cannot be read, Explore stays locked. */
-    async function checkExploreUnlock() {
-      if (!EXPLORE_LOCKED || exploreUnlocked) return true;
+    async function checkWordLevelsHalfway() {
+      if (wordLevelsHalfway) return true;
       const { tenantId, subjectPersonId } = wordProgressActor();
       if (!tenantId || !subjectPersonId || !isWbwTotalPersistenceReady()) return false;
       let whole;
@@ -20410,7 +20426,7 @@
       const rows = await loadWordLevelTotals({ tenantId, subjectPersonId, wholeQuranTotal: whole });
       if (!rows?.some((r) => r.level === "depth")) return false;
       if (!rows.every((r) => Number(r.total?.total) > 0 && Number(r.total.known ?? 0) / Number(r.total.total) >= 0.5)) return false;
-      exploreUnlocked = true;
+      wordLevelsHalfway = true;
       for (const el of document.querySelectorAll(".qr-explore-locked")) el.classList.remove("qr-explore-locked");
       return true;
     }
