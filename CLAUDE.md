@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.44 on `main`** (14 Dec 2026 Sydney, shown as "v16.44 - 14.Dec.2026"). QR's Explore lock card has the Owner's new words (14 Dec 2026): "Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:", with Vocabulary List (the Vocabulary window) and Word Cards (the Word Card on the first word of the āyah on screen) buttons and ✕. Explore stays locked for everyone; nothing unlocks it at 50%. Text and buttons only, in `app/quranrevival.html` and `app/js/i18n/bn.js`; MSA never shows the card. `apps-build-check` 62/0; browser suites not run here (no browser).
+**Current milestone: v16.45 on `main`** (14 Dec 2026 Sydney, shown as "v16.45 - 14.Dec.2026"). QR's Explore opens for a person at 50% (the Owner, 14 Dec 2026: "only when all levels of Understanding Words (upto depth) goes 50%"): `checkExploreUnlock()` reads the same per-level figures as the Word Card's whole-Qur'an box (`loadWordLevelTotals()`, now shared: WbW and Family words known, Root, Taṣrīf and Depth roots studied) for the person whose words they are, and opens Explore only when every level is at 50% or more on its own. Until then the lock card shows; the check runs when they try Explore and the result holds for the visit. MSA never locks Explore. `apps-build-check` 62/0; browser suites not run here (no browser).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

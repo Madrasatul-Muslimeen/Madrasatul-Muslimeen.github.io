@@ -24902,3 +24902,11 @@ The Owner, 14 Dec 2026: "This feature is for a next level of study, releases upo
 - Explore stays locked for everyone; nothing unlocks it at 50% yet.
 - `app/js/i18n/bn.js`: the new line and the two button names in Bangla; the old Explore line is gone.
 - `apps-build-check` 62/0. `bn-duplicate-keys` already fails on main (two older keys), not changed here. Browser suites not run here (no browser in this session).
+
+## v16.45 — 14 Dec 2026 (Sydney) — QR's Explore opens at 50% of every word level
+
+The Owner, 14 Dec 2026: "Yes, only when all levels of Understanding Words (upto depth) goes 50%."
+
+- `app/quranrevival.html` (QR only; MSA never locks Explore): when a person tries Explore, `checkExploreUnlock()` reads their figures for every Word Card level, the same ones the Word Card's whole-Qur'an box shows: WbW and Family (words known), Root, Taṣrīf and Depth (roots studied of 1,642). If every level is at 50% or more, each on its own, Explore opens and stays open for the visit, and its buttons lose the 🔒. Otherwise the lock card shows as before. If the figures can't be read, Explore stays locked.
+- The Word Card's per-level figures now come from one shared function, `loadWordLevelTotals()`, so the box and the unlock count the same way. The Word Card shows the same figures as before.
+- `tools/apps/apps-build-check.mjs` 62/0: the Explore check now looks for the 50% rule. Browser suites not run here (no browser in this session).

@@ -1259,3 +1259,4 @@ total). Allocated by the MMSA Architect.
 16.42: Rasulullah and Rabb in every Hadith book. Allocated by the MMSA Architect.
 16.43: Rasulullah and Rabb in the Asma cited hadith. Allocated by the MMSA Architect.
 16.44: New words on QR's Explore card. Allocated by the MMSA Architect.
+16.45: QR's Explore opens at 50% of every word level. Allocated by the MMSA Architect.
