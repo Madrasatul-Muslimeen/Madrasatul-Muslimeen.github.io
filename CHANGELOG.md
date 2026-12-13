@@ -24734,3 +24734,11 @@ QR Lead round A2 (PR #1954; the Owner, 5 Dec 2026). Reviewed and released by the
 
 - `app/quranrevival.html`: on a walk over ONE āyah, `walkGoButtonsHtml()` draws three buttons beside the "Ayah N" pill (🎴 Ayah Card, 📖 Read, 📜 Mushaf; 44px, wrapping under the pill as one group on a 390px phone). `walkGoTo()` opens the āyah's card, the ONE Ayah View (Read on switched off) or its Mushaf page, and leaves "Back to the walk" (`setAppReturn()`, the way-back law): Back restores the screen, the Mushaf tick and Read on as they were and reopens the walk at the same step. On a Range, Surah, Juz etc. no āyah buttons show. Labels reuse strings that already have Bangla; bn.js untouched.
 - `tools/i18n-verify/walk-go-buttons-browser.mjs` (new): 102/0 at 390/800/1280 in en and bn; mutations nogo (60 FAIL), noback (48), nomushaf (6), norestore (6), everyunit (6), each failing by name. Architect hand mutation (Ayah Card opening the next āyah) failed ×6. `approach-walk-browser` 33/0; `apps-build-check` 59/0; QR build clean.
+
+## v16.25 — 13 Dec 2026 (Sydney) — Draft English chapter names for Ibn Majah's Sunan (#1957)
+
+PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the Architect.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0273IbnMaja.Sunan.JK000141-ara1.json` (new): 1536 draft English names, one for every chapter with an Arabic title (ch-1 to ch-1536), translated from the bab titles. Islamic terms carry a short gloss on first use; titles the book repeats are marked "(another chapter)", and where two identical titles mean different things (ch-109/111, ch-611/919) the name says which. ch-653 and ch-840 carry only a narrator line in the source and are named after their book (Divorce, Pledges) and narrator. Status "draft"; a name the Owner types in the app always wins. The work file used while drafting is removed.
+- `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (13 books).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 13 books, about 4565 names, Ibn Majah added to the every-titled-chapter list. 44/0; --prove 5/5; a hand mutation (ch-777 removed) failed that check by name.

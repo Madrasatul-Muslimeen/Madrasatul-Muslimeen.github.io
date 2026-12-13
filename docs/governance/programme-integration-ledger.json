@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.24",
+    "version": "16.25",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8321,8 +8321,20 @@
     {
       "version": "16.24",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR Lead round A2: the Approach walk card's Ayah Card, Read and Mushaf buttons with Back to the walk.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.25",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J106 n106l stage 3: draft English chapter names for all 1536 chapters of Ibn Majah's Sunan.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8331,8 +8343,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.25",
+  "nextUnallocated": "16.26",
   "nextUnallocatedNote": [
+    "v16.25 was allocated to J106 Ibn Majah draft chapter names, 2026-12-13.",
     "v16.24 was allocated to QR A2 walk card ways to its ayah, 2026-12-13.",
     "v16.23 was allocated to Fatiha Audhu line half size, 2026-12-12.",
     "v16.22 was allocated to Darimi draft chapter names, 2026-12-12.",
