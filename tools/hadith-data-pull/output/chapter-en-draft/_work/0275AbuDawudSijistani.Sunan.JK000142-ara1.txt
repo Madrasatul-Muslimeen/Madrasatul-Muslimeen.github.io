@@ -1698,3 +1698,183 @@
 1699|Killing the Khawarij
 1700|Fighting the Khawarij
 1701|Fighting robbers
+1702|Manners: forbearance and the character of the Prophet (peace be upon him)
+1703|Dignified calm
+1704|One who restrains his anger
+1705|What to say when angry
+1706|Overlooking things
+1707|Keeping good company
+1708|Modesty (haya)
+1709|Good character
+1710|Disliking that everything be raised high
+1711|Praising one another is disliked
+1712|Gentleness
+1713|Thanking people for kindness
+1714|Sitting in the roads
+1715|Making room in a gathering
+1716|Sitting half in the shade and half in the sun
+1717|Sitting in circles
+1718|Sitting in the middle of a circle
+1719|A man getting up from his seat for another
+1720|Whom one is told to sit with
+1721|Disputing is disliked
+1722|The right way of speaking
+1723|Giving speeches
+1724|Giving people their due rank
+1725|A man sitting between two men without their permission
+1726|How a man sits
+1727|Disliked ways of sitting
+1728|The prohibition of chatting after the night prayer
+1729|A man sitting cross-legged
+1730|Two speaking privately apart from a third
+1731|When one leaves his seat and then comes back
+1732|Disliking that a man leaves a gathering without remembering Allah
+1733|The expiation of a gathering
+1734|Carrying talk away from a gathering
+1735|Being wary of people
+1736|A man's bearing
+1737|A man lying with one leg over the other
+1738|Passing talk on
+1739|The talebearer
+1740|The two-faced man
+1741|Backbiting (ghibah)
+1742|One who defends a Muslim against backbiting
+1743|Those about whom talk is not backbiting
+1744|A man forgiving one who backbit him
+1745|The prohibition of spying
+1746|Covering a Muslim's faults
+1747|Brotherhood
+1748|Two who insult each other
+1749|Humility
+1750|Defending oneself
+1751|The prohibition of insulting the dead
+1752|The prohibition of transgression
+1753|Envy
+1754|Cursing
+1755|One who prays against someone who wronged him
+1756|One who shuns his Muslim brother
+1757|Suspicion
+1758|Sincere advice and protecting others
+1759|Making peace between people
+1760|The prohibition of singing
+1761|Singing and pipes are disliked
+1762|The ruling on effeminate men
+1763|Playing with dolls
+1764|The swing
+1765|The prohibition of playing dice (nard)
+1766|Playing with pigeons
+1767|Mercy
+1768|Sincere advice (another chapter)
+1769|Helping a Muslim
+1770|Changing names
+1771|Changing an ugly name
+1772|Nicknames
+1773|Taking the kunyah Abu Isa
+1774|A man saying "my son" to another's son
+1775|Taking the kunyah Abu al-Qasim
+1776|Those who held that his name and kunyah may not be combined
+1777|The concession to combine his name and kunyah
+1778|A man taking a kunyah when he has no child
+1779|A woman taking a kunyah
+1780|Indirect speech
+1781|A man saying "they claim"
+1782|"Amma badu" (to proceed) in speeches
+1783|The word "karm" (for grapes), and guarding one's speech
+1784|A slave does not say "my lord" or "my lady"
+1785|One should not say "my soul has become evil"
+1786|Manners (an untitled chapter)
+1787|Calling the night prayer "atamah"
+1788|The concession in calling it atamah
+1789|The severity of lying
+1790|Thinking well of others
+1791|Promises
+1792|Showing off what one was not given
+1793|Joking
+1794|One who takes something as a joke
+1795|Those who speak affectedly
+1796|Poetry
+1797|Dreams
+1798|Yawning
+1799|Sneezing
+1800|Answering one who sneezes
+1801|How many times one who sneezes is answered
+1802|How a dhimmi who sneezes is answered
+1803|One who sneezes and does not praise Allah
+1804|A man lying on his stomach
+1805|Sleeping on a roof with no wall around it
+1806|Sleeping in a state of purity
+1807|Which way to face when lying down
+1808|What to say on going to sleep
+1809|What a man says when he wakes in the night
+1810|Glorifying Allah at bedtime
+1811|What to say in the morning
+1812|What a man says when he sees the new moon
+1813|What one says on entering his house
+1814|What to say when the wind blows hard
+1815|Rain
+1816|The rooster and animals
+1817|A newborn: calling the adhan in its ear
+1818|A man seeking refuge from another man
+1819|Repelling whispered doubts (waswasah)
+1820|A man claiming patrons other than his own
+1821|Boasting of lineage
+1822|Tribal partisanship (asabiyyah)
+1823|A man telling another that he loves him
+1824|Consultation
+1825|The one who guides to good
+1826|Desires
+1827|Interceding for others
+1828|Beginning a letter with one's own name
+1829|How to write to a dhimmi
+1830|Kindness to parents
+1831|The virtue of one who supports an orphan
+1832|One who takes an orphan into his home
+1833|The rights of neighbours
+1834|The rights of slaves
+1835|A slave who is sincere
+1836|One who turns a slave against his master
+1837|Asking permission to enter
+1838|How to ask permission
+1839|How many times a man gives salam when asking permission
+1840|A man asking permission by knocking
+1841|A man who is called: is that his permission
+1842|Asking permission at the three private times
+1843|Spreading salam
+1844|How to give salam
+1845|The virtue of one who gives salam first
+1846|Who should give salam first
+1847|A man who parts from another and meets him again: does he give salam
+1848|Giving salam to children
+1849|Giving salam to women
+1850|Giving salam to dhimmis
+1851|Giving salam on leaving a gathering
+1852|Disliking to say "alayka as-salam"
+1853|One answering on behalf of a group
+1854|Shaking hands
+1855|Embracing
+1856|Standing up
+1857|A man kissing his child
+1858|Kissing between the eyes
+1859|Kissing the cheek
+1860|Kissing the hand
+1861|Kissing the body
+1862|A man saying "may Allah make me your ransom"
+1863|A man saying "may Allah delight your eye"
+1864|A man saying to another "may Allah protect you"
+1865|A man standing up for another
+1866|A man saying "so-and-so sends you salam"
+1867|A man calling another, who answers "labbayk" (here I am)
+1868|A man saying to another "may Allah make you laugh"
+1869|Building
+1870|Building upper rooms
+1871|Cutting down lote trees
+1872|Removing harm from the road
+1873|Putting out fires at night
+1874|Killing snakes
+1875|Killing geckos
+1876|Killing ants
+1877|Killing frogs
+1878|Flicking pebbles
+1879|Circumcision
+1880|Women walking with men in the road
+1881|A man who curses time
