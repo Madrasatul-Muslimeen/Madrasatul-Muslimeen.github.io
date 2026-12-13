@@ -24824,3 +24824,11 @@ QR B5 (QR Lead; the Owner ticked option B, "pull-downs in place", 13 Dec 2026).
 
 - `app/quranrevival.html`: the Approach walk card's title is a `<select class="aw-title" data-aw-approach>` in the title's own face (bold navy, at least 44px). `walkUnitPickersHtml()` draws a pill-tinted row of labelled pull-downs where the unit chip was, shown by unit type exactly as the Choose a Unit panel shows them; each mirrors a canonical control (`data-aw-src`), so a change sets that control, re-fires its change, waits for a new Surah's data, then re-draws the card at its first screen and puts focus back on the changed pull-down. `syncWalkUnitPickers()` refills the row in place when a late list (Juz, Hizb, Page numbers) arrives.
 - Suites: new `tools/i18n-verify/walk-unit-pickers-browser.mjs` 66/0; its 6 mutations fail by name, plus an Architect hand mutation (no option marked selected in the Unit row) failing "the card shows Al-Kahf" and "on the page's Juz". Updated in place: `approach-walk-choice-browser` and `walk-go-buttons-browser` (both pass).
+
+## v16.36 — 13 Dec 2026 (Sydney) — Icons for every Study menu item
+
+The Owner, 13 Dec 2026, picking from the demo: "Read1 Note2, Leave writing as it is now, vocab1, option1".
+
+- `app/quranrevival.html`: the Study menu's Read (open book), Notes (notebook), Vocabulary (language mark) and Options (gear) each get an inline SVG line icon in gold, drawn from Tabler's shapes (no new library is loaded). Writing sheet keeps its ✍, unchanged, in the same 1.5em slot, so the five line up. The words stay text, so Bangla still translates them.
+
+Browser suites were not run here (no browser in this session); apps-build-check passed.

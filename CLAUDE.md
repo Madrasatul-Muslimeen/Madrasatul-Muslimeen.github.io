@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.35 on `main`** (13 Dec 2026 Sydney, shown as "v16.35 - 13.Dec.2026"). QR B5 (PR #1969, QR Lead; the Owner ticked option B, 13 Dec 2026): on the Approach walk card the title IS the Approach pull-down, and a row of the Unit pull-downs (Study Unit, its number, Surah, Ayah / From / To) replaces the unit chip; each mirrors the page's own Study-options control, so a choice there moves the page and the card re-draws for the new unit, with focus kept on the pull-down just changed. `app/quranrevival.html` only. Suite `tools/i18n-verify/walk-unit-pickers-browser.mjs` 66/0; 6 mutations plus an Architect hand mutation fail by name. Next: QR B3 (Notes pane Track tab), then the Hadith, Dua, Seerah and shared-tools audit.
+**Current milestone: v16.36 on `main`** (13 Dec 2026 Sydney, shown as "v16.36 - 13.Dec.2026"). The Owner, 13 Dec 2026 ("Read1 Note2, Leave writing as it is now, vocab1, option1"): every item of the Study menu (`#studyPillarMenu` in `app/quranrevival.html`) has an icon: Read an open book, Notes a notebook, Vocabulary the language mark, Options a gear (Tabler's shapes, drawn inline as gold line icons); Writing keeps its ✍, in the same slot so the five line up. Made by the main coordinating session. Next: the QR PRs await the Architect.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -288,6 +288,12 @@
   #studyPillarMenu[hidden] { display: none; }
   .study-pillar-action { background: white; color: #1F3A6E; border: 0; border-radius: 0.35rem; padding: 0.5rem; text-align: left; font-weight: 700; }
   .study-pillar-action:hover, .study-pillar-action:focus-visible { background: #eef3fb; }
+  /* The Owner, 13 Dec 2026 ("Read1 Note2, Leave writing as it is now, vocab1, option1"): each Study menu item has an icon, drawn inline
+     (Tabler's book, notebook, language and settings shapes), gold line icons in the same 1.5em slot as Writing's ✍, which is unchanged. */
+  .study-pillar-action { display: flex; align-items: center; gap: 0.45rem; }
+  .study-pillar-action .spa-ico { flex: 0 0 1.5em; width: 1.5em; display: inline-flex; align-items: center; justify-content: center; color: #B8862F; line-height: 1; }
+  .study-pillar-action .spa-ico svg { width: 1.15em; height: 1.15em; display: block; }
+  .study-pillar-action[hidden] { display: none; }
   /* Same border/radius/weight/caret language as the nav bar's own category
      buttons and shell round 5's disclosure -- one collapsible idiom on this
      page, not a third novelty. */
@@ -8198,15 +8204,15 @@
         <div id="studyPillarWrap">
           <button type="button" class="qr-tab" id="tabStudyBtn" aria-haspopup="menu" aria-controls="studyPillarMenu" aria-expanded="false" aria-pressed="false">Study</button>
           <div id="studyPillarMenu" role="menu" aria-labelledby="tabStudyBtn" hidden>
-            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView">Read</button>
-            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView">Notes</button>
+            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span>Read</button>
+            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18"/><path d="M13 8l2 0"/><path d="M13 12l2 0"/></svg></span>Notes</button>
             <!-- Issue #421, Owner's answer 30 Sep 2026 ("Both"): the Writing sheet
                  lives here for every reader at every width, and ALSO on the Read
                  and Note bars wherever the bar can hold it without a new line
                  (fitBarButton() below). -->
-            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span aria-hidden="true">✍ </span>Writing sheet</button>
-            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem">Vocabulary</button>
-            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false">Options</button>
+            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span class="spa-ico spa-ico-emoji" aria-hidden="true">✍ </span>Writing sheet</button>
+            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span>Vocabulary</button>
+            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span>Options</button>
           </div>
         </div>
         <!-- Ayah Collections round 2 -- Explore stops being a small drawer
