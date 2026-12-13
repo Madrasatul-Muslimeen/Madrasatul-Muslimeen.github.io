@@ -24860,3 +24860,12 @@ The Owner, 13 Dec 2026: "I want you to take LDOG module to take off/ hide/ unacc
 - `app/apps/qr.json`: `ldog` is in `hiddenModules`, and `app/js/nav.js` tags the LDOG menu entry `moduleId: "ldog"`, so QR's menu and Continue strip leave it out. MSA shows it as before.
 - `apps/qr/edits.json`: new edit `app/ldog-study.html#redirect` sends any visit to LDOG's page (a link, a bookmark, a saved Continue chip) straight to QR's front page. LDOG's page and code stay in the build.
 - `tools/apps/apps-build-check.mjs` 60/0: QR's edit count is 37, and a new check confirms QR has no way into LDOG while MSA does not hide it. `tools/apps/qr-verify/front-browser.mjs` and `quran-ldog-browser.mjs` updated in place to expect two cards and the redirect; not run here (no browser in this session).
+
+## v16.40 — 14 Dec 2026 (Sydney) — Only Writing works in QR for now
+
+The Owner, 13 Dec 2026: "for all types of QR users, hide/ block all approaches except 'Writing' to function ... Plan is to release approaches one by one upon completing of their proper functions, En Shaa Allah." Card title as the Owner asked: "Coming soon, En Shaa Allah".
+
+- `app/js/hidden-modules.js`: new `OPEN_APPROACHES`, the catalogue ids of the Approaches that work. It is `null` in MSA, so MSA locks nothing and behaves as before. QR's new edit `app/js/hidden-modules.js#open-approaches` sets it to `["approach_05"]` (Arabic Writing). To open another Approach in QR later, add its catalogue id there.
+- `app/quranrevival.html` (QR only, since MSA's list is null): every other Approach stays visible, dimmed with a 🔒, on the wheel, in the list, in Explore's Approach list and in the pull-downs. Tapping or choosing one opens a card: "Coming soon, En Shaa Allah" / "This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases." with **Go to Writing** (opens the Writing sheet) and ✕. The walk, the Track card, Explore's Take, changing the Approach, a saved setting and a walk link all go through the same lock, and QR starts on the Writing Approach. Each Approach's code is unchanged.
+- `app/js/i18n/bn.js`: the card's three lines in Bangla.
+- `tools/apps/apps-build-check.mjs` 61/0: QR's edit count is 38, and a new check confirms QR opens only approach_05, MSA locks none, and the page gates each way in. Browser suites not run here (no browser in this session).
