@@ -791,12 +791,15 @@
   /* The Owner, 5 Dec 2026 ("unit choice fields can be easily fit in one row in pc n tab"): in the Choose a Unit panel (#wbPanelUnit) Study Unit, its number, Surah and Ayah / From / To
      share ONE row from a tablet up; a phone keeps its two rows (the rule above). The pills, the "Tracking" line and Read / Play keep a full row each. */
   @media (min-width: 600px) {
-    #wbPanelUnit { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
+    #wbPanelUnit { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0.45rem 0.9rem; } /* B4: the fields sit together from the left, so Study Unit never moves when the unit changes */
     #wbPanelUnit > #wheelShowSwitch, #wbPanelUnit > #wheelUnitNowLine, #wbPanelUnit > .wheel-unit-go { flex: 1 1 100%; }
-    #wbPanelUnit > .wheel-unit-row { flex: 1 1 12rem; margin: 0; }
-    #wbPanelUnit > #wheelUnitNumRow { flex: 0 1 9rem; }
-    #wbPanelUnit > .wheel-unit-line { flex: 3 1 22rem; flex-wrap: nowrap; margin: 0; }
-    #wbPanelUnit .wheel-unit-row select { max-width: none; }
+    /* B4 (the Owner, 5 Dec 2026 screenshots, QR Lead 13 Dec): each field is only as wide as its widest option, not a share of the row.
+       A <select>'s own auto width IS its widest option in its real font and padding, so the rows and selects take their content size
+       (flex 0 1 auto) and sit together from the left; min-width: 0 down the chain still lets a too-narrow panel shrink rather than overflow. */
+    #wbPanelUnit > .wheel-unit-row { flex: 0 1 auto; margin: 0; min-width: 0; }
+    #wbPanelUnit > .wheel-unit-line { flex: 0 1 auto; flex-wrap: wrap; margin: 0; min-width: 0; }
+    #wbPanelUnit .wheel-unit-line > .wheel-unit-row { flex: 0 1 auto; }
+    #wbPanelUnit .wheel-unit-row select { flex: 0 1 auto; width: auto; max-width: none; }
   }
   /* Decision 64: the next step after choosing a unit -- Read or Play it. */
   .wheel-unit-go { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.5rem 0 0.4rem; }
