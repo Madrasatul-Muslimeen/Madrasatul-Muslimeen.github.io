@@ -1245,3 +1245,4 @@ total). Allocated by the MMSA Architect.
 16.28: Aʿūdhu and Basmalah in one gold-framed band. Allocated by the MMSA Architect.
 16.29: Abu Dawud chapter names. Allocated by the MMSA Architect.
 16.30: The view button is a tile: icon above its name. Allocated by the MMSA Architect.
+16.31: QR A3 Ayah card sections. Allocated by the MMSA Architect.
