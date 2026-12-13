@@ -34,10 +34,12 @@ for (const [width, lang] of [[320, "en"], [360, "en"], [390, "en"], [390, "bn"],
     return page.evaluate(() => {
       const box = (id) => { const e = document.getElementById(id); if (!e || e.closest("[hidden]")) return null; const b = e.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, w: b.width, h: b.height }; };
       const p = document.getElementById("wbPanelUnit").getBoundingClientRect();
-      // Every sūrah name against the CLOSED select's inner width (its own font; 22px kept for the arrow): how many are cut.
+      // Every sūrah name against the CLOSED select's inner width (its own font; 20px kept for the arrow): how many are cut.
+      // Updated in place (QR B4, 13 Dec 2026): from a tablet up each select now takes its own auto width, which IS its widest option, and Chromium
+      // draws the arrow in 20.8px there (measured: "63. Al-Munaafiqoon" 123.2px of text in a 157.2px select, fully shown). 22px called that cut by 1.2px.
       const sel = document.getElementById("wheelUnitSurahSelect"), cs = getComputedStyle(sel), cv = document.createElement("canvas").getContext("2d");
       cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const inner = sel.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - 22;
+      const inner = sel.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth) - 20;
       const cut = [...sel.options].filter((o) => cv.measureText(o.textContent).width > inner).map((o) => o.textContent);
       return { cutCount: cut.length, cutEx: cut.slice(0, 3), options: sel.options.length, panel: { l: p.left, r: p.right }, unit: box("wheelUnitTypeSelect"), surah: box("wheelUnitSurahSelect"), ayah: box("wheelUnitAyahSelect"), from: box("wheelUnitFromSelect"), to: box("wheelUnitToSelect") };
     });

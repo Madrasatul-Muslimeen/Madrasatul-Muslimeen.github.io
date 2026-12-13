@@ -1248,3 +1248,4 @@ total). Allocated by the MMSA Architect.
 16.31: Room for the harakāt in the Aʿūdhu/Basmalah band. Allocated by the MMSA Architect.
 16.32: QR A3 Ayah card sections. Allocated by the MMSA Architect.
 16.33: QR B2 Learn next blocks. Allocated by the MMSA Architect.
+16.34: QR B4 Choose a Unit fit. Allocated by the MMSA Architect.
