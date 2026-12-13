@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.44",
+    "version": "16.45",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8561,8 +8561,20 @@
     {
       "version": "16.44",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR only: the Explore lock card has the Owner's new words and Vocabulary List and Word Cards buttons; Explore stays locked.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.45",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR only: Explore opens for a person once every Word Card level is at 50%; MSA unchanged.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8571,8 +8583,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.45",
+  "nextUnallocated": "16.46",
   "nextUnallocatedNote": [
+    "v16.45 was allocated to QR's Explore opens at 50% of every word level, 2026-12-13.",
     "v16.44 was allocated to New words on QR's Explore card, 2026-12-13.",
     "v16.43 was allocated to Rasulullah and Rabb in the Asma cited hadith, 2026-12-13.",
     "v16.42 was allocated to Rasulullah and Rabb in every Hadith book, 2026-12-13.",
