@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-PCF MSA J106 n106l stage 3: draft English chapter names for all 1880 titled chapters of Abu Dawud's Sunan (Hadith Books > Abu Dawud), shown only where the madrasah has no English name of its own. `tools/hadith-data-pull/output/chapter-en-draft/0275AbuDawudSijistani.Sunan.JK000142-ara1.json` (new) and `DRAFT_EN_BOOKS` in `app/js/hadith-chapter-en-draft.js` (14 books, 6445 names). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 46/0, --prove 5/5; an Architect hand mutation (ch-1500 removed) failed by name. Next: the next Hadith book with no draft file.
+**Current milestone: v16.29 on `main`** (13 Dec 2026 Sydney, shown as "v16.29 - 13.Dec.2026"). PCF MSA J106 n106l stage 3: draft English chapter names for all 1880 titled chapters of Abu Dawud's Sunan (Hadith Books > Abu Dawud), shown only where the madrasah has no English name of its own. `tools/hadith-data-pull/output/chapter-en-draft/0275AbuDawudSijistani.Sunan.JK000142-ara1.json` (new) and `DRAFT_EN_BOOKS` in `app/js/hadith-chapter-en-draft.js` (14 books, 6445 names). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 46/0, --prove 5/5; an Architect hand mutation (ch-1500 removed) failed by name. Next: the next Hadith book with no draft file.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
