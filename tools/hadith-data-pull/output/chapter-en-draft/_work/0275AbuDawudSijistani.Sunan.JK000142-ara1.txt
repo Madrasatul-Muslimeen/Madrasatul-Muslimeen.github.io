@@ -1008,3 +1008,173 @@
 1009|Saying the takbir on every height on the march
 1010|Permission to return home after it was forbidden
 1011|Sending bearers of good news
+1012|Rewarding the bearer of good news
+1013|The prostration of thanks
+1014|Coming home to one's family at night
+1015|Going out to meet returning travellers
+1016|Using up the provisions when returning from an expedition
+1017|Praying on returning from a journey
+1018|The pay of those who divide the spoils
+1019|Trading on an expedition
+1020|Carrying weapons into enemy land
+1021|Living in the land of shirk (idolatry)
+1022|Sacrifices: are udhiyahs (Eid sacrifices) obligatory?
+1023|A sacrifice on behalf of the dead
+1024|Cutting one's hair in the ten days when one means to sacrifice
+1025|The preferred sacrificial animals
+1026|The age allowed for sacrificial animals
+1027|Sacrificial animals that are disliked
+1028|For how many people a cow or a camel suffices
+1029|One sheep sacrificed for a group
+1030|The imam slaughtering at the prayer ground
+1031|Storing the meat of sacrifices
+1032|The traveller sacrificing
+1033|Forbidden: tying up animals as targets, and gentleness in slaughter
+1034|Animals slaughtered by the People of the Book
+1035|Eating the camels the Bedouin slaughter in rivalry
+1036|Slaughtering with a sharp stone
+1037|Slaughtering an animal that has fallen
+1038|Thoroughness in slaughtering
+1039|The slaughter of an unborn young
+1040|Eating meat when one does not know whether Allah's name was said over it
+1041|The atirah (a sacrifice in Rajab)
+1042|The aqiqah (sacrifice for a newborn)
+1043|Hunting: keeping a dog for hunting and other uses
+1044|Hunting game
+1045|Game from which a piece was cut off
+1046|Following wounded game
+1047|Wills: the command to make a will
+1048|What the one making a will may not do with his wealth
+1049|Disliked: causing harm by a will
+1050|Taking on the role of executor
+1051|The abrogation of wills for parents and relatives
+1052|A will for an heir
+1053|Sharing food with an orphan
+1054|What the orphan's guardian may take from the orphan's wealth
+1055|When one stops being an orphan
+1056|The stern warning against consuming an orphan's wealth
+1057|The proof that the shroud comes from the whole estate
+1058|Giving a gift, then being left it in a will or inheriting it
+1059|Making a waqf (endowment)
+1060|Charity on behalf of the dead
+1061|Giving charity for one who died without a will
+1062|The will of a non-Muslim at war whose heir becomes Muslim: must he carry it out?
+1063|One who dies in debt with means to pay: his creditors are asked to wait and be gentle
+1064|Inheritance: teaching the shares of inheritance
+1065|Kalalah (one who leaves no parent or child)
+1066|One with no child who has sisters
+1067|Inheritance of one's own children
+1068|The grandmother
+1069|Inheritance of the grandfather
+1070|Inheritance of the asabah (male relatives through the father)
+1071|Inheritance of the dhawu al-arham (other blood relatives)
+1072|Inheritance of the son of a woman who went through lian
+1073|Does a Muslim inherit from a disbeliever?
+1074|One who becomes Muslim before an inheritance is divided
+1075|Wala (the tie of clientship)
+1076|A man who becomes Muslim at the hands of another
+1077|Selling the wala
+1078|A newborn who cries and then dies
+1079|Inheritance by alliance was abrogated by inheritance by kinship
+1080|Alliances
+1081|A woman inherits from her husband's blood money
+1082|Government: the rights of the subjects the ruler must meet
+1083|Seeking a position of authority
+1084|Appointing a blind man
+1085|Appointing a minister
+1086|Appointing chiefs over groups
+1087|Appointing a scribe
+1088|Collecting zakah
+1089|The caliph appointing a successor
+1090|The pledge of allegiance (bayah)
+1091|The pay of officials
+1092|Gifts to officials
+1093|Stealing from zakah
+1094|The ruler's duty to the subjects, and screening himself from them
+1095|Dividing the fay
+1096|Provision for the children
+1097|When a man is enrolled among the fighters
+1098|Disliked: taking a stipend in the last times
+1099|Recording the stipends in a register
+1100|The shares the Messenger of Allah (peace be upon him) chose for himself from wealth
+1101|Where the fifth is divided, and the share of the near kin
+1102|The share chosen first (al-safi)
+1103|How the Jews were sent out of Madinah
+1104|The account of Banu al-Nadir
+1105|The ruling on the land of Khaybar
+1106|The account of Makkah
+1107|The account of Taif
+1108|The ruling on the land of Yemen
+1109|Sending the Jews out of the Arabian Peninsula
+1110|Making the land of al-Sawad and conquered land a waqf
+1111|Taking the jizyah (tax on protected non-Muslims)
+1112|Taking the jizyah from the Magians
+1113|The stern warning in collecting the jizyah
+1114|Taking a tenth from dhimmis who trade from land to land
+1115|A dhimmi who becomes Muslim part way through the year: does he owe jizyah?
+1116|The ruler accepting gifts from mushrikun
+1117|Granting land
+1118|Reviving dead land
+1119|Taking on kharaj (land-tax) land
+1120|Land set aside as a reserve by the ruler or a man
+1121|Rikaz (buried treasure) and what is due on it
+1122|Digging up ancient graves that hold wealth
+1123|Funerals: illnesses that wipe out sins
+1124|A man kept from a good deed he used to do by illness or travel
+1125|Women visiting the sick
+1126|Visiting the sick
+1127|Visiting a sick dhimmi
+1128|Walking to visit the sick
+1129|The virtue of visiting the sick in wudu
+1130|Visiting the sick again and again
+1131|Visiting one with sore eyes
+1132|Leaving a land with plague
+1133|Praying for the sick to be cured when visiting
+1134|Praying for the sick when visiting
+1135|Disliked: wishing for death
+1136|Sudden death
+1137|The virtue of one who dies of plague
+1138|Cutting the sick person's nails and pubic hair
+1139|Thinking well of Allah at death
+1140|Clean clothes for the dying
+1141|What to say beside the dying
+1142|Prompting the dying to say the shahadah
+1143|Closing the eyes of the dead
+1144|Saying "To Allah we belong and to Him we return"
+1145|Covering the dead
+1146|Reciting beside the dead
+1147|Sitting in mourning at a calamity
+1148|Offering condolence
+1149|Patience at the first shock
+1150|Weeping over the dead
+1151|Wailing
+1152|Making food for the family of the dead
+1153|Is the martyr washed?
+1154|Covering the dead while washing
+1155|How to wash the dead
+1156|The shroud
+1157|Disliked: costly shrouds
+1158|A woman's shroud
+1159|Musk for the dead
+1160|Hastening the funeral, and disliked: delaying it
+1161|Ghusl after washing the dead
+1162|Kissing the dead
+1163|Burial at night
+1164|Carrying the dead from one land to another, and its dislike
+1165|Rows in the funeral prayer
+1166|Women following funerals
+1167|The virtue of the funeral prayer and following the bier
+1168|Following the dead with fire
+1169|Standing for a funeral
+1170|Riding at a funeral
+1171|Walking in front of the bier
+1172|Hurrying with the bier
+1173|The imam praying over one who killed himself
+1174|Praying over one put to death under a hadd (fixed punishment)
+1175|Praying over a child
+1176|The funeral prayer in the mosque
+1177|Burial at sunrise and at sunset
+1178|When funerals of men and women come together, who goes first
+1179|Where the imam stands by the dead when praying over them
+1180|The takbirs over the dead
+1181|What to recite in the funeral prayer
