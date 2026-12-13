@@ -24869,3 +24869,12 @@ The Owner, 13 Dec 2026: "for all types of QR users, hide/ block all approaches e
 - `app/quranrevival.html` (QR only, since MSA's list is null): every other Approach stays visible, dimmed with a 🔒, on the wheel, in the list, in Explore's Approach list and in the pull-downs. Tapping or choosing one opens a card: "Coming soon, En Shaa Allah" / "This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases." with **Go to Writing** (opens the Writing sheet) and ✕. The walk, the Track card, Explore's Take, changing the Approach, a saved setting and a walk link all go through the same lock, and QR starts on the Writing Approach. Each Approach's code is unchanged.
 - `app/js/i18n/bn.js`: the card's three lines in Bangla.
 - `tools/apps/apps-build-check.mjs` 61/0: QR's edit count is 38, and a new check confirms QR opens only approach_05, MSA locks none, and the page gates each way in. Browser suites not run here (no browser in this session).
+
+## v16.41 — 14 Dec 2026 (Sydney) — Explore locked in QR for now
+
+The Owner, 13 Dec 2026: "Also block everything on 'Explore' for all users in QR for now with an appropriare msg." Then: "Don't add here lines after 'for now'".
+
+- `app/js/hidden-modules.js`: new `EXPLORE_LOCKED`, false in MSA (Explore as before). QR's new edit `app/js/hidden-modules.js#explore-locked` sets it true; to open Explore in QR again, remove that edit.
+- `app/quranrevival.html` (QR only): the Explore tab, See in Explore and the wheel panel's Explore button stay, dimmed with a 🔒. Any way into Explore (those buttons, a link, a saved setting) opens a card with ✕ only: "Coming soon, En Shaa Allah" / "Explore is still being prepared. It will open in a coming release." Explore's code is unchanged.
+- `app/js/i18n/bn.js`: the card's line in Bangla.
+- `tools/apps/apps-build-check.mjs` 62/0: QR's edit count is 39, and a new check confirms QR locks Explore, MSA does not, and the page stops Explore from opening. Browser suites not run here (no browser in this session).

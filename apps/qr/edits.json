@@ -302,5 +302,13 @@
   "from": "export const OPEN_APPROACHES = null;",
   "to": "export const OPEN_APPROACHES = [\"approach_05\"];",
   "exact": 1
+ },
+ {
+  "id": "app/js/hidden-modules.js#explore-locked",
+  "file": "app/js/hidden-modules.js",
+  "why": "The Owner, 13 Dec 2026: block everything on Explore for all users in QR for now. Its buttons stay, dimmed with a lock, and open a coming-soon card. To open Explore again, remove this edit.",
+  "from": "export const EXPLORE_LOCKED = false;",
+  "to": "export const EXPLORE_LOCKED = true;",
+  "exact": 1
  }
 ]

@@ -14,3 +14,8 @@ export function isHiddenFromQr(moduleId) {
 // locked with a coming-soon card. null (MSA) locks nothing. QR's build sets its own list (apps/qr/edits.json): to open an
 // Approach in QR, add its catalogue id there.
 export const OPEN_APPROACHES = null;
+
+// The Owner, 13 Dec 2026 (QR): "block everything on 'Explore' for all users in QR for now". true shows Explore's buttons locked and
+// opens a coming-soon card in its place; false (MSA) leaves Explore as it is. QR's build sets it (apps/qr/edits.json); to open
+// Explore in QR again, set QR's edit back to false.
+export const EXPLORE_LOCKED = false;
