@@ -3442,3 +3442,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.24** (2026-12-13): QR A2 walk card ways to its ayah.
 - **v16.25** (2026-12-13): J106 Ibn Majah draft chapter names.
 - **v16.26** (2026-12-13): QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps.
+- **v16.27** (2026-12-13): QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font.

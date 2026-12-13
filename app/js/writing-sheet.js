@@ -48,6 +48,12 @@ const ERASER_W = 0.035;
 const A4_RATIO = 210 / 297;
 const PRINT_WIDTH_PX = 1654; // A4 at 200 dpi
 const BASMALLAH = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+// The Owner, 13 Dec 2026: the Basmalah line is drawn in the reader's Qur'an font, the one Read on uses ('Amiri' was never
+// shipped, so it fell back to a plain system font). Read from the page's --quran-font; loaded before a page is drawn.
+function quranFontStack() {
+  const v = typeof getComputedStyle === "function" ? getComputedStyle(document.documentElement).getPropertyValue("--quran-font").trim() : "";
+  return v || "'QR Scheherazade', serif";
+}
 
 // Layout, all as a fraction of the page WIDTH so the page scales as one piece.
 const MARGIN_X = 0.07;
@@ -152,7 +158,7 @@ export function drawWritingPage(ctx, info, layout, shadeName) {
       ctx.restore();
     } else if (ln.type === "basmallah") {
       ctx.save();
-      ctx.font = `${fs * 1.05}px 'Amiri','Traditional Arabic',serif`;
+      ctx.font = `${fs * 1.05}px ${quranFontStack()}`;
       ctx.textAlign = "center";
       ctx.direction = "rtl";
       ctx.lineWidth = lineW;
@@ -533,6 +539,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   async function paintPage(info) {
     if (!info.lines || st.destroyed) return;
     if (info.fontOk === null) info.fontOk = (await loadMushafPageFont(info.n)).ok;
+    await document.fonts?.load(`20px ${quranFontStack()}`).catch(() => {});
     if (st.destroyed) return;
     if (!info.fontOk) {
       if (!info.wrap.querySelector(".ws-msg")) {
@@ -729,6 +736,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
 
   async function ensureReady(info) {
     if (info.fontOk === null) info.fontOk = (await loadMushafPageFont(info.n)).ok;
+    await document.fonts?.load(`20px ${quranFontStack()}`).catch(() => {});
   }
 
   async function savePicture() {

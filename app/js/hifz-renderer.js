@@ -630,7 +630,9 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
       lineEl.classList.add("hifz-opening", "centered", line.basmalah ? "both" : "solo");
       // QR B1 (the Owner, 5 Dec 2026): on Al-Fātiḥah's page the Aʿūdhu line is in the app's Qur'an font (the āyāt's own font where the page's print glyphs
       // have no Aʿūdhu letters), at half its old size (CSS: .hifz-opening.solo[data-opening-surah="1"]); the line keeps its height.
-      lineEl.style.fontFamily = Number(line.surah) === 1 && !line.basmalah ? "var(--quran-font, 'Amiri', serif)" : "'Amiri','Traditional Arabic',serif";
+      // The Owner, 13 Dec 2026 (two photos: the Mushaf's line beside Read on's): every sūrah's Aʿūdhu and Basmalah line is in the
+      // reader's Qur'an font, the one Read on uses -- 'Amiri' was never shipped, so phones drew it in a plain system font.
+      lineEl.style.fontFamily = "var(--quran-font, 'QR Scheherazade', serif)";
       lineEl.dataset.openingSurah = String(line.surah);
       const mk = (cls, text, label) => { const sp = document.createElement("span"); sp.className = cls; sp.lang = "ar"; sp.dir = "rtl"; sp.dataset.openingLine = label; sp.textContent = text; return sp; };
       lineEl.appendChild(mk("hifz-opening-audhu", AUDHU_AR, "taawwudh"));
@@ -641,7 +643,7 @@ async function renderPage(pageNum, highlightSet, container, surahArabicName, myG
       // fallback, correct and readable, just not pixel-matched. Same
       // known gap index.html itself still has.
       lineEl.classList.add("hifz-basmallah");
-      lineEl.style.fontFamily = "'Amiri','Traditional Arabic',serif";
+      lineEl.style.fontFamily = "var(--quran-font, 'QR Scheherazade', serif)"; // the reader's Qur'an font (the Owner, 13 Dec 2026)
       lineEl.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
     } else {
       (line.words || []).forEach((w) => lineEl.appendChild(renderWord(w, highlightSet)));

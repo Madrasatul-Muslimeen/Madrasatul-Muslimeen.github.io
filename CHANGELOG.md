@@ -24749,3 +24749,11 @@ The Owner (phone photos, 13 Dec 2026): "what's the function of the 'read' there?
 
 - `app/quranrevival.html`: the Read contents header's `<h2 id="readContentsTitle">Read</h2>` was only the dialog's title (no action); it is now `class="sr-only"`, so it still names the dialog (`aria-labelledby`) and its translation still updates, but no longer shows between Back and Last read.
 - `app/js/writing-sheet.js`: row 1 (title, Write, Pen, Eraser, Undo, Clear, Close, Tools) is measured by `fitRow1()` on open, on every toolbar repaint, on resize and when fonts load. If it does not fit, `.ws-fit1` hides the "Writing sheet" title; if it still does not fit, `.ws-fit2` drops row 1's buttons to their icons, as below 600px. Phones below 600px are unchanged. Not checked in a browser in this session (no browser could be installed here); checked on the live site after release.
+
+## v16.27 — 13 Dec 2026 (Sydney) — The Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font
+
+The Owner (two photos, 13 Dec 2026): "The Auju n Bism fonts, (image1) should be the same font at image2, all over the Quran." Made by the main coordinating session while the QR Lead and builders were out of usage.
+
+- `app/js/hifz-renderer.js`: the Mushaf's opening line (Aʿūdhu, with the Basmalah where the sūrah has one) and its separate Basmalah line now use `var(--quran-font, 'QR Scheherazade', serif)`, the reader's Qur'an font that Read on uses, for every sūrah. Before, only Al-Fātiḥah's Aʿūdhu did (QR B1); the rest asked for 'Amiri', which the app never ships, so phones showed a plain system font. Sizes are unchanged.
+- `app/js/writing-sheet.js`: the Writing sheet's Basmalah line is drawn in the same font (read from `--quran-font`), loaded before the page is drawn.
+- `tools/i18n-verify/fatiha-audhu-size-browser.mjs`: the paired allow now expects At-Tawbah's line in the Qur'an font too; the nofont mutation is re-anchored. Not run here (no browser could be installed in this session).

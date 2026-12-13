@@ -1241,3 +1241,4 @@ total). Allocated by the MMSA Architect.
 16.24: QR A2 walk card ways to its ayah. Allocated by the MMSA Architect.
 16.25: J106 Ibn Majah draft chapter names. Allocated by the MMSA Architect.
 16.26: QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps. Allocated by the MMSA Architect.
+16.27: QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font. Allocated by the MMSA Architect.
