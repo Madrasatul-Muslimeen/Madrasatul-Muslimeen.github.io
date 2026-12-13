@@ -92,7 +92,7 @@ try {
     const { stubFor } = await import("../../i18n-verify/firebase-stub.mjs");
     const seed = 'DATA.tenantMemberUids[0].roles = ["student"];\nDATA.tenantPeople[0].roles = ["student"];\n';
     const sctx = await newContext(browser, { appLang: "en", viewport: { width: 390, height: 844 }, extraSeedJs: seed });
-    const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"').replaceAll('lang("Ahsan", "আহসান")', 'lang("Student", "ছাত্র")');
+    const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"').replaceAll('"Ahsan"', '"Student"').replaceAll('"আহসান"', '"ছাত্র"').replaceAll('"Maryam"', '"Child"').replaceAll('"মারইয়াম"', '"শিশু"');
     await sctx.route("https://www.gstatic.com/firebasejs/*/firebase-auth.js", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub }));
     await sctx.route("**/archive.org/**", (r) => r.abort());
     page = await sctx.newPage();
@@ -116,7 +116,10 @@ try {
       "asma-groups": async () => { await page.goto(base + "/app/asma.html", { waitUntil: "load" }); await page.waitForTimeout(1000); await page.getByRole("button", { name: "Groups", exact: true }).first().click({ timeout: 5000 }); await page.waitForTimeout(1500); },
     };
     let took = 0;
-    for (const id of ids) {
+    // The Word card is taken straight after Read: the Mushaf picture leaves the page-by-page view on, where words are not buttons.
+    const order = ids.filter((id) => id !== "word-card");
+    if (ids.includes("word-card")) order.splice(order.indexOf("read") + 1, 0, "word-card");
+    for (const id of order) {
       if (!RECIPES[id]) { console.log(`note no picture recipe for ${id}`); continue; }
       try {
         await RECIPES[id]();
