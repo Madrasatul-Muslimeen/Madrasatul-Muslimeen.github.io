@@ -92,7 +92,7 @@ try {
     const { stubFor } = await import("../../i18n-verify/firebase-stub.mjs");
     const seed = 'DATA.tenantMemberUids[0].roles = ["student"];\nDATA.tenantPeople[0].roles = ["student"];\n';
     const sctx = await newContext(browser, { appLang: "en", viewport: { width: 390, height: 844 }, extraSeedJs: seed });
-    const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"');
+    const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"').replaceAll('lang("Ahsan", "আহসান")', 'lang("Student", "ছাত্র")');
     await sctx.route("https://www.gstatic.com/firebasejs/*/firebase-auth.js", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub }));
     await sctx.route("**/archive.org/**", (r) => r.abort());
     page = await sctx.newPage();
@@ -106,7 +106,7 @@ try {
       mushaf: async () => { await read(); await tap("#readMushafBtn"); await page.waitForTimeout(2500); },
       where: async () => { await read(); await tap("#readLocBtn"); },
       search: async () => { await read(); await tap("#readSearchBtn"); },
-      "word-card": async () => { await study(); await tap("#tabExploreBtn"); await tap('[data-al="wordcard"]'); await page.waitForTimeout(2500); },
+      "word-card": async () => { await read(); await page.$$eval(".ayah-word-clickable", (els) => { const shown = els.filter((e) => e.offsetParent); shown[shown.length - 1]?.click(); }); await page.waitForTimeout(2500); },
       notes: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabNoteBtn"); await page.waitForTimeout(2500); },
       writing: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabWritingBtn"); await page.waitForTimeout(2500); },
       vocabulary: async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabVocabularyBtn"); await page.waitForTimeout(2500); },
