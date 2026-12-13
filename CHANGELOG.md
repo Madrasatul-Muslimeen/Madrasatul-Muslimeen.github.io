@@ -24785,3 +24785,12 @@ The Owner, 13 Dec 2026: "The buttons of all three view mode, can you build some 
 - `tools/i18n-verify/read-meaning-one-row-browser.mjs`: at 412 📖 now shows its name (updated in place, reason recorded).
 
 Browser suites were not run here (no browser in this session); apps-build-check passed.
+
+## v16.31 — 13 Dec 2026 (Sydney) — Room for the harakāt in the Aʿūdhu/Basmalah band
+
+The Owner, 13 Dec 2026, with a photo of Hūd's opening line: "May be the border should be little more wider so the Harakah don't get cut over."
+
+- `app/quranrevival.html`: each line in the band is 2.1em tall (the Qur'an font's marks reach 1.37em above and 0.69em below the baseline, measured in `fonts/scheherazade.woff2`), the band's padding inside its border is 0.6cqw, and the ۞ is 0.75em. Two lines that tall cannot stack inside the line's 14.26cqw at a readable size, so the band is one row at every width: 4.2cqw on a narrow page (about 89% of its width), 3.3cqw from 500px. At-Tawbah's lone Aʿūdhu (5.6cqw) fits too.
+- `tools/i18n-verify/opening-blocks-browser.mjs`: checks each line is at least 2em tall with the band inside the line, and one row at 430 and 1100; mutations `tight` and `column` added, `nowide` retired.
+
+Browser suites were not run here (no browser in this session); apps-build-check passed.
