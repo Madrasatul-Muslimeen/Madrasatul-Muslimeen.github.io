@@ -668,3 +668,173 @@
 669|Do fewer than five feedings make marriage unlawful?
 670|A gift to the wet-nurse at weaning
 671|Women who may not be married together
+672|Mutah (temporary) marriage
+673|Shighar (exchanging daughters in marriage without dowry)
+674|Tahlil (a sham marriage to make a divorced wife lawful again)
+675|A slave marrying without his master's permission
+676|Disliked: proposing on top of a brother's proposal
+677|Looking at a woman one wants to marry
+678|The wali (guardian) in marriage
+679|A guardian preventing a woman from marrying
+680|When two guardians marry her to different men
+681|The words of Allah: "It is not lawful for you to inherit women against their will, nor to hinder them"
+682|Asking the woman's consent
+683|A virgin married by her father without her consent
+684|The previously married woman
+685|Suitable matches in marriage
+686|Marrying a child not yet born
+687|The mahr (bridal gift)
+688|A small mahr
+689|Marrying for work done as the mahr
+690|One who married without naming a mahr and then died
+691|The marriage sermon
+692|Marrying the young
+693|Staying with a virgin bride
+694|Going in to one's wife before giving her anything
+695|What is said to the newly married
+696|Marrying a woman and finding her pregnant
+697|Dividing time fairly between wives
+698|A man agreeing that his wife keeps her house
+699|The husband's right over his wife
+700|The wife's right over her husband
+701|Striking women
+702|The command to lower the gaze
+703|Intimacy with captive women
+704|Marriage: collected matters
+705|Intercourse and intimacy with a menstruating woman
+706|The expiation for intercourse with a menstruating woman
+707|Azl (withdrawal)
+708|Disliked: a man speaking of his intimacy with his wife
+709|Divorce: one who turns a woman against her husband
+710|A woman asking her husband to divorce his other wife
+711|Divorce is disliked
+712|Divorce according to the Sunnah
+713|Taking back a wife without witnesses
+714|The Sunnah of a slave's divorce
+715|Divorce before marriage
+716|Divorce spoken in error
+717|Divorce spoken in jest
+718|Taking back a wife after three divorces was abrogated
+719|What is meant by divorce, and intentions
+720|Giving the wife the choice
+721|"Your affair is in your hands"
+722|Irrevocable divorce (al-battah)
+723|Whispered thoughts of divorce
+724|A man calling his wife "my sister"
+725|Zihar (likening one's wife to one's mother)
+726|Khul (divorce sought by the wife)
+727|A slave woman freed while married to a free man or a slave
+728|Those who say he was free
+729|How long she keeps the choice
+730|A slave couple freed together: is the wife given the choice?
+731|When one of the spouses becomes Muslim
+732|Until when his wife is returned to him if she becomes Muslim after him
+733|One who becomes Muslim with more than four wives, or two sisters
+734|When one parent becomes Muslim, whom the child stays with
+735|Lian (the oath of mutual cursing)
+736|Doubting a child is one's own
+737|The stern warning against disowning a child
+738|Claiming a child born of zina (fornication)
+739|Physiognomists judging lineage
+740|Those who say lots are drawn when men dispute over a child
+741|The kinds of marriage in the Jahiliyyah (the time before Islam)
+742|The child belongs to the marriage bed
+743|Who has most right to the child
+744|The iddah (waiting period) of a divorced woman
+745|The abrogation of an exception in the iddah of divorced women
+746|Taking back a divorced wife
+747|Maintenance for a woman irrevocably divorced
+748|Those who rejected that from Fatimah (bint Qays)
+749|A woman irrevocably divorced going out by day
+750|The widow's year of provision was abrogated by her share of inheritance
+751|A widow's mourning
+752|A widow moving house during her iddah
+753|Those who allow her to move
+754|What a woman in iddah avoids
+755|The iddah of a pregnant woman
+756|The iddah of an umm walad (a slave mother of her master's child)
+757|A woman irrevocably divorced: her husband may not take her back until she marries another
+758|The gravity of zina
+759|Fasting: how the duty of fasting began
+760|The abrogation of "and for those who can, a ransom"
+761|Those who say it still stands for the old man and the pregnant woman
+762|The month may be twenty-nine days
+763|When the people mistake the new moon
+764|When the month is hidden by cloud
+765|Those who say if it is clouded, fast thirty days
+766|Fasting ahead of Ramadan
+767|When the new moon is seen in one land a night before others
+768|Disliked: fasting the day of doubt
+769|Joining Shaban to Ramadan
+770|Disliked: joining Shaban to Ramadan
+771|Two men witnessing the new moon of Shawwal
+772|One witness to the new moon of Ramadan
+773|The importance of suhur (the pre-dawn meal)
+774|Those who called suhur the blessed morning meal
+775|The time of suhur
+776|Hearing the call with the vessel in one's hand
+777|When the fasting person breaks the fast
+778|Hastening to break the fast
+779|What to break the fast with
+780|What to say on breaking the fast
+781|Breaking the fast before sunset
+782|Wisal (fasting days on end without a break)
+783|Backbiting while fasting
+784|The siwak while fasting
+785|The fasting person pouring water on himself from thirst, and sniffing water deeply
+786|The fasting person being cupped
+787|The concession to be cupped while fasting
+788|A wet dream in the day while fasting in Ramadan
+789|Kohl at bedtime for the fasting person
+790|The fasting person vomiting on purpose
+791|Kissing while fasting
+792|The fasting person swallowing saliva
+793|Disliked for the young man (kissing while fasting)
+794|Waking in janabah in Ramadan
+795|The expiation for intercourse in Ramadan
+796|The stern warning to one who breaks the fast on purpose
+797|Eating by forgetting
+798|Delaying making up Ramadan
+799|One who dies owing fasts
+800|Fasting on a journey
+801|Choosing not to fast on a journey
+802|Choosing to fast on a journey
+803|When the traveller breaks the fast on setting out
+804|How far a journey allows breaking the fast
+805|Saying "I fasted the whole of Ramadan"
+806|Fasting on the two Eids
+807|Fasting the days of Tashriq (after Eid al-Adha)
+808|Forbidden: singling out Friday for fasting
+809|Forbidden: singling out Saturday for fasting
+810|The concession to fast on Saturday
+811|Fasting all the time as a voluntary fast
+812|Fasting in the sacred months
+813|Fasting in Muharram
+814|Fasting in Shaban
+815|Fasting in Shawwal
+816|Fasting six days of Shawwal
+817|How the Prophet (peace be upon him) used to fast
+818|Fasting Monday and Thursday
+819|Fasting the first ten days of Dhul Hijjah
+820|Not fasting the ten days
+821|Fasting the day of Arafah at Arafah
+822|Fasting the day of Ashura
+823|What is narrated that Ashura is the ninth day
+824|The virtue of fasting it
+825|Fasting one day and not the next
+826|Fasting three days of every month
+827|Those who say Monday and Thursday
+828|Those who say it does not matter which days of the month
+829|The intention for fasting
+830|The concession to make the intention during the day
+831|Those who hold that a broken voluntary fast must be made up
+832|A woman fasting without her husband's permission
+833|The fasting person invited to a wedding feast
+834|What the fasting person says when invited to eat
+835|Itikaf (retreat in the mosque)
+836|Where itikaf is done
+837|One in itikaf going into the house for a need
+838|One in itikaf visiting the sick
+839|A woman with istihadah doing itikaf
+840|Jihad: hijrah (emigration) and living in the desert
+841|Has hijrah come to an end?
