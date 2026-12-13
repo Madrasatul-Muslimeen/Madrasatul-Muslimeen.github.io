@@ -1,4 +1,5 @@
-// The Hadith Study translation-terms fold (the Owner's rule of 8 Nov 2026, docs/governance/hadith-translation-terms-rule.md):
+// The Hadith Study translation-terms fold (the Owner's rule of 8 Nov 2026, docs/governance/hadith-translation-terms-rule.md;
+// every form of the title and small-letter "lord", 13 Dec 2026):
 // Rabb stays Rabb, Allah stays Allah (only ilah may be "God"), our Prophet is written Rasulullah Sallallahu A'laihi Wa Sallam.
 //   - the pure fold, case by case, and over ALL 2,328 HadeethEnc English hadith (never a "Lord" left where the Arabic has رب,
 //     never a doubled formula, the same answer when folded twice);
@@ -13,6 +14,9 @@ import { chromium, newContext, openPage } from "./harness.mjs";
 const MUT = {
   norabb: ["js/hadith-terms.js", "if (f.rabb) { did.rabb++; return \"Rabb\"; }", "if (false) { did.rabb++; return \"Rabb\"; }"],
   godall: ["js/hadith-terms.js", "if (/\\b(no|any|another|other|false|a)\\s+$/i.test(before)) { left.god++; return m; }", ""],
+  humanlord: ["js/hadith-terms.js", "if (isHumanLord(L, off, whole)) { left.lordPerson++; return m; }", ""],
+  titlecase: ["js/hadith-terms.js", "(['’]s\\b)?`, \"gi\");", "(['’]s\\b)?`, \"g\");"],
+  othercall: ["js/hadith-terms.js", "|| OTHER_PROPHET_CALL.test(whole.slice(Math.max(0, off - 60), off))", ""],
   anyprophet: ["js/hadith-terms.js", "(?<![Aa] )(?<!\\\\bO )", ""],
   namedprophet: ["js/hadith-terms.js", "(?!\\\\s+(?:[A-Z][a-z]+))", ""],
   keeppeace: ["js/hadith-terms.js", "(?=[^)]{0,100}peace)", "(?=[^)]{0,100}NEVERPEACE)"],
@@ -58,11 +62,17 @@ check("the sign with a hidden mark (variation selector, direction mark) folds", 
 check("the Prophet with the peace formula becomes exactly Rasulullah Sallallahu A'laihi Wa Sallam", f("the Prophet (may Allah's peace and blessings be upon him) said").text === `${RASULULLAH} said`, f("the Prophet (may Allah's peace and blessings be upon him) said").text);
 check("the curly-apostrophe and comma forms of the formula too", f("the Prophet (may Allah’s peace and blessings be upon him) said").text === `${RASULULLAH} said` && f("the Prophet, may Allah's peace and blessings be upon him, said").text.startsWith(RASULULLAH));
 check("the Messenger of Allah and Allah's Messenger become Rasulullah Sallallahu A'laihi Wa Sallam", f("the Messenger of Allah said").text === `${RASULULLAH} said` && f("Allah's Messenger said").text === `${RASULULLAH} said`);
-check('"O Messenger of Allah" (a call) becomes "O Rasulullah"', f("O Messenger of Allah, I said").text === "O Rasulullah, I said");
+check('"O Messenger of Allah" (a call) becomes "O Rasulullah Sallallahu A\'laihi Wa Sallam" (the Owner 13 Dec 2026: "All forms")', f("O Messenger of Allah, I said").text === `O ${RASULULLAH}, I said`);
 check('"a Prophet", "the Prophets" and "O Prophet" are not changed', f("a Prophet came").text === "a Prophet came" && f("the Prophets said").text === "the Prophets said" && f("[O Prophet] a clear conquest").text === "[O Prophet] a clear conquest");
 check("another prophet by name is not changed", f("the Prophet Musa spoke and Prophet Dawūd (peace be upon him)").text === "the Prophet Musa spoke and Prophet Dawūd (peace be upon him)");
 check("the ﷺ sign (alone or in brackets) after the Prophet, the Messenger of Allah or Allah's Apostle is folded", f("the Prophet (ﷺ) said").text === `${RASULULLAH} said` && f("Allah's Messenger (ﷺ) said").text === `${RASULULLAH} said` && f("Allah's Apostle ﷺ said").text === `${RASULULLAH} said`);
-check('a call to him ("O Allah\'s Apostle!", "O Messenger of Allah") is "O Rasulullah"', f("He said: O Allah's Apostle! O Messenger of Allah,").text === "He said: O Rasulullah! O Rasulullah,");
+check('a call to him ("O Allah\'s Apostle!", "O Messenger of Allah") is the full formula', f("He said: O Allah's Apostle! O Messenger of Allah,").text === `He said: O ${RASULULLAH}! O ${RASULULLAH},`);
+check("every form of the title, in any case, with its salutation dropped (13 Dec 2026)", ["to the apostle of Allah (\ufdfa), and", "to the Apostle of Allah (May peace be upon him), and", "to Allah's Messenger [SAW], and", "to the Messenger of Allah (s.a.w), and", "to the messenger of ALlah (pbuh), and", "to the Prophet of Allah (\ufdfa), and", "to Allah's Prophet, and"].every((x) => f(x).text === `to ${RASULULLAH}, and`), ["to the apostle of Allah (\ufdfa), and"].map((x) => f(x).text).join(" | "));
+check("a possessive is kept: «Allah's Messenger's (ﷺ) mosque», «the Messenger of Allah's house»", f("Allah's Messenger's (\ufdfa) mosque").text === `${RASULULLAH}'s mosque` && f("the Messenger of Allah's house").text === `${RASULULLAH}'s house`);
+check("Malik's salutation goes with the comma: «the Messenger of Allah, may Allah bless him and grant him peace, said»", f("that the Messenger of Allah, may Allah bless him and grant him peace, said,").text === `that ${RASULULLAH} said,`);
+check('"a messenger of Allah" and the title said to another prophet are not changed', f("he is an apostle of Allah").text === "he is an apostle of Allah" && f("'O Moses! You are Allah's Messenger (\ufdfa) and").text === "'O Moses! You are Allah's Messenger (\ufdfa) and" && f("O Jesus, thou art the messenger of Allah and").text === "O Jesus, thou art the messenger of Allah and");
+check('"lord" in small letters meaning Allah becomes Rabb; plural "lords" stays', f("by the lord of the Ka'bah, O our lord").text === "by the Rabb of the Ka'bah, O our Rabb" && f("took their monks as lords").text === "took their monks as lords");
+check("a lord that is a person stays (sayyid, a slave's master), and is counted apart", f("You are our lord (sayyid). He replied: The lord is Allah").text === "You are our lord (sayyid). He replied: The lord is Allah" && f("Feed your lord (Rabbaka), help your lord").text === "Feed your lord (Rabbaka), help your lord" && f("the servant should not say: My Lord, but").text === "the servant should not say: My Lord, but" && f("the servant should not say: My Lord, but").left.lordPerson === 1);
 check("with no Prophet word in the Arabic nothing is guessed", f("the Prophet said", "قال زيد").text === "the Prophet said");
 check("no doubled formula, and folding twice changes nothing more", !f("the Messenger of Allah (may Allah's peace and blessings be upon him) said").text.includes("(may") && f(f("the Prophet (may Allah's peace and blessings be upon him) said").text).text === f("the Prophet (may Allah's peace and blessings be upon him) said").text);
 
@@ -75,7 +85,7 @@ console.log("\n===== all 2,328 HadeethEnc English hadith =====");
     for (const h of JSON.parse(fs.readFileSync(D + "en/" + file, "utf8")).hadiths) { n++;
       for (const t of [h.title, h.hadeeth, h.explanation, ...(h.hints || [])]) { if (!t) continue; const r = foldTerms(t, ar[h.id]);
         rabb += r.did.rabb; ras += r.did.rasulullah;
-        if (/\bLord\b/.test(r.text) && /رب/.test((ar[h.id] || "").replace(/[ً-ٰٟ]/g, ""))) badLord++;
+        if ((r.text.match(/\bLord\b/g) || []).length > r.left.lordPerson && /رب/.test((ar[h.id] || "").replace(/[ً-ٰٟ]/g, ""))) badLord++;
         if (/Rasulullah Sallallahu A'laihi Wa Sallam\s*\((?:may|peace)/.test(r.text)) doubled++;
         if (r.text.includes(`${RASULULLAH} (may`)) peaceLeft++;
         if (foldTerms(r.text, ar[h.id]).text !== r.text) notIdem++; } } }

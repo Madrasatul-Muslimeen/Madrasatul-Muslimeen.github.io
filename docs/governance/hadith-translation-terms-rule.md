@@ -30,3 +30,12 @@ Making those follow the rule means changing what a reader sees of a source's wor
 - The Prophet: replace only when the sentence's narrator or speaker is our Prophet (the Arabic has النبي or رسول الله), and leave another prophet's name alone.
 - A small "as sourced" toggle on the card, so the original wording is always one tap away.
 - A check that counts every "Lord" and "God" left on a card against the Arabic, with a mutation that restores each.
+
+## 13 Dec 2026: every form of the title, and "lord" in small letters (v16.42)
+
+The Owner, 13 Dec 2026, for every Hadith book: "'Apostle of Allah' replace by 'Rasulullah Sallallahu A'laihi Wa Sallam' and 'Lord' be replaced by 'Rabb'", then "Yes, change only where it means Allah. Yes, All forms." and that a salutation already after the title is dropped so it is not said twice.
+
+Built in the same display-time fold (`app/js/hadith-terms.js`), still never an edit of the data files, still behind the "As sourced" switch:
+- Every form of the title, in any case: "the apostle of Allah", "Allah's Apostle", "Messenger of Allah", "Allah's Messenger's" (the possessive kept), "Prophet of Allah", and a call to him, which is now the full formula too ("O Rasulullah Sallallahu A'laihi Wa Sallam"). The salutation after it goes, in every spelling the sources use: (ﷺ), [SAW], (s.a.w), (SWAS), (pbuh), (may peace be upon him) and its typos, Malik's ", may Allah bless him and grant him peace,".
+- Left as sourced: "a/an messenger of Allah", the title said to another prophet ("O Moses! You are Allah's Messenger", the intercession hadith), and about 20 source typos whose bracket never closes.
+- "lord" in small letters is folded like "Lord" (same Arabic test). A lord that is a person stays, checked by hand over the eight books: "our lord (sayyid)" and "the lord is Allah" (Abu Dawud 4806), the hadith that forbid a slave calling his master "my lord" (Abu Dawud 4975, Bukhari 2552, Muslim 5875-5877), "I am Thine Lord" (Muslim 6960) and "Jesus is her Lord" (Bukhari 5285). Plural "lords" stays.

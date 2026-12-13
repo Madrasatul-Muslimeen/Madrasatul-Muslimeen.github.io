@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.41",
+    "version": "16.42",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8525,8 +8525,20 @@
     {
       "version": "16.41",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR only: Explore stays visible but locked, with a coming-soon card; MSA unchanged.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.42",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "MSA Hadith: every form of the Prophet's title shows as Rasulullah Sallallahu A'laihi Wa Sallam and lord meaning Allah as Rabb, display-time fold.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8535,8 +8547,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.42",
+  "nextUnallocated": "16.43",
   "nextUnallocatedNote": [
+    "v16.42 was allocated to Rasulullah and Rabb in every Hadith book, 2026-12-13.",
     "v16.41 was allocated to Explore locked in QR, 2026-12-13.",
     "v16.40 was allocated to Only Writing works in QR, 2026-12-13.",
     "v16.39 was allocated to LDOG off QR, 2026-12-13.",

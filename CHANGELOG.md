@@ -24878,3 +24878,10 @@ The Owner, 13 Dec 2026: "Also block everything on 'Explore' for all users in QR 
 - `app/quranrevival.html` (QR only): the Explore tab, See in Explore and the wheel panel's Explore button stay, dimmed with a 🔒. Any way into Explore (those buttons, a link, a saved setting) opens a card with ✕ only: "Coming soon, En Shaa Allah" / "Explore is still being prepared. It will open in a coming release." Explore's code is unchanged.
 - `app/js/i18n/bn.js`: the card's line in Bangla.
 - `tools/apps/apps-build-check.mjs` 62/0: QR's edit count is 39, and a new check confirms QR locks Explore, MSA does not, and the page stops Explore from opening. Browser suites not run here (no browser in this session).
+
+## v16.42 — 14 Dec 2026 (Sydney) — Rasulullah and Rabb in every Hadith book
+
+The Owner, 13 Dec 2026: "Look at the Hadith above. I want this globally across all the Hadith: 'Apostle of Allah' replace by 'Rasulullah Sallallahu A'laihi Wa Sallam' and 'Lord' be replaced by 'Rabb'". Then: "Yes, change only where it means Allah. Yes, All forms." and yes to dropping a salutation already after the title.
+
+- `app/js/hadith-terms.js` (the display-time fold, docs/governance/hadith-translation-terms-rule.md): every form of the title in any case becomes Rasulullah Sallallahu A'laihi Wa Sallam, a call to him included (was "O Rasulullah"), with the salutation after it dropped in every spelling the sources use; possessives kept. Left as sourced: "a messenger of Allah", the title said to another prophet in the intercession hadith. "lord" in small letters folds like "Lord" where the Arabic has رب; a lord that is a person (Abu Dawud 4806 sayyid, the hadith on calling a master "my lord", Muslim 6960, Bukhari 5285) stays. Over the eight books' English: 34,929 titles and 2,086 Rabb. Data files untouched; As sourced still shows the source's words.
+- `tools/i18n-verify/hadith-terms-browser.mjs`: the two call checks now expect the full formula; 6 new pure checks and 3 new mutations (humanlord, titlecase, othercall). Pure part 29/0, every pure mutation caught; the card part not run here (no browser).
