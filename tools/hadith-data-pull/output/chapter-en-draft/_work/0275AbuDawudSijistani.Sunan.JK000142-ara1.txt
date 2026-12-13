@@ -1332,7 +1332,7 @@
 1333|The judge who errs
 1334|Seeking the judgeship and rushing to it
 1335|Bribery is disliked
-1336|Gifts to officials
+1336|Gifts to officials (in the Book of Judgeships)
 1337|How to judge
 1338|A judge's ruling when he errs
 1339|How the two parties sit before the judge
