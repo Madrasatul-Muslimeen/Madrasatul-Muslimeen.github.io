@@ -1118,3 +1118,173 @@
 1118|The penalty for game killed by the person in ihram
 1119|What the person in ihram may kill
 1120|The game forbidden to the person in ihram
+1121|The concession on that, if the game was not hunted for him
+1122|Garlanding the sacrificial camels
+1123|Garlanding the sheep (for sacrifice)
+1124|Marking the sacrificial camels
+1125|Whoever covered the sacrificial camel with a cloth
+1126|Sacrificial animals, female and male
+1127|Sacrificial animals driven from inside the miqat
+1128|Riding the sacrificial camels
+1129|A sacrificial animal that is about to die
+1130|Rent for the houses of Makkah
+1131|The virtue of Makkah
+1132|The virtue of Madinah
+1133|The wealth of the Kabah
+1134|Fasting the month of Ramadan in Makkah
+1135|Tawaf in the rain
+1136|Making Hajj on foot
+1137|The sacrifices of the Messenger of Allah (peace be upon him)
+1138|Are the sacrifices (udhiyah) obligatory or not?
+1139|The reward of the sacrifice
+1140|The recommended sacrificial animals
+1141|For how many a camel or a cow suffices
+1142|How many sheep equal a camel
+1143|What suffices as a sacrifice
+1144|What is disliked to be sacrificed
+1145|Whoever buys a sound animal for sacrifice and then something befalls it
+1146|Whoever sacrifices one sheep for his household
+1147|Whoever wants to sacrifice should not cut his hair or nails in the ten (days)
+1148|The prohibition of slaughtering the sacrifice before the (Eid) prayer
+1149|Whoever slaughters his sacrifice with his own hand
+1150|The skins of the sacrifices
+1151|Eating the meat of the sacrifices
+1152|Storing the meat of the sacrifices
+1153|Slaughtering at the prayer ground
+1154|The aqiqah (sacrifice for a newborn)
+1155|The farah and the atirah (pre-Islamic sacrifices)
+1156|When you slaughter, slaughter well
+1157|Saying Bismillah when slaughtering
+1158|What one may slaughter with
+1159|Skinning
+1160|The prohibition of slaughtering milking animals
+1161|An animal slaughtered by a woman
+1162|Slaughtering animals that have bolted
+1163|The prohibition of tying up animals as targets, and of mutilation
+1164|The prohibition of the meat of animals that eat dung (jallalah)
+1165|Horse meat
+1166|The meat of wild donkeys
+1167|The meat of mules
+1168|The slaughter of the unborn is the slaughter of its mother
+1169|Killing dogs, except a hunting or farm dog
+1170|The prohibition of keeping a dog, except for hunting, farming or livestock
+1171|Game caught by a dog
+1172|Game caught by a Magian's dog and by a pure black dog
+1173|Game shot with a bow
+1174|Game that is lost for a night
+1175|Game struck by a mirad (a blunt-shafted arrow)
+1176|What is cut from an animal while it is alive
+1177|Catching fish and locusts
+1178|What it is forbidden to kill
+1179|The prohibition of throwing pebbles (khadhf)
+1180|Killing the gecko
+1181|Eating any beast of prey with fangs
+1182|The wolf and the fox
+1183|The hyena
+1184|The dabb (desert lizard)
+1185|The rabbit
+1186|Dead fish floating on the sea
+1187|The crow
+1188|The cat
+1189|Feeding others
+1190|Food for one suffices for two
+1191|The believer eats in one stomach and the disbeliever in seven
+1192|The prohibition of finding fault with food
+1193|Washing (the hands) at mealtime
+1194|Eating while reclining
+1195|Saying Bismillah before eating
+1196|Eating with the right hand
+1197|Licking the fingers
+1198|Cleaning the dish
+1199|Eating from what is in front of you
+1200|The prohibition of eating from the top of the tharid (bread and broth)
+1201|When a morsel falls
+1202|The superiority of tharid over other food
+1203|Wiping the hand after eating
+1204|What is said when one finishes eating
+1205|Eating together
+1206|Blowing on food
+1207|When his servant brings him his food, let him give him some of it
+1208|Eating at a table and on a cloth
+1209|The prohibition of rising from the food before it is cleared, and of stopping before the others finish
+1210|Whoever spends the night with the smell of grease on his hand
+1211|Offering food
+1212|Eating in the mosque
+1213|Eating standing
+1214|The gourd
+1215|Meat
+1216|The best cuts of meat
+1217|Roast meat
+1218|Dried meat
+1219|Liver and spleen
+1220|Salt
+1221|Vinegar as a condiment
+1222|Olive oil
+1223|Milk
+1224|Sweets
+1225|Cucumber and fresh dates eaten together
+1226|Dates
+1227|When the first fruit is brought
+1228|Eating unripe dates with dried dates
+1229|The prohibition of eating two dates at once (in company)
+1230|Inspecting dates (for worms)
+1231|Dates with butter
+1232|Fine white flour
+1233|Thin bread
+1234|Faludhaj (a sweet)
+1235|Bread soaked in ghee
+1236|Wheat bread
+1237|Barley bread
+1238|Moderation in eating and the dislike of eating one's fill
+1239|It is extravagance to eat all that you desire
+1240|The prohibition of throwing food away
+1241|Seeking refuge from hunger
+1242|Skipping the evening meal
+1243|Hospitality
+1244|When the guest sees something wrong, he goes back
+1245|Combining ghee and meat
+1246|Whoever cooks should add plenty of water
+1247|Eating garlic, onions and leeks
+1248|Eating cheese and ghee
+1249|Eating fruits
+1250|The prohibition of eating lying on one's stomach
+1251|Wine is the key to every evil
+1252|Whoever drinks wine in this world will not drink it in the Hereafter
+1253|The habitual drinker of wine
+1254|Whoever drinks wine, his prayer is not accepted
+1255|What wine is made from
+1256|Wine is cursed in ten ways
+1257|Trading in wine
+1258|Wine they call by another name
+1259|Every intoxicant is unlawful
+1260|What intoxicates in large amounts is unlawful in small amounts
+1261|The prohibition of mixing two (fruits in one drink)
+1262|How nabidh (soaked fruit drink) is made and drunk
+1263|The prohibition of nabidh in (certain) vessels
+1264|What was allowed of that
+1265|Nabidh in earthen jars
+1266|Covering the vessel
+1267|Drinking from silver vessels
+1268|Drinking in three breaths
+1269|Turning the mouths of waterskins inside out
+1270|Drinking from the mouth of a waterskin
+1271|Drinking standing
+1272|After drinking, give to the one on the right, then the next on the right
+1273|Breathing into the vessel
+1274|Blowing on a drink
+1275|Drinking with the hands and directly with the mouth
+1276|The one who serves people drinks last
+1277|Drinking from glass
+1278|Allah sent down no disease without sending down its cure
+1279|The sick person who craves something
+1280|Diet (for the sick)
+1281|Do not force the sick to eat
+1282|Talbinah (barley broth)
+1283|The black seed
+1284|Honey
+1285|Truffles and ajwah dates
+1286|Senna and sanut
+1287|Prayer is a cure
+1288|The prohibition of impure medicine
+1289|Laxative medicine
+1290|The remedy for tonsillitis, and the prohibition of pressing (the throat)
