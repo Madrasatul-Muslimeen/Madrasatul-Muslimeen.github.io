@@ -3450,3 +3450,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.32** (2026-12-13): QR A3 Ayah card sections.
 - **v16.33** (2026-12-13): QR B2 Learn next blocks.
 - **v16.34** (2026-12-13): QR B4 Choose a Unit fit.
+- **v16.35** (2026-12-13): QR B5 walk card pickers.
