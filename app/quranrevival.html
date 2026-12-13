@@ -8301,7 +8301,9 @@
       <header>
         <!-- PCF MSA J72: "must have a back button/ arrow to come back to home screen where it was click from" -->
         <button type="button" id="readContentsBackBtn" class="rc-home-btn rc-back-btn" data-home-back>← <span class="rc-home-word">Back</span></button>
-        <h2 id="readContentsTitle">Read</h2>
+        <!-- The Owner, 13 Dec 2026 (a phone photo): the plain "Read" here did nothing and sat among the buttons as if it were
+             one. It stays only for screen readers, as the name of this list (aria-labelledby above). -->
+        <h2 id="readContentsTitle" class="sr-only">Read</h2>
         <!-- Owner, 2 Oct 2026 (a phone photo of this list): "Enable a way to
              move to home (page landing) from here." -->
         <span class="rc-header-actions">

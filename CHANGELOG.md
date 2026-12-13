@@ -24742,3 +24742,10 @@ PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the A
 - `tools/hadith-data-pull/output/chapter-en-draft/0273IbnMaja.Sunan.JK000141-ara1.json` (new): 1536 draft English names, one for every chapter with an Arabic title (ch-1 to ch-1536), translated from the bab titles. Islamic terms carry a short gloss on first use; titles the book repeats are marked "(another chapter)", and where two identical titles mean different things (ch-109/111, ch-611/919) the name says which. ch-653 and ch-840 carry only a narrator line in the source and are named after their book (Divorce, Pledges) and narrator. Status "draft"; a name the Owner types in the app always wins. The work file used while drafting is removed.
 - `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (13 books).
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 13 books, about 4565 names, Ibn Majah added to the every-titled-chapter list. 44/0; --prove 5/5; a hand mutation (ch-777 removed) failed that check by name.
+
+## v16.26 — 13 Dec 2026 (Sydney) — Surah list "Read" label hidden; Writing sheet toolbar no longer overlaps
+
+The Owner (phone photos, 13 Dec 2026): "what's the function of the 'read' there? if not something, remove it" and "Fix this overlapping". Made by the main coordinating session while the QR Lead and builders were out of usage.
+
+- `app/quranrevival.html`: the Read contents header's `<h2 id="readContentsTitle">Read</h2>` was only the dialog's title (no action); it is now `class="sr-only"`, so it still names the dialog (`aria-labelledby`) and its translation still updates, but no longer shows between Back and Last read.
+- `app/js/writing-sheet.js`: row 1 (title, Write, Pen, Eraser, Undo, Clear, Close, Tools) is measured by `fitRow1()` on open, on every toolbar repaint, on resize and when fonts load. If it does not fit, `.ws-fit1` hides the "Writing sheet" title; if it still does not fit, `.ws-fit2` drops row 1's buttons to their icons, as below 600px. Phones below 600px are unchanged. Not checked in a browser in this session (no browser could be installed here); checked on the live site after release.
