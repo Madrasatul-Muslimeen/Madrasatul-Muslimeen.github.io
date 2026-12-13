@@ -1178,3 +1178,173 @@
 1179|Where the imam stands by the dead when praying over them
 1180|The takbirs over the dead
 1181|What to recite in the funeral prayer
+1182|Supplication for the dead
+1183|Praying the funeral prayer at the grave
+1184|Praying for a Muslim who dies in a land of shirk (associating partners with Allah)
+1185|Burying the dead together in one grave, and marking the grave
+1186|A grave-digger who finds bones: should he move to another spot
+1187|The niche grave (lahd)
+1188|How many go down into the grave
+1189|Lowering the dead into the grave from the foot end
+1190|Sitting at the grave
+1191|Supplication for the dead when laid in the grave
+1192|A man whose mushrik relative dies
+1193|Digging the grave deep
+1194|Levelling the grave
+1195|Asking forgiveness for the dead at the grave on leaving
+1196|Slaughtering at the grave is disliked
+1197|Praying at a grave some time after the burial
+1198|Building over graves
+1199|Sitting on graves is disliked
+1200|Walking in sandals between the graves
+1201|Moving the dead from their resting place for some new reason
+1202|Praising the dead
+1203|Visiting the graves (in the Book of Funerals)
+1204|Women visiting graves
+1205|What to say on visiting graves or passing by them
+1206|What is done for a muhrim (one in ihram) who dies
+1207|Oaths: the severity of false oaths
+1208|Swearing an oath to seize someone else's property
+1209|The gravity of an oath at the Prophet's (peace be upon him) minbar
+1210|Swearing by rivals to Allah
+1211|Swearing by one's forefathers is disliked
+1212|Swearing by trust (amanah) is disliked
+1213|Thoughtless oaths
+1214|Ambiguous words in an oath
+1215|Swearing to be free of Islam or by another religion
+1216|A man who swears not to eat anything with his bread
+1217|Saying "if Allah wills" in an oath
+1218|How the Prophet (peace be upon him) swore
+1219|Is "I swear" alone an oath
+1220|Swearing not to eat some food
+1221|Oaths to cut ties of kinship
+1222|Swearing a false oath on purpose
+1223|Expiating before breaking an oath
+1224|How much is the sa in expiation
+1225|Freeing a believing slave
+1226|Saying "if Allah wills" after a pause in an oath
+1227|The prohibition of making vows
+1228|Vows to do wrong
+1229|Those who hold that a vow to do wrong needs expiation
+1230|Vowing to pray in Bayt al-Maqdis (Jerusalem)
+1231|Fulfilling a vow on behalf of the dead
+1232|One who dies owing fasts: his wali fasts for him
+1233|The command to fulfil vows
+1234|Vowing what one does not own
+1235|Vowing to give all one's wealth in charity
+1236|Vowing something beyond one's strength
+1237|An unspecified vow
+1238|A vow made before Islam by one who then became Muslim
+1239|The Book of Sales
+1240|Trade mixed with oaths and idle talk
+1241|Extracting minerals
+1242|Avoiding doubtful things
+1243|The one who consumes riba (usury) and the one who pays it
+1244|Cancelling riba
+1245|Oaths in selling are disliked
+1246|Weighing generously, and paid weighers
+1247|The Prophet's (peace be upon him) saying: the measure is the measure of Madinah
+1248|The severity of debt
+1249|Delaying payment of a debt
+1250|Repaying well
+1251|Exchanging currency (sarf)
+1252|A sword with silver ornament sold for dirhams
+1253|Taking gold in payment for silver
+1254|Animals for animals on credit
+1255|The concession in selling animals for animals on credit
+1256|Animals for animals hand to hand
+1257|Dates for dates
+1258|Muzabanah (fresh fruit for dried by guesswork)
+1259|The sale of araya (dates on the palm for dry dates)
+1260|How much may be sold as ariyah
+1261|The explanation of araya
+1262|Selling fruit before it is clearly ripening
+1263|Selling a crop for years ahead
+1264|Sales of uncertainty (gharar)
+1265|Sales made under duress
+1266|Partnership
+1267|A working partner (mudarib) who goes against the terms
+1268|Trading with another man's wealth without his permission
+1269|Partnership without capital
+1270|Sharecropping (muzaraah)
+1271|The severity on sharecropping
+1272|Farming land without its owner's permission
+1273|Mukhabarah (leasing land for part of its crop)
+1274|Musaqah (tending trees for a share of the fruit)
+1275|Estimating the crop (khars)
+1276|Earnings: the teacher's earnings
+1277|The doctor's earnings
+1278|The cupper's earnings
+1279|Earnings of slave women
+1280|The fortune-teller's fee
+1281|The stud fee for a male animal
+1282|The goldsmith
+1283|A slave sold who owns property
+1284|Meeting the caravans before they reach the market
+1285|The prohibition of najsh (bidding up a price falsely)
+1286|The prohibition of a town-dweller selling for a desert-dweller
+1287|One who buys an animal with milk held in its udder and dislikes it
+1288|The prohibition of hoarding
+1289|Breaking coins
+1290|Fixing prices
+1291|The prohibition of cheating
+1292|The option of buyer and seller to cancel
+1293|The virtue of cancelling a sale on request
+1294|Two sales in one sale
+1295|The prohibition of inah (a sham resale for interest)
+1296|Advance payment (salaf)
+1297|Advance payment on the fruit of a particular tree
+1298|An advance payment is not switched to something else
+1299|Remitting the price for crop disaster
+1300|The explanation of crop disaster
+1301|Withholding water
+1302|Selling surplus water
+1303|The price of a cat
+1304|The price of dogs
+1305|The price of wine and dead animals
+1306|Selling food before taking possession of it
+1307|A man who says in a sale: no cheating
+1308|The down payment (urban)
+1309|A man selling what he does not have
+1310|A condition in a sale
+1311|The seller's warranty on slaves
+1312|One who buys a slave, uses him, then finds a defect
+1313|When buyer and seller disagree and the goods still exist
+1314|Pre-emption (shufah)
+1315|A man goes bankrupt and another finds his own goods with him
+1316|One who revives an exhausted animal left behind
+1317|Pledges (rahn)
+1318|A man eating from his child's wealth
+1319|A man who finds his own property with another man
+1320|A man taking his due from what is in his hands
+1321|Accepting gifts
+1322|Taking back a gift
+1323|A gift for getting something done
+1324|A man favouring one of his children in gifts
+1325|A woman giving gifts without her husband's permission
+1326|Umra (a gift for life)
+1327|Those who say a life gift goes to his heirs too
+1328|Ruqba (a gift to whoever of two lives longer)
+1329|Liability for a borrowed item
+1330|One who spoils something pays its like
+1331|Livestock that ruin people's crops
+1332|Judgeships: seeking the post of judge
+1333|The judge who errs
+1334|Seeking the judgeship and rushing to it
+1335|Bribery is disliked
+1336|Gifts to officials
+1337|How to judge
+1338|A judge's ruling when he errs
+1339|How the two parties sit before the judge
+1340|A judge ruling while angry
+1341|Judging among the dhimmis
+1342|Using one's own reasoning (ijtihad) in judging
+1343|Reconciliation (sulh)
+1344|Testimony
+1345|One who helps in a dispute without knowing what it is about
+1346|False testimony
+1347|Whose testimony is rejected
+1348|A desert Arab's testimony against townspeople
+1349|Testimony about suckling
+1350|The testimony of dhimmis, and on a bequest while travelling
+1351|When the judge knows a single witness is truthful, he may rule on it
