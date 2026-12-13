@@ -22,7 +22,7 @@ const ids = HOWTO.flatMap((g) => g.items.map((i) => i.id));
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 await ctx.addInitScript(() => { try { localStorage.setItem("mm_disable_service_worker", "1"); localStorage.setItem("mm_disable_screensaver", "1"); localStorage.setItem("mm_app_lang", "en"); } catch {} });
-const page = await ctx.newPage();
+let page = await ctx.newPage(); // the pictures swap in a signed-in page (below)
 const errors = [];
 page.on("pageerror", (e) => errors.push(e.message));
 const small = () => page.evaluate(() => [...document.querySelectorAll("a, button")].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height < 40).map((e) => e.textContent.trim().slice(0, 20)));
@@ -86,6 +86,16 @@ try {
   // ---- the pictures
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
+    // Quran Study shows its study screens only to a signed-in reader: sign in as a STUDENT with the suites' Firebase stub
+    // (as student-browser.mjs does), named "Student" with a made-up address so no real account shows in a picture.
+    const { newContext } = await import("../../i18n-verify/harness.mjs");
+    const { stubFor } = await import("../../i18n-verify/firebase-stub.mjs");
+    const seed = 'DATA.tenantMemberUids[0].roles = ["student"];\nDATA.tenantPeople[0].roles = ["student"];\n';
+    const sctx = await newContext(browser, { appLang: "en", viewport: { width: 390, height: 844 }, extraSeedJs: seed });
+    const stub = stubFor({ banner: true, extraSeedJs: seed }).replaceAll('email: "smahk9@gmail.com", displayName: "Owner"', 'email: "student@example.com", displayName: "Student"');
+    await sctx.route("https://www.gstatic.com/firebasejs/*/firebase-auth.js", (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub }));
+    await sctx.route("**/archive.org/**", (r) => r.abort());
+    page = await sctx.newPage();
     const read = async () => { await study(); await tap("#tabStudyBtn"); await tap("#tabReadBtn"); await page.waitForTimeout(3000); };
     const RECIPES = {
       front: async () => { await page.goto(base + "/", { waitUntil: "load" }); },
