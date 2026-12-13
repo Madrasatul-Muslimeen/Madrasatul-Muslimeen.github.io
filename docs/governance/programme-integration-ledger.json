@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.32",
+    "version": "16.33",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8417,8 +8417,20 @@
     {
       "version": "16.32",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR A3 (#1960): the Ayah card's Approach panel as four titled sections, closed at first, one open at a time.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.33",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR B2 (#1961): Learn next's WbW tab as three blocks with their own switch.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8427,8 +8439,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.33",
+  "nextUnallocated": "16.34",
   "nextUnallocatedNote": [
+    "v16.33 was allocated to QR B2 Learn next blocks, 2026-12-13.",
     "v16.32 was allocated to QR A3 Ayah card sections, 2026-12-13.",
     "v16.31 was allocated to Room for the harakāt in the Aʿūdhu/Basmalah band, 2026-12-13.",
     "v16.30 was allocated to The view button is a tile: icon above its name, 2026-12-13.",
