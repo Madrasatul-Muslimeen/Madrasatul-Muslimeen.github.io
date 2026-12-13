@@ -1243,3 +1243,4 @@ total). Allocated by the MMSA Architect.
 16.26: QR: Surah list's idle Read label hidden, Writing sheet row 1 no longer overlaps. Allocated by the MMSA Architect.
 16.27: QR: the Mushaf's Aʿūdhu and Basmalah lines in the Qur'an font. Allocated by the MMSA Architect.
 16.28: Aʿūdhu and Basmalah in one gold-framed band. Allocated by the MMSA Architect.
+16.29: Abu Dawud chapter names. Allocated by the MMSA Architect.

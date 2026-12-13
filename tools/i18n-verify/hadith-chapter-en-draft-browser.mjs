@@ -5,6 +5,7 @@
 // 'Amal al-Yawm wa'l-Layla (271 + 439 names).
 // J106 n106l stage 3 (13 Dec 2026): every titled chapter of al-Darimi's Sunan (1373 names; 12 books, about 3029 names).
 // J106 n106l stage 3 (13 Dec 2026): every titled chapter of Ibn Majah's Sunan (1536 names; 13 books, about 4565 names).
+// J106 n106l stage 3 (13 Dec 2026): every titled chapter of Abu Dawud's Sunan (1880 names; 14 books, about 6445 names).
 // Run from the repository root; serve.js on :8080. --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -43,7 +44,7 @@ const SPLIT = "tools/hadith-data-pull/output/openiti-release/split/";
 const src = fs.readFileSync("app/js/hadith-chapter-en-draft.js", "utf8");
 const listed = [...src.matchAll(/^\s+"([^"]+-ara1)",$/gm)].map((m) => m[1]).sort();
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
-check(`the 13 books listed in the module are exactly the 13 draft files (positive control: ${listed.length} parsed)`, listed.length === 13 && listed.join() === files.join(), `${listed} | ${files}`);
+check(`the 14 books listed in the module are exactly the 14 draft files (positive control: ${listed.length} parsed)`, listed.length === 14 && listed.join() === files.join(), `${listed} | ${files}`);
 check("Sahih al-Bukhari has no draft file (it has the Owner's MyIndex English)", !files.some((f) => f.startsWith("0256Bukhari.Sahih")));
 let total = 0;
 for (const uri of files) {
@@ -53,9 +54,9 @@ for (const uri of files) {
   total += names.length;
   check(`${uri}: status "draft", every name is a real chapter id with non-empty English, no Arabic letters`, d.status === "draft" && d.versionUri === uri && names.length > 0 && names.every(([id, en]) => ids.has(id) && typeof en === "string" && en.trim() && !/[؀-ۿ]/.test(en)), String(names.length));
 }
-check(`the draft files hold about 4565 names: 320 top-level + 4245 bab-level (${total})`, total >= 4545 && total <= 4585, String(total));
+check(`the draft files hold about 6445 names: 320 top-level + 6125 bab-level (${total})`, total >= 6425 && total <= 6465, String(total));
 // Bab-level books: EVERY chapter with an Arabic title has its draft name (a half-done book would look finished).
-const BAB = ["0303Nasai.CamalYawmWaLayla.JK000735-ara1", "0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1", "0256Bukhari.AdabMufrad.JK000011-ara1", "0255CabdAllahDarimi.Sunan.JK000842-ara1", "0273IbnMaja.Sunan.JK000141-ara1"];
+const BAB = ["0303Nasai.CamalYawmWaLayla.JK000735-ara1", "0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1", "0256Bukhari.AdabMufrad.JK000011-ara1", "0255CabdAllahDarimi.Sunan.JK000842-ara1", "0273IbnMaja.Sunan.JK000141-ara1", "0275AbuDawudSijistani.Sunan.JK000142-ara1"];
 for (const uri of BAB) {
   const titled = JSON.parse(fs.readFileSync(`${SPLIT}${uri}/index.json`, "utf8")).chapters.filter((c) => c.title.trim()).map((c) => c.id);
   const have = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8")).chapters ?? {};
