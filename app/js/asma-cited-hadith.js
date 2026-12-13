@@ -5,6 +5,7 @@
 import { posterHadithHref } from "./asma-poster.js";
 import { loadOpenitiBookIndex, loadOpenitiChapter, loadOpenitiConcordance } from "./openiti-corpus.js";
 import { loadHadithTranslation } from "./hadith-translations.js";
+import { foldedText } from "./hadith-terms.js"; // the Hadith terms rule (8 Nov and 13 Dec 2026): Rasulullah Sallallahu A'laihi Wa Sallam, Rabb
 
 /** Arabic with its marks, punctuation and extra spaces removed, for finding the narration's own words in a passage. */
 export const plainArabic = (s) => String(s ?? "").normalize("NFD").replace(/[ً-ٰٟۖ-ۭـ]/g, "").normalize("NFC")
@@ -71,7 +72,7 @@ export function renderCitedHadithHtml({ items, heading, t, escapeHtml, num, lang
       : t("Translation from hadith-api (fawazahmed0), matched by the standard number"));
     const trHtml = tr
       ? `${want !== lang ? `<p class="hint asmax-cited-trlang">${escapeHtml(t("{lang} translation", { lang: langName(want) }))}</p>` : ""}
-        <div class="asmax-cited-tr${want === "bn" ? " bn" : ""}" lang="${want}" data-asmax-hadith-tr="${want}">${escapeHtml(tr.text)}</div>
+        <div class="asmax-cited-tr${want === "bn" ? " bn" : ""}" lang="${want}" data-asmax-hadith-tr="${want}">${escapeHtml(want === "en" ? foldedText(tr.text, loaded.arabic) : tr.text)}</div>
         <a class="asmax-cited-credit" href="${escapeHtml(tr.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit)}</a>`
       : `<p class="hint">${escapeHtml(t("No translation of this hadith is in the app yet."))}</p>`;
     return `<article class="asmax-cited-hadith" data-asmax-hadith="${key}">${head}

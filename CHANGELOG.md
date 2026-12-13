@@ -24885,3 +24885,11 @@ The Owner, 13 Dec 2026: "Look at the Hadith above. I want this globally across a
 
 - `app/js/hadith-terms.js` (the display-time fold, docs/governance/hadith-translation-terms-rule.md): every form of the title in any case becomes Rasulullah Sallallahu A'laihi Wa Sallam, a call to him included (was "O Rasulullah"), with the salutation after it dropped in every spelling the sources use; possessives kept. Left as sourced: "a messenger of Allah", the title said to another prophet in the intercession hadith. "lord" in small letters folds like "Lord" where the Arabic has رب; a lord that is a person (Abu Dawud 4806 sayyid, the hadith on calling a master "my lord", Muslim 6960, Bukhari 5285) stays. Over the eight books' English: 34,929 titles and 2,086 Rabb. Data files untouched; As sourced still shows the source's words.
 - `tools/i18n-verify/hadith-terms-browser.mjs`: the two call checks now expect the full formula; 6 new pure checks and 3 new mutations (humanlord, titlecase, othercall). Pure part 29/0, every pure mutation caught; the card part not run here (no browser).
+
+## v16.43 — 14 Dec 2026 (Sydney) — Rasulullah and Rabb in the Asma cited hadith
+
+The Owner, 13 Dec 2026: "I want this globally across all the Hadith" (Rasulullah Sallallahu A'laihi Wa Sallam and Rabb, v16.42). The hadith written out under an Asma Name were the one place left.
+
+- `app/js/asma-cited-hadith.js` (MSA and QR): the English translation goes through `foldedText` (`app/js/hadith-terms.js`) with the passage's Arabic, as in the Hadith books. All 14 English cited hadith render with no old title or Lord left.
+- `apps/qr/site/app/sw.js`: QR's worker precaches `js/hadith-terms.js` and `js/hadith-words.js`, which the Asma page now imports, so it stays whole offline.
+- `apps-build-check` 62/0. Browser suites not run here (no browser in this session).
