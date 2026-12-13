@@ -24768,3 +24768,11 @@ The Owner, 13 Dec 2026, picking style C: "C, but Auju on the right side".
 - The Writing sheet draws only the Basmalah (no Aʿūdhu), so it is unchanged.
 
 Browser suites were not run here (no browser in this session); syntax checks and apps-build-check passed.
+
+## v16.29 — 13 Dec 2026 (Sydney) — Draft English chapter names for Abu Dawud's Sunan (#1966)
+
+PCF MSA J106 n106l stage 3 (the Owner: "In stages", 11 Dec 2026). Built by the Architect.
+
+- `tools/hadith-data-pull/output/chapter-en-draft/0275AbuDawudSijistani.Sunan.JK000142-ara1.json` (new): 1880 draft English names, one for every chapter with an Arabic title (ch-2 to ch-1881), translated from the bab titles. Islamic terms carry a short gloss on first use; no two names are identical (repeated titles are marked "(another chapter)" or name their book), and untitled chapters read "<Book> (an untitled chapter)".
+- `app/js/hadith-chapter-en-draft.js`: the book added to `DRAFT_EN_BOOKS` (14 books).
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: 14 books, about 6445 names, Abu Dawud added to the every-titled-chapter list. 46/0; --prove 5/5; a hand mutation (ch-1500 removed) failed that check by name.
