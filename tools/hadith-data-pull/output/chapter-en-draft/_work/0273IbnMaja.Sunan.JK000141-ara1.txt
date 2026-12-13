@@ -1288,3 +1288,249 @@
 1288|The prohibition of impure medicine
 1289|Laxative medicine
 1290|The remedy for tonsillitis, and the prohibition of pressing (the throat)
+1291|The remedy for sciatica
+1292|The remedy for wounds
+1293|Whoever practises medicine without known skill
+1294|The remedy for pleurisy
+1295|Fever
+1296|Fever is from the heat of Hell, so cool it with water
+1297|Cupping (hijamah)
+1298|Where to apply cupping
+1299|On which days to be cupped
+1300|Cauterising
+1301|Whoever was cauterised
+1302|Kohl made of ithmid (antimony)
+1303|Whoever applies kohl an odd number of times
+1304|The prohibition of treating illness with wine
+1305|Seeking healing through the Qur'an
+1306|Henna
+1307|Camels' urine (as a remedy)
+1308|A fly falling into the vessel
+1309|The evil eye
+1310|Whoever sought ruqyah against the evil eye
+1311|The ruqyahs that were allowed
+1312|Ruqyah for snake and scorpion stings
+1313|The words of refuge the Prophet (peace be upon him) recited for others and that were recited for him
+1314|The words of refuge recited against fever
+1315|Blowing lightly in ruqyah
+1316|Hanging amulets
+1317|Nushrah (undoing a spell)
+1318|Seeking healing through the Qur'an (another chapter)
+1319|Killing the snake with two stripes
+1320|Whoever liked good omens and disliked bad omens (tiyarah)
+1321|Leprosy
+1322|Magic
+1323|Fright and sleeplessness, and what refuge is sought from
+1324|The clothing of the Messenger of Allah (peace be upon him)
+1325|What a man says when he puts on a new garment
+1326|The clothing that is forbidden
+1327|Wearing wool
+1328|White clothes
+1329|Whoever drags his garment out of pride
+1330|Where the waist-wrap should reach
+1331|Wearing the shirt (qamis)
+1332|How long the shirt should be
+1333|How long the shirt's sleeve should be
+1334|Leaving the buttons undone
+1335|Wearing trousers
+1336|How long a woman's hem should be
+1337|The black turban
+1338|Letting the end of the turban hang between the shoulders
+1339|The dislike of wearing silk
+1340|Who was allowed to wear silk
+1341|The concession for a silk border on a garment
+1342|Silk and gold for women
+1343|Red clothing for men
+1344|The dislike of safflower-dyed clothes for men
+1345|Yellow for men
+1346|Wear what you like as long as it is free of extravagance and pride
+1347|Whoever wears clothes for fame
+1348|Wearing the skins of dead animals once tanned
+1349|Whoever said no use may be made of the skin or sinew of a dead animal
+1350|The description of the sandals
+1351|Putting on sandals and taking them off
+1352|Walking in one sandal
+1353|Putting on sandals standing
+1354|Black khuffs
+1355|Dyeing (the hair) with henna
+1356|Dyeing with black
+1357|Dyeing with yellow
+1358|Whoever did not dye his hair
+1359|Wearing the hair to the shoulders and in locks
+1360|The dislike of too much hair
+1361|The prohibition of qaza (shaving part of the head and leaving part)
+1362|The engraving of the ring
+1363|The prohibition of the gold ring
+1364|Whoever turned the ring's stone towards his palm
+1365|Wearing a ring on the right hand
+1366|Wearing a ring on the thumb
+1367|Pictures in the house
+1368|Pictures on what is trodden on
+1369|Red saddle cushions
+1370|Riding on leopard skins
+1371|Kindness to parents
+1372|Keep ties with those your father kept ties with
+1373|A parent's kindness, and being good to daughters
+1374|The right of the neighbour
+1375|The right of the guest
+1376|The right of the orphan
+1377|Removing harm from the road
+1378|The virtue of giving water in charity
+1379|Gentleness
+1380|Being good to slaves
+1381|Spreading the salam (greeting)
+1382|Returning the salam
+1383|Returning the salam to the dhimmis (non-Muslim citizens)
+1384|Greeting children and women
+1385|Shaking hands
+1386|A man kissing another man's hand
+1387|Asking permission to enter
+1388|A man asked: How are you this morning?
+1389|When the honoured man of a people comes to you, honour him
+1390|Answering the one who sneezes
+1391|A man honouring the one sitting with him
+1392|Whoever leaves his seat and comes back has the best right to it
+1393|Excuses
+1394|Joking
+1395|Plucking out grey hairs
+1396|Sitting between the shade and the sun
+1397|The prohibition of lying on one's face
+1398|Learning astrology
+1399|The prohibition of cursing the wind
+1400|The names that are liked
+1401|The names that are disliked
+1402|Changing names
+1403|Combining the Prophet's name and his kunyah (peace be upon him)
+1404|A man taking a kunyah (Abu so-and-so) before he has a child
+1405|Nicknames
+1406|Praise
+1407|The one consulted is trusted
+1408|Entering the bathhouse
+1409|Using depilatory paste
+1410|Storytelling
+1411|Poetry
+1412|The poetry that is disliked
+1413|Playing backgammon (nard)
+1414|Playing with pigeons
+1415|The dislike of being alone (when travelling)
+1416|Putting out the fire before sleeping
+1417|The prohibition of camping on the road
+1418|Three riding on one animal
+1419|Dusting a letter (to dry the ink)
+1420|Two should not converse privately leaving out the third
+1421|Whoever carries arrows should hold them by their heads
+1422|The reward of the Qur'an
+1423|The virtue of dhikr (remembering Allah)
+1424|The virtue of La ilaha illa Allah
+1425|The virtue of those who praise Allah
+1426|The virtue of tasbih (Subhan Allah)
+1427|Seeking forgiveness (istighfar)
+1428|The virtue of (good) deeds
+1429|La hawla wa la quwwata illa billah
+1430|The virtue of supplication (dua)
+1431|The supplication of the Messenger of Allah (peace be upon him)
+1432|What the Messenger of Allah (peace be upon him) sought refuge from
+1433|Comprehensive supplications
+1434|Asking for pardon and wellbeing
+1435|When one of you supplicates, let him begin with himself
+1436|One is answered as long as he is not hasty
+1437|A man should not say: O Allah, forgive me if You will
+1438|The greatest name of Allah
+1439|The names of Allah
+1440|The supplication of a parent and the supplication of the wronged
+1441|The dislike of overstepping in supplication
+1442|Raising the hands in supplication
+1443|What a man supplicates in the morning and the evening
+1444|What one supplicates on going to bed
+1445|What one supplicates on waking at night
+1446|Supplication in distress
+1447|What a man supplicates on leaving his house
+1448|What one supplicates on entering his house
+1449|What a man supplicates when travelling
+1450|What a man supplicates on seeing clouds and rain
+1451|What a man supplicates on seeing people in affliction
+1452|The good dream a Muslim sees or is seen for him
+1453|Seeing the Prophet (peace be upon him) in a dream
+1454|Dreams are of three kinds
+1455|Whoever sees a dream he dislikes
+1456|Whoever is toyed with by Satan in his sleep should not tell people of it
+1457|A dream happens as it is interpreted, so tell it only to one who loves you
+1458|What a dream is interpreted by
+1459|Whoever lies about a dream
+1460|The truest in dreams are the truest in speech
+1461|Interpreting dreams
+1462|Holding back from whoever says La ilaha illa Allah
+1463|The sanctity of the believer's blood and wealth
+1464|The prohibition of plunder
+1465|Insulting a Muslim is wickedness and fighting him is disbelief
+1466|Do not become disbelievers after me, striking one another's necks
+1467|Muslims are under the protection of Allah
+1468|Tribal partisanship (asabiyyah)
+1469|The great majority
+1470|The tribulations (fitan) that will come
+1471|Standing firm in tribulation
+1472|When two Muslims meet with their swords
+1473|Holding the tongue in tribulation
+1474|Seclusion
+1475|Stopping at doubtful matters
+1476|Islam began as something strange
+1477|Who is hoped to be safe from tribulations
+1478|The splitting of the nations
+1479|The trial of wealth
+1480|The trial of women
+1481|Enjoining good and forbidding evil
+1482|The verse: O you who believe, you are responsible for yourselves
+1483|Punishments
+1484|Patience in affliction
+1485|The hardship of the times
+1486|The signs of the Hour
+1487|The departure of the Qur'an and knowledge
+1488|The departure of trustworthiness
+1489|The signs
+1490|The sinking of the earth
+1491|The army (swallowed up) in al-Bayda
+1492|The Beast of the Earth
+1493|The rising of the sun from the west
+1494|The trial of the Dajjal, the coming of Isa son of Maryam, and the coming of Yajuj and Majuj
+1495|The coming of the Mahdi
+1496|The great battles
+1497|The Turks
+1498|Detachment from this world (zuhd)
+1499|Being preoccupied with this world
+1500|The likeness of this world
+1501|The one who is paid no attention
+1502|The virtue of the poor
+1503|The standing of the poor
+1504|Sitting with the poor
+1505|Those who have much
+1506|Contentment
+1507|The way of life of the family of Muhammad (peace be upon him)
+1508|The bedding of the family of Muhammad (peace be upon him)
+1509|The way of life of the Companions of the Prophet (peace be upon him)
+1510|Building and ruin
+1511|Trust in Allah and certainty
+1512|Wisdom
+1513|Freedom from arrogance, and humility
+1514|Modesty (haya)
+1515|Forbearance
+1516|Sorrow and weeping
+1517|Fearing (for) one's deeds
+1518|Showing off and seeking a reputation
+1519|Envy
+1520|Transgression
+1521|Scrupulousness and taqwa (being mindful of Allah)
+1522|Good praise (from people)
+1523|Intention
+1524|Hope and the appointed end
+1525|Persisting in good deeds
+1526|Sins
+1527|Repentance
+1528|Remembering death and preparing for it
+1529|The grave and decay
+1530|The resurrection
+1531|The description of the community of Muhammad (peace be upon him)
+1532|The mercy of Allah hoped for on the Day of Resurrection
+1533|The Pool (al-Hawd)
+1534|The intercession
+1535|The description of the Fire
+1536|The description of Paradise
