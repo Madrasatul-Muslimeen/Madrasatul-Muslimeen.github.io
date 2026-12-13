@@ -107,7 +107,8 @@ try {
             if (el.offsetParent === null || !bad.test(el.textContent)) continue;
             if ([...el.children].some((c) => bad.test(c.textContent))) continue;
             let box = el;  // the whole message box (its Ref line and ✕ too), never a larger panel
-            while (box.parentElement && box.parentElement !== document.body && box.parentElement.textContent.trim().length < 300) box = box.parentElement;
+            const extra = (n) => n.textContent.replace(el.textContent, "").trim().length;  // text that is not the message itself
+            while (box.parentElement && box.parentElement !== document.body && extra(box.parentElement) < 80) box = box.parentElement;
             box.style.display = "none";
           }
         }).catch(() => {});
