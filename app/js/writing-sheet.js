@@ -254,6 +254,13 @@ const CSS = `
   #writingSheet .ws-toolbar .ws-unit{font-size:0.8rem;padding:0.2rem 0.4rem}
   #writingSheet .ws-toolbar .ws-shade{font-size:0.8rem;padding:0.3rem 1.2rem 0.3rem 0.4rem;background-position:right 0.4rem center}
 }
+/* The Owner's phone photo, 13 Dec 2026: on a screen 600-700px wide, row 1's buttons with words did not fit and Close
+   sat on top of Clear. Row 1 is measured now (fitRow1): when it does not fit, the title goes first (.ws-fit1), then
+   row 1's buttons drop to their icons, as on a phone (.ws-fit2). A longer translation is caught the same way. */
+#writingSheet.ws-fit1 .ws-title,#writingSheet.ws-fit2 .ws-title,#writingSheet.ws-fit2 .ws-row1 .ws-tx{display:none}
+#writingSheet.ws-fit2 .ws-row1 .ws-ic-narrow{display:inline}
+#writingSheet.ws-fit2 .ws-row1,#writingSheet.ws-fit2 .ws-row1 .ws-group,#writingSheet.ws-fit2 .ws-row1 .ws-end{gap:3px}
+#writingSheet.ws-fit2 .ws-row1 button{padding:0.3rem 0.2rem;font-size:1rem}
 #writingSheet .ws-toolbar button:disabled{opacity:0.4;cursor:default}
 #writingSheet .ws-toolbar button[aria-pressed="true"],#writingSheet .ws-toolbar button[aria-checked="true"]{background:#B8862F;border-color:#B8862F}
 #writingSheet .ws-title{font-weight:600;font-size:0.95rem;margin-right:4px}
@@ -394,7 +401,20 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     tg.setAttribute("aria-label", toolsHidden ? t("Show the tools") : t("Hide the tools"));
     tg.title = tg.getAttribute("aria-label");
     placeChrome();
+    fitRow1();
   };
+
+  // Close sat on top of Clear when row 1's words did not fit (the Owner, 13 Dec 2026): measure, then step down.
+  function fitRow1() {
+    const row = $(".ws-row1"), grp = row?.querySelector(".ws-group");
+    root.classList.remove("ws-fit1", "ws-fit2");
+    if (!grp || toolsHidden || !row.clientWidth) return;
+    const over = () => grp.scrollWidth > grp.clientWidth + 1 || row.scrollWidth > row.clientWidth + 1;
+    if (!over()) return;
+    root.classList.add("ws-fit1");
+    if (over()) root.classList.add("ws-fit2");
+  }
+  document.fonts?.ready.then(() => { if (!st.destroyed) fitRow1(); });
 
   // The Owner, 30 Sep 2026: "enable them to be accessible when zoom in". A
   // pinch-zoom enlarges the whole page, so a toolbar pinned to the page slides
@@ -569,6 +589,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   function onResize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      fitRow1();
       sizeAll();
       st.pages.forEach((p) => { paintInk(p); if (p.drawn) paintPage(p); });
     }, 120);
