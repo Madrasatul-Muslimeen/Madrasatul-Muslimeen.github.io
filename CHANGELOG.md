@@ -24893,3 +24893,12 @@ The Owner, 13 Dec 2026: "I want this globally across all the Hadith" (Rasulullah
 - `app/js/asma-cited-hadith.js` (MSA and QR): the English translation goes through `foldedText` (`app/js/hadith-terms.js`) with the passage's Arabic, as in the Hadith books. All 14 English cited hadith render with no old title or Lord left.
 - `apps/qr/site/app/sw.js`: QR's worker precaches `js/hadith-terms.js` and `js/hadith-words.js`, which the Asma page now imports, so it stays whole offline.
 - `apps-build-check` 62/0. Browser suites not run here (no browser in this session).
+
+## v16.44 — 14 Dec 2026 (Sydney) — New words on QR's Explore card
+
+The Owner, 14 Dec 2026: "This feature is for a next level of study, releases upon completing of understanding of at least 50% of the Vocabulary and study of 'Word by Word' of the Ayat. Please study them here: Direct to Vocab List and Word Card through their links".
+
+- `app/quranrevival.html` (QR only; MSA never shows the card): the Explore card keeps its title "Coming soon, En Shaa Allah" and now says "Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:". Two buttons open **Vocabulary List** (the Vocabulary window, as the Study menu's Vocabulary does) and **Word Cards** (the Word Card on the first word of the āyah on screen; Read opens if no āyah is loaded yet), beside ✕.
+- Explore stays locked for everyone; nothing unlocks it at 50% yet.
+- `app/js/i18n/bn.js`: the new line and the two button names in Bangla; the old Explore line is gone.
+- `apps-build-check` 62/0. `bn-duplicate-keys` already fails on main (two older keys), not changed here. Browser suites not run here (no browser in this session).

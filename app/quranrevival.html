@@ -1429,6 +1429,8 @@
   #approachLockHost h4 { margin: 8px 0 6px; font-size: 1.1rem; color: #1F3A6E; }
   #approachLockHost p { margin: 0 0 16px; font-size: 0.95rem; line-height: 1.5; color: #3a4558; }
   #approachLockHost button { font-family: 'Inter', sans-serif; min-height: 44px; border-radius: 12px; cursor: pointer; }
+  #approachLockHost .al-two { display: flex; gap: 8px; }
+  #approachLockHost .al-two .al-go { flex: 1 1 0; min-width: 0; }
   #approachLockHost .al-go { width: 100%; border: 0; background: #1F3A6E; color: #fff; font-size: 0.95rem; font-weight: 600; }
   #approachLockHost .al-x { position: absolute; top: 6px; right: 6px; min-width: 44px; border: 0; background: transparent; color: #4a5568; font-size: 1.1rem; }
   #approachLockHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
@@ -13740,9 +13742,12 @@
         <div class="al-ico" aria-hidden="true">🔒</div>
         <h4 id="alTitle">${escapeHtml(t("Coming soon, En Shaa Allah"))}</h4>
         <p>${escapeHtml(kind === "explore"
-          ? t("Explore is still being prepared. It will open in a coming release.")
+          ? t("Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:")
           : t("This approach is still being prepared. For now, you can study with the Writing approach. The others will open one by one in coming releases."))}</p>
-        ${kind === "explore" ? "" : `<button type="button" class="al-go" data-al="writing">✍ ${escapeHtml(t("Go to Writing"))}</button>`}
+        ${kind === "explore"
+          // The Owner, 14 Dec 2026: "Direct to Vocab List and Word Card through their links". Explore itself stays locked.
+          ? `<div class="al-two"><button type="button" class="al-go" data-al="vocab">${escapeHtml(t("Vocabulary List"))}</button><button type="button" class="al-go" data-al="wordcard">${escapeHtml(t("Word Cards"))}</button></div>`
+          : `<button type="button" class="al-go" data-al="writing">✍ ${escapeHtml(t("Go to Writing"))}</button>`}
       </div></div>`;
       (host.querySelector(".al-go") ?? host.querySelector(".al-x"))?.focus(); // the Explore card has only ✕ (the Owner, 13 Dec 2026)
     }
@@ -13776,6 +13781,15 @@
           if (approachWalk) closeApproachWalk();
           if (w) { currentTrackableId = w; trackableSelect.value = w; renderWheel(); }
           openWritingSheetForCurrentUnit();
+          return;
+        }
+        if (al === "vocab") { closeApproachLockedCard(); document.getElementById("tabVocabularyBtn")?.click(); return; }
+        if (al === "wordcard") {
+          // The Word Card on the first word of the āyah on screen (as the walk's Word by Word step does); with no āyah loaded yet, Read opens instead.
+          closeApproachLockedCard();
+          const first = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words?.[0];
+          if (first) openWordCardForOccurrenceId(`quran-word-occurrence:v1:${currentSurahNum}:${currentAyahNum}:${first.position}`, null);
+          else tabReadBtn.click();
           return;
         }
         if (tg.matches("#approachLockHost [data-al-veil]")) { closeApproachLockedCard(); return; }

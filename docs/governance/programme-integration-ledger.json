@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.43",
+    "version": "16.44",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8549,8 +8549,20 @@
     {
       "version": "16.43",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Asma (MSA and QR): the hadith cited under a Name show Rasulullah Sallallahu A'laihi Wa Sallam and Rabb, the same fold as the Hadith books.",
+      "integration": {
+        "authorizedOn": "2026-12-13",
+        "integratedOn": "2026-12-13",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.44",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR only: the Explore lock card has the Owner's new words and Vocabulary List and Word Cards buttons; Explore stays locked.",
       "integration": {
         "authorizedOn": "2026-12-13",
         "integratedOn": "2026-12-13",
@@ -8559,8 +8571,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.44",
+  "nextUnallocated": "16.45",
   "nextUnallocatedNote": [
+    "v16.44 was allocated to New words on QR's Explore card, 2026-12-13.",
     "v16.43 was allocated to Rasulullah and Rabb in the Asma cited hadith, 2026-12-13.",
     "v16.42 was allocated to Rasulullah and Rabb in every Hadith book, 2026-12-13.",
     "v16.41 was allocated to Explore locked in QR, 2026-12-13.",
