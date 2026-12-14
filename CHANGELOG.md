@@ -25023,11 +25023,12 @@ The Owner, 14 Dec 2026 (screenshots of the 2:256 card and of Search the Qur'an i
 - Knowledge RELEASES line for 16.59.
 - Not run here (no browser). Phone suites that press 📖 and expect `#ayahNoteViewPopup` now meet the ONE Ayah view instead and need rewriting: `audit-part12-words-browser.mjs`, `ayah-full-text-fatiha-count-browser.mjs`, `word-card-ayah-card-ways-back-browser.mjs`, `popup-windows-all-browser.mjs` (row "nv"), `ayah-card-panes-browser.mjs`.
 
-## v16.60 — 14 Dec 2026 (Sydney) — Scholars Database v1.8
+## v16.60 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 and v1.9
 
 The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column E after column B", a Generation column after Approaches, four chips under each century, and more prominent scholars of all eras, distinguished by generation.
 
 - `docs/reference/scholars-database/`: `Scholars Database - v1.8.html`, `scholars-database-v1.8.json` and the new template. The grid edits like a spreadsheet (cells, arrows, Enter, Tab, undo and redo, copy and paste, sort, a filter per column, add and delete rows, Download .csv); Lifespan is column C; Generation is column H, with the scheme on the page; each century heading has four chips (Islamic authority one region a line, Christian era, Christian and other powers, major events). 106 new rows (s069–s174), Claude's drafts to check. `check-page-data.py v1.8` passes.
 - `app/js/read-next.js`: `SCHOLARS_DB_PAGE` opens v1.8; ids s001–s068 are unchanged, so every scholar link still lands on its row.
 - `tools/i18n-verify/read-next.mjs`, `era-view.mjs` read v1.8; `study-next-k3b-browser.mjs` points at v1.8 (not run here, no browser).
+- v1.9 on top (the Owner's next ask the same day): `Scholars Database - v1.9.html` and `scholars-database-v1.9.json` (same 174 rows). A menu bar (File, Edit, View, Colour key, Help) replaces the three banners; Generation is now column C, right after Scholar Name; columns can be dragged; each century and each scholar pops out as a panel you move and resize from any side or corner; the century chips list their items as bullets, each chip in its own colour. `SCHOLARS_DB_PAGE`, `read-next.mjs`, `era-view.mjs` and `study-next-k3b-browser.mjs` now use v1.9.
 - `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
