@@ -23,6 +23,8 @@ The Owner's chronological grid of scholars, hadith compilers and mufassirūn. Th
 | `scholars-database-v1.9.json` | v1.9's data: the same as v1.8 with `version` v1.9. |
 | `Scholars Database - v1.10.html` | Same day, the Owner's next ask: "Enable the upper section to collapse" and "all Century Block to collapse individually and also as a whole block". ⤒ Hide top folds the title, count and status lines (remembered in this browser) for a bigger grid; each century heading has ▾ Notes (fold its four chips), ▾ Fold century (its chips and scholars) and ◎ Focus (fold every other century); View › Collapse / Expand all centuries, Hide / Show all century notes. Same 174 rows and ids. `SCHOLARS_DB_PAGE` now points here. |
 | `scholars-database-v1.10.json` | v1.10's data: the same rows with `version` v1.10. |
+| `Scholars Database - v1.11.html` | Same day, the Owner's ask "Enable filter for going to/ opening a particular century": the filter under column A is now a list of centuries (with how many scholars each has). Picking one scrolls to it, opens it and folds the others, as ◎ Focus does; All centuries brings everything back. The other filter boxes keep typing, with a tooltip and a Help line that say what they do. Same 174 rows and ids. `SCHOLARS_DB_PAGE` now points here. |
+| `scholars-database-v1.11.json` | v1.11's data: the same rows with `version` v1.11. |
 | `check-page-data.py` | `python3 docs/reference/scholars-database/check-page-data.py v1.5`: the page's embedded data equals the JSON file, and the page is the template apart from the data. |
 | `scholars-database.template.html` | The page with `__DATA__` where the JSON goes. |
 

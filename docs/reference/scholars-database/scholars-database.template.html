@@ -230,6 +230,8 @@ tr.century.cfold .ctitle button[data-act="fold-c"] { color: var(--accent); borde
 .focusbar[hidden] { display: none; }
 .focusbar button { min-height: 30px; font-size: 0.8rem; }
 body.topfold .focusbar { margin-bottom: 4px; }
+/* v1.11: the Century filter is a list */
+tr.filters select[data-fc] { width: 100%; box-sizing: border-box; font: 0.8rem var(--sans); min-height: 32px; padding: 0 6px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
 </style>
 <div id="app"></div>
 <script type="application/json" id="data">__DATA__</script>
@@ -292,7 +294,7 @@ app.innerHTML = `<div class="wrap">
         <li>Click a cell; move with <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> or <kbd>Tab</kbd>.</li>
         <li>Edit with <kbd>Enter</kbd>, <kbd>F2</kbd>, a double-click or just type; <kbd>Esc</kbd> cancels.</li>
         <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Ctrl</kbd>+<kbd>Y</kbd> redoes, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy and paste.</li></ul>
-        <b class="mhead">Columns</b><ul><li>Click a column title to sort; type in the box under it to filter.</li><li>Drag a column title to move the column. Save keeps the new order.</li></ul>
+        <b class="mhead">Columns</b><ul><li>Click a column title to sort.</li><li>The box under a column filters it: type a word and only the rows that have it in that column stay (e.g. Kūfa under Geographic Matrix). Boxes add up; clear one to undo it.</li><li>Under Century, pick a century to go to it and open it; All centuries brings the rest back.</li><li>Drag a column title to move the column. Save keeps the new order.</li></ul>
         <b class="mhead">Pop-outs</b><ul><li>⤢ on a century or a row opens it as a panel.</li><li>Drag its title bar to move it; drag any side or corner to resize; <kbd>Esc</kbd> closes the top one.</li></ul>
         <button type="button" id="schemeBtn" role="menuitem">How the Generation column counts…</button></div></div>
     <input id="find" type="search" placeholder="Find a name, place, book or Approach" aria-label="Find">
@@ -312,7 +314,12 @@ const status = (t, cls = "") => { const s = $("status"); s.textContent = t; s.cl
 const rowOf = id => DATA.rows.find(x => x.id === id);
 function headHTML() {
   return `<tr id="hrow">${COLS.map((c, i) => `<th class="${c.cls}" data-sort="${c.id}" tabindex="0" draggable="true" title="Click to sort · drag to move"><span class="ltr">${LETTER(i)}</span>${esc(c.label)}<span class="srt"></span>${c.small ? `<small>${esc(c.small)}</small>` : ""}</th>`).join("")}<th class="c-act">Action</th></tr>
-    <tr class="filters">${COLS.map(c => `<th><input data-f="${c.id}" type="search" placeholder="Filter" aria-label="Filter ${esc(c.label)}" value="${esc(filtersRaw[c.id] || "")}"></th>`).join("")}<th></th></tr>`;
+    <tr class="filters">${COLS.map(c => `<th>${c.id === "cent" ? centSelect() : `<input data-f="${c.id}" type="search" placeholder="Filter: type a word" title="Shows only the rows whose ${esc(c.label)} contains what you type, e.g. Kūfa or Shafiʿi. Clear the box to show every row again." aria-label="Filter ${esc(c.label)}" value="${esc(filtersRaw[c.id] || "")}">`}</th>`).join("")}<th></th></tr>`;
+}
+// v1.11: the Century filter is a list of centuries; picking one goes to it, opens it and folds the others (like ◎ Focus).
+function centSelect() {
+  const n = {}; for (const r of DATA.rows) { const c = cnum(r.century); n[c] = (n[c] || 0) + 1; }
+  return `<select data-fc aria-label="Go to a century" title="Pick a century to go to it and open it; the other centuries fold away. All centuries brings everything back."><option value="">All centuries</option>${Object.keys(n).map(Number).sort((a, b) => a - b).map(c => `<option value="${c}">${ord(c)} century AH (${n[c]})</option>`).join("")}</select>`;
 }
 // chip text as bullet points: one item per line, " · " or "; "
 const items = t => { const out = []; let cur = "", depth = 0; const str = String(t ?? "");
@@ -398,6 +405,8 @@ function applyFilter() {
   const f = $("focusbar"), open = [...seen].filter(c => !foldC.has(c));
   if (foldC.size && grouped()) { f.hidden = false; f.innerHTML = open.length === 1 ? `Focused on the <b>${ord(open[0])} century AH</b>. <button type="button" data-act="unfold-all">Expand all centuries</button>` : `${foldC.size} centur${foldC.size === 1 ? "y" : "ies"} folded. <button type="button" data-act="unfold-all">Expand all centuries</button>`; }
   else f.hidden = true;
+  const fs = $("thd").querySelector("select[data-fc]");
+  if (fs) { const all = allCents(); fs.value = grouped() && open.length === 1 && foldC.size === all.length - 1 ? String(open[0]) : ""; }
   $("count").textContent = `${shown} of ${DATA.rows.length} scholars shown · ${drafts} still to check`;
 }
 function markDirty(msg) { dirty = true; $("saveBtn").disabled = false; $("undoBtn").disabled = !undo.length; $("redoBtn").disabled = !redo.length; status(msg || "Changes not saved yet. Press Save."); }
@@ -494,6 +503,15 @@ function addRow(r) { DATA.rows.push(r); undo.push({ s: { id: r.id, col: "name" }
 // ---- events ----
 $("find").addEventListener("input", applyFilter);
 $("typeSel").addEventListener("change", applyFilter);
+$("thd").addEventListener("change", e => { if (e.target.matches("select[data-fc]")) goCentury(e.target.value ? +e.target.value : null); });
+function goCentury(c) {
+  commit();
+  if (c == null) { foldC.clear(); refold(); status("Showing all centuries."); return; }
+  if (!grouped()) { sortBy = null; sortDir = 1; }
+  for (const x of allCents()) setFold("c", x, x !== c); foldNotes.delete(c); refold();
+  $("tb").querySelector(`tr.century[data-c="${c}"]`)?.scrollIntoView({ block: "start" });
+  status(`The ${ord(c)} century AH is open; the others are folded. Pick All centuries in column A to bring them back.`);
+}
 $("thd").addEventListener("input", e => { const f = e.target.dataset.f; if (f) { filtersRaw[f] = e.target.value; filters[f] = e.target.value.trim().toLowerCase(); applyFilter(); } });
 $("thd").addEventListener("click", e => {
   const th = e.target.closest("th[data-sort]"); if (!th) return; commit();

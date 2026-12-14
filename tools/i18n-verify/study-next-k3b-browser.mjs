@@ -26,7 +26,7 @@ const WANT = {
   s038: "https://tafsir.app/alrazi/36/38",
   s044: "https://www.altafsir.com/Tafasir.asp?tMadhNo=0&tTafsirNo=18&tSoraNo=36&tAyahNo=38&tDisplay=yes&UserProfile=0&LanguageId=1",
 };
-const DB = "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.10.html";
+const DB = "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.11.html";
 const SHOTS = process.env.SHOTS_DIR;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const setSel = (page, id, v) => page.evaluate(([i, val]) => { const s = document.getElementById(i); s.value = val; s.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
@@ -130,7 +130,7 @@ for (const lang of ["en", "bn"]) {
 }
 
 // --- The Scholars Database page, opened at one scholar (and opened plainly): served from this tree.
-const local = (q) => `/docs/reference/scholars-database/Scholars%20Database%20-%20v1.10.html${q}`;
+const local = (q) => `/docs/reference/scholars-database/Scholars%20Database%20-%20v1.11.html${q}`;
 for (const width of [360, 1440]) {
   const ctx = await newContext(browser, { appLang: "en", banner: false, viewport: { width, height: 800 } });
   const { page } = await openPage(ctx, local("?s=s068&back=1"));
