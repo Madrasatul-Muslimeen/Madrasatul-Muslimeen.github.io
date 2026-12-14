@@ -3462,3 +3462,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.44** (2026-12-13): New words on QR's Explore card.
 - **v16.45** (2026-12-13): QR's Explore opens at 50% of every word level.
 - **v16.46** (2026-12-13): QuranRevival Knowledge in QR.
+- **v16.47** (2026-12-14): Hadith reader: split bab shows once.

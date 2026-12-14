@@ -24921,3 +24921,11 @@ The Owner asked for a "QuranRevival Knowledge" section with a visual how-to for 
 - Pictures are taken in GitHub Actions (`qr-knowledge-shots.yml`): on a PR they are committed to its branch; after a release on main a small PR brings fresh ones.
 - Each release that changes what a QR reader sees adds one line to `knowledge-data.js` RELEASES in the same PR.
 - Checks: `knowledge-browser.mjs` 13/13 in CI; `apps-build-check` (MSA byte for byte). The other browser suites were not run here (no browser in this session).
+
+## v16.47 — 14 Dec 2026 (Sydney) — Hadith reader: a sub-chapter split across two data files shows once (#1989)
+
+Found in the Hadith audit. A chapter over 200 passages is stored in several files, and a bab (sub-chapter) that runs across two of them came back with two path indexes, so the reader listed it twice, each half with only some of its hadith. Riyad al-Salihin had five such babs (for example "21- باب التعاون على البر والتقوى").
+
+- `chapterBabs()` in `app/js/hadith-browser.js` merges consecutive entries whose heading path is identical: one row, its count covers both parts, opening it lists every passage, and "Go to hadith number" into the second part marks that one bab.
+- The draft English bab names (v16.38) keep their keys: the merged bab keeps its first path index.
+- New suite `tools/i18n-verify/hadith-bab-shard-merge-browser.mjs`: 23/0 at 390, 800 and 1400; `--prove` 4 of 4 mutations caught; a hand mutation (merge into the first bab only) caught and reverted. `hadith-chapter-en-draft-browser` 51/0.
