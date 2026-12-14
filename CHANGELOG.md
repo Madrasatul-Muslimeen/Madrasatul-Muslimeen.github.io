@@ -25074,3 +25074,20 @@ The Owner, 14 Dec 2026: "Build a lists of words with meaning, uses, Ayah referen
 - `app/quranrevival.html`: a fourth WbW block in Learn next, Word groups (closed at first; opening it loads the file). A path switch, steps with progress bars, rows with the mark; a row opens its page: figures, the app dictionary meaning, the five marks, uses with āyāt. An āyah opens with its Word card, and "Back to Learn next" returns to the same page. `runLemmaProgressAction` takes `override.noTotal` so a joined letter's mark (key "prefix:" + the letter) moves no whole-Qur'an word total.
 - `tools/quran-data-pull/output/word-groups/kana.json` (new, 34 KB): kāna and its sisters (كَانَ لَيْسَ أَصْبَحَ ظَلَّ مَا دَامَ مَا زَالَ مَا بَرِحَ مَا فَتِئَ مَا ٱنفَكَّ أَمْسَىٰ بَاتَ صَارَ; 1,507 places), kāna's five draft uses (was, Allah is ever, used to, will be/kun, lam yakun) and laysa's two (with and without بِ), a note on each sister the Qur'an uses only in its other meaning, and the same three paths. The block has a chip for each list.
 - `app/js/i18n/bn.js`: Bangla for the new words. `apps/qr/site/app/js/knowledge-data.js`: the QR release line.
+
+## v16.67 — 15 Dec 2026 (Sydney) — Learn next Word groups: six more lists (inna, ẓanna, kāda, questions, negation, conditions)
+
+The Owner, 15 Dec 2026, to the six groups suggested after v16.66: "Do all. Ma Shaa Allah".
+
+Learn next's Word groups block now has eight lists. Each new one works like the first two: every word with its meaning, counts, notes and three āyāt, some with draft uses, in the same three study paths (Most used first, By meaning, Short sūrahs first), and every mark is the word's Word card mark.
+
+- `tools/quran-data-pull/output/word-groups/inna.json`: إِنَّ أَنَّ كَأَنَّ لَٰكِنَّ لَيْتَ لَعَلَّ (2,283 places); إِنَّ and أَنَّ split into before a noun, with a pronoun joined, and the light form.
+- `zanna.json`: ظَنَّ حَسِبَ زَعَمَ عَلِمَ رَأَىٰ وَجَدَ جَعَلَ ٱتَّخَذَ (1,326 places, every use of each verb, said on each word).
+- `kada.json`: كَادَ عَسَىٰ طَفِقَ (57 places); كَادَ split into almost and hardly (after not). أَوْشَكَ is not in the Qur'an.
+- `questions.json`: the joined question أ (its own mark, "prefix:أ") and هَلْ مَا مَاذَا مَنْ أَيّ كَيْفَ أَنَّىٰ كَمْ أَيْنَ مَتَىٰ أَيَّانَ (939 places).
+- `negation.json`: لَا (split into not and don't), مَا لَمْ لَمَّا لَنْ لَيْسَ إِنْ (3,045 places).
+- `conditions.json`: إِنْ إِذَا لَوْ لَوْلَا مَنْ مَا كُلَّمَا أَيْنَمَا (1,395 places).
+- `app/js/word-groups.js`: the six new lists in WORD_GROUPS.
+- `apps/qr/site/app/js/knowledge-data.js`: the release line.
+
+Not seen on a screen yet.

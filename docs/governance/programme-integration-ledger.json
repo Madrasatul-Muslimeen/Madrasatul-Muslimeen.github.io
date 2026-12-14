@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.66",
+    "version": "16.67",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8801,8 +8801,20 @@
     {
       "version": "16.66",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Learn next gets a Word groups block with the prepositions and kāna and its sisters, in three study paths.",
+      "integration": {
+        "authorizedOn": "2026-12-15",
+        "integratedOn": "2026-12-15",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.67",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Learn next Word groups gets six more lists: inna, ẓanna and kāda and their sisters, question, negation and condition words.",
       "integration": {
         "authorizedOn": "2026-12-15",
         "integratedOn": "2026-12-15",
@@ -8811,8 +8823,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.67",
+  "nextUnallocated": "16.68",
   "nextUnallocatedNote": [
+    "v16.67 was allocated to Learn next Word groups: six more lists, 2026-12-15.",
     "v16.66 was allocated to Learn next Word groups: prepositions, kāna and its sisters, 2026-12-15.",
     "v16.65 was allocated to Read on āyah menu matches ONE Ayah menu, 2026-12-14.",
     "v16.63 was allocated to Hadith card text size and harakāt, 2026-12-14.",
