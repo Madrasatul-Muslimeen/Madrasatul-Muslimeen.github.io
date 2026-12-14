@@ -24972,3 +24972,11 @@ QR Lead's lean re-audit of Quran Study (PCF MSA J146, PR #1994). In the āyah's 
 
 - `app/quranrevival.html`: one rule, `.qm-sheet .qm-go-btn { min-height: 40px; font-size: 0.85rem; font-weight: 600; }`. No shared files.
 - New suite `tools/i18n-verify/qm-go-size-browser.mjs` 24/0 (390 en+bn, 320, 1280); `--mutate=norule|short|nolist` all fail by name. Architect review: a hand mutation (36px) failed 8 checks by name and was restored; ayah-menu-sheet 87/0; ayah-note-title-copy 36/0, as on clean main.
+
+## v16.54 — 14 Dec 2026 (Sydney) — Read bar: 🏠 Home on wider screens
+
+The Owner, 14 Dec 2026 (a PC screenshot of QR's Read view: "Locate this view of QR and add a home button there"). 🏠 Home was on the Read bar only on phones (360-599px).
+
+- `app/quranrevival.html`: from 600px the ONE Ayah view's 🏠 (`#readHomeBtn.read-home-oneayah`) shows right after ☰ Surah list (☰ gives up its right margin so 🏠 sits beside it), and steps aside where the phone rule does (`.fit-off`); Read on's own 🏠 (`#readBarHomeBtn`) shows beside its switch. The Mushaf already had its 🏠. One 🏠 per view, and each goes Home (the Approach wheel) as before.
+- `tools/i18n-verify/one-ayah-home-browser.mjs`: the from-600px checks now expect that 🏠 (beside ☰, 40x40, hit by the pointer, goes Home) and Read on's own.
+- `apps/qr/site/app/js/knowledge-data.js`: QR Knowledge release lines for v16.50 (Copy) and v16.54.

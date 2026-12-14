@@ -2820,6 +2820,13 @@
     body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn { margin-right: 0; padding-inline: 0.45rem; }
     body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn.word-off { padding: 0; }
   }
+  /* The Owner, 14 Dec 2026 (a PC screenshot of the ONE Ayah view: "add a home button there"): the same 🏠, right after ☰, on wider screens too (Read on keeps its own 🏠 beside its switch). */
+  @media (min-width: 600px) {
+    #readBar #readHomeBtn.read-home-oneayah { display: inline-flex; align-items: center; justify-content: center; order: -1; margin-right: auto; }
+    #readBar #readHomeBtn.read-home-oneayah.fit-off { display: none; }
+    body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn { margin-right: 0; }
+    #readBar #readBarHomeBtn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; } /* and Read on's own 🏠 */
+  }
   #readBar:has(#mushafPageRef:not([hidden])) .read-home-btn { display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 599.98px) {
     #readBar:has(#mushafPageRef:not([hidden])) #mushafPageRef { display: none; }

@@ -99,6 +99,8 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.54", date: "14 Dec 2026", lines: ["🏠 Home is on a computer too: in the Ayah view beside the Surah list, and in Read on."] },
+  { v: "16.50", date: "14 Dec 2026", lines: ["An āyah's ⋮ menu: Copy shows its list and copies the āyah, with a short Copied note."] },
   { v: "16.46", date: "14 Dec 2026", lines: [
     "New: QuranRevival Knowledge, with how to use each part of the app and what each release brings. Find it in the Home menu, on the front page, under Asma ul Husna, or tap the version number.",
   ] },
