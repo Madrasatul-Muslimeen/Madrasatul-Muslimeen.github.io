@@ -25022,3 +25022,12 @@ The Owner, 14 Dec 2026 (screenshots of the 2:256 card and of Search the Qur'an i
 - `#readSearchDlg`: the results no longer stop at `.search-results`' 40vh; the window is at most the screen high and the results take the rest of it (full screen: the whole screen). A result tap parks the window (hidden, query, list, scroll place and ⛶ kept); 🔍 wears a small ↩ and brings it back; ✕, Esc or a tap outside still end the search. New string "Back to your search results" (bn added).
 - Knowledge RELEASES line for 16.59.
 - Not run here (no browser). Phone suites that press 📖 and expect `#ayahNoteViewPopup` now meet the ONE Ayah view instead and need rewriting: `audit-part12-words-browser.mjs`, `ayah-full-text-fatiha-count-browser.mjs`, `word-card-ayah-card-ways-back-browser.mjs`, `popup-windows-all-browser.mjs` (row "nv"), `ayah-card-panes-browser.mjs`.
+
+## v16.61 — 14 Dec 2026 (Sydney) — The Ayah Card's 📖 Ayah opens the ONE Ayah view on a PC too
+
+The Owner, 14 Dec 2026, asked whether a PC should do the same as a phone (v16.59): "Yes, same for PC pls". Both apps.
+
+- `app/js/ayah-card-window.js`: with `ONE_AYAH_VIEW`, the card window's capture handler no longer takes the header's 📖 (only ⤢ still widens the text pane), so 📖 goes to `openAyahInOneAyahView()` on a PC as on a phone. Imports `ONE_AYAH_VIEW` from `hidden-modules.js`.
+- Knowledge RELEASES line for 16.61.
+- v16.60 is left to the Scholars Database release (#2002), not yet merged.
+- Not run here (no browser): `ayah-card-window-browser.mjs` and `word-card-ayah-card-ways-back-browser.mjs` (PC part) press 📖 and expect the text pane; they need the ONE Ayah view instead.
