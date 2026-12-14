@@ -25046,3 +25046,13 @@ The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column 
 - v1.13 on top: each scholar's formative-era group is also an Approaches tag (e.g. `Era H6 Mongol & Mamluk`), kept last and unnumbered, Claude's drafts; Help › Formative eras filters by the tag. The app's Approaches wheel is untouched (it builds from v1.5, and `eraOfName` reads no Era tag as a generation). `SCHOLARS_DB_PAGE` and the tests now use v1.13.
 - `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
 - First allocated as v16.60; main reached v16.61 (#2004) first, so the release was renumbered v16.62 and main merged in.
+
+## v16.63 — 14 Dec 2026 (Sydney) — Hadith card: text size for each kind of text, and harakāt on or off
+
+The Owner, 14 Dec 2026: "Enable a toggle for Arabic text with Harakah, without Harakah. Enable a handy text size bar for All types of text individually. Show me a few choice." From the demo's four choices: "Enable both B n D. But B should be hidden in the Aa panel".
+
+- `app/js/hadith-text-size.js` (new): the Aa button in the Hadith reader's Text pane (beside ‹ ›; on a phone in the one bar) opens a slim bar: chips Arabic, English, বাংলা, Chapter and ḥ, then A−, a slider and A+ for the chosen kind. Tapping the hadith's Arabic, a translation or the Chapter note on the card opens a small gold pill beside it (A−, size, A+, ✕; ḥ on Arabic text). Sizes run 70% to 200% as CSS variables on <html> (--hs-ar, --hs-en, --hs-bn, --hs-ch), so a change never redraws the card; harakāt off strips the marks (U+0610–061A, 064B–065F, 0670, 06D6–06ED) from the hadith's Arabic and the Chapter note's Arabic, each text node keeping its original. Kept on the device in localStorage `mmsa-hadith-text-size`.
+- `app/js/hadith-browser.js`: the Text pane adds the Aa button, the bar while open, and the tap handler; the passage card applies harakāt.
+- `app/js/hadith-shared-ui.js`: the Bukhārī Bangla Chapter note follows the harakāt switch when it loads.
+- `app/js/i18n/bn.js`: five new strings. `app/offline-files.json` rebuilt (the new file).
+- Checked in a jsdom run (14 checks: Aa opens the bar, per-kind sizes, 200% cap, harakāt off and back, pill per kind, Escape, saved state). Not seen in a real browser here (no browser in the session).

@@ -34,6 +34,7 @@ import { hadithWordsSection } from "./hadith-word-card.js";
 import { hadithMarksRow } from "./hadith-key-marks.js";
 import { termsFolder } from "./hadith-terms-ui.js";
 import { HADITH_COLOURS, getHadithColours, setHadithColours } from "./hadith-colours.js";
+import { textSizeButton, textSizeBar, bindTextSizeTaps, applyHarakat } from "./hadith-text-size.js"; // the Owner, 14 Dec 2026: text size (Aa bar + tap the text) and harakāt
 import { hadithReader, removeReaderWindows } from "./hadith-reader.js";
 import { settingsHost, addPreviewCue } from "./hadith-menu-settings.js";
 import { mountContinueStrip, parkContinueStrip } from "./hadith-continue-mount.js";
@@ -1379,6 +1380,11 @@ function renderReaderText(pane, head, passages, oi, localRefresh, conc, heLinks,
     b.addEventListener("click", () => { if (to) { oi.passageN = to.n; localRefresh(); } });
     head.insertBefore(b, head.querySelector(".hadith-pane-tools"));
   }
+  // The Owner (14 Dec 2026, "Enable both B n D. But B should be hidden in the Aa panel"): Aa opens the slim size bar;
+  // tapping a text on the card opens a small size pill beside it. Both are in hadith-text-size.js.
+  head.insertBefore(textSizeButton(localRefresh), head.querySelector(".hadith-pane-tools"));
+  { const bar = textSizeBar(); if (bar) pane.appendChild(bar); }
+  bindTextSizeTaps(pane);
   const card = openitiPassageCard(passages[i], conc, heLinks, duaCtx, versionUri);
   if (jumped) { card.classList.add("hadith-card-focused"); card.dataset.openitiFocused = "true"; }
   pane.appendChild(card);
@@ -1732,6 +1738,7 @@ function openitiPassageCard(h, conc = null, heLinks = null, duaCtx = null, versi
   const text = el("p", "hadith-arabic", h.text);
   text.lang = "ar"; text.dir = "rtl";
   card.appendChild(text);
+  applyHarakat(card); // harakāt off (the Owner, 14 Dec 2026): shown without its marks; the words are kept
 
   if (h.pageRefs && h.pageRefs.length) {
     card.appendChild(el("p", "hadith-availability openiti-page-refs", h.pageRefs.map(openitiPageRef).join(" · ")));

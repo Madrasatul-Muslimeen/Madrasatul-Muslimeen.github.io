@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.62",
+    "version": "16.63",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8765,8 +8765,20 @@
     {
       "version": "16.62",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The app's scholar links open Scholars Database v1.13: spreadsheet editing, generations, formative-era groups, four century chips and 106 more scholars.",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.63",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Hadith card: a size for each kind of text (Aa bar and tap-the-text pill) and a harakāt on or off switch, the Owner 14 Dec 2026.",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8775,8 +8787,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.63",
+  "nextUnallocated": "16.64",
   "nextUnallocatedNote": [
+    "v16.63 was allocated to Hadith card text size and harakāt, 2026-12-14.",
     "v16.62 was allocated to Scholars Database v1.8 to v1.13, 2026-12-14.",
     "v16.61 was allocated to Ayah Card 📖 to ONE Ayah view on PC, 2026-12-14.",
     "v16.59 was allocated to Ayah Card to ONE Ayah view, search back, 2026-12-14.",

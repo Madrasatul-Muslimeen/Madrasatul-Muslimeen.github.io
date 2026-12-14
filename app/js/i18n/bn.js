@@ -5466,4 +5466,10 @@ export const BN = {
   // The Owner, 14 Dec 2026 (QR's ONE Ayah view: ⓘ Info, and 🔍 as a search field only).
   "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah.": "এটি 'এক আয়াত' দৃশ্য, যাতে আপনি একটি আয়াত অধ্যয়ন ও তাদাব্বুর করতে পারেন। পরের আয়াতে যেতে 'READ ON' চাপুন।",
   "An āyah of sajdah": "সিজদার আয়াত",
+  // The Owner, 14 Dec 2026 (Hadith card: text size per kind of text, and harakāt on or off).
+  "Chapter": "অধ্যায়",
+  "Larger": "বড় করুন",
+  "Harakāt on": "হারাকাত চালু",
+  "Harakāt off": "হারাকাত বন্ধ",
+  "Or tap any text on the card to size it.": "অথবা কার্ডের যেকোনো লেখায় চেপে তার আকার বদলান।",
 };
