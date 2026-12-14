@@ -5462,4 +5462,7 @@ export const BN = {
   "Explore is for the next level of study. It opens once you've understood at least 50% of the Vocabulary and studied the Āyāt Word by Word. You can study them here:": "এক্সপ্লোর অধ্যয়নের পরবর্তী স্তরের জন্য। শব্দভান্ডারের অন্তত ৫০% বুঝে নিলে এবং আয়াতগুলো শব্দে শব্দে অধ্যয়ন করলে এটি খুলবে। এগুলো এখানে অধ্যয়ন করুন:",
   "Vocabulary List": "শব্দ তালিকা",
   "Word Cards": "শব্দ কার্ড",
+  // The Owner, 14 Dec 2026 (QR's ONE Ayah view: ⓘ Info, and 🔍 as a search field only).
+  "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah.": "এটি 'এক আয়াত' দৃশ্য, যাতে আপনি একটি আয়াত অধ্যয়ন ও তাদাব্বুর করতে পারেন। পরের আয়াতে যেতে 'READ ON' চাপুন।",
+  "An āyah of sajdah": "সিজদার আয়াত",
 };

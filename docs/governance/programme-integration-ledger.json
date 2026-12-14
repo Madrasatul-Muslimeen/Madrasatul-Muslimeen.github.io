@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.54",
+    "version": "16.55",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8681,8 +8681,20 @@
     {
       "version": "16.54",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Home on QR's Read bar on PC: the One Ayah view after the Surah list, and Read on's own.",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.55",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR: the ONE Ayah view (locked to one ayah, Info button, search field)",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8691,8 +8703,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.55",
+  "nextUnallocated": "16.56",
   "nextUnallocatedNote": [
+    "v16.55 was allocated to QR: the ONE Ayah view, 2026-12-14.",
     "v16.54 was allocated to Home on the Read bar on wider screens, 2026-12-14.",
     "v16.53 was allocated to Ayah menu Copy/Share 40px, 2026-12-14.",
     "v16.52 was allocated to Tirmidhi bab names, 2026-12-14.",

@@ -3470,3 +3470,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.52** (2026-12-14): Tirmidhi bab names.
 - **v16.53** (2026-12-14): Ayah menu Copy/Share 40px.
 - **v16.54** (2026-12-14): Home on the Read bar on wider screens.
+- **v16.55** (2026-12-14): QR: the ONE Ayah view.
