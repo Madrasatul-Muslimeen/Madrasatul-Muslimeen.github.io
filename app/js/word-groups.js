@@ -1,6 +1,6 @@
 // Word groups in Learn next (the Owner, 14 Dec 2026: "Build a lists of words with meaning, uses, Ayah references, study
 // pathways for prepositions, with same study progress connected to word card", then "Build with all pathway and attach
-// this in Vocab list", then "Also build another list of كَنَ variety"). One file per group under tools/quran-data-pull/output/word-groups/, fetched on FIRST USE only
+// this in Vocab list", then "Also build another list of كَنَ variety", then, for six more groups, "Do all. Ma Shaa Allah"). One file per group under tools/quran-data-pull/output/word-groups/, fetched on FIRST USE only
 // (I9), then cached. Read-only: no Firestore here. The page writes the marks through the Word card's own lemma mark.
 //
 // A group file ("word-group:v1"): items (each with a mark `key`: the dictionary word, or "prefix:" + the letter for a
@@ -9,6 +9,12 @@ const BASE = "/tools/quran-data-pull/output/word-groups/";
 export const WORD_GROUPS = Object.freeze([
   { id: "prepositions", en: "Prepositions", bn: "অব্যয় (হরফে জার)" },
   { id: "kana", en: "Kāna and its sisters", bn: "কানা ও তার বোনেরা" },
+  { id: "inna", en: "Inna and its sisters", bn: "ইন্না ও তার বোনেরা" },
+  { id: "zanna", en: "Ẓanna and its sisters", bn: "যান্না ও তার বোনেরা" },
+  { id: "kada", en: "Kāda and its sisters", bn: "কাদা ও তার বোনেরা" },
+  { id: "questions", en: "Question words", bn: "প্রশ্নবোধক শব্দ" },
+  { id: "negation", en: "Negation words", bn: "না-বোধক শব্দ" },
+  { id: "conditions", en: "Condition words", bn: "শর্তবোধক শব্দ" },
 ]);
 export const WG_STATES = Object.freeze(["not_started", "learning", "practising", "achieved", "mastered"]);
 const cache = new Map();

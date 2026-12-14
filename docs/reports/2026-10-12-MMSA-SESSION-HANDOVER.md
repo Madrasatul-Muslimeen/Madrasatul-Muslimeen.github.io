@@ -3480,3 +3480,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.63** (2026-12-14): Hadith card text size and harakāt.
 - **v16.65** (2026-12-14): Read on āyah menu matches ONE Ayah menu.
 - **v16.66** (2026-12-15): Learn next Word groups: prepositions, kāna and its sisters.
+- **v16.67** (2026-12-15): Learn next Word groups: six more lists.
