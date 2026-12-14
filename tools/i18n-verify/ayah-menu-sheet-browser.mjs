@@ -38,8 +38,11 @@ const sheetInfo = (page, scope) => page.evaluate((sc) => {
   const oneLine = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length === 1; };
   const word = (k) => { const t = tiles.find((x) => key(x) === k); const l = t?.querySelector(".qm-label"); return l ? oneLine(l) : null; };
   return { open: true, keys: tiles.map(key), notTiles: all.filter((b) => !b.classList.contains("qm-tile")).map(key), hs: rects.map((r) => Math.round(r.height)), ws: rects.map((r) => Math.round(r.width * 10) / 10), gridWs: gridRects.map((r) => Math.round(r.width * 10) / 10), // J132: the grid's own tile widths (the Study row of three is wider by design)
-    inside: rects.every((r) => r.left >= mb.left - 0.5 && r.right <= mb.right + 0.5) && mb.left >= -1 && mb.right <= innerWidth + 1, bottomOk: mb.bottom <= innerHeight + 1, vw: innerWidth, rows: tops.length,
+    inside: rects.every((r) => r.left >= mb.left - 0.5 && r.right <= mb.right + 0.5) && mb.left >= -1 && mb.right <= innerWidth + 1, bottomOk: mb.bottom <= innerHeight + 1, vw: innerWidth, mLeft: mb.left, mRight: mb.right, rows: tops.length,
     perRow: tops.map((tp) => gridRects.filter((r) => Math.round(r.top) === tp).length), studyRow: studyRects.length === 3 && new Set(studyRects.map((r) => Math.round(r.top))).size === 1, oldParts: m.querySelectorAll(".qm-rows, .qm-chips, .qm-chip").length,
+    // v16.56 (the Owner, 14 Dec 2026): the grid's tiles in reading order (row by row, left to right), each named by what it does.
+    gridOrder: tiles.filter((t) => !t.closest(".qm-study-tiles")).map((t) => ({ t, r: t.getBoundingClientRect() })).sort((a, b) => Math.round(a.r.top) - Math.round(b.r.top) || a.r.left - b.r.left)
+      .map(({ t }) => t.dataset.qmAct || t.dataset.qmTr || t.dataset.qmSubToggle || (t.hasAttribute("data-text-size-toggle") ? "textsize" : key(t).replace("data-qm-", ""))),
     words: { play: word("data-qm-play"), bookmark: word("data-qm-bookmark"), qcr: word("data-qm-qcr"), copy: word("data-qm-sub-toggle") },
     labelsWrap: tiles.every((t) => getComputedStyle(t.querySelector(".qm-label")).whiteSpace === "normal"),
     texts: tiles.map((t) => t.querySelector(".qm-label")?.textContent.trim() ?? "") };
@@ -61,9 +64,18 @@ for (const width of [320, 390, 768, 1280]) {
   check(`${tag} ONE Ayah View: the bar's ⋮ holds every button as a tile (Play, Note, Bookmark, QCR, Copy, Share, Writing, Word by Word, Root, Derivatives, Collapse, Text size, Mark complete), each >= 40px`, !!one && BAR_KEYS.every((k) => one.keys.includes(k)) && one.hs.every((h) => h >= 40), JSON.stringify(one));
   check(`${tag} ONE Ayah View: there is no row and no chip, and no button in the sheet that is not a tile`, !!one && one.oldParts === 0 && one.notTiles.length === 0, JSON.stringify(one));
   // UPDATED IN PLACE, MSA · QR J132 (the Owner, 10 Nov 2026: "Study moves to dot"): the three study buttons are tiles in the ⋮ Study group at EVERY width (they were tiles below 600px only, the bar having them from 600px); with Mark complete that is four data-qm-act tiles.
-  check(`${tag} ONE Ayah View: the three study buttons are one row of three tiles in the sheet's Study group at every width`, !!one && one.keys.filter((k) => k === "data-qm-act").length === (one.texts.includes("Where") ? 5 : 4) /* 15 Nov 2026: below 400px the "Where this āyah is" tile (pin moved into ⋮) is a fifth data-qm-act tile; wider, 4 as before */ && one.studyRow, JSON.stringify(one));
+  // UPDATED IN PLACE, v16.56 (the Owner, 14 Dec 2026: "Now 5 buttons can be placed in one row"): below 600px the three join the one grid (its fourth row), so the Study group has no row of its own there.
+  check(`${tag} ONE Ayah View: the three study buttons are ${width < 600 ? "in the sheet's one grid" : "one row of three tiles in the sheet's Study group"}`, !!one && one.keys.filter((k) => k === "data-qm-act").length === (one.texts.includes("Where") ? 5 : 4) /* 15 Nov 2026: below 400px the "Where this āyah is" tile (pin moved into ⋮) is a fifth data-qm-act tile; wider, 4 as before */ && (width < 600 ? ["approach", "record", "status"].every((a) => one.gridOrder.includes(a)) : one.studyRow), JSON.stringify(one));
+  if (width < 600) {
+    // v16.56: the Owner's order, left to right, row by row; a tile this view does not offer leaves its place and the rest follow.
+    const OWNER = ["ayahcard", "play", "writing", "note", "bookmark", "unit-bookmark", "copy", "share", "textsize", "collapse", "complete", "en", "bn", "wbw", "roots", "derivatives", "approach", "asma", "qcr", "record", "status"];
+    const got = (one?.gridOrder ?? []).filter((k) => OWNER.includes(k));
+    check(`${tag} ONE Ayah View: the phone grid is in the Owner's order (Ayah Card, Play, Writing, Take Note, Bookmark | Copy, Share, Text size, Collapse, Mark complete | English, Bangla, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status)`, got.length >= 19 && JSON.stringify(got) === JSON.stringify(OWNER.filter((k) => got.includes(k))) && got[0] === "ayahcard", JSON.stringify(one?.gridOrder));
+    check(`${tag} ONE Ayah View: the phone sheet spans the screen, 8px in from each side`, !!one && Math.abs(one.mLeft - 8) <= 1.5 && Math.abs(one.vw - one.mRight - 8) <= 1.5, JSON.stringify({ l: one?.mLeft, r: one?.mRight, vw: one?.vw }));
+  }
   check(`${tag} ONE Ayah View: the open sheet is inside the screen`, !!one && one.inside && one.bottomOk, JSON.stringify(one));
-  check(`${tag} ONE Ayah View at 100% text: every row is four tiles but the last (never 3+1 in the middle)`, !!one && one.perRow.slice(0, -1).every((n) => n === 4) && one.perRow.at(-1) <= 4, JSON.stringify(one));
+  const across = width < 600 ? 5 : 4; // v16.56: five across on a phone
+  check(`${tag} ONE Ayah View at 100% text: every row is ${across} tiles but the last (never short in the middle)`, !!one && one.perRow.slice(0, -1).every((n) => n === across) && one.perRow.at(-1) <= across, JSON.stringify(one));
   await page.evaluate(() => document.querySelector("#readQuickMenuSlot [data-qm-toggle]")?.click());
   // Reading View
   for (let i = 0; i < 3; i++) { if (await page.evaluate(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length > 0)) break; await goReadOn(page); await page.waitForTimeout(1300); }
@@ -99,7 +111,7 @@ for (const [lang, width, pct] of [["en", 390, 100], ["en", 360, 100], ["en", 320
   const g = await sheetInfo(page, "#readQuickMenuSlot");
   check(`${tag} every tile is inside the sheet and the screen, and the sheet is inside the screen`, !!g && g.inside && g.bottomOk && g.keys.length >= 13, JSON.stringify(g));
   check(`${tag} the labels are allowed to wrap`, !!g && g.labelsWrap, JSON.stringify(g));
-  const cols = pct >= 150 ? 2 : 4;
+  const cols = pct >= 150 ? 2 : 5; // UPDATED IN PLACE, v16.56: five across on a phone at 100%; two by two at larger text, as before (every width here is a phone)
   check(`${tag} ${cols} equal columns: every row but the last is ${cols} tiles`, !!g && g.perRow.slice(0, -1).every((n) => n === cols) && g.perRow.at(-1) <= cols && Math.max(...g.gridWs) - Math.min(...g.gridWs) <= 1, JSON.stringify(g)); // UPDATED IN PLACE, MSA · QR J132: equal columns is the grid's rule; the Study group's row of three has its own equal width
   if (pct === 100 && lang === "en") check(`${tag} the words Play, Bookmark, QCR and Copy are not cut`, !!g && g.words.play && g.words.bookmark && g.words.qcr && g.words.copy, JSON.stringify(g.words));
   if (lang === "bn") check(`${tag} every tile carries Bangla words (QCR and A± are signs)`, !!g && g.texts.every((tx) => /[ঀ-৿]/.test(tx) || /^(QCR|A±)$/.test(tx)), JSON.stringify(g?.texts));

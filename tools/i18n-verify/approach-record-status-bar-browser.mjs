@@ -89,10 +89,17 @@ async function openSheet(page) {
   if (await page.evaluate((q) => !document.querySelector(q)?.classList.contains("open"), SHEET)) { await page.click("#readQuickMenuSlot .ayah-quick-btn"); await page.waitForTimeout(300); }
 }
 const measure = (page, sel) => page.evaluate((sel) => {
-  const bar = document.querySelector(sel); if (!bar) return null;
+  let bar = document.querySelector(sel); if (!bar) return null;
   const R = (e) => e.getBoundingClientRect();
-  const btns = [...bar.querySelectorAll("button")];
+  let btns = [...bar.querySelectorAll("button")];
   const tileMode = bar.classList.contains("qm-study-tiles");
+  // UPDATED IN PLACE, v16.56 (the Owner, 14 Dec 2026, five across on a phone): below 600px the three join the sheet's one grid (its
+  // fourth row: Approach, Asma, QCR, Record, Status), so they are measured there, with that grid standing for the bar.
+  if (!btns.length && tileMode) {
+    const sh = bar.closest(".quick-menu");
+    btns = sh ? [...sh.querySelectorAll('[data-qm-act="approach"], [data-qm-act="record"], [data-qm-act="status"]')] : [];
+    bar = sh?.querySelector(".qm-tiles:not(.qm-study-tiles)") ?? bar;
+  }
   const cs = getComputedStyle(bar);
   const lines = (b) => Math.round(R(b).height - 0) && Math.round((R(b).height - parseFloat(getComputedStyle(b).paddingTop) - parseFloat(getComputedStyle(b).paddingBottom)) / parseFloat(getComputedStyle(b).lineHeight));
   const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
