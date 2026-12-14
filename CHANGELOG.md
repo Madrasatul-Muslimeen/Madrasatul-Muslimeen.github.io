@@ -25091,3 +25091,16 @@ Learn next's Word groups block now has eight lists. Each new one works like the 
 - `apps/qr/site/app/js/knowledge-data.js`: the release line.
 
 Not seen on a screen yet.
+
+## v16.68 — 15 Dec 2026 (Sydney) — Learn next Word groups: every form of kāna, and a qāla list
+
+The Owner, 15 Dec 2026: "Add قَلَ group too." and "In كَنَ group, add all those different forms of it. examp: كُنُو, كَنَت etc."
+
+- A word in a Word group can now show **All its forms**: every written form in the Qur'an (joined وَ, فَ, أَ and لَ taken off, spelling variants put together) with its count and word-by-word meaning. Tapping a form opens its first āyah with the Word card.
+- `tools/quran-data-pull/output/word-groups/kana.json`: every verb in kāna and its sisters has its forms; kāna has 49 (كَانَ 422, كَانُوا 266, كُنتُمْ 199, كُنَّا 80 …).
+- `tools/quran-data-pull/output/word-groups/qala.json` (new): قَالَ (1,618 places; past 1,004, present 265, command 349; 43 forms) and the noun قَوْل (92 places, 16 forms), in the same three paths.
+- `app/quranrevival.html`: the forms section on the word page (`wordGroupFormsHtml`), with its styles.
+- `app/js/word-groups.js`: the qāla list; `app/js/i18n/bn.js`: two Bangla lines.
+- `apps/qr/site/app/js/knowledge-data.js`: the release line.
+
+Not seen on a screen yet.

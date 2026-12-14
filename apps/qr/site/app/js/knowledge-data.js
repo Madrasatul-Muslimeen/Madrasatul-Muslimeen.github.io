@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.68", date: "15 Dec 2026", lines: ["In Word groups, a word can show all its forms with how often each comes: kāna has 49, from كَانَ and كَانُوا to كُنتُمْ. Tap a form to open its first āyah. There is also a new qāla list, the verb to say with all its forms."] },
   { v: "16.67", date: "15 Dec 2026", lines: ["Learn next's Word groups now has six more lists, made the same way: inna and its sisters, ẓanna and its sisters, kāda and its sisters, question words, negation words and condition words."] },
   { v: "16.66", date: "15 Dec 2026", lines: ["Learn next has a new Word groups block: the prepositions, each with its meaning, uses and āyāt, in three study paths (Most used first, By meaning, Short sūrahs first). A second list does the same for kāna and its sisters. Your mark here is the same mark as the word's Word card."] },
   { v: "16.65", date: "14 Dec 2026", lines: ["In Read on, each āyah's ⋮ menu now has the same buttons as the ONE Ayah view's, in the same order: Root, Derivatives, Collapse, Text size, Mark complete, Approach, Record and Status are there too. Text size now sits after Share."] },

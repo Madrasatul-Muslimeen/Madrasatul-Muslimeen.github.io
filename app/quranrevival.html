@@ -4665,6 +4665,11 @@
   .wg-ex-tr { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: #444; }
   .wg-more summary { cursor: pointer; font-size: 0.8rem; color: #4b2a85; min-height: 32px; }
   .wg-more p { font-size: 0.75rem; color: #5c5470; word-break: break-word; }
+  .wg-form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.35rem; }
+  .wg-form-grid button { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; min-height: 44px; padding: 0.35rem; border: 1px solid #e8dfc7; border-radius: 0.5rem; background: #fffdf7; font: inherit; cursor: pointer; }
+  .wg-form-grid span { font-family: "Amiri", "Scheherazade New", serif; font-size: 1.25rem; line-height: 1.6; color: #1F3A6E; }
+  .wg-form-grid b { font-size: 0.75rem; color: #8a6a1f; }
+  .wg-form-grid small { font-size: 0.7rem; color: #5c5470; text-align: center; }
   .ln-blk-body[hidden] { display: none !important; }
   .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge, .ln-blk-body > .ln-tiles { margin-bottom: 0.5rem; }
   .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge { border-color: transparent; } /* the block is the box now; each keeps its own tint */
@@ -22556,6 +22561,14 @@
         <span class="wg-ex-ref"><span>${escapeHtml(g.surahNames?.[s] ?? "")} ${escapeHtml(num(e.k))}</span><span>${escapeHtml(getAppLang() === "bn" && e.wb ? e.wb : e.we)}</span></span>
         <span class="wg-ex-tr"${getAppLang() === "bn" ? ' lang="bn"' : ""}>${escapeHtml(getAppLang() === "bn" && a.bn ? a.bn : a.en)}</span></button>`;
     }
+    // Every written form of the word with its count (the Owner, 15 Dec 2026: "add all those different forms of it").
+    function wordGroupFormsHtml(it) {
+      if (!it.forms?.length) return "";
+      const bn = getAppLang() === "bn";
+      return `<details class="wg-more wg-forms"><summary>${escapeHtml(t("All its forms ({n})", { n: num(it.forms.length) }))}</summary>
+        <p class="wg-note">${escapeHtml(t("Tap a form to open its first āyah."))}</p>
+        <div class="wg-form-grid">${it.forms.map((f) => `<button type="button" data-wg="open" data-wg-id="${escapeHtml(`${f.k}:${f.p}`)}"><span lang="ar" dir="rtl">${escapeHtml(f.ar)}</span><b>${escapeHtml(num(Number(f.n).toLocaleString("en-US")))}×</b><small${bn ? ' lang="bn"' : ""}>${escapeHtml(bn && f.wb ? f.wb : f.we)}</small></button>`).join("")}</div></details>`;
+    }
     function wordGroupItemHtml(g, it) {
       if (!it) { wg.item = null; return wordGroupsBodyHtml(); }
       const s = wgStateOf(it);
@@ -22587,7 +22600,7 @@
           <p class="wg-note">${escapeHtml(markNote)}</p></section>
         <h5 class="wg-uses-h">${escapeHtml(it.uses ? t("Uses") : t("In the Qur'an"))}</h5>
         <p class="wg-note">${escapeHtml(t("Tap an āyah to open it with this word's Word card."))}</p>
-        ${body}`;
+        ${body}${wordGroupFormsHtml(it)}`;
     }
     async function wordGroupClick(e) {
       const b = e.target.closest("[data-wg]");
