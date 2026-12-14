@@ -426,3 +426,27 @@ details.word-card-more-entries > summary::-webkit-details-marker { display: none
 button > .ways-caret, button > .trk-sec-caret, button > .word-card-form-caret, button > .note-sec-arrow { width: 40px; min-width: 40px; flex: 0 0 40px; }
 .note-sec-toggle > .note-sec-arrow { flex: 0 0 40px; align-self: center; }
 button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+/* The Owner, 15 Dec 2026 ("Tidy the menus in bookmark card", layout C of the demo): three tabs (On-the-Go, My List, All) and ONE
+   ⋮ on every row, opening a small menu with each action's words. The menu items reuse the old buttons' classes (so their
+   handlers stay), sized here as full-width menu lines. */
+.nav-bm-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; padding: 0.25rem; margin: 0 0 0.5rem; border-radius: 0.7rem; background: #eef1f7; }
+.nav-bm-tab { min-height: 40px; padding: 0.3rem 0.3rem; border: none; border-radius: 0.55rem; background: transparent; color: #1F3A6E; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-bm-tab[aria-selected="true"] { background: white; box-shadow: 0 1px 4px rgba(20,30,55,0.16); }
+.nav-bm-tab:focus-visible, .nav-bm-more:focus-visible, .nav-bm-menu button:focus-visible { outline: 3px solid #c9a24b; outline-offset: 1px; }
+.nav-bm-sec-title { margin: 0.2rem 0 0.3rem; padding: 0.35rem 0.6rem; border-radius: 0.5rem; background: #fbf3df; color: #7a560f; font-weight: 700; font-size: 0.9rem; }
+.nav-bm-pane-list .nav-bm-sec-title { background: #eef1f7; color: #1F3A6E; }
+.nav-bm-hint { margin: 0.5rem 0.2rem 0.2rem; color: #667085; font-size: 0.8rem; }
+/* In a tab the folders shown are a chosen few, not a whole set of siblings, so they are moved in All only. */
+.nav-bm-pane .nav-bm-handle { display: none; }
+.nav-bm-more-wrap { position: relative; flex: 0 0 auto; display: inline-flex; }
+.nav-bm-more { width: 40px; height: 40px; padding: 0; border: none; border-radius: 0.4rem; background: transparent; color: #6b7487; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.nav-bm-more:hover, .nav-bm-more[aria-expanded="true"] { background: #eef1f7; }
+.nav-bm-menu { position: absolute; right: 0; top: 100%; z-index: 30; display: flex; flex-direction: column; min-width: 15rem; max-width: 80vw; padding: 0.25rem; border: 1px solid #dde2ec; border-radius: 0.6rem; background: white; box-shadow: 0 8px 22px rgba(20,30,55,0.2); }
+.nav-bm-menu[hidden] { display: none; }
+.nav-bm-menu > button, .nav-bm-folder-head .nav-bm-menu > button {
+  width: 100%; height: auto; min-height: 40px; padding: 0.45rem 0.6rem; border: none; border-radius: 0.4rem; background: transparent;
+  color: #1F3A6E; font: inherit; font-size: 0.86rem; font-weight: 500; line-height: 1.3; text-align: left; white-space: normal; cursor: pointer; filter: none;
+}
+.nav-bm-menu > button:hover { background: #eef1f7; }
+.nav-bm-menu > .nav-bm-del { color: #9b2c2c; border-top: 1px solid #eef0f4; border-radius: 0 0 0.4rem 0.4rem; }
+.nav-bm-menu > .nav-bm-pin[aria-pressed="true"] { background: #fbf3df; color: #8a6212; }

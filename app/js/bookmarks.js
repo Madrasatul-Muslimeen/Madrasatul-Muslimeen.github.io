@@ -107,6 +107,28 @@ export async function setLastPlace(db, { tenantId, personId, kind, place, uid })
   }
 }
 /**
+ * The Owner, 15 Dec 2026: "Add menu for built-in Study Setting for the user: 1: My List ... 2: 'My Study On-the-Go'. In that,
+ * add the ticked folders." Every person's Bookmarks card has two built-in tabs, My Study On-the-Go and My List. A folder is
+ * put in one (or taken out) by its id in `folderSections` on the person's own bookmarks document: { [folderId]: "go" | "list" },
+ * null when it is in neither. Keyed by id rather than stored on the folder, so a built-in folder (bi_…, which is not the
+ * person's to change) can be put in a tab too. Same create-or-update shape as setLastPlace(); the Rules need no change.
+ */
+export const FOLDER_SECTIONS = Object.freeze(["go", "list"]);
+export function folderSectionOf(bookmarksDoc, folderId) {
+  const s = bookmarksDoc?.folderSections?.[folderId];
+  return FOLDER_SECTIONS.includes(s) ? s : null;
+}
+export async function setFolderSection(db, { tenantId, personId, folderId, section, uid }) {
+  if (section !== null && !FOLDER_SECTIONS.includes(section)) throw new TypeError(`Unknown section: ${section}`);
+  const docId = bookmarksDocId(tenantId, personId);
+  const existingSnap = await getDoc(doc(db, TENANT.BOOKMARKS, docId));
+  if (existingSnap.exists()) {
+    await updateDocument(db, TENANT.BOOKMARKS, docId, { [`folderSections.${folderId}`]: section, tenantId, personId });
+  } else {
+    await createDocument(db, TENANT.BOOKMARKS, docId, { tenantId, personId, resume: {}, saved: [], folderSections: { [folderId]: section } }, uid);
+  }
+}
+/**
  * Built-in bookmark folders/bookmarks (built-in-bookmarks.js; the Owner, 30 Nov 2026): a person REMOVES a built-in from THEIR list by adding its id to
  * `hiddenBuiltIn` on their own bookmarks document (restore = take it out again). `change(currentList)` is applied to the list found in the stored
  * document at write time, so two devices removing different built-ins do not undo each other. Same create-or-update shape as setLastPlace(); the

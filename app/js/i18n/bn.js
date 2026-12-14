@@ -5494,4 +5494,14 @@ export const BN = {
   "My progress": "আমার অগ্রগতি",
   "Uses": "ব্যবহার",
   "Tap an āyah to open it with this word's Word card.": "আয়াতে চাপুন, এই শব্দের Word card সহ খুলবে।",
+  // Bookmarks card tabs and ⋮ menu (v16.69, 15 Dec 2026)
+  "My Study On-the-Go": "চলার পথে আমার পড়াশোনা", // ?
+  "On-the-Go": "চলার পথে", // ?
+  "My List": "আমার তালিকা",
+  "Put in My Study On-the-Go": "চলার পথে আমার পড়াশোনায় রাখুন", // ?
+  "Take out of My Study On-the-Go": "চলার পথে আমার পড়াশোনা থেকে সরান", // ?
+  "Put in My List": "আমার তালিকায় রাখুন",
+  "Take out of My List": "আমার তালিকা থেকে সরান",
+  "Your study for every day, like ONE PAGE after Fajr. Put a folder here from its ⋮ menu in All.": "প্রতিদিনের পড়াশোনা, যেমন ফজরের পর এক পৃষ্ঠা। সব ট্যাবে ফোল্ডারের ⋮ মেনু থেকে এখানে রাখুন।", // ?
+  "Your lists of āyāt on one subject, like Ayat of Saqinah. Put a folder here from its ⋮ menu in All.": "একই বিষয়ের আয়াতের তালিকা, যেমন সাকিনার আয়াত। সব ট্যাবে ফোল্ডারের ⋮ মেনু থেকে এখানে রাখুন।", // ?
 };

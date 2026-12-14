@@ -66,7 +66,7 @@ import { placeInDock } from "./back-dock.js";
 import {
   getBookmarks, rootFolders, childFolders, bookmarksInFolder, unfiledBookmarks, groupBookmarksByPerson,
   groupBookmarksByModule, livePresets, renameFolder, saveFolderOrder, lastPlaceOf, lastActOf, markBookmarkUsed,
-  setSavedBookmarkRemoved, setFolderRemoved, setBuiltInHidden,
+  setSavedBookmarkRemoved, setFolderRemoved, setBuiltInHidden, folderSectionOf, setFolderSection,
 } from "./bookmarks.js";
 import {
   overlayBuiltIn, builtInFromTenantDoc, withFolderBuiltIn, withBookmarkBuiltIn, withBuiltInRetired, isMadeBuiltIn,
@@ -155,11 +155,29 @@ function builtInBadge() { return `<span class="nav-bm-builtin-badge" data-bm-bui
 function builtInToggleHtml(kind, id, name, builtIn) {
   const made = builtIn || linkCtx.made.has(id);
   const label = made ? t("Stop being built-in for everyone") : t("Make built-in for everyone");
-  return `<button type="button" class="nav-bm-pin" data-bm-builtin-toggle="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-pressed="${made ? "true" : "false"}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🏷</button>`;
+  return `<button type="button" class="nav-bm-pin" data-bm-builtin-toggle="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-pressed="${made ? "true" : "false"}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🏷 ${escapeHtml(label)}</button>`;
 }
 function builtInHideHtml(id, name, kind) {
   const label = t("Remove from my list");
-  return `<button type="button" class="nav-bm-del" data-bm-builtin-hide="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🗑</button>`;
+  return `<button type="button" class="nav-bm-del" data-bm-builtin-hide="${escapeHtml(id)}" data-bm-builtin-kind="${kind}" aria-label="${escapeHtml(label)}: ${name}" title="${escapeHtml(label)}">🗑 ${escapeHtml(label)}</button>`;
+}
+/** The Owner, 15 Dec 2026 ("Tidy the menus in bookmark card", layout C of the demo): a row no longer carries ✎ 🗑 🏷 side by
+ *  side. It has ONE ⋮ that opens a small menu holding them, with their words, and the two tabs' Put in / Take out. */
+function rowMenuHtml(name, items) {
+  if (!items) return "";
+  const more = t("More");
+  return `<span class="nav-bm-more-wrap"><button type="button" class="nav-bm-more" data-bm-more aria-haspopup="menu" aria-expanded="false" aria-label="${escapeHtml(more)}: ${name}" title="${escapeHtml(more)}">⋮</button><span class="nav-bm-menu" data-bm-menu role="menu" hidden>${items}</span></span>`;
+}
+const SECTION_WORDS = {
+  go: ["🎒", "Put in My Study On-the-Go", "Take out of My Study On-the-Go"],
+  list: ["📋", "Put in My List", "Take out of My List"],
+};
+function sectionItemsHtml(id, name) {
+  const cur = folderSectionOf(linkCtx.doc, id);
+  return Object.entries(SECTION_WORDS).map(([sec, [icon, put, out]]) => {
+    const label = t(cur === sec ? out : put);
+    return `<button type="button" class="nav-bm-menu-item" role="menuitem" data-bm-section="${sec}" data-bm-section-id="${escapeHtml(id)}" data-bm-section-on="${cur === sec ? "1" : ""}" aria-label="${escapeHtml(label)}: ${name}">${icon} ${escapeHtml(label)}</button>`;
+  }).join("");
 }
 function bookmarkLinkHtml(b) {
   const href = bookmarkHref(b);
@@ -170,9 +188,9 @@ function bookmarkLinkHtml(b) {
   // bookmark: it is only marked removed (I4, D6), Undo is offered at once, and Manage bookmarks can restore it later.
   const name = escapeHtml(b.name);
   const controls = b.builtIn
-    ? builtInBadge() + (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, true) : "") + builtInHideHtml(b.id, name, "bookmark")
-    : `<button type="button" class="nav-bm-del" data-bm-remove-bookmark="${escapeHtml(b.id)}" aria-label="${escapeHtml(t("Remove bookmark"))}: ${name}" title="${escapeHtml(t("Remove bookmark"))}">🗑</button>` +
-      (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, false) : "");
+    ? builtInBadge() + rowMenuHtml(name, (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, true) : "") + builtInHideHtml(b.id, name, "bookmark"))
+    : rowMenuHtml(name, `<button type="button" class="nav-bm-del" data-bm-remove-bookmark="${escapeHtml(b.id)}" aria-label="${escapeHtml(t("Remove bookmark"))}: ${name}" title="${escapeHtml(t("Remove bookmark"))}">🗑 ${escapeHtml(t("Remove bookmark"))}</button>` +
+      (linkCtx.editor ? builtInToggleHtml("bookmark", b.id, name, false) : ""));
   return `<div class="nav-bm-row" data-bm-row-id="${escapeHtml(b.id)}"><a class="nav-bm-link nav-bm-item" data-bm-open-id="${escapeHtml(b.id)}" href="${href}"><span class="nav-bm-mark" aria-hidden="true">🔖</span><span class="nav-bm-name"${b.moduleId === "quranrevival" ? ` data-bm-cap="${escapeHtml(b.id)}"` : ""}>${name}</span>${when}</a>` +
     controls + `</div>`;
 }
@@ -402,8 +420,8 @@ function folderNodeHtml(bookmarksDoc, folder, depth, expanded) {
   const head = folder.setForYou
     ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>`
     : folder.builtIn
-    ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>${builtInBadge()}${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, true) : ""}${builtInHideHtml(folder.id, name, "folder")}`
-    : `<button type="button" class="nav-bm-handle" data-bm-folder-handle aria-label="${escapeHtml(t("Move folder"))}: ${name}" title="${escapeHtml(t("Move folder"))}">⠿</button><span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span><button type="button" class="nav-bm-rename" data-bm-folder-rename aria-label="${escapeHtml(t("Rename folder"))}: ${name}" title="${escapeHtml(t("Rename folder"))}">✎</button><button type="button" class="nav-bm-del" data-bm-remove-folder="${escapeHtml(folder.id)}" aria-label="${escapeHtml(t("Remove folder"))}: ${name}" title="${escapeHtml(t("Remove folder"))}">🗑</button>${linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, false) : ""}`;
+    ? `<span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>${builtInBadge()}${rowMenuHtml(name, sectionItemsHtml(folder.id, name) + (linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, true) : "") + builtInHideHtml(folder.id, name, "folder"))}`
+    : `<button type="button" class="nav-bm-handle" data-bm-folder-handle aria-label="${escapeHtml(t("Move folder"))}: ${name}" title="${escapeHtml(t("Move folder"))}">⠿</button><span class="nav-bm-folder-name">\u{1F4C1} <span data-bm-folder-label>${name}</span></span>${rowMenuHtml(name, `<button type="button" class="nav-bm-rename" data-bm-folder-rename aria-label="${escapeHtml(t("Rename folder"))}: ${name}" title="${escapeHtml(t("Rename folder"))}">✎ ${escapeHtml(t("Rename folder"))}</button>` + sectionItemsHtml(folder.id, name) + (linkCtx.editor ? builtInToggleHtml("folder", folder.id, name, false) : "") + `<button type="button" class="nav-bm-del" data-bm-remove-folder="${escapeHtml(folder.id)}" aria-label="${escapeHtml(t("Remove folder"))}: ${name}" title="${escapeHtml(t("Remove folder"))}">🗑 ${escapeHtml(t("Remove folder"))}</button>`)}`;
   return `<details class="nav-bm-folder" data-bm-folder-id="${escapeHtml(folder.id)}" data-bm-parent-id="${escapeHtml(folder.parentId ?? "")}"${folder.builtIn ? " data-bm-builtin" : ""}${folder.setForYou ? " data-bm-set-for-you" : ""}${expanded ? " open" : ""} style="margin-left:${depth * 0.6}rem;">
     <summary><span class="nav-bm-folder-head">${head}</span></summary>
     ${inner}
@@ -458,6 +476,38 @@ function renderBookmarkList(bookmarksDoc, { expanded, groupBy, roster, editor = 
   );
 }
 
+// The Owner, 15 Dec 2026 (layout C): three tabs under Last read / Last played. My Study On-the-Go and My List show only the folders
+// put in them (folderSections, bookmarks.js); All is the whole card as it was, with its controls and Saved settings. The tab is
+// remembered on this device; the first time, the card opens on On-the-Go when it has something in it, otherwise on All.
+const TAB_KEY = "mmsa.bookmarkMenuTab";
+const TABS = [["go", "🎒", "On-the-Go"], ["list", "📋", "My List"], ["all", "📁", "All"]];
+function sectionFolders(bookmarksDoc, sec) {
+  const live = (bookmarksDoc?.folders ?? []).filter((f) => !f.removed && !f.setForYou);
+  const inSec = new Set(live.filter((f) => folderSectionOf(bookmarksDoc, f.id) === sec).map((f) => f.id));
+  const byId = new Map(live.map((f) => [f.id, f]));
+  // A folder whose parent (or any folder above it) is in the same tab is already shown inside it.
+  const coveredByParent = (f) => { let p = byId.get(f.parentId); const seen = new Set(); while (p && !seen.has(p.id)) { if (inSec.has(p.id)) return true; seen.add(p.id); p = byId.get(p.parentId); } return false; };
+  return live.filter((f) => inSec.has(f.id) && !coveredByParent(f));
+}
+function bookmarkMenuTab(bookmarksDoc) {
+  let v = null; try { v = localStorage.getItem(TAB_KEY); } catch { /* private mode */ }
+  if (TABS.some(([id]) => id === v)) return v;
+  return sectionFolders(bookmarksDoc, "go").length ? "go" : "all";
+}
+function setBookmarkMenuTab(v) { try { localStorage.setItem(TAB_KEY, v); } catch { /* private mode: it just doesn't stick */ } }
+function tabsHtml(tab) {
+  return `<div class="nav-bm-tabs" role="tablist">${TABS.map(([id, icon, label]) => `<button type="button" role="tab" class="nav-bm-tab" data-bm-tab="${id}" aria-selected="${id === tab ? "true" : "false"}">${icon} ${escapeHtml(t(label))}</button>`).join("")}</div>`;
+}
+const TAB_HINTS = {
+  go: "Your study for every day, like ONE PAGE after Fajr. Put a folder here from its ⋮ menu in All.",
+  list: "Your lists of āyāt on one subject, like Ayat of Saqinah. Put a folder here from its ⋮ menu in All.",
+};
+function sectionPaneHtml(bookmarksDoc, sec, expanded, editor, made) {
+  linkCtx = { doc: bookmarksDoc, times: getBookmarkTimesShown(), editor, made };
+  const title = sec === "go" ? `🎒 ${t("My Study On-the-Go")}` : `📋 ${t("My List")}`;
+  const rows = sectionFolders(bookmarksDoc, sec).map((f) => folderNodeHtml(bookmarksDoc, f, 0, expanded)).join("");
+  return `<div class="nav-bm-pane nav-bm-pane-${sec}"><p class="nav-bm-sec-title">${escapeHtml(title)}</p>${rows}<p class="nav-bm-hint">${escapeHtml(t(TAB_HINTS[sec]))}</p></div>`;
+}
 /** The controls above the list. Rendered with the list (not once at mount) so they always show the current stored value even after another tab changed it.
     Fix round -- the owner's own report: choosing Expanded/Collapsed from a
     native <select> is genuinely TWO taps on a touchscreen (open the picker,
@@ -575,6 +625,25 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     return groupHtml("☆", t("Saved settings"), rows, expanded);
   }
 
+  function closeRowMenus() {
+    listEl.querySelectorAll("[data-bm-menu]:not([hidden])").forEach((m) => { m.hidden = true; m.previousElementSibling?.setAttribute("aria-expanded", "false"); });
+  }
+  // A row's ⋮ menu shuts when one of its items is used (the item's own handler still runs: hiding does not detach it), and on any
+  // tap elsewhere in the card; Escape shuts it and goes back to its ⋮. Bound ONCE: listEl outlives every render.
+  listEl.addEventListener("click", (e) => {
+    if (e.target.closest?.("[data-bm-more]")) return;
+    if (e.target.closest?.("[data-bm-menu]")) { setTimeout(closeRowMenus, 0); return; }
+    closeRowMenus();
+  }, true);
+  listEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const menu = e.target.closest?.("[data-bm-menu]");
+    if (!menu) return;
+    e.preventDefault(); e.stopPropagation(); // Escape here shuts the menu, not the whole sheet (nav.js)
+    closeRowMenus();
+    menu.previousElementSibling?.focus();
+  });
+
   // 7 Oct 2026: the last removal, offered back for a few seconds ("Removed … · Undo"). Kept here, not in the DOM,
   // because every render replaces the list.
   let undo = null;
@@ -598,11 +667,13 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
     const editor = canMakeBuiltIn();
     const made = new Set([...builtInSettings.folders, ...builtInSettings.items].filter((x) => !x.retired).map((x) => x.id.slice(3)));
     const removed = removedBuiltIn(builtInSettings, hiddenIds);
+    const tab = bookmarkMenuTab(shown);
     listEl.innerHTML =
       lastPlacesHtml(bookmarksDoc, onLastPlace) +
-      controlsHtml() +
+      tabsHtml(tab) +
       `<p class="nav-bm-error" data-bm-nav-error role="alert" hidden></p>` +
       (undo ? `<div class="nav-bm-undo" data-bm-undo role="status"><span>${escapeHtml(undo.text)}</span><button type="button" data-bm-undo-btn>${escapeHtml(t("Undo"))}</button></div>` : "") +
+      (tab !== "all" ? sectionPaneHtml(shown, tab, getBookmarkMenuExpanded(), editor, made) : controlsHtml() +
       presetsHtml(bookmarksDoc, getBookmarkMenuExpanded()) +
       renderBookmarkList(shown, {
         expanded: getBookmarkMenuExpanded(),
@@ -613,7 +684,7 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
       }) +
       (removed.length
         ? `<details class="nav-bm-removed" data-bm-builtin-removed><summary>${escapeHtml(t("Removed built-in"))} (${removed.length})</summary>${removed.map((r) => `<div class="nav-bm-row"><span class="nav-bm-name">${r.kind === "folder" ? "\u{1F4C1}" : "🔖"} ${escapeHtml(r.name)}</span><button type="button" class="nav-bm-restore" data-bm-builtin-restore="${escapeHtml(r.id)}">${escapeHtml(t("Restore"))}</button></div>`).join("")}</details>`
-        : "");
+        : ""));
     if (openIds?.size) listEl.querySelectorAll("details[data-bm-folder-id]").forEach((d) => { if (openIds.has(d.dataset.bmFolderId)) d.open = true; });
     wireControls(bookmarksDoc, roster);
     paintCaptions(listEl, shown);
@@ -673,6 +744,40 @@ export function mountBookmarkMenu(navBarEl, { db, getTenantId, getPersonId, getB
       e.stopPropagation();
       setBookmarkMenuExpanded(!getBookmarkMenuExpanded());
       render(bookmarksDoc, roster);
+    });
+    listEl.querySelectorAll("[data-bm-tab]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setBookmarkMenuTab(btn.dataset.bmTab);
+        render(bookmarksDoc, roster);
+        listEl.querySelector(`[data-bm-tab="${btn.dataset.bmTab}"]`)?.focus();
+      });
+    });
+    listEl.querySelectorAll("[data-bm-more]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault(); e.stopPropagation(); // inside a <summary>: must not open/shut the folder
+        const menu = btn.nextElementSibling;
+        const open = menu.hidden;
+        closeRowMenus();
+        menu.hidden = !open;
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) menu.querySelector("button")?.focus();
+      });
+    });
+    // A tap on the menu's own edge (not an item) sits inside the folder's <summary>: it must not open/shut the folder.
+    listEl.querySelectorAll("[data-bm-menu]").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) { e.preventDefault(); e.stopPropagation(); } }));
+    listEl.querySelectorAll("[data-bm-section]").forEach((btn) => {
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault(); e.stopPropagation();
+        const id = btn.dataset.bmSectionId, sec = btn.dataset.bmSection, on = btn.dataset.bmSectionOn === "1";
+        const next = on ? null : sec;
+        let uid = null; try { uid = auth.currentUser?.uid ?? null; } catch { /* no uid: the stamp stays empty */ }
+        try {
+          await setFolderSection(db, { tenantId: getTenantId(), personId: getPersonId(), folderId: id, section: next, uid });
+          if (bookmarksDoc) bookmarksDoc.folderSections = { ...(bookmarksDoc.folderSections ?? {}), [id]: next }; // the page's own copy
+          render(bookmarksDoc, roster, { keepOpen: true });
+        } catch (err) { showError(err, true); }
+      });
     });
     wireFolderEdits(bookmarksDoc);
     wireRemovals(bookmarksDoc, roster);

@@ -1281,3 +1281,4 @@ total). Allocated by the MMSA Architect.
 16.66: Learn next Word groups: prepositions, kāna and its sisters. Allocated by the MMSA Architect.
 16.67: Learn next Word groups: six more lists. Allocated by the MMSA Architect.
 16.68: Learn next Word groups: kāna forms and a qāla list. Allocated by the MMSA Architect.
+16.69: Bookmarks card: On-the-Go, My List and All tabs. Allocated by the MMSA Architect.
