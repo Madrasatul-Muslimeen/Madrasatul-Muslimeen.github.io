@@ -4624,6 +4624,47 @@
   .ln-blk.is-open .ln-blk-switch > span { background: #5b34a0; }
   .ln-blk.is-open .ln-blk-switch > span::after { left: 18px; }
   .ln-blk-body { padding: 0.5rem 0.55rem 0.1rem; }
+  /* Word groups in Learn next (14 Dec 2026): prepositions with three study paths. */
+  .wg-lists, .wg-paths { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.2rem 0 0.4rem; }
+  .wg-lists button, .wg-paths button { flex: 1 1 auto; min-height: 40px; padding: 0.3rem 0.6rem; border: 1px solid #a98bdc; border-radius: 999px; background: #fff; color: #4b2a85; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .wg-lists button[aria-pressed="true"], .wg-paths button[aria-pressed="true"] { background: #5b34a0; border-color: #5b34a0; color: #fff; }
+  .wg-note { margin: 0.2rem 0 0.4rem; font-size: 0.8rem; color: #5c5470; }
+  .wg-step { margin: 0.6rem 0 0.4rem; }
+  .wg-step h4, .wg-use h5 { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 0.9rem; color: #1F3A6E; }
+  .wg-step h4 small, .wg-use h5 small { font-weight: 500; color: #5c5470; white-space: nowrap; }
+  .wg-bar { height: 5px; border-radius: 3px; background: #ece4f7; overflow: hidden; margin: 0 0 0.3rem; }
+  .wg-bar > i { display: block; height: 100%; background: #C9A24B; }
+  .wg-item { display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 48px; margin: 0 0 0.3rem; padding: 0.35rem 0.55rem; border: 1px solid #e3dcef; border-radius: 0.55rem; background: #fff; font: inherit; text-align: start; cursor: pointer; }
+  .wg-item.is-known { background: #f3fbf5; border-color: #b9dfc6; }
+  .wg-ar { flex: 0 0 auto; min-width: 3.2rem; font-family: "Amiri", "Scheherazade New", serif; font-size: 1.45rem; line-height: 1.5; color: #1F3A6E; text-align: center; }
+  .wg-mean { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .wg-mean b { font-size: 0.88rem; color: #222; }
+  .wg-mean small { font-size: 0.75rem; color: #5c5470; }
+  .wg-chip { flex: 0 0 auto; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.72rem; background: #eee; color: #444; }
+  .wg-chip.s-learning { background: #fff3d6; color: #7a5a00; }
+  .wg-chip.s-practising { background: #e3ecfb; color: #1F3A6E; }
+  .wg-chip.s-achieved, .wg-chip.s-mastered { background: #d9f2e1; color: #1E6B3C; }
+  .wg-back, .wg-link { border: 0; background: none; color: #4b2a85; font: inherit; font-weight: 600; padding: 0.4rem 0; min-height: 40px; cursor: pointer; }
+  .wg-head { display: flex; align-items: center; gap: 0.8rem; margin: 0.2rem 0 0.5rem; }
+  .wg-big { font-family: "Amiri", "Scheherazade New", serif; font-size: 2.4rem; line-height: 1.4; color: #1F3A6E; }
+  .wg-head b { display: block; font-size: 1rem; } .wg-head small { color: #5c5470; }
+  .wg-figs { display: flex; gap: 0.4rem; margin: 0 0 0.5rem; }
+  .wg-figs > div { flex: 1 1 0; padding: 0.35rem; border-radius: 0.5rem; background: #f6f2e4; text-align: center; }
+  .wg-figs b { display: block; font-size: 1rem; color: #1F3A6E; } .wg-figs small { font-size: 0.7rem; color: #5c5470; }
+  .wg-marks { margin: 0.4rem 0 0.6rem; padding: 0.5rem; border-radius: 0.55rem; background: #f1e9fb; }
+  .wg-marks h5, .wg-uses-h { margin: 0 0 0.3rem; font-size: 0.9rem; color: #4b2a85; }
+  .wg-mark-row { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .wg-mark-row button { flex: 1 1 5.5rem; min-height: 40px; border: 1px solid #a98bdc; border-radius: 0.45rem; background: #fff; color: #4b2a85; font: inherit; font-size: 0.8rem; cursor: pointer; }
+  .wg-mark-row button[aria-pressed="true"] { background: #5b34a0; border-color: #5b34a0; color: #fff; }
+  .wg-use { margin: 0.5rem 0 0.7rem; }
+  .wg-term { margin: 0 0 0.2rem; font-family: "Amiri", serif; color: #8a6a1f; }
+  .wg-ex { display: block; width: 100%; margin: 0 0 0.35rem; padding: 0.45rem 0.55rem; border: 1px solid #e8dfc7; border-radius: 0.5rem; background: #fffdf7; font: inherit; text-align: start; cursor: pointer; }
+  .wg-ex-ar { display: block; font-family: "Amiri", "Scheherazade New", serif; font-size: 1.3rem; line-height: 1.9; color: #222; text-align: right; }
+  .wg-ex-ar mark { background: #f3e2b3; color: #1F3A6E; border-radius: 4px; padding: 0 2px; }
+  .wg-ex-ref { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.72rem; color: #8a6a1f; }
+  .wg-ex-tr { display: block; margin-top: 0.15rem; font-size: 0.8rem; color: #444; }
+  .wg-more summary { cursor: pointer; font-size: 0.8rem; color: #4b2a85; min-height: 32px; }
+  .wg-more p { font-size: 0.75rem; color: #5c5470; word-break: break-word; }
   .ln-blk-body[hidden] { display: none !important; }
   .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge, .ln-blk-body > .ln-tiles { margin-bottom: 0.5rem; }
   .ln-blk-body > .ln-note, .ln-blk-body > .vocab-badge { border-color: transparent; } /* the block is the box now; each keeps its own tint */
@@ -8635,6 +8676,7 @@
     import { loadLemmaDictionary, loadBanglaLemmaDictionary, lemmaDictionaryEntry } from "./js/lemma-dictionary.js";
     import { loadLemmaMeaningGroups, sameMeaningLemmas, meaningGroupOf } from "./js/lemma-meaning-groups.js";
     import { loadLearnNext, loadLearnNextLevels, rowsForLevel, unitOfLevel, LEARN_NEXT_LEVELS, firstUnknownRow, milestoneFigures, visibleRows, placeOfRow, stepRange, wordShare, formatShare, LEARN_NEXT_PAGE, vocabBadgeFigures, vocabStepFill } from "./js/learn-next.js";
+    import { WORD_GROUPS, loadWordGroup, pathSteps, ayahWithMark, isKnownState, WG_STATES } from "./js/word-groups.js";
     // The Owner, 15 Nov 2026 (Learn next demo): "Words you already know", the sheet's first step -- every group ticked by the reader.
     import { loadKnownGroups, asmaGroupsOfNames, lemmasOfAsmaGroups, knownGroupFigures, KNOWN_LANGUAGE_GROUP, knownGroupLemmas, excludedFromSteps, stepRowsExcluding } from "./js/known-groups.js";
     import { knownGroupSettingsFromTenantDoc, knownTitleFor, knownTitleIsMine, withKnownTitle, withKnownGroupHidden, isKnownGroupHidden, visibleKnownGroupKeys, saveKnownGroupSettings, KNOWN_HEADING_KEY, KNOWN_SETTINGS_FIELD } from "./js/known-group-settings.js";
@@ -21509,7 +21551,7 @@
       // this lemma spans, in ONE document write, but only when the lemma's
       // OWN known-ness actually changed (a re-save of the same state, or a
       // claim that still awaits confirmation, moves nothing).
-      if (levelTotalLive(level) && wasLemmaKnown !== isLemmaKnown) {
+      if (levelTotalLive(level) && wasLemmaKnown !== isLemmaKnown && !override?.noTotal) {
         try {
           // Architect review: the Word Card's own lemma list may still be
           // loading -- an empty list made the delta 0 and the total never
@@ -22314,8 +22356,10 @@
             blk.setAttribute("aria-expanded", String(open));
             blk.closest("[data-ln-blk]")?.classList.toggle("is-open", open);
             const body = el.querySelector(`[data-ln-blk-body="${id}"]`); if (body) body.hidden = !open;
+            if (id === "groups" && open) ensureWordGroup();
             return;
           }
+          if (e.target.closest("[data-wg]")) { wordGroupClick(e); return; }
           if (e.target.closest("[data-ln-more]")) { learnNextShown += LEARN_NEXT_PAGE; renderLearnNextSheet(true); return; }
           if (e.target.closest("[data-ln-review-go]")) {
             openVocabulary({ mode: "menu", step: null, onlyNew: false }).then(() => vocabAction("review")).catch((error) => console.warn("Vocabulary", error));
@@ -22439,6 +22483,7 @@
             ? lnBlockHtml("intro", t("About"), `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>`)
               + lnBlockHtml("badge", t("Vocabulary"), vocabBadgeHtml())
               + lnBlockHtml("grid", t("Coverage"), `<div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`)
+              + lnBlockHtml("groups", t("Word groups"), wordGroupsBodyHtml())
             : `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
           <div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`}
           ${groupsOn ? knownPanelHtml() : showing}
@@ -22450,7 +22495,7 @@
     }
     /** QR B2: the WbW tab's three blocks and whether each is open. Every opening of Learn next starts them as the Owner asked
      *  (the intro open, the other two closed); the sheet's own redraws (a step tapped, 100 more) keep what the reader chose. */
-    const LN_BLOCKS_START = { intro: true, badge: false, grid: false };
+    const LN_BLOCKS_START = { intro: true, badge: false, grid: false, groups: false };
     let learnNextBlocks = { ...LN_BLOCKS_START };
     function lnBlockHtml(id, title, body) {
       const open = !!learnNextBlocks[id];
@@ -22458,6 +22503,120 @@
             <button type="button" class="ln-blk-head" data-ln-blk-toggle="${id}" aria-expanded="${open}" aria-controls="lnBlk-${id}"><span class="ln-blk-title">${escapeHtml(title)}</span><span class="ln-blk-switch" aria-hidden="true"><span></span></span></button>
             <div class="ln-blk-body" id="lnBlk-${id}" data-ln-blk-body="${id}"${open ? "" : " hidden"}>${body}</div>
           </section>`;
+    }
+    // ---- Word groups in Learn next (the Owner, 14 Dec 2026): prepositions, with three study paths ----------------------
+    // The group file loads the first time its block is opened (I9). ONE mark: a word's mark is its Word card's own lemma
+    // mark (WbW, vocabWrite); a joined letter (بِ لِ كَ وَ تَ) has no dictionary word, so it has its own mark key
+    // ("prefix:" + the letter), written the same way and moving no whole-Qur'an word total.
+    const wg = { list: WORD_GROUPS[0].id, path: null, item: null, data: null, err: "", busy: false };
+    try { wg.path = localStorage.getItem("wgPath") || null; } catch { /* private mode: the first path */ }
+    const wgL = (o) => (o ? (getAppLang() === "bn" && o.bn ? o.bn : o.en) : "");
+    const wgStateOf = (it) => vocabStateOf(it.key);
+    const WG_STATE_NAME = { not_started: "Not started", learning: "Learning", practising: "Practising", achieved: "Achieved", mastered: "Mastered" };
+    function ensureWordGroup() {
+      if (wg.data && wg.data.id === wg.list) return;
+      wg.err = "";
+      loadWordGroup(wg.list).then((data) => { wg.data = data; paintWordGroups(); })
+        .catch((error) => { wg.err = error?.message || String(error); paintWordGroups(); });
+    }
+    function paintWordGroups() {
+      const body = document.querySelector('#learnNextSheet [data-ln-blk-body="groups"]');
+      if (body) body.innerHTML = wordGroupsBodyHtml();
+    }
+    function wordGroupsBodyHtml() {
+      const g = wg.data;
+      if (!g || g.id !== wg.list) {
+        return wg.err ? `<p class="ln-note" role="alert">${escapeHtml(wg.err)} <button type="button" class="wg-link" data-wg="retry">${escapeHtml(t("Try again"))}</button></p>`
+          : `<p class="ln-note">${escapeHtml(t("Loading…"))}</p>`;
+      }
+      if (wg.item) return wordGroupItemHtml(g, g.items.find((it) => it.id === wg.item));
+      const lists = WORD_GROUPS.length > 1
+        ? `<div class="wg-lists" role="group" aria-label="${escapeHtml(t("Word groups"))}">${WORD_GROUPS.map((x) => `<button type="button" data-wg="list" data-wg-id="${x.id}" aria-pressed="${x.id === wg.list}">${escapeHtml(wgL(x))}</button>`).join("")}</div>` : "";
+      const { path, steps } = pathSteps(g, wg.path, wgStateOf);
+      const paths = `<div class="wg-paths" role="group" aria-label="${escapeHtml(t("Study path"))}">${g.paths.map((p) => `<button type="button" data-wg="path" data-wg-id="${p.id}" aria-pressed="${p.id === path.id}">${escapeHtml(wgL(p))}</button>`).join("")}</div>`;
+      const stepHtml = steps.map(({ step, items, known, share, j30 }) => {
+        const right = path.showJ30 ? (j30 ? t("{n} times in Juz ʿAmma", { n: num(j30) }) : "") : share ? `${num(share)}% ${wgL(g.unit)}` : "";
+        return `<section class="wg-step"><h4><span>${escapeHtml(wgL(step))}</span><small>${escapeHtml(t("{k} of {n} known", { k: num(known), n: num(items.length) }))}</small></h4>
+          <div class="wg-bar"><i style="width:${items.length ? Math.round((100 * known) / items.length) : 0}%"></i></div>
+          ${right ? `<p class="wg-note">${escapeHtml(right)}</p>` : ""}
+          ${items.map((it) => { const s = wgStateOf(it); return `<button type="button" class="wg-item${isKnownState(s) ? " is-known" : ""}" data-wg="item" data-wg-id="${escapeHtml(it.id)}">
+            <span class="wg-ar" lang="ar" dir="rtl">${escapeHtml(it.ar)}</span>
+            <span class="wg-mean"><b>${escapeHtml(it.tr)} · ${escapeHtml(wgL(it))}</b><small>${escapeHtml(t("{n} times", { n: num(Number(it.n).toLocaleString("en-US")) }))}${path.showJ30 && it.j30 != null ? ` · ${escapeHtml(t("{n} in Juz ʿAmma", { n: num(it.j30) }))}` : ""}${it.kind === "prefix" ? ` · ${escapeHtml(t("joined letter"))}` : ""}</small></span>
+            <span class="wg-chip s-${s}">${escapeHtml(t(WG_STATE_NAME[s] ?? s))}</span></button>`; }).join("")}
+        </section>`;
+      }).join("");
+      return `${lists}<p class="ln-note">${escapeHtml(wgL(g.about))}</p>${paths}<p class="wg-note">${escapeHtml(wgL(path.lead))}</p>${stepHtml}`;
+    }
+    function wordGroupExHtml(g, e) {
+      const a = g.ayahs?.[e.k];
+      if (!a) return "";
+      const [s, ay] = e.k.split(":");
+      return `<button type="button" class="wg-ex" data-wg="open" data-wg-id="${escapeHtml(`${s}:${ay}:${e.p}`)}">
+        <span class="wg-ex-ar" lang="ar" dir="rtl">${ayahWithMark(g, e.k, e.p, escapeHtml)}</span>
+        <span class="wg-ex-ref"><span>${escapeHtml(g.surahNames?.[s] ?? "")} ${escapeHtml(num(e.k))}</span><span>${escapeHtml(getAppLang() === "bn" && e.wb ? e.wb : e.we)}</span></span>
+        <span class="wg-ex-tr"${getAppLang() === "bn" ? ' lang="bn"' : ""}>${escapeHtml(getAppLang() === "bn" && a.bn ? a.bn : a.en)}</span></button>`;
+    }
+    function wordGroupItemHtml(g, it) {
+      if (!it) { wg.item = null; return wordGroupsBodyHtml(); }
+      const s = wgStateOf(it);
+      const figs = [[Number(it.n).toLocaleString("en-US"), it.kind === "near" ? t("times") : t("places")]];
+      if (it.kind !== "near" && g.total) figs.push([`${((100 * it.n) / g.total).toFixed(1)}%`, wgL(g.unit)]);
+      if (it.j30 != null) figs.push([String(it.j30), t("in Juz ʿAmma")]);
+      if (it.rank) figs.push([`#${it.rank}`, t("Learn next")]);
+      const markNote = it.kind === "prefix"
+        ? t("A joined letter has no dictionary word of its own, so it keeps its own mark, here in Learn next.")
+        : t("The same mark as this word's Word card (WbW). Marking it here marks the Word card, and the other way round.");
+      let body = "";
+      if (it.uses) {
+        body = it.uses.map((u) => `<section class="wg-use"><h5><span>${escapeHtml(wgL(u))}</span><small>${escapeHtml(u.n == null ? t("counted with the use above") : `${num(Number(u.n).toLocaleString("en-US"))}×`)}</small></h5>
+          ${u.term ? `<p class="wg-term" lang="ar" dir="rtl">${escapeHtml(u.term)}</p>` : ""}
+          ${u.n != null ? `<div class="wg-bar"><i style="width:${Math.max(2, Math.round((100 * u.n) / it.n))}%"></i></div>` : ""}
+          ${u.ex.map((e) => wordGroupExHtml(g, e)).join("")}
+          ${u.more?.length > u.ex.length ? `<details class="wg-more"><summary>${escapeHtml(t("More āyāt"))} (${num(u.more.length)})</summary><p>${u.more.map((m) => escapeHtml(num(m))).join(" · ")}</p></details>` : ""}
+        </section>`).join("") + (it.other ? `<p class="wg-note">${escapeHtml(t("{n} more places have a word-by-word meaning that doesn't fit these uses yet.", { n: num(it.other) }))}</p>` : "");
+      } else {
+        body = (it.ex ?? []).map((e) => wordGroupExHtml(g, e)).join("") + (it.kind === "near" ? `<p class="wg-note">${escapeHtml(t("The count is every use of this dictionary word, not only as a preposition."))}</p>` : "");
+      }
+      return `<button type="button" class="wg-back" data-wg="back">← ${escapeHtml(t("All {what}", { what: wgL(WORD_GROUPS.find((x) => x.id === g.id)) }))}</button>
+        <div class="wg-head"><span class="wg-big" lang="ar" dir="rtl">${escapeHtml(it.ar)}</span><div><b>${escapeHtml(it.tr)}</b><small>${escapeHtml(wgL(it))}</small></div></div>
+        <div class="wg-figs">${figs.map(([v, l]) => `<div><b>${escapeHtml(num(v))}</b><small>${escapeHtml(l)}</small></div>`).join("")}</div>
+        ${it.dict ? `<p class="wg-note">${escapeHtml(t("App dictionary"))}: ${escapeHtml(wgL(it.dict))}</p>` : ""}
+        ${it.note ? `<p class="wg-note">${escapeHtml(wgL(it.note))}</p>` : ""}
+        <section class="wg-marks" aria-label="${escapeHtml(t("My progress"))}"><h5>${escapeHtml(t("My progress"))}</h5>
+          <div class="wg-mark-row">${WG_STATES.map((x) => `<button type="button" data-wg="mark" data-wg-id="${x}" aria-pressed="${x === s}"${wg.busy ? " disabled" : ""}>${escapeHtml(t(WG_STATE_NAME[x]))}</button>`).join("")}</div>
+          <p class="wg-note">${escapeHtml(markNote)}</p></section>
+        <h5 class="wg-uses-h">${escapeHtml(it.uses ? t("Uses") : t("In the Qur'an"))}</h5>
+        <p class="wg-note">${escapeHtml(t("Tap an āyah to open it with this word's Word card."))}</p>
+        ${body}`;
+    }
+    async function wordGroupClick(e) {
+      const b = e.target.closest("[data-wg]");
+      const what = b.dataset.wg, id = b.dataset.wgId;
+      const scrollTop = () => document.querySelector('#learnNextSheet [data-ln-blk="groups"]')?.scrollIntoView({ block: "start" });
+      if (what === "retry") { ensureWordGroup(); paintWordGroups(); return; }
+      if (what === "list") { wg.list = id; wg.item = null; ensureWordGroup(); paintWordGroups(); return; }
+      if (what === "path") { wg.path = id; try { localStorage.setItem("wgPath", id); } catch { /* not kept */ } paintWordGroups(); return; }
+      if (what === "item") { wg.item = id; paintWordGroups(); scrollTop(); return; }
+      if (what === "back") { wg.item = null; paintWordGroups(); scrollTop(); return; }
+      if (what === "mark") {
+        const it = wg.data?.items.find((x) => x.id === wg.item);
+        if (!it || wg.busy || !WG_STATES.includes(id)) return;
+        wg.busy = true; paintWordGroups();
+        try {
+          if (it.kind === "prefix") await runLemmaProgressAction({ kind: "state", state: id }, "wbw", null, { lemmaId: it.key, refs: [], noTotal: true });
+          else await vocabWrite([{ lemma: it.key, state: id }]);
+        } finally { wg.busy = false; renderLearnNextSheet(true); }
+        return;
+      }
+      if (what === "open") {
+        const [surah, ayah, position] = id.split(":").map(Number);
+        if (!surah || !ayah || !position) return;
+        learnNextScroll = document.querySelector("#learnNextSheet [data-ln-scroll]")?.scrollTop ?? 0;
+        closeLearnNextSheet();
+        await openWordOccurrenceAt(surah, ayah, position, "read");
+        const undo = landVocabWord(surah, ayah, position);
+        setAppReturn(t("Back to Learn next"), "", () => { renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
+      }
     }
     async function openLearnNextSheet() {
       learnNextBlocks = { ...LN_BLOCKS_START };

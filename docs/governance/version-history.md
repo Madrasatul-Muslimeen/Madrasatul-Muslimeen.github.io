@@ -1278,3 +1278,4 @@ total). Allocated by the MMSA Architect.
 16.62: Scholars Database v1.8 to v1.13. Allocated by the MMSA Architect.
 16.63: Hadith card text size and harakāt. Allocated by the MMSA Architect.
 16.65: Read on āyah menu matches ONE Ayah menu. Allocated by the MMSA Architect.
+16.66: Learn next Word groups: prepositions, kāna and its sisters. Allocated by the MMSA Architect.
