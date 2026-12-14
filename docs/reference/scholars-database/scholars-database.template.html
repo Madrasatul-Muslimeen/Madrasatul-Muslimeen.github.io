@@ -1,4 +1,4 @@
-<title>Scholars Database</title>
+<title>Scholars Database</title><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar's generation from the Ṣaḥābah onward. Each century heading carries four notes: the ruling powers, the Christian-era years, the wider world, and major events. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
 <style id="st">
 /* Layout: the Owner's own grid (v1.1) kept as the spine: one table by century, colour-coded name blocks;
@@ -92,6 +92,53 @@ tr.century td .cauth button { min-height: 32px; margin-left: 8px; font-size: 0.7
 .life-auth.draft { background: var(--draft); border-radius: 6px; padding: 4px 6px; box-shadow: inset 0 -2px 0 0 var(--draft-edge); }
 @media (max-width: 640px) { h1 { font-size: 1.3rem; } th { font-size: 0.92rem; } .ar { font-size: 1.45rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* v1.7 (14 Dec 2026): a spreadsheet-like grid. Click a cell to select it; arrows move; Enter, F2 or a double-click edits;
+   typing starts editing; Tab moves right; Esc cancels; Ctrl+Z undoes. Column letters follow the column's place, as in Excel. */
+:root { --sel: #2563eb; --early: #e0f2f1; --early-edge: #0f766e; --thinker: #fde8ef; --thinker-edge: #be185d; --chip: #ffffff; }
+:root[data-theme="dark"] { --early: #12302d; --early-edge: #2dd4bf; --thinker: #3a1626; --thinker-edge: #f472b6; --chip: #1b2233; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --early: #12302d; --early-edge: #2dd4bf; --thinker: #3a1626; --thinker-edge: #f472b6; --chip: #1b2233; } }
+.sw.early { background: var(--early); border-color: var(--early-edge); }
+.sw.thinker { background: var(--thinker); border-color: var(--thinker-edge); }
+td.name.early { background: var(--early); border-left-color: var(--early-edge); }
+td.name.thinker { background: var(--thinker); border-left-color: var(--thinker-edge); }
+.c-gen { width: 13rem; }
+th { cursor: pointer; user-select: none; vertical-align: bottom; }
+th.c-act { cursor: default; }
+th .ltr { display: inline-block; min-width: 1.4em; margin-right: 6px; padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--head-fg) 16%, transparent); font-size: 0.78rem; text-align: center; }
+th .srt { margin-left: 6px; font-size: 0.8rem; opacity: 0.85; }
+tr.filters th { top: var(--hrow, 58px); background: var(--surface); padding: 4px; cursor: default; border-color: var(--rule); }
+tr.filters input { width: 100%; box-sizing: border-box; font: 0.8rem var(--sans); min-height: 32px; padding: 0 8px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); }
+td[data-col] { cursor: cell; position: relative; }
+td.sel { outline: 2px solid var(--sel); outline-offset: -2px; }
+td.editing { outline: 3px solid var(--sel); outline-offset: -3px; cursor: text; }
+td.editing [data-k] { background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 3px; min-height: 1.2em; display: block; }
+td.editing span.pl [data-k] { display: inline-block; min-width: 4em; }
+td.name select { margin-top: 6px; font: 0.78rem var(--sans); min-height: 30px; }
+.gen-no { font-weight: 700; display: block; }
+.gen-note { display: block; margin-top: 6px; font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+.gen-era { display: inline-block; margin-top: 4px; font-size: 0.72rem; font-weight: 600; padding: 0 6px; border-radius: 999px; border: 1px solid var(--rule-strong); color: var(--muted); }
+tr.century td { padding: 10px 10px 12px; }
+tr.century td .cwrap { flex-direction: column; align-items: stretch; width: min(calc(100vw - 72px), 1840px); max-width: none; gap: 8px; }
+.ctitle { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-transform: none; letter-spacing: normal; font-weight: 400; }
+@media (max-width: 900px) { .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .chips { grid-template-columns: 1fr; } }
+.chip { background: var(--chip); border: 1px solid var(--rule-strong); border-radius: 10px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.45; min-width: 0; cursor: cell; }
+.chip.draft { background: var(--draft); box-shadow: inset 0 -2px 0 0 var(--draft-edge); }
+.chip.sel { outline: 2px solid var(--sel); outline-offset: -2px; }
+.chip.editing { outline: 3px solid var(--sel); outline-offset: -3px; cursor: text; }
+.chip > b { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.chip .ln { display: block; padding-left: 0.9em; text-indent: -0.9em; }
+.chip .ln + .ln { margin-top: 3px; }
+.chip .ce { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chip small { display: block; color: var(--muted); font-size: 0.72rem; margin-top: 2px; }
+.chip [data-ck] { white-space: pre-wrap; }
+.ctitle button { min-height: 32px; font-size: 0.75rem; text-transform: none; letter-spacing: normal; }
+.act button.ins { color: var(--accent); border-color: var(--accent); }
+.scheme { font-size: 0.8rem; color: var(--muted); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; line-height: 1.5; }
+.scheme summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+.keys { font-size: 0.76rem; color: var(--muted); width: 100%; }
+kbd { font: 600 0.72rem var(--sans); border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
 </style>
 <div id="app"></div>
 <script type="application/json" id="data">__DATA__</script>
@@ -99,11 +146,31 @@ tr.century td .cauth button { min-height: 32px; margin-left: 8px; font-size: 0.7
 (() => {
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const COLS_NEW = ["approaches", "madhab", "quranWorks", "source"];
-const TYPES = { madhab: "Madhab scholars / legal codifiers", collector: "Hadith collectors (classical masters)", modern: "Commentators, aggregators & modern authenticators", mufassir: "Mufassirūn (Qurʾān commentators)" };
-let editing = false, dirty = false;
+const TYPES = { early: "Ṣaḥābah, Tābiʿūn & early imams", madhab: "Madhab scholars / legal codifiers", collector: "Hadith collectors (classical masters)",
+  mufassir: "Mufassirūn (Qurʾān commentators)", thinker: "Creed, uṣūl, history, spirituality & reform", modern: "Commentators, aggregators & modern authenticators" };
+// v1.7 column order: Lifespan moved right after the name; Generation right after Approaches. `keys` are the fields a cell edits.
+const COLS = [
+  { id: "cent", label: "Century", cls: "c-cent", keys: ["century"] },
+  { id: "name", label: "Scholar Name Block", cls: "c-name", keys: ["en", "ar"] },
+  { id: "life", label: "Lifespan", cls: "c-life", keys: ["lifeAH", "lifeCE", "authority"], small: "+ political authority" },
+  { id: "geo", label: "Geographic Matrix", cls: "c-geo", keys: ["birth", "study", "lived", "death"] },
+  { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"] },
+  { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works"] },
+  { id: "approaches", label: "Approaches", cls: "c-appr", keys: ["approaches"] },
+  { id: "gen", label: "Generation", cls: "c-gen new", keys: ["generation", "genNote"], small: "new in v1.7" },
+  { id: "madhab", label: "Madhab / group", cls: "c-madhab", keys: ["madhab"] },
+  { id: "quranWorks", label: "Qurʾān works", cls: "c-qw", keys: ["quranWorks"] },
+  { id: "source", label: "Open source & rights", cls: "c-src", keys: ["source"] },
+];
+const LETTER = i => String.fromCharCode(65 + i);
+const CHIPS = [["authority", "1 · Islamic authority"], ["ce", "2 · Christian era"], ["world", "3 · Christian & other powers"], ["events", "4 · Major political & religious events"]];
+let dirty = false, sel = null, edit = null, sortBy = null, sortDir = 1;
+const filters = {}, undo = [], redo = [];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
+const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
+const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft);
 const app = document.getElementById("app");
 
 app.innerHTML = `<div class="wrap">
@@ -111,142 +178,253 @@ app.innerHTML = `<div class="wrap">
   <p class="sub">Master chronological grid of scholars, hadith compilers and mufassirūn, by century of death · <span id="ver"></span></p>
   <div class="bar">
     <div class="legend">
-      <span><i class="sw madhab"></i>${TYPES.madhab}</span>
-      <span><i class="sw collector"></i>${TYPES.collector}</span>
-      <span><i class="sw modern"></i>${TYPES.modern}</span>
-      <span><i class="sw mufassir"></i>${TYPES.mufassir}</span>
+      ${Object.keys(TYPES).map(t => `<span><i class="sw ${t}"></i>${TYPES[t]}</span>`).join("")}
       <span><i class="sw draft"></i>Claude's draft: check it, then press ✓ Checked</span>
     </div>
     <div class="tools">
       <input id="find" type="search" placeholder="Find a name, place, book or Approach" aria-label="Find">
-      <select id="typeSel" aria-label="Show"><option value="">All rows</option><option value="draft">Drafts to check</option><option value="madhab">Madhab scholars</option><option value="collector">Hadith collectors</option><option value="modern">Commentators &amp; modern</option><option value="mufassir">Mufassirūn</option></select>
-      <button id="editBtn" aria-pressed="false">✎ Edit</button>
-      <button id="addBtn" class="edit-only">+ Add a scholar</button>
+      <select id="typeSel" aria-label="Show"><option value="">All rows</option><option value="draft">Drafts to check</option>${Object.keys(TYPES).map(t => `<option value="${t}">${TYPES[t]}</option>`).join("")}</select>
+      <button id="addBtn">+ Add a scholar</button>
+      <button id="undoBtn" disabled title="Ctrl+Z">↶ Undo</button>
       <button id="saveBtn" class="primary" disabled>Save</button>
       <button id="dlBtn">Download .html</button>
+      <button id="csvBtn">Download .csv</button>
     </div>
+    <p class="keys">Like a spreadsheet: click a cell, move with <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd>, edit with <kbd>Enter</kbd>, <kbd>F2</kbd>, a double-click or just type. <kbd>Tab</kbd> moves on, <kbd>Esc</kbd> cancels, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy and paste. Click a column title to sort; type in the box under it to filter.</p>
     <div class="status" id="status" role="status"></div>
   </div>
+  <details class="scheme"><summary>How the Generation column counts</summary><span id="scheme"></span></details>
   <p class="count" id="count"></p>
   <div class="scroll"><table id="tbl">
-    <thead><tr>
-      <th class="c-cent">Century (A)</th><th class="c-name">Scholar Name Block (B)</th><th class="c-geo">Geographic Matrix (C)</th>
-      <th class="c-notes">Hadith Status &amp; Modern Authenticity Notes (D)</th><th class="c-life">Lifespan (E)<small>+ political authority, new in v1.3</small></th><th class="c-works">Seminal Works (F)</th>
-      <th class="c-appr new">Approaches (G)<small>new in v1.2</small></th><th class="c-madhab new">Madhab / group (H)<small>new in v1.2</small></th>
-      <th class="c-qw new">Qurʾān works (I)<small>new in v1.2</small></th><th class="c-src new">Open source &amp; rights (J)<small>new in v1.2</small></th>
-      <th class="c-act">Action</th>
-    </tr></thead><tbody id="tb"></tbody></table></div>
+    <thead><tr id="hrow">${COLS.map((c, i) => `<th class="${c.cls}" data-sort="${c.id}" tabindex="0"><span class="ltr">${LETTER(i)}</span>${esc(c.label)}<span class="srt"></span>${c.small ? `<small>${esc(c.small)}</small>` : ""}</th>`).join("")}<th class="c-act">Action</th></tr>
+    <tr class="filters">${COLS.map(c => `<th><input data-f="${c.id}" type="search" placeholder="Filter" aria-label="Filter ${esc(c.label)}"></th>`).join("")}<th></th></tr></thead>
+    <tbody id="tb"></tbody></table></div>
 </div>`;
 
 const $ = id => document.getElementById(id);
 const status = (t, cls = "") => { const s = $("status"); s.textContent = t; s.className = "status " + cls; };
-const ed = () => editing ? ' contenteditable="true"' : "";
-const cell = (r, k, cls = "") => `<td class="${cls}${!r.draft && r.draftNew && COLS_NEW.includes(k) ? " draft" : ""}"><div data-k="${k}"${ed()}>${esc(r[k])}</div></td>`;
+const rowOf = id => DATA.rows.find(x => x.id === id);
 
+function cellHTML(r, c) {
+  const k = (key, tag = "div", extra = "") => `<${tag} data-k="${key}"${extra}>${esc(r[key])}</${tag}>`;
+  const draftNew = !r.draft && r.draftNew && COLS_NEW.includes(c.keys[0]);
+  const genDraft = !r.draft && r.genDraft && c.id === "gen";
+  const cls = `${c.cls.replace(" new", "")}${draftNew || genDraft ? " draft" : ""}`;
+  let inner;
+  switch (c.id) {
+    case "name": inner = `<span class="en" data-k="en">${esc(r.en)}</span><span class="ar" data-k="ar" lang="ar">${esc(r.ar)}</span>${r.by === "Claude" ? `<span class="tag">${r.checkedBy ? "Claude · checked" : "Claude's draft"}</span>` : ""}`;
+      return `<td class="name ${esc(r.type)}" data-col="name">${inner}</td>`;
+    case "life": inner = `<span class="life-ah" data-k="lifeAH">${esc(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${esc(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${esc(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
+    case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${esc(r[x])}</span></span>`).join(""); break;
+    case "gen": inner = `<span class="gen-no" data-k="generation">${esc(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${esc(r.genNote)}</span>`; break;
+    default: inner = k(c.keys[0]);
+  }
+  return `<td class="${cls}" data-col="${c.id}">${inner}</td>`;
+}
+function centuryHTML(c) {
+  const ca = (DATA.centuries || {})[c] || {};
+  const chip = ([key, title]) => {
+    let body;
+    if (key === "authority") body = String(ca.authority || "").split("\n").filter(Boolean).map(l => `<span class="ln">${esc(l)}</span>`).join("");
+    else if (key === "ce") body = `<span class="ce">${esc(ca.ce)}</span><small>${esc(ca.ceNote)}</small>`;
+    else body = esc(ca[key]);
+    return `<div class="chip${ca.draft ? " draft" : ""}" data-chip="${key}" data-c="${c}"><b>${title}</b><div data-ck="${key}">${body}</div></div>`;
+  };
+  return `<tr class="century" data-c="${c}"><td colspan="${COLS.length + 1}"><div class="cwrap"><div class="ctitle"><span>${ord(c)} century AH</span>${ca.draft ? `<button data-act="cok" data-c="${c}">✓ Checked</button>` : ""}</div><div class="chips">${CHIPS.map(chip).join("")}</div></div></td></tr>`;
+}
+function ordered() {
+  const rows = DATA.rows.slice();
+  if (!sortBy || sortBy === "cent") { rows.sort((a, b) => sortDir * (cnum(a.century) - cnum(b.century) || deathAH(a) - deathAH(b))); return rows; }
+  const key = { name: r => r.en, life: deathAH, gen: r => r.genNo ?? 999, geo: r => r.birth }[sortBy] || (r => r[COLS.find(c => c.id === sortBy).keys[0]]);
+  return rows.sort((a, b) => { const x = key(a), y = key(b); return sortDir * (typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), undefined, { numeric: true })); });
+}
 function render() {
   $("ver").textContent = `${DATA.version} · ${DATA.date}`;
+  $("scheme").textContent = DATA.genScheme || "";
+  const grouped = !sortBy || sortBy === "cent";
   let html = "", last = null;
-  for (const r of DATA.rows) {
+  for (const r of ordered()) {
     const c = cnum(r.century);
-    if (c !== last) {
-      const ca = (DATA.centuries || {})[c];
-      const auth = ca && (ca.authority || editing) ? `<span class="cauth${ca.draft ? " draft" : ""}"><b>Political authority:</b> <span data-ck="${c}"${ed()}>${esc(ca.authority || "")}</span>${ca.draft ? `<button data-act="cok" data-c="${c}">✓ Checked</button>` : ""}</span>` : "";
-      html += `<tr class="century" data-c="${c}"><td colspan="11"><div class="cwrap"><span>${ord(c)} century AH</span>${auth}</div></td></tr>`; last = c;
-    }
-    const needsCheck = r.draft || r.draftNew || r.authorityDraft;
-    html += `<tr data-id="${esc(r.id)}" class="${r.draft ? "draft" : ""}">
-      <td class="c-cent"><div data-k="century"${ed()}>${esc(r.century)}</div></td>
-      <td class="name ${esc(r.type)}"><span class="en" data-k="en"${ed()}>${esc(r.en)}</span><span class="ar" data-k="ar" lang="ar"${ed()}>${esc(r.ar)}</span>${r.draft ? '<span class="tag">Draft · by Claude</span>' : ""}</td>
-      <td class="c-geo">${["birth", "study", "lived", "death"].map(k => `<span class="pl"><b>${k[0].toUpperCase() + k.slice(1)}:</b> <span data-k="${k}"${ed()}>${esc(r[k])}</span></span>`).join("")}</td>
-      <td class="c-notes"><div data-k="notes"${ed()}>${esc(r.notes)}</div></td>
-      <td class="c-life"><span class="life-ah" data-k="lifeAH"${ed()}>${esc(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE"${ed()}>${esc(r.lifeCE)}</span>${r.authority || editing ? `<span class="life-auth${r.authorityDraft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority"${ed()}>${esc(r.authority || "")}</span></span>` : ""}</td>
-      ${cell(r, "works", "c-works")}${cell(r, "approaches", "c-appr")}${cell(r, "madhab", "c-madhab")}${cell(r, "quranWorks", "c-qw")}${cell(r, "source", "c-src")}
-      <td class="c-act"><div class="act">${needsCheck ? `<button data-act="ok">✓ Checked</button>` : ""}<button class="rm edit-only" data-act="rm">Remove</button></div></td>
-    </tr>`;
+    if (grouped && c !== last) { html += centuryHTML(c); last = c; }
+    html += `<tr data-id="${esc(r.id)}" class="${r.draft ? "draft" : ""}">${COLS.map(col => cellHTML(r, col)).join("")}
+      <td class="c-act"><div class="act">${needsCheck(r) ? `<button data-act="ok">✓ Checked</button>` : ""}<button class="ins" data-act="ins">+ Row below</button><button class="rm" data-act="rm">Delete</button></div></td></tr>`;
   }
   $("tb").innerHTML = html;
+  for (const th of document.querySelectorAll("#hrow th[data-sort]")) th.querySelector(".srt").textContent = th.dataset.sort === sortBy ? (sortDir > 0 ? "▲" : "▼") : "";
+  document.documentElement.style.setProperty("--hrow", $("hrow").offsetHeight + "px");
   applyFilter();
+  if (sel) select(sel, false);
 }
-
-function readBack() {
-  if (!editing) return;
-  for (const tr of $("tb").querySelectorAll("tr[data-id]")) {
-    const r = DATA.rows.find(x => x.id === tr.dataset.id); if (!r) continue;
-    for (const el of tr.querySelectorAll("[data-k]")) r[el.dataset.k] = el.innerText.replace(/\s+\n/g, "\n").trim();
-  }
-  for (const el of $("tb").querySelectorAll("[data-ck]")) {
-    DATA.centuries = DATA.centuries || {};
-    (DATA.centuries[el.dataset.ck] = DATA.centuries[el.dataset.ck] || {}).authority = el.innerText.replace(/\s+\n/g, "\n").trim();
-  }
-}
-
 function applyFilter() {
   const q = $("find").value.trim().toLowerCase(), t = $("typeSel").value;
   let shown = 0, drafts = 0; const seen = new Set();
   for (const tr of $("tb").querySelectorAll("tr[data-id]")) {
-    const r = DATA.rows.find(x => x.id === tr.dataset.id);
-    if (r.draft || r.draftNew || r.authorityDraft) drafts++;
-    const okT = !t || (t === "draft" ? (r.draft || r.draftNew || r.authorityDraft) : r.type === t);
+    const r = rowOf(tr.dataset.id); if (!r) continue;
+    if (needsCheck(r)) drafts++;
+    const okT = !t || (t === "draft" ? needsCheck(r) : r.type === t);
     const okQ = !q || Object.values(r).join(" ").toLowerCase().includes(q);
-    tr.classList.toggle("hiddenrow", !(okT && okQ));
-    if (okT && okQ) { shown++; seen.add(cnum(r.century)); }
+    const okF = COLS.every(c => !filters[c.id] || c.keys.map(k => r[k]).join(" ").toLowerCase().includes(filters[c.id]));
+    const ok = okT && okQ && okF;
+    tr.classList.toggle("hiddenrow", !ok);
+    if (ok) { shown++; seen.add(cnum(r.century)); }
   }
   for (const tr of $("tb").querySelectorAll("tr.century")) tr.classList.toggle("hiddenrow", !seen.has(+tr.dataset.c));
   $("count").textContent = `${shown} of ${DATA.rows.length} scholars shown · ${drafts} still to check`;
 }
+function markDirty() { dirty = true; $("saveBtn").disabled = false; $("undoBtn").disabled = !undo.length; status("Changes not saved yet. Press Save."); }
 
-function markDirty() { dirty = true; $("saveBtn").disabled = false; status("Changes not saved yet. Press Save."); }
+// ---- selection and editing (a cell is {id, col} for a scholar, or {c, chip} for a century chip) ----
+const cellEl = s => !s ? null : s.chip ? $("tb").querySelector(`.chip[data-c="${s.c}"][data-chip="${s.chip}"]`)
+  : $("tb").querySelector(`tr[data-id="${String(s.id).replace(/["\\]/g, "")}"] td[data-col="${s.col}"]`);
+function select(s, scroll = true) {
+  for (const el of $("tb").querySelectorAll(".sel")) el.classList.remove("sel");
+  sel = s; const el = cellEl(s); if (!el) return;
+  el.classList.add("sel");
+  if (scroll) el.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function visibleRows() { return [...$("tb").querySelectorAll("tr[data-id]:not(.hiddenrow)")].map(tr => tr.dataset.id); }
+function move(dr, dc) {
+  if (!sel) return;
+  if (sel.chip) { const i = CHIPS.findIndex(x => x[0] === sel.chip); const j = Math.max(0, Math.min(CHIPS.length - 1, i + dc)); if (!dr) return select({ c: sel.c, chip: CHIPS[j][0] }); }
+  const ids = visibleRows();
+  if (sel.chip) { const tr = cellEl(sel)?.closest("tr"); let n = tr; while (n && !n.dataset.id) n = dr > 0 ? n.nextElementSibling : n.previousElementSibling; if (n) select({ id: n.dataset.id, col: "cent" }); return; }
+  let r = ids.indexOf(sel.id), c = COLS.findIndex(x => x.id === sel.col);
+  c = Math.max(0, Math.min(COLS.length - 1, c + dc));
+  r = Math.max(0, Math.min(ids.length - 1, r + dr));
+  select({ id: ids[r], col: COLS[c].id });
+}
+function startEdit(replaceWith) {
+  if (!sel || edit) return;
+  const el = cellEl(sel); if (!el) return;
+  const fields = sel.chip ? [el.querySelector("[data-ck]")] : [...el.querySelectorAll("[data-k]")];
+  const before = sel.chip ? { text: chipText(sel.c, sel.chip) } : Object.fromEntries((COLS.find(c => c.id === sel.col).keys).map(k => [k, rowOf(sel.id)[k] ?? ""]));
+  if (sel.chip) fields[0].textContent = before.text;
+  for (const f of fields) f.contentEditable = "true";
+  el.classList.add("editing");
+  if (sel.col === "name") { const r = rowOf(sel.id); el.insertAdjacentHTML("beforeend", `<select data-type aria-label="Kind">${Object.keys(TYPES).map(t => `<option value="${t}"${t === r.type ? " selected" : ""}>${TYPES[t]}</option>`).join("")}</select>`); before.type = r.type; }
+  edit = { s: sel, el, fields, before };
+  const f = fields[0]; f.focus();
+  if (replaceWith !== undefined) f.textContent = replaceWith;
+  const range = document.createRange(); range.selectNodeContents(f); range.collapse(false);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(range);
+}
+const clean = el => String(el.innerText ?? el.textContent).replace(/ /g, " ").replace(/[ \t]+\n/g, "\n").trim();
+function chipText(c, key) { const ca = DATA.centuries[c] || {}; return key === "ce" ? [ca.ce, ca.ceNote].filter(Boolean).join("\n") : String(ca[key] ?? ""); }
+function commit(cancel) {
+  if (!edit) return;
+  const { s, fields, before, el } = edit; edit = null;
+  if (!cancel) {
+    let after;
+    if (s.chip) {
+      const text = clean(fields[0]);
+      if (text !== before.text) { setChip(s.c, s.chip, text); undo.push({ s, before, after: { text } }); redo.length = 0; markDirty(); }
+    } else {
+      const r = rowOf(s.id); after = {};
+      for (const f of fields) after[f.dataset.k] = clean(f);
+      const ts = el.querySelector("select[data-type]"); if (ts) after.type = ts.value;
+      if (Object.keys(after).some(k => (before[k] ?? "") !== after[k])) { Object.assign(r, after); undo.push({ s, before, after }); redo.length = 0; markDirty(); }
+    }
+  }
+  render(); select(s);
+}
+function setChip(c, key, text) {
+  const ca = (DATA.centuries[c] = DATA.centuries[c] || {});
+  if (key === "ce") { const [a, ...b] = text.split("\n"); ca.ce = a || ""; ca.ceNote = b.join(" "); } else ca[key] = text;
+}
+function applyChange(ch, dir) {
+  const v = dir < 0 ? ch.before : ch.after;
+  if (ch.s.chip) setChip(ch.s.c, ch.s.chip, v.text);
+  else if (ch.rowAdd) { if (dir < 0) DATA.rows = DATA.rows.filter(x => x.id !== ch.rowAdd.id); else DATA.rows.push(ch.rowAdd); }
+  else if (ch.rowDel) { if (dir < 0) DATA.rows.push(ch.rowDel); else DATA.rows = DATA.rows.filter(x => x.id !== ch.rowDel.id); }
+  else Object.assign(rowOf(ch.s.id) || {}, v);
+  markDirty(); render(); if (!ch.rowDel || dir < 0) select(ch.s);
+}
+function doUndo() { const ch = undo.pop(); if (!ch) return; redo.push(ch); applyChange(ch, -1); status("Undone. Ctrl+Y redoes it."); }
+function doRedo() { const ch = redo.pop(); if (!ch) return; undo.push(ch); applyChange(ch, 1); }
+function cellText(s) { if (s.chip) return chipText(s.c, s.chip); const r = rowOf(s.id); return COLS.find(c => c.id === s.col).keys.map(k => r[k] ?? "").join("\n"); }
+function setSingle(s, text) {
+  if (s.chip) { const before = { text: chipText(s.c, s.chip) }; setChip(s.c, s.chip, text); undo.push({ s, before, after: { text } }); }
+  else { const col = COLS.find(c => c.id === s.col), r = rowOf(s.id); const parts = col.keys.length > 1 ? text.split("\n") : [text];
+    const before = {}, after = {}; col.keys.forEach((k, i) => { if (i < parts.length || col.keys.length === 1) { before[k] = r[k] ?? ""; after[k] = (col.keys.length === 1 ? text : parts[i]) ?? ""; } });
+    Object.assign(r, after); undo.push({ s, before, after }); }
+  redo.length = 0; markDirty(); render(); select(s);
+}
+function newRow(century) {
+  const n = DATA.rows.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1;
+  return { id: "s" + String(n).padStart(3, "0"), century, type: "modern", en: "New scholar name", ar: "الاسم بالتشكيل",
+    birth: "Place (year AH)", study: "Place", lived: "Place", death: "Place (year AH)", notes: "", lifeAH: "AH – AH", lifeCE: "CE – CE",
+    works: "", approaches: "", generation: "", genNote: "", madhab: "", quranWorks: "", source: "", by: "You" };
+}
+function addRow(r) { DATA.rows.push(r); undo.push({ s: { id: r.id, col: "name" }, rowAdd: r, before: {}, after: {} }); redo.length = 0; markDirty(); render(); select({ id: r.id, col: "name" }); status("Added. Type the name; change the Century cell to move it. Press Save when you finish."); }
 
+// ---- events ----
 $("find").addEventListener("input", applyFilter);
 $("typeSel").addEventListener("change", applyFilter);
-$("editBtn").addEventListener("click", () => {
-  readBack(); editing = !editing;
-  document.body.classList.toggle("editing", editing);
-  $("editBtn").setAttribute("aria-pressed", String(editing));
-  $("editBtn").textContent = editing ? "✓ Done editing" : "✎ Edit";
-  render();
-  status(editing ? "Editing: tap any text to change it. Press Save when you finish." : (dirty ? "Changes not saved yet. Press Save." : ""));
+document.querySelector("tr.filters").addEventListener("input", e => { const f = e.target.dataset.f; if (f) { filters[f] = e.target.value.trim().toLowerCase(); applyFilter(); } });
+$("hrow").addEventListener("click", e => {
+  const th = e.target.closest("th[data-sort]"); if (!th) return; commit();
+  const k = th.dataset.sort;
+  if (sortBy === k) { if (sortDir > 0) sortDir = -1; else { sortBy = null; sortDir = 1; } } else { sortBy = k; sortDir = 1; }
+  render(); status(sortBy ? "Sorted. Click the title again to reverse; a third click goes back to centuries." : "Back to the order by century.");
 });
-$("tb").addEventListener("input", markDirty);
+$("hrow").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("th[data-sort]")) e.target.click(); });
+$("tb").addEventListener("mousedown", e => {
+  if (e.target.closest("button, select")) return;
+  const chip = e.target.closest(".chip"), td = e.target.closest("td[data-col]");
+  const s = chip ? { c: chip.dataset.c, chip: chip.dataset.chip } : td ? { id: td.closest("tr").dataset.id, col: td.dataset.col } : null;
+  if (!s) return;
+  if (edit && (edit.el === (chip || td))) return;
+  commit(); select(s, false);
+});
+$("tb").addEventListener("dblclick", e => { if (e.target.closest(".chip, td[data-col]") && !edit) startEdit(); });
 $("tb").addEventListener("click", e => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  if (b.dataset.act === "cok") { readBack(); DATA.centuries[b.dataset.c].draft = false; markDirty(); render(); return; }
-  const tr = b.closest("tr"); const r = DATA.rows.find(x => x.id === tr.dataset.id);
-  readBack();
-  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
-  else if (b.dataset.act === "rm") {
-    b.parentElement.innerHTML = `<span class="confirm">Remove this scholar?</span><button data-act="rmyes" class="rm">Yes, remove</button><button data-act="rmno">Keep</button>`;
-  } else if (b.dataset.act === "rmyes") { DATA.rows = DATA.rows.filter(x => x !== r); markDirty(); render(); }
+  const b = e.target.closest("button[data-act]"); if (!b) return; commit();
+  if (b.dataset.act === "cok") { DATA.centuries[b.dataset.c].draft = false; markDirty(); render(); return; }
+  const tr = b.closest("tr"), r = rowOf(tr.dataset.id);
+  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; r.genDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
+  else if (b.dataset.act === "ins") addRow(newRow(r.century));
+  else if (b.dataset.act === "rm") b.parentElement.innerHTML = `<span class="confirm">Delete this scholar?</span><button data-act="rmyes" class="rm">Yes, delete</button><button data-act="rmno">Keep</button>`;
+  else if (b.dataset.act === "rmyes") { DATA.rows = DATA.rows.filter(x => x !== r); undo.push({ s: { id: r.id, col: "name" }, rowDel: r, before: {}, after: {} }); redo.length = 0; sel = null; markDirty(); render(); status("Deleted. Ctrl+Z brings it back."); }
   else if (b.dataset.act === "rmno") render();
 });
-$("addBtn").addEventListener("click", () => {
-  readBack();
-  const n = DATA.rows.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1;
-  DATA.rows.push({ id: "s" + String(n).padStart(3, "0"), century: "15th Century AH", type: "modern", en: "New scholar name", ar: "الاسم بالتشكيل",
-    birth: "Place (year AH)", study: "Place", lived: "Place", death: "Place (year AH)", notes: "Notes", lifeAH: "AH – AH", lifeCE: "CE – CE",
-    works: "Seminal works", approaches: "", madhab: "", quranWorks: "", source: "", by: "You" });
-  markDirty(); render();
-  $("tb").lastElementChild?.scrollIntoView({ block: "center" });
-  status("Added at the end of its century. Change the century, then Save; the rows re-sort by century on Save.");
+document.addEventListener("keydown", e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (edit) {
+    if (e.key === "Escape") { e.preventDefault(); commit(true); }
+    else if (e.key === "Enter" && !e.shiftKey && !e.altKey) { e.preventDefault(); commit(); move(1, 0); }
+    else if (e.key === "Tab") {
+      const i = edit.fields.indexOf(document.activeElement);
+      if (!e.shiftKey && i >= 0 && i < edit.fields.length - 1) { e.preventDefault(); edit.fields[i + 1].focus(); return; }
+      e.preventDefault(); commit(); move(0, e.shiftKey ? -1 : 1);
+    }
+    return;
+  }
+  if (!sel || (e.target instanceof Element && e.target.closest("input, select, textarea, button, a, summary"))) return;
+  if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+  if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); doRedo(); return; }
+  if (mod && e.key.toLowerCase() === "c") { e.preventDefault(); navigator.clipboard?.writeText(cellText(sel)).then(() => status("Copied."), () => status("Copy was blocked here.", "warn")); return; }
+  if (mod && e.key.toLowerCase() === "v") { e.preventDefault(); navigator.clipboard?.readText().then(t => setSingle(sel, t.replace(/\r/g, "").trim()), () => status("Paste was blocked here: double-click the cell and paste inside it.", "warn")); return; }
+  const arrows = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  if (arrows[e.key]) { e.preventDefault(); move(...arrows[e.key]); return; }
+  if (e.key === "Tab") { e.preventDefault(); move(0, e.shiftKey ? -1 : 1); return; }
+  if (e.key === "Enter" || e.key === "F2") { e.preventDefault(); startEdit(); return; }
+  if ((e.key === "Delete" || e.key === "Backspace") && !sel.chip && COLS.find(c => c.id === sel.col).keys.length === 1) { e.preventDefault(); setSingle(sel, ""); return; }
+  if (e.key.length === 1 && !mod && !e.altKey) { e.preventDefault(); startEdit(e.key); }
 });
+$("undoBtn").addEventListener("click", doUndo);
+$("addBtn").addEventListener("click", () => { commit(); addRow(newRow("15th Century AH")); });
 
-function sortRows() {
-  const d = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
-  DATA.rows.sort((a, b) => cnum(a.century) - cnum(b.century) || d(a) - d(b));
-}
 function buildDoc() {
   const data = JSON.stringify(DATA).replace(/</g, "\\u003c");
   const head = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
-  return head + '<title>Scholars Database</title>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">\n<style id="st">'
+  return head + '<title>Scholars Database</title><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar\'s generation from the Ṣaḥābah onward. Each century heading carries four notes: the ruling powers, the Christian-era years, the wider world, and major events. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export.">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">\n<style id="st">'
     + document.getElementById("st").textContent + '</style>\n<div id="app"></div>\n<script type="application/json" id="data">' + data
     + '</scr' + 'ipt>\n<script id="appjs">' + document.getElementById("appjs").textContent + '</scr' + 'ipt>\n</body></html>';
 }
-function nextVersion() {
-  const m = String(DATA.version).match(/v(\d+)\.(\d+)/); if (!m) return DATA.version;
-  return `v${m[1]}.${+m[2] + 1}`;
-}
+function sortRows() { DATA.rows.sort((a, b) => cnum(a.century) - cnum(b.century) || deathAH(a) - deathAH(b)); }
+function nextVersion() { const m = String(DATA.version).match(/v(\d+)\.(\d+)/); return m ? `v${m[1]}.${+m[2] + 1}` : DATA.version; }
 $("saveBtn").addEventListener("click", async () => {
-  readBack(); sortRows();
+  commit(); sortRows();
   const prev = { version: DATA.version, date: DATA.date };
   DATA.version = nextVersion(); DATA.date = new Date().toISOString().slice(0, 10);
   $("saveBtn").disabled = true; status("Saving…");
@@ -254,7 +432,7 @@ $("saveBtn").addEventListener("click", async () => {
     const artifact = await window.claude?.use?.("artifact");
     if (!artifact) throw { code: "unavailable" };
     await artifact.publish(buildDoc());
-    dirty = false; status(`Saved as ${DATA.version}. Claude can read it now.`, "good");
+    dirty = false; undo.length = 0; redo.length = 0; $("undoBtn").disabled = true; status(`Saved as ${DATA.version}. Claude can read it now.`, "good");
   } catch (e) {
     Object.assign(DATA, prev); $("saveBtn").disabled = false;
     status(e && e.code === "conflict" ? "Someone saved a newer copy; the page is reloading to it. Make the change again." :
@@ -262,16 +440,21 @@ $("saveBtn").addEventListener("click", async () => {
   }
   render();
 });
-$("dlBtn").addEventListener("click", async () => {
-  readBack(); sortRows();
-  const name = `Scholars Database - ${dirty ? nextVersion() : DATA.version} - ${new Date().toISOString().slice(0, 10)}.html`;
-  try {
-    const dl = await window.claude?.use?.("downloads"); if (!dl) throw 0;
-    await dl.save({ filename: name, data: buildDoc() });
-    status(`Offered as ${name}.`, "good");
-  } catch (e) { status("The download was not completed.", "warn"); }
+async function offer(name, data, type) {
+  try { const dl = await window.claude?.use?.("downloads"); if (dl) { await dl.save({ filename: name, data }); status(`Offered as ${name}.`, "good"); return; } } catch (e) {}
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); status(`Downloaded ${name}.`, "good"); }
+  catch (e) { status("The download was not completed.", "warn"); }
+}
+$("dlBtn").addEventListener("click", () => { commit(); sortRows(); render(); offer(`Scholars Database - ${dirty ? nextVersion() : DATA.version} - ${new Date().toISOString().slice(0, 10)}.html`, buildDoc(), "text/html"); });
+$("csvBtn").addEventListener("click", () => {
+  commit(); const keys = ["id", "type", ...COLS.flatMap(c => c.keys)];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = "﻿" + [keys.join(","), ...ordered().map(r => keys.map(k => q(r[k])).join(","))].join("\r\n");
+  offer(`Scholars Database - ${DATA.version}.csv`, csv, "text/csv");
 });
+window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 render();
+
 // v1.6 (MSA J03 K3b): ?s=<id> opens the page AT that scholar; back=1 adds ← Back (to the card that opened it).
 (() => {
   const q = new URLSearchParams(location.search);
