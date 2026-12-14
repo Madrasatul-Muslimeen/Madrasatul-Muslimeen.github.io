@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.48 on `main`** (14 Dec 2026 Sydney, shown as "v16.48 - 14.Dec.2026"). J106 n106m stage 2 (the Owner: "A, Draft them in stages", 13 Dec 2026): the smaller bab names inside the chapter files of Malik's Muwatta get draft English names, marked "draft, to be checked" (701 bab rows, 700 distinct titles), in `tools/hadith-data-pull/output/chapter-en-draft/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.json` (`babs`). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 53/0, 7 of 7 mutations caught, plus a hand mutation. Next: the next book's bab names (Ibn Hanbal, then Muslim, Tirmidhi, Nasai Sughra), and the rest of the Hadith, Dua, Seerah and shared-tools audit.
+**Current milestone: v16.49 on `main`** (14 Dec 2026 Sydney, shown as "v16.49 - 14.Dec.2026"). J106 n106m stage 3 (the Owner: "A, Draft them in stages", 13 Dec 2026): the smaller bab names inside the chapter files of Ibn Hanbal's Musnad get draft English names, marked "draft, to be checked" (1389 bab rows, 1083 distinct titles, mostly "The hadith of <Companion>"), in `tools/hadith-data-pull/output/chapter-en-draft/0241IbnHanbal.Musnad.Shamela0025794-ara1.json` (`babs`). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 55/0, 7 of 7 mutations caught, plus a hand mutation. Next: the next book's bab names (Muslim, then Tirmidhi, Nasai Sughra), and the rest of the Hadith, Dua, Seerah and shared-tools audit.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
