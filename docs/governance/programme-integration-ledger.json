@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.48",
+    "version": "16.49",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8609,8 +8609,20 @@
     {
       "version": "16.48",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J106 n106m stage 2, Malik bab names",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.49",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J106 n106m stage 3, Ibn Hanbal bab names",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8619,8 +8631,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.49",
+  "nextUnallocated": "16.50",
   "nextUnallocatedNote": [
+    "v16.49 was allocated to Draft bab names: Ibn Hanbal's Musnad, 2026-12-14.",
     "v16.48 was allocated to Draft bab names: Malik's Muwatta, 2026-12-14.",
     "v16.47 was allocated to Hadith reader: split bab shows once, 2026-12-14.",
     "v16.46 was allocated to QuranRevival Knowledge in QR, 2026-12-13.",

@@ -24936,3 +24936,10 @@ J106 n106m stage 2 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a c
 
 - Data only: `tools/hadith-data-pull/output/chapter-en-draft/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.json` gains a `babs` object (701 keys "<chapter id>:<path index>", 700 distinct Arabic titles; the one bab split across two files has the same name under both keys). Islamic terms glossed on first use; no two different titles share one English name.
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Malik, so its completeness, no-extra-key, no-Arabic and no-clash checks run on it. 53/0; `--prove` 7 of 7 caught; a hand mutation (delete bab ch-5:43) failed the completeness check by name and was restored.
+
+## v16.49 — 14 Dec 2026 (Sydney) — Hadith Books: draft English bab names for Ibn Hanbal's Musnad (#1991)
+
+J106 n106m stage 3 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a chapter of Ibn Hanbal's Musnad and each of its smaller chapters (bab) now shows a draft English name, marked "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins.
+
+- Data only: `tools/hadith-data-pull/output/chapter-en-draft/0241IbnHanbal.Musnad.Shamela0025794-ara1.json` gains a `babs` object (1389 keys, 1083 distinct Arabic titles). The Musnad's babs are mostly one Companion's narrations, so the names read "The hadith of <name>" (or "The Musnad of <name>"), with ", from the Prophet (peace be upon him)" where the Arabic says so; names are transliterated without diacritics. Different titles that come out alike (for example many "a man") are told apart with "(another chapter)", "(another chapter, 3)" and so on.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers the Musnad. 55/0; `--prove` 7 of 7 caught; a hand mutation (two different titles given one English name) failed the no-clash check by name and was restored.
