@@ -24612,6 +24612,10 @@
           return buildAyahText(unitKey, langs, surah === currentSurahNum ? null : await getSurah(surah));
         },
         onTextMenuOpen: (unitKey) => { ensurePanePlainNotes(unitKey); },
+        // The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"): Copy's / Share's list opens under the tiles, so the sheet is
+        // fitted again to its new height (it was held at the tiles' height, which hid the list), and a short note says it was copied.
+        onSubToggle: (key, wrap) => fitQuickSheet(wrap),
+        onCopied: (ok) => exploreToast(ok ? t("Copied.") : t("Could not copy: select the text and copy it yourself.")),
         // The Owner, 1 Dec 2026: the bar's ⋮ is GLOBAL (flips the Study-options English / Bangla tick, so every āyah follows); an āyah's own ⋮ changes THAT ĀYAH ONLY.
         // The Owner, 2 Dec 2026 ("Ayah Card button also missing in the Ayah menu"): the āyah's own card, from its ⋮.
         onAyahCard: (unitKey) => { const { surah, ayah, half } = parseAyahUnitKey(unitKey); openAyahActionSheet(`${surah}:${ayah}`, half); },
