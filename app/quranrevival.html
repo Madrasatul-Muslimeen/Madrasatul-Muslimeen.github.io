@@ -6245,37 +6245,37 @@
      Bangla, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status. Approach, Record and Status join the grid from the Study group
      (moveStudyTilesToGrid); the Study pickers stay above. A tile a view does not offer simply leaves its place; the rest follow. */
   @media (max-width: 599.98px) {
-    #readQuickMenuSlot .quick-menu.qm-sheet.qm-phone-full { max-width: none; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
-    #readQuickMenuSlot .qm-sheet .qm-study-tiles:empty { display: none; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) > * { order: 40; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-ayahcard] { order: 1; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-play] { order: 2; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-writing] { order: 3; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-note] { order: 4; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > :is([data-qm-bookmark], [data-qm-unit-bookmark]) { order: 5; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-sub-toggle="copy"] { order: 6; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-sub-toggle="share"] { order: 7; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > .text-size-wrap { order: 8; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-collapse] { order: 9; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="complete"] { order: 10; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-tr="en"] { order: 11; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-tr="bn"] { order: 12; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-wbw] { order: 13; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-roots] { order: 14; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-derivatives] { order: 15; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="approach"] { order: 16; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-asma] { order: 17; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-qcr] { order: 18; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="record"] { order: 19; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="status"] { order: 20; }
-    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-note-add] { order: 21; } /* "+ New Note" (an āyah with Notes) after the four rows, so they stay as set */
-    #readQuickMenuSlot .qm-sheet .qm-tiles > .text-size-wrap > .qm-tile { width: 100%; height: 100%; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .quick-menu.qm-sheet.qm-phone-full { max-width: none; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-study-tiles:empty { display: none; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) > * { order: 40; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-ayahcard] { order: 1; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-play] { order: 2; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-writing] { order: 3; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-note] { order: 4; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > :is([data-qm-bookmark], [data-qm-unit-bookmark]) { order: 5; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-sub-toggle="copy"] { order: 6; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-sub-toggle="share"] { order: 7; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > .text-size-wrap > :is([data-text-size-toggle], .text-size-popover) { order: 8; } /* the wrap is display: contents (a grid child it is not), so its tile carries the order: Text size after Share, as the Owner set it */
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-collapse] { order: 9; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-act="complete"] { order: 10; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-tr="en"] { order: 11; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-tr="bn"] { order: 12; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-wbw] { order: 13; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-roots] { order: 14; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-derivatives] { order: 15; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-act="approach"] { order: 16; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-asma] { order: 17; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-qcr] { order: 18; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-act="record"] { order: 19; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-act="status"] { order: 20; }
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-note-add] { order: 21; } /* "+ New Note" (an āyah with Notes) after the four rows, so they stay as set */
+    :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > .text-size-wrap > .qm-tile { width: 100%; height: 100%; }
     /* Larger text (a phone set to 150% and up): five across would break the words, so the grid goes two by two, as every sheet does
        below 15.5rem of room (the sheet is the container, so this follows the text size, not the screen). The order stays. */
-    @container (max-width: 15.5rem) { #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @container (max-width: 15.5rem) { :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   }
-  @media (max-width: 379.98px) { #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) .qm-label { font-size: 0.6rem; } }
+  @media (max-width: 379.98px) { :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) .qm-label { font-size: 0.6rem; } }
   /* PCF MSA J132: ONE Read bar. The picker row, the Approach pill and the Study ▾ row are no longer on the bar (their controls live in the ⋮ sheet's
      Study group); they stay in the page, hidden, because the same buttons and selects still do the work (onExtra presses the buttons; the mirrors
      forward to the selects). */
@@ -23505,7 +23505,19 @@
     function meaningQuickMenuHtml(surahNum, ayahNum) {
       const unitKey = buildUnitKey.ayah(surahNum, ayahNum);
       const isBookmarked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: unitKey });
-      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum), wbwTile: { on: !!readMeaningLayers.wbw }, ayahCardTile: true });
+      // The Owner, 14 Dec 2026 (two screenshots: an āyah's ⋮ in Read on, 12 buttons; the ONE Ayah view's ⋮, 20): "Enable read on button menu
+      // should have same buttons too." So Root, Derivatives, Collapse, Text size, Mark complete, Approach, Record and Status join it; on a
+      // phone it is the same five-across grid, in the same order (CSS with #readQuickMenuSlot). The study tiles act for THIS āyah (onExtra).
+      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum), ayahCardTile: true,
+        showTextTools: true, isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked, extraTiles: ayahMenuTilesHtml(surahNum, ayahNum) });
+    }
+    /** The ONE Ayah menu's own tiles for an āyah's ⋮ in Read on: Text size, Mark complete, Approach, Record, Status (each presses the bar's button). */
+    function ayahMenuTilesHtml(surahNum, ayahNum) {
+      const tileHtml = (act, glyph, label, full) => `<button type="button" class="qm-item qm-tile" data-qm-act="${act}" title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"><span class="qm-glyph" aria-hidden="true">${glyph}</span><span class="qm-label">${escapeHtml(label)}</span></button>`;
+      const textSize = renderTextSizeButtonHtml(`ayahts-${surahNum}-${ayahNum}`, { btnClass: "qm-item qm-tile" })
+        .replace(/>A±<\/button>/, ` aria-label="${escapeHtml(t("Text size"))}"><span class="qm-glyph" aria-hidden="true">A±</span><span class="qm-label">${escapeHtml(t("Text size"))}</span></button>`);
+      return textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete")) +
+        tileHtml("approach", "🎯", t("Approach"), t("Take an Approach")) + tileHtml("record", "✅", t("Record"), t("Record Your Progress")) + tileHtml("status", "📊", t("Status"), t("Know Your Status"));
     }
 
     async function meaningPageHtml(pageNum) {
@@ -23529,7 +23541,7 @@
           const introHtml = `${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}`;
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
             ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
-            ${lifted.parts}</article>`;
+            <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div></article>`;
         }
       }
       return html;
@@ -24853,7 +24865,14 @@
           if (rec && readBarRecordBtn) rec.title = readBarRecordBtn.title; // title only: the tile's spoken name stays "Record Your Progress"
         },
         // The tiles the page adds to the bar's ⋮ (barUnitTilesHtml): each presses the bar button it stands for.
-        onExtra: (key) => { if (key === "location") { setTimeout(() => document.getElementById("readLocBtn")?.click(), 0); return; } /* after this tile's own click has reached the page, so the palette's outside-click close does not shut it at once */ document.getElementById({ complete: "readCompleteBtn", approach: "readBarTakeBtn", record: "readBarRecordBtn", status: "readBarStatusBtn", stepprevunit: "prevUnitBtn", stepprevayah: "prevAyahBtn", stepnextayah: "nextAyahBtn", stepnextunit: "nextUnitBtn", location: "readLocBtn" }[key])?.click(); },
+        onExtra: (key, unitKey, b) => {
+          // The Owner, 14 Dec 2026: an āyah's own ⋮ in Read on carries Mark complete / Approach / Record / Status; they act for THAT āyah,
+          // so the reading place moves to it first (as turning Read on off would), then the bar's button is pressed as always.
+          if (["complete", "approach", "record", "status"].includes(key) && b && !b.closest("#readQuickMenuSlot") && currentUnitType === "ayah") {
+            const p = parseAyahUnitKey(unitKey);
+            if (p && p.surah === currentSurahNum && (p.ayah !== currentAyahNum)) { setAyahNum(p.ayah, p.half ?? null); syncAyahSelect(); meaningFocusKey = `${p.surah}:${p.ayah}`; }
+          }
+          if (key === "location") { setTimeout(() => document.getElementById("readLocBtn")?.click(), 0); return; } /* after this tile's own click has reached the page, so the palette's outside-click close does not shut it at once */ document.getElementById({ complete: "readCompleteBtn", approach: "readBarTakeBtn", record: "readBarRecordBtn", status: "readBarStatusBtn", stepprevunit: "prevUnitBtn", stepprevayah: "prevAyahBtn", stepnextayah: "nextAyahBtn", stepnextunit: "nextUnitBtn", location: "readLocBtn" }[key])?.click(); },
         onTakeNote: (unitKey) => { openNewNoteFromAyahCard(unitKey, { fromQuickMenu: true }); }, // the Owner, 3 Nov 2026: no Note yet, so a new Note
         onToggleBookmark: async (unitKey) => { await toggleAyahBookmark(unitKey, undefined, undefined, { unitChoices: await quickMenuBookmarkChoices(unitKey) }); },
         // The Owner, 9 Oct 2026 (Read view): "there's no button for attaching this Ayah to QCR." The same route as the
@@ -25128,11 +25147,13 @@
       for (const id of ["dock", "zabBar"]) { const el = document.getElementById(id); if (!el || !el.getClientRects().length) continue; const d = el.getBoundingClientRect(); if (d.top > b.bottom && d.top < floor + 4) floor = d.top - 4; }
       // The Owner, 14 Dec 2026 ("Expand the card to fill the screen in Mob"): on a phone the Read bar's ⋮ sheet spans the screen, 8px in
       // from each side, in viewport coordinates, below the ⋮ (or above it, whichever side has more room) and scrolling inside itself.
-      if (wrap.closest("#readQuickMenuSlot") && readBarStepsPhone.matches) {
+      if (wrap.closest("#readQuickMenuSlot, .meaning-ayah-head") && readBarStepsPhone.matches) {
         const vw = document.documentElement.clientWidth || window.innerWidth;
+        let ceil = 8; // an āyah's ⋮ in Read on: never under the Read bar
+        if (!wrap.closest("#readQuickMenuSlot")) { const bar = document.getElementById("readBar"); if (bar?.getClientRects().length) ceil = Math.max(8, bar.getBoundingClientRect().bottom + 4); }
         m.classList.add("qm-phone-full");
         m.style.position = "fixed"; m.style.right = "auto"; m.style.bottom = "auto"; m.style.width = `${vw - 16}px`; m.style.left = "8px";
-        const roomBelow = floor - (b.bottom + 6), roomAbove = b.top - 6 - 8, needed = m.scrollHeight + 2;
+        const roomBelow = floor - (b.bottom + 6), roomAbove = b.top - 6 - ceil, needed = m.scrollHeight + 2;
         let top, room;
         if (needed <= roomBelow || roomBelow >= roomAbove) { top = b.bottom + 6; room = roomBelow; }
         else { room = roomAbove; top = b.top - 6 - Math.min(needed, room); }

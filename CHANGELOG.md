@@ -25056,3 +25056,11 @@ The Owner, 14 Dec 2026: "Enable a toggle for Arabic text with Harakah, without H
 - `app/js/hadith-shared-ui.js`: the Bukhārī Bangla Chapter note follows the harakāt switch when it loads.
 - `app/js/i18n/bn.js`: five new strings. `app/offline-files.json` rebuilt (the new file).
 - Checked in a jsdom run (14 checks: Aa opens the bar, per-kind sizes, 200% cap, harakāt off and back, pill per kind, Escape, saved state). Not seen in a real browser here (no browser in the session).
+
+## v16.65 — 14 Dec 2026 — Read on: each āyah's ⋮ has the ONE Ayah view's buttons
+
+The Owner, 14 Dec 2026: "Look at differences in 2 menus, Enable read on button menu should have same buttons too." (v16.64 is claimed by the open PR #2006, so this takes v16.65.)
+
+- `app/quranrevival.html`: `meaningQuickMenuHtml` turns on the text tools (WbW, Root, Derivatives, Collapse) and adds `ayahMenuTilesHtml` (Text size, Mark complete, Approach, Record, Status), so the Read on āyah ⋮ matches the ONE Ayah ⋮. Each āyah's body is wrapped in `.meaning-ayah-body[data-ayah-collapsible-for]` so Collapse folds that āyah. Mark complete, Approach, Record and Status from an āyah's ⋮ first set the current āyah to that āyah (same sūrah, Ayah unit), then press the bar button as before. The phone sheet CSS and `fitQuickSheet` now apply to `.meaning-ayah-head` menus too (full width, five a row, below the Read bar). Text size's order in the phone grid moved onto its toggle and pop-over, since `.text-size-wrap` is `display: contents`; it now sits after Share in both menus.
+- `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
+- Browser suites that may now be stale (not runnable here, no browser): `ayah-menu-sheet-browser` (its Reading View check expects no Text size and no Mark complete in an āyah's ⋮) and `ayah-menu-card-browser` (tile counts). Not seen on a screen.
