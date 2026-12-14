@@ -3475,4 +3475,5 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.57** (2026-12-14): Phone menu at larger text, and its screen tests.
 - **v16.58** (2026-12-14): The ONE Ayah view in MSA too.
 - **v16.59** (2026-12-14): Ayah Card to ONE Ayah view, search back.
-- **v16.60** (2026-12-14): Scholars Database v1.8.
+- **v16.61** (2026-12-14): Ayah Card 📖 to ONE Ayah view on PC.
+- **v16.62** (2026-12-14): Scholars Database v1.8 to v1.13.

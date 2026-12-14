@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.60 on `main`** (14 Dec 2026 Sydney, shown as "v16.60 - 14.Dec.2026"). The Owner, 14 Dec 2026, asked for the Scholars Database to work like Excel, with Lifespan after the name, a Generation column after Approaches, four chips under each century and more scholars of every era. Scholars Database v1.8 (`docs/reference/scholars-database/`, 174 rows, s069–s174 Claude's drafts) is what `SCHOLARS_DB_PAGE` in `app/js/read-next.js` now opens, in MSA and QR alike; old ids are kept, so every `?s=<id>` link still lands. `app/data/tafsir-scholars.json` is still built from v1.5. v16.59 is in brief-history.md.
+**Current milestone: v16.62 on `main`** (14 Dec 2026 Sydney, shown as "v16.62 - 14.Dec.2026"). The Owner, 14 Dec 2026, asked for the Scholars Database to work like Excel, with a Generation column, four chips under each century, more scholars of every era, and the 'Ulama grouped by the events that shaped them. Scholars Database v1.13 (`docs/reference/scholars-database/`, 174 rows, s069–s174 Claude's drafts; formative-era groups H1–H10 as draft Approaches tags) is what `SCHOLARS_DB_PAGE` in `app/js/read-next.js` now opens, in MSA and QR alike; old ids are kept, so every `?s=<id>` link still lands. `app/data/tafsir-scholars.json` is still built from v1.5. v16.61 is in brief-history.md.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

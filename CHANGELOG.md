@@ -25023,7 +25023,16 @@ The Owner, 14 Dec 2026 (screenshots of the 2:256 card and of Search the Qur'an i
 - Knowledge RELEASES line for 16.59.
 - Not run here (no browser). Phone suites that press 📖 and expect `#ayahNoteViewPopup` now meet the ONE Ayah view instead and need rewriting: `audit-part12-words-browser.mjs`, `ayah-full-text-fatiha-count-browser.mjs`, `word-card-ayah-card-ways-back-browser.mjs`, `popup-windows-all-browser.mjs` (row "nv"), `ayah-card-panes-browser.mjs`.
 
-## v16.60 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 to v1.13
+## v16.61 — 14 Dec 2026 (Sydney) — The Ayah Card's 📖 Ayah opens the ONE Ayah view on a PC too
+
+The Owner, 14 Dec 2026, asked whether a PC should do the same as a phone (v16.59): "Yes, same for PC pls". Both apps.
+
+- `app/js/ayah-card-window.js`: with `ONE_AYAH_VIEW`, the card window's capture handler no longer takes the header's 📖 (only ⤢ still widens the text pane), so 📖 goes to `openAyahInOneAyahView()` on a PC as on a phone. Imports `ONE_AYAH_VIEW` from `hidden-modules.js`.
+- Knowledge RELEASES line for 16.61.
+- v16.60 is left to the Scholars Database release (#2002), not yet merged.
+- Not run here (no browser): `ayah-card-window-browser.mjs` and `word-card-ayah-card-ways-back-browser.mjs` (PC part) press 📖 and expect the text pane; they need the ONE Ayah view instead.
+
+## v16.62 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 to v1.13
 
 The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column E after column B", a Generation column after Approaches, four chips under each century, and more prominent scholars of all eras, distinguished by generation.
 
@@ -25036,3 +25045,4 @@ The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column 
 - v1.12 on top: a Formative era & suggested group column (ten historical periods, H1–H10, with region notes), Claude's drafts, and Help › Formative eras. `SCHOLARS_DB_PAGE` and the tests use v1.12.
 - v1.13 on top: each scholar's formative-era group is also an Approaches tag (e.g. `Era H6 Mongol & Mamluk`), kept last and unnumbered, Claude's drafts; Help › Formative eras filters by the tag. The app's Approaches wheel is untouched (it builds from v1.5, and `eraOfName` reads no Era tag as a generation). `SCHOLARS_DB_PAGE` and the tests now use v1.13.
 - `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
+- First allocated as v16.60; main reached v16.61 (#2004) first, so the release was renumbered v16.62 and main merged in.
