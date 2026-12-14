@@ -2827,6 +2827,25 @@
     body.read-from-contents #readBar:has(#readHomeBtn.read-home-oneayah:not(.fit-off)) > #readListBtn { margin-right: 0; }
     #readBar #readBarHomeBtn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; } /* and Read on's own 🏠 */
   }
+  /* The Owner, 14 Dec 2026 (QR, the ONE Ayah view): ⓘ Info left of ⋮, a 40x40 tile like its neighbours; on a phone ☰ shows its icon alone
+     (body.one-ayah-view, set only where ONE_AYAH_VIEW is on) to make the room. */
+  #readBar #readInfoBtn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; width: 40px; height: 40px; box-sizing: border-box; padding: 0; font-size: 1.15rem; }
+  #readBar #readInfoBtn[hidden] { display: none; }
+  @media (max-width: 599.98px) {
+    body.one-ayah-view #readBar #readListBtn .read-list-word { display: none; }
+    body.one-ayah-view.read-from-contents #readBar #readListBtn { padding: 0; width: 40px; min-width: 40px; }
+  }
+  .one-ayah-note { position: fixed; z-index: 1150; left: 50%; top: 72px; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); box-sizing: border-box;
+    padding: 0.8rem 2.6rem 0.8rem 0.9rem; border-radius: 12px; background: #1c2433; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-size: 0.92rem; line-height: 1.45; }
+  .one-ayah-note p { margin: 0 0 0.5rem; }
+  .one-ayah-note p:last-child { margin-bottom: 0; }
+  .one-ayah-note .oan-facts { color: #e7d9b0; }
+  .one-ayah-note .oan-x { position: absolute; top: 4px; right: 4px; min-width: 40px; min-height: 40px; border: 0; background: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
+  .read-search-dlg .ayah-copy-box { width: min(480px, 100%); }
+  .read-search-row { display: flex; gap: 0.4rem; }
+  .read-search-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; font: inherit; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-line, #d6ddd9); background: var(--card-bg-inset, #fff); color: var(--card-text, #13241f); }
+  .read-search-row .ayah-copy-go { padding: 0 0.9rem; }
+  .read-search-results { display: grid; gap: 0.35rem; }
   #readBar:has(#mushafPageRef:not([hidden])) .read-home-btn { display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 599.98px) {
     #readBar:has(#mushafPageRef:not([hidden])) #mushafPageRef { display: none; }
@@ -3066,7 +3085,7 @@
      full-screen icon. */
   body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar > *:not(#readBarEnd):not(#mushafPageRef):not(#readQuickRow):not(#readListBtn):not(#readHomeBtn):not(#readLocWrap):not(#readMeaningLayersSlot):not(#readOnSwitch):not(#mushafPagePrevBtn):not(#mushafPageNextBtn) { display: none; }
   /* MSA · QR J132: the bare state keeps the bar's ⋮ too: Study (Take an Approach, Record, Status, the unit and sūrah pickers), Notes and the rest are in its sheet now that the bottom row is gone. */
-  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBarEnd > *:not(#hideChromeBtn):not(#readMeaningBtn):not(#readMushafBtn):not(#readBarBookmarkBtn):not(#readSearchBtn):not(#readQuickMenuSlot):not(#readOnSwitch) { display: none; } /* #readOnSwitch joined the group on 15 Nov 2026 and stays on the bare bar, as it was */
+  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBarEnd > *:not(#hideChromeBtn):not(#readMeaningBtn):not(#readMushafBtn):not(#readBarBookmarkBtn):not(#readSearchBtn):not(#readQuickMenuSlot):not(#readOnSwitch):not(#readInfoBtn) { display: none; } /* #readOnSwitch joined the group on 15 Nov 2026 and stays on the bare bar, as it was */
   /* 10 Oct 2026: 📖 Meaning stays in the bare full-screen state too (the Owner: "visible even in full screen Mushaf
      view"), beside ⤢. */
   #readMeaningBtn, #readMushafBtn {
@@ -7415,6 +7434,8 @@
                  keep their own per-āyah badge). -->
             <!-- v10.21 -- the ⋮ slot moved inside #readBarEnd, after ⋯, so it wraps WITH 📖 ⤢ ⋯ at a narrow width
                  instead of taking a line of its own (measured at 390px: it did). Same id, same handlers. -->
+            <!-- The Owner, 14 Dec 2026 (QR): ⓘ Info, icon only, just left of the bar's ⋮, in the ONE Ayah view (ONE_AYAH_VIEW). -->
+            <button type="button" class="secondary qr-ico read-info-btn" id="readInfoBtn" aria-label="Info" title="Info" hidden>ⓘ</button>
             <div id="readQuickMenuSlot"></div>
           </div>
           <span id="readCompleteMsg" role="status" aria-live="polite"
@@ -8471,7 +8492,7 @@
   <script type="module">
     import { auth, db } from "./js/firebase-init.js";
     // The Owner, 13 Dec 2026 (QR): only the Writing Approach works for now; OPEN_APPROACHES is null in MSA, so nothing is locked there.
-    import { OPEN_APPROACHES, EXPLORE_LOCKED } from "./js/hidden-modules.js";
+    import { OPEN_APPROACHES, EXPLORE_LOCKED, ONE_AYAH_VIEW } from "./js/hidden-modules.js";
     // The Owner, 14 Dec 2026 (QR): Explore, and each released Approach, opens for a person once every Word Card level is at 50%
     // (checkWordLevelsHalfway). Set once, for the visit.
     let wordLevelsHalfway = false;
@@ -9133,7 +9154,10 @@
       jumpInput.focus({ preventScroll: true });
     }
     headSearchBtn.addEventListener("click", openHeadSearch);
-    document.getElementById("readSearchBtn")?.addEventListener("click", openHeadSearch);
+    // The Owner, 14 Dec 2026 (QR, the ONE Ayah view): the bar's 🔍 opens a search field only ("leave the search button only with search",
+    // since ⋮ already chooses the sūrah and āyah); elsewhere it opens Study options' search as before.
+    document.getElementById("readSearchBtn")?.addEventListener("click", () => (ONE_AYAH_VIEW ? openReadSearchDialog() : openHeadSearch()));
+    if (ONE_AYAH_VIEW) document.body.classList.add("one-ayah-view");
     const jumpMsg = document.getElementById("jumpMsg");
     const readingViewCard = document.getElementById("readingViewCard");
     const listeningCard = document.getElementById("listeningCard");
@@ -11410,6 +11434,94 @@
         ? t("Found in the English translation and by sound.")
         : t("Found by sound (transliteration)."));
       searchResults.replaceChildren(...groups);
+    }
+
+    /** The Owner, 14 Dec 2026 (QR, ONE_AYAH_VIEW): the Read bar's 🔍 -- one search field in a small window over the āyah. A reference
+        (2:255, 2:255-260) goes straight there; words are searched as Study options' search does (the same index, the same result rows)
+        and a result opens its āyah. ✕, Esc or a tap outside closes it. */
+    function openReadSearchDialog() {
+      document.getElementById("readSearchDlg")?.remove();
+      const dlg = document.createElement("div");
+      dlg.id = "readSearchDlg"; dlg.className = "ayah-copy-dlg read-search-dlg";
+      dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="readSearchTitle">
+        <div class="ayah-copy-head"><h3 id="readSearchTitle">🔍 ${escapeHtml(t("Search the Qur'an"))}</h3><button type="button" class="ayah-copy-x" data-rs-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
+        <div class="ayah-copy-body">
+          <form class="read-search-row" data-rs-form><input type="search" data-rs-input placeholder="${escapeHtml(t("2:255 or a word"))}" aria-label="${escapeHtml(t("Search"))}" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit" class="ayah-copy-go">${escapeHtml(t("Search"))}</button></form>
+          <p class="ayah-copy-status" role="status" aria-live="polite" data-rs-status></p>
+          <div class="read-search-results search-results" data-rs-results></div>
+        </div></div>`;
+      const input = dlg.querySelector("[data-rs-input]"), status = dlg.querySelector("[data-rs-status]"), results = dlg.querySelector("[data-rs-results]");
+      const close = () => { dlg.remove(); window.removeEventListener("keydown", onKey, true); document.getElementById("readSearchBtn")?.focus({ preventScroll: true }); };
+      const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); } };
+      let runId = 0;
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg || e.target.closest("[data-rs-close]")) { close(); return; }
+        if (e.target.closest(".search-hit")) close(); // the row's own click has already gone to its āyah
+      });
+      dlg.querySelector("[data-rs-form]").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const typed = input.value.trim();
+        results.replaceChildren(); status.classList.remove("is-warn");
+        if (!typed) { status.textContent = t("Type a word or phrase in the box above, then press Search."); return; }
+        const parsed = parseJumpText(parseNum(typed));
+        if (parsed) {
+          const target = resolveJumpTarget(parsed);
+          if (target.error) { status.textContent = target.error; status.classList.add("is-warn"); return; }
+          close();
+          await goToReference(target.surah, target.from, target.to, target.half);
+          return;
+        }
+        if (REFERENCE_SHAPED.test(typed)) { status.textContent = t("Couldn't read \"{text}\". Try 2:255 for one ayah, or 2:255-260 for a range.", { text: typed }); status.classList.add("is-warn"); return; }
+        const id = ++runId;
+        status.textContent = t("Searching for \"{query}\"…", { query: typed });
+        let found, bySound = null;
+        try { [found, bySound] = await Promise.all([searchQuran(typed, { limit: 50 }), searchTransliteration(typed, { limit: 50 })]); }
+        catch { if (id === runId) status.textContent = t("Couldn't load the search index. Check your connection and try again."); return; }
+        if (id !== runId) return;
+        const soundTotal = bySound?.total ?? 0;
+        if (found.total === 0 && soundTotal === 0) { status.textContent = t("Nothing found for \"{query}\".", { query: typed }); return; }
+        const countLine = (f) => f.truncated
+          ? t("{total} ayahs found — showing the first {shown}.", { total: num(f.total), shown: num(f.results.length) })
+          : t(f.total === 1 ? "1 ayah found." : "{total} ayahs found.", { total: num(f.total) });
+        if (!soundTotal) { status.textContent = countLine(found); results.replaceChildren(...found.results.map(searchHitButton)); return; }
+        const head = (text) => { const h = document.createElement("p"); h.className = "search-group-head"; h.textContent = text; return h; };
+        const groups = [];
+        if (found.total) groups.push(head(`${t("In the English translation")} — ${countLine(found)}`), ...found.results.map(searchHitButton));
+        groups.push(head(`${t("By sound (transliteration)")} — ${countLine(bySound)}`), ...bySound.results.map(searchHitButton));
+        status.textContent = found.total ? t("Found in the English translation and by sound.") : t("Found by sound (transliteration).");
+        results.replaceChildren(...groups);
+      });
+      window.addEventListener("keydown", onKey, true);
+      document.body.appendChild(dlg);
+      input.focus();
+    }
+
+    /** The Owner, 14 Dec 2026 (QR, ONE_AYAH_VIEW): ⓘ Info on the ONE Ayah view's bar -- a note about the view, then a few facts about
+        the āyah on screen (more text comes later). ✕, Esc, a tap elsewhere or ⓘ again closes it. */
+    function closeOneAyahInfo() { document.getElementById("oneAyahNote")?.remove(); }
+    function toggleOneAyahInfo() {
+      if (document.getElementById("oneAyahNote")) { closeOneAyahInfo(); return; }
+      const ayah = currentSurahData?.ayahs.find((a) => a.ayah === currentAyahNum) ?? null;
+      const meta = surahIndex.find((x) => x.surahNumber === currentSurahNum);
+      const facts = [];
+      if (meta) facts.push(`${surahName(currentSurahNum, meta.nameEnglish)}${meta.nameTranslation && getAppLang() !== "bn" ? ` (${meta.nameTranslation})` : ""}`);
+      if (meta?.ayahCount) facts.push(t("Surah {surah} — Ayah {ayah} of {total}", { surah: num(currentSurahNum), ayah: ayahLabelFor(currentSurahNum, currentAyahNum, currentHalf()), total: num(displayAyahCount(currentSurahNum, meta.ayahCount)) }));
+      if (meta?.revelationType) facts.push(t(meta.revelationType === "Medinan" ? "Medinan" : "Meccan"));
+      if (ayah?.juz) facts.push(t("Juz {n}", { n: num(ayah.juz) }));
+      if (ayah?.page) facts.push(t("Page {n}", { n: num(ayah.page) }));
+      if (ayah?.sajda) facts.push(t("An āyah of sajdah"));
+      const note = document.createElement("div");
+      note.id = "oneAyahNote"; note.className = "one-ayah-note"; note.setAttribute("role", "status");
+      note.innerHTML = `<p>${escapeHtml(t("This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah."))}</p>
+        ${facts.length ? `<p class="oan-facts">${facts.map(escapeHtml).join(" · ")}</p>` : ""}
+        <button type="button" class="oan-x" data-oan-close aria-label="${escapeHtml(t("Close"))}">✕</button>`;
+      note.querySelector("[data-oan-close]").addEventListener("click", closeOneAyahInfo);
+      document.body.appendChild(note);
+    }
+    if (ONE_AYAH_VIEW) {
+      document.getElementById("readInfoBtn")?.addEventListener("click", (e) => { e.stopPropagation(); toggleOneAyahInfo(); });
+      document.addEventListener("click", (e) => { if (!e.target.closest?.("#oneAyahNote, #readInfoBtn")) closeOneAyahInfo(); });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.getElementById("oneAyahNote")) closeOneAyahInfo(); });
     }
 
     async function loadContextData(hydratedMembershipsPromise) {
@@ -23221,6 +23333,7 @@
       readMeaningBtn.dataset.readNext = view === "mushaf" ? (printedNow() ? "plain" : "printed") : "mushaf";
       paintReadOnSwitch();
       { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
+      { const i = document.getElementById("readInfoBtn"); if (i) { i.hidden = !(ONE_AYAH_VIEW && view === "plain"); if (i.hidden) closeOneAyahInfo(); } } // QR's ⓘ, the ONE Ayah view only
       { const h = document.getElementById("readHomeBtn"); // the Owner, 11 Dec 2026: 🏠 in the ONE Ayah view (phones); ☰'s word is fitted again when it comes or goes
         if (h && h.classList.contains("read-home-oneayah") !== (view === "plain")) { h.classList.toggle("read-home-oneayah", view === "plain"); requestAnimationFrame(() => fitReadListWord()); } }
       readMeaningBtn.setAttribute("aria-label", tip);
@@ -28029,6 +28142,7 @@
       }
 
       function advance(dir) {
+        if (oneAyahLocked()) return false; // the Owner, 14 Dec 2026 (QR): the ONE Ayah view stays on its āyah; Read on scrolls on
         const now = Date.now();
         if (now < cooldownUntil) return false;
         cooldownUntil = now + 550;
@@ -28075,7 +28189,9 @@
           scrolling. Re-queried after every step, because .note-body is
           rebuilt from scratch on each Note-view render while #ayahPanels is
           the same element with new content. */
+      function oneAyahLocked() { return ONE_AYAH_VIEW && stageView === "read" && readViewNow() === "plain"; }
       function swipeDragEl() {
+        if (oneAyahLocked()) return null; // nothing to drag: a swipe does not change the āyah here
         if (stageView === "read") {
           if (getComputedStyle(pageViewContainer).display !== "none") return null;
           return ayahPanels;
@@ -28942,6 +29058,11 @@
     }
 
     function renderStudyScreen() {
+      // The Owner, 14 Dec 2026 (QR, "LOCK for one Ayah only"): the ONE Ayah view (Read on off, not the Mushaf) shows one āyah, so a
+      // multi-āyah Study Unit becomes the Single Ayah unit at the āyah it starts on (Read on still reads on from there).
+      if (ONE_AYAH_VIEW && stageView === "read" && currentSurahData && currentUnitType !== "ayah" && readViewNow() === "plain") {
+        currentUnitType = "ayah"; unitTypeSelect.value = "ayah"; updateUnitControlsVisibility();
+      }
       if (currentAyahNum !== 7) currentAyahHalf = null; // issue #606 -- a half is only ever meaningful on internal 1:7
       readWindowCtl?.sync(); // the Ayah window's title follows the reading
       // Every surah/ayah/unit/tick change lands here -- the one call that covers

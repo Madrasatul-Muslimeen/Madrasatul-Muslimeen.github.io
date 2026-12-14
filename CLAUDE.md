@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.54 on `main`** (14 Dec 2026 Sydney, shown as "v16.54 - 14.Dec.2026"). The Owner, 14 Dec 2026 (a PC screenshot: "Locate this view of QR and add a home button there"): 🏠 Home on the Read bar from 600px too. The ONE Ayah view's 🏠 (#readHomeBtn.read-home-oneayah) sits right after ☰ Surah list, as on phones, and Read on's own 🏠 (#readBarHomeBtn) shows beside its switch; no view shows two. Suite `tools/i18n-verify/one-ayah-home-browser.mjs` updated to expect them from 600px (not run here: no browser in this session). QR Knowledge release lines for v16.50 and v16.54. MSA and QR.
+QR ONE Ayah view
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

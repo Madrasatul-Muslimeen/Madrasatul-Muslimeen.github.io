@@ -19,3 +19,9 @@ export const OPEN_APPROACHES = null;
 // opens a coming-soon card in its place; false (MSA) leaves Explore as it is. QR's build sets it (apps/qr/edits.json); to open
 // Explore in QR again, set QR's edit back to false.
 export const EXPLORE_LOCKED = false;
+
+// The Owner, 14 Dec 2026 (QR, "A global Change of QR"): the Read view with Read on off is the ONE Ayah view. true locks it to one
+// āyah (a scroll or swipe no longer moves to the next; Read on, ⏮ ⏭ and the pickers still do), shows an ⓘ Info button left of the
+// bar's ⋮, gives ☰ its icon alone on a phone, and makes the bar's 🔍 open a search field only. false (MSA) leaves the view as it
+// is. QR's build sets it (apps/qr/edits.json).
+export const ONE_AYAH_VIEW = false;

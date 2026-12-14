@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.55", date: "14 Dec 2026", lines: ["The ONE Ayah view: with Read on off, the Ayah view stays on one āyah for study and contemplation. ⓘ Info tells you about it and this āyah, and 🔍 opens a search box."] },
   { v: "16.54", date: "14 Dec 2026", lines: ["🏠 Home is on a computer too: in the Ayah view beside the Surah list, and in Read on."] },
   { v: "16.50", date: "14 Dec 2026", lines: ["An āyah's ⋮ menu: Copy shows its list and copies the āyah, with a short Copied note."] },
   { v: "16.46", date: "14 Dec 2026", lines: [

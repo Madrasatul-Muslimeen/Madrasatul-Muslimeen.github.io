@@ -24980,3 +24980,11 @@ The Owner, 14 Dec 2026 (a PC screenshot of QR's Read view: "Locate this view of 
 - `app/quranrevival.html`: from 600px the ONE Ayah view's 🏠 (`#readHomeBtn.read-home-oneayah`) shows right after ☰ Surah list (☰ gives up its right margin so 🏠 sits beside it), and steps aside where the phone rule does (`.fit-off`); Read on's own 🏠 (`#readBarHomeBtn`) shows beside its switch. The Mushaf already had its 🏠. One 🏠 per view, and each goes Home (the Approach wheel) as before.
 - `tools/i18n-verify/one-ayah-home-browser.mjs`: the from-600px checks now expect that 🏠 (beside ☰, 40x40, hit by the pointer, goes Home) and Read on's own.
 - `apps/qr/site/app/js/knowledge-data.js`: QR Knowledge release lines for v16.50 (Copy) and v16.54.
+
+## v16.55 — 14 Dec 2026 (Sydney) — QR: the ONE Ayah view
+
+The Owner, 14 Dec 2026 ("A global Change of QR ... We want to enable this view as an 'ONE Ayah' view"; then "leave the search button only with search because the dot button already has that option"). QR only: a new flag `ONE_AYAH_VIEW` in `app/js/hidden-modules.js` is false in MSA and turned on by QR's edit `app/js/hidden-modules.js#one-ayah-view`, so MSA is unchanged.
+
+- `app/quranrevival.html`: in the Read view with Read on off (not the Mushaf), the wheel and swipe no longer step to the next or previous āyah, and a multi-āyah Study Unit becomes the Single Ayah unit at its first āyah (⏮ ⏭, ⋮'s pickers and Read on still move). On phones ☰ shows its icon only. A new ⓘ Info button (`#readInfoBtn`) sits left of ⋮ and opens a note with the Owner's sentence and this āyah's facts (sūrah, Makki/Madani, āyah of total, juz, page, sajdah); ✕, Esc or a tap elsewhere closes it. 🔍 opens a small window with one search field: a reference goes there, words search the translation and transliteration as Study options' search does.
+- `app/js/i18n/bn.js`: Bangla for the note and "An āyah of sajdah".
+- `apps/qr/edits.json` (40 edits), `tools/apps/apps-build-check.mjs` (count 40, a new check for the flag and its gates), `apps/qr/site/app/js/knowledge-data.js` (QR Knowledge line).

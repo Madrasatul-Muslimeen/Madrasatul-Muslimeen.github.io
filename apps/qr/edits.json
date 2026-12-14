@@ -310,5 +310,13 @@
   "from": "export const EXPLORE_LOCKED = false;",
   "to": "export const EXPLORE_LOCKED = true;",
   "exact": 1
+ },
+ {
+  "id": "app/js/hidden-modules.js#one-ayah-view",
+  "file": "app/js/hidden-modules.js",
+  "why": "The Owner, 14 Dec 2026: QR's Read view with Read on off is the ONE Ayah view: it stays on one āyah (no scroll or swipe to the next), ☰ shows its icon only on phones, an ⓘ Info button sits left of ⋮, and 🔍 opens a search field only. To go back to MSA's behaviour, remove this edit.",
+  "from": "export const ONE_AYAH_VIEW = false;",
+  "to": "export const ONE_AYAH_VIEW = true;",
+  "exact": 1
  }
 ]
