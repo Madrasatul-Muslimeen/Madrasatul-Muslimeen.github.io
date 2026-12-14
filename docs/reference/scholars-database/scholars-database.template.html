@@ -346,7 +346,7 @@ const ul = t => { const a = items(t); return a.length ? `<ul>${a.map(x => `<li>$
 function cellHTML(r, c) {
   const k = (key, tag = "div", extra = "") => `<${tag} data-k="${key}"${extra}>${esc(r[key])}</${tag}>`;
   const draftNew = !r.draft && r.draftNew && COLS_NEW.includes(c.keys[0]);
-  const genDraft = !r.draft && ((r.genDraft && c.id === "gen") || (r.eraDraft && c.id === "era"));
+  const genDraft = !r.draft && ((r.genDraft && c.id === "gen") || (r.eraDraft && (c.id === "era" || c.id === "approaches")));
   const cls = `${c.cls.replace(" new", "")}${draftNew || genDraft ? " draft" : ""}`;
   let inner;
   switch (c.id) {
@@ -635,7 +635,7 @@ $("eraBtn").addEventListener("click", () => openPanel("e", "eras"));
 // ---- pop-out panels: move by the title bar, resize from any side or corner ----
 function panelBody(p) {
   if (p.kind === "g") return `<p class="pnote">${esc(DATA.genScheme || "")}</p>`;
-  if (p.kind === "e") return `<p class="pintro">Claude's proposal, to check. Each scholar is placed by the period of their formative years (about age 25, or 30 years before death when the birth year is unknown), and by region where the region had its own history. The group can become an Approaches tag, so an approach can point to the 'Ulama shaped by the same events.</p><ol class="eralist">${(DATA.eraScheme || []).map(e => `<li><b>${esc(e.code)} · ${esc(e.name)}</b> <small>${esc(e.years)} · ${e.count} scholars</small><span>${esc(e.events)}</span><button type="button" data-era="${esc(e.code)}">Show these scholars</button></li>`).join("")}</ol><p class="pnote">Regions marked inside a group: al-Andalus & the Maghrib; Transoxiana & Khurāsān; the Indian subcontinent; Ottoman Anatolia & the Balkans; Yemen; West Africa.</p>`;
+  if (p.kind === "e") return `<p class="pintro">Claude's proposal, to check. Each scholar is placed by the period of their formative years (about age 25, or 30 years before death when the birth year is unknown), and by region where the region had its own history. Each group is also a tag at the end of every scholar's Approaches, like “Era H6 Mongol & Mamluk”, kept after the other approaches and marked as Claude's draft. To filter by one, type its tag in the box under Approaches, or press its button here.</p><ol class="eralist">${(DATA.eraScheme || []).map(e => `<li><b>${esc(e.code)} · ${esc(e.name)}</b> <small>${esc(e.years)} · ${e.count} scholars</small><span>${esc(e.events)}</span><button type="button" data-era="${esc(e.code)}" data-tag="${esc(e.tag || "")}">Show these scholars</button></li>`).join("")}</ol><p class="pnote">Regions marked inside a group: al-Andalus & the Maghrib; Transoxiana & Khurāsān; the Indian subcontinent; Ottoman Anatolia & the Balkans; Yemen; West Africa.</p>`;
   if (p.kind === "c") {
     const rows = DATA.rows.filter(r => cnum(r.century) === p.key).sort((a, b) => deathAH(a) - deathAH(b));
     return eraChipsHTML(p.key) + `<h4 class="psub">Scholars who died in this century (${rows.length})</h4><ol class="plist">${rows.map(r => `<li class="${esc(r.type)}"><button type="button" data-go="${esc(r.id)}">${esc(r.en)}</button> <span lang="ar">${esc(r.ar)}</span><small>${esc(r.lifeAH)} · ${esc(r.generation)}</small></li>`).join("")}</ol>`;
@@ -676,7 +676,7 @@ function wirePanel(p) {
   });
   el.querySelector(".pb").addEventListener("click", e => {
     const eb = e.target.closest("[data-era]");
-    if (eb) { const inp = $("thd").querySelector('input[data-f="era"]'); if (inp) { inp.value = eb.dataset.era + " ·"; inp.dispatchEvent(new Event("input", { bubbles: true })); } status(`Showing the ${eb.dataset.era} group. Clear the box under that column to show all.`); return; }
+    if (eb) { const byTag = !!eb.dataset.tag; const inp = $("thd").querySelector(byTag ? 'input[data-f="approaches"]' : 'input[data-f="era"]'); if (inp) { inp.value = byTag ? eb.dataset.tag : eb.dataset.era + " ·"; inp.dispatchEvent(new Event("input", { bubbles: true })); } status(`Showing the ${eb.dataset.era} group${byTag ? " by its Approaches tag" : ""}. Clear the box under that column to show all.`); return; }
     const go = e.target.closest("[data-go]"); if (!go) return;
     const tr = [...$("tb").querySelectorAll("tr[data-id]")].find(x => x.dataset.id === go.dataset.go);
     if (tr && tr.classList.contains("hiddenrow")) $("clearBtn").click();
