@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.55",
+    "version": "16.56",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8693,8 +8693,20 @@
     {
       "version": "16.55",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR: the ONE Ayah view (locked to one ayah, Info button, search field)",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.56",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Read bar's phone menu fills the screen width, five tiles a row in the Owner's order",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8703,8 +8715,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.56",
+  "nextUnallocated": "16.57",
   "nextUnallocatedNote": [
+    "v16.56 was allocated to Phone menu: full width, five a row, 2026-12-14.",
     "v16.55 was allocated to QR: the ONE Ayah view, 2026-12-14.",
     "v16.54 was allocated to Home on the Read bar on wider screens, 2026-12-14.",
     "v16.53 was allocated to Ayah menu Copy/Share 40px, 2026-12-14.",
