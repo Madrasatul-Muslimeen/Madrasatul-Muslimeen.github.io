@@ -527,6 +527,7 @@ export const BN = {
     "{surah} নম্বর কোনো সূরা নেই। সূরার নম্বর ১ থেকে ১১৪ পর্যন্ত।",
   "Surah {surah} has {count} ayahs.": "সূরা {surah}-এ {count}টি আয়াত আছে।",
   "2:255 or a word": "২:২৫৫ বা একটি শব্দ",
+  "Back to your search results": "আপনার খোঁজের ফলাফলে ফিরুন",
 
   // --- Search (shell round 14) -------------------------------------------
   // The box now takes words as well as references, so its own wording has to
