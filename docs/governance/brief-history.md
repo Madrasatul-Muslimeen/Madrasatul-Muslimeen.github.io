@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.58 on `main`** (14 Dec 2026 Sydney, shown as "v16.58 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Any changes in MSA-QR related to USER must update the QR and vice versa"): the ONE Ayah view (v16.55) is on in MSA's Quran Study too: `ONE_AYAH_VIEW = true` in `app/js/hidden-modules.js`, QR's edit for it removed (39 edits). ☰ drops its word on a phone in the ONE Ayah view only (`body.one-ayah-plain`). Rule from now: every user-facing change in QR or MSA-QR goes to both apps unless the Owner says otherwise. v16.57 is in brief-history.md.
+
 **Previous milestone: v16.57 on `main`** (14 Dec 2026 Sydney, shown as "v16.57 - 14.Dec.2026"). Follow-up to v16.56 (the Owner's five-across phone ⋮ menu): at larger text (the sheet under 15.5rem) the phone grid goes two by two, keeping the order; the three screen suites (ayah-menu-sheet, read-one-bar, approach-record-status) now expect v16.56's phone grid. v16.56 is in brief-history.md.
 
 **Previous milestone: v16.56 on `main`** (14 Dec 2026 Sydney, shown as "v16.56 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Organise the menu ... Expand the card to fill the screen in Mob. Now 5 buttons can be placed in one row"): below 600px the Read bar's ⋮ sheet spans the screen and its tiles sit five across in the Owner's order (Ayah Card, Play, Writing, Take Note, Bookmark | Copy, Share, Text Size, Collapse, Mark Complete | English, Bangla, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status); Approach, Record and Status join the grid from the Study row (moveStudyTilesToGrid). Shared code (MSA and QR); tablet and computer unchanged. v16.55 (the ONE Ayah view, QR only through `ONE_AYAH_VIEW`) is in brief-history.md.

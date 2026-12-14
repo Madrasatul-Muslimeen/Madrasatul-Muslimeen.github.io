@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.58",
+    "version": "16.59",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8729,8 +8729,20 @@
     {
       "version": "16.58",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The ONE Ayah view in MSA's Quran Study too (it was QR only)",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.59",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Ayah Card 📖 to the ONE Ayah view, Arabic 30% bigger, full-screen search results, 🔍 as Back",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8739,8 +8751,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.59",
+  "nextUnallocated": "16.60",
   "nextUnallocatedNote": [
+    "v16.59 was allocated to Ayah Card to ONE Ayah view, search back, 2026-12-14.",
     "v16.58 was allocated to The ONE Ayah view in MSA too, 2026-12-14.",
     "v16.57 was allocated to Phone menu at larger text, and its screen tests, 2026-12-14.",
     "v16.56 was allocated to Phone menu: full width, five a row, 2026-12-14.",
