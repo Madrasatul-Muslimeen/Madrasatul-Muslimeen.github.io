@@ -1262,3 +1262,4 @@ total). Allocated by the MMSA Architect.
 16.45: QR's Explore opens at 50% of every word level. Allocated by the MMSA Architect.
 16.46: QuranRevival Knowledge in QR. Allocated by the MMSA Architect.
 16.47: Hadith reader: split bab shows once. Allocated by the MMSA Architect.
+16.48: Draft bab names: Malik's Muwatta. Allocated by the MMSA Architect.
