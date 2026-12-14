@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.52 on `main`** (14 Dec 2026 Sydney, shown as "v16.52 - 14.Dec.2026"). J106 n106m stage 5 (the Owner: "A, Draft them in stages", 13 Dec 2026): the smaller bab names inside the chapter files of Tirmidhi's Sunan get draft English names, marked "draft, to be checked" (2223 bab rows), in `tools/hadith-data-pull/output/chapter-en-draft/0279Tirmidhi.Sunan.JK000140-ara1.json` (`babs`). Untitled babs are named by their book ("Trials: untitled chapter 9"); a "min-hu" bab (more of the same) is named after the bab before it, ", continued". Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 59/0, 7 of 7 mutations caught, plus a hand mutation. Next: Nasai Sughra's bab names (about 2525), and the rest of the Hadith, Dua, Seerah and shared-tools audit.
+**Current milestone: v16.53 on `main`** (14 Dec 2026 Sydney, shown as "v16.53 - 14.Dec.2026"). QR Lead audit fix PCF MSA J146: in the āyah's ⋮ tile sheet, the Copy and Share buttons under their tick lists were 25px tall and are now at least 40px (one CSS rule scoped to `.qm-sheet` in `app/quranrevival.html`). New suite `tools/i18n-verify/qm-go-size-browser.mjs` 24/0, 3 of 3 mutations plus an Architect hand mutation caught. Next: Nasai Sughra's bab names (J106 n106m stage 6), and the rest of the Hadith, Dua, Seerah and shared-tools audit.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
