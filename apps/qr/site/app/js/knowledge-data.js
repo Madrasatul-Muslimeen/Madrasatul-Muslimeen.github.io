@@ -99,7 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
-  { v: "16.60", date: "14 Dec 2026", lines: ["A scholar's name opens the new Scholars Database: a spreadsheet you can sort and filter, each scholar's generation, four colour-coded notes under each century, columns you can drag, pop-out panels for any century or scholar, and 106 more scholars from the Ṣaḥābah to today."] },
+  { v: "16.60", date: "14 Dec 2026", lines: ["A scholar's name opens the new Scholars Database: a spreadsheet you can sort and filter, each scholar's generation, four colour-coded notes under each century, columns you can drag, centuries you can fold or focus on, pop-out panels for any century or scholar, and 106 more scholars from the Ṣaḥābah to today."] },
   { v: "16.59", date: "14 Dec 2026", lines: ["On the Ayah Card, 📖 Ayah opens that āyah in the ONE Ayah view, and the card's Arabic is 30% bigger.", "Search fills the whole window in full screen. After you open a result, 🔍 takes you back to your results, just as you left them."] },
   { v: "16.56", date: "14 Dec 2026", lines: ["On a phone, the ⋮ menu fills the screen's width with five buttons a row: Ayah Card to Bookmark, Copy to Mark complete, English to Derivatives, then Approach to Status."] },
   { v: "16.55", date: "14 Dec 2026", lines: ["The ONE Ayah view: with Read on off, the Ayah view stays on one āyah for study and contemplation. ⓘ Info tells you about it and this āyah, and 🔍 opens a search box."] },

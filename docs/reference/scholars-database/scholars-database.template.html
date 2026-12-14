@@ -214,6 +214,22 @@ body.panelmove { user-select: none; cursor: grabbing; }
 .pnone { color: var(--muted); font-style: italic; }
 .pnote { color: var(--muted); font-size: 0.8rem; white-space: pre-wrap; }
 @media (max-width: 640px) { .menubar #find { order: 9; flex-basis: 100%; margin: 4px 0 0; } .mlist { position: fixed; left: 8px; right: 8px; top: auto; max-width: none; } }
+/* v1.10 (14 Dec 2026): fold the top section; fold a century's notes, or the whole century; focus on one century. */
+body.topfold .topsec, body.topfold #count, body.topfold .status { display: none; }
+body.topfold .wrap { padding: 4px 6px 12px; max-width: none; }
+body.topfold .menubar { padding: 3px 6px; margin-bottom: 4px; border-radius: 6px; }
+body.topfold .scroll { max-height: calc(100vh - 60px); }
+.topbtn { min-height: 34px; font-size: 0.8rem; }
+tr.foldrow { display: none; }
+tr.century.cfold .chips, tr.century.nfold .chips { display: none; }
+tr.century.cfold td { padding-bottom: 10px; }
+.ctitle button.fold { color: var(--fg); border-color: var(--rule-strong); }
+tr.century.cfold .ctitle button[data-act="fold-c"] { color: var(--accent); border-color: var(--accent); font-weight: 700; }
+.foldnote { font-size: 0.76rem; color: var(--muted); font-weight: 500; text-transform: none; letter-spacing: normal; }
+.focusbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; padding: 6px 10px; font-size: 0.84rem; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid var(--accent); border-radius: 8px; }
+.focusbar[hidden] { display: none; }
+.focusbar button { min-height: 30px; font-size: 0.8rem; }
+body.topfold .focusbar { margin-bottom: 4px; }
 </style>
 <div id="app"></div>
 <script type="application/json" id="data">__DATA__</script>
@@ -244,6 +260,9 @@ const CHIPS = [["authority", "1 · Islamic authority"], ["ce", "2 · Christian e
 let dirty = false, sel = null, edit = null, sortBy = null, sortDir = 1;
 const filters = {}, filtersRaw = {}, undo = [], redo = [], panels = [];
 let zTop = 60;
+// v1.10: collapsing. A century can hide its notes (chips) or fold away whole (notes and scholars); the top section folds too.
+const foldC = new Set(), foldNotes = new Set();
+let topFolded = false; try { topFolded = localStorage.getItem("sdb-top-folded") === "1"; } catch (e) {}
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
@@ -252,8 +271,8 @@ const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDra
 const app = document.getElementById("app");
 
 app.innerHTML = `<div class="wrap">
-  <h1>Scholars Database</h1>
-  <p class="sub">Master chronological grid of scholars, hadith compilers and mufassirūn, by century of death · <span id="ver"></span></p>
+  <div class="topsec"><h1>Scholars Database</h1>
+  <p class="sub">Master chronological grid of scholars, hadith compilers and mufassirūn, by century of death · <span id="ver"></span></p></div>
   <nav class="menubar" aria-label="Menu">
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">File</button>
       <div class="mlist" role="menu"><button type="button" id="saveBtn2" role="menuitem">Save <kbd>Ctrl</kbd>+<kbd>S</kbd></button><button type="button" id="dlBtn" role="menuitem">Download .html (editable copy)</button><button type="button" id="csvBtn" role="menuitem">Download .csv (for Excel)</button></div></div>
@@ -261,7 +280,9 @@ app.innerHTML = `<div class="wrap">
       <div class="mlist" role="menu"><button type="button" id="undoBtn" role="menuitem" disabled>↶ Undo <kbd>Ctrl</kbd>+<kbd>Z</kbd></button><button type="button" id="redoBtn" role="menuitem" disabled>↷ Redo <kbd>Ctrl</kbd>+<kbd>Y</kbd></button><button type="button" id="addBtn" role="menuitem">+ Add a scholar</button></div></div>
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">View</button>
       <div class="mlist" role="menu"><label class="mrow">Show <select id="typeSel"><option value="">All rows</option><option value="draft">Drafts to check</option>${Object.keys(TYPES).map(t => `<option value="${t}">${TYPES[t]}</option>`).join("")}</select></label>
-        <button type="button" id="clearBtn" role="menuitem">Clear search, filters and sort</button><button type="button" id="resetCols" role="menuitem">Put the columns back in order</button><button type="button" id="closeAll" role="menuitem">Close all pop-outs</button></div></div>
+        <button type="button" id="clearBtn" role="menuitem">Clear search, filters and sort</button><button type="button" id="resetCols" role="menuitem">Put the columns back in order</button><button type="button" id="closeAll" role="menuitem">Close all pop-outs</button>
+        <b class="mhead">Centuries</b><button type="button" id="foldAll" role="menuitem">Collapse all centuries</button><button type="button" id="openAll" role="menuitem">Expand all centuries</button><button type="button" id="notesOff" role="menuitem">Hide all century notes</button><button type="button" id="notesOn" role="menuitem">Show all century notes</button>
+        <b class="mhead">Screen</b><button type="button" id="topBtn2" role="menuitem">Hide or show the top section</button></div></div>
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">Colour key</button>
       <div class="mlist legend" role="menu"><b class="mhead">Scholar rows</b>${Object.keys(TYPES).map(t => `<span><i class="sw ${t}"></i>${TYPES[t]}</span>`).join("")}
         <b class="mhead">Century notes</b>${CHIPS.map(([k, t]) => `<span><i class="sw k-${k}"></i>${esc(t)}</span>`).join("")}
@@ -276,9 +297,11 @@ app.innerHTML = `<div class="wrap">
         <button type="button" id="schemeBtn" role="menuitem">How the Generation column counts…</button></div></div>
     <input id="find" type="search" placeholder="Find a name, place, book or Approach" aria-label="Find">
     <button type="button" id="saveBtn" class="primary" disabled>Save</button>
+    <button type="button" id="topBtn" class="topbtn" title="Hide the title and count lines for a bigger grid" aria-pressed="false">⤒ Hide top</button>
   </nav>
   <div class="status" id="status" role="status"></div>
   <p class="count" id="count"></p>
+  <p class="focusbar" id="focusbar" hidden></p>
   <div class="scroll"><table id="tbl">
     <thead id="thd"></thead>
     <tbody id="tb"></tbody></table></div>
@@ -322,7 +345,7 @@ function centuryHTML(c) {
     const body = key === "ce" ? `<span class="ce">${esc(ca.ce)}</span>${ul(ca.ceNote)}` : ul(ca[key]);
     return `<div class="chip k-${key}${ca.draft ? " draft" : ""}" data-chip="${key}" data-c="${c}"><b>${title}</b><div data-ck="${key}">${body}</div></div>`;
   };
-  return `<tr class="century" data-c="${c}"><td colspan="${COLS.length + 1}"><div class="cwrap"><div class="ctitle"><span>${ord(c)} century AH</span><button data-act="pop-c" data-c="${c}" title="Open this century as a panel">⤢ Pop out</button>${ca.draft ? `<button data-act="cok" data-c="${c}">✓ Checked</button>` : ""}</div><div class="chips">${CHIPS.map(chip).join("")}</div></div></td></tr>`;
+  return `<tr class="century${foldC.has(c) ? " cfold" : ""}${foldNotes.has(c) ? " nfold" : ""}" data-c="${c}"><td colspan="${COLS.length + 1}"><div class="cwrap"><div class="ctitle"><span>${ord(c)} century AH</span>${ca.draft ? `<button data-act="cok" data-c="${c}">✓ Checked</button>` : ""}<button class="fold" data-act="fold-n" data-c="${c}" aria-expanded="${!foldNotes.has(c) && !foldC.has(c)}" title="Show or hide this century's four notes">${foldNotes.has(c) || foldC.has(c) ? "▸" : "▾"} Notes</button><button class="fold" data-act="fold-c" data-c="${c}" aria-expanded="${!foldC.has(c)}" title="Fold the whole century: its notes and its scholars">${foldC.has(c) ? "▸ Open century" : "▾ Fold century"}</button><button class="fold" data-act="focus-c" data-c="${c}" title="Fold every other century">◎ Focus</button><button data-act="pop-c" data-c="${c}" title="Open this century as a panel">⤢ Pop out</button><span class="foldnote"></span></div><div class="chips">${CHIPS.map(chip).join("")}</div></div></td></tr>`;
 }
 function eraChipsHTML(c) {
   const ca = (DATA.centuries || {})[c] || {};
@@ -354,7 +377,7 @@ function render() {
 function buildHead() { $("thd").innerHTML = headHTML(); }
 function applyFilter() {
   const q = $("find").value.trim().toLowerCase(), t = $("typeSel").value;
-  let shown = 0, drafts = 0; const seen = new Set();
+  let shown = 0, drafts = 0; const seen = new Set(), fc = {};
   for (const tr of $("tb").querySelectorAll("tr[data-id]")) {
     const r = rowOf(tr.dataset.id); if (!r) continue;
     if (needsCheck(r)) drafts++;
@@ -363,9 +386,18 @@ function applyFilter() {
     const okF = COLS.every(c => !filters[c.id] || c.keys.map(k => r[k]).join(" ").toLowerCase().includes(filters[c.id]));
     const ok = okT && okQ && okF;
     tr.classList.toggle("hiddenrow", !ok);
-    if (ok) { shown++; seen.add(cnum(r.century)); }
+    const folded = grouped() && foldC.has(cnum(r.century));
+    tr.classList.toggle("foldrow", ok && folded);
+    if (ok) { shown++; seen.add(cnum(r.century)); fc[cnum(r.century)] = (fc[cnum(r.century)] || 0) + 1; }
   }
-  for (const tr of $("tb").querySelectorAll("tr.century")) tr.classList.toggle("hiddenrow", !seen.has(+tr.dataset.c));
+  for (const tr of $("tb").querySelectorAll("tr.century")) {
+    tr.classList.toggle("hiddenrow", !seen.has(+tr.dataset.c));
+    const n = fc[+tr.dataset.c] || 0, fn = tr.querySelector(".foldnote");
+    if (fn) fn.textContent = foldC.has(+tr.dataset.c) ? `${n} scholar${n === 1 ? "" : "s"} folded away` : "";
+  }
+  const f = $("focusbar"), open = [...seen].filter(c => !foldC.has(c));
+  if (foldC.size && grouped()) { f.hidden = false; f.innerHTML = open.length === 1 ? `Focused on the <b>${ord(open[0])} century AH</b>. <button type="button" data-act="unfold-all">Expand all centuries</button>` : `${foldC.size} centur${foldC.size === 1 ? "y" : "ies"} folded. <button type="button" data-act="unfold-all">Expand all centuries</button>`; }
+  else f.hidden = true;
   $("count").textContent = `${shown} of ${DATA.rows.length} scholars shown · ${drafts} still to check`;
 }
 function markDirty(msg) { dirty = true; $("saveBtn").disabled = false; $("undoBtn").disabled = !undo.length; $("redoBtn").disabled = !redo.length; status(msg || "Changes not saved yet. Press Save."); }
@@ -379,7 +411,12 @@ function select(s, scroll = true) {
   el.classList.add("sel");
   if (scroll) el.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
-function visibleRows() { return [...$("tb").querySelectorAll("tr[data-id]:not(.hiddenrow)")].map(tr => tr.dataset.id); }
+function visibleRows() { return [...$("tb").querySelectorAll("tr[data-id]:not(.hiddenrow):not(.foldrow)")].map(tr => tr.dataset.id); }
+const grouped = () => !sortBy || sortBy === "cent";
+const allCents = () => [...new Set(DATA.rows.map(r => cnum(r.century)))];
+function setFold(kind, c, on) { const set = kind === "c" ? foldC : foldNotes; on ? set.add(c) : set.delete(c); }
+function refold() { if (sel && !sel.chip && foldC.has(cnum(rowOf(sel.id)?.century))) sel = null; if (sel && sel.chip && (foldC.has(+sel.c) || foldNotes.has(+sel.c))) sel = null; render(); }
+function setTop(on) { topFolded = on; document.body.classList.toggle("topfold", on); const b = $("topBtn"); b.textContent = on ? "⤓ Show top" : "⤒ Hide top"; b.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("sdb-top-folded", on ? "1" : "0"); } catch (e) {} }
 function move(dr, dc) {
   if (!sel) return;
   if (sel.chip) { const i = CHIPS.findIndex(x => x[0] === sel.chip); const j = Math.max(0, Math.min(CHIPS.length - 1, i + dc)); if (!dr) return select({ c: sel.c, chip: CHIPS[j][0] }); }
@@ -498,6 +535,9 @@ $("tb").addEventListener("dblclick", e => { if (e.target.closest(".chip, td[data
 $("tb").addEventListener("click", e => {
   const b = e.target.closest("button[data-act]"); if (!b) return; commit();
   if (b.dataset.act === "cok") { DATA.centuries[b.dataset.c].draft = false; markDirty(); render(); return; }
+  if (b.dataset.act === "fold-n") { const c = +b.dataset.c; if (foldC.has(c)) { foldC.delete(c); foldNotes.delete(c); } else setFold("n", c, !foldNotes.has(c)); refold(); return; }
+  if (b.dataset.act === "fold-c") { const c = +b.dataset.c; setFold("c", c, !foldC.has(c)); refold(); return; }
+  if (b.dataset.act === "focus-c") { const c = +b.dataset.c; for (const x of allCents()) setFold("c", x, x !== c); refold(); $("tb").querySelector(`tr.century[data-c="${c}"]`)?.scrollIntoView({ block: "start" }); status(`Showing only the ${ord(c)} century AH. View › Expand all centuries brings the rest back.`); return; }
   if (b.dataset.act === "pop-c") { openPanel("c", +b.dataset.c, b); return; }
   if (b.dataset.act === "pop-r") { openPanel("r", b.closest("tr").dataset.id, b); return; }
   const tr = b.closest("tr"), r = rowOf(tr.dataset.id);
@@ -549,6 +589,14 @@ document.addEventListener("mousedown", e => { if (!(e.target.closest && e.target
 $("clearBtn").addEventListener("click", () => { $("find").value = ""; $("typeSel").value = ""; for (const k in filters) { delete filters[k]; delete filtersRaw[k]; } sortBy = null; sortDir = 1; buildHead(); render(); status("Showing every row, in order by century."); });
 $("resetCols").addEventListener("click", () => { COLS = BASE.slice(); delete DATA.colOrder; buildHead(); render(); markDirty("Columns back in their order. Press Save to keep it."); });
 $("closeAll").addEventListener("click", () => { for (const p of panels.slice()) closePanel(p); });
+$("foldAll").addEventListener("click", () => { for (const c of allCents()) foldC.add(c); refold(); status("All centuries folded. Open one with ▸ Open century, or ◎ Focus."); });
+$("openAll").addEventListener("click", () => { foldC.clear(); refold(); });
+$("notesOff").addEventListener("click", () => { for (const c of allCents()) foldNotes.add(c); refold(); });
+$("notesOn").addEventListener("click", () => { foldNotes.clear(); refold(); });
+$("focusbar").addEventListener("click", e => { if (e.target.closest('[data-act="unfold-all"]')) { foldC.clear(); refold(); } });
+$("topBtn").addEventListener("click", () => setTop(!topFolded));
+$("topBtn2").addEventListener("click", () => setTop(!topFolded));
+setTop(topFolded);
 $("schemeBtn").addEventListener("click", () => openPanel("g", "scheme"));
 
 // ---- pop-out panels: move by the title bar, resize from any side or corner ----
