@@ -25104,3 +25104,17 @@ The Owner, 15 Dec 2026: "Add قَلَ group too." and "In كَنَ group, add al
 - `apps/qr/site/app/js/knowledge-data.js`: the release line.
 
 Not seen on a screen yet.
+
+## v16.69 — 15 Dec 2026 (Sydney) — Bookmarks card: On-the-Go, My List and All tabs, one ⋮ per row
+
+The Owner, 15 Dec 2026 (a marked-up phone screenshot of the Bookmarks card): "Tidy the menus in bookmark card. Add menu for built-in Study Setting for the user: 1: My List: For example: Ayat of Saqinah, Ayat of Taghut. 2: 'My Study On-the-Go'. In that, add the ticked folders." After a demo of three layouts, the Owner picked C (tabs).
+
+- The Bookmarks card has three tabs under Last read / Last played: **🎒 On-the-Go** (My Study On-the-Go), **📋 My List** and **📁 All**. All is the card as it was (Expand all, Times, Group by, Saved settings, every folder and bookmark). The tab is remembered on the device; the first time, the card opens on On-the-Go if it holds a folder, otherwise on All.
+- Every row has ONE ⋮ in place of ✎ 🗑 🏷 side by side. Its menu holds Rename folder, Put in / Take out of My Study On-the-Go, Put in / Take out of My List, Make built-in for everyone (owner/prime), and Remove, each with its words. A bookmark's ⋮ holds Remove bookmark (and 🏷 for an owner). The drag handle ⠿ stays, in All only.
+- `app/js/bookmarks.js`: `folderSections` on the person's own bookmarks document, `{ [folderId]: "go" | "list" | null }` (`setFolderSection`, `folderSectionOf`). Keyed by id, so a built-in folder can go in a tab too. No Rules change (the person's own update, same shape as lastPlaces).
+- `app/js/bookmark-nav.js`: the tabs, `sectionPaneHtml`, `rowMenuHtml`; the old buttons' data attributes and handlers are kept, now inside the menu. `app/css/shell.css`: tab and menu styles. `app/js/i18n/bn.js`: nine Bangla lines (marked `// ?`).
+- The Owner's six ticked folders are not put in On-the-Go by code (they live in the Owner's own data): each is one tap, ⋮ → Put in My Study On-the-Go.
+- Browser suites that click a row's ✎ / 🗑 / 🏷 directly (bookmark-folder-edit, bookmark-remove, built-in-bookmarks, manual-claims-msa) now need to open the row's ⋮ first; not run here (no browser in this session).
+- Shared, so QR has it too. `apps/qr/site/app/js/knowledge-data.js`: the release line.
+
+Not seen on a screen yet.
