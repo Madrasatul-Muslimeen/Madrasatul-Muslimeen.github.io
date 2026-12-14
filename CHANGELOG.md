@@ -25004,3 +25004,11 @@ Follow-up to v16.56 (the Owner's five-across phone menu).
 - `app/quranrevival.html`: at larger text on a phone (the sheet under 15.5rem of room, e.g. 150% and up) the grid goes two by two instead of five across, as every sheet already did, so the words are not broken; the Owner's order stays.
 - `tools/i18n-verify/ayah-menu-sheet-browser.mjs`: below 600px expects five across, Approach, Record and Status in the grid, the Owner's order row by row, and the sheet 8px in from each side; at 768 and 1280 unchanged.
 - `tools/i18n-verify/read-one-bar-browser.mjs`, `tools/i18n-verify/approach-record-status-bar-browser.mjs`: below 600px the three Study tiles are found in the sheet's grid. Not run here (no browser).
+
+## v16.58 — 14 Dec 2026 (Sydney) — The ONE Ayah view in MSA's Quran Study too
+
+The Owner, 14 Dec 2026: "Why is it QR only? Any changes in MSA-QR related to USER must update the QR and vice versa." v16.55 turned the ONE Ayah view on in QR only; it is now on in MSA as well.
+
+- `app/js/hidden-modules.js`: `ONE_AYAH_VIEW = true` (it was false, with QR's edit setting it); `apps/qr/edits.json` drops `#one-ayah-view` (39 edits); `tools/apps/apps-build-check.mjs` expects 39 and both apps on.
+- `app/quranrevival.html`: ☰ drops its word on a phone in the ONE Ayah view only (`body.one-ayah-plain`, set as the view is painted); Read on and the Mushaf keep their word, as the Owner's "single bar view" asked.
+- Screen suites updated for the view now in MSA (not run here, no browser): `read-scroll-end-stays-browser.mjs` (a new scroll or swipe at an end stays; ⏭ still moves), `read-bar-asks-browser.mjs` (🔍 opens the search window), `read-list-button-browser.mjs` (☰ alone on a phone in the ONE Ayah view).

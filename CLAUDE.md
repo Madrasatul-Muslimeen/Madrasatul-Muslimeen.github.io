@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.57 on `main`** (14 Dec 2026 Sydney, shown as "v16.57 - 14.Dec.2026"). Follow-up to v16.56 (the Owner's five-across phone ⋮ menu): at larger text (the sheet under 15.5rem) the phone grid goes two by two, keeping the order; the three screen suites (ayah-menu-sheet, read-one-bar, approach-record-status) now expect v16.56's phone grid. v16.56 is in brief-history.md.
+**Current milestone: v16.58 on `main`** (14 Dec 2026 Sydney, shown as "v16.58 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Any changes in MSA-QR related to USER must update the QR and vice versa"): the ONE Ayah view (v16.55) is on in MSA's Quran Study too: `ONE_AYAH_VIEW = true` in `app/js/hidden-modules.js`, QR's edit for it removed (39 edits). ☰ drops its word on a phone in the ONE Ayah view only (`body.one-ayah-plain`). Rule from now: every user-facing change in QR or MSA-QR goes to both apps unless the Owner says otherwise. v16.57 is in brief-history.md.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

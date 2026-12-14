@@ -3473,3 +3473,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.55** (2026-12-14): QR: the ONE Ayah view.
 - **v16.56** (2026-12-14): Phone menu: full width, five a row.
 - **v16.57** (2026-12-14): Phone menu at larger text, and its screen tests.
+- **v16.58** (2026-12-14): The ONE Ayah view in MSA too.

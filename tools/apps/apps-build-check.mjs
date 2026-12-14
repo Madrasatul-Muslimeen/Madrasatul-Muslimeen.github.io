@@ -180,11 +180,12 @@ check("files no rule touches are copied exactly (only the expected files differ)
 // 37 -> 38 (13 Dec 2026, the Owner: only Writing works in QR): app/js/hidden-modules.js#open-approaches.
 // 38 -> 39 (13 Dec 2026, the Owner: Explore blocked in QR for now): app/js/hidden-modules.js#explore-locked.
 // 39 -> 40 (14 Dec 2026, the Owner: QR's ONE Ayah view): app/js/hidden-modules.js#one-ayah-view.
-check("every one of QR's edits is in the built file (and there are 40)", () => {
+// 40 -> 39 (14 Dec 2026, the Owner: "Any changes in MSA-QR related to USER must update the QR and vice versa"): the ONE Ayah view is on in MSA too, so that edit went.
+check("every one of QR's edits is in the built file (and there are 39)", () => {
   const edits = JSON.parse(read(SRC, qs.edits));
   const missing = edits.filter((e) => !read(qrPre, e.file).includes(e.to));
   if (missing.length) throw new Error(missing.map((e) => e.id).join(", "));
-  return edits.length === 40;
+  return edits.length === 39;
 });
 // The Owner, 13 Dec 2026 ("take LDOG module to take off/ hide/ unaccessible for users"): QR shows no LDOG card or menu link,
 // hides it from Continue, and its page sends any visit back to the front page. MSA keeps LDOG (msa.json hides only the four).
@@ -215,10 +216,10 @@ check("QR locks Explore (MSA does not), and quranrevival.html stops Explore from
   if (missing.length) throw new Error(`missing: ${missing.map((g) => g.slice(0, 60)).join(" | ")}`);
   return true;
 });
-// The Owner, 14 Dec 2026 ("enable this view as an 'ONE Ayah' view"): QR turns the ONE Ayah view on; MSA does not.
-check("QR turns on the ONE Ayah view (MSA does not), and quranrevival.html locks it, shows ⓘ and opens 🔍 as a search field", () => {
+// The Owner, 14 Dec 2026 ("enable this view as an 'ONE Ayah' view"; then "Any changes in MSA-QR related to USER must update the QR and vice versa"): both apps have the ONE Ayah view.
+check("MSA and QR both turn on the ONE Ayah view, and quranrevival.html locks it, shows ⓘ and opens 🔍 as a search field", () => {
   const msaHid = read(SRC, "app/js/hidden-modules.js"), qrHid = read(qrPre, "app/js/hidden-modules.js"), page = read(qrPre, "app/quranrevival.html");
-  if (!msaHid.includes("export const ONE_AYAH_VIEW = false;")) throw new Error("MSA's hidden-modules.js turns the ONE Ayah view on");
+  if (!msaHid.includes("export const ONE_AYAH_VIEW = true;")) throw new Error("MSA's hidden-modules.js does not turn the ONE Ayah view on");
   if (!qrHid.includes("export const ONE_AYAH_VIEW = true;")) throw new Error("QR's hidden-modules.js does not turn the ONE Ayah view on");
   const gates = ['id="readInfoBtn"', "if (oneAyahLocked()) return false;", "if (oneAyahLocked()) return null;", "i.hidden = !(ONE_AYAH_VIEW && view === \"plain\")", "(ONE_AYAH_VIEW ? openReadSearchDialog() : openHeadSearch())", "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah."];
   const missing = gates.filter((g) => !page.includes(g));

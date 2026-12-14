@@ -130,8 +130,9 @@ try {
         // press it
         await page.evaluate(() => { document.body.classList.remove("immersive-read", "fs-hide-banner", "fs-hide-topnav", "fs-hide-dock", "fs-hide-readbar", "fs-hide-transport"); }); await page.waitForTimeout(500);
         await page.evaluate(() => document.getElementById("readSearchBtn")?.click()); await page.waitForTimeout(800);
-        const s = await page.evaluate(() => ({ open: !document.getElementById("panelStudyOptions").hidden, focus: document.activeElement?.id }));
-        check(`${tag} (3) pressing it opens Study options with the cursor in the search box`, s.open && s.focus === "jumpInput", JSON.stringify(s));
+        // UPDATED IN PLACE, v16.58 (the Owner, 14 Dec 2026: "leave the search button only with search"; ONE_AYAH_VIEW now on in MSA and QR): 🔍 opens a small search window, not Study options.
+        const s = await page.evaluate(() => ({ open: !!document.getElementById("readSearchDlg"), focus: !!document.activeElement?.matches?.("#readSearchDlg [data-rs-input]") }));
+        check(`${tag} (3) pressing it opens the search window with the cursor in its search box`, s.open && s.focus, JSON.stringify(s));
       } catch (err) { check(`${tag} (3) stopped early: ${String(err.message).split("\n")[0]}`, false); }
       await ctx.close();
     }

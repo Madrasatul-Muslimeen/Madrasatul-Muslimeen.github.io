@@ -48,7 +48,7 @@ const btn = (page) => page.evaluate(() => {
   const overlap = (a, c) => c.width > 0 && a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
   return { shown: r.width > 0 && getComputedStyle(b).display !== "none", left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), h: Math.round(r.height), w: Math.round(r.width),
     vh: innerHeight, prev: !document.getElementById("mushafPagePrevBtn").hidden, vw: innerWidth, barLeft: Math.round(bar.left), overFull: overlap(r, full), overRef: !ref.hidden && overlap(r, rr), aria: b.getAttribute("aria-label"),
-    word: word && getComputedStyle(word).display !== "none" ? word.textContent.trim() : null };
+    word: word && getComputedStyle(word).display !== "none" ? word.textContent.trim() : null, oneAyah: document.body.classList.contains("one-ayah-plain") };
 });
 
 for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
@@ -83,6 +83,8 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
   // PCF MSA J75 (the Owner, 22 Oct 2026: "Write only 'Surah', discard ' list'"): below 480px it reads "☰ Surah".
   // QR Lead, 23 Oct 2026: with ‹ › on the phone's Mushaf bar, ☰ is the icon alone (40px square; ~2771); updated in place.
   else if (width < 600 && b.prev) check(`${tag} on the phone's Mushaf bar (‹ › showing) it is the ☰ alone, 40px square`, b.word === null && b.w === 40, JSON.stringify(b));
+  // UPDATED IN PLACE, v16.58 (the Owner, 14 Dec 2026: "we cut off 'Surah' text from the Surah List view button", now in MSA and QR): in the ONE Ayah view a phone shows ☰ alone.
+  else if (width < 600 && b.oneAyah) check(`${tag} in the ONE Ayah view on a phone it is the ☰ alone, 40px square`, b.word === null && b.w === 40, JSON.stringify(b));
   else if (width < 480) check(`${tag} it reads "☰ ${SHORT[lang]}" on a phone (J75)`, b.word === SHORT[lang], JSON.stringify(b));
   else check(`${tag} it reads "☰ ${LABEL[lang]}"`, b.word === LABEL[lang], JSON.stringify(b));
 
