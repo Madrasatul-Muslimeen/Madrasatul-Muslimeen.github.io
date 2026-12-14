@@ -6,6 +6,7 @@ import { plainMessageFor } from "./errors.js";
 import { getAppLang } from "./prefs.js";
 import { loadHadithTranslation, splitChapterHeading } from "./hadith-translations.js";
 import { loadHadithRecords, hadeethEncSourceUrl } from "./hadeethenc-corpus.js";
+import { applyHarakat } from "./hadith-text-size.js"; // the harakāt switch (the Owner, 14 Dec 2026)
 import { termsFolder } from "./hadith-terms-ui.js"; // the Owner's translation-terms rule (8 Nov 2026)
 
 export const el = (tag, cls, text) => {
@@ -116,6 +117,7 @@ export function standardTranslationFolds(versionUri, resolveStd, arabic = null) 
           head.appendChild(el("span", "standard-translation-heading-label", t("Chapter:") + " "));
           head.appendChild(document.createTextNode(heading));
           details.appendChild(head);
+          applyHarakat(head); // its Arabic follows the harakāt switch (hadith-text-size.js)
         }
         const text = el("p", "hadith-translation-text standard-translation-text");
         // The Owner's rule (8 Nov 2026): Rabb, Allah, Rasulullah Sallallahu A'laihi Wa Sallam, in English, where the narration's own Arabic permits; "As sourced" shows the words as the source wrote them.

@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.62 on `main`** (14 Dec 2026 Sydney, shown as "v16.62 - 14.Dec.2026"). The Owner, 14 Dec 2026, asked for the Scholars Database to work like Excel, with a Generation column, four chips under each century, more scholars of every era, and the 'Ulama grouped by the events that shaped them. Scholars Database v1.13 (`docs/reference/scholars-database/`, 174 rows, s069–s174 Claude's drafts; formative-era groups H1–H10 as draft Approaches tags) is what `SCHOLARS_DB_PAGE` in `app/js/read-next.js` now opens, in MSA and QR alike; old ids are kept, so every `?s=<id>` link still lands. `app/data/tafsir-scholars.json` is still built from v1.5. v16.61 is in brief-history.md.
+
 **Previous milestone: v16.61 on `main`** (14 Dec 2026 Sydney, shown as "v16.61 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Yes, same for PC pls"): the Ayah Card's 📖 Ayah opens the ONE Ayah view on a PC too (both apps); ⤢ still widens the card window's text pane. v16.60 is held by the Scholars Database PR #2002. v16.59 is in brief-history.md.
 
 **Previous milestone: v16.59 on `main`** (14 Dec 2026 Sydney, shown as "v16.59 - 14.Dec.2026"). The Owner, 14 Dec 2026 (both apps): the Ayah Card's 📖 Ayah opens the āyah in the ONE Ayah view (phone), the card's Arabic is 30% bigger, the Read bar's search window's results fill it (full screen: the whole screen), and after a result 🔍 (with a small ↩) brings the same results back as they were. Five phone suites still expect the old 📖 pop-up (listed in CHANGELOG). v16.58 is in brief-history.md.
