@@ -1277,3 +1277,4 @@ total). Allocated by the MMSA Architect.
 16.61: Ayah Card 📖 to ONE Ayah view on PC. Allocated by the MMSA Architect.
 16.62: Scholars Database v1.8 to v1.13. Allocated by the MMSA Architect.
 16.63: Hadith card text size and harakāt. Allocated by the MMSA Architect.
+16.65: Read on āyah menu matches ONE Ayah menu. Allocated by the MMSA Architect.

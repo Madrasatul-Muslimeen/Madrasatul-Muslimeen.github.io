@@ -3478,3 +3478,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.61** (2026-12-14): Ayah Card 📖 to ONE Ayah view on PC.
 - **v16.62** (2026-12-14): Scholars Database v1.8 to v1.13.
 - **v16.63** (2026-12-14): Hadith card text size and harakāt.
+- **v16.65** (2026-12-14): Read on āyah menu matches ONE Ayah menu.
