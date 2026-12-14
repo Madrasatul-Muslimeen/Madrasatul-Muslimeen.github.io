@@ -24929,3 +24929,10 @@ Found in the Hadith audit. A chapter over 200 passages is stored in several file
 - `chapterBabs()` in `app/js/hadith-browser.js` merges consecutive entries whose heading path is identical: one row, its count covers both parts, opening it lists every passage, and "Go to hadith number" into the second part marks that one bab.
 - The draft English bab names (v16.38) keep their keys: the merged bab keeps its first path index.
 - New suite `tools/i18n-verify/hadith-bab-shard-merge-browser.mjs`: 23/0 at 390, 800 and 1400; `--prove` 4 of 4 mutations caught; a hand mutation (merge into the first bab only) caught and reverted. `hadith-chapter-en-draft-browser` 51/0.
+
+## v16.48 — 14 Dec 2026 (Sydney) — Hadith Books: draft English bab names for Malik's Muwatta (#1990)
+
+J106 n106m stage 2 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a chapter of Malik's Muwatta and each of its smaller chapters (bab) now shows a draft English name, marked "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins.
+
+- Data only: `tools/hadith-data-pull/output/chapter-en-draft/0179MalikIbnAnas.Muwatta.Shamela0028107-ara1.json` gains a `babs` object (701 keys "<chapter id>:<path index>", 700 distinct Arabic titles; the one bab split across two files has the same name under both keys). Islamic terms glossed on first use; no two different titles share one English name.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Malik, so its completeness, no-extra-key, no-Arabic and no-clash checks run on it. 53/0; `--prove` 7 of 7 caught; a hand mutation (delete bab ch-5:43) failed the completeness check by name and was restored.
