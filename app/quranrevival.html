@@ -6159,6 +6159,9 @@
     border-radius: 0.35rem; padding: 0.3rem; font-size: 0.75rem; cursor: pointer; font-family: inherit;
   }
   .qm-divider { height: 1px; background: #eee; margin: 0.2rem 0.3rem; }
+  /* QR audit (PCF MSA J146, 14 Dec 2026): in the āyah's ⋮ tile sheet, Copy and Share under their tick lists were 25px tall;
+     a button a finger presses is at least 40px (the app's finger-target rule). The old ⋯ drop-down keeps its compact row. */
+  .qm-sheet .qm-go-btn { min-height: 40px; font-size: 0.85rem; font-weight: 600; }
   /* PCF MSA J114 (the Owner, 6 Nov 2026, option B): ONE ⋮ beside the āyah. The bar's own 🔖, Notes (the Notes pane, which the Owner
      called the wrong place), ✍, 🔗 and 📚 are retired from sight: their code stays (every id and handler), the ⋮ carries them. */
   #readBar #readBookmarkBtn, #readBar #readBarBookmarkBtn, #readBar #readNotesBtn, #readBar #readWritingBtn,
