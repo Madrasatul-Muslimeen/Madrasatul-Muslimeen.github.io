@@ -11,6 +11,7 @@
 // Pure UI: no Firebase, no app state beyond that one localStorage key.
 import { HANDLES, startDrag, handleCss } from "./float-window.js";
 import { homeRect, setHomeRect, SHARED as HOME_SHARED } from "./home-window.js";
+import { ONE_AYAH_VIEW } from "./hidden-modules.js";
 
 // PCF MSA J70 (the Owner, 22 Oct 2026): "Enable the card appears like that (in context to the entire screen) on first
 // opening" -- a new key, so every device's first open is the new large card, not a place remembered from J67.
@@ -227,10 +228,12 @@ export function initAyahCardWindow(mountEl) {
     try { localStorage.setItem(FT_KEY, JSON.stringify(ftOpen)); } catch { /* not remembered */ }
   }, true);
   // ⤢ and 📖 Full text: the full text across the card (again: back to both halves); a squeezed bar: both halves again.
-  // Capture phase, so on a PC the header's 📖 widens the left pane instead of opening the separate Note view.
+  // Capture phase, so on a PC the header's 📖 widens the left pane instead of opening the separate Note view (not with the ONE Ayah view).
   mountEl.addEventListener("click", (e) => {
     if (!active() || !(e.target instanceof Element)) return;
-    const full = e.target.closest("[data-ayah-sheet-textfull], [data-ayah-sheet-noteview]");
+    // The Owner, 14 Dec 2026 ("Yes, same for PC pls"): with the ONE Ayah view on, the header's 📖 Ayah opens that view on a PC too,
+    // so it is left to the card's own handler; ⤢ still widens the text pane.
+    const full = e.target.closest(ONE_AYAH_VIEW ? "[data-ayah-sheet-textfull]" : "[data-ayah-sheet-textfull], [data-ayah-sheet-noteview]");
     const both = e.target.closest("[data-ayah-sheet-showboth]");
     if (!full && !both) return;
     e.preventDefault(); e.stopPropagation();

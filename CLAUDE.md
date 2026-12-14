@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.59 on `main`** (14 Dec 2026 Sydney, shown as "v16.59 - 14.Dec.2026"). The Owner, 14 Dec 2026 (both apps): the Ayah Card's 📖 Ayah opens the āyah in the ONE Ayah view (phone), the card's Arabic is 30% bigger, the Read bar's search window's results fill it (full screen: the whole screen), and after a result 🔍 (with a small ↩) brings the same results back as they were. Five phone suites still expect the old 📖 pop-up (listed in CHANGELOG). v16.58 is in brief-history.md.
+**Current milestone: v16.61 on `main`** (14 Dec 2026 Sydney, shown as "v16.61 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Yes, same for PC pls"): the Ayah Card's 📖 Ayah opens the ONE Ayah view on a PC too (both apps); ⤢ still widens the card window's text pane. v16.60 is held by the Scholars Database PR #2002. v16.59 is in brief-history.md.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

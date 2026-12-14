@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.59 on `main`** (14 Dec 2026 Sydney, shown as "v16.59 - 14.Dec.2026"). The Owner, 14 Dec 2026 (both apps): the Ayah Card's 📖 Ayah opens the āyah in the ONE Ayah view (phone), the card's Arabic is 30% bigger, the Read bar's search window's results fill it (full screen: the whole screen), and after a result 🔍 (with a small ↩) brings the same results back as they were. Five phone suites still expect the old 📖 pop-up (listed in CHANGELOG). v16.58 is in brief-history.md.
+
 **Previous milestone: v16.58 on `main`** (14 Dec 2026 Sydney, shown as "v16.58 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Any changes in MSA-QR related to USER must update the QR and vice versa"): the ONE Ayah view (v16.55) is on in MSA's Quran Study too: `ONE_AYAH_VIEW = true` in `app/js/hidden-modules.js`, QR's edit for it removed (39 edits). ☰ drops its word on a phone in the ONE Ayah view only (`body.one-ayah-plain`). Rule from now: every user-facing change in QR or MSA-QR goes to both apps unless the Owner says otherwise. v16.57 is in brief-history.md.
 
 **Previous milestone: v16.57 on `main`** (14 Dec 2026 Sydney, shown as "v16.57 - 14.Dec.2026"). Follow-up to v16.56 (the Owner's five-across phone ⋮ menu): at larger text (the sheet under 15.5rem) the phone grid goes two by two, keeping the order; the three screen suites (ayah-menu-sheet, read-one-bar, approach-record-status) now expect v16.56's phone grid. v16.56 is in brief-history.md.
