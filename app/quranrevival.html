@@ -2828,12 +2828,12 @@
     #readBar #readBarHomeBtn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; } /* and Read on's own 🏠 */
   }
   /* The Owner, 14 Dec 2026 (QR, the ONE Ayah view): ⓘ Info left of ⋮, a 40x40 tile like its neighbours; on a phone ☰ shows its icon alone
-     (body.one-ayah-view, set only where ONE_AYAH_VIEW is on) to make the room. */
+     (body.one-ayah-plain: ONE_AYAH_VIEW on and the ONE Ayah view showing) to make the room. */
   #readBar #readInfoBtn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; width: 40px; height: 40px; box-sizing: border-box; padding: 0; font-size: 1.15rem; }
   #readBar #readInfoBtn[hidden] { display: none; }
   @media (max-width: 599.98px) {
-    body.one-ayah-view #readBar #readListBtn .read-list-word { display: none; }
-    body.one-ayah-view.read-from-contents #readBar #readListBtn { padding: 0; width: 40px; min-width: 40px; }
+    body.one-ayah-plain #readBar #readListBtn .read-list-word { display: none; }
+    body.one-ayah-plain.read-from-contents #readBar #readListBtn { padding: 0; width: 40px; min-width: 40px; }
   }
   .one-ayah-note { position: fixed; z-index: 1150; left: 50%; top: 72px; transform: translateX(-50%); width: min(420px, calc(100% - 24px)); box-sizing: border-box;
     padding: 0.8rem 2.6rem 0.8rem 0.9rem; border-radius: 12px; background: #1c2433; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.3); font-size: 0.92rem; line-height: 1.45; }
@@ -23370,7 +23370,8 @@
       readMeaningBtn.dataset.readNext = view === "mushaf" ? (printedNow() ? "plain" : "printed") : "mushaf";
       paintReadOnSwitch();
       { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
-      { const i = document.getElementById("readInfoBtn"); if (i) { i.hidden = !(ONE_AYAH_VIEW && view === "plain"); if (i.hidden) closeOneAyahInfo(); } } // QR's ⓘ, the ONE Ayah view only
+      { const i = document.getElementById("readInfoBtn"); if (i) { i.hidden = !(ONE_AYAH_VIEW && view === "plain"); if (i.hidden) closeOneAyahInfo(); } } // ⓘ, the ONE Ayah view only
+      document.body.classList.toggle("one-ayah-plain", ONE_AYAH_VIEW && view === "plain"); // ☰ is its icon alone on a phone in the ONE Ayah view only (the "single bar view"); Read on and the Mushaf keep their word
       { const h = document.getElementById("readHomeBtn"); // the Owner, 11 Dec 2026: 🏠 in the ONE Ayah view (phones); ☰'s word is fitted again when it comes or goes
         if (h && h.classList.contains("read-home-oneayah") !== (view === "plain")) { h.classList.toggle("read-home-oneayah", view === "plain"); requestAnimationFrame(() => fitReadListWord()); } }
       readMeaningBtn.setAttribute("aria-label", tip);

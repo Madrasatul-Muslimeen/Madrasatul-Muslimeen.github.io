@@ -1,5 +1,7 @@
 // The Owner, 9 Oct 2026 (a photo of 6:100 in the Read view): "moving to end of the Ayah up or down jumps to next Ayah
 // even though i don't intend it. Fix. Moving to the end should not meant to move to next/ previous Ayah."
+// v16.58 (the Owner, 14 Dec 2026): this Read view is now the ONE Ayah view in MSA and QR, locked to one āyah, so a new scroll or swipe
+// at an end STAYS too; the --mutate=burst and --mutate=touch checks ("stops there") still bite.
 // Reaching an end only STOPS there. A scroll or swipe moves to the next/previous āyah only when it STARTS with the text
 // already at that end (the Owner's earlier ask, "moving to the next Ayah ... scrolling down", is kept that way).
 // Fixture: 2:282, the longest āyah, in the Read view at 390x844, where its text scrolls.
@@ -116,12 +118,16 @@ if (s) {
   await P.waitForTimeout(700);
   let pt = await plainPoint(); if (pt) await P.mouse.move(pt.x, pt.y);
   await P.mouse.wheel(0, 120); await P.waitForTimeout(700);
-  check("[wheel] ...a NEW scroll down, starting at the end, moves to 2:283", (await ayahNow()) === "283", await ayahNow());
+  // UPDATED IN PLACE, v16.58 (the Owner, 14 Dec 2026: "Enable this view LOCK for one Ayah only, not for scrolling", now in MSA and QR):
+  // this is the ONE Ayah view, so a NEW scroll at the end stays on 2:282; ⏭ (next āyah) still moves, and the next āyah opens at its top.
+  check("[wheel] ...a NEW scroll down, starting at the end, stays on 2:282 (the ONE Ayah view is locked to one āyah)", (await ayahNow()) === "282", await ayahNow());
+  await P.evaluate(() => document.getElementById("nextAyahBtn")?.click()); await P.waitForTimeout(900);
+  check("[wheel] ...the next-āyah button still moves to 2:283", (await ayahNow()) === "283", await ayahNow());
   const s283 = await scroller();
   check("[wheel] ...and 2:283 opens at its top, not where 2:282 was scrolled to", !s283 || s283.top === 0, JSON.stringify(s283));
   if (await scroller()) { pt = await plainPoint(); if (pt) await P.mouse.move(pt.x, pt.y); }
   await P.mouse.wheel(0, -120); await P.waitForTimeout(700);
-  check("[wheel] ...and a new scroll up at the top of 2:283 moves back to 2:282", (await ayahNow()) === "282", await ayahNow());
+  check("[wheel] ...and a new scroll up at the top of 2:283 stays on 2:283 (locked)", (await ayahNow()) === "283", await ayahNow());
 }
 
 // ---- the finger
@@ -135,7 +141,7 @@ if (s) {
   check("[swipe] a swipe up that reaches the end of 2:282 stops there (still 2:282)", (await ayahNow()) === "282" && !!s && s.max - s.top <= 24, JSON.stringify({ ayah: await ayahNow(), s }));
   await swipe(-260);
   await P.waitForTimeout(700);
-  check("[swipe] ...a NEW swipe up, starting at the end, moves to 2:283", (await ayahNow()) === "283", await ayahNow());
+  check("[swipe] ...a NEW swipe up, starting at the end, stays on 2:282 (the ONE Ayah view is locked, v16.58)", (await ayahNow()) === "282", await ayahNow());
   await goTo(282);
   await scroller();
   await setScroll("middle");
@@ -144,7 +150,7 @@ if (s) {
   check("[swipe] a swipe down that reaches the top of 2:282 stops there (still 2:282)", (await ayahNow()) === "282", await ayahNow());
   await swipe(260);
   await P.waitForTimeout(700);
-  check("[swipe] ...a NEW swipe down, starting at the top, moves to 2:281", (await ayahNow()) === "281", await ayahNow());
+  check("[swipe] ...a NEW swipe down, starting at the top, stays on 2:282 (locked, v16.58)", (await ayahNow()) === "282", await ayahNow());
 }
 check("no page errors", errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource|quran\.foundation/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
 await browser.close();

@@ -23,5 +23,6 @@ export const EXPLORE_LOCKED = false;
 // The Owner, 14 Dec 2026 (QR, "A global Change of QR"): the Read view with Read on off is the ONE Ayah view. true locks it to one
 // āyah (a scroll or swipe no longer moves to the next; Read on, ⏮ ⏭ and the pickers still do), shows an ⓘ Info button left of the
 // bar's ⋮, gives ☰ its icon alone on a phone, and makes the bar's 🔍 open a search field only. false (MSA) leaves the view as it
-// is. QR's build sets it (apps/qr/edits.json).
-export const ONE_AYAH_VIEW = false;
+// is. The Owner, 14 Dec 2026 ("Any changes in MSA-QR related to USER must update the QR and vice versa"): on in MSA's Quran Study
+// too, so both apps have it; QR's own edit that set it is gone.
+export const ONE_AYAH_VIEW = true;
