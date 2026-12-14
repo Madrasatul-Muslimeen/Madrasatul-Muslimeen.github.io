@@ -24958,3 +24958,10 @@ J106 n106m stage 4 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a c
 
 - Data only: `tools/hadith-data-pull/output/chapter-en-draft/0261Muslim.Sahih.Shamela0001727-ara1.json` gains a `babs` object (1434 keys, 1388 distinct Arabic titles, 1388 distinct English names). Short English names; "(peace be upon him)" in words; Islamic terms glossed on first use; names transliterated without diacritics; Quran verses quoted with their reference.
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Sahih Muslim. 57/0; `--prove` 7 of 7 caught; a hand mutation (one bab name deleted) failed by name and was restored.
+
+## v16.52 — 14 Dec 2026 (Sydney) — Hadith Books: draft English bab names for Tirmidhi's Sunan (#1995)
+
+J106 n106m stage 5 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a chapter of Tirmidhi's Sunan and each of its smaller chapters (bab) now shows a draft English name, marked "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins.
+
+- Data only: `tools/hadith-data-pull/output/chapter-en-draft/0279Tirmidhi.Sunan.JK000140-ara1.json` gains a `babs` object (2223 keys, 2108 distinct Arabic titles). Many of Tirmidhi's babs are a bare "bab" (named by their book, "Trials: untitled chapter 9") or "bab min-hu" (more on the bab before, named "<that bab>, continued"); these are named per row, because the same bare title occurs in several books. No English name is shared by two different Arabic titles.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Tirmidhi. --prove 7 of 7 caught; a hand mutation (two different titles given one English name) failed by name and was restored.
