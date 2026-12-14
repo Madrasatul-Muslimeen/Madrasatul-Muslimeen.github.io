@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.50 on `main`** (14 Dec 2026 Sydney, shown as "v16.50 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"): in the āyah's ⋮ tile sheet, Copy (and Share) open their tick list under the tiles, but the sheet had been sized to the tiles alone, so the list and its Copy button opened out of sight. The sheet is now fitted again when the list opens and scrolled to it, a short "Copied." note shows, and the copy fallback also works on iPhone and iPad Safari. MSA and QR.
+**Current milestone: v16.51 on `main`** (14 Dec 2026 Sydney, shown as "v16.51 - 14.Dec.2026"). J106 n106m stage 4 (the Owner: "A, Draft them in stages", 13 Dec 2026): the smaller bab names inside the chapter files of Sahih Muslim get draft English names, marked "draft, to be checked" (1434 bab rows, 1388 distinct titles), in `tools/hadith-data-pull/output/chapter-en-draft/0261Muslim.Sahih.Shamela0001727-ara1.json` (`babs`). Suite `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` 57/0, 7 of 7 mutations caught, plus a hand mutation. Next: the next book's bab names (Tirmidhi, then Nasai Sughra), and the rest of the Hadith, Dua, Seerah and shared-tools audit.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

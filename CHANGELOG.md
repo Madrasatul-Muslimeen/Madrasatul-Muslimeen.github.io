@@ -24951,3 +24951,10 @@ The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"). In the āyah's
 - `app/js/ayah-note-renderer.js`: opening Copy's or Share's list calls the page's new `onSubToggle`, then scrolls the list into view; the Copy and Share tiles show as pressed (`aria-expanded`) while their list is open; after Copy's button the page's new `onCopied(ok)` runs. `copyToClipboard()` tries the Clipboard API only where it exists, and its fallback uses a read-only, selected textarea (iPhone/iPad Safari copy only from a selection), then gives focus back.
 - `app/quranrevival.html`: `onSubToggle` fits the sheet again (`fitQuickSheet`) to its new height; `onCopied` shows a short "Copied." note (or the copy-it-yourself text).
 - MSA and QR (shared source). The Āyah card's own 📋 Copy chooser is unchanged.
+
+## v16.51 — 14 Dec 2026 (Sydney) — Hadith Books: draft English bab names for Sahih Muslim (#1993)
+
+J106 n106m stage 4 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a chapter of Sahih Muslim and each of its smaller chapters (bab) now shows a draft English name, marked "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins.
+
+- Data only: `tools/hadith-data-pull/output/chapter-en-draft/0261Muslim.Sahih.Shamela0001727-ara1.json` gains a `babs` object (1434 keys, 1388 distinct Arabic titles, 1388 distinct English names). Short English names; "(peace be upon him)" in words; Islamic terms glossed on first use; names transliterated without diacritics; Quran verses quoted with their reference.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Sahih Muslim. 57/0; `--prove` 7 of 7 caught; a hand mutation (one bab name deleted) failed by name and was restored.
