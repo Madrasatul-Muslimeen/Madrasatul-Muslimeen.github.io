@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.50",
+    "version": "16.51",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8633,8 +8633,20 @@
     {
       "version": "16.50",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The ayah menu's Copy list now shows when Copy is tapped, with a Copied note.",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.51",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J106 n106m stage 4: draft English bab names inside Sahih Muslim's chapters (1388 titles)",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8643,8 +8655,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.51",
+  "nextUnallocated": "16.52",
   "nextUnallocatedNote": [
+    "v16.51 was allocated to Sahih Muslim bab names, 2026-12-14.",
     "v16.50 was allocated to the ayah menu Copy fix, 2026-12-14.",
     "v16.49 was allocated to Draft bab names: Ibn Hanbal's Musnad, 2026-12-14.",
     "v16.48 was allocated to Draft bab names: Malik's Muwatta, 2026-12-14.",
