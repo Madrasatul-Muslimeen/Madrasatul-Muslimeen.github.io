@@ -84,7 +84,8 @@ const sheet = (page) => page.evaluate((q) => {
   const R = (e) => e.getBoundingClientRect(), m = document.querySelector(q); if (!m) return null;
   const g = m.querySelector(".qm-study"), mb = R(m);
   const places = [...m.querySelectorAll("[data-qm-place]")].filter((e) => R(e).width > 0);
-  const tiles = [...m.querySelectorAll(".qm-study-tiles .qm-tile")];
+  // UPDATED IN PLACE, v16.56: below 600px Approach, Record and Status are in the sheet's one grid (its fourth row), not the Study group's row.
+  const tiles = [...m.querySelectorAll('[data-qm-act="approach"], [data-qm-act="record"], [data-qm-act="status"]')];
   const grid = m.querySelector(".qm-tiles:not(.qm-study-tiles)");
   return {
     group: !!g, title: g?.querySelector(".qm-group-title")?.textContent.trim() ?? "", first: !!g && m.firstElementChild === g,
@@ -112,7 +113,7 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   check(`${tag} the ⋮ sheet opens with ONE labelled Study group at its top`, !!s?.group && s.first && (lang === "bn" ? BN.test(s.title) : s.title === "Study"), JSON.stringify(s));
   check(`${tag} Study holds the unit, sūrah and āyah pickers, each 40px or more, inside the sheet`, !!s && JSON.stringify(s.placeIds) === JSON.stringify(["readUnitTypeSelect", "readSurahSelect", "readAyahSelect"]) && s.placeH.every((h) => h >= 39.5) && s.placeCut === 0, JSON.stringify(s));
   const want = lang === "bn" ? [BN, BN, BN] : ["Take an Approach", "Record Your Progress", "Know Your Status"];
-  check(`${tag} Study holds the three Approach tiles in one row, 40px or more, none cut`, !!s && s.tileLabels.length === 3 && s.tileLabels.every((l, i) => (want[i] instanceof RegExp ? want[i].test(l) : l === want[i])) && s.tileRow && s.tileH.every((h) => h >= 39.5) && !s.tileCut, JSON.stringify(s));
+  check(`${tag} ${width < 600 ? "the sheet's grid" : "Study"} holds the three Approach tiles in one row, 40px or more, none cut`, !!s && s.tileLabels.length === 3 && s.tileLabels.every((l, i) => (want[i] instanceof RegExp ? want[i].test(l) : l === want[i])) && s.tileRow && s.tileH.every((h) => h >= 39.5) && !s.tileCut, JSON.stringify(s));
   check(`${tag} the Study group sits above the tiles, the sheet inside the screen, no sideways scroll`, !!s && s.above && s.inside && s.over <= 0, JSON.stringify(s));
   if (width === 390 || width === 1280) await page.screenshot({ path: `/tmp/one-bar-${lang}-${width}-sheet.png` });
 

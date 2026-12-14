@@ -6260,6 +6260,9 @@
     #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="status"] { order: 20; }
     #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-note-add] { order: 21; } /* "+ New Note" (an āyah with Notes) after the four rows, so they stay as set */
     #readQuickMenuSlot .qm-sheet .qm-tiles > .text-size-wrap > .qm-tile { width: 100%; height: 100%; }
+    /* Larger text (a phone set to 150% and up): five across would break the words, so the grid goes two by two, as every sheet does
+       below 15.5rem of room (the sheet is the container, so this follows the text size, not the screen). The order stays. */
+    @container (max-width: 15.5rem) { #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   }
   @media (max-width: 379.98px) { #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) .qm-label { font-size: 0.6rem; } }
   /* PCF MSA J132: ONE Read bar. The picker row, the Approach pill and the Study ▾ row are no longer on the bar (their controls live in the ⋮ sheet's

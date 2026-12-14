@@ -24996,3 +24996,11 @@ The Owner, 14 Dec 2026 (a phone screenshot of the Read bar's ⋮ sheet): "Organi
 - `app/quranrevival.html`: below 600px the Read bar's ⋮ sheet is placed (fitQuickSheet) across the screen, 8px in from each side, below the ⋮ (or above when that side has more room), and its tiles are one grid of five across in that order (CSS `order`). Approach, Record and Status move from the Study group's own row into the grid as the sheet opens (moveStudyTilesToGrid); the Study pickers stay above. A tile a view does not offer leaves its place and the rest follow; "+ New Note" goes after the four rows. Tablet and computer are unchanged. Shared code, so MSA's phone menu is the same.
 - `apps/qr/site/app/js/knowledge-data.js`: QR Knowledge line.
 - Not run here (no browser): `ayah-menu-sheet-browser.mjs`, `read-one-bar-browser.mjs` and `approach-record-status-bar-browser.mjs` look for Approach/Record/Status in the Study row, which on a phone they no longer are.
+
+## v16.57 — 14 Dec 2026 (Sydney) — The phone ⋮ menu at larger text; its screen tests
+
+Follow-up to v16.56 (the Owner's five-across phone menu).
+
+- `app/quranrevival.html`: at larger text on a phone (the sheet under 15.5rem of room, e.g. 150% and up) the grid goes two by two instead of five across, as every sheet already did, so the words are not broken; the Owner's order stays.
+- `tools/i18n-verify/ayah-menu-sheet-browser.mjs`: below 600px expects five across, Approach, Record and Status in the grid, the Owner's order row by row, and the sheet 8px in from each side; at 768 and 1280 unchanged.
+- `tools/i18n-verify/read-one-bar-browser.mjs`, `tools/i18n-verify/approach-record-status-bar-browser.mjs`: below 600px the three Study tiles are found in the sheet's grid. Not run here (no browser).

@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.56 on `main`** (14 Dec 2026 Sydney, shown as "v16.56 - 14.Dec.2026"). The Owner, 14 Dec 2026 ("Organise the menu ... Expand the card to fill the screen in Mob. Now 5 buttons can be placed in one row"): below 600px the Read bar's ⋮ sheet spans the screen and its tiles sit five across in the Owner's order (Ayah Card, Play, Writing, Take Note, Bookmark | Copy, Share, Text Size, Collapse, Mark Complete | English, Bangla, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status); Approach, Record and Status join the grid from the Study row (moveStudyTilesToGrid). Shared code (MSA and QR); tablet and computer unchanged. v16.55 (the ONE Ayah view, QR only through `ONE_AYAH_VIEW`) is in brief-history.md.
+**Current milestone: v16.57 on `main`** (14 Dec 2026 Sydney, shown as "v16.57 - 14.Dec.2026"). Follow-up to v16.56 (the Owner's five-across phone ⋮ menu): at larger text (the sheet under 15.5rem) the phone grid goes two by two, keeping the order; the three screen suites (ayah-menu-sheet, read-one-bar, approach-record-status) now expect v16.56's phone grid. v16.56 is in brief-history.md.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
