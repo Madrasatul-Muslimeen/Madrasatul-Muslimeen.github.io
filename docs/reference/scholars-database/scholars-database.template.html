@@ -243,6 +243,25 @@ tr.filters select[data-fc] { width: 100%; box-sizing: border-box; font: 0.8rem v
 .eralist small { color: var(--muted); }
 .eralist span { display: block; font-size: 0.82rem; line-height: 1.45; margin: 2px 0 4px; }
 .eralist button { min-height: 28px; font-size: 0.76rem; }
+/* v1.14: frozen panes, bars that can be hidden, header bar colour */
+th.frz, td.frz { position: sticky; z-index: 1; }
+td.frz:not(.draft) { background-color: var(--surface); }
+tr.draft td.frz:not(.name) { background-color: var(--draft); }
+th.frz { z-index: 4; }
+.frz-edge { box-shadow: 3px 0 4px -2px rgba(0,0,0,0.25); }
+body.nofrzrows th { position: static; }
+body.nofrzrows th.frz { position: sticky; top: auto; }
+:root[data-head="green"] { --head: #1f5c46; }
+:root[data-head="teal"] { --head: #155e75; }
+:root[data-head="maroon"] { --head: #7a2335; }
+:root[data-head="slate"] { --head: #1e293b; }
+body.hide-title .topsec, body.hide-menu .menubar, body.hide-status .status, body.hide-count .count, body.hide-focus .focusbar, body.hide-filters tr.filters, body.hide-letters th .ltr, body.hide-notes tr.century .chips { display: none !important; }
+.menuback { position: fixed; top: 8px; right: 8px; z-index: 40; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.mlist .mchk { gap: 6px; }
+/* v1.15: printing years from the older table, under Seminal Works */
+td.c-works .printed { margin-top: 6px; font-style: normal; font-size: 0.82em; color: var(--muted, #555); }
+td.c-works .printed:empty { display: none; }
+td.c-works.editing .printed:empty { display: block; min-height: 1.2em; outline: 1px dashed #aaa; }
 </style>
 <div id="app"></div>
 <script type="application/json" id="data">__DATA__</script>
@@ -260,7 +279,7 @@ const BASE = [
   { id: "life", label: "Lifespan", cls: "c-life", keys: ["lifeAH", "lifeCE", "authority"], small: "+ political authority" },
   { id: "geo", label: "Geographic Matrix", cls: "c-geo", keys: ["birth", "study", "lived", "death"] },
   { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"] },
-  { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works"] },
+  { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works", "printed"], small: "+ printing years from the older table" },
   { id: "approaches", label: "Approaches", cls: "c-appr", keys: ["approaches"] },
   { id: "era", label: "Formative era & suggested group", cls: "c-era", keys: ["eraGroup", "eraNote"], small: "Claude's draft: the events that shaped them" },
   { id: "madhab", label: "Madhab / group", cls: "c-madhab", keys: ["madhab"] },
@@ -283,6 +302,11 @@ const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : 
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
 const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft);
 const app = document.getElementById("app");
+// v1.14: bars that can be hidden, header colours, frozen panes (kept on this device)
+const BARS = [["title", "Title"], ["menu", "Menu bar"], ["status", "Message line"], ["count", "Count line"], ["focus", "Folded-centuries bar"], ["filters", "Filter row"], ["letters", "Column letters"], ["notes", "Century notes"]];
+const HEADS = [["green", "Deep green"], ["teal", "Teal blue"], ["maroon", "Maroon"], ["slate", "Dark slate (old)"]];
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
+let hiddenBars = new Set(store("sdb-bars") || []), headColour = store("sdb-head") || "green", frz = store("sdb-freeze") || "r2";
 
 app.innerHTML = `<div class="wrap">
   <div class="topsec"><h1>Scholars Database</h1>
@@ -296,7 +320,10 @@ app.innerHTML = `<div class="wrap">
       <div class="mlist" role="menu"><label class="mrow">Show <select id="typeSel"><option value="">All rows</option><option value="draft">Drafts to check</option>${Object.keys(TYPES).map(t => `<option value="${t}">${TYPES[t]}</option>`).join("")}</select></label>
         <button type="button" id="clearBtn" role="menuitem">Clear search, filters and sort</button><button type="button" id="resetCols" role="menuitem">Put the columns back in order</button><button type="button" id="closeAll" role="menuitem">Close all pop-outs</button>
         <b class="mhead">Centuries</b><button type="button" id="foldAll" role="menuitem">Collapse all centuries</button><button type="button" id="openAll" role="menuitem">Expand all centuries</button><button type="button" id="notesOff" role="menuitem">Hide all century notes</button><button type="button" id="notesOn" role="menuitem">Show all century notes</button>
-        <b class="mhead">Screen</b><button type="button" id="topBtn2" role="menuitem">Hide or show the top section</button></div></div>
+        <b class="mhead">Screen</b><button type="button" id="topBtn2" role="menuitem">Hide or show the top section</button>
+        <label class="mrow">Freeze panes <select id="frzSel"><option value="0">Off</option><option value="r0">Top rows only</option><option value="r1">Top rows + column A</option><option value="r2">Top rows + columns A–B</option><option value="r3">Top rows + columns A–C</option><option value="c2">Columns A–B only</option></select></label>
+        <b class="mhead">Show these bars</b>${BARS.map(([k, t]) => `<label class="mrow mchk"><input type="checkbox" data-bar="${k}" checked> ${t}</label>`).join("")}
+        <label class="mrow">Header bar colour <select id="headSel">${HEADS.map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label></div></div>
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">Colour key</button>
       <div class="mlist legend" role="menu"><b class="mhead">Scholar rows</b>${Object.keys(TYPES).map(t => `<span><i class="sw ${t}"></i>${TYPES[t]}</span>`).join("")}
         <b class="mhead">Century notes</b>${CHIPS.map(([k, t]) => `<span><i class="sw k-${k}"></i>${esc(t)}</span>`).join("")}
@@ -317,6 +344,7 @@ app.innerHTML = `<div class="wrap">
   <div class="status" id="status" role="status"></div>
   <p class="count" id="count"></p>
   <p class="focusbar" id="focusbar" hidden></p>
+  <button type="button" id="menuBack" class="menuback" hidden title="Show the menu bar again">☰ Menu</button>
   <div class="scroll"><table id="tbl">
     <thead id="thd"></thead>
     <tbody id="tb"></tbody></table></div>
@@ -332,7 +360,13 @@ function headHTML() {
 // v1.11: the Century filter is a list of centuries; picking one goes to it, opens it and folds the others (like ◎ Focus).
 function centSelect() {
   const n = {}; for (const r of DATA.rows) { const c = cnum(r.century); n[c] = (n[c] || 0) + 1; }
-  return `<select data-fc aria-label="Go to a century" title="Pick a century to go to it and open it; the other centuries fold away. All centuries brings everything back."><option value="">All centuries</option>${Object.keys(n).map(Number).sort((a, b) => a - b).map(c => `<option value="${c}">${ord(c)} century AH (${n[c]})</option>`).join("")}</select>`;
+  const so = sortOpts().map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+  return `<select data-fc aria-label="Go to a century, or sort" title="Pick a century to go to it and open it (the other centuries fold away), or pick a way to sort every row. All centuries brings everything back."><option value="">All centuries</option><optgroup label="Go to a century">${Object.keys(n).map(Number).sort((a, b) => a - b).map(c => `<option value="${c}">${ord(c)} century AH (${n[c]})</option>`).join("")}</optgroup><optgroup label="Sort every row by">${so}</optgroup></select>`;
+}
+// v1.14: every way to sort, in the Century list (column A)
+function sortOpts() {
+  const word = { cent: ["Century, oldest first", "Century, newest first"], life: ["Lifespan, earliest death first", "Lifespan, latest death first"], gen: ["Generation, first to last", "Generation, last to first"], era: ["Formative era, H1 to H10", "Formative era, H10 to H1"] };
+  return COLS.flatMap(c => { const w = word[c.id] || [`${c.label}, A to Z`, `${c.label}, Z to A`]; return [[`s:${c.id}:1`, w[0]], [`s:${c.id}:-1`, w[1]]]; });
 }
 // chip text as bullet points: one item per line, " · " or "; "
 const items = t => { const out = []; let cur = "", depth = 0; const str = String(t ?? "");
@@ -355,6 +389,7 @@ function cellHTML(r, c) {
     case "life": inner = `<span class="life-ah" data-k="lifeAH">${esc(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${esc(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${esc(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
     case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${esc(r[x])}</span></span>`).join(""); break;
     case "era": inner = `<span class="era-code">${esc(r.eraCode || "")}</span><span class="era-group" data-k="eraGroup">${esc(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${esc(r.eraNote)}</span>`; break;
+    case "works": inner = `<div data-k="works">${esc(r.works)}</div><div class="printed" data-k="printed">${esc(r.printed)}</div>`; break;
     case "gen": inner = `<span class="gen-no" data-k="generation">${esc(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${esc(r.genNote)}</span>`; break;
     default: inner = k(c.keys[0]);
   }
@@ -394,6 +429,28 @@ function render() {
   applyFilter();
   if (sel) select(sel, false);
   refreshPanels();
+  freeze();
+}
+function freeze() {
+  const t = $("tbl"); if (!t) return;
+  for (const el of t.querySelectorAll(".frz")) { el.classList.remove("frz", "frz-edge"); el.style.left = ""; }
+  document.body.classList.toggle("nofrzrows", !frz.startsWith("r"));
+  const n = +(frz.slice(1) || 0); if (!n) return;
+  const hs = [...$("hrow").children].slice(0, n), lefts = []; let x = 0;
+  for (const h of hs) { lefts.push(x); x += h.offsetWidth; }
+  for (const tr of t.querySelectorAll("tr")) {
+    if (tr.classList.contains("century")) continue;
+    [...tr.children].slice(0, n).forEach((c, i) => { c.classList.add("frz"); if (i === n - 1) c.classList.add("frz-edge"); c.style.left = lefts[i] + "px"; });
+  }
+}
+function applyLook() {
+  document.documentElement.dataset.head = headColour;
+  for (const [k] of BARS) document.body.classList.toggle("hide-" + k, hiddenBars.has(k));
+  $("menuBack").hidden = !hiddenBars.has("menu");
+  for (const b of document.querySelectorAll("[data-bar]")) b.checked = !hiddenBars.has(b.dataset.bar);
+  $("headSel").value = headColour; $("frzSel").value = frz;
+  document.documentElement.style.setProperty("--hrow", ($("hrow")?.offsetHeight || 58) + "px");
+  freeze();
 }
 function buildHead() { $("thd").innerHTML = headHTML(); }
 function applyFilter() {
@@ -420,7 +477,7 @@ function applyFilter() {
   if (foldC.size && grouped()) { f.hidden = false; f.innerHTML = open.length === 1 ? `Focused on the <b>${ord(open[0])} century AH</b>. <button type="button" data-act="unfold-all">Expand all centuries</button>` : `${foldC.size} centur${foldC.size === 1 ? "y" : "ies"} folded. <button type="button" data-act="unfold-all">Expand all centuries</button>`; }
   else f.hidden = true;
   const fs = $("thd").querySelector("select[data-fc]");
-  if (fs) { const all = allCents(); fs.value = grouped() && open.length === 1 && foldC.size === all.length - 1 ? String(open[0]) : ""; }
+  if (fs) { const all = allCents(); fs.value = sortBy ? `s:${sortBy}:${sortDir}` : grouped() && open.length === 1 && foldC.size === all.length - 1 ? String(open[0]) : ""; }
   $("count").textContent = `${shown} of ${DATA.rows.length} scholars shown · ${drafts} still to check`;
 }
 function markDirty(msg) { dirty = true; $("saveBtn").disabled = false; $("undoBtn").disabled = !undo.length; $("redoBtn").disabled = !redo.length; status(msg || "Changes not saved yet. Press Save."); }
@@ -510,14 +567,17 @@ function newRow(century) {
   const n = DATA.rows.reduce((m, x) => Math.max(m, parseInt(x.id.slice(1), 10) || 0), 0) + 1;
   return { id: "s" + String(n).padStart(3, "0"), century, type: "modern", en: "New scholar name", ar: "الاسم بالتشكيل",
     birth: "Place (year AH)", study: "Place", lived: "Place", death: "Place (year AH)", notes: "", lifeAH: "AH – AH", lifeCE: "CE – CE",
-    works: "", approaches: "", generation: "", genNote: "", madhab: "", quranWorks: "", source: "", by: "You" };
+    works: "", printed: "", approaches: "", generation: "", genNote: "", madhab: "", quranWorks: "", source: "", by: "You" };
 }
 function addRow(r) { DATA.rows.push(r); undo.push({ s: { id: r.id, col: "name" }, rowAdd: r, before: {}, after: {} }); redo.length = 0; markDirty(); render(); select({ id: r.id, col: "name" }); status("Added. Type the name; change the Century cell to move it. Press Save when you finish."); }
 
 // ---- events ----
 $("find").addEventListener("input", applyFilter);
 $("typeSel").addEventListener("change", applyFilter);
-$("thd").addEventListener("change", e => { if (e.target.matches("select[data-fc]")) goCentury(e.target.value ? +e.target.value : null); });
+$("thd").addEventListener("change", e => { if (!e.target.matches("select[data-fc]")) return; const v = e.target.value;
+  if (v.startsWith("s:")) { commit(); const [, k, d] = v.split(":"); sortBy = k === "cent" && d === "1" ? null : k; sortDir = sortBy ? +d : 1; foldC.clear(); render(); status(`Sorted: ${e.target.selectedOptions[0].textContent}. Pick All centuries to go back.`); return; }
+  if (sortBy) { sortBy = null; sortDir = 1; }
+  goCentury(v ? +v : null); });
 function goCentury(c) {
   commit();
   if (c == null) { foldC.clear(); refold(); status("Showing all centuries."); return; }
@@ -628,6 +688,12 @@ $("notesOn").addEventListener("click", () => { foldNotes.clear(); refold(); });
 $("focusbar").addEventListener("click", e => { if (e.target.closest('[data-act="unfold-all"]')) { foldC.clear(); refold(); } });
 $("topBtn").addEventListener("click", () => setTop(!topFolded));
 $("topBtn2").addEventListener("click", () => setTop(!topFolded));
+// v1.14 view settings
+$("frzSel").addEventListener("change", e => { frz = e.target.value; store("sdb-freeze", frz); freeze(); status(frz === "0" ? "Nothing is frozen." : `Frozen: ${e.target.selectedOptions[0].textContent.toLowerCase()}.`); });
+$("headSel").addEventListener("change", e => { headColour = e.target.value; store("sdb-head", headColour); applyLook(); });
+app.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.bar; if (!k) return; e.target.checked ? hiddenBars.delete(k) : hiddenBars.add(k); store("sdb-bars", [...hiddenBars]); applyLook(); if (k === "menu" && !e.target.checked) status("The menu bar is hidden. ☰ Menu brings it back."); });
+$("menuBack").addEventListener("click", () => { hiddenBars.delete("menu"); store("sdb-bars", [...hiddenBars]); applyLook(); });
+addEventListener("resize", () => freeze());
 setTop(topFolded);
 $("schemeBtn").addEventListener("click", () => openPanel("g", "scheme"));
 $("eraBtn").addEventListener("click", () => openPanel("e", "eras"));
@@ -743,6 +809,7 @@ $("csvBtn").addEventListener("click", () => {
 buildHead();
 window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 render();
+applyLook();
 
 // v1.6 (MSA J03 K3b): ?s=<id> opens the page AT that scholar; back=1 adds ← Back (to the card that opened it).
 (() => {
