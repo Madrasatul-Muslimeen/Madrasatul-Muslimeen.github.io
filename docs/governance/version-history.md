@@ -1268,3 +1268,4 @@ total). Allocated by the MMSA Architect.
 16.51: Sahih Muslim bab names. Allocated by the MMSA Architect.
 16.52: Tirmidhi bab names. Allocated by the MMSA Architect.
 16.53: Ayah menu Copy/Share 40px. Allocated by the MMSA Architect.
+16.54: Home on the Read bar on wider screens. Allocated by the MMSA Architect.

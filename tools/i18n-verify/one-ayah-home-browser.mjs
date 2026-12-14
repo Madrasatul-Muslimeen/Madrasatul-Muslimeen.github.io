@@ -54,7 +54,8 @@ for (const [lang, width] of [["en", 320], ["en", 360], ["en", 390], ["bn", 390],
     check(`${tag} ⏮ ⏭ ▶ ■ stay 40x40`, await page.evaluate(() => ["prevUnitBtn", "nextUnitBtn", "readPlayBtn", "readStopBtn"].every((id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width >= 40 && r.height >= 40; })), "");
     if (width === 390) check(`${tag} ☰ keeps its word (chip "${m.chipText}")`, !(await page.evaluate(() => document.getElementById("readListBtn").classList.contains("word-off"))), JSON.stringify(m));
   } else if (width < 360) check(`${tag} under 360px the ONE Ayah view's bar keeps its one line and carries no 🏠 (no room at 40px)`, shown.length === 0 && !!m.stop && !!m.chip && m.stop.t === m.chip.t, JSON.stringify({ shown, m }));
-  else check(`${tag} from 600px the ONE Ayah view's bar carries no 🏠 (unchanged)`, shown.length === 0, JSON.stringify(shown));
+  else check(`${tag} from 600px (the Owner, 14 Dec 2026) the ONE Ayah view's bar has 🏠 right after ☰, on ☰'s line, 40x40, a target the pointer hits`,
+    shown.length === 1 && shown[0] === "readHomeBtn" && !!m.home && (!m.list || (m.home.t === m.list.t && m.home.l >= m.list.r - 0.5)) && m.home.w >= 40 && m.home.h >= 40 && m.hit, JSON.stringify({ shown, m }));
   if (width === 390 && lang === "en") { // the window narrows to 360 after drawing: no new row comes, only ■ would drop, so ☰'s word must give way
     await page.setViewportSize({ width: 360, height: 780 }); await page.waitForTimeout(700);
     const n = await page.evaluate(() => { const t = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top); return { home: t("readHomeBtn"), stop: t("readStopBtn"), wordOff: document.getElementById("readListBtn").classList.contains("word-off") }; });
@@ -70,16 +71,16 @@ for (const [lang, width] of [["en", 320], ["en", 360], ["en", 390], ["bn", 390],
     const back = await page.evaluate(() => document.getElementById("readHomeBtn").getBoundingClientRect().width);
     check(`${tag} leaving full screen, 🏠 is back after ☰`, back >= 40, String(back));
   }
-  check(`${tag} exactly one 🏠 at most in the ONE Ayah view (plain)`, shown.length === (phone ? 1 : 0) && (!phone || shown[0] === "readHomeBtn"), JSON.stringify(shown));
-  if (phone && m.home) {
+  check(`${tag} exactly one 🏠 at most in the ONE Ayah view (plain)`, shown.length === (width >= 360 ? 1 : 0) && (width < 360 || shown[0] === "readHomeBtn"), JSON.stringify(shown));
+  if (width >= 360 && m.home) {
     await page.click("#readHomeBtn"); await page.waitForTimeout(600);
     check(`${tag} 🏠 goes Home (the Approach wheel)`, await page.evaluate(() => document.getElementById("tabApproachBtn")?.getAttribute("aria-pressed") === "true"), "");
     await page.click("#tabReadBtn").catch(async () => { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); await page.click("#tabReadBtn"); }); await page.waitForTimeout(800);
   }
-  // Read on: its own 🏠 only (phones), none from 600px
+  // Read on: its own 🏠 only, at every width (from 600px since the Owner's 14 Dec 2026 PC ask)
   await page.evaluate(() => document.getElementById("readOnCheck").click()); await page.waitForTimeout(1500);
   const ro = await page.evaluate(homes);
-  check(`${tag} Read on: exactly one 🏠 ${width < 600 ? "(its own)" : "(none from 600px)"}`, width < 600 ? ro.length === 1 && ro[0] === "readBarHomeBtn" : ro.length === 0, JSON.stringify(ro));
+  check(`${tag} Read on: exactly one 🏠 (its own)`, ro.length === 1 && ro[0] === "readBarHomeBtn", JSON.stringify(ro));
   await page.evaluate(() => document.getElementById("readOnCheck").click()); await page.waitForTimeout(800);
   // Mushaf: its 🏠, once
   await page.evaluate(() => { const t = document.getElementById("mushafToggle"); if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); } });
