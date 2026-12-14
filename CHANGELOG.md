@@ -24943,3 +24943,11 @@ J106 n106m stage 3 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a c
 
 - Data only: `tools/hadith-data-pull/output/chapter-en-draft/0241IbnHanbal.Musnad.Shamela0025794-ara1.json` gains a `babs` object (1389 keys, 1083 distinct Arabic titles). The Musnad's babs are mostly one Companion's narrations, so the names read "The hadith of <name>" (or "The Musnad of <name>"), with ", from the Prophet (peace be upon him)" where the Arabic says so; names are transliterated without diacritics. Different titles that come out alike (for example many "a man") are told apart with "(another chapter)", "(another chapter, 3)" and so on.
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers the Musnad. 55/0; `--prove` 7 of 7 caught; a hand mutation (two different titles given one English name) failed the no-clash check by name and was restored.
+
+## v16.50 — 14 Dec 2026 (Sydney) — Āyah menu: Copy shows its list and copies
+
+The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"). In the āyah's ⋮ menu, Copy opens its Arabic / English / Bangla / My note ticks and its Copy button under the tiles. The menu had been sized to the tiles alone when it opened, so the list opened out of sight and nothing seemed to happen.
+
+- `app/js/ayah-note-renderer.js`: opening Copy's or Share's list calls the page's new `onSubToggle`, then scrolls the list into view; the Copy and Share tiles show as pressed (`aria-expanded`) while their list is open; after Copy's button the page's new `onCopied(ok)` runs. `copyToClipboard()` tries the Clipboard API only where it exists, and its fallback uses a read-only, selected textarea (iPhone/iPad Safari copy only from a selection), then gives focus back.
+- `app/quranrevival.html`: `onSubToggle` fits the sheet again (`fitQuickSheet`) to its new height; `onCopied` shows a short "Copied." note (or the copy-it-yourself text).
+- MSA and QR (shared source). The Āyah card's own 📋 Copy chooser is unchanged.

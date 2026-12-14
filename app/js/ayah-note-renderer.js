@@ -35,23 +35,31 @@ export function notesToPlainText(notesHtml) {
 
 /** Clipboard API first, document.execCommand fallback for older/embedded webviews (spec item 4). Returns true/false rather than throwing -- both call sites just want to know what to flash. */
 export async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
+  if (navigator.clipboard?.writeText) {
     try {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return ok;
-    } catch {
-      return false;
-    }
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch { /* blocked (not a secure page, no permission, or the tap's moment passed): the old way below */ }
+  }
+  // The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"): the fallback must also work on iPhone/iPad Safari,
+  // which copies only from an element it can select (readOnly keeps the keyboard down; setSelectionRange is what it reads).
+  const active = document.activeElement;
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px";
+    document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  } finally {
+    try { active?.focus?.({ preventScroll: true }); } catch { /* nothing to return focus to */ }
   }
 }
 
@@ -161,8 +169,8 @@ export function renderQuickMenu(unitKey, {
           ${unitBookmark ? tile("data-qm-unit-bookmark", unitBookmark.on ? "★" : "🔖", `${unitBookmark.on ? t("Remove bookmark") : t("Bookmark")} · ${escapeHtml(unitBookmark.label)}`, { on: !!unitBookmark.on }) : ""}
           ${ayahCardTile ? tile("data-qm-ayahcard", "🎴", t("Ayah Card"), { title: t("Open this āyah's card") }) : ""}
           ${tile("data-qm-qcr", "📚", t("QCR"))}
-          ${tile('data-qm-sub-toggle="copy"', "📋", t("Copy"))}
-          ${tile('data-qm-sub-toggle="share"', "📤", t("Share"))}
+          ${tile('data-qm-sub-toggle="copy" aria-expanded="false"', "📋", t("Copy"))}
+          ${tile('data-qm-sub-toggle="share" aria-expanded="false"', "📤", t("Share"))}
           ${showWriting ? tile("data-qm-writing", "✍", t("Writing sheet")) : ""}
           ${showAsma ? tile("data-qm-asma", "🔗", t("Asma ul Husna"), { title: t("Attach to Asma ul Husna") }) : ""}
           ${showTextTools ? `${tile("data-qm-wbw", "🔤", t("Word by Word"), { on: isWbwOn })}
@@ -230,7 +238,7 @@ function closeAllQuickMenus(container) {
  * listeners below are cheap to re-attach to fresh nodes; only the outside-
  * click listener is guarded against being bound twice on the same container.
  */
-export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra }) {
+export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra, onSubToggle, onCopied }) {
   container.querySelectorAll(".ayah-quick-wrap").forEach((wrap) => {
     const unitKey = wrap.dataset.unitKey;
     const btn = wrap.querySelector("[data-qm-toggle]");
@@ -255,6 +263,19 @@ export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNo
         wrap.querySelectorAll(".qm-sub").forEach((s) => {
           s.classList.toggle("open", s.dataset.qmSub === key && !s.classList.contains("open"));
         });
+        wrap.querySelectorAll("[data-qm-sub-toggle]").forEach((b) => {
+          const on = !!wrap.querySelector(`.qm-sub.open[data-qm-sub="${b.dataset.qmSubToggle}"]`);
+          b.setAttribute("aria-expanded", on ? "true" : "false");
+          if (b.classList.contains("qm-tile")) b.classList.toggle("is-on", on);
+        });
+        // The Owner, 14 Dec 2026 ("The copy button doesn't copy the Ayah"): in the tile sheet the list opens UNDER the tiles, and
+        // the sheet had been sized to the tiles alone, so the list (and its Copy button) opened out of sight. The page re-fits
+        // the sheet to its new height, then the open list is scrolled into view.
+        const open = wrap.querySelector(".qm-sub.open");
+        if (open) {
+          onSubToggle?.(key, wrap);
+          open.scrollIntoView({ block: "nearest" });
+        }
       });
     });
 
@@ -262,6 +283,7 @@ export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNo
     copyGo?.addEventListener("click", async () => {
       const langs = [...wrap.querySelectorAll(".qm-lang-copy")].filter((cb) => cb.checked).map((cb) => cb.dataset.lang);
       const ok = await copyToClipboard(await buildText(unitKey, langs));
+      onCopied?.(ok, unitKey);
       await flashBtn(copyGo, ok ? t("✓ Copied") : t("Copy failed"));
       closeAllQuickMenus(container);
     });

@@ -1264,3 +1264,4 @@ total). Allocated by the MMSA Architect.
 16.47: Hadith reader: split bab shows once. Allocated by the MMSA Architect.
 16.48: Draft bab names: Malik's Muwatta. Allocated by the MMSA Architect.
 16.49: Draft bab names: Ibn Hanbal's Musnad. Allocated by the MMSA Architect.
+16.50: the ayah menu Copy fix. Allocated by the MMSA Architect.
