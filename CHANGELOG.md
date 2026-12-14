@@ -25031,3 +25031,18 @@ The Owner, 14 Dec 2026, asked whether a PC should do the same as a phone (v16.59
 - Knowledge RELEASES line for 16.61.
 - v16.60 is left to the Scholars Database release (#2002), not yet merged.
 - Not run here (no browser): `ayah-card-window-browser.mjs` and `word-card-ayah-card-ways-back-browser.mjs` (PC part) press 📖 and expect the text pane; they need the ONE Ayah view instead.
+
+## v16.62 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 to v1.13
+
+The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column E after column B", a Generation column after Approaches, four chips under each century, and more prominent scholars of all eras, distinguished by generation.
+
+- `docs/reference/scholars-database/`: `Scholars Database - v1.8.html`, `scholars-database-v1.8.json` and the new template. The grid edits like a spreadsheet (cells, arrows, Enter, Tab, undo and redo, copy and paste, sort, a filter per column, add and delete rows, Download .csv); Lifespan is column C; Generation is column H, with the scheme on the page; each century heading has four chips (Islamic authority one region a line, Christian era, Christian and other powers, major events). 106 new rows (s069–s174), Claude's drafts to check. `check-page-data.py v1.8` passes.
+- `app/js/read-next.js`: `SCHOLARS_DB_PAGE` opens v1.8; ids s001–s068 are unchanged, so every scholar link still lands on its row.
+- `tools/i18n-verify/read-next.mjs`, `era-view.mjs` read v1.8; `study-next-k3b-browser.mjs` points at v1.8 (not run here, no browser).
+- v1.9 on top (the Owner's next ask the same day): `Scholars Database - v1.9.html` and `scholars-database-v1.9.json` (same 174 rows). A menu bar (File, Edit, View, Colour key, Help) replaces the three banners; Generation is now column C, right after Scholar Name; columns can be dragged; each century and each scholar pops out as a panel you move and resize from any side or corner; the century chips list their items as bullets, each chip in its own colour. `SCHOLARS_DB_PAGE`, `read-next.mjs`, `era-view.mjs` and `study-next-k3b-browser.mjs` use v1.9.
+- v1.10 on top: ⤒ Hide top folds the upper section for a bigger grid; each century can fold its four notes or fold whole (notes and scholars), ◎ Focus folds every other century, and View has Collapse / Expand all. `SCHOLARS_DB_PAGE` and the tests use v1.10.
+- v1.11 on top: the Century filter is a list; picking a century goes to it, opens it and folds the others. `SCHOLARS_DB_PAGE` and the tests use v1.11.
+- v1.12 on top: a Formative era & suggested group column (ten historical periods, H1–H10, with region notes), Claude's drafts, and Help › Formative eras. `SCHOLARS_DB_PAGE` and the tests use v1.12.
+- v1.13 on top: each scholar's formative-era group is also an Approaches tag (e.g. `Era H6 Mongol & Mamluk`), kept last and unnumbered, Claude's drafts; Help › Formative eras filters by the tag. The app's Approaches wheel is untouched (it builds from v1.5, and `eraOfName` reads no Era tag as a generation). `SCHOLARS_DB_PAGE` and the tests now use v1.13.
+- `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
+- First allocated as v16.60; main reached v16.61 (#2004) first, so the release was renumbered v16.62 and main merged in.
