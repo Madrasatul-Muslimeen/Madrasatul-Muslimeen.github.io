@@ -175,7 +175,7 @@ export function whereToReadByCentury(data) {
 /** K3b (the Owner, 5 Nov 2026): a scholar's name opens THAT scholar's own row of the Scholars Database (by its fixed
  *  id, s001…), in a new tab, with ← Back. The database page lives in the repository (docs/reference/scholars-database),
  *  served by GitHub Pages; the absolute address keeps it working from QR's site too. */
-export const SCHOLARS_DB_PAGE = "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.11.html";
+export const SCHOLARS_DB_PAGE = "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.12.html";
 export function scholarHref(id, page = SCHOLARS_DB_PAGE) {
   return /^s\d{3}$/.test(String(id ?? "")) ? `${page}?s=${id}&back=1` : null;
 }

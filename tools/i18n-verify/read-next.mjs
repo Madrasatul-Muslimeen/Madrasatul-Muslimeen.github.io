@@ -228,8 +228,8 @@ check("K3b: tafsirLinkHref builds the exact address on each site, at that āyah;
   assert.equal(RN.tafsirLinkHref(links, RN.tafsirLinkFor(links, "s065", "Tafsīr al-Marāghī"), 36, 38), null);
   assert.equal(RN.tafsirLinkHref(links, RN.tafsirLinkFor(links, "s048", "Tafsīr al-Qurʾān al-ʿAẓīm"), "36", 38), null);
 });
-check("K3b: a scholar's name opens THEIR row of the Scholars Database (v1.11, ?s=<id>&back=1); a bad id gives no link", () => {
-  assert.equal(RN.scholarHref("s068"), "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.11.html?s=s068&back=1");
+check("K3b: a scholar's name opens THEIR row of the Scholars Database (v1.12, ?s=<id>&back=1); a bad id gives no link", () => {
+  assert.equal(RN.scholarHref("s068"), "https://madrasatul-muslimeen.github.io/docs/reference/scholars-database/Scholars%20Database%20-%20v1.12.html?s=s068&back=1");
   assert.equal(RN.scholarHref("068"), null);
   assert.equal(RN.scholarHref(undefined), null);
   const page = decodeURIComponent(new URL(RN.SCHOLARS_DB_PAGE).pathname).slice(1);

@@ -232,6 +232,17 @@ tr.century.cfold .ctitle button[data-act="fold-c"] { color: var(--accent); borde
 body.topfold .focusbar { margin-bottom: 4px; }
 /* v1.11: the Century filter is a list */
 tr.filters select[data-fc] { width: 100%; box-sizing: border-box; font: 0.8rem var(--sans); min-height: 32px; padding: 0 6px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
+/* v1.12: Formative era & suggested group */
+.c-era { width: 17rem; }
+.era-code { display: inline-block; font-weight: 700; font-size: 0.74rem; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 4px; }
+.era-group { display: block; font-weight: 600; }
+.era-note { display: block; margin-top: 6px; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.pintro { margin: 0 0 10px; }
+.eralist { margin: 0; padding-left: 1.6em; }
+.eralist li { margin-bottom: 10px; }
+.eralist small { color: var(--muted); }
+.eralist span { display: block; font-size: 0.82rem; line-height: 1.45; margin: 2px 0 4px; }
+.eralist button { min-height: 28px; font-size: 0.76rem; }
 </style>
 <div id="app"></div>
 <script type="application/json" id="data">__DATA__</script>
@@ -251,6 +262,7 @@ const BASE = [
   { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"] },
   { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works"] },
   { id: "approaches", label: "Approaches", cls: "c-appr", keys: ["approaches"] },
+  { id: "era", label: "Formative era & suggested group", cls: "c-era", keys: ["eraGroup", "eraNote"], small: "Claude's draft: the events that shaped them" },
   { id: "madhab", label: "Madhab / group", cls: "c-madhab", keys: ["madhab"] },
   { id: "quranWorks", label: "Qurʾān works", cls: "c-qw", keys: ["quranWorks"] },
   { id: "source", label: "Open source & rights", cls: "c-src", keys: ["source"] },
@@ -269,7 +281,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
-const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft);
+const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft);
 const app = document.getElementById("app");
 
 app.innerHTML = `<div class="wrap">
@@ -296,7 +308,8 @@ app.innerHTML = `<div class="wrap">
         <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Ctrl</kbd>+<kbd>Y</kbd> redoes, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy and paste.</li></ul>
         <b class="mhead">Columns</b><ul><li>Click a column title to sort.</li><li>The box under a column filters it: type a word and only the rows that have it in that column stay (e.g. Kūfa under Geographic Matrix). Boxes add up; clear one to undo it.</li><li>Under Century, pick a century to go to it and open it; All centuries brings the rest back.</li><li>Drag a column title to move the column. Save keeps the new order.</li></ul>
         <b class="mhead">Pop-outs</b><ul><li>⤢ on a century or a row opens it as a panel.</li><li>Drag its title bar to move it; drag any side or corner to resize; <kbd>Esc</kbd> closes the top one.</li></ul>
-        <button type="button" id="schemeBtn" role="menuitem">How the Generation column counts…</button></div></div>
+        <button type="button" id="schemeBtn" role="menuitem">How the Generation column counts…</button>
+        <button type="button" id="eraBtn" role="menuitem">Formative eras: the proposed groups…</button></div></div>
     <input id="find" type="search" placeholder="Find a name, place, book or Approach" aria-label="Find">
     <button type="button" id="saveBtn" class="primary" disabled>Save</button>
     <button type="button" id="topBtn" class="topbtn" title="Hide the title and count lines for a bigger grid" aria-pressed="false">⤒ Hide top</button>
@@ -333,7 +346,7 @@ const ul = t => { const a = items(t); return a.length ? `<ul>${a.map(x => `<li>$
 function cellHTML(r, c) {
   const k = (key, tag = "div", extra = "") => `<${tag} data-k="${key}"${extra}>${esc(r[key])}</${tag}>`;
   const draftNew = !r.draft && r.draftNew && COLS_NEW.includes(c.keys[0]);
-  const genDraft = !r.draft && r.genDraft && c.id === "gen";
+  const genDraft = !r.draft && ((r.genDraft && c.id === "gen") || (r.eraDraft && c.id === "era"));
   const cls = `${c.cls.replace(" new", "")}${draftNew || genDraft ? " draft" : ""}`;
   let inner;
   switch (c.id) {
@@ -341,6 +354,7 @@ function cellHTML(r, c) {
       return `<td class="name ${esc(r.type)}" data-col="name">${inner}</td>`;
     case "life": inner = `<span class="life-ah" data-k="lifeAH">${esc(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${esc(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${esc(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
     case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${esc(r[x])}</span></span>`).join(""); break;
+    case "era": inner = `<span class="era-code">${esc(r.eraCode || "")}</span><span class="era-group" data-k="eraGroup">${esc(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${esc(r.eraNote)}</span>`; break;
     case "gen": inner = `<span class="gen-no" data-k="generation">${esc(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${esc(r.genNote)}</span>`; break;
     default: inner = k(c.keys[0]);
   }
@@ -361,7 +375,7 @@ function eraChipsHTML(c) {
 function ordered() {
   const rows = DATA.rows.slice();
   if (!sortBy || sortBy === "cent") { rows.sort((a, b) => sortDir * (cnum(a.century) - cnum(b.century) || deathAH(a) - deathAH(b))); return rows; }
-  const key = { name: r => r.en, life: deathAH, gen: r => r.genNo ?? 999, geo: r => r.birth }[sortBy] || (r => r[COLS.find(c => c.id === sortBy).keys[0]]);
+  const key = { name: r => r.en, life: deathAH, gen: r => r.genNo ?? 999, era: r => r.eraNo ?? 99, geo: r => r.birth }[sortBy] || (r => r[COLS.find(c => c.id === sortBy).keys[0]]);
   return rows.sort((a, b) => { const x = key(a), y = key(b); return sortDir * (typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), undefined, { numeric: true })); });
 }
 function render() {
@@ -559,7 +573,7 @@ $("tb").addEventListener("click", e => {
   if (b.dataset.act === "pop-c") { openPanel("c", +b.dataset.c, b); return; }
   if (b.dataset.act === "pop-r") { openPanel("r", b.closest("tr").dataset.id, b); return; }
   const tr = b.closest("tr"), r = rowOf(tr.dataset.id);
-  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; r.genDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
+  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; r.genDraft = false; r.eraDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
   else if (b.dataset.act === "ins") addRow(newRow(r.century));
   else if (b.dataset.act === "rm") b.parentElement.innerHTML = `<span class="confirm">Delete this scholar?</span><button data-act="rmyes" class="rm">Yes, delete</button><button data-act="rmno">Keep</button>`;
   else if (b.dataset.act === "rmyes") { DATA.rows = DATA.rows.filter(x => x !== r); undo.push({ s: { id: r.id, col: "name" }, rowDel: r, before: {}, after: {} }); redo.length = 0; sel = null; markDirty(); render(); status("Deleted. Ctrl+Z brings it back."); }
@@ -616,10 +630,12 @@ $("topBtn").addEventListener("click", () => setTop(!topFolded));
 $("topBtn2").addEventListener("click", () => setTop(!topFolded));
 setTop(topFolded);
 $("schemeBtn").addEventListener("click", () => openPanel("g", "scheme"));
+$("eraBtn").addEventListener("click", () => openPanel("e", "eras"));
 
 // ---- pop-out panels: move by the title bar, resize from any side or corner ----
 function panelBody(p) {
   if (p.kind === "g") return `<p class="pnote">${esc(DATA.genScheme || "")}</p>`;
+  if (p.kind === "e") return `<p class="pintro">Claude's proposal, to check. Each scholar is placed by the period of their formative years (about age 25, or 30 years before death when the birth year is unknown), and by region where the region had its own history. The group can become an Approaches tag, so an approach can point to the 'Ulama shaped by the same events.</p><ol class="eralist">${(DATA.eraScheme || []).map(e => `<li><b>${esc(e.code)} · ${esc(e.name)}</b> <small>${esc(e.years)} · ${e.count} scholars</small><span>${esc(e.events)}</span><button type="button" data-era="${esc(e.code)}">Show these scholars</button></li>`).join("")}</ol><p class="pnote">Regions marked inside a group: al-Andalus & the Maghrib; Transoxiana & Khurāsān; the Indian subcontinent; Ottoman Anatolia & the Balkans; Yemen; West Africa.</p>`;
   if (p.kind === "c") {
     const rows = DATA.rows.filter(r => cnum(r.century) === p.key).sort((a, b) => deathAH(a) - deathAH(b));
     return eraChipsHTML(p.key) + `<h4 class="psub">Scholars who died in this century (${rows.length})</h4><ol class="plist">${rows.map(r => `<li class="${esc(r.type)}"><button type="button" data-go="${esc(r.id)}">${esc(r.en)}</button> <span lang="ar">${esc(r.ar)}</span><small>${esc(r.lifeAH)} · ${esc(r.generation)}</small></li>`).join("")}</ol>`;
@@ -636,7 +652,7 @@ function panelBody(p) {
   };
   return `<dl class="pfields">${COLS.map((c, i) => `<div class="pf ${c.cls}"><dt><span class="ltr">${LETTER(i)}</span>${esc(c.label)}</dt><dd>${val(c)}</dd></div>`).join("")}</dl><p class="pnote">Edit in the table; this panel follows your changes.</p>`;
 }
-function panelTitle(p) { return p.kind === "g" ? "How the Generation column counts" : p.kind === "c" ? `${ord(p.key)} century AH` : (rowOf(p.key)?.en || "Scholar"); }
+function panelTitle(p) { return p.kind === "e" ? "Formative eras: the proposed groups" : p.kind === "g" ? "How the Generation column counts" : p.kind === "c" ? `${ord(p.key)} century AH` : (rowOf(p.key)?.en || "Scholar"); }
 function openPanel(kind, key) {
   const had = panels.find(p => p.kind === kind && p.key === key); if (had) { front(had); return had; }
   const el = document.createElement("div"); el.className = `panel p-${kind}`; el.setAttribute("role", "dialog");
@@ -659,6 +675,8 @@ function wirePanel(p) {
     else { p.saved = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height }; Object.assign(el.style, { left: "8px", top: "8px", width: (innerWidth - 16) + "px", height: (innerHeight - 16) + "px" }); }
   });
   el.querySelector(".pb").addEventListener("click", e => {
+    const eb = e.target.closest("[data-era]");
+    if (eb) { const inp = $("thd").querySelector('input[data-f="era"]'); if (inp) { inp.value = eb.dataset.era + " ·"; inp.dispatchEvent(new Event("input", { bubbles: true })); } status(`Showing the ${eb.dataset.era} group. Clear the box under that column to show all.`); return; }
     const go = e.target.closest("[data-go]"); if (!go) return;
     const tr = [...$("tb").querySelectorAll("tr[data-id]")].find(x => x.dataset.id === go.dataset.go);
     if (tr && tr.classList.contains("hiddenrow")) $("clearBtn").click();

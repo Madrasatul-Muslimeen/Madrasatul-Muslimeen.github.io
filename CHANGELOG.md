@@ -25023,7 +25023,7 @@ The Owner, 14 Dec 2026 (screenshots of the 2:256 card and of Search the Qur'an i
 - Knowledge RELEASES line for 16.59.
 - Not run here (no browser). Phone suites that press 📖 and expect `#ayahNoteViewPopup` now meet the ONE Ayah view instead and need rewriting: `audit-part12-words-browser.mjs`, `ayah-full-text-fatiha-count-browser.mjs`, `word-card-ayah-card-ways-back-browser.mjs`, `popup-windows-all-browser.mjs` (row "nv"), `ayah-card-panes-browser.mjs`.
 
-## v16.60 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 to v1.11
+## v16.60 — 14 Dec 2026 (Sydney) — Scholars Database v1.8 to v1.12
 
 The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column E after column B", a Generation column after Approaches, four chips under each century, and more prominent scholars of all eras, distinguished by generation.
 
@@ -25032,5 +25032,6 @@ The Owner, 14 Dec 2026: "Enable it with MS Excel like functions", "Bring Column 
 - `tools/i18n-verify/read-next.mjs`, `era-view.mjs` read v1.8; `study-next-k3b-browser.mjs` points at v1.8 (not run here, no browser).
 - v1.9 on top (the Owner's next ask the same day): `Scholars Database - v1.9.html` and `scholars-database-v1.9.json` (same 174 rows). A menu bar (File, Edit, View, Colour key, Help) replaces the three banners; Generation is now column C, right after Scholar Name; columns can be dragged; each century and each scholar pops out as a panel you move and resize from any side or corner; the century chips list their items as bullets, each chip in its own colour. `SCHOLARS_DB_PAGE`, `read-next.mjs`, `era-view.mjs` and `study-next-k3b-browser.mjs` use v1.9.
 - v1.10 on top: ⤒ Hide top folds the upper section for a bigger grid; each century can fold its four notes or fold whole (notes and scholars), ◎ Focus folds every other century, and View has Collapse / Expand all. `SCHOLARS_DB_PAGE` and the tests use v1.10.
-- v1.11 on top: the Century filter is a list; picking a century goes to it, opens it and folds the others. `SCHOLARS_DB_PAGE` and the tests now use v1.11.
+- v1.11 on top: the Century filter is a list; picking a century goes to it, opens it and folds the others. `SCHOLARS_DB_PAGE` and the tests use v1.11.
+- v1.12 on top: a Formative era & suggested group column (ten historical periods, H1–H10, with region notes), Claude's drafts, and Help › Formative eras. `SCHOLARS_DB_PAGE` and the tests now use v1.12.
 - `apps/qr/site/app/js/knowledge-data.js`: one RELEASES line.
