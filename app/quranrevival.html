@@ -6228,6 +6228,40 @@
   .qm-sheet .qm-places [data-qm-place="readAyahSelect"], .qm-sheet .qm-places [data-qm-place="readUnitNumSelect"],
   .qm-sheet .qm-places [data-qm-place="readRangeFromSelect"], .qm-sheet .qm-places [data-qm-place="readRangeToSelect"] { flex: 0 1 4.5rem; }
   .qm-sheet .qm-study-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* The Owner, 14 Dec 2026 ("Organise the menu ... Expand the card to fill the screen in Mob. Now 5 buttons can be placed in one row"):
+     on a phone the Read bar's ⋮ sheet is the screen's width (fitQuickSheet, .qm-phone-full) and its tiles are ONE grid of five across,
+     in the Owner's order: Ayah Card, Play, Writing, Take Note, Bookmark | Copy, Share, Text Size, Collapse, Mark Complete | English,
+     Bangla, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status. Approach, Record and Status join the grid from the Study group
+     (moveStudyTilesToGrid); the Study pickers stay above. A tile a view does not offer simply leaves its place; the rest follow. */
+  @media (max-width: 599.98px) {
+    #readQuickMenuSlot .quick-menu.qm-sheet.qm-phone-full { max-width: none; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+    #readQuickMenuSlot .qm-sheet .qm-study-tiles:empty { display: none; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) > * { order: 40; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-ayahcard] { order: 1; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-play] { order: 2; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-writing] { order: 3; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-note] { order: 4; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > :is([data-qm-bookmark], [data-qm-unit-bookmark]) { order: 5; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-sub-toggle="copy"] { order: 6; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-sub-toggle="share"] { order: 7; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > .text-size-wrap { order: 8; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-collapse] { order: 9; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="complete"] { order: 10; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-tr="en"] { order: 11; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-tr="bn"] { order: 12; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-wbw] { order: 13; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-roots] { order: 14; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-derivatives] { order: 15; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="approach"] { order: 16; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-asma] { order: 17; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-qcr] { order: 18; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="record"] { order: 19; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-act="status"] { order: 20; }
+    #readQuickMenuSlot .qm-sheet .qm-tiles > [data-qm-note-add] { order: 21; } /* "+ New Note" (an āyah with Notes) after the four rows, so they stay as set */
+    #readQuickMenuSlot .qm-sheet .qm-tiles > .text-size-wrap > .qm-tile { width: 100%; height: 100%; }
+  }
+  @media (max-width: 379.98px) { #readQuickMenuSlot .qm-sheet .qm-tiles:not(.qm-study-tiles) .qm-label { font-size: 0.6rem; } }
   /* PCF MSA J132: ONE Read bar. The picker row, the Approach pill and the Study ▾ row are no longer on the bar (their controls live in the ⋮ sheet's
      Study group); they stay in the page, hidden, because the same buttons and selects still do the work (onExtra presses the buttons; the mirrors
      forward to the selects). */
@@ -24761,6 +24795,7 @@
         onOpenNote: (unitKey) => openLatestNoteFromMenu(unitKey), // J114: the latest Note in the Journey tray (it was the Notes pane, decision 95)
         onUnitBookmark: () => { readBookmarkBtn.click(); },
         onMenuOpen: (unitKey, wrap) => {
+          moveStudyTilesToGrid(wrap);
           syncMenuNoteState(unitKey, wrap);
           paintStudyPlaces(wrap);
           fitQuickSheet(wrap);
@@ -24992,6 +25027,15 @@
         <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), t("Take an Approach"))}${tileHtml("record", "✅", t("Record"), t("Record Your Progress"))}${tileHtml("status", "📊", t("Status"), t("Know Your Status"))}</div>
       </div>${showGroupHtml()}`;
     }
+    /** The Owner, 14 Dec 2026 (the phone ⋮ menu, five across): on a phone, Approach, Record and Status leave the Study group's own row
+        and join the one tile grid, where CSS orders them into the fourth row (Approach, Asma, QCR, Record, Status). The same buttons
+        move, so the same handlers run. Tablet and computer keep the Study row as it was. */
+    function moveStudyTilesToGrid(wrap) {
+      if (!wrap.closest("#readQuickMenuSlot") || !readBarStepsPhone.matches) return;
+      const grid = wrap.querySelector(".qm-sheet .qm-tiles:not(.qm-study-tiles)"), row = wrap.querySelector(".qm-sheet .qm-study-tiles");
+      if (!grid || !row) return;
+      for (const tile of [...row.children]) grid.appendChild(tile);
+    }
     /** Fill the sheet's mirrors from the live pickers (called as the sheet opens). */
     function paintStudyPlaces(wrap) {
       paintShowGroup(wrap);
@@ -25031,9 +25075,27 @@
         the Zab bar, and scrolls inside itself when that side is still short (the same rule ⋯ More tools had, placeReadTools). */
     function fitQuickSheet(wrap) {
       const m = wrap.querySelector(".quick-menu.qm-sheet"), btn = wrap.querySelector(".ayah-quick-btn"); if (!m || !btn) return;
-      m.style.maxHeight = m.style.top = m.style.bottom = m.style.position = m.style.left = m.style.right = "";
+      m.style.maxHeight = m.style.top = m.style.bottom = m.style.position = m.style.left = m.style.right = m.style.width = "";
+      m.classList.remove("qm-phone-full");
       const b = btn.getBoundingClientRect(); let floor = window.innerHeight - 8;
       for (const id of ["dock", "zabBar"]) { const el = document.getElementById(id); if (!el || !el.getClientRects().length) continue; const d = el.getBoundingClientRect(); if (d.top > b.bottom && d.top < floor + 4) floor = d.top - 4; }
+      // The Owner, 14 Dec 2026 ("Expand the card to fill the screen in Mob"): on a phone the Read bar's ⋮ sheet spans the screen, 8px in
+      // from each side, in viewport coordinates, below the ⋮ (or above it, whichever side has more room) and scrolling inside itself.
+      if (wrap.closest("#readQuickMenuSlot") && readBarStepsPhone.matches) {
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        m.classList.add("qm-phone-full");
+        m.style.position = "fixed"; m.style.right = "auto"; m.style.bottom = "auto"; m.style.width = `${vw - 16}px`; m.style.left = "8px";
+        const roomBelow = floor - (b.bottom + 6), roomAbove = b.top - 6 - 8, needed = m.scrollHeight + 2;
+        let top, room;
+        if (needed <= roomBelow || roomBelow >= roomAbove) { top = b.bottom + 6; room = roomBelow; }
+        else { room = roomAbove; top = b.top - 6 - Math.min(needed, room); }
+        m.style.top = `${Math.round(top)}px`; m.style.maxHeight = `${Math.max(120, Math.round(Math.min(needed, room)))}px`;
+        // a transformed ancestor would make "fixed" relative to itself: nudge by however far the sheet landed from where it was meant to be
+        const r = m.getBoundingClientRect(), dx = r.left - 8, dy = r.top - Math.round(top);
+        if (Math.abs(dx) > 1) m.style.left = `${8 - dx}px`;
+        if (Math.abs(dy) > 1) m.style.top = `${Math.round(top - dy)}px`;
+        return;
+      }
       const below = floor - (b.bottom + 6), above = b.top - 6 - 8, need = m.scrollHeight + 2;
       // MSA · QR (the Architect 95L, 10 Nov 2026; found by 94L on Whole Sūrah's first āyah): a ⋮ INSIDE the reading area sits in scrolling
       // boxes (#readScroll and the āyah's own) that CLIP a sheet placed beside it, and under the Read bar above them; at 390px the Bookmark

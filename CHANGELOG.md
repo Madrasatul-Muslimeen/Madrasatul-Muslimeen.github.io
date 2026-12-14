@@ -24988,3 +24988,11 @@ The Owner, 14 Dec 2026 ("A global Change of QR ... We want to enable this view a
 - `app/quranrevival.html`: in the Read view with Read on off (not the Mushaf), the wheel and swipe no longer step to the next or previous āyah, and a multi-āyah Study Unit becomes the Single Ayah unit at its first āyah (⏮ ⏭, ⋮'s pickers and Read on still move). On phones ☰ shows its icon only. A new ⓘ Info button (`#readInfoBtn`) sits left of ⋮ and opens a note with the Owner's sentence and this āyah's facts (sūrah, Makki/Madani, āyah of total, juz, page, sajdah); ✕, Esc or a tap elsewhere closes it. 🔍 opens a small window with one search field: a reference goes there, words search the translation and transliteration as Study options' search does.
 - `app/js/i18n/bn.js`: Bangla for the note and "An āyah of sajdah".
 - `apps/qr/edits.json` (40 edits), `tools/apps/apps-build-check.mjs` (count 40, a new check for the flag and its gates), `apps/qr/site/app/js/knowledge-data.js` (QR Knowledge line).
+
+## v16.56 — 14 Dec 2026 (Sydney) — The phone ⋮ menu: full width, five a row
+
+The Owner, 14 Dec 2026 (a phone screenshot of the Read bar's ⋮ sheet): "Organise the menu as follows: Expand the card to fill the screen in Mob. Now 5 buttons can be placed in one row." Their order, left to right: Ayah Card, Play, Writing, Take Note, Bookmark | Copy, Share, Text Size, Collapse, Mark Complete | Eng, Bang, WbW, Root, Derivatives | Approach, Asma, QCR, Record, Status.
+
+- `app/quranrevival.html`: below 600px the Read bar's ⋮ sheet is placed (fitQuickSheet) across the screen, 8px in from each side, below the ⋮ (or above when that side has more room), and its tiles are one grid of five across in that order (CSS `order`). Approach, Record and Status move from the Study group's own row into the grid as the sheet opens (moveStudyTilesToGrid); the Study pickers stay above. A tile a view does not offer leaves its place and the rest follow; "+ New Note" goes after the four rows. Tablet and computer are unchanged. Shared code, so MSA's phone menu is the same.
+- `apps/qr/site/app/js/knowledge-data.js`: QR Knowledge line.
+- Not run here (no browser): `ayah-menu-sheet-browser.mjs`, `read-one-bar-browser.mjs` and `approach-record-status-bar-browser.mjs` look for Approach/Record/Status in the Study row, which on a phone they no longer are.
