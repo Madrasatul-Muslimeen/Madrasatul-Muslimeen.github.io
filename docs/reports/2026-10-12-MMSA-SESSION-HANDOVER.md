@@ -3468,3 +3468,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.50** (2026-12-14): the ayah menu Copy fix.
 - **v16.51** (2026-12-14): Sahih Muslim bab names.
 - **v16.52** (2026-12-14): Tirmidhi bab names.
+- **v16.53** (2026-12-14): Ayah menu Copy/Share 40px.

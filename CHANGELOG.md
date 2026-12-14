@@ -24965,3 +24965,10 @@ J106 n106m stage 5 (the Owner: "A, Draft them in stages", 13 Dec 2026). Open a c
 
 - Data only: `tools/hadith-data-pull/output/chapter-en-draft/0279Tirmidhi.Sunan.JK000140-ara1.json` gains a `babs` object (2223 keys, 2108 distinct Arabic titles). Many of Tirmidhi's babs are a bare "bab" (named by their book, "Trials: untitled chapter 9") or "bab min-hu" (more on the bab before, named "<that bab>, continued"); these are named per row, because the same bare title occurs in several books. No English name is shared by two different Arabic titles.
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Tirmidhi. --prove 7 of 7 caught; a hand mutation (two different titles given one English name) failed by name and was restored.
+
+## v16.53 — 14 Dec 2026 (Sydney) — Āyah ⋮ menu: Copy and Share buttons a finger can press (#1996)
+
+QR Lead's lean re-audit of Quran Study (PCF MSA J146, PR #1994). In the āyah's ⋮ tile sheet, tapping Copy or Share opens a tick list with its own Copy/Share button; those buttons were 25px tall, below the app's 40px finger-target rule. They are now at least 40px, in a slightly larger bold font. The old ⋯ drop-down keeps its compact row. MSA and QR.
+
+- `app/quranrevival.html`: one rule, `.qm-sheet .qm-go-btn { min-height: 40px; font-size: 0.85rem; font-weight: 600; }`. No shared files.
+- New suite `tools/i18n-verify/qm-go-size-browser.mjs` 24/0 (390 en+bn, 320, 1280); `--mutate=norule|short|nolist` all fail by name. Architect review: a hand mutation (36px) failed 8 checks by name and was restored; ayah-menu-sheet 87/0; ayah-note-title-copy 36/0, as on clean main.
