@@ -5473,6 +5473,8 @@ export const BN = {
   "Harakāt off": "হারাকাত বন্ধ",
   "Or tap any text on the card to size it.": "অথবা কার্ডের যেকোনো লেখায় চেপে তার আকার বদলান।",
   // Word groups in Learn next (14 Dec 2026): prepositions with three study paths.
+  "All its forms ({n})": "এর সব রূপ ({n})",
+  "Tap a form to open its first āyah.": "কোনো রূপে চাপুন, তার প্রথম আয়াত খুলবে।",
   "Word groups": "শব্দের দল",
   "Study path": "শেখার পথ",
   "{n} times in Juz ʿAmma": "আম্মা পারায় {n} বার",

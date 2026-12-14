@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.67",
+    "version": "16.68",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8813,8 +8813,20 @@
     {
       "version": "16.67",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Learn next Word groups gets six more lists: inna, ẓanna and kāda and their sisters, question, negation and condition words.",
+      "integration": {
+        "authorizedOn": "2026-12-15",
+        "integratedOn": "2026-12-15",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.68",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Learn next Word groups: every form of kāna and its sisters, and a qāla list with its forms.",
       "integration": {
         "authorizedOn": "2026-12-15",
         "integratedOn": "2026-12-15",
@@ -8823,8 +8835,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.68",
+  "nextUnallocated": "16.69",
   "nextUnallocatedNote": [
+    "v16.68 was allocated to Learn next Word groups: kāna forms and a qāla list, 2026-12-15.",
     "v16.67 was allocated to Learn next Word groups: six more lists, 2026-12-15.",
     "v16.66 was allocated to Learn next Word groups: prepositions, kāna and its sisters, 2026-12-15.",
     "v16.65 was allocated to Read on āyah menu matches ONE Ayah menu, 2026-12-14.",
