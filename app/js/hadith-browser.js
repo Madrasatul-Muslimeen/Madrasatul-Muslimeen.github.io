@@ -1274,9 +1274,12 @@ async function renderOpenitiBody(body, oi, localRefresh) {
       oi.focusNumber = null;
     }
     const jump = oi.focusPassage != null ? loaded.hadiths.find((h) => h.n === oi.focusPassage) : null;
-    if (jump) { oi.bab = jump.p; oi.passageN = jump.n; oi.phone = "text"; }
+    const babOfP = (p) => babs.find((b) => b.ps.includes(p))?.p ?? p; // a bab split over two files is one bab
+    if (jump) { oi.bab = babOfP(jump.p); oi.passageN = jump.n; oi.phone = "text"; }
+    if (oi.bab != null) oi.bab = babOfP(oi.bab);
     if (oi.bab == null || !babs.some((b) => b.p === oi.bab)) oi.bab = babs[0]?.p ?? null;
-    passages = babs.length > 1 ? loaded.hadiths.filter((h) => h.p === oi.bab) : loaded.hadiths;
+    const onBab = babs.find((b) => b.p === oi.bab);
+    passages = babs.length > 1 && onBab ? loaded.hadiths.filter((h) => onBab.ps.includes(h.p)) : loaded.hadiths;
     if (!passages.some((h) => h.n === oi.passageN)) oi.passageN = (passages.find((h) => h.kind === "hadith" || h.kind === "passage") ?? passages[0])?.n ?? null;
   }
   const duaCtx = dua && chapter ? { dua, oi, localRefresh, chapterId: chapter.id, versionUri } : null;
@@ -1305,15 +1308,25 @@ async function renderOpenitiBody(body, oi, localRefresh) {
   oi.focusPassage = null;
 }
 
-/** The chapter's sub-chapters (bab) in order: the last heading of each path its passages carry. One entry when flat. */
+/** The chapter's sub-chapters (bab) in order: the last heading of each path its passages carry. One entry when flat.
+ *  A bab that crosses a shard boundary (a chapter over 200 passages is split into several files, and the next file
+ *  repeats the same heading path under a new index) is ONE entry: `p` is its first path index, `ps` every index it
+ *  covers. Found in the Hadith audit, 14 Dec 2026 (Riyad al-Salihin listed 5 babs twice). */
 function chapterBabs(loaded, chapter) {
-  const seen = new Map();
+  const seen = new Map(); // path index -> its bab entry
+  const babs = [];
   for (const h of loaded.hadiths) {
-    if (seen.has(h.p)) { seen.get(h.p).count += (h.kind === "hadith" || h.kind === "passage") ? 1 : 0; continue; }
+    const add = (h.kind === "hadith" || h.kind === "passage") ? 1 : 0;
+    if (seen.has(h.p)) { seen.get(h.p).count += add; continue; }
     const path = loaded.paths[h.p] ?? [];
-    seen.set(h.p, { p: h.p, top: path.length <= 1, title: path.length > 1 ? path[path.length - 1] : (path[0] ?? chapter.title), count: (h.kind === "hadith" || h.kind === "passage") ? 1 : 0 });
+    const last = babs[babs.length - 1];
+    if (last && JSON.stringify(loaded.paths[last.p] ?? []) === JSON.stringify(path)) {
+      last.ps.push(h.p); last.count += add; seen.set(h.p, last); continue;
+    }
+    const b = { p: h.p, ps: [h.p], top: path.length <= 1, title: path.length > 1 ? path[path.length - 1] : (path[0] ?? chapter.title), count: add };
+    babs.push(b); seen.set(h.p, b);
   }
-  return [...seen.values()];
+  return babs;
 }
 
 /** First words of a narration's own text (after the chain of narrators where the source marks it with "*"). */
