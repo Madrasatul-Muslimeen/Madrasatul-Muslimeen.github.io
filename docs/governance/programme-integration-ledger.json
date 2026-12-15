@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.69",
+    "version": "16.70",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8837,8 +8837,20 @@
     {
       "version": "16.69",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Bookmarks card: On-the-Go, My List and All tabs, and one ⋮ menu per row.",
+      "integration": {
+        "authorizedOn": "2026-12-14",
+        "integratedOn": "2026-12-14",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.70",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Scholars Database v1.15: freeze panes, every sort, show/hide bars, header colour, the older BwN table reconciled.",
       "integration": {
         "authorizedOn": "2026-12-14",
         "integratedOn": "2026-12-14",
@@ -8847,8 +8859,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.70",
+  "nextUnallocated": "16.71",
   "nextUnallocatedNote": [
+    "v16.70 was allocated to Scholars Database v1.15, 2026-12-14.",
     "v16.69 was allocated to Bookmarks card: On-the-Go, My List and All tabs, 2026-12-14.",
     "v16.68 was allocated to Learn next Word groups: kāna forms and a qāla list, 2026-12-15.",
     "v16.67 was allocated to Learn next Word groups: six more lists, 2026-12-15.",

@@ -25118,3 +25118,14 @@ The Owner, 15 Dec 2026 (a marked-up phone screenshot of the Bookmarks card): "Ti
 - Shared, so QR has it too. `apps/qr/site/app/js/knowledge-data.js`: the release line.
 
 Not seen on a screen yet.
+
+## v16.70 — 15 Dec 2026 (Sydney) — Scholars Database v1.15: freeze panes, every sort, bars, header colour, the older table reconciled
+
+The Owner, 15 Dec 2026: "Enable Freeze Pane for C n R", "Did you reconcile this DB with the current one? ... Carefully check it and bring the info that are missing from this. Double check.", "Enable all criteria of sorting in the same Century Filter", "Enable every bar show/hidden", "Change the black color of the bar."
+
+- `docs/reference/scholars-database/`: `Scholars Database - v1.15.html`, `scholars-database-v1.15.json`, the new template and README rows. View › Freeze panes (top rows and columns A–B by default); the Century list in column A also sorts every row by any column (24 ways); View › Show these bars (eight bars, a ☰ Menu button when the menu is hidden); View › Header bar colour (deep green default; teal, maroon, the old dark slate). Kept on the device.
+- Checked against the older BwN table (30 scholars, 67 book rows, from the Owner's PDF): added ʿAbd Allāh ibn ʿAmr ibn al-ʿĀṣ, Abū Dāwūd al-Ṭayālisī, al-Ḥumaydī, ʿAbd ibn Ḥumayd, Ibn Rushd al-Jadd and Muḥammad Muṣṭafā al-Aʿẓamī (s175–s180), 13 books the rows lacked, and `printed` (the older table's printing year and note per book) under Seminal Works. al-Arnaʾūṭ's birth corrected to 1347 AH / 1928 CE. Where the older table differs on a place or date, the row keeps its value and names the older one. All Claude's drafts to check.
+- `app/js/read-next.js` `SCHOLARS_DB_PAGE` → v1.15; `tools/i18n-verify/{read-next,era-view,study-next-k3b-browser}` follow it.
+- QuranRevival Knowledge: one RELEASES line.
+
+**Tests**: read-next 37/0; era-view 22/0; check-page-data.py v1.15 OK.

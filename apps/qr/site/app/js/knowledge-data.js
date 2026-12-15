@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.70", date: "15 Dec 2026", lines: ["The Scholars Database is v1.15: the top rows and the first columns stay in view as you scroll, the Century list can also sort every row, each bar can be shown or hidden, and the header bar is deep green. Six more scholars and thirteen more books come from the older scholars table, with the years their books were printed."] },
   { v: "16.69", date: "15 Dec 2026", lines: ["The Bookmarks card has three tabs: 🎒 On-the-Go (My Study On-the-Go), 📋 My List and 📁 All. Each row now has one ⋮ menu for Rename, Remove and Put in On-the-Go or My List, so a folder can sit in the tab you study it from."] },
   { v: "16.68", date: "15 Dec 2026", lines: ["In Word groups, a word can show all its forms with how often each comes: kāna has 49, from كَانَ and كَانُوا to كُنتُمْ. Tap a form to open its first āyah. There is also a new qāla list, the verb to say with all its forms."] },
   { v: "16.67", date: "15 Dec 2026", lines: ["Learn next's Word groups now has six more lists, made the same way: inna and its sisters, ẓanna and its sisters, kāda and its sisters, question words, negation words and condition words."] },

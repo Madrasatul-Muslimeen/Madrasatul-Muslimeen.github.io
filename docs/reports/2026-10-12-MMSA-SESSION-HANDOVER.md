@@ -3483,3 +3483,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.67** (2026-12-15): Learn next Word groups: six more lists.
 - **v16.68** (2026-12-15): Learn next Word groups: kāna forms and a qāla list.
 - **v16.69** (2026-12-14): Bookmarks card: On-the-Go, My List and All tabs.
+- **v16.70** (2026-12-14): Scholars Database v1.15.
