@@ -10,6 +10,7 @@
 // J106 n106m stage 3 (14 Dec 2026): the bab names inside the chapters of Ibn Hanbal's Musnad (1389 bab rows, 1083 titles).
 // J106 n106m stage 4 (14 Dec 2026): the bab names inside the chapters of Sahih Muslim (1434 bab rows, 1388 titles).
 // J106 n106m stage 5 (14 Dec 2026): the bab names inside the chapters of Tirmidhi's Sunan (2223 bab rows; untitled babs named by their book, "min-hu" babs as the one before, continued).
+// J106 n106m stage 6 (17 Dec 2026): the bab names inside the chapters of Nasa'i's Sunan al-Sughra (2529 bab rows; "another form" babs numbered after the one before, untitled babs named by their book; "Rasulullah Sallallahu A'laihi Wa Sallam" per the Owner's wording rule).
 // Run from the repository root; serve.js on :8080. --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
 import { spawnSync, execSync } from "node:child_process";
@@ -72,7 +73,7 @@ for (const uri of BAB) {
 
 // J106 n106m (the Owner: "A, Draft them in stages", 13 Dec 2026): bab names INSIDE the chapter files, keyed
 // "<chapter id>:<path index>" by tools/hadith-data-pull/list-bab-titles.mjs. A book that has them has ALL of them.
-const BABS_IN = ["0676Nawawi.RiyadSalihin.Shamela0012014-ara1", "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1", "0241IbnHanbal.Musnad.Shamela0025794-ara1", "0261Muslim.Sahih.Shamela0001727-ara1", "0279Tirmidhi.Sunan.JK000140-ara1"];
+const BABS_IN = ["0676Nawawi.RiyadSalihin.Shamela0012014-ara1", "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1", "0241IbnHanbal.Musnad.Shamela0025794-ara1", "0261Muslim.Sahih.Shamela0001727-ara1", "0279Tirmidhi.Sunan.JK000140-ara1", "0303Nasai.SunanSughra.JK000130-ara1"];
 for (const uri of BABS_IN) {
   const want = execSync(`node tools/hadith-data-pull/list-bab-titles.mjs ${uri}`, { encoding: "utf8" }).trim().split("\n").map((l) => l.split("|"));
   const have = JSON.parse(fs.readFileSync(`${DIR}${uri}.json`, "utf8")).babs ?? {};

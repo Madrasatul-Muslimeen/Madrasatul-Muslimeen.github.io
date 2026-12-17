@@ -3485,3 +3485,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.69** (2026-12-14): Bookmarks card: On-the-Go, My List and All tabs.
 - **v16.70** (2026-12-14): Scholars Database v1.15.
 - **v16.71** (2026-12-17): Scholars Database v1.16: contemporary groups, and v1.17: the Owner's fix list.
+- **v16.72** (2026-12-17): Nasa'i Sughra bab names.
