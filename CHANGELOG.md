@@ -25150,3 +25150,11 @@ The Owner, 15 Dec 2026: "I want to make a grade (Approach) of scholars of these 
 - After review: with Freeze panes off or columns only, the fold handles sit on their own columns and the century bar sticks at the very top; a `?s=` link scrolls past the frozen columns too; the release date is 17 Dec everywhere.
 
 **Tests**: read-next, era-view and check-page-data.py v1.17; a jsdom check of v1.17 (39/0: rows, chips, boxes, fold, filter layers, pop-outs, box layouts, About, the Image 1 scroll sums).
+
+## v16.72 — 17 Dec 2026 (Sydney) — Hadith Books: draft English bab names for Nasa'i's Sunan al-Sughra (#2014)
+
+J106 n106m stage 6 (the Owner: "A, Draft them in stages", 13 Dec 2026; resumed on "Restart Hadith", 17 Dec 2026). Open a chapter of Nasa'i's Sunan al-Sughra and each of its smaller chapters (bab) now shows a draft English name, marked "draft, to be checked"; a name typed in Hadith Books > Actions > Edit names still wins.
+
+- Data only: `tools/hadith-data-pull/output/chapter-en-draft/0303Nasai.SunanSughra.JK000130-ara1.json` gains a `babs` object (2529 keys, 2512 distinct Arabic titles). A bare "naw' akhar" (another form) bab is named after the bab before it ("<that bab>: another form (2)"); the ten untitled babs are named by their book ("Seeking Refuge: untitled chapter"). No English name is shared by two different Arabic titles.
+- Wording: from this stage the names follow the Owner's rule (14 Dec 2026): "Rasulullah Sallallahu A'laihi Wa Sallam" for every Messenger/Apostle form, no (ﷺ); Rabb for Lord only where it means Allah; Allah never God. The earlier stages (Riyad, Malik, Ibn Hanbal, Muslim, Tirmidhi) still read "Messenger of Allah".
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` now covers Nasa'i al-Sughra. Its data checks 35/0 here; the browser part (Riyad, Muslim) is unchanged by this data and was not run in this session (no Playwright).
