@@ -4612,14 +4612,17 @@
   .ln-back { min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 0.5rem; border: 1px solid #a98bdc; background: #f1e9fb; color: #4b2a85; font: inherit; font-weight: 700; cursor: pointer; }
   .ln-title { margin: 0; font-size: 1.15rem; }
   .ln-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin-inline-start: auto; border: 1px solid #a98bdc; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
-  .ln-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 0.6rem 0.75rem 1.5rem; }
+  .ln-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; padding: 0.6rem 0.75rem 1.5rem; }
   /* QR B2: the WbW tab's three blocks -- one title face, a 44px row with a small on/off switch on the right, in Learn next's purple. */
   .ln-blk { border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; margin: 0 0 0.6rem; overflow: hidden; }
   .ln-blk[hidden] { display: none !important; }
-  .ln-blk-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0 0 0.6rem; }
-  .ln-blk-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 0.3rem 0.2rem 0.15rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  /* The row is its own size container, so the titles size to the row (a phone, the PC window, a pop-up) and every word
+     stays whole at 320px. All four switches are the same height and each switch sits at the bottom, so a title that
+     takes two lines ("Word groups") does not push its switch below the others. */
+  .ln-blk-row { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 0.25rem; margin: 0 0 0.6rem; }
+  .ln-blk-head { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.1rem; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 0.3rem 0.1rem 0.15rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.76rem; font-size: clamp(0.66rem, 3.5cqi, 0.86rem); font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
   .ln-blk-head:focus-visible { outline: 2px solid #4b2a85; outline-offset: -3px; }
-  .ln-blk-title { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .ln-blk-title { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
   .ln-blk-switch { flex: 0 0 auto; position: relative; width: 44px; height: 24px; }
   .ln-blk-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #8a7fa3; transition: background 0.15s; }
   .ln-blk-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
