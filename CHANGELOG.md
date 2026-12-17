@@ -25147,4 +25147,6 @@ The Owner, 15 Dec 2026: "I want to make a grade (Approach) of scholars of these 
 - Pop-outs: ⤢ in every name cell; century and filter pop-outs list the scholars on the right and show a picked scholar below; scholar boxes drag to reorder, resize from the corner, Down / Across / Grid, kept on the device.
 - Column "Understanding of the ʿUlamāʾ" (`ulamaText`, `ulamaDraft`): 22 scholars on five issues with codes R1–R4, J1–J3, D1–D3, V1–V3, T1–T5, each line with its source; `ulama` holds the issues, the Owner's words and the earlier turning points (Miḥnah, Mongol Yāsa, Granada, British India, Sokoto, 1924). Help › About Approaches shows them. All Claude's drafts.
 
+- After review: with Freeze panes off or columns only, the fold handles sit on their own columns and the century bar sticks at the very top; a `?s=` link scrolls past the frozen columns too; the release date is 17 Dec everywhere.
+
 **Tests**: read-next, era-view and check-page-data.py v1.17; a jsdom check of v1.17 (39/0: rows, chips, boxes, fold, filter layers, pop-outs, box layouts, About, the Image 1 scroll sums).

@@ -249,7 +249,7 @@ td.frz:not(.draft) { background-color: var(--surface); }
 tr.draft td.frz:not(.name) { background-color: var(--draft); }
 th.frz { z-index: 4; }
 .frz-edge { box-shadow: 3px 0 4px -2px rgba(0,0,0,0.25); }
-body.nofrzrows th { position: static; }
+body.nofrzrows th { position: relative; }
 body.nofrzrows th.frz { position: sticky; top: auto; }
 :root[data-head="green"] { --head: #1f5c46; }
 :root[data-head="teal"] { --head: #155e75; }
@@ -557,7 +557,7 @@ function stickCenturies() {
   const sc = $("tbl").parentElement;
   for (const tr of $("tb").querySelectorAll("tr.cstick")) { tr.classList.remove("cstick"); for (const td of tr.children) td.style.top = ""; }
   if (cfrz === "scroll" || !grouped()) return;
-  const th = $("thd").offsetHeight, y = sc.scrollTop + th;
+  const th = document.body.classList.contains("nofrzrows") ? 0 : $("thd").offsetHeight, y = sc.scrollTop + th;
   let cur = null, next = null;
   for (const b of $("tb").querySelectorAll("tr.century:not(.hiddenrow)")) { if (b.offsetTop <= y + 1) cur = b; else { next = b; break; } }
   if (!cur) return;
@@ -568,7 +568,7 @@ function stickCenturies() {
   for (const r of stick) { r.classList.add("cstick"); for (const td of r.children) td.style.top = top + "px"; top += r.offsetHeight; }
 }
 let stickRaf = 0;
-function scrollRowTop(tr) { const sc = $("tbl").parentElement; if (tr) sc.scrollTop = Math.max(0, tr.offsetTop - $("thd").offsetHeight); }
+function scrollRowTop(tr) { const sc = $("tbl").parentElement; if (tr) sc.scrollTop = Math.max(0, tr.offsetTop - (document.body.classList.contains("nofrzrows") ? 0 : $("thd").offsetHeight)); }
 function freeze() {
   const t = $("tbl"); if (!t) return;
   for (const el of t.querySelectorAll(".frz")) { el.classList.remove("frz", "frz-edge"); el.style.left = ""; }
@@ -638,7 +638,7 @@ function select(s, scroll = true) {
 function scrollCellIntoView(el) {
   const sc = $("tbl").parentElement; if (!el || !sc) return;
   const sr = sc.getBoundingClientRect(), r = el.getBoundingClientRect();
-  let topEdge = $("thd").getBoundingClientRect().bottom - sr.top;
+  let topEdge = document.body.classList.contains("nofrzrows") ? 0 : $("thd").getBoundingClientRect().bottom - sr.top;
   for (const t of $("tb").querySelectorAll("tr.cstick")) if (!t.contains(el)) topEdge = Math.max(topEdge, t.getBoundingClientRect().bottom - sr.top);
   const td = el.closest("td");
   if (td && !td.classList.contains("frz") && !el.closest("tr.century, tr.cnotes")) {
@@ -1115,7 +1115,7 @@ applyLook();
   const tr = id && [...document.querySelectorAll("#tb tr[data-id]")].find((x) => x.dataset.id === id);
   if (!tr) { if (id) status(`No scholar with the id ${id} in this version.`, "warn"); return; }
   tr.classList.add("jump"); tr.tabIndex = -1;
-  requestAnimationFrame(() => { tr.scrollIntoView({ block: "center", inline: "start" }); tr.focus({ preventScroll: true }); });
+  requestAnimationFrame(() => { const nm = tr.querySelector("td.name"); if (nm) scrollCellIntoView(nm); else tr.scrollIntoView({ block: "center" }); tr.focus({ preventScroll: true }); });
 })();
 })();
 </script>
