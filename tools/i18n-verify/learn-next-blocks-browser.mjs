@@ -16,13 +16,13 @@ import fs from "fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const H = "app/quranrevival.html";
 const MUT = {
-  allopen: [H, "const LN_BLOCKS_START = { intro: true, badge: false, grid: false };", "const LN_BLOCKS_START = { intro: true, badge: true, grid: true };"],
+  allopen: [H, "const LN_BLOCKS_START = { intro: true, badge: false, grid: false, groups: false };", "const LN_BLOCKS_START = { intro: true, badge: true, grid: true, groups: false };"],
   swap: [H, `? lnBlockHtml("intro", t("About"), \`<p class="ln-note">\${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>\`)
               + lnBlockHtml("badge", t("Vocabulary"), vocabBadgeHtml())`, `? lnBlockHtml("badge", t("Vocabulary"), vocabBadgeHtml())
               + lnBlockHtml("intro", t("About"), \`<p class="ln-note">\${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>\`)`],
   smallrow: [H, "width: 100%; min-height: 44px; margin: 0; padding: 0.2rem 0.3rem 0.2rem 0.75rem;", "width: 100%; min-height: 30px; height: 30px; margin: 0; padding: 0 0.3rem 0 0.75rem;"],
   notoggle: [H, "const body = el.querySelector(`[data-ln-blk-body=\"${id}\"]`); if (body) body.hidden = !open;", "void 0;"],
-  nokeep: [H, "const open = !!learnNextBlocks[id];\n      return `<section class=\"ln-blk", "const open = !!LN_BLOCKS_START[id];\n      return `<section class=\"ln-blk"],
+  nokeep: [H, "const open = !!learnNextBlocks[id];\n        return `<button", "const open = !!LN_BLOCKS_START[id];\n        return `<button"],
   noreset: [H, "      learnNextBlocks = { ...LN_BLOCKS_START };\n", ""],
   alltabs: [H, "          ${isWbw\n            // QR B2", "          ${true\n            // QR B2"],
 };
@@ -41,10 +41,10 @@ const openSheet = (P) => P.evaluate(() => document.getElementById("tabVocabulary
 const blocks = (P) => P.evaluate(() => {
   const sheet = document.getElementById("learnNextSheet"), sb = sheet.getBoundingClientRect();
   return [...sheet.querySelectorAll("[data-ln-blk]")].map((b) => {
-    const head = b.querySelector("[data-ln-blk-toggle]"), hb = head.getBoundingClientRect(), body = b.querySelector("[data-ln-blk-body]"), bb = body.getBoundingClientRect();
-    const cs = getComputedStyle(b.querySelector(".ln-blk-title"));
+    const head = sheet.querySelector(`[data-ln-blk-toggle="${b.dataset.lnBlk}"]`), hb = head.getBoundingClientRect(), body = b.querySelector("[data-ln-blk-body]"), bb = body.getBoundingClientRect();
+    const cs = getComputedStyle(head.querySelector(".ln-blk-title"));
     return { id: b.dataset.lnBlk, open: bb.height > 0 && getComputedStyle(body).display !== "none", expanded: head.getAttribute("aria-expanded"), h: hb.height,
-      inside: hb.left >= sb.left - 1 && hb.right <= sb.right + 1, title: b.querySelector(".ln-blk-title").textContent.trim(), face: [cs.fontSize, cs.fontWeight, cs.color].join("|") };
+      inside: hb.left >= sb.left - 1 && hb.right <= sb.right + 1, title: head.querySelector(".ln-blk-title").textContent.trim(), face: [cs.fontSize, cs.fontWeight, cs.color].join("|") };
   });
 });
 const openIds = (l) => l.filter((b) => b.open).map((b) => b.id).join(",");

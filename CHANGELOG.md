@@ -25165,3 +25165,12 @@ J106 n106m stage 7, the last (the Owner: "A, Draft them in stages", 13 Dec 2026)
 
 - Data only: `tools/hadith-data-pull/output/chapter-en-draft/0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1.json` gains a `babs` object (81 keys). One name follows the Owner's wording rule ("How to send blessings on Rasulullah Sallallahu A'laihi Wa Sallam: another form (2)"); the book's top-level chapter names, drafted in n106k, still say "the Prophet".
 - `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs`: `BABS_IN` covers it, with a per-book floor (`BABS_MIN`, 50 rows) in place of 300 for this short book. Data checks 37/0.
+
+## v16.74 — 17 Dec 2026 (Sydney) — Learn next: the four switches in one row; Word groups scroll hardening
+
+The Owner (17 Dec 2026, two Android phone screenshots of MSA-QR Quran Study): "Place them horizontal" and "Any click on anyone of the group doesn't do anything, no scrolling, the entire view seems frozen. Check if all functions of this page works". Shared code, so MSA's Quran Study and QR both change.
+
+- `app/quranrevival.html`: `lnBlockHtml` becomes `lnBlocksHtml`. The WbW tab draws one `.ln-blk-row` (a 4-column grid) of the four `[data-ln-blk-toggle]` switches, then each block's `[data-ln-blk]` section below it; a closed block's section is `hidden`. The open state shows on the switch itself (`aria-expanded="true"`). Touch targets stay 44px high.
+- Freeze, not reproduced (this session had no browser; the install was refused). Hardening only: `.ln-body` gets `min-height: 0`, `overscroll-behavior: contain`, `touch-action: pan-y`; `ensureWordGroup` drops a late answer for a group the reader has already left; `wordGroupClick` returns on a missing or disabled button and moves the sheet's own scroller to the Word groups block in place of `scrollIntoView` (which can also move the page behind a fixed sheet on a phone).
+- `tools/i18n-verify/learn-next-blocks-browser.mjs`: follows the new markup (each block's switch is found by its id, the `LN_BLOCKS_START` mutation names `groups`). Not run here.
+- Still owed: a real-phone check of Word groups and every Learn next control (tabs, Review, switches, chips, sort buttons, steps, Hide words I know, scrolling, full screen and minimise).
