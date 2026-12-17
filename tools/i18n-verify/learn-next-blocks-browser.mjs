@@ -101,7 +101,7 @@ for (const [width, height] of [[320, 640], [390, 844], [800, 1000], [1280, 900]]
       await P.evaluate(() => document.querySelector('#learnNextSheet [data-ln-tile="25"]').click()); await P.waitForTimeout(600);
       b = await blocks(P);
       const pressed = await P.evaluate(() => document.querySelector('#learnNextSheet [data-ln-tile="25"]')?.getAttribute("aria-pressed"));
-      check(`${tag}: the grid stays open after a step is tapped (the sheet redraws)`, openIds(b) === "grid" && pressed === "true", `${openIds(b)} pressed=${pressed}`);
+      check(`${tag}: the grid stays open after a step is tapped (the sheet redraws), and its switch still shows on`, openIds(b) === "grid" && b[2]?.expanded === "true" && pressed === "true", `${openIds(b)} switch=${b[2]?.expanded} pressed=${pressed}`);
       if (SHOTS) await P.screenshot({ path: `${SHOTS}/b2-${width}-${lang}-grid.png` });
       await P.evaluate(() => document.querySelector("#learnNextSheet [data-ln-back]").click()); await P.waitForTimeout(400);
       await openSheet(P); b = await blocks(P);
