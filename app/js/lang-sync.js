@@ -67,7 +67,15 @@ import { adoptAppLang, mountAppLangControl, reloadOnAppLangChange } from "./pref
  * That one line is the entire read side, and it goes immediately after the
  * existing getDoc so the language settles before anything renders.
  */
+// v16.75 (a Bangla reader's report): whether this account HAS a userIndex
+// document, as the page's own boot read found it. null = not known (the
+// page did not pass a snapshot here). A person who joined without the
+// onboarding page has none, and an update to a missing document is refused
+// as a permission error -- the "blocked" banner that reader saw.
+let userIndexExists = null;
+
 export function adoptAppLangFromUserIndex(userIndexSnap) {
+  if (userIndexSnap && typeof userIndexSnap.exists === "function") userIndexExists = userIndexSnap.exists();
   const stored = userIndexSnap?.exists?.() ? userIndexSnap.data()?.appLang : null;
   if (!stored || !adoptAppLang(stored)) return false;
   location.reload();
@@ -102,6 +110,8 @@ export async function adoptAppLangForUid(db, uid) {
  */
 export async function pushAppLang(db, uid, lang) {
   if (!uid) return { ok: true };
+  // v16.75: no document to update -- keep the choice on this device, quietly.
+  if (userIndexExists === false) return { ok: true, skipped: true };
   return safeWrite(
     () => updateDocument(db, TENANT.USER_INDEX, uid, { appLang: lang }),
     { collection: TENANT.USER_INDEX, docId: uid, action: "setAppLang" }
@@ -129,11 +139,12 @@ export function mountSyncedAppLangControl(container, { db, uid, onChange = reloa
       pushAppLang(db, uid, lang),
       new Promise((resolve) => setTimeout(() => resolve({ ok: true, pending: true }), SAVE_WAIT_MS)),
     ]);
-    // On failure, deliberately do NOT reload: safeWrite() has just put the
-    // reason on screen and a reload would throw it away before it could be
-    // read. The language itself has already changed on this device, so
-    // every page opened next is in it either way -- what failed is only
-    // the part that would have carried it to another device.
+    // v16.75 (a Bangla reader's report: "pop-up this and not change the
+    // language"): the page must change language even when the SAVE fails.
+    // What failed is only the part that would have carried the choice to
+    // another device. A reloading page waits a few seconds first, so the
+    // reason safeWrite() put on screen can still be read.
     if (outcome.ok) onChange(lang);
+    else setTimeout(() => onChange(lang), onChange === reloadOnAppLangChange ? 3000 : 0);
   });
 }
