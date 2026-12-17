@@ -1283,3 +1283,4 @@ total). Allocated by the MMSA Architect.
 16.68: Learn next Word groups: kāna forms and a qāla list. Allocated by the MMSA Architect.
 16.69: Bookmarks card: On-the-Go, My List and All tabs. Allocated by the MMSA Architect.
 16.70: Scholars Database v1.15. Allocated by the MMSA Architect.
+16.71: Scholars Database v1.16: contemporary groups, and v1.17: the Owner's fix list. Allocated by the MMSA Architect.
