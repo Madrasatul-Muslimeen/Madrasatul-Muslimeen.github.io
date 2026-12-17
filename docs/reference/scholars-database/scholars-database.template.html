@@ -1,4 +1,4 @@
-<title>Scholars Database</title><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar's generation from the Ṣaḥābah onward. Each century bar shows its Hijrī and Christian-era years, with five boxes under it: the Islamic authority, the Khalīfahs and rulers, other world powers, major events, and the major scholars with or against the authority. A menu bar holds file, edit, view, colour key and help. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export; columns can be dragged, and any century or scholar opens as a movable, resizable panel.">
+<title>Scholars Database</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar's generation from the Ṣaḥābah onward. Each century bar shows its Hijrī and Christian-era years, with five boxes under it: the Islamic authority, the Khalīfahs and rulers, other world powers, major events, and the major scholars with or against the authority. A menu bar holds file, edit, view, colour key and help. Each scholar also has his key fatwā issue (his view, its basis and sources) and a fact check with sources; every piece of information sits on its own line after an arrow. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export; columns can be dragged, and any century or scholar opens as a movable, resizable panel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">
 <style id="st">
 /* Layout: the Owner's own grid (v1.1) kept as the spine: one table by century, colour-coded name blocks;
@@ -258,6 +258,46 @@ body.nofrzrows th.frz { position: sticky; top: auto; }
 body.hide-title .topsec, body.hide-menu .menubar, body.hide-status .status, body.hide-count .count, body.hide-focus .focusbar, body.hide-filters tr.filters, body.hide-letters th .ltr, body.hide-notes tr.century .chips { display: none !important; }
 .menuback { position: fixed; top: 8px; right: 8px; z-index: 40; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
 .mlist .mchk { gap: 6px; }
+
+/* v1.18 (17 Dec 2026, the Owner's list): arrow lines, resizable century boxes, Focus fills the screen, same-size pop-up boxes, two new columns */
+.arl { display: block; padding-left: 1.15em; text-indent: -1.15em; }
+.arl::before, .chip li::before, td li::before, .pf li::before { content: "➜"; display: inline-block; width: 1.15em; text-indent: 0; color: var(--accent); font-size: 0.85em; font-weight: 400; }
+.chip ul, td ul, .pf ul { list-style: none; padding-left: 0; margin: 0; }
+.chip li, td li, .pf li { padding-left: 1.15em; text-indent: -1.15em; }
+.arh { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+.pl > b, .life-auth > b { display: block; }
+td.c-life .arl { text-align: left; }
+.ulama .uln.arl { padding-left: 1.15em; }
+.refs { display: block; margin-top: 8px; padding-top: 5px; border-top: 1px dashed var(--rule-strong); font-size: 0.76rem; line-height: 1.4; color: var(--muted); }
+.refs > b { display: block; font-weight: 600; }
+.refs a { color: var(--accent); word-break: break-all; }
+.tbd { display: block; font-size: 0.76rem; color: var(--muted); font-style: italic; }
+.c-fatwa { width: 24rem; } .c-check { width: 22rem; }
+td.editing .tbd { display: none; }
+/* boxes resized from any side or corner; every box in the group takes the same size */
+.bh { position: absolute; z-index: 3; touch-action: none; }
+.bh.n, .bh.s { left: 14px; right: 14px; height: 8px; cursor: ns-resize; } .bh.n { top: 0; } .bh.s { bottom: 0; }
+.bh.e, .bh.w { top: 14px; bottom: 14px; width: 8px; cursor: ew-resize; } .bh.e { right: 0; } .bh.w { left: 0; }
+.bh.ne, .bh.nw, .bh.se, .bh.sw { width: 14px; height: 14px; }
+.bh.ne { top: 0; right: 0; cursor: nesw-resize; } .bh.sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.bh.nw { top: 0; left: 0; cursor: nwse-resize; } .bh.se { bottom: 0; right: 0; cursor: nwse-resize; }
+.bh.se::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 7px; height: 7px; border-right: 2px solid var(--rule-strong); border-bottom: 2px solid var(--rule-strong); }
+.bh:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 4px; }
+.chip { position: relative; }
+:root.chipw .chips { grid-template-columns: repeat(auto-fill, min(var(--chipw), 100%)); justify-content: start; }
+:root.chiph .chips .chip { height: var(--chiph); overflow: auto; }
+.pf { resize: none !important; position: relative; height: var(--pfh, auto); }
+.pfields.lay-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: stretch; }
+.pfields.lay-grid.pfw { grid-template-columns: repeat(auto-fill, min(var(--pfw), 100%)); justify-content: start; }
+.pfields.lay-across { display: flex; flex-direction: row; flex-wrap: wrap; align-items: stretch; overflow-x: visible; gap: 10px; }
+.pfields.lay-across .pf { flex: 0 0 auto; width: min(var(--pfw, 240px), 100%); }
+.pfields.lay-down.pfw .pf { width: min(var(--pfw), 100%); }
+.pfields .pf.pediting, .chip.pediting { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pediting [contenteditable="true"] { display: block; white-space: pre-wrap; background: var(--surface); border: 1px dashed var(--accent); border-radius: 4px; padding: 2px 4px; margin: 2px 0; min-height: 1.4em; text-indent: 0; }
+/* Focus: the focused century fills the screen; everything above it folds away */
+body.focusmode .topsec, body.focusmode .menubar, body.focusmode .status, body.focusmode .count, body.focusmode .focusbar, body.focusmode .qfbar, body.focusmode tr.filters, body.focusmode th small { display: none !important; }
+body.focusmode .wrap { padding: 4px 6px 8px; max-width: none; }
+body.focusmode .scroll { max-height: calc(100vh - 12px); }
 /* v1.15: printing years from the older table, under Seminal Works */
 td.c-works .printed { margin-top: 6px; font-style: normal; font-size: 0.82em; color: var(--muted, #555); }
 td.c-works .printed:empty { display: none; }
@@ -336,10 +376,13 @@ td.name .npop { float: right; min-height: 28px; min-width: 30px; padding: 0 6px;
 .pftools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; font-size: 0.78rem; color: var(--muted); }
 .pftools button { min-height: 30px; padding: 0 10px; font-size: 0.78rem; }
 .pfields.lay-down { grid-template-columns: 1fr; }
-.pfields.lay-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: start; }
-.pfields.lay-across { display: flex; flex-direction: row; align-items: flex-start; overflow-x: auto; padding-bottom: 6px; }
-.pfields.lay-across .pf { flex: 0 0 auto; width: 240px; }
-.pf { resize: both; overflow: auto; min-width: 140px; min-height: 56px; box-sizing: border-box; }
+.pf { overflow: auto; min-width: 0; min-height: 56px; box-sizing: border-box; }
+/* v1.18: a box never takes its table column's width (.c-ulama, .c-fatwa ...); its layout decides */
+.pfields .pf { width: auto; max-width: 100%; }
+.pfields.lay-grid { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.pfields.lay-grid.pfw { grid-template-columns: repeat(auto-fill, min(var(--pfw), 100%)); }
+.pfields.lay-across .pf { width: min(var(--pfw, 240px), 100%); }
+.pfields.lay-down.pfw .pf { width: min(var(--pfw), 100%); }
 .pf dt { cursor: grab; }
 .pf.pfdrag { opacity: 0.4; } .pf.pfover { outline: 2px dashed var(--accent); outline-offset: 2px; }
 /* Understanding of the ʿUlamāʾ */
@@ -368,14 +411,16 @@ const BASE = [
   { id: "gen", label: "Generation", cls: "c-gen", keys: ["generation", "genNote"] },
   { id: "life", label: "Lifespan", cls: "c-life", keys: ["lifeAH", "lifeCE", "authority"], small: "+ political authority" },
   { id: "geo", label: "Geographic Matrix", cls: "c-geo", keys: ["birth", "study", "lived", "death"] },
-  { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"] },
+  { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"], fmt: "sent" },
   { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works", "printed"], small: "+ printing years from the older table" },
   { id: "approaches", label: "Approaches", cls: "c-appr", keys: ["approaches"] },
   { id: "era", label: "Formative era & suggested group", cls: "c-era", keys: ["eraGroup", "eraNote"], small: "Claude's draft: the events that shaped them" },
   { id: "ulama", label: "Understanding of the ʿUlamāʾ", cls: "c-ulama", keys: ["ulamaText"], small: "Claude's draft: positions on the turning-point issues" },
+  { id: "fatwa", label: "Key fatwā issue of his time", cls: "c-fatwa", keys: ["fatwaIssue", "fatwaView", "fatwaBasis", "fatwaRefs"], small: "his view and its basis; sources under it" },
   { id: "madhab", label: "Madhab / group", cls: "c-madhab", keys: ["madhab"] },
   { id: "quranWorks", label: "Qurʾān works", cls: "c-qw", keys: ["quranWorks"] },
   { id: "source", label: "Open source & rights", cls: "c-src", keys: ["source"] },
+  { id: "check", label: "Fact check & sources", cls: "c-check", keys: ["checkNote", "checkRefs"], small: "what was checked in this row, and where" },
 ];
 // v1.17: a saved order that lacks a newer column keeps its order; the new column goes in at its own place.
 const orderCols = o => { if (!Array.isArray(o)) return BASE.slice(); const ids = [...new Set(o)].filter(id => BASE.some(c => c.id === id));
@@ -395,7 +440,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
-const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft || r.ulamaDraft);
+const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft || r.ulamaDraft || r.fatwaDraft || r.checkDraft);
 const app = document.getElementById("app");
 // v1.14: bars that can be hidden, header colours, frozen panes (kept on this device)
 const BARS = [["title", "Title"], ["menu", "Menu bar"], ["status", "Message line"], ["count", "Count line"], ["focus", "Folded-centuries bar"], ["filters", "Filter row"], ["letters", "Column letters"], ["notes", "Century notes"]];
@@ -435,7 +480,7 @@ app.innerHTML = `<div class="wrap">
         <li>Edit with <kbd>Enter</kbd>, <kbd>F2</kbd>, a double-click or just type; <kbd>Esc</kbd> cancels.</li>
         <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes, <kbd>Ctrl</kbd>+<kbd>Y</kbd> redoes, <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> copy and paste.</li></ul>
         <b class="mhead">Columns</b><ul><li>Click a column title to sort.</li><li>The box under a column filters it: type a word and only the rows that have it in that column stay (e.g. Kūfa under Geographic Matrix). Boxes add up; clear one to undo it.</li><li>Under Century, pick a century to go to it and open it; All centuries brings the rest back.</li><li>Drag a column title to move the column. Save keeps the new order.</li><li>Click the right edge of a column title (◂) to fold the column; click it again (▸) to open it.</li><li>Filter (in the menu bar, or the box under Century): pick a main group, then a part of it, then a scholar in its list.</li></ul>
-        <b class="mhead">Pop-outs</b><ul><li>⤢ on a century, a row or a scholar's name opens it as a panel.</li><li>In a scholar's panel, drag a box by its title to move it, drag its corner to resize it, and pick Down, Across or Grid.</li><li>Drag its title bar to move it; drag any side or corner to resize; <kbd>Esc</kbd> closes the top one.</li></ul>
+        <b class="mhead">Pop-outs</b><ul><li>⤢ on a century, a row or a scholar's name opens it as a panel.</li><li>In a scholar's panel, drag a box by its title to move it, drag any side or corner to resize it (every box takes the same size), pick Down, Across or Grid, and double-click a box to edit it.</li><li>Drag any side or corner of a century's box to resize it; every century's boxes take the same size. Double-click a side to go back to the usual size.</li><li>◎ Focus shows one century on its own and folds away the bars above it. ✕ Leave focus, at the top right, brings it all back.</li><li>Drag its title bar to move it; drag any side or corner to resize; <kbd>Esc</kbd> closes the top one.</li></ul>
         <button type="button" id="aboutBtn" role="menuitem">About Approaches…</button><button type="button" id="schemeBtn" role="menuitem">How the Generation column counts…</button>
         <button type="button" id="eraBtn" role="menuitem">Formative eras: the proposed groups…</button></div></div>
     <input id="find" type="search" placeholder="Find a name, place, book or Approach" aria-label="Find">
@@ -447,6 +492,7 @@ app.innerHTML = `<div class="wrap">
   <p class="focusbar" id="focusbar" hidden></p>
   <p class="qfbar" id="qfbar" hidden></p>
   <button type="button" id="menuBack" class="menuback" hidden title="Show the menu bar again">☰ Menu</button>
+  <button type="button" id="focusBack" class="menuback" hidden title="Show every century and the bars above again">✕ Leave focus</button>
   <div class="scroll"><table id="tbl">
     <thead id="thd"></thead>
     <tbody id="tb"></tbody></table></div>
@@ -487,28 +533,52 @@ const items = t => { const out = []; let cur = "", depth = 0; const str = String
   out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
 const ul = t => { const a = items(t); return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; };
 
+const HANDLES = ["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(d => `<i class="bh ${d}" data-bd="${d}" aria-hidden="true"></i>`).join("");
+// v1.18 (the Owner's Image 4): every separate piece of information on its own line, after an arrow, all over the DB.
+const linkify = s => s.replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+const AR = x => `<span class="arl">${linkify(esc(x))}</span>`;
+const ABBR = /(?:^|[\s(])(?:c|ca|d|b|r|e\.g|i\.e|vol|vols|no|nos|p|pp|ed|eds|trans|tr|cf|al|St|Dr|Mr|Sh|Shaykh|viz|approx|est|fl|ibid|AH|CE)\.$|(?:^|[\s(])[A-Z]\.$/;
+const sents = t => { const out = []; let cur = "";
+  for (const p of String(t ?? "").trim().split(/(?<=[.!?])\s+(?=[A-Z"“‘ʿĀĪŪḤṢḌṬẒ(0-9])/)) { if (!p) continue; cur = cur ? cur + " " + p : p; if (!ABBR.test(cur)) { out.push(cur); cur = ""; } }
+  if (cur) out.push(cur); return out; };
+const commaTop = x => { const out = []; let cur = "", depth = 0;
+  for (let i = 0; i < x.length; i++) { const ch = x[i];
+    if ("([{".includes(ch)) depth++; else if (")]}".includes(ch) && depth) depth--;
+    if (ch === "," && !depth && x[i + 1] === " " && !/^\s(?:and|or|with|then|ed\.|tr\.|\d)/.test(x.slice(i + 1, i + 6)) && /^\s\S/.test(x.slice(i + 1, i + 3)) && /[A-ZĀĪŪḤṢḌṬẒʿ'"‘]|al-|an-|at-|as-|ar-|ad-|aḍ-|aṣ-|aṭ-|aẓ-|ash-|adh-|ath-|az-|ibn|bin/.test(x.slice(i + 2, i + 6))) { out.push(cur); cur = ""; }
+    else cur += ch; }
+  out.push(cur); return out.map(s => s.trim()).filter(Boolean); };
+function arrows(t, mode = "list") {
+  const raw = mode === "sent" ? items(t).flatMap(sents) : mode === "works" ? items(t).flatMap(commaTop) : items(t);
+  let out = "";
+  for (const x of raw) { const m = mode !== "sent" && x.match(/^([^:()·–\[\]]{3,40}):\s+(\S.*)$/);
+    out += m && !/^https?$/.test(m[1]) ? `<b class="arh">${esc(m[1])}:</b>${mode === "works" ? commaTop(m[2]).map(AR).join("") : AR(m[2])}` : AR(x); }
+  return out; }
+
 function cellHTML(r, c) {
   const k = (key, tag = "div", extra = "") => `<${tag} data-k="${key}"${extra}>${esc(r[key])}</${tag}>`;
   const draftNew = !r.draft && r.draftNew && COLS_NEW.includes(c.keys[0]);
-  const genDraft = !r.draft && ((r.genDraft && c.id === "gen") || (r.eraDraft && (c.id === "era" || c.id === "approaches")) || (r.ulamaDraft && c.id === "ulama"));
+  const genDraft = !r.draft && ((r.genDraft && c.id === "gen") || (r.eraDraft && (c.id === "era" || c.id === "approaches")) || (r.ulamaDraft && c.id === "ulama")) || (r.fatwaDraft && c.id === "fatwa") || (r.checkDraft && c.id === "check");
   const cf = foldCols.has(c.id) ? " cfolded" : "";
   const cls = `${c.cls.replace(" new", "")}${draftNew || genDraft ? " draft" : ""}${cf}`;
   let inner;
   switch (c.id) {
     case "name": inner = `<span class="en" data-k="en">${esc(r.en)}</span><span class="ar" data-k="ar" lang="ar">${esc(r.ar)}</span>${r.by === "Claude" ? `<span class="tag">${r.checkedBy ? "Claude · checked" : "Claude's draft"}</span>` : ""}`;
       return `<td class="name ${esc(r.type)}${cf}" data-col="name"><button type="button" class="npop" data-act="pop-r" title="Open this scholar as a pop-up">⤢</button>${inner}</td>`;
-    case "life": inner = `<span class="life-ah" data-k="lifeAH">${esc(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${esc(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${esc(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
-    case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${esc(r[x])}</span></span>`).join(""); break;
-    case "era": inner = `<span class="era-code">${esc(r.eraCode || "")}</span><span class="era-group" data-k="eraGroup">${esc(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${esc(r.eraNote)}</span>`; break;
+    case "life": inner = `<span class="life-ah" data-k="lifeAH">${AR(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${AR(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${arrows(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
+    case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${AR(r[x])}</span></span>`).join(""); break;
+    case "era": inner = `<span class="era-code">${esc(r.eraCode || "")}</span><span class="era-group" data-k="eraGroup">${AR(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${arrows(r.eraNote, "sent")}</span>`; break;
     case "ulama": inner = `<div class="ulama" data-k="ulamaText">${ulamaHTML(r.ulamaText)}</div>`; break;
-    case "works": inner = `<div data-k="works">${esc(r.works)}</div><div class="printed" data-k="printed">${esc(r.printed)}</div>`; break;
-    case "gen": inner = `<span class="gen-no" data-k="generation">${esc(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${esc(r.genNote)}</span>`; break;
-    default: inner = k(c.keys[0]);
+    case "works": inner = `<div data-k="works">${arrows(r.works, "works")}</div><div class="printed" data-k="printed">${arrows(r.printed)}</div>`; break;
+    case "fatwa": inner = [["fatwaIssue", "The issue"], ["fatwaView", "His view"], ["fatwaBasis", "Based on"]].map(([x, l]) => `<span class="pl"><b>${l}:</b> <span data-k="${x}">${arrows(r[x], "sent")}</span></span>`).join("") + (r.fatwaIssue ? "" : `<span class="tbd">Research to come</span>`) + `<span class="refs"><b>Sources:</b><span data-k="fatwaRefs">${arrows(r.fatwaRefs)}</span></span>`; break;
+    case "check": inner = `<div data-k="checkNote">${arrows(r.checkNote)}</div>${r.checkNote ? "" : `<span class="tbd">Check to come</span>`}<span class="refs"><b>Sources:</b><span data-k="checkRefs">${arrows(r.checkRefs)}</span></span>`; break;
+    case "cent": inner = k("century"); break;
+    case "gen": inner = `<span class="gen-no" data-k="generation">${AR(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${arrows(r.genNote, "sent")}</span>`; break;
+    default: inner = c.keys.map(x => `<div data-k="${x}">${arrows(r[x], c.fmt || "list")}</div>`).join("");
   }
   return `<td class="${cls}" data-col="${c.id}">${inner}</td>`;
 }
 const lines = t => { const a = String(t ?? "").split("\n").map(x => x.trim()).filter(Boolean); return a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="pnone">(none yet)</span>`; };
-function ulamaHTML(t) { return String(t ?? "").split("\n").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^([A-Z]\d?(?:\s*\/\s*[A-Z]\d)*)([\s:(].*)?$/); return `<span class="uln">${m ? `<b>${esc(m[1])}</b>${esc(m[2] || "")}` : esc(x)}</span>`; }).join(""); }
+function ulamaHTML(t) { return String(t ?? "").split("\n").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^([A-Z]\d?(?:\s*\/\s*[A-Z]\d)*)([\s:(].*)?$/); return `<span class="uln arl">${m ? `<b>${esc(m[1])}</b>${esc(m[2] || "")}` : esc(x)}</span>`; }).join(""); }
 // "+ s003 reason" = with the authority; "- s001 reason" = against it or kept apart. The name links to the scholar's row.
 function schHTML(t) {
   const L = String(t ?? "").split("\n").map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^([+-])\s*(s\d{3})?\s*(.*)$/); return m ? { side: m[1], id: m[2], text: m[3] } : { side: "+", text: x }; });
@@ -518,14 +588,14 @@ function schHTML(t) {
 function chipBody(ca, key) { return key === "rulers" ? lines(ca.rulers) : key === "scholars" ? schHTML(ca.scholars) : ul(ca[key]); }
 function centuryHTML(c) {
   const ca = (DATA.centuries || {})[c] || {}, fold = `${foldC.has(c) ? " cfold" : ""}${foldNotes.has(c) ? " nfold" : ""}`, span = COLS.length + 1;
-  const chip = ([key, title]) => `<div class="chip k-${key}${ca.draft ? " draft" : ""}" data-chip="${key}" data-c="${c}"><b>${title}</b><div data-ck="${key}">${chipBody(ca, key)}</div></div>`;
+  const chip = ([key, title]) => `<div class="chip k-${key}${ca.draft ? " draft" : ""}" data-chip="${key}" data-c="${c}"><b>${title}</b><div data-ck="${key}">${chipBody(ca, key)}</div>${HANDLES}</div>`;
   const dchip = ([key, t]) => `<span class="chip cdate d-${key}" data-chip="${key}" data-c="${c}" title="${t}: double-click to edit"><span data-ck="${key}">${esc(ca[key] || "")}</span></span>`;
   return `<tr class="century${fold}" data-c="${c}"><td colspan="${span}"><div class="cwrap"><div class="ctitle"><span class="cname">${ord(c)} century AH</span>${DATECHIPS.map(dchip).join("")}<button class="fold" data-act="tgl-dates" aria-pressed="${showDates}" title="Show or hide the two date chips on every century bar">Dates: ${showDates ? "on" : "off"}</button><button class="fold" data-act="tgl-rulers" aria-pressed="${showRulers}" title="Show or hide the list of Khalīfahs and Islamic authorities in every century's boxes">Khalīfahs list: ${showRulers ? "on" : "off"}</button>${ca.draft ? `<button data-act="cok" data-c="${c}">✓ Checked</button>` : ""}<button class="fold" data-act="fold-n" data-c="${c}" aria-expanded="${!foldNotes.has(c) && !foldC.has(c)}" title="Show or hide this century's boxes">${foldNotes.has(c) || foldC.has(c) ? "▸" : "▾"} Boxes</button><button class="fold" data-act="fold-c" data-c="${c}" aria-expanded="${!foldC.has(c)}" title="Fold the whole century: its boxes and its scholars">${foldC.has(c) ? "▸ Open century" : "▾ Fold century"}</button><button class="fold" data-act="focus-c" data-c="${c}" title="Fold every other century">◎ Focus</button><button data-act="pop-c" data-c="${c}" title="Open this century as a panel">⤢ Pop out</button><span class="foldnote"></span></div></div></td></tr>
 <tr class="cnotes${fold}" data-c="${c}"><td colspan="${span}"><div class="cwrap"><div class="chips">${CHIPS.map(chip).join("")}</div></div></td></tr>`;
 }
 function eraChipsHTML(c) {
   const ca = (DATA.centuries || {})[c] || {};
-  return `<p class="pdates">${DATECHIPS.map(([k]) => `<span class="cdate d-${k}">${esc(ca[k] || "")}</span>`).join("")}</p><div class="pchips">${CHIPS.map(([key, title]) => `<div class="chip k-${key}${ca.draft ? " draft" : ""}"><b>${title}</b>${chipBody(ca, key)}</div>`).join("")}</div>`;
+  return `<p class="pdates">${DATECHIPS.map(([k]) => `<span class="cdate d-${k}">${esc(ca[k] || "")}</span>`).join("")}</p><div class="pchips">${CHIPS.map(([key, title]) => `<div class="chip k-${key}${ca.draft ? " draft" : ""}" data-pc="${c}" data-pchip="${key}" title="Double-click to edit"><b>${title}</b><div data-ck="${key}">${chipBody(ca, key)}</div></div>`).join("")}</div>`;
 }
 function ordered() {
   const rows = DATA.rows.slice();
@@ -534,6 +604,7 @@ function ordered() {
   return rows.sort((a, b) => { const x = key(a), y = key(b); return sortDir * (typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), undefined, { numeric: true })); });
 }
 function render() {
+  if (!foldC.size && document.body.classList.contains("focusmode")) setFocusMode(false);
   $("ver").textContent = `${DATA.version} · ${DATA.date}`;
   const grouped = !sortBy || sortBy === "cent";
   let html = "", last = null;
@@ -662,6 +733,8 @@ const grouped = () => !sortBy || sortBy === "cent";
 const allCents = () => [...new Set(DATA.rows.map(r => cnum(r.century)))];
 function setFold(kind, c, on) { const set = kind === "c" ? foldC : foldNotes; on ? set.add(c) : set.delete(c); }
 function refold() { if (sel && !sel.chip && foldC.has(cnum(rowOf(sel.id)?.century))) sel = null; if (sel && sel.chip && (foldC.has(+sel.c) || foldNotes.has(+sel.c))) sel = null; render(); }
+// v1.18 (the Owner's Image 3): Focus folds away everything above the century, so it fills the screen. ✕ Leave focus brings it all back.
+function setFocusMode(on) { document.body.classList.toggle("focusmode", on); $("focusBack").hidden = !on; }
 function setTop(on) { topFolded = on; document.body.classList.toggle("topfold", on); const b = $("topBtn"); b.textContent = on ? "⤓ Show top" : "⤒ Hide top"; b.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("sdb-top-folded", on ? "1" : "0"); } catch (e) {} }
 function move(dr, dc) {
   if (!sel) return;
@@ -679,7 +752,7 @@ function startEdit(replaceWith) {
   const fields = sel.chip ? [el.querySelector("[data-ck]")] : [...el.querySelectorAll("[data-k]")];
   const before = sel.chip ? { text: chipText(sel.c, sel.chip) } : Object.fromEntries((COLS.find(c => c.id === sel.col).keys).map(k => [k, rowOf(sel.id)[k] ?? ""]));
   if (sel.chip) fields[0].textContent = before.text;
-  if (!sel.chip && sel.col === "ulama") fields[0].textContent = before.ulamaText;
+  if (!sel.chip) for (const f of fields) f.textContent = before[f.dataset.k] ?? "";
   for (const f of fields) f.contentEditable = "true";
   el.classList.add("editing");
   if (sel.col === "name") { const r = rowOf(sel.id); el.insertAdjacentHTML("beforeend", `<select data-type aria-label="Kind">${Object.keys(TYPES).map(t => `<option value="${t}"${t === r.type ? " selected" : ""}>${TYPES[t]}</option>`).join("")}</select>`); before.type = r.type; }
@@ -801,11 +874,11 @@ $("tb").addEventListener("click", e => {
   if (b.dataset.act === "cok") { DATA.centuries[b.dataset.c].draft = false; markDirty(); render(); return; }
   if (b.dataset.act === "fold-n") { const c = +b.dataset.c; if (foldC.has(c)) { foldC.delete(c); foldNotes.delete(c); } else setFold("n", c, !foldNotes.has(c)); refold(); return; }
   if (b.dataset.act === "fold-c") { const c = +b.dataset.c; setFold("c", c, !foldC.has(c)); refold(); return; }
-  if (b.dataset.act === "focus-c") { const c = +b.dataset.c; for (const x of allCents()) setFold("c", x, x !== c); refold(); scrollRowTop($("tb").querySelector(`tr.century[data-c="${c}"]`)); status(`Showing only the ${ord(c)} century AH. View › Expand all centuries brings the rest back.`); return; }
+  if (b.dataset.act === "focus-c") { const c = +b.dataset.c; for (const x of allCents()) setFold("c", x, x !== c); setFocusMode(true); refold(); scrollRowTop($("tb").querySelector(`tr.century[data-c="${c}"]`)); status(`Showing only the ${ord(c)} century AH.`); return; }
   if (b.dataset.act === "pop-c") { openPanel("c", +b.dataset.c, b); return; }
   if (b.dataset.act === "pop-r") { openPanel("r", b.closest("tr").dataset.id, b); return; }
   const tr = b.closest("tr"), r = rowOf(tr.dataset.id);
-  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; r.genDraft = false; r.eraDraft = false; r.ulamaDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
+  if (b.dataset.act === "ok") { r.draft = false; r.draftNew = false; r.authorityDraft = false; r.genDraft = false; r.eraDraft = false; r.ulamaDraft = false; r.fatwaDraft = false; r.checkDraft = false; if (r.by === "Claude") r.checkedBy = "You"; markDirty(); render(); }
   else if (b.dataset.act === "ins") addRow(newRow(r.century));
   else if (b.dataset.act === "rm") b.parentElement.innerHTML = `<span class="confirm">Delete this scholar?</span><button data-act="rmyes" class="rm">Yes, delete</button><button data-act="rmno">Keep</button>`;
   else if (b.dataset.act === "rmyes") { DATA.rows = DATA.rows.filter(x => x !== r); undo.push({ s: { id: r.id, col: "name" }, rowDel: r, before: {}, after: {} }); redo.length = 0; sel = null; markDirty(); render(); status("Deleted. Ctrl+Z brings it back."); }
@@ -866,6 +939,7 @@ $("topBtn2").addEventListener("click", () => setTop(!topFolded));
 $("frzSel").addEventListener("change", e => { frz = e.target.value; store("sdb-freeze", frz); freeze(); status(frz === "0" ? "Nothing is frozen." : `Frozen: ${e.target.selectedOptions[0].textContent.toLowerCase()}.`); });
 $("headSel").addEventListener("change", e => { headColour = e.target.value; store("sdb-head", headColour); applyLook(); });
 app.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.bar; if (!k) return; e.target.checked ? hiddenBars.delete(k) : hiddenBars.add(k); store("sdb-bars", [...hiddenBars]); applyLook(); if (k === "menu" && !e.target.checked) status("The menu bar is hidden. ☰ Menu brings it back."); });
+$("focusBack").addEventListener("click", () => { setFocusMode(false); foldC.clear(); refold(); status("Showing every century."); });
 $("menuBack").addEventListener("click", () => { hiddenBars.delete("menu"); store("sdb-bars", [...hiddenBars]); applyLook(); });
 addEventListener("resize", () => { freeze(); stickCenturies(); });
 // v1.17
@@ -947,7 +1021,7 @@ function aboutHTML() {
   <h4>How the database applies it</h4><p>${esc(U.how || "")}</p><p>The column <b>Understanding of the ʿUlamāʾ</b> holds each scholar's lines, each starting with the position's code. Filter › Understanding of the ʿUlamāʾ, or a code below, shows everyone placed in that position.</p>
   ${(U.issues || []).map(is => `<h4>${esc(is.code)} · ${esc(is.name)}</h4><ul>${is.positions.map(p => `<li><button type="button" data-ufilter="${esc(p.code)}" title="Show only the scholars placed here">${esc(p.code)}</button>${esc(p.text)} <small>(${n(p.code)})</small></li>`).join("")}</ul>`).join("")}
   <h4>The same test in earlier centuries</h4><ul>${(U.turning || []).map(t => `<li><b>${esc(t.c)} century AH:</b> ${esc(t.text)}</li>`).join("")}</ul>
-  <h4>The other Approach tags</h4><p>28–31 are generations, 32–35 the four madhabs, 36 groups, 37 the Salafi senior scholars of Ibn Bāz's circle and 38 those who oppose their views. The “Era H1 … H10” tags give the period that formed each scholar: H stands for a historical period, numbered in time order, from H1 (the Prophet ﷺ and the Rightly Guided Caliphs, 1–40 AH) to H10 (after the Khilāfah, from 1343 AH). Help › Formative eras lists them all.</p></div>`;
+  <h4>The other Approach tags</h4><p>28–31 are generations, 32–35 the four madhabs, 36 groups, 37 the Salafi senior scholars of Ibn Bāz's circle and 38 those who oppose their views. The “Era H1 … H10” tags give the period that formed each scholar: H stands for a historical period, numbered in time order, from H1 (Rasulullah Sallallahu A'laihi Wa Sallam and the Rightly Guided Caliphs, 1–40 AH) to H10 (after the Khilāfah, from 1343 AH). Help › Formative eras lists them all.</p></div>`;
 }
 setTop(topFolded);
 $("schemeBtn").addEventListener("click", () => openPanel("g", "scheme"));
@@ -974,22 +1048,19 @@ function plistHTML(rows, p) { return `<ol class="plist">${rows.map(r => `<li cla
 function detailHTML(p) { const r = p.pick && rowOf(p.pick); return r ? `<div class="cpdetail"><h4>${esc(r.en)}</h4>${scholarHTML(r)}</div>` : `<p class="pnote">Click a scholar's name to see their details here.</p>`; }
 function pval(r, c) {
   switch (c.id) {
-    case "name": return `<span class="pen">${esc(r.en)}</span><span class="par" lang="ar">${esc(r.ar)}</span><span class="ptype"><i class="sw ${esc(r.type)}"></i>${esc(TYPES[r.type] || r.type)}</span>`;
-    case "life": return `<ul><li>${esc(r.lifeAH)}</li><li>${esc(r.lifeCE)}</li>${r.authority ? `<li><b>Political authority:</b> ${esc(r.authority)}</li>` : ""}</ul>`;
-    case "geo": return `<ul>${["birth", "study", "lived", "death"].map(x => `<li><b>${x[0].toUpperCase() + x.slice(1)}:</b> ${esc(r[x])}</li>`).join("")}</ul>`;
-    case "gen": return `<span class="gen-no">${esc(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note">${esc(r.genNote)}</span>`;
-    case "ulama": return r.ulamaText ? `<div class="ulama">${ulamaHTML(r.ulamaText)}</div>` : `<span class="pnone">(not placed yet)</span>`;
-    default: { const t = c.keys.map(k => r[k] ?? "").join("\n"); return t.trim() ? `<div class="ptext">${esc(t)}</div>` : `<span class="pnone">(empty)</span>`; }
+    case "name": return `<span class="pen" data-k="en">${esc(r.en)}</span><span class="par" lang="ar" data-k="ar">${esc(r.ar)}</span><span class="ptype"><i class="sw ${esc(r.type)}"></i>${esc(TYPES[r.type] || r.type)}</span>`;
+    default: return cellHTML(r, c).replace(/^<td[^>]*>/, "").replace(/<\/td>$/, "");
   }
 }
 // v1.17 (the Owner's Image 4): the boxes can be dragged into a new order, resized from their corner, and set Down, Across or as a Grid.
 function scholarHTML(r) {
   if (!r) return `<p class="pnote">This scholar is no longer in the table.</p>`;
-  const lay = pfLay.lay || "down", order = pfLay.order || [], size = pfLay.size || {};
+  const lay = pfLay.lay || "down", order = pfLay.order || [];
   const rank = c => order.includes(c.id) ? order.indexOf(c.id) : 100 + COLS.indexOf(c);
   const cols = COLS.slice().sort((a, b) => rank(a) - rank(b));
   const lb = (k, t) => `<button type="button" data-lay="${k}" aria-pressed="${lay === k}">${t}</button>`;
-  return `<div class="pftools">Boxes: ${lb("down", "↓ Down")}${lb("across", "→ Across")}${lb("grid", "▦ Grid")}<button type="button" data-lay="reset">Reset boxes</button><span>Drag a box by its title to move it; drag its corner to resize it.</span></div><dl class="pfields lay-${lay}">${cols.map(c => { const z = size[c.id]; return `<div class="pf ${c.cls}" data-pf="${c.id}"${z ? ` style="width:${z[0]}px;height:${z[1]}px"` : ""}><dt draggable="true"><span class="ltr">${LETTER(COLS.indexOf(c))}</span>${esc(c.label)}</dt><dd>${pval(r, c)}</dd></div>`; }).join("")}</dl><p class="pnote">Edit in the table; this panel follows your changes.</p>`;
+  const sz = pfLay.sz || [], st = [sz[0] ? `--pfw:${sz[0]}px` : "", sz[1] ? `--pfh:${sz[1]}px` : ""].filter(Boolean).join(";");
+  return `<div class="pftools">Boxes: ${lb("down", "↓ Down")}${lb("across", "→ Across")}${lb("grid", "▦ Grid")}<button type="button" data-lay="reset">Reset boxes</button><span>Drag a box by its title to move it. Drag any side or corner to resize: every box takes the same size. Double-click a box to edit it.</span></div><dl class="pfields lay-${lay}${sz[0] ? " pfw" : ""}" data-rid="${esc(r.id)}"${st ? ` style="${st}"` : ""}>${cols.map(c => `<div class="pf ${c.cls}" data-pf="${c.id}"><dt draggable="true"><span class="ltr">${LETTER(COLS.indexOf(c))}</span>${esc(c.label)}</dt><dd>${pval(r, c)}</dd>${HANDLES}</div>`).join("")}</dl><p class="pnote">Double-click a box to edit it: Enter saves, Shift+Enter starts a new line, Esc cancels. The table follows your changes.</p>`;
 }
 function panelTitle(p) { if (p.kind === "a") return "About Approaches"; if (p.kind === "f") { const [ci, si] = String(p.key).split("|"), cat = fcats().find(c => c.id === ci), sub = cat && cat.subs.find(s => s.id === si); return sub ? `${cat.label} › ${sub.label}` : "Filter"; }
   return p.kind === "e" ? "Formative eras: the proposed groups" : p.kind === "g" ? "How the Generation column counts" : p.kind === "c" ? `${ord(p.key)} century AH` : (rowOf(p.key)?.en || "Scholar"); }
@@ -1036,9 +1107,10 @@ function wirePanel(p) {
     let i = ids.indexOf(pf.dataset.pf); if (i < 0) i = ids.length; ids.splice(i + (after ? 1 : 0), 0, dragPf);
     dragPf = null; pfLay.order = ids; store("sdb-pf", pfLay); refreshPanels();
   });
-  pb.addEventListener("pointerup", () => { let ch = false; pfLay.size = pfLay.size || {};
-    for (const pf of pb.querySelectorAll(".pf")) if (pf.style.width || pf.style.height) { const z = [pf.offsetWidth, pf.offsetHeight], o = pfLay.size[pf.dataset.pf]; if (!o || o[0] !== z[0] || o[1] !== z[1]) { pfLay.size[pf.dataset.pf] = z; ch = true; } }
-    if (ch) store("sdb-pf", pfLay); });
+  pb.addEventListener("pointerdown", e => { const hd = e.target.closest(".pf > .bh"); if (!hd) return; const dl = hd.closest(".pfields");
+    boxDrag(e, hd, (w, hh) => { if (w != null) { dl.style.setProperty("--pfw", Math.min(w, dl.clientWidth) + "px"); dl.classList.add("pfw"); } if (hh != null) dl.style.setProperty("--pfh", hh + "px"); },
+      () => { const w = parseInt(dl.style.getPropertyValue("--pfw")) || 0, hh = parseInt(dl.style.getPropertyValue("--pfh")) || 0; pfLay.sz = [w, hh]; delete pfLay.size; store("sdb-pf", pfLay); refreshPanels(); }); });
+  pb.addEventListener("dblclick", e => { if (e.target.closest(".pf > .bh")) { pfLay.sz = []; store("sdb-pf", pfLay); refreshPanels(); return; } pEditAt(e.target); });
   const drag = (handle, fn) => handle.addEventListener("pointerdown", e => {
     if (e.button !== 0 || e.target.closest("button")) return; e.preventDefault();
     const r0 = { x: e.clientX, y: e.clientY, l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight };
@@ -1057,12 +1129,64 @@ function wirePanel(p) {
     if (d.includes("n")) { const hh = Math.max(MINH, r.h - dy); el.style.height = hh + "px"; el.style.top = Math.max(0, r.t + r.h - hh) + "px"; }
   });
 }
+
+// ---- v1.18: resize a box from any side or corner (every box in its group takes the same size), and edit boxes in the pop-ups ----
+function boxDrag(e, h, onSize, onDone) {
+  if (e.button !== 0) return; e.preventDefault(); e.stopPropagation();
+  const box = h.parentElement, r0 = box.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, d = h.dataset.bd;
+  try { h.setPointerCapture(e.pointerId); } catch (x) {}
+  const mv = ev => { const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    const w = d.includes("e") ? r0.width + dx : d.includes("w") ? r0.width - dx : null;
+    const hh = d.includes("s") ? r0.height + dy : d.includes("n") ? r0.height - dy : null;
+    onSize(w == null ? null : Math.max(150, Math.round(w)), hh == null ? null : Math.max(60, Math.round(hh))); };
+  const up = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up); document.body.classList.remove("panelmove"); onDone(); };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+  document.body.classList.add("panelmove");
+}
+let chipSz = store("sdb-chipsz") || {};
+function applyChipSize() { const de = document.documentElement;
+  de.classList.toggle("chipw", !!chipSz.w); de.classList.toggle("chiph", !!chipSz.h);
+  if (chipSz.w) de.style.setProperty("--chipw", chipSz.w + "px"); else de.style.removeProperty("--chipw");
+  if (chipSz.h) de.style.setProperty("--chiph", chipSz.h + "px"); else de.style.removeProperty("--chiph"); }
+applyChipSize();
+$("tb").addEventListener("pointerdown", e => { const hd = e.target.closest(".chip > .bh"); if (!hd) return;
+  boxDrag(e, hd, (w, hh) => { if (w != null) chipSz.w = w; if (hh != null) chipSz.h = hh; applyChipSize(); },
+    () => { store("sdb-chipsz", chipSz); stickCenturies(); status("Every century's boxes now share this size. Double-click a box's side to go back to the usual size."); }); }, true);
+$("tb").addEventListener("dblclick", e => { if (!e.target.closest(".chip > .bh")) return; e.stopPropagation(); chipSz = {}; store("sdb-chipsz", chipSz); applyChipSize(); stickCenturies(); status("The century boxes are back to the usual size."); }, true);
+let pedit = null;
+function pEditAt(t) {
+  if (pedit && pedit.box.contains(t)) return;
+  const pf = t.closest(".pf"), chip = t.closest(".pchips .chip[data-pchip]");
+  if (pf && t.closest("dd")) {
+    const r = rowOf(pf.closest("[data-rid]")?.dataset.rid), c = COLS.find(x => x.id === pf.dataset.pf); if (!r || !c) return;
+    const fields = [...pf.querySelectorAll("dd [data-k]")]; if (!fields.length) return;
+    const before = Object.fromEntries(c.keys.map(k => [k, r[k] ?? ""]));
+    pOpen(pf, fields, f => before[f.dataset.k] ?? "", fs => { const after = {}; for (const f of fs) after[f.dataset.k] = clean(f);
+      if (Object.keys(after).some(k => (before[k] ?? "") !== after[k])) { Object.assign(r, after); undo.push({ s: { id: r.id, col: c.id }, before, after }); redo.length = 0; markDirty(); } });
+  } else if (chip) {
+    const c = +chip.dataset.pc, key = chip.dataset.pchip, f = chip.querySelector("[data-ck]"), before = chipText(c, key);
+    pOpen(chip, [f], () => before, fs => { const text = clean(fs[0]); if (text !== before) { setChip(c, key, text); undo.push({ s: { c, chip: key }, before: { text: before }, after: { text } }); redo.length = 0; markDirty(); } });
+  }
+}
+function pOpen(box, fields, raw, save) {
+  commit(); pClose(); box.classList.add("pediting");
+  for (const f of fields) { f.textContent = raw(f); f.contentEditable = "true"; }
+  pedit = { box, fields, save }; const f = fields[0]; f.focus();
+  const range = document.createRange(); range.selectNodeContents(f); range.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(range);
+}
+function pClose(cancel) { if (!pedit) return; const p = pedit; pedit = null; if (!cancel) p.save(p.fields); render(); }
+document.addEventListener("keydown", e => { if (!pedit) return;
+  if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); pClose(true); }
+  else if (e.key === "Enter" && !e.shiftKey && !e.altKey) { e.preventDefault(); e.stopImmediatePropagation(); pClose(); }
+  else if (e.key === "Tab") { const i = pedit.fields.indexOf(document.activeElement); if (i >= 0 && i + (e.shiftKey ? -1 : 1) >= 0 && i + (e.shiftKey ? -1 : 1) < pedit.fields.length) { e.preventDefault(); e.stopImmediatePropagation(); pedit.fields[i + (e.shiftKey ? -1 : 1)].focus(); } else { e.preventDefault(); e.stopImmediatePropagation(); pClose(); } }
+  else e.stopImmediatePropagation(); }, true);
+document.addEventListener("pointerdown", e => { if (pedit && !pedit.box.contains(e.target)) pClose(); }, true);
 $("addBtn").addEventListener("click", () => { commit(); addRow(newRow("15th Century AH")); });
 
 function buildDoc() {
   const data = JSON.stringify(DATA).replace(/</g, "\\u003c");
   const head = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
-  return head + '<title>Scholars Database</title><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar\'s generation from the Ṣaḥābah onward. Each century bar shows its Hijrī and Christian-era years, with five boxes under it: the Islamic authority, the Khalīfahs and rulers, other world powers, major events, and the major scholars with or against the authority. A menu bar holds file, edit, view, colour key and help. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export; columns can be dragged, and any century or scholar opens as a movable, resizable panel.">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">\n<style id="st">'
+  return head + '<title>Scholars Database</title><meta name="claude:search" content="A spreadsheet-style grid of Islamic scholars, hadith compilers and Qurʾān commentators, grouped by century of death, with each scholar\'s generation from the Ṣaḥābah onward. Each century bar shows its Hijrī and Christian-era years, with five boxes under it: the Islamic authority, the Khalīfahs and rulers, other world powers, major events, and the major scholars with or against the authority. A menu bar holds file, edit, view, colour key and help. Each scholar also has his key fatwā issue (his view, its basis and sources) and a fact check with sources; every piece of information sits on its own line after an arrow. Cells edit in place with keyboard moves, sorting, filters, undo and CSV export; columns can be dragged, and any century or scholar opens as a movable, resizable panel.">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap">\n<style id="st">'
     + document.getElementById("st").textContent + '</style>\n<div id="app"></div>\n<script type="application/json" id="data">' + data
     + '</scr' + 'ipt>\n<script id="appjs">' + document.getElementById("appjs").textContent + '</scr' + 'ipt>\n</body></html>';
 }
