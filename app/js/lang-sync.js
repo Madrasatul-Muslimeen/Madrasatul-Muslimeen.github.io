@@ -74,8 +74,16 @@ import { adoptAppLang, mountAppLangControl, reloadOnAppLangChange } from "./pref
 // as a permission error -- the "blocked" banner that reader saw.
 let userIndexExists = null;
 
+// v16.75 (ABR's review): a choice the account refused to save is marked on
+// this device, so the next start does not put the account's older language
+// back over it. The mark goes once a save of that choice succeeds.
+const UNSAVED_KEY = "mm_app_lang_unsaved";
+function unsavedLang() { try { return localStorage.getItem(UNSAVED_KEY); } catch { return null; } }
+function setUnsavedLang(lang) { try { if (lang) localStorage.setItem(UNSAVED_KEY, lang); else localStorage.removeItem(UNSAVED_KEY); } catch { /* storage off: nothing to keep */ } }
+
 export function adoptAppLangFromUserIndex(userIndexSnap) {
   if (userIndexSnap && typeof userIndexSnap.exists === "function") userIndexExists = userIndexSnap.exists();
+  if (unsavedLang()) return false; // this device holds a newer choice the account has not taken yet
   const stored = userIndexSnap?.exists?.() ? userIndexSnap.data()?.appLang : null;
   if (!stored || !adoptAppLang(stored)) return false;
   location.reload();
@@ -144,6 +152,8 @@ export function mountSyncedAppLangControl(container, { db, uid, onChange = reloa
     // What failed is only the part that would have carried the choice to
     // another device. A reloading page waits a few seconds first, so the
     // reason safeWrite() put on screen can still be read.
+    if (outcome.ok && !outcome.pending && !outcome.skipped) setUnsavedLang(null);
+    else if (!outcome.ok) setUnsavedLang(lang);
     if (outcome.ok) onChange(lang);
     else setTimeout(() => onChange(lang), onChange === reloadOnAppLangChange ? 3000 : 0);
   });

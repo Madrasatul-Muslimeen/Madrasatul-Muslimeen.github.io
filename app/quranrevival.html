@@ -29401,29 +29401,42 @@
       fitWord();
       if (!(rows() < withRows || (withSplit && !split()))) { home.classList.remove("fit-off"); fitWord(); }
     }
-    /* v16.75: the pair is judged after ☰'s own 🏠 has settled (a duplicate 🏠 never shows). */
-    { const bar = document.getElementById("readBar"); // the view's own 🏠, Read on's 🏠 and a docked way-back chip come and go after the bar is fitted
-      if (bar) {
-        new MutationObserver(() => requestAnimationFrame(syncReadNavPair)).observe(bar, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
-        if (typeof ResizeObserver === "function") new ResizeObserver(() => syncReadNavPair()).observe(bar);
-      } }
+    /* v16.75 (ABR's review): the bar is first fitted exactly as before, with both buttons of the 🏠 ← pair off the bar, so ☰'s word
+       and the view's own 🏠 settle the same way every time. Only then is each pair button tried, 🏠 before ←, and kept only where it
+       costs no row and does not push ■ off ☰'s line. A pair button is never shown except by this fit. */
+    let readNavBarObserver = null, readNavFitQueued = false, readNavBarWidth = -1;
+    function queueFitReadListWord() {
+      if (readNavFitQueued) return;
+      readNavFitQueued = true;
+      requestAnimationFrame(() => { readNavFitQueued = false; fitReadListWord(); });
+    }
     function fitReadListWord() {
       const navHome = document.getElementById("readNavHomeBtn"), navBack = document.getElementById("readNavBackBtn");
-      navHome?.classList.add("dup-off");
-      navHome?.classList.remove("fit-off"); navBack?.classList.remove("fit-off");
+      navHome?.classList.add("fit-off"); navBack?.classList.add("fit-off");
       fitReadListWordOnly();
       syncReadNavPair();
-      // Like the ONE Ayah 🏠 (the Owner, 11 Dec 2026), the pair never costs the bar a row: where both do not fit, ← steps
-      // aside first, then 🏠 (☰'s word has already given way above).
-      const bar = document.getElementById("readBar");
-      if (!bar?.offsetParent || !navHome || !navBack) return;
-      const rows = () => new Set([...bar.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => Math.round(c.getBoundingClientRect().top))).size;
-      navHome.classList.add("fit-off"); navBack.classList.add("fit-off");
-      const base = rows();
-      for (const b of [navHome, navBack]) { b.classList.remove("fit-off"); if (rows() > base) b.classList.add("fit-off"); }
+      const bar = document.getElementById("readBar"), list = document.getElementById("readListBtn");
+      if (bar?.offsetParent && navHome && navBack) {
+        const rows = () => new Set([...bar.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => Math.round(c.getBoundingClientRect().top))).size;
+        const stop = document.getElementById("readStopBtn");
+        const split = () => { const r = stop?.getBoundingClientRect(), l = list?.getBoundingClientRect(); return !!r && !!l && r.width > 0 && l.width > 0 && Math.abs(r.top - l.top) > 4; };
+        const baseRows = rows(), baseSplit = split();
+        for (const b of [navHome, navBack]) {
+          if (b.classList.contains("dup-off")) continue;
+          b.classList.remove("fit-off");
+          if (rows() > baseRows || (!baseSplit && split())) b.classList.add("fit-off");
+        }
+      }
+      readNavBarObserver?.takeRecords(); // this fit's own class changes are not news
     }
-    window.addEventListener("resize", () => requestAnimationFrame(fitReadListWord));
-    new MutationObserver(() => requestAnimationFrame(fitReadListWord)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    { const bar = document.getElementById("readBar"); // the view's own 🏠, Read on's 🏠 and a docked way-back chip come and go after the bar is fitted
+      if (bar) {
+        readNavBarObserver = new MutationObserver(queueFitReadListWord);
+        readNavBarObserver.observe(bar, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+        if (typeof ResizeObserver === "function") new ResizeObserver(() => { const w = Math.round(bar.getBoundingClientRect().width); if (w !== readNavBarWidth) { readNavBarWidth = w; queueFitReadListWord(); } }).observe(bar);
+      } }
+    window.addEventListener("resize", queueFitReadListWord);
+    new MutationObserver(queueFitReadListWord).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     /** The ⋮ Word by Word tile must show the state that really draws the screen: in Read on it is the flow's own layer
         (readMeaningLayers.wbw), which the tile's press also flips; elsewhere it is the Study-options tick. The Owner,

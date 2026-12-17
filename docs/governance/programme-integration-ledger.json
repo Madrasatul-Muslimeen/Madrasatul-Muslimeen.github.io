@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.74",
+    "version": "16.75",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8897,7 +8897,7 @@
     {
       "version": "16.74",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Learn next: the four WbW switches in one row; Word groups scroll hardening (the Owner's 17 Dec phone screenshots)",
       "integration": {
         "authorizedOn": "2026-12-17",
@@ -8905,10 +8905,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "16.75",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Five fixes for a Bangla reader: wheel drag, The Map tab, language switch, Word card and Vocabulary with no student, Home and Back on the Read bar",
+      "integration": {
+        "authorizedOn": "2026-12-18",
+        "integratedOn": "2026-12-18",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "16.75",
+  "nextUnallocated": "16.76",
   "nextUnallocatedNote": [
+    "v16.75 was allocated to five fixes for a Bangla reader, 2026-12-18.",
     "v16.74 was allocated to Learn next switches in one row, 2026-12-17.",
     "v16.73 was allocated to Ibn al-Sunni bab names, 2026-12-17.",
     "v16.72 was allocated to Nasa'i Sughra bab names, 2026-12-17.",
