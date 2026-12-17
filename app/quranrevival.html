@@ -4612,17 +4612,23 @@
   .ln-back { min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 0.5rem; border: 1px solid #a98bdc; background: #f1e9fb; color: #4b2a85; font: inherit; font-weight: 700; cursor: pointer; }
   .ln-title { margin: 0; font-size: 1.15rem; }
   .ln-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin-inline-start: auto; border: 1px solid #a98bdc; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
-  .ln-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 0.6rem 0.75rem 1.5rem; }
+  .ln-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; padding: 0.6rem 0.75rem 1.5rem; }
   /* QR B2: the WbW tab's three blocks -- one title face, a 44px row with a small on/off switch on the right, in Learn next's purple. */
   .ln-blk { border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; margin: 0 0 0.6rem; overflow: hidden; }
-  .ln-blk-head { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0; padding: 0.2rem 0.3rem 0.2rem 0.75rem; border: 0; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.95rem; font-weight: 700; text-align: start; cursor: pointer; }
+  .ln-blk[hidden] { display: none !important; }
+  /* The row is its own size container, so the titles size to the row (a phone, the PC window, a pop-up) and every word
+     stays whole at 320px. All four switches are the same height and each switch sits at the bottom, so a title that
+     takes two lines ("Word groups") does not push its switch below the others. */
+  .ln-blk-row { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 0.25rem; margin: 0 0 0.6rem; }
+  .ln-blk-head { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.1rem; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 0.3rem 0.1rem 0.15rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.76rem; font-size: clamp(0.66rem, 3.5cqi, 0.86rem); font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
   .ln-blk-head:focus-visible { outline: 2px solid #4b2a85; outline-offset: -3px; }
-  .ln-blk-title { flex: 1 1 auto; min-width: 0; }
-  .ln-blk-switch { flex: 0 0 auto; position: relative; width: 44px; height: 40px; }
+  .ln-blk-title { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
+  .ln-blk-switch { flex: 0 0 auto; position: relative; width: 44px; height: 24px; }
   .ln-blk-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #8a7fa3; transition: background 0.15s; }
   .ln-blk-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
-  .ln-blk.is-open .ln-blk-switch > span { background: #5b34a0; }
-  .ln-blk.is-open .ln-blk-switch > span::after { left: 18px; }
+  .ln-blk-head[aria-expanded="true"] { background: #e3d4f8; border-color: #5b34a0; }
+  .ln-blk-head[aria-expanded="true"] .ln-blk-switch > span { background: #5b34a0; }
+  .ln-blk-head[aria-expanded="true"] .ln-blk-switch > span::after { left: 18px; }
   .ln-blk-body { padding: 0.5rem 0.55rem 0.1rem; }
   /* Word groups in Learn next (14 Dec 2026): prepositions with three study paths. */
   .wg-lists, .wg-paths { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.2rem 0 0.4rem; }
@@ -22359,7 +22365,8 @@
             const id = blk.dataset.lnBlkToggle, open = !learnNextBlocks[id];
             learnNextBlocks[id] = open;
             blk.setAttribute("aria-expanded", String(open));
-            blk.closest("[data-ln-blk]")?.classList.toggle("is-open", open);
+            const sec = el.querySelector(`[data-ln-blk="${id}"]`);
+            if (sec) { sec.classList.toggle("is-open", open); sec.hidden = !open; }
             const body = el.querySelector(`[data-ln-blk-body="${id}"]`); if (body) body.hidden = !open;
             if (id === "groups" && open) ensureWordGroup();
             return;
@@ -22485,10 +22492,11 @@
             // QR B2 (the Owner's 5 Dec screenshots, via the Architect): on the WbW tab three blocks, each with its own on/off
             // switch, in this order -- (1) the intro sentence (open at first), (2) "You know N words …" with its steps (closed),
             // (3) the coverage grid (closed). The other tabs keep their open layout.
-            ? lnBlockHtml("intro", t("About"), `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>`)
-              + lnBlockHtml("badge", t("Vocabulary"), vocabBadgeHtml())
-              + lnBlockHtml("grid", t("Coverage"), `<div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`)
-              + lnBlockHtml("groups", t("Word groups"), wordGroupsBodyHtml())
+            ? lnBlocksHtml([
+                ["intro", t("About"), `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>`],
+                ["badge", t("Vocabulary"), vocabBadgeHtml()],
+                ["grid", t("Coverage"), `<div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`],
+                ["groups", t("Word groups"), wordGroupsBodyHtml()]])
             : `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
           <div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`}
           ${groupsOn ? knownPanelHtml() : showing}
@@ -22502,12 +22510,20 @@
      *  (the intro open, the other two closed); the sheet's own redraws (a step tapped, 100 more) keep what the reader chose. */
     const LN_BLOCKS_START = { intro: true, badge: false, grid: false, groups: false };
     let learnNextBlocks = { ...LN_BLOCKS_START };
-    function lnBlockHtml(id, title, body) {
-      const open = !!learnNextBlocks[id];
-      return `<section class="ln-blk${open ? " is-open" : ""}" data-ln-blk="${id}">
-            <button type="button" class="ln-blk-head" data-ln-blk-toggle="${id}" aria-expanded="${open}" aria-controls="lnBlk-${id}"><span class="ln-blk-title">${escapeHtml(title)}</span><span class="ln-blk-switch" aria-hidden="true"><span></span></span></button>
+    // The Owner (17 Dec 2026, phone screenshot): the four switches side by side in one row, not four stacked bars; each open
+    // block's content shows below the row, in the same order.
+    function lnBlocksHtml(blocks) {
+      const row = blocks.map(([id, title]) => {
+        const open = !!learnNextBlocks[id];
+        return `<button type="button" class="ln-blk-head" data-ln-blk-toggle="${id}" aria-expanded="${open}" aria-controls="lnBlk-${id}"><span class="ln-blk-title">${escapeHtml(title)}</span><span class="ln-blk-switch" aria-hidden="true"><span></span></span></button>`;
+      }).join("");
+      const bodies = blocks.map(([id, , body]) => {
+        const open = !!learnNextBlocks[id];
+        return `<section class="ln-blk${open ? " is-open" : ""}" data-ln-blk="${id}"${open ? "" : " hidden"}>
             <div class="ln-blk-body" id="lnBlk-${id}" data-ln-blk-body="${id}"${open ? "" : " hidden"}>${body}</div>
           </section>`;
+      }).join("");
+      return `<div class="ln-blk-row" role="group" aria-label="${escapeHtml(t("Learn next"))}">${row}</div>${bodies}`;
     }
     // ---- Word groups in Learn next (the Owner, 14 Dec 2026): prepositions, with three study paths ----------------------
     // The group file loads the first time its block is opened (I9). ONE mark: a word's mark is its Word card's own lemma
@@ -22521,8 +22537,9 @@
     function ensureWordGroup() {
       if (wg.data && wg.data.id === wg.list) return;
       wg.err = "";
-      loadWordGroup(wg.list).then((data) => { wg.data = data; paintWordGroups(); })
-        .catch((error) => { wg.err = error?.message || String(error); paintWordGroups(); });
+      const want = wg.list;
+      loadWordGroup(want).then((data) => { if (wg.list !== want) return; wg.data = data; paintWordGroups(); })
+        .catch((error) => { if (wg.list !== want) return; wg.err = error?.message || String(error); paintWordGroups(); });
     }
     function paintWordGroups() {
       const body = document.querySelector('#learnNextSheet [data-ln-blk-body="groups"]');
@@ -22604,8 +22621,13 @@
     }
     async function wordGroupClick(e) {
       const b = e.target.closest("[data-wg]");
+      if (!b || b.disabled) return;
       const what = b.dataset.wg, id = b.dataset.wgId;
-      const scrollTop = () => document.querySelector('#learnNextSheet [data-ln-blk="groups"]')?.scrollIntoView({ block: "start" });
+      // Scroll only the sheet's own list (scrollIntoView could also move the page behind the sheet on a phone).
+      const scrollTop = () => {
+        const sc = document.querySelector("#learnNextSheet [data-ln-scroll]"), blk = document.querySelector('#learnNextSheet [data-ln-blk="groups"]');
+        if (sc && blk) sc.scrollTop += blk.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+      };
       if (what === "retry") { ensureWordGroup(); paintWordGroups(); return; }
       if (what === "list") { wg.list = id; wg.item = null; ensureWordGroup(); paintWordGroups(); return; }
       if (what === "path") { wg.path = id; try { localStorage.setItem("wgPath", id); } catch { /* not kept */ } paintWordGroups(); return; }
