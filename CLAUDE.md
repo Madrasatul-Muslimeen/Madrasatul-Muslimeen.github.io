@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.72 on `main`** (17 Dec 2026 Sydney, shown as "v16.72 - 17.Dec.2026"). J106 n106m stage 6 (the Owner: "A, Draft them in stages", 13 Dec 2026; resumed on the Owner's "Restart Hadith", 17 Dec 2026): the smaller bab names inside the chapter files of Nasa'i's Sunan al-Sughra get draft English names, marked "draft, to be checked" (2529 bab rows), in `tools/hadith-data-pull/output/chapter-en-draft/0303Nasai.SunanSughra.JK000130-ara1.json` (`babs`). From this stage the names follow the Owner's wording rule: "Rasulullah Sallallahu A'laihi Wa Sallam" for every Messenger/Apostle form, Rabb for Lord only where it means Allah, Allah never God.
+**Current milestone: v16.73 on `main`** (17 Dec 2026 Sydney, shown as "v16.73 - 17.Dec.2026"). J106 n106m stage 7, the last (the Owner: "A, Draft them in stages", 13 Dec 2026; resumed on "Restart Hadith", 17 Dec 2026): the 81 smaller "another form" babs inside Ibn al-Sunni's 'Amal al-Yawm wa'l-Layla get draft English names, each named after its chapter ("<chapter>: another form (2)"), in `tools/hadith-data-pull/output/chapter-en-draft/0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1.json` (`babs`). With it every Hadith book except Sahih al-Bukhari (which keeps the Owner's MyIndex English) has a draft English name for every titled chapter and bab. v16.72 (Nasa'i's Sunan al-Sughra) is in brief-history.md.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
