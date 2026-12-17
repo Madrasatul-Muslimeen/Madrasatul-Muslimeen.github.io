@@ -8862,7 +8862,7 @@
       "version": "16.71",
       "owner": "quran",
       "status": "LIVE",
-      "note": "Scholars Database v1.16 adds the 37 Ibn Bāz circle and 38 Opposing views Approach groups with 16 draft scholars.",
+      "note": "Scholars Database v1.16 adds the 37 Ibn Bāz circle and 38 Opposing views Approach groups with 16 draft scholars; v1.17 the Owner's fix list and the Understanding of the ʿUlamāʾ column.",
       "integration": {
         "authorizedOn": "2026-12-15",
         "integratedOn": "2026-12-15",
