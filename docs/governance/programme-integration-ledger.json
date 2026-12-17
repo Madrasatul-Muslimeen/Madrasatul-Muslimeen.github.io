@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.73",
+    "version": "16.74",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8885,8 +8885,20 @@
     {
       "version": "16.73",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J106 n106m stage 7: draft English bab names inside Ibn al-Sunni's 'Amal al-Yawm wa'l-Layla (81 rows); n106m complete",
+      "integration": {
+        "authorizedOn": "2026-12-17",
+        "integratedOn": "2026-12-17",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.74",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Learn next: the four WbW switches in one row; Word groups scroll hardening (the Owner's 17 Dec phone screenshots)",
       "integration": {
         "authorizedOn": "2026-12-17",
         "integratedOn": "2026-12-17",
@@ -8895,8 +8907,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.74",
+  "nextUnallocated": "16.75",
   "nextUnallocatedNote": [
+    "v16.74 was allocated to Learn next switches in one row, 2026-12-17.",
     "v16.73 was allocated to Ibn al-Sunni bab names, 2026-12-17.",
     "v16.72 was allocated to Nasa'i Sughra bab names, 2026-12-17.",
     "v16.71 was allocated to Scholars Database v1.16: contemporary groups, 2026-12-15.",
