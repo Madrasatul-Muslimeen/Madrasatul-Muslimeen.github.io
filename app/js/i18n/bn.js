@@ -737,6 +737,9 @@ export const BN = {
   // "WbW" this is a real word, not an abbreviation-as-icon, so it gets a
   // real Bangla word rather than being mapped to itself.
   "Mapping My Journey": "আমার যাত্রার মানচিত্র", // ? -- placeholder feature name, not yet designed
+  "The Map": "মানচিত্র",
+  "Vocabulary needs a student's study record in this madrasah. Ask your admin to link your account.": "শব্দভান্ডারের জন্য এই মাদ্রাসায় একজন ছাত্রের পড়াশোনার রেকর্ড লাগে। আপনার অ্যাকাউন্ট যুক্ত করতে অ্যাডমিনকে বলুন।",
+  "Vocabulary could not open just now. Please try again.": "শব্দভান্ডার এখন খোলা গেল না। আবার চেষ্টা করুন।",
   "Previous āyah": "পূর্ববর্তী আয়াত",
   "Next āyah": "পরবর্তী আয়াত",
   "Bookmark this āyah": "এই আয়াতটি বুকমার্ক করুন",

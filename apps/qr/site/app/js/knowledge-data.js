@@ -73,7 +73,7 @@ export const HOWTO = [
         "Choose what to study (surah or unit) and how the reading shows.",
       ] },
       { id: "journey", title: "Mapping My Journey", steps: [
-        "Tap Mapping My Journey in the bottom bar.",
+        "Tap The Map in the bottom bar.",
         "Your notes, kept in folders. You need to be signed in.",
       ] },
     ],
@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.75", date: "18 Dec 2026", lines: ["The wheel grows when you drag its corner, the bottom tab is now called The Map, the language changes straight away, the Word card shows your progress, Vocabulary opens, and the reading bar has Home and Back buttons."] },
   { v: "16.74", date: "17 Dec 2026", lines: ["In Learn next, the four switches (About, Vocabulary, Coverage, Word groups) now sit side by side in one row, and the page scrolls more reliably on phones when Word groups is open."] },
   { v: "16.71", date: "17 Dec 2026", lines: ["The Scholars Database is v1.16: two new Approach groups for today's scholars. \"37 Salafi senior scholars (Ibn Bāz circle)\" holds Ibn Bāz, Ibn ʿUthaymīn, al-Albānī, Ṣāliḥ al-Fawzān, Ṣāliḥ al-Luḥaydān and others; \"38 Opposing views\" holds the Ṣaḥwah and the Ashʿarī and Sufi scholars who disagree with them. All 16 new scholars are drafts to check.", "Then v1.17: the century bar has its own colour with the Hijrī and CE years as chips, and five boxes under it, including the Khalīfahs of the century and the major scholars with or against the authority. A Filter menu picks a group in three steps (Hadith scholars, Madhab scholars, Mufassirūn, any Approach). Columns can be folded, scholars pop out, and a new column, Understanding of the ʿUlamāʾ, places scholars on today's issues; Help › About Approaches explains it. All of these placements are drafts to check."] },
   { v: "16.70", date: "15 Dec 2026", lines: ["The Scholars Database is v1.15: the top rows and the first columns stay in view as you scroll, the Century list can also sort every row, each bar can be shown or hidden, and the header bar is deep green. Six more scholars and thirteen more books come from the older scholars table, with the years their books were printed."] },

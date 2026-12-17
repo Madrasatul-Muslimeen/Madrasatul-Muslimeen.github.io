@@ -1287,3 +1287,4 @@ total). Allocated by the MMSA Architect.
 16.72: Nasa'i Sughra bab names. Allocated by the MMSA Architect.
 16.73: Ibn al-Sunni bab names. Allocated by the MMSA Architect.
 16.74: Learn next switches in one row. Allocated by the MMSA Architect.
+16.75: Five fixes for a Bangla reader. Allocated by the MMSA Architect.

@@ -317,6 +317,8 @@
   /* The Read tab is a view switch, not a drawer -- no caret to point at a
      panel that never slides up, and its "on" state is aria-pressed. */
   .qr-tab-view::after { content: none; }
+  /* v16.75: "The Map" keeps to one line and gets a little more of the row. */
+  #tabJourneyBtn { flex-grow: 1.25; white-space: nowrap; }
   .qr-tab[aria-pressed="true"] { background: #1F3A6E; color: white; border-color: #1F3A6E; }
 
   /* Enhancement round -- five tabs measured down to 320px (the floor shell
@@ -2808,6 +2810,14 @@
     #readBar:has(#readBackSlot .ayah-card-back-pill) #readBarHomeBtn:not([hidden]) { display: none; }
   }
   .read-home-btn { display: none; min-width: 40px; height: 40px; box-sizing: border-box; padding: 0; }
+  /* v16.75: the 🏠 ← pair beside ☰ (see #readNavPair). */
+  #readBar #readNavPair { display: inline-flex; align-items: center; gap: 4px; order: -1; margin-right: auto; }
+  #readBar #readNavPair:not(:has(.read-nav-btn:not(.dup-off):not(.fit-off))) { display: none; }
+  /* ☰ (and the view's own 🏠) sit packed with the pair at the left; the pair, not they, pushes the rest right. In the Mushaf 📍 keeps that place. */
+  #readBar:has(> #readNavPair .read-nav-btn:not(.dup-off):not(.fit-off)) > :is(#readListBtn, #readHomeBtn) { margin-right: 0; }
+  #readBar:has(#mushafPageRef:not([hidden])) > #readNavPair { margin-right: 0; }
+  #readBar .read-nav-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; width: 36px; height: 40px; box-sizing: border-box; padding: 0; }
+  #readBar .read-nav-btn:is(.dup-off, .fit-off) { display: none; }
   /* The Owner, 11 Dec 2026 (a phone screenshot, the empty gap after "☰ Surah" circled): 🏠 Home in the ONE Ayah view too, right after ☰ (phones,
      360-599px). The Read on flow keeps its own 🏠 (#readBarHomeBtn) and the Mushaf this same one, so no view shows two. Every tile stays 40x40 (audit
      J29 fix 3); a 4px gap and a slimmer ☰ make the room, and where the line is still short ☰ gives up its word (fitReadListWord()). Under 360px
@@ -3093,7 +3103,7 @@
      top-bar reference is to still say which Surah/āyāt this is in the BARE
      full-screen state, where the strip is otherwise empty apart from the
      full-screen icon. */
-  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar > *:not(#readBarEnd):not(#mushafPageRef):not(#readQuickRow):not(#readListBtn):not(#readHomeBtn):not(#readLocWrap):not(#readMeaningLayersSlot):not(#readOnSwitch):not(#mushafPagePrevBtn):not(#mushafPageNextBtn) { display: none; }
+  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar > *:not(#readBarEnd):not(#mushafPageRef):not(#readQuickRow):not(#readListBtn):not(#readHomeBtn):not(#readNavPair):not(#readLocWrap):not(#readMeaningLayersSlot):not(#readOnSwitch):not(#mushafPagePrevBtn):not(#mushafPageNextBtn) { display: none; }
   /* MSA · QR J132: the bare state keeps the bar's ⋮ too: Study (Take an Approach, Record, Status, the unit and sūrah pickers), Notes and the rest are in its sheet now that the bottom row is gone. */
   body.immersive-read.fs-hide-readbar.fs-hide-transport #readBarEnd > *:not(#hideChromeBtn):not(#readMeaningBtn):not(#readMushafBtn):not(#readBarBookmarkBtn):not(#readSearchBtn):not(#readQuickMenuSlot):not(#readOnSwitch):not(#readInfoBtn) { display: none; } /* #readOnSwitch joined the group on 15 Nov 2026 and stays on the bare bar, as it was */
   /* 10 Oct 2026: 📖 Meaning stays in the bare full-screen state too (the Owner: "visible even in full screen Mushaf
@@ -7376,6 +7386,10 @@
           <button type="button" id="readListBtn" class="read-list-btn" aria-label="Surah list"><span aria-hidden="true">☰</span><span class="read-list-word">Surah list</span></button>
           <!-- The Owner, 15 Nov 2026: 🏠 Home in the Mushaf view (to the landing page), beside the Surah list ☰. On a phone it and 📍 take the place of the surah name. -->
           <button type="button" id="readHomeBtn" class="secondary qr-ico read-home-btn" aria-label="Home" title="Home" hidden>🏠</button>
+          <!-- v16.75 (the Owner, for a Bangla reader: "Enable a home button n back arrow button in this view"): 🏠 and ← beside ☰ in
+               every Read view, the bare full-screen bar too. 🏠 steps aside where the view already shows its own; ← where a way-back
+               chip is already docked on the bar (syncReadNavPair()). -->
+          <span id="readNavPair" class="read-nav-pair"><button type="button" id="readNavHomeBtn" class="secondary qr-ico read-nav-btn" aria-label="Home" title="Home">🏠</button><button type="button" id="readNavBackBtn" class="secondary qr-ico read-nav-btn" aria-label="Go back" title="Go back"><span aria-hidden="true">←</span></button></span>
           <button type="button" id="mushafPageRef" class="mushaf-page-ref" hidden></button>
           <!-- Issue #370 (Global Approach Card, Owner-approved 29 Sep 2026) --
                the "Choose an Approach" capsule. It takes the space
@@ -8398,7 +8412,8 @@
              Explore this is a LINK to a different page, not an in-page
              view switch -- no aria-pressed, and nothing here loads until
              pressed, so nothing joins the Quran Study startup path (I9). -->
-        <button type="button" class="qr-tab qr-tab-view" id="tabJourneyBtn">Mapping My Journey</button>
+        <!-- v16.75 (the Owner, for a Bangla reader): the tab reads "The Map" ("মানচিত্র"); its title keeps the page's full name. -->
+        <button type="button" class="qr-tab qr-tab-view" id="tabJourneyBtn" title="Mapping My Journey">The Map</button>
       </div>
       <div id="unitLabel"></div>
     </div><!-- /#dock -->
@@ -9691,6 +9706,9 @@
       // .wheel-resized rule), or the cap could never shrink it.
       const capEls = [wheel, document.getElementById("wheelResizeWrap")].filter(Boolean);
       capEls.forEach((el) => el.style.removeProperty("--landing-wheel-max"));
+      // v16.75 (a Bangla reader's report: "The wheel doesn't increase more"): once the reader drags the wheel in this
+      // visit, their size wins and the page scrolls to the row below it. A saved size still gets the J24 cap at the next start.
+      const readerSized = document.getElementById("wheelResizeWrap")?.dataset.readerSized === "1";
       const panels = document.getElementById("wheelDrawerPanels");
       // v15.00: the wheel bar's open panel sits ABOVE the wheel; it is judged like the old drawers (the reader asked for it), so
       // opening one never shrinks the wheel (measured before this: a Unit panel took a 377px wheel to 0px at 390 x 844).
@@ -9699,7 +9717,7 @@
       const panelsH = (panels && panels.getBoundingClientRect().height > 0 ? panels.getBoundingClientRect().height + parseFloat(getComputedStyle(col).rowGap || "0") : 0) + barPanelsH;
       // Measured again after each step: the wheel's height does not shrink
       // exactly one-for-one with its width, so up to three passes settle it.
-      for (let pass = 0; pass < 3; pass++) {
+      for (let pass = 0; pass < 3 && !readerSized; pass++) {
         const over = row.getBoundingClientRect().bottom + scrollY - panelsH + 6 - fold;
         if (over <= 1) break;
         // Audit part 131: with large text the header and the docked tabs leave almost no room, and an unbounded cap shrank the
@@ -13250,6 +13268,7 @@
     // applies exactly as before.
     // -----------------------------------------------------------------------
     let stageView = "wheel";
+    let readNavPrevStage = "wheel"; // v16.75: where the Read bar's ← goes when no other way back is offered
     // `var`, not `let`: renderStudyScreen() and setStageView() can run before this line during boot.
     var readWindowCtl = null; // the Ayah window (js/read-window.js), set up once the page has booted
     // Issue #348 -- the four boundary tables, cached (see unitCardBoundaryTables()).
@@ -13274,6 +13293,7 @@
         }).catch(() => {});
         return;
       }
+      if (view !== stageView) readNavPrevStage = stageView;
       stageView = view;
       if (view !== "explore") document.getElementById("kysBackRow")?.remove(); // "← Back to Know Your Status" belongs to Explore only
       const reading = view === "read";
@@ -14178,7 +14198,7 @@
     document.getElementById("readWritingBtn").addEventListener("click", openWritingSheetForCurrentUnit);
     document.getElementById("tabWritingBtn").addEventListener("click", () => { openWritingSheetForCurrentUnit(); });
     // J48: the Vocabulary module's home is the Learn next sheet (steps, Learn, Practise, Step test).
-    document.getElementById("tabVocabularyBtn").addEventListener("click", () => { openLearnNextSheet().catch((error) => console.warn("Vocabulary unavailable", error)); });
+    document.getElementById("tabVocabularyBtn").addEventListener("click", () => { openLearnNextSheet().catch((error) => { console.warn("Vocabulary unavailable", error); exploreToast(t("Vocabulary could not open just now. Please try again.")); }); });
 
     /** Issue #421, the Owner's "Both": an optional bar button is shown only
         where it costs its bar no extra line. Measured, not guessed from a
@@ -15626,6 +15646,17 @@
     document.getElementById("readListBtn")?.addEventListener("click", openReadContents);
     document.getElementById("readBarHomeBtn")?.addEventListener("click", () => openApproachWheel()); // the Owner, 2 Dec 2026: Home from the Reading View
     document.getElementById("readHomeBtn")?.addEventListener("click", () => openApproachWheel()); // the Owner, 15 Nov 2026: Home from the Mushaf view
+    // v16.75: the Read bar's 🏠 ← pair. ← takes the way back the page already offers (the Āyah-card chip, the Surah list it was
+    // opened from), else returns to the view the reader came from (decision 86), else Home.
+    document.getElementById("readNavHomeBtn")?.addEventListener("click", () => openApproachWheel());
+    document.getElementById("readNavBackBtn")?.addEventListener("click", () => {
+      const chip = document.querySelector("#ayahCardBackPill:not([hidden]) [data-ayah-card-back]");
+      if (chip) { chip.click(); return; }
+      const list = document.getElementById("readListBtn");
+      if (document.body.classList.contains("read-from-contents") && list && !list.hidden) { list.click(); return; }
+      if (readNavPrevStage === "explore") { document.getElementById("tabExploreBtn")?.click(); return; }
+      openApproachWheel();
+    });
     // MSA · QR J123: the Surah list's "Last read" button lists the last 5 reads to choose from.
     const readContentsRecentEl = document.getElementById("readContentsRecent"), readContentsLastBtn = document.getElementById("readContentsLastBtn");
     function setRecentOpen(open) { readContentsRecentEl.hidden = !open; readContentsLastBtn.setAttribute("aria-expanded", String(open)); }
@@ -17261,7 +17292,11 @@
     }
 
     setUpWheelResize("qcr", { wrapEl: qcrWheelResizeWrapEl, paneEl: qcrWheelPaneEl, handleEls: qcrWheelResizeHandleEls });
-    setUpWheelResize("approach", { wrapEl: wheelResizeWrapEl, paneEl: wheelColEl, handleEls: wheelResizeHandleEls, onApplied: () => layoutWheelHub(), onDrag: () => { approachWheelDragged = true; } });
+    setUpWheelResize("approach", { wrapEl: wheelResizeWrapEl, paneEl: wheelColEl, handleEls: wheelResizeHandleEls, onApplied: () => layoutWheelHub(), onDrag: () => {
+      approachWheelDragged = true;
+      // v16.75: the first move frees the wheel from the phone fit's cap for this visit (fitLandingFirstScreen()).
+      if (wheelResizeWrapEl.dataset.readerSized !== "1") { wheelResizeWrapEl.dataset.readerSized = "1"; fitLandingFirstScreen(); }
+    } });
 
     /** PCF MSA J44 (the Owner, 20 Oct 2026: "I want always the app starts with this page setting (mostly size of the
         pop up and the wheel) in PC even after a new version"). On a PC the Mastery Wheel window opens filling the
@@ -20449,7 +20484,9 @@
     /** Who the progress belongs to, and who is recording it. */
     function wordProgressActor() {
       const { effRoles, myPersonId } = currentPreview();
-      const subjectPersonId = selectedPersonId;
+      // v16.75 (a Bangla reader's report: no progress or marks on the Word card, Vocabulary doing nothing): when no
+      // person is picked -- the roster this account may read came back empty -- the reader studies as themselves.
+      const subjectPersonId = selectedPersonId ?? myPersonId ?? null;
       const actorPersonId = myPersonId ?? subjectPersonId;
       // A supervisor is anyone the existing role model lets act for someone
       // else. Deliberately read off currentPreview().effRoles, so a "View as"
@@ -22139,13 +22176,14 @@
 
     async function ensureLearnNext({ tenantId, personId, confirmationRequired }) {
       const data = await loadLearnNext();
-      await banglaHydrate(); // J143: the selected student's own-language list (does nothing while the Rules are not published)
+      // v16.75: a refused or failed progress read must not stop the list opening (a Bangla reader's "Vocabulary doesn't open").
+      try { await banglaHydrate(); } catch (error) { console.warn("Bangla list unavailable", error); } // J143: the selected student's own-language list (does nothing while the Rules are not published)
       if (!knownGroupsData) { try { knownGroupsData = await loadKnownGroups(); } catch (error) { console.warn("Already-known groups unavailable", error); } }
       // Two lists (WbW, Family) = 4 queries on a first open; 0 once cached for the visit.
-      await primeAllLemmaProgress(db, { tenantId, personId, level: "wbw" });
+      try { await primeAllLemmaProgress(db, { tenantId, personId, level: "wbw" }); } catch (error) { console.warn("word progress unavailable", error); }
       if (meaningGroupsLive()) {
         try { await loadLemmaMeaningGroups(); } catch (error) { console.warn("meaning groups unavailable", error); }
-        await primeAllLemmaProgress(db, { tenantId, personId, level: MEANING_GROUP_LEVEL });
+        try { await primeAllLemmaProgress(db, { tenantId, personId, level: MEANING_GROUP_LEVEL }); } catch (error) { console.warn("group progress unavailable", error); }
       }
       if (!learnNextCtx || learnNextCtx.personId !== personId || learnNextCtx.tenantId !== tenantId) { learnNextShown = LEARN_NEXT_PAGE; }
       learnNextCtx = { tenantId, personId, confirmationRequired, data };
@@ -22656,7 +22694,8 @@
     async function openLearnNextSheet() {
       learnNextBlocks = { ...LN_BLOCKS_START };
       const { tenantId, subjectPersonId } = wordProgressActor();
-      if (!tenantId || !subjectPersonId) return;
+      // v16.75: never a silent tap -- say why the list cannot open.
+      if (!tenantId || !subjectPersonId) { exploreToast(t("Vocabulary needs a student's study record in this madrasah. Ask your admin to link your account.")); return; }
       await ensureLearnNext({ tenantId, personId: subjectPersonId, confirmationRequired: !!wordProgressConfirmRequired });
       learnNextScroll = 0;
       showLearnNextSheet();
@@ -29330,7 +29369,15 @@
     /** The Owner, 11 Nov 2026 ("You can only show the 3 lines (not Surah written) to make space, if not enough without removing anything"): the
         ☰ button's word is dropped ONLY when that saves a row of the Read bar; otherwise it stays. Measured, never a fixed width: the rows are
         counted with the word, then without it, and the word stays off only when it leaves fewer rows. */
-    function fitReadListWord() {
+    /** v16.75: 🏠 of the 🏠 ← pair steps aside where this view shows its own 🏠; ← where a way-back chip sits docked on the bar. */
+    function syncReadNavPair() {
+      const navHome = document.getElementById("readNavHomeBtn"), navBack = document.getElementById("readNavBackBtn");
+      if (!navHome || !navBack) return;
+      const shows = (el) => !!el && el.getBoundingClientRect().width > 0; // by what is drawn: the ONE Ayah 🏠 shows by CSS with [hidden] still on it
+      navHome.classList.toggle("dup-off", shows(document.getElementById("readHomeBtn")) || shows(document.getElementById("readBarHomeBtn")));
+      navBack.classList.toggle("dup-off", [...(document.getElementById("readBackSlot")?.children ?? [])].some(shows));
+    }
+    function fitReadListWordOnly() {
       const bar = document.getElementById("readBar"), list = document.getElementById("readListBtn");
       if (!bar || !list || !bar.offsetParent || list.hidden) return;
       const rows = () => new Set([...bar.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => Math.round(c.getBoundingClientRect().top))).size;
@@ -29354,8 +29401,42 @@
       fitWord();
       if (!(rows() < withRows || (withSplit && !split()))) { home.classList.remove("fit-off"); fitWord(); }
     }
-    window.addEventListener("resize", () => requestAnimationFrame(fitReadListWord));
-    new MutationObserver(() => requestAnimationFrame(fitReadListWord)).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    /* v16.75 (ABR's review): the bar is first fitted exactly as before, with both buttons of the 🏠 ← pair off the bar, so ☰'s word
+       and the view's own 🏠 settle the same way every time. Only then is each pair button tried, 🏠 before ←, and kept only where it
+       costs no row and does not push ■ off ☰'s line. A pair button is never shown except by this fit. */
+    let readNavBarObserver = null, readNavFitQueued = false, readNavBarWidth = -1;
+    function queueFitReadListWord() {
+      if (readNavFitQueued) return;
+      readNavFitQueued = true;
+      requestAnimationFrame(() => { readNavFitQueued = false; fitReadListWord(); });
+    }
+    function fitReadListWord() {
+      const navHome = document.getElementById("readNavHomeBtn"), navBack = document.getElementById("readNavBackBtn");
+      navHome?.classList.add("fit-off"); navBack?.classList.add("fit-off");
+      fitReadListWordOnly();
+      syncReadNavPair();
+      const bar = document.getElementById("readBar"), list = document.getElementById("readListBtn");
+      if (bar?.offsetParent && navHome && navBack) {
+        const rows = () => new Set([...bar.children].filter((c) => c.getBoundingClientRect().width > 0).map((c) => Math.round(c.getBoundingClientRect().top))).size;
+        const stop = document.getElementById("readStopBtn");
+        const split = () => { const r = stop?.getBoundingClientRect(), l = list?.getBoundingClientRect(); return !!r && !!l && r.width > 0 && l.width > 0 && Math.abs(r.top - l.top) > 4; };
+        const baseRows = rows(), baseSplit = split();
+        for (const b of [navHome, navBack]) {
+          if (b.classList.contains("dup-off")) continue;
+          b.classList.remove("fit-off");
+          if (rows() > baseRows || (!baseSplit && split())) b.classList.add("fit-off");
+        }
+      }
+      readNavBarObserver?.takeRecords(); // this fit's own class changes are not news
+    }
+    { const bar = document.getElementById("readBar"); // the view's own 🏠, Read on's 🏠 and a docked way-back chip come and go after the bar is fitted
+      if (bar) {
+        readNavBarObserver = new MutationObserver(queueFitReadListWord);
+        readNavBarObserver.observe(bar, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+        if (typeof ResizeObserver === "function") new ResizeObserver(() => { const w = Math.round(bar.getBoundingClientRect().width); if (w !== readNavBarWidth) { readNavBarWidth = w; queueFitReadListWord(); } }).observe(bar);
+      } }
+    window.addEventListener("resize", queueFitReadListWord);
+    new MutationObserver(queueFitReadListWord).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     /** The ⋮ Word by Word tile must show the state that really draws the screen: in Read on it is the flow's own layer
         (readMeaningLayers.wbw), which the tile's press also flips; elsewhere it is the Study-options tick. The Owner,
