@@ -32,6 +32,9 @@ export function placeAtHome(el, r = homeRect()) {
   if (!el) return false;
   const props = { position: "fixed", left: `${r?.x}px`, top: `${r?.y}px`, width: `${r?.w}px`, height: `${r?.h}px`, maxHeight: "none", maxWidth: "none", margin: "0", boxSizing: "border-box" };
   for (const [k, v] of Object.entries(props)) el.style[k] = r ? v : "";
+  // v16.81: on a phone, also clear what minimise.js floatRoot() pinned on the first opening (right/bottom "auto",
+  // transform "none"); left alone, a reopened sheet grew to its whole list's height and nothing scrolled.
+  if (!r) { el.style.right = ""; el.style.bottom = ""; el.style.transform = ""; }
   return !!r;
 }
 

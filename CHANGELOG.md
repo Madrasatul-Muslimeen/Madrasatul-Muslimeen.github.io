@@ -25211,3 +25211,13 @@ The Owner, 18 Dec 2026, answering "Should invited QR accounts get their own acco
 - Checked in a stubbed browser, Bangla at 390 px, MSA and built QR: an invited account switching bn→en writes one create of `userIndex/test-uid` with those fields and stays in English after reload; an account with a record still writes only `appLang`/`updatedAt`; a refused create still switches and keeps `mm_app_lang_unsaved`. qr-lang-switch-cards 16/0, qr-lang-switch-in-place 44/0, apps-build-check 63/0.
 - QuranRevival Knowledge: one RELEASES line.
 - v16.77 is not used: PR #2010 (study time, user names, weekly leagues and feedback) first took it, is held on an Owner design decision, and takes a new number when it merges.
+
+## v16.81 — 18 Dec 2026 (Sydney) — Learn next no longer freezes a phone when it opens again
+
+The Owner's bug report (ABR reproduced it): Learn next > Word groups > a word > an example āyah > "Back to Learn next", and then nothing scrolls. Any second opening of Learn next under 900 px did it, from v15.08.
+
+- `app/js/home-window.js` `placeAtHome()`: with no home rect (a phone, or before the home window was placed) it now also clears inline `right`, `bottom` and `transform`. `minimise.js` `floatRoot()` runs once per sheet (`data-mm-float`) and pins `right: auto`, `bottom: auto`, `transform: none` with the first opening's size; the old null branch cleared only `left`/`top`/`width`/`height`, so a reopened sheet grew to its whole list's height. Learn next (`showLearnNextSheet`) and Known words (`openVocabulary`) both go through it.
+- `app/quranrevival.html`: both "Back to Learn next" ways back (from Word groups and from a Learn next row) close the Word card (`closeWordCard` + `clearWordCardMounts`, the walk's pattern) before the list opens again, so the card no longer stays open behind it.
+- Not changed: the Āyah card's ← Back sitting under the Word card's legend button needs a real phone to check; left for the Architect.
+- QuranRevival Knowledge: one RELEASES line.
+- v16.79 is reserved for PR #2010 and v16.80 for PR #2021; this one merges after both.

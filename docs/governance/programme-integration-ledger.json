@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.78",
+    "version": "16.81",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8933,8 +8933,20 @@
     {
       "version": "16.78",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Invited accounts get a userIndex record when they pick a language, so it follows them between devices.",
+      "integration": {
+        "authorizedOn": "2026-12-18",
+        "integratedOn": "2026-12-18",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.81",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "On a phone, Learn next and Known words open at their own size again after the first opening, and Back to Learn next closes the Word card.",
       "integration": {
         "authorizedOn": "2026-12-18",
         "integratedOn": "2026-12-18",
@@ -8943,8 +8955,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.79",
+  "nextUnallocated": "16.82",
   "nextUnallocatedNote": [
+    "v16.81 was allocated to Learn next no longer freezes a phone when it opens again, 2026-12-18.",
     "v16.78 was allocated to Invited accounts get an account record, 2026-12-18.",
     "v16.77 is NOT USED: it was first taken by PR #2010 (study time, user names, weekly leagues and feedback), which is held on an Owner design decision and takes a new number when it merges. Set by the main chat, 2026-12-18.",
     "v16.76 was allocated to Scholars Database v1.18, 2026-12-18.",

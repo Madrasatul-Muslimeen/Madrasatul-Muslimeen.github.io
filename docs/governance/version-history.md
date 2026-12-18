@@ -1291,3 +1291,4 @@ total). Allocated by the MMSA Architect.
 16.76: Scholars Database v1.18. Allocated by the MMSA Architect.
 16.77: not used (first taken by PR #2010, which takes a new number when it merges).
 16.78: Invited accounts get an account record. Allocated by the MMSA Architect.
+16.81: Learn next no longer freezes a phone when it opens again. Allocated by the MMSA Architect.

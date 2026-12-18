@@ -3494,3 +3494,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.76** (2026-12-17): Scholars Database v1.18.
 >>>>>>> 362c678 (v16.76: Scholars Database v1.18 (century box sizing, Focus, arrow lines, pop-up boxes, two research columns))
 - **v16.78** (2026-12-18): Invited accounts get an account record.
+- **v16.81** (2026-12-18): Learn next no longer freezes a phone when it opens again.
