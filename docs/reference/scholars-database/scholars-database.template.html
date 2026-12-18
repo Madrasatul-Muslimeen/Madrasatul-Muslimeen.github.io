@@ -330,7 +330,9 @@ tr.century.cstick > td { box-shadow: 0 3px 6px -2px rgba(0,0,0,0.3); }
 .chip .schgo, .pchips .schgo { border: 0; background: none; padding: 0; min-height: 0; font: 700 0.8rem var(--sans); color: var(--accent); cursor: pointer; text-align: left; text-transform: none; letter-spacing: normal; }
 .chip .pnone { color: var(--muted); font-style: italic; }
 /* fold a column: click the right edge of its title */
-.colfold { position: absolute; top: 0; right: 0; bottom: 0; width: 14px; cursor: pointer; display: block; }
+.colfold { position: absolute; top: 0; right: 0; bottom: 0; width: 14px; cursor: col-resize; display: block; touch-action: none; }
+th.cfolded .colfold { cursor: pointer; }
+body.colrs, body.colrs * { cursor: col-resize !important; user-select: none !important; }
 .colfold::after { content: "◂"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 0.72rem; opacity: 0; font-style: normal; }
 th:hover .colfold::after { opacity: 0.9; }
 .colfold:hover { background: color-mix(in srgb, var(--head-fg) 22%, transparent); }
@@ -414,7 +416,7 @@ const BASE = [
   { id: "notes", label: "Hadith Status & Modern Authenticity Notes", cls: "c-notes", keys: ["notes"], fmt: "sent" },
   { id: "works", label: "Seminal Works", cls: "c-works", keys: ["works", "printed"], small: "+ printing years from the older table" },
   { id: "approaches", label: "Approaches", cls: "c-appr", keys: ["approaches"] },
-  { id: "era", label: "Formative era & suggested group", cls: "c-era", keys: ["eraGroup", "eraNote"], small: "Claude's draft: the events that shaped them" },
+  { id: "era", label: "Generation by era", cls: "c-era", keys: ["eraGroup", "eraNote"], small: "all Ṣaḥābah are the 1st; one more with each new era" },
   { id: "ulama", label: "Understanding of the ʿUlamāʾ", cls: "c-ulama", keys: ["ulamaText"], small: "Claude's draft: positions on the turning-point issues" },
   { id: "fatwa", label: "Key fatwā issue of his time", cls: "c-fatwa", keys: ["fatwaIssue", "fatwaView", "fatwaBasis", "fatwaRefs"], small: "his view and its basis; sources under it" },
   { id: "madhab", label: "Madhab / group", cls: "c-madhab", keys: ["madhab"] },
@@ -439,6 +441,8 @@ let topFolded = false; try { topFolded = localStorage.getItem("sdb-top-folded") 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
+// v1.28: the Owner's generation by era. Every Ṣaḥābī is the 1st; anyone else counts as the era he was formed in (never below the 2nd).
+const eraGen = r => r.genNo === 1 ? 1 : Math.max(2, r.eraNo || 2);
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
 const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft || r.ulamaDraft || r.fatwaDraft || r.checkDraft);
 const app = document.getElementById("app");
@@ -503,7 +507,7 @@ const status = (t, cls = "") => { const s = $("status"); s.textContent = t; s.cl
 const rowOf = id => DATA.rows.find(x => x.id === id);
 function headHTML() {
   const fo = c => foldCols.has(c.id) ? " cfolded" : "";
-  return `<tr id="hrow">${COLS.map((c, i) => `<th class="${c.cls}${fo(c)}" data-sort="${c.id}" tabindex="0" draggable="true" title="${foldCols.has(c.id) ? `${esc(c.label)}: folded. Click to open it.` : "Click to sort · drag to move · click the right edge to fold"}"><span class="ltr">${LETTER(i)}</span>${esc(c.label)}<span class="srt"></span>${c.small ? `<small>${esc(c.small)}</small>` : ""}<i class="colfold" data-cf="${c.id}" title="${foldCols.has(c.id) ? "Open this column" : "Fold this column"}"></i></th>`).join("")}<th class="c-act">Action</th></tr>
+  return `<tr id="hrow">${COLS.map((c, i) => `<th class="${c.cls}${fo(c)}" data-sort="${c.id}" tabindex="0" draggable="true" title="${foldCols.has(c.id) ? `${esc(c.label)}: folded. Click to open it.` : "Click to sort · drag to move · drag the right edge to resize, click it to fold"}"><span class="ltr">${LETTER(i)}</span>${esc(c.label)}<span class="srt"></span>${c.small ? `<small>${esc(c.small)}</small>` : ""}<i class="colfold" data-cf="${c.id}" title="${foldCols.has(c.id) ? "Open this column" : "Fold this column"}"></i></th>`).join("")}<th class="c-act">Action</th></tr>
     <tr class="filters">${COLS.map(c => `<th class="${fo(c).trim()}">${c.id === "cent" ? `<button type="button" class="fbtn" data-fmenu title="Go to a century, sort every row, or show only one group (a kind of scholar, an Approach, an era, a position): a main group, then a part of it, then its list">${esc(fbLabel())} ▾</button>` : `<input data-f="${c.id}" type="search" placeholder="Filter: type a word" title="Shows only the rows whose ${esc(c.label)} contains what you type, e.g. Kūfa or Shafiʿi. Clear the box to show every row again." aria-label="Filter ${esc(c.label)}" value="${esc(filtersRaw[c.id] || "")}">`}</th>`).join("")}<th></th></tr>`;
 }
 // v1.17: column A's box opens the Filter menu; its label says what is shown.
@@ -566,10 +570,10 @@ function cellHTML(r, c) {
       return `<td class="name ${esc(r.type)}${cf}" data-col="name"><button type="button" class="npop" data-act="pop-r" title="Open this scholar as a pop-up">⤢</button>${inner}</td>`;
     case "life": inner = `<span class="life-ah" data-k="lifeAH">${AR(r.lifeAH)}</span><span class="life-ce" data-k="lifeCE">${AR(r.lifeCE)}</span>${r.authority ? `<span class="life-auth${r.authorityDraft && !r.draft ? " draft" : ""}"><b>Political authority:</b> <span data-k="authority">${arrows(r.authority)}</span></span>` : `<span class="life-auth"><span data-k="authority"></span></span>`}`; break;
     case "geo": inner = ["birth", "study", "lived", "death"].map(x => `<span class="pl"><b>${x[0].toUpperCase() + x.slice(1)}:</b> <span data-k="${x}">${AR(r[x])}</span></span>`).join(""); break;
-    case "era": inner = `<span class="era-code">${esc(r.eraCode || "")}</span><span class="era-group" data-k="eraGroup">${AR(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${arrows(r.eraNote, "sent")}</span>`; break;
+    case "era": inner = `<span class="era-code">${ord(eraGen(r))} generation</span><span class="era-group" data-k="eraGroup">${AR(r.eraGroup)}</span><span class="era-note" data-k="eraNote">${arrows(r.eraNote, "sent")}</span>`; break;
     case "ulama": inner = `<div class="ulama" data-k="ulamaText">${ulamaHTML(r.ulamaText)}</div>`; break;
     case "works": inner = `<div data-k="works">${arrows(r.works, "works")}</div><div class="printed" data-k="printed">${arrows(r.printed)}</div>`; break;
-    case "fatwa": inner = [["fatwaIssue", "The issue"], ["fatwaView", "His view"], ["fatwaBasis", "Based on"]].map(([x, l]) => `<span class="pl"><b>${l}:</b> <span data-k="${x}">${arrows(r[x], "sent")}</span></span>`).join("") + (r.fatwaIssue ? "" : `<span class="tbd">Research to come</span>`) + `<span class="refs"><b>Sources:</b><span data-k="fatwaRefs">${arrows(r.fatwaRefs)}</span></span>`; break;
+    case "fatwa": inner = [["fatwaIssue", "The issue"], ["fatwaView", r.fem ? "Her view" : "His view"], ["fatwaBasis", "Based on"]].map(([x, l]) => `<span class="pl"><b>${l}:</b> <span data-k="${x}">${arrows(r[x], "sent")}</span></span>`).join("") + (r.fatwaIssue ? "" : `<span class="tbd">Research to come</span>`) + `<span class="refs"><b>Sources:</b><span data-k="fatwaRefs">${arrows(r.fatwaRefs)}</span></span>`; break;
     case "check": inner = `<div data-k="checkNote">${arrows(r.checkNote)}</div>${r.checkNote ? "" : `<span class="tbd">Check to come</span>`}<span class="refs"><b>Sources:</b><span data-k="checkRefs">${arrows(r.checkRefs)}</span></span>`; break;
     case "cent": inner = k("century"); break;
     case "gen": inner = `<span class="gen-no" data-k="generation">${AR(r.generation)}</span>${r.genEra ? `<span class="gen-era">${esc(r.genEra)}</span>` : ""}<span class="gen-note" data-k="genNote">${arrows(r.genNote, "sent")}</span>`; break;
@@ -600,7 +604,7 @@ function eraChipsHTML(c) {
 function ordered() {
   const rows = DATA.rows.slice();
   if (!sortBy || sortBy === "cent") { rows.sort((a, b) => sortDir * (cnum(a.century) - cnum(b.century) || deathAH(a) - deathAH(b))); return rows; }
-  const key = { name: r => r.en, life: deathAH, gen: r => r.genNo ?? 999, era: r => r.eraNo ?? 99, geo: r => r.birth }[sortBy] || (r => r[COLS.find(c => c.id === sortBy).keys[0]]);
+  const key = { name: r => r.en, life: deathAH, gen: r => r.genNo ?? 999, era: r => eraGen(r), geo: r => r.birth }[sortBy] || (r => r[COLS.find(c => c.id === sortBy).keys[0]]);
   return rows.sort((a, b) => { const x = key(a), y = key(b); return sortDir * (typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""), undefined, { numeric: true })); });
 }
 function render() {
@@ -926,7 +930,7 @@ document.querySelector(".menubar").addEventListener("click", e => {
 document.querySelector(".menubar").addEventListener("mouseover", e => { const top = e.target.closest(".mtop"); if (top && document.querySelector(".menu.open") && !top.parentElement.classList.contains("open")) top.click(); });
 document.addEventListener("mousedown", e => { if (!(e.target.closest && e.target.closest(".menubar"))) closeMenus(); if (!(e.target.closest && e.target.closest("#fpop, [data-fmenu]"))) closeFpop(); });
 $("clearBtn").addEventListener("click", () => { qf = null; $("find").value = ""; $("typeSel").value = ""; for (const k in filters) { delete filters[k]; delete filtersRaw[k]; } sortBy = null; sortDir = 1; buildHead(); render(); status("Showing every row, in order by century."); });
-$("resetCols").addEventListener("click", () => { COLS = BASE.slice(); delete DATA.colOrder; buildHead(); render(); markDirty("Columns back in their order. Press Save to keep it."); });
+$("resetCols").addEventListener("click", () => { COLS = BASE.slice(); delete DATA.colOrder; delete DATA.colW; colwCSS(); buildHead(); render(); markDirty("Columns back in their order. Press Save to keep it."); });
 $("closeAll").addEventListener("click", () => { for (const p of panels.slice()) closePanel(p); });
 $("foldAll").addEventListener("click", () => { for (const c of allCents()) foldC.add(c); refold(); status("All centuries folded. Open one with ▸ Open century, or ◎ Focus."); });
 $("openAll").addEventListener("click", () => { foldC.clear(); refold(); });
@@ -970,7 +974,7 @@ function fcats() {
       ...Object.keys(TYPES).map(t => mk("t-" + t, TYPES[t], r => r.type === t, "Every kind"))] },
     { id: "appr", label: "Approach", subs: all.filter(t => !/^(Era H|Gen\d)/.test(t)).map(t => mk(t, t, r => tagsOf(r).includes(t), apprGroup(t))) },
     { id: "ulama", label: "Understanding of the ʿUlamāʾ", subs: (DATA.ulama?.issues || []).flatMap(is => is.positions.map(p => mk(p.code, `${p.code} ${p.text.length > 58 ? p.text.slice(0, 56) + "…" : p.text}`, r => uc(p.code).test(r.ulamaText || ""), `${is.code} · ${is.name}`))) },
-    { id: "era", label: "Formative era", subs: all.filter(t => /^Era H/.test(t)).sort((a, b) => parseInt(a.slice(5), 10) - parseInt(b.slice(5), 10)).map(t => mk(t, t.replace(/^Era /, ""), r => tagsOf(r).includes(t))) },
+    { id: "era", label: "Generation by era", subs: (DATA.eraScheme || []).map((e, i) => mk("g" + (i + 1), `${ord(i + 1)} generation: ${e.name}`, r => eraGen(r) === i + 1)) },
     { id: "gen", label: "Generation tag", subs: all.filter(t => /^Gen\d/.test(t)).map(t => mk(t, t, r => tagsOf(r).includes(t))) },
     { id: "madh", label: "Madhab / group", subs: Object.keys(mad).filter(m => mad[m] > 1).sort().map(m => mk(m, m, r => String(r.madhab || "").startsWith(m))) },
     { id: "cent", label: "Go to a century", subs: allCents().sort((a, b) => a - b).map(c => mk(String(c), `${ord(c)} century AH`, r => cnum(r.century) === c)) },
@@ -990,11 +994,11 @@ function openFpop(anchor) {
 function closeFpop() { if (fpop.hidden) return false; fpop.hidden = true; for (const b of document.querySelectorAll("[data-fmenu]")) b.setAttribute("aria-expanded", "false"); return true; }
 function drawFpop() {
   const cats = fcats(), cat = cats.find(c => c.id === fstate.cat) || cats[0], sub = cat.subs.find(s => s.id === fstate.sub);
-  let g = null; const subs = cat.subs.map(s => { const h = s.group && s.group !== g ? `<b class="fh">${esc(s.group)}</b>` : ""; g = s.group; return h + `<button type="button" data-fsub="${esc(s.id)}" class="${sub && sub.id === s.id ? "on" : ""}"><span>${esc(s.label)}</span>${s.n != null ? `<small>${s.n}</small>` : ""}</button>`; }).join("");
+  let g = null; const subs = cat.subs.map(s => { const h = s.group && s.group !== g ? `<b class="fh">${esc(s.group)}</b>` : ""; g = s.group; return h + `<button type="button" data-fsub="${esc(s.id)}" class="${sub && sub.id === s.id ? "on" : ""}"${cat.id === "cent" ? ` title="${sub && sub.id === s.id ? "Click again to open the whole century" : "Lists its scholars; click again to open the whole century"}"` : ""}><span>${esc(s.label)}</span>${s.n != null ? `<small>${s.n}</small>` : ""}</button>`; }).join("");
   let list = `<p class="fnote">Pick a part of “${esc(cat.label)}”: it is applied at once, and its list shows here.</p>`;
   if (sub && !sub.sort) {
     const rows = DATA.rows.filter(sub.test).sort((a, b) => cnum(a.century) - cnum(b.century) || deathAH(a) - deathAH(b));
-    list = `<div class="facts"><button type="button" data-fact="pop">⤢ Pop out</button>${qf ? `<button type="button" data-fact="clear">Show all</button>` : ""}</div><b class="fh">${esc(sub.label)} · ${rows.length}</b>${rows.map(r => `<button type="button" data-go="${esc(r.id)}"><span>${esc(r.en)}</span><small>${ord(cnum(r.century))}</small></button>`).join("") || `<p class="fnote">No scholar yet.</p>`}`;
+    list = `<div class="facts">${cat.id === "cent" ? `<button type="button" data-fact="cent">Open the whole century</button>` : ""}<button type="button" data-fact="pop">⤢ Pop out</button>${qf ? `<button type="button" data-fact="clear">Show all</button>` : ""}</div><b class="fh">${esc(sub.label)} · ${rows.length}</b>${rows.map(r => `<button type="button" data-go="${esc(r.id)}"><span>${esc(r.en)}</span><small>${ord(cnum(r.century))}</small></button>`).join("") || `<p class="fnote">No scholar yet.</p>`}`;
   } else if (sub) list = `<p class="fnote">Sorted. Pick “Century, oldest first” to go back to the centuries.</p>`;
   fpop.innerHTML = `<div><b class="fh">Main group</b>${cats.map(c => `<button type="button" data-fcat="${c.id}" class="${c.id === cat.id ? "on" : ""}"><span>${esc(c.label)}</span><small>›</small></button>`).join("")}</div><div><b class="fh">${esc(cat.label)}</b>${subs || `<p class="fnote">Nothing here yet.</p>`}</div><div>${list}</div>`;
 }
@@ -1007,9 +1011,10 @@ function applySub(cat, sub) {
 fpop.addEventListener("click", e => {
   const c = e.target.closest("[data-fcat]"); if (c) { fstate = { cat: c.dataset.fcat, sub: null }; drawFpop(); return; }
   const cats = fcats(), cat = cats.find(x => x.id === fstate.cat) || cats[0];
-  const s = e.target.closest("[data-fsub]"); if (s) { const sub = cat.subs.find(x => x.id === s.dataset.fsub); fstate.sub = sub.id; applySub(cat, sub); drawFpop(); return; }
+  const s = e.target.closest("[data-fsub]"); if (s) { const sub = cat.subs.find(x => x.id === s.dataset.fsub); if (cat.id === "cent" && fstate.sub === sub.id) { closeFpop(); qf = null; goCentury(+sub.id); return; } fstate.sub = sub.id; applySub(cat, sub); drawFpop(); return; }
   const go = e.target.closest("[data-go]"); if (go) { closeFpop(); goRow(go.dataset.go); return; }
   const a = e.target.closest("[data-fact]"); if (!a) return;
+  if (a.dataset.fact === "cent") { closeFpop(); qf = null; goCentury(+fstate.sub); return; }
   if (a.dataset.fact === "pop") { closeFpop(); openPanel("f", `${fstate.cat}|${fstate.sub}`); }
   if (a.dataset.fact === "clear") { qf = null; applyFilter(); drawFpop(); }
 });
@@ -1241,5 +1246,21 @@ applyLook();
   tr.classList.add("jump"); tr.tabIndex = -1;
   requestAnimationFrame(() => { const nm = tr.querySelector("td.name"); if (nm) scrollCellIntoView(nm); else tr.scrollIntoView({ block: "center" }); tr.focus({ preventScroll: true }); });
 })();
+// v1.28: drag a column's right edge to set its own width; a click on the edge still folds it.
+function colwCSS() { const w = DATA.colW || {}; let s = document.getElementById("colw"); if (!s) { s = document.createElement("style"); s.id = "colw"; document.head.appendChild(s); }
+  s.textContent = Object.keys(w).filter(id => /^[\w-]+$/.test(id)).map(id => `th[data-sort="${id}"]:not(.cfolded), td[data-col="${id}"]:not(.cfolded) { width: ${+w[id]}px !important; min-width: ${+w[id]}px !important; max-width: ${+w[id]}px !important; overflow-wrap: anywhere; }`).join("\n"); }
+let rsJust = false;
+document.addEventListener("click", e => { if (rsJust) { rsJust = false; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener("pointerdown", e => {
+  const hd = e.target.closest && e.target.closest("th[data-sort] > .colfold"); if (!hd || e.button) return; const th = hd.parentElement; if (th.classList.contains("cfolded")) return;
+  const id = th.dataset.sort, x0 = e.clientX, w0 = th.getBoundingClientRect().width; let moved = false;
+  th.draggable = false; e.preventDefault(); try { hd.setPointerCapture(e.pointerId); } catch (_) {}
+  const mv = ev => { const dx = ev.clientX - x0; if (!moved && Math.abs(dx) < 4) return; moved = true; document.body.classList.add("colrs"); (DATA.colW = DATA.colW || {})[id] = Math.max(48, Math.round(w0 + dx)); colwCSS(); };
+  const up = () => { hd.removeEventListener("pointermove", mv); hd.removeEventListener("pointerup", up); hd.removeEventListener("pointercancel", up); th.draggable = true; document.body.classList.remove("colrs");
+    if (moved) { rsJust = true; setTimeout(() => { rsJust = false; }, 400); markDirty("Column width changed. Press Save to keep it."); } };
+  hd.addEventListener("pointermove", mv); hd.addEventListener("pointerup", up); hd.addEventListener("pointercancel", up);
+});
+colwCSS();
+
 })();
 </script>
