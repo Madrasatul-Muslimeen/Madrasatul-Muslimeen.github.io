@@ -8931,18 +8931,6 @@
       }
     },
     {
-      "version": "16.77",
-      "owner": "quran",
-      "status": "RELEASED",
-      "note": "Study time per user, user names, weekly leagues with country and last seen, and feedback, in MSA and QR (the Owner, 15 and 18 Dec 2026).",
-      "integration": {
-        "authorizedOn": "2026-12-17",
-        "integratedOn": "2026-12-17",
-        "method": "MERGE_PR",
-        "reference": "CHANGELOG.md"
-      }
-    },
-    {
       "version": "16.78",
       "owner": "quran",
       "status": "LIVE",
@@ -8958,7 +8946,7 @@
   "nextUnallocated": "16.79",
   "nextUnallocatedNote": [
     "v16.78 was allocated to Invited accounts get an account record, 2026-12-18.",
-    "v16.77 was allocated to Study time, user names, weekly leagues and feedback, 2026-12-17.",
+    "v16.77 is NOT USED: it was first taken by PR #2010 (study time, user names, weekly leagues and feedback), which is held on an Owner design decision and takes a new number when it merges. Set by the main chat, 2026-12-18.",
     "v16.76 was allocated to Scholars Database v1.18, 2026-12-18.",
     "v16.75 was allocated to five fixes for a Bangla reader, 2026-12-18.",
     "v16.74 was allocated to Learn next switches in one row, 2026-12-17.",

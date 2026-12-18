@@ -25210,4 +25210,4 @@ The Owner, 18 Dec 2026, answering "Should invited QR accounts get their own acco
 - No Firestore Rules change: the `userIndex` create rule already allows a person to create their own document with `platformAdmin` false.
 - Checked in a stubbed browser, Bangla at 390 px, MSA and built QR: an invited account switching bn→en writes one create of `userIndex/test-uid` with those fields and stays in English after reload; an account with a record still writes only `appLang`/`updatedAt`; a refused create still switches and keeps `mm_app_lang_unsaved`. qr-lang-switch-cards 16/0, qr-lang-switch-in-place 44/0, apps-build-check 63/0.
 - QuranRevival Knowledge: one RELEASES line.
-- v16.77 is allocated to PR #2010 (study time, user names, weekly leagues and feedback), which was still open when this release was cut; the ledger records it as RELEASED so that this release can be the one LIVE allocation.
+- v16.77 is not used: PR #2010 (study time, user names, weekly leagues and feedback) first took it, is held on an Owner design decision, and takes a new number when it merges.
