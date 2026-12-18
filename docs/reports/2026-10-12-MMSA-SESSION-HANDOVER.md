@@ -3491,4 +3491,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.75** (2026-12-18): Five fixes for a Bangla reader: the wheel, "The Map", the language switch, the Word card and Vocabulary, Home and Back on the Read bar.
 - **v16.76** (2026-12-17): Scholars Database v1.18.
 - **v16.78** (2026-12-18): Invited accounts get an account record.
-- **v16.80** (2026-12-18): Scholars Database v1.30: classical sources for the research columns.
+- **v16.80** (2026-12-18): Scholars Database v1.31: classical sources for the research columns.

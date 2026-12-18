@@ -1291,4 +1291,4 @@ total). Allocated by the MMSA Architect.
 16.76: Scholars Database v1.18. Allocated by the MMSA Architect.
 16.77: not used (first taken by PR #2010, which takes a new number when it merges).
 16.78: Invited accounts get an account record. Allocated by the MMSA Architect.
-16.80: Scholars Database v1.30 (classical sources). Allocated by the main chat (16.79 is held by PR #2010).
+16.80: Scholars Database v1.31 (classical sources). Allocated by the main chat (16.79 is held by PR #2010).

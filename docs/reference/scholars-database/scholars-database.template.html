@@ -441,7 +441,7 @@ let topFolded = false; try { topFolded = localStorage.getItem("sdb-top-folded") 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
-// v1.30: the Owner's generation by era. Every Ṣaḥābī is the 1st; anyone else counts as the era he was formed in (never below the 2nd).
+// v1.31: the Owner's generation by era. Every Ṣaḥābī is the 1st; anyone else counts as the era he was formed in (never below the 2nd).
 const eraGen = r => r.genNo === 1 ? 1 : Math.max(2, r.eraNo || 2);
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
 const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft || r.ulamaDraft || r.fatwaDraft || r.checkDraft);
@@ -1246,7 +1246,7 @@ applyLook();
   tr.classList.add("jump"); tr.tabIndex = -1;
   requestAnimationFrame(() => { const nm = tr.querySelector("td.name"); if (nm) scrollCellIntoView(nm); else tr.scrollIntoView({ block: "center" }); tr.focus({ preventScroll: true }); });
 })();
-// v1.30: drag a column's right edge to set its own width; a click on the edge still folds it.
+// v1.31: drag a column's right edge to set its own width; a click on the edge still folds it.
 function colwCSS() { const w = DATA.colW || {}; let s = document.getElementById("colw"); if (!s) { s = document.createElement("style"); s.id = "colw"; document.head.appendChild(s); }
   s.textContent = Object.keys(w).filter(id => /^[\w-]+$/.test(id)).map(id => `th[data-sort="${id}"]:not(.cfolded), td[data-col="${id}"]:not(.cfolded) { width: ${+w[id]}px !important; min-width: ${+w[id]}px !important; max-width: ${+w[id]}px !important; overflow-wrap: anywhere; }`).join("\n"); }
 let rsJust = false;
