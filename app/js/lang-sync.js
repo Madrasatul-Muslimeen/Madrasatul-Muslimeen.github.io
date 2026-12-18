@@ -50,7 +50,7 @@
 
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { TENANT } from "./collections.js";
-import { updateDocument } from "./envelope.js";
+import { createDocument, updateDocument } from "./envelope.js";
 import { safeWrite } from "./errors.js";
 import { adoptAppLang, mountAppLangControl, reloadOnAppLangChange } from "./prefs.js";
 
@@ -111,15 +111,33 @@ export async function adoptAppLangForUid(db, uid) {
  * logged, and recorded in the session buffer the admin self-check (F-008)
  * reads -- I15, the standard way, rather than a second private channel.
  *
- * Note this can only ever be an UPDATE: userIndex/{uid} is created when the
- * person first gets an account, and every caller here has already read it.
- * A person with no userIndex document has no account to sync to yet, and
- * their choice stays on the device, which is correct.
+ * Usually an UPDATE: userIndex/{uid} is created when the person sets up
+ * their own account (onboarding), and every caller here has already read it.
+ *
+ * An INVITED account never went through onboarding, so it has no userIndex
+ * document. v16.75 kept such a person's choice on the device only. v16.77,
+ * the Owner's call ("Make the record"): make the document now, carrying the
+ * language, so the choice follows them to every device. Same shape that
+ * identity.js's upsertUserIndex() creates -- an empty tenant list, no
+ * default tenant, platformAdmin false (I10; the create rule requires it) --
+ * so start-up picks the same study as before. Nothing else is written, and
+ * no one else's document is ever touched (the rule pins uid == self).
  */
 export async function pushAppLang(db, uid, lang) {
   if (!uid) return { ok: true };
-  // v16.75: no document to update -- keep the choice on this device, quietly.
-  if (userIndexExists === false) return { ok: true, skipped: true };
+  if (userIndexExists === false) {
+    const outcome = await safeWrite(
+      () => createDocument(
+        db, TENANT.USER_INDEX, uid,
+        { tenantIds: [], defaultTenantId: null, platformAdmin: false, appLang: lang },
+        uid
+      ),
+      { collection: TENANT.USER_INDEX, docId: uid, action: "createUserIndexForAppLang" }
+    );
+    // Created (or queued offline): later changes are plain updates.
+    if (outcome.ok) userIndexExists = true;
+    return outcome;
+  }
   return safeWrite(
     () => updateDocument(db, TENANT.USER_INDEX, uid, { appLang: lang }),
     { collection: TENANT.USER_INDEX, docId: uid, action: "setAppLang" }

@@ -25201,3 +25201,12 @@ The Owner, 18 Dec 2026, a list with five screenshots: "Enable resizing each of t
 - QuranRevival Knowledge: one RELEASES line.
 - ABR's review (18 Dec 2026), fixed: the pop-up boxes carried their table column's class, so `.c-ulama`/`.c-fatwa` (24rem) set their width and the older v1.17 `.pfields` rules (placed after the v1.18 ones) brought back `width: 240px`, `min-width: 140px`, no wrap in Across and `resize: both`; those rules are removed and `.pfields .pf { width: auto; max-width: 100% }` with the Grid, Across and Down size rules now come last, so every box takes its layout's one size and Grid never overlaps. The page gains a viewport meta tag (`width=device-width, initial-scale=1`), also in the copy that Save writes, so phones show the phone layout.
 - Still owed: a real-screen check (this session had no browser); the research rounds.
+
+## v16.77 — 18 Dec 2026 (Sydney) — Invited accounts get an account record, so their language saves
+
+The Owner, 18 Dec 2026, answering "Should invited QR accounts get their own account record made for them?": "Make the record".
+
+- `app/js/lang-sync.js` `pushAppLang()`: when the start-up read found no `userIndex/{uid}` (an invited account, which never ran onboarding), the language change now creates it through `createDocument()` with `tenantIds: []`, `defaultTenantId: null`, `platformAdmin: false` (I10) and `appLang`, the same shape `identity.js` `upsertUserIndex()` creates, so `pickContext()` chooses the same study as before. After it is made, later changes are plain updates. A refused create keeps the v16.75 behaviour: the language still changes on the device and is kept as unsaved.
+- No Firestore Rules change: the `userIndex` create rule already allows a person to create their own document with `platformAdmin` false.
+- Checked in a stubbed browser, Bangla at 390 px, MSA and built QR: an invited account switching bn→en writes one create of `userIndex/test-uid` with those fields and stays in English after reload; an account with a record still writes only `appLang`/`updatedAt`; a refused create still switches and keeps `mm_app_lang_unsaved`. qr-lang-switch-cards 16/0, qr-lang-switch-in-place 44/0, apps-build-check 63/0.
+- QuranRevival Knowledge: one RELEASES line.

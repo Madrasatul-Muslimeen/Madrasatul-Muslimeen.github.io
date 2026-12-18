@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.77", date: "18 Dec 2026", lines: ["If you joined by invitation, the language you choose now saves to your account, so it follows you to your other devices."] },
   { v: "16.76", date: "18 Dec 2026", lines: ["The Scholars Database is v1.18: the century boxes can be resized from any side and all take the same size, FOCUS also folds everything above the table, each fact sits on its own arrow line, and the pop-up boxes stay inside the screen and can be edited by double-clicking. Two new columns wait for research: each scholar's key fatwā issue and a fact check with sources."] },
   { v: "16.75", date: "18 Dec 2026", lines: ["The wheel grows when you drag its corner, the bottom tab is now called The Map, the language changes straight away, the Word card shows your progress, Vocabulary opens, and the reading bar has Home and Back buttons."] },
   { v: "16.74", date: "17 Dec 2026", lines: ["In Learn next, the four switches (About, Vocabulary, Coverage, Word groups) now sit side by side in one row, and the page scrolls more reliably on phones when Word groups is open."] },
