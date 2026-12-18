@@ -8943,10 +8943,16 @@
       }
     },
     {
+      "version": "16.79",
+      "owner": "quran",
+      "status": "RESERVED",
+      "note": "Reserved for PR #2010 (study time, user names, weekly leagues and feedback), which merges before v16.80. Set by the main chat, 2026-12-18."
+    },
+    {
       "version": "16.80",
       "owner": "quran",
       "status": "LIVE",
-      "note": "Scholars Database v1.28: classical sources for the research columns, per-column resize, generation by era.",
+      "note": "Scholars Database v1.30: classical sources for the research columns, per-column resize, generation by era.",
       "integration": {
         "authorizedOn": "2026-12-18",
         "integratedOn": "2026-12-18",
@@ -8955,9 +8961,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.79",
+  "nextUnallocated": "16.81",
   "nextUnallocatedNote": [
-    "v16.80 was allocated to Scholars Database v1.28, 2026-12-18. nextUnallocated stays 16.79 because PR #2010 holds it. Set by the main chat, 2026-12-18.",
+    "v16.80 was allocated to Scholars Database v1.30, 2026-12-18. v16.79 is RESERVED for PR #2010, which merges first. Set by the main chat, 2026-12-18.",
     "v16.78 was allocated to Invited accounts get an account record, 2026-12-18.",
     "v16.77 is NOT USED: it was first taken by PR #2010 (study time, user names, weekly leagues and feedback), which is held on an Owner design decision and takes a new number when it merges. Set by the main chat, 2026-12-18.",
     "v16.76 was allocated to Scholars Database v1.18, 2026-12-18.",

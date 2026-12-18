@@ -25212,17 +25212,20 @@ The Owner, 18 Dec 2026, answering "Should invited QR accounts get their own acco
 - QuranRevival Knowledge: one RELEASES line.
 - v16.77 is not used: PR #2010 (study time, user names, weekly leagues and feedback) first took it, is held on an Owner design decision, and takes a new number when it merges.
 
-## v16.80 — 18 Dec 2026 (Sydney) — Scholars Database v1.28: classical sources for the research columns
+## v16.80 — 18 Dec 2026 (Sydney) — Scholars Database v1.30: classical sources for the research columns
 
 The Owner, 18 Dec 2026: "Yes, check with classical works. Wikipedia is not our primary source, Our primary source is classical authentic sources", "Enable Scholar's DB columns resizable individually", the generation column by era ("Yes, Tabeeun are the 2nd Gen"), re-clicking a century to open the whole century, "Check later works", and "Keep going. Also research the scholars of Salahuddin's Era, Andalusians, from Indian subcontinent, Syed Qutb, Mawdudi n contemporary scholars".
 
-- New `docs/reference/scholars-database/Scholars Database - v1.28.html` and `scholars-database-v1.28.json`; `scholars-database.template.html` follows the page. `SCHOLARS_DB_PAGE` in `app/js/read-next.js` points at v1.28.
+- New `docs/reference/scholars-database/Scholars Database - v1.30.html` and `scholars-database-v1.30.json`; `scholars-database.template.html` follows the page. `SCHOLARS_DB_PAGE` in `app/js/read-next.js` points at v1.30.
 - Each column has its own width (`DATA.colW`, saved with the page); Reset columns clears it.
 - The generation column is "Generation by era": Sahaba 1st, Tabiʿun 2nd, then one generation per era (`genNo`, `eraCode`, `eraNo`, `eraGroup`, `eraNote`); the filter and sort use it.
 - With one scholar open, a re-click on the century opens the whole century again, and a button does the same.
-- `checkRefs` and `checkNote` cite classical biographies read on al-Maktabah al-Shāmilah, with volume and page: al-Dhahabī's Siyar, Ibn Ḥajar's al-Durar and Inbāʾ al-Ghumr, al-Sakhāwī's al-Ḍawʾ al-Lāmiʿ, al-Shawkānī's al-Badr al-Ṭāliʿ, al-Subkī's Ṭabaqāt, Ibn Farḥūn's al-Dībāj, al-Tunbuktī's Nayl al-Ibtihāj, al-Dāwūdī's Ṭabaqāt al-Mufassirīn, ʿAbd al-Ḥayy al-Ḥasanī's Nuzhat al-Khawāṭir and others. 113 of 196 rows cite a classical work; Sayyid Quṭb, al-Marāghī and Aḥmad Shākir cite al-Ziriklī's al-Aʿlām, marked as a 20th-century reference. Mawdūdī and the other contemporary scholars have no classical biography and stay "Not yet verified".
+- `checkRefs` and `checkNote` cite classical biographies read on al-Maktabah al-Shāmilah, with volume and page: al-Dhahabī's Siyar, Ibn Ḥajar's al-Durar and Inbāʾ al-Ghumr, al-Sakhāwī's al-Ḍawʾ al-Lāmiʿ, al-Shawkānī's al-Badr al-Ṭāliʿ, al-Subkī's Ṭabaqāt, Ibn Farḥūn's al-Dībāj, al-Tunbuktī's Nayl al-Ibtihāj, al-Dāwūdī's Ṭabaqāt al-Mufassirīn, ʿAbd al-Ḥayy al-Ḥasanī's Nuzhat al-Khawāṭir and others. 138 of 202 rows cite a classical work or a scholar's own book. Sayyid Quṭb, al-Marāghī and Aḥmad Shākir cite al-Ziriklī's al-Aʿlām, marked as a 20th-century reference. Scholars with no classical biography (al-Saʿdī, al-Shinqīṭī, al-Albānī, Ibn Bāz, al-ʿUthaymīn, al-Qaraḍāwī) cite al-Muʿjam al-Jāmiʿ fī Tarājim al-Muʿāṣirīn, with the scholar's own book where read; Mawdūdī cites Nuwayhiḍ's Muʿjam al-Mufassirīn. Each is marked as a modern dictionary.
+- Six new rows (202 in all): al-Silafī and ʿAbd al-Ghanī al-Maqdisī (Ṣalāḥ al-Dīn's era), Ibn Shaddād (his judge), al-Bājī (al-Andalus), Ṣiddīq Ḥasan Khān and ʿAbd al-Ḥayy al-Laknawī (the Indian subcontinent), each from al-Dhahabī's Siyar, Ibn Farḥūn's al-Dībāj or Nuzhat al-Khawāṭir, with volume and page.
+- The "Key fatwā issue" column is filled for 152 scholars as a draft. 101 of those still rest only on Wikipedia, which the Owner says is not a primary source: these are marked and are being replaced with classical sources round by round; Wikipedia is never given as the basis of a view.
+- Wording: "the Prophet's bier" (Yaḥyā ibn Maʿīn) and "the Prophetic teaching on gentleness" (al-ʿAbbād) now use "Rasulullah Sallallahu A'laihi Wa Sallam" (found by ABR).
 - Where a classical source gives another date than the row (Ibn ʿAṭiyyah's birth, Sayyid Quṭb's death year, al-Dhahabī's printed birth year, al-Muttaqī's birth, al-ʿIzz's birth, al-Marāghī's birth), the note says "to check"; no date was changed.
 - The page's own Save no longer writes a second viewport tag (found by ABR in v1.18).
 - Fixed: the session handover had conflict markers left from v16.76; both lines are kept.
 - QuranRevival Knowledge: one RELEASES line.
-- v16.79 stays with PR #2010.
+- v16.79 is RESERVED in the ledger for PR #2010, which merges first; the next free number is v16.81.
