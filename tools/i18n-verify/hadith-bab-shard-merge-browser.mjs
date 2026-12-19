@@ -81,7 +81,10 @@ for (const width of [390, 800, 1400]) {
   await P.$eval(`[data-openiti-bab="${P1}"]`, (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
   await P.waitForTimeout(800);
   const rows = await P.$$eval("[data-openiti-row]", (rs) => rs.map((r) => Number(r.dataset.openitiRow)));
-  check(`${tag} opening it lists all ${want.length} of its passages, from both files`, rows.length === want.length && want.every((h) => rows.includes(h.n)), `${rows.length}: ${rows.join()}`);
+  // UPDATED IN PLACE 19 Dec 2026 (the Owner: the Hadith pane lists the WHOLE chapter, each bab a heading inside it): the split bab's passages from BOTH files are all
+  // in the list, under ONE heading (and none for the second part), rather than the list being only that bab.
+  const heads1 = await P.$$eval("[data-openiti-bab-head]", (hs) => hs.map((h) => h.dataset.openitiBabHead));
+  check(`${tag} opening it lists all ${want.length} of its passages, from both files, under one heading`, want.every((h) => rows.includes(h.n)) && heads1.includes(String(P1)) && !heads1.includes(String(P2)), `${rows.length}: heads ${heads1.length}`);
   // A jump to a hadith in the SECOND part opens the one bab, highlighted.
   const step = await P.$('[data-reader-show="chapters"]');
   if (step && await step.isVisible()) await step.click();
@@ -99,7 +102,7 @@ for (const width of [390, 800, 1400]) {
   await P.waitForTimeout(600);
   const cur = await P.$$eval("[data-openiti-bab][aria-current=true]", (bs) => bs.map((b) => b.dataset.openitiBab));
   const rows2 = await P.$$eval("[data-openiti-row]", (rs) => rs.map((r) => Number(r.dataset.openitiRow)));
-  check(`${tag} going to hadith ${second.number} (in the second file) marks the one bab and lists both parts`, landed && cur.join() === String(P1) && rows2.length === want.length, `landed=${landed} ${cur.join()} ${rows2.length}`);
+  check(`${tag} going to hadith ${second.number} (in the second file) marks the one bab and lists both parts`, landed && cur.join() === String(P1) && want.every((h) => rows2.includes(h.n)), `landed=${landed} ${cur.join()} ${rows2.length}`);
   const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(`${tag} no sideways overflow`, ov <= 0, String(ov));
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));

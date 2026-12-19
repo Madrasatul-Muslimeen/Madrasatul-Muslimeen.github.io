@@ -146,12 +146,20 @@ function rangePicker(n, choices = [7, 30, 90]) {
   return `<div class="st-range">${choices.map((c) => `<button type="button" data-range="${c}" class="${c === n ? "st-on" : ""}">${esc(t("{n} days", { n: num(c) }))}</button>`).join("")}</div>`;
 }
 
+/** A note whose {settings} is a button that opens the Settings tab (the Owner, 19 Dec 2026: "Where in the Settings i
+ *  change/ find these league n board?"). The page's own click handler opens the tab named by data-tab. */
+export function settingsNote(text) {
+  const [before, after = ""] = String(text).split("{settings}");
+  return `<p class="st-note">${esc(before)}<button type="button" data-tab="settings" class="secondary" style="min-height:32px;padding:0.15rem 0.6rem;margin:0 0.15rem">⚙️ ${esc(t("Settings"))}</button>${esc(after)}</p>`;
+}
+
 function timeLeft(week) {
   const ms = weekEnd(week) - Date.now();
   if (ms <= 0) return t("This week has ended.");
   const d = Math.floor(ms / 864e5);
   const h = Math.floor((ms % 864e5) / 36e5);
-  return d ? t("{d} days {h} h left this week", { d: num(d), h: num(h) }) : t("{h} h left this week", { h: num(h) });
+  if (!d) return t("{h} h left this week", { h: num(h) });
+  return d === 1 ? t("1 day {h} h left this week", { h: num(h) }) : t("{d} days {h} h left this week", { d: num(d), h: num(h) });
 }
 
 async function renderLeagues(box, ctx) {
@@ -178,8 +186,9 @@ async function renderLeagues(box, ctx) {
   const me = rows.findIndex((r) => r.uid === ctx.user.uid);
   const prof = JSON.parse(localStorage.getItem("mm_study_profile") || "null");
   let note = "";
+  let joinNote = "";
   if (!prof?.ladder || !prof?.userName) {
-    note = t("You are not in the leagues. Choose a user name and switch on \"Show me in the weekly leagues\" in Settings to join.");
+    joinNote = settingsNote(t("You are not in the leagues yet. To join, open {settings}, save a user name, then switch on \"Show me in the leagues and boards\"."));
   } else if (!mine) {
     note = t("You join this week's league the next time your study time is saved (every 5 minutes while you study).");
   } else if (me >= 0) {
@@ -205,7 +214,7 @@ async function renderLeagues(box, ctx) {
     <h3>${L.icon} ${esc(t(L.name))} · ${esc(t(L.means))} · ${esc(t("Group {g}", { g: num(group) }))}</h3>
     <p class="st-muted">${esc(timeLeft(week))}</p>
     ${adminPick}
-    ${note ? `<p class="st-note">${esc(note)}</p>` : ""}
+    ${joinNote}${note ? `<p class="st-note">${esc(note)}</p>` : ""}
     ${rows.length ? `<table class="st-table"><thead><tr><th>#</th><th>${esc(t("User name"))}</th><th>${esc(t("Points"))}</th><th>${esc(t("Last seen"))}</th><th></th>${ctx.isAdmin ? "<th></th>" : ""}</tr></thead><tbody>
       ${rows.map((r, i) => `<tr class="${r.uid === ctx.user.uid ? "st-me" : ""}"><td>${num(i + 1)}</td>
         <td>${r.icon ? `${esc(r.icon)} ` : ""}${esc(r.userName)}${r.country ? ` <span class="st-muted">${flagOf(r.country)} ${esc(countryName(r.country, lang))}</span>` : ""}</td>

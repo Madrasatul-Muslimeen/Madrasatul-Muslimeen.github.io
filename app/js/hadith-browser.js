@@ -1280,8 +1280,14 @@ async function renderOpenitiBody(body, oi, localRefresh) {
     if (oi.bab != null) oi.bab = babOfP(oi.bab);
     if (oi.bab == null || !babs.some((b) => b.p === oi.bab)) oi.bab = babs[0]?.p ?? null;
     const onBab = babs.find((b) => b.p === oi.bab);
-    passages = babs.length > 1 && onBab ? loaded.hadiths.filter((h) => onBab.ps.includes(h.p)) : loaded.hadiths;
-    if (!passages.some((h) => h.n === oi.passageN)) oi.passageN = (passages.find((h) => h.kind === "hadith" || h.kind === "passage") ?? passages[0])?.n ?? null;
+    // The Owner (19 Dec 2026): the Hadith pane lists the WHOLE chapter (kitab), not just the sub-chapter (bab) one landed in
+    // ("Hadith 4 from a book of 94"). The babs are headings inside the list; choosing one selects its first hadith and scrolls there.
+    passages = loaded.hadiths;
+    const inBab = babs.length > 1 && onBab ? passages.filter((h) => onBab.ps.includes(h.p)) : passages;
+    if (!passages.some((h) => h.n === oi.passageN)) oi.passageN = (inBab.find((h) => h.kind === "hadith" || h.kind === "passage") ?? inBab[0] ?? passages[0])?.n ?? null;
+    const curP = passages.find((h) => h.n === oi.passageN);
+    if (curP && babs.length > 1) oi.bab = babOfP(curP.p); // stepping ‹ › or tapping a row keeps the highlighted bab in step
+    oi.babOf = babs.length > 1 ? new Map(babs.flatMap((b) => b.ps.map((p) => [p, b]))) : null;
   }
   const duaCtx = dua && chapter ? { dua, oi, localRefresh, chapterId: chapter.id, versionUri } : null;
   const jumped = oi.focusPassage != null;
@@ -1300,7 +1306,7 @@ async function renderOpenitiBody(body, oi, localRefresh) {
     chapters: (pane) => renderOpenitiChapterList(pane, oi, index, localRefresh, conc, babs, versionUri),
     hadiths: (pane) => renderReaderHadithList(pane, passages, oi, localRefresh, conc),
     text: (pane, head) => renderReaderText(pane, head, passages, oi, localRefresh, conc, heLinks, duaCtx, versionUri, jumped, subjectRef),
-    titles: { chapters: t("Chapters"), hadiths: chapter ? t("Hadith · {n}", { n: num(passages.length) }) : t("Hadith"), text: t("Text") },
+    titles: { chapters: t("Chapters"), hadiths: chapter ? t("Hadith · {n}", { n: num(passages.filter((h) => h.kind === "hadith" || h.kind === "passage").length) }) : t("Hadith"), text: t("Text") },
     tools: openitiReaderTools(index, oi, localRefresh, conc, versionUri, found[1]),
   });
   body.appendChild(reader);
@@ -1344,7 +1350,17 @@ function renderReaderHadithList(pane, passages, oi, localRefresh, conc) {
   if (!passages.length) { pane.appendChild(el("p", "hadith-note hadith-pane-empty", t("Nothing here yet."))); return; }
   const list = el("div", "hadith-reader-list");
   list.dataset.openitiRows = String(passages.length);
+  let lastBab = null;
   for (const h of passages) {
+    const bab = oi.babOf?.get(h.p) ?? null; // a chapter with several sub-chapters: a heading before each one's first hadith
+    if (bab && bab !== lastBab) {
+      const head = el("div", `hadith-reader-bab${bab.p === oi.bab ? " on" : ""}`);
+      head.dataset.openitiBabHead = String(bab.p);
+      head.appendChild(openitiArabicRowName(openitiDisplayTitle(bab.title)));
+      if (bab.count) head.appendChild(el("span", "hadith-row-meta", num(bab.count)));
+      list.appendChild(head);
+      lastBab = bab;
+    }
     const row = el("button", `hadith-reader-row${h.n === oi.passageN ? " on" : ""}`);
     row.type = "button";
     row.dataset.openitiRow = String(h.n);
@@ -1364,6 +1380,8 @@ function renderReaderHadithList(pane, passages, oi, localRefresh, conc) {
     list.appendChild(row);
   }
   pane.appendChild(list);
+  // The chosen hadith (and so its sub-chapter heading) is brought into view: a long chapter would otherwise open at its top.
+  setTimeout(() => { const on = list.querySelector("[aria-current]"); if (on && on.isConnected) on.scrollIntoView({ block: "center" }); }, 0);
 }
 
 function renderReaderText(pane, head, passages, oi, localRefresh, conc, heLinks, duaCtx, versionUri, jumped, subjectRef = null) {
