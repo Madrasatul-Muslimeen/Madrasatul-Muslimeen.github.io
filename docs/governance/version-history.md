@@ -1296,3 +1296,4 @@ total). Allocated by the MMSA Architect.
 16.81: Learn next no longer freezes a phone when it opens again. Allocated by the MMSA Architect.
 16.82: Stumble Surah and Ayah pull-downs. Allocated by the MMSA Architect.
 16.83: Hadith pane lists the whole chapter. Allocated by the MMSA Architect.
+16.84: Bukhari draft kitab names. Allocated by the MMSA Architect.
