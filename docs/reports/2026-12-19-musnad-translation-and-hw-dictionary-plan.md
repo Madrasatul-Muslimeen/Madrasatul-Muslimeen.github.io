@@ -22,3 +22,9 @@
 3. Meanings: Wiktionary via kaikki.org, shown as "suggested, to be checked".
 4. Output: one lazy-loaded data file; the Hadith Word Card's Root, Family and Forms levels read it; every card says it is a draft.
 5. Marks on book-hadith words wait on the Owner's key-shape choice (`hadithword:<book>:<number>:<place>`?).
+
+## D. Dictionary step 1 done: the inventory (measured 19 Dec, all 15 OpenITI books, same tokeniser and Qur'an-root lookup the app uses)
+- 4,743,165 words in all (Musnad Ahmad alone 1,580,305). 98,347 distinct forms.
+- Only about 40% of words have a Qur'an root (36% to 45% per book). **About 60% (2,866,669 words, 78,258 distinct forms) open the Hadith Word Card with no root.**
+- It is a short list in practice: the commonest 5,000 of those forms cover 89.7% of those words, 20,000 cover 96.0%, 50,000 cover 99.0%.
+- So the dictionary can start with the top ~5,000 forms (about 90% of hadith words) and grow in steps.
