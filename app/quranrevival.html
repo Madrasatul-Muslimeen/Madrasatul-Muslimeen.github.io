@@ -8968,8 +8968,16 @@
     let whoState = null;
     function paintWho() {
       if (!whoState) return;
-      whoEl.textContent = whoState.email ? t("Signed in as {email}", { email: whoState.email }) : t("Not signed in.");
+      whoEl.textContent = whoState.email ? t("Signed in as {email}", { email: window.mmShownAs?.(auth.currentUser) ?? whoState.email }) : t("Not signed in.");
       if (whoState.noAccount) whoEl.innerHTML += noAccountMessageHtml();
+      // Study time (15 Dec 2026): the people who sign in are told, before they sign in, what is recorded.
+      if (!whoState.email) {
+        const n = document.createElement("div");
+        n.className = "study-time-notice";
+        n.style.cssText = "font-size:12px;opacity:.8;margin-top:4px";
+        n.innerHTML = `${t("When you're signed in, the app records when you study and how long you spend in each part of it, to help improve it. It never records what you write.")} <a href="privacy.html?back=1">${t("Privacy")}</a>`;
+        whoEl.append(n);
+      }
     }
     const signInBtn = document.getElementById("signInBtn");
     const signOutBtn = document.getElementById("signOutBtn");
@@ -15411,6 +15419,7 @@
         myStatusLoading = false;
         renderMyStatusOverviewNow();
       }
+      publishBoardApproaches();
       // PCF MSA J48 round 3: the vocabulary badge, read after the status so it never holds the list up.
       if (!vocabCtxIsCurrent() && startVocabWheelLoad()) {
         try { await vocabWheelLoad; } catch { /* reported by the load */ }
@@ -20680,6 +20689,39 @@
     /** Decision 58 (#490): one total PER Word Card level (WbW, Root, Family, Taṣrīf, Depth), as the Word Card's whole-Qur'an box shows
         them; undefined while Basic/Depth are not live. A level with no document yet has counted nothing: zero, not "unknown".
         Shared by the Word Card and QR's Explore unlock (the Owner, 14 Dec 2026). */
+    // Knowledge boards (the Owner, 18-19 Dec 2026): the learner's OWN counts, just worked out for their own screens, go to
+    // their board entry -- only with "Show me in the leagues and boards" on (read from the cached profile, no read), only for
+    // the signed-in learner (never a learner a teacher is looking at), and study-boards.js loads by import() only then.
+    function boardsSwitchOn() {
+      try { const p = JSON.parse(localStorage.getItem("mm_study_profile") || "null"); return !!(p && p.ladder && p.userName); } catch { return false; }
+    }
+    function boardsForSelf(personId) {
+      const a = wordProgressActor();
+      return !!personId && a.actorPersonId === personId && boardsSwitchOn();
+    }
+    function publishBoardWords(personId, rows) {
+      if (!boardsForSelf(personId) || !rows) return;
+      const key = { wbw: "wbw", intermediate: "root", basic: "family", tasrif: "tasrif", depth: "depth" };
+      const words = {};
+      for (const r of rows) if (key[r.level] && r.total) words[key[r.level]] = Number(r.total.known ?? 0);
+      import("./js/study-boards.js").then((m) => m.saveBoards({ words })).catch(() => {});
+    }
+    function publishBoardApproaches() {
+      if (!myStatusCache || !boardsForSelf(wordProgressActor().subjectPersonId)) return;
+      setTimeout(() => {
+        try {
+          const appr = {};
+          for (const tr of quranTrackables) {
+            const k = tr.sourceTemplateId || tr.id;
+            if (!/^approach_\d\d$/.test(k)) continue;
+            const tiles = myStatusTilesFor(tr.id, myStatusCache);
+            appr[k] = { s: tiles.surah.achievedOrMastered, a: tiles.ayah.achievedOrMastered };
+          }
+          import("./js/study-boards.js").then((m) => m.saveBoards({ appr })).catch(() => {});
+        } catch (err) { console.warn("Knowledge boards: Approaches not counted", err); }
+      }, 1500);
+    }
+
     async function loadWordLevelTotals({ tenantId, subjectPersonId, wholeQuranTotal }) {
       if (!meaningGroupsLive()) return undefined;
       try {
@@ -20702,7 +20744,9 @@
           }
           // Tab order: WbW, Root, Family, Taṣrīf, Depth.
           const order = ["wbw", "intermediate", "basic", "tasrif", "depth"];
-          return [...wordRows, ...rootRows].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+          const rows = [...wordRows, ...rootRows].sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
+          publishBoardWords(subjectPersonId, rows);
+          return rows;
       } catch { return undefined; }
     }
     /** QR's 50% rule for Explore and the Approaches (the Owner, 14 Dec 2026: "only when all levels of Understanding Words (upto depth) goes

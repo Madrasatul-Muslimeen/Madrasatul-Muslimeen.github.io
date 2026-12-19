@@ -80,7 +80,9 @@ export function mountAccountCard({ tenantRow, personRow = null, getSummary = () 
   const later = el("div", { class: "account-sheet-later", id: "accountCardLater" }, t("More account details will appear here later."));
   // PCF MSA J120 O2: "Get ready for offline". Its script and its file list load the first time the card opens, never at startup (I9).
   const offline = el("div", { id: "accountCardOffline" });
-  sheet.append(header, facts, pickers, offline, later);
+  // Study time (15 Dec 2026): the user name, "Record my study time" and "Show me in the weekly leagues" and the country, loaded on open.
+  const study = el("div", { id: "accountCardStudy", style: "margin:0 0 0.9rem" });
+  sheet.append(header, facts, pickers, study, offline, later);
   overlay.appendChild(sheet);
   document.body.appendChild(overlay);
 
@@ -92,8 +94,11 @@ export function mountAccountCard({ tenantRow, personRow = null, getSummary = () 
   function fillFacts() {
     const s = getSummary() || {};
     facts.textContent = "";
+    // With a user name chosen, the email stays hidden until "Show" is pressed (the Owner, 15 Dec 2026).
+    const userName = window.mmShownAs?.(auth.currentUser) || "";
     const rows = [
       [t("Name"), s.name],
+      [t("User name"), userName],
       [t("Email"), s.email],
       [t("Tenant"), s.tenantName],
       [t("Roles"), s.roles],
@@ -101,7 +106,14 @@ export function mountAccountCard({ tenantRow, personRow = null, getSummary = () 
     for (const [k, v] of rows) {
       if (!v) continue;
       facts.appendChild(el("dt", {}, k));
-      facts.appendChild(el("dd", {}, v));
+      const dd = el("dd", {}, v);
+      if (k === t("Email") && userName) {
+        dd.textContent = "";
+        const b = el("button", { type: "button", style: "min-height:32px" }, t("Show email"));
+        b.addEventListener("click", () => { dd.textContent = v; });
+        dd.appendChild(b);
+      }
+      facts.appendChild(dd);
     }
   }
 
@@ -109,6 +121,13 @@ export function mountAccountCard({ tenantRow, personRow = null, getSummary = () 
   function open(from) {
     opener = from || null;
     fillFacts();
+    if (!study.dataset.loading) {
+      study.dataset.loading = "1";
+      import("./study-time-profile.js").then((m) => m.mountStudySettings(study, { onChange: fillFacts })).catch((err) => {
+        study.textContent = t("Your study settings could not load ({why}).", { why: String(err && err.message || err) });
+        delete study.dataset.loading;
+      });
+    }
     if (!offline.dataset.loading) {
       offline.dataset.loading = "1";
       import("./offline-ready.js").then((m) => m.mountOfflineSection(offline)).catch((err) => {

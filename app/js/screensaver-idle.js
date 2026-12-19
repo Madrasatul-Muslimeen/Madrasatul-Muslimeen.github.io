@@ -66,6 +66,19 @@ let timer = null;
 let armed = false;
 let running = false;
 
+/** True while the Asma screen saver is showing. The study time recorder counts that time under its own name. */
+export function screensaverRunning() { return running; }
+
+/** The name to show for a signed-in person: their user name when they chose one (so the email stays hidden), else null.
+    Set on window so every page's "Signed in as" line can use it without importing anything. */
+function shownAs(user) {
+  try {
+    const p = JSON.parse(localStorage.getItem("mm_study_profile") || "null");
+    return user && p && p.uid === user.uid && p.userName ? p.userName : null;
+  } catch { return null; }
+}
+if (typeof window !== "undefined") window.mmShownAs = shownAs;
+
 function schedule() {
   clearTimeout(timer);
   if (running) return;
@@ -115,6 +128,8 @@ export function armScreensaver() {
     openScreensaverSettings();
   });
   if (disabled() || NEVER_ON.has(pageName())) return;
+  // The study time recorder (study-time.js): loaded a few seconds after the page is up, never on its startup path.
+  setTimeout(() => { import("./study-time.js").then((m) => m.startStudyTime()).catch(() => {}); }, 4000);
   const touch = () => { if (!running) schedule(); };
   for (const ev of ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "scroll", "input"]) {
     window.addEventListener(ev, touch, { passive: true, capture: true });

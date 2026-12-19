@@ -102,4 +102,11 @@ export const TENANT = Object.freeze({
   // Layer 3 — homework
   ASSIGNMENTS: "assignments",
   SUBMISSIONS: "submissions",
+  // Study time (15 Dec 2026): written by study-time.js, study-time-profile.js and study-time-page.js, which name them.
+  STUDY_TIME: "studyTime",
+  STUDY_PROFILES: "studyProfiles",
+  USER_NAMES: "userNames",
+  STUDY_LEAGUE: "studyLeague",
+  STUDY_BOARDS: "studyBoards",
+  APP_FEEDBACK: "appFeedback",
 });

@@ -1,0 +1,267 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================================
+    // STUDY TIME, USER NAMES, THE WEEKLY LEAGUES AND FEEDBACK -- the Owner, 15 Dec 2026 ("Build this feature with your
+    // proposals"; "Let the teacher see student's data"; "Data not deleted"; "Record my data as well as Prime";
+    // "Enabling to have a user name, hide their email address"; "A comparative study ladder with other users"), and
+    // 18 Dec 2026 ("Ladder: Show me a real competetive process for users" ... "Weekly leagues only"; "another
+    // competition about word known ... then approaches By Surah n Ayat"), and 19 Dec 2026 ("Show 3 choices with switch.
+    // ... put their profile icon, enable profile icon with image only of non-living things such as flowers etc").
+    //
+    // FIVE NEW COLLECTIONS, nothing above or below changed:
+    //   studyTime/{uid}__{YYYY-MM-DD}          one person's day: seconds per part of the app, per hour, visits.
+    //                                          Written only by that person. Read by them, the platform admin, and
+    //                                          everyone canRecordFor() lets see that person's study (owner, prime,
+    //                                          a co-enrolled teacher, a guardian) when the day carries a tenant.
+    //   studyProfiles/{uid}                    name, email, chosen user name, two switches, country, and the league
+    //                                          the person plays in. Read by the person and the platform admin only:
+    //                                          the email never reaches other members. The league moves at most one
+    //                                          step, and only when a new week (not in the future) is joined.
+    //   userNames/{lowercase name}             a user name claim, create-only, so no two people share one.
+    //   studyLeague/{w-week}/entries/{uid}     one person's week in the leagues: league, group, points per day (each
+    //                                          day at most 130 and only growing), country and "last seen". Every
+    //                                          signed-in person reads them (that is the league table). Written only by
+    //                                          that person, under their own user name, with the switch on. The
+    //                                          platform admin can hide an entry.
+    //   studyBoards/{uid}                      one person's knowledge boards: words known at each Word card level,
+    //                                          Surahs and Ayat done per Approach, this week's starting counts,
+    //                                          picture, country and "last seen". Every signed-in person reads them.
+    //                                          Written only by that person, under their own user name and picture,
+    //                                          with the switch on; counts within the Qur'an's totals. The platform
+    //                                          admin can hide an entry.
+    //   studyLeague/{w-week}/groups/t{0-4}     the group being filled in each league that week (at most 20), changed
+    //                                          only in the same write that puts the writer into that group.
+    //   appFeedback/{auto id}                  likes, suggestions, issues and comments with a 1-5 satisfaction.
+    //                                          Read by the writer and the platform admin; the admin sets the status
+    //                                          and a reply.
+    // NO delete anywhere (I4, D6; the Owner: "Data not deleted"). No composite index is needed: reads are by id,
+    // or one field (studyTime by date for the admin, a league group by gk, feedback by uid).
+    // =====================================================================
+
+    match /studyTime/{dayKey} {
+      function stOwn() { return signedIn() && dayKey.matches(myUid() + '__[0-9]{4}-[0-9]{2}-[0-9]{2}'); }
+      // The read-before-create probe: a nonexistent document has no data to expose.
+      allow get: if signedIn() && !exists(/databases/$(database)/documents/studyTime/$(dayKey));
+      allow read: if signedIn() && resource.data.uid == myUid();
+      allow read: if isPlatformAdmin();
+      allow read: if signedIn() && resource.data.tenantId is string && resource.data.personId is string
+                  && canRecordFor(resource.data.tenantId, resource.data.personId);
+      allow create: if stOwn()
+                    && d().keys().hasOnly(['uid', 'date', 'tenantId', 'personId', 'sec', 'hours', 'opens', 'sess',
+                                           'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().keys().hasAll(['uid', 'date', 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().uid == myUid() && dayKey == myUid() + '__' + d().date
+                    && d().schemaVersion == 1 && d().createdBy == myUid()
+                    && d().createdAt == request.time && d().updatedAt == request.time
+                    && d().get('sec', {}).size() <= 40 && d().get('hours', {}).size() <= 24
+                    && d().get('sess', {}).size() <= 200
+                    && ((d().get('tenantId', null) == null && d().get('personId', null) == null)
+                        || (d().tenantId is string && d().personId is string && d().personId == myPersonIdIn(d().tenantId)));
+      allow update: if stOwn() && resource.data.uid == myUid()
+                    && d().diff(resource.data).affectedKeys().hasOnly(['sec', 'hours', 'opens', 'sess', 'updatedAt'])
+                    && d().updatedAt == request.time
+                    && d().get('sec', {}).size() <= 40 && d().get('hours', {}).size() <= 24
+                    && d().get('sess', {}).size() <= 200;
+      allow delete: if false;
+    }
+
+    // The profile pictures: non-living things only (the Owner, 19 Dec 2026); study-boards.js PROFILE_ICONS.
+    function studyIconOk(i) {
+      return i == '' || i in ['🌸', '🌷', '🌹', '🌺', '🌻', '🌼', '💐', '🪷', '🍀', '🌿', '🍃', '🍁', '🌳', '🌴', '🌵', '🌾', '🪴', '🌙', '⭐', '🌟', '☀️', '🌈', '❄️', '🌊', '⛰️', '🏝️', '💎', '📘', '📖', '🕌', '🏮', '🕯️', '⏳', '🧭', '🪐', '🌍', '🍎', '🍇', '🍊', '🫒'];
+    }
+
+    match /studyProfiles/{profileUid} {
+      function spNameOk() {
+        return (d().userName == '' && d().userNameLower == '')
+            || (d().userName is string && d().userName.matches('^[A-Za-z0-9][A-Za-z0-9 _.-]{2,23}$')
+                && d().userNameLower == d().userName.lower()
+                && getAfter(/databases/$(database)/documents/userNames/$(d().userNameLower)).data.uid == myUid());
+      }
+      function spCountryOk() { return d().get('country', '') is string && d().get('country', '').matches('^([A-Z]{2})?$'); }
+      function spLeagueOk() {
+        let nl = d().get('league', 0);
+        let ol = resource.data.get('league', 0);
+        let nw = d().get('leagueWeek', '');
+        let ow = resource.data.get('leagueWeek', '');
+        return nl is int && nl >= 0 && nl <= 4 && nw is string
+            && ((nw == ow && nl == ol)
+                || (nw.matches('^w-[0-9]{4}-[0-9]{2}-[0-9]{2}$') && nw > ow
+                    && timestamp.date(int(nw[2:6]), int(nw[7:9]), int(nw[10:12])) <= request.time + duration.value(2, 'd')
+                    && nl - ol <= 1 && ol - nl <= 1));
+      }
+      allow read: if signedIn() && (profileUid == myUid() || isPlatformAdmin());
+      allow create: if signedIn() && profileUid == myUid()
+                    && d().keys().hasOnly(['uid', 'name', 'email', 'userName', 'userNameLower', 'record', 'ladder',
+                                           'country', 'league', 'leagueWeek', 'icon',
+                                           'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().keys().hasAll(['uid', 'userName', 'userNameLower', 'record', 'ladder',
+                                          'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().uid == myUid() && d().record is bool && d().ladder is bool && spNameOk() && spCountryOk()
+                    && studyIconOk(d().get('icon', ''))
+                    && d().get('league', 0) == 0 && d().get('leagueWeek', '') == ''
+                    && d().schemaVersion == 1 && d().createdBy == myUid()
+                    && d().createdAt == request.time && d().updatedAt == request.time;
+      allow update: if signedIn() && profileUid == myUid()
+                    && d().diff(resource.data).affectedKeys().hasOnly(['name', 'email', 'userName', 'userNameLower',
+                                                                        'record', 'ladder', 'country', 'league',
+                                                                        'leagueWeek', 'icon', 'updatedAt'])
+                    && d().record is bool && d().ladder is bool && spNameOk() && spCountryOk() && spLeagueOk()
+                    && studyIconOk(d().get('icon', ''))
+                    && d().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /userNames/{nameLower} {
+      allow get: if signedIn();
+      allow create: if signedIn() && nameLower.matches('^[a-z0-9][a-z0-9 _.-]{2,23}$')
+                    && d().keys().hasOnly(['uid', 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().uid == myUid() && d().schemaVersion == 1 && d().createdBy == myUid()
+                    && d().createdAt == request.time && d().updatedAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /studyLeague/{week} {
+      function lgWeekOk() { return week.matches('^w-[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+      function lgWeekTs() { return timestamp.date(int(week[2:6]), int(week[7:9]), int(week[10:12])); }
+      function lgEntryPath(uid) { return /databases/$(database)/documents/studyLeague/$(week)/entries/$(uid); }
+      function lgProfilePath() { return /databases/$(database)/documents/studyProfiles/$(myUid()); }
+
+      match /entries/{entryUid} {
+        function lgDayOk(day) {
+          return day is string && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+              && timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])) >= lgWeekTs()
+              && timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])) < lgWeekTs() + duration.value(7, 'd');
+        }
+        function lgPointsOk() {
+          return d().dayPts == resource.data.dayPts
+              || (lgDayOk(d().day) && d().dayPts.diff(resource.data.dayPts).affectedKeys().hasOnly([d().day])
+                  && d().dayPts[d().day] is int && d().dayPts[d().day] >= resource.data.dayPts.get(d().day, 0)
+                  && d().dayPts[d().day] <= 130 && d().dayPts.size() <= 7);
+        }
+        allow read: if signedIn();
+        allow create: if signedIn() && entryUid == myUid() && lgWeekOk()
+                      && d().keys().hasOnly(['uid', 'week', 'tier', 'group', 'gk', 'userName', 'country', 'icon', 'day',
+                                             'dayPts', 'lastAt', 'lastMin', 'off', 'hidden',
+                                             'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                      && d().keys().hasAll(['uid', 'week', 'tier', 'group', 'gk', 'userName', 'country', 'day', 'dayPts',
+                                            'lastAt', 'lastMin', 'off', 'hidden',
+                                            'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                      && d().uid == myUid() && d().week == week
+                      && d().tier is int && d().tier == getAfter(lgProfilePath()).data.league
+                      && getAfter(lgProfilePath()).data.leagueWeek == week
+                      && d().group is int
+                      && d().group == getAfter(/databases/$(database)/documents/studyLeague/$(week)/groups/$('t' + string(d().tier))).data.last
+                      && d().gk == 't' + string(d().tier) + 'g' + string(d().group)
+                      && getAfter(lgProfilePath()).data.ladder == true && d().userName != ''
+                      && d().userName == getAfter(lgProfilePath()).data.userName
+                      && d().country == getAfter(lgProfilePath()).data.get('country', '')
+                      && d().get('icon', '') == getAfter(lgProfilePath()).data.get('icon', '')
+                      && d().day == '' && d().dayPts is map && d().dayPts.size() == 0
+                      && d().lastAt == request.time && d().lastMin == 0
+                      && d().off == false && d().hidden == false
+                      && d().schemaVersion == 1 && d().createdBy == myUid()
+                      && d().createdAt == request.time && d().updatedAt == request.time;
+        allow update: if signedIn() && entryUid == myUid()
+                      && d().diff(resource.data).affectedKeys().hasOnly(['userName', 'country', 'icon', 'day', 'dayPts',
+                                                                          'lastAt', 'lastMin', 'off', 'updatedAt'])
+                      && d().updatedAt == request.time && d().off is bool && d().day is string
+                      && (d().lastAt == resource.data.lastAt || d().lastAt == request.time)
+                      && d().lastMin is int && d().lastMin >= 0 && d().lastMin <= 1440
+                      && lgPointsOk()
+                      && (d().off == true
+                          ? d().dayPts == resource.data.dayPts
+                          : (get(lgProfilePath()).data.ladder == true
+                             && d().userName == get(lgProfilePath()).data.userName
+                             && d().country == get(lgProfilePath()).data.get('country', '')
+                             && d().get('icon', '') == get(lgProfilePath()).data.get('icon', '')));
+        allow update: if isPlatformAdmin()
+                      && d().diff(resource.data).affectedKeys().hasOnly(['hidden', 'updatedAt'])
+                      && d().hidden is bool && d().updatedAt == request.time;
+        allow delete: if false;
+      }
+
+      match /groups/{tierKey} {
+        // Changed only in the write that puts the writer into the group it now names (the join).
+        function lgJoining() {
+          return lgWeekOk() && tierKey.matches('^t[0-4]$')
+              && !exists(lgEntryPath(myUid())) && existsAfter(lgEntryPath(myUid()))
+              && getAfter(lgEntryPath(myUid())).data.group == d().last
+              && 't' + string(getAfter(lgEntryPath(myUid())).data.tier) == tierKey;
+        }
+        allow read: if signedIn();
+        allow create: if signedIn() && d().keys().hasOnly(['last', 'count', 'updatedAt'])
+                      && d().last == 1 && d().count == 1 && d().updatedAt == request.time && lgJoining();
+        allow update: if signedIn() && d().diff(resource.data).affectedKeys().hasOnly(['last', 'count', 'updatedAt'])
+                      && d().updatedAt == request.time
+                      && ((d().last == resource.data.last && d().count == resource.data.count + 1 && resource.data.count < 20)
+                          || (d().last == resource.data.last + 1 && d().count == 1 && resource.data.count >= 20))
+                      && lgJoining();
+        allow delete: if false;
+      }
+    }
+
+    match /studyBoards/{boardUid} {
+      function sbProfile() { return get(/databases/$(database)/documents/studyProfiles/$(myUid())).data; }
+      function sbCount(m, k, max) { return !(k in m) || (m[k] is int && m[k] >= 0 && m[k] <= max); }
+      function sbWordsOk(m) {
+        return m is map && m.keys().hasOnly(['wbw', 'root', 'family', 'tasrif', 'depth'])
+            && sbCount(m, 'wbw', 77429) && sbCount(m, 'root', 1642) && sbCount(m, 'family', 74122)
+            && sbCount(m, 'tasrif', 1642) && sbCount(m, 'depth', 1642);
+      }
+      function sbBodyOk() {
+        return sbWordsOk(d().words) && sbWordsOk(d().bwords)
+            && d().appr is map && d().appr.size() <= 40 && d().bappr is map && d().bappr.size() <= 40
+            && d().bw is string && d().bw.matches('^(w-[0-9]{4}-[0-9]{2}-[0-9]{2})?$')
+            && d().country is string && d().country.matches('^([A-Z]{2})?$')
+            && d().icon is string && studyIconOk(d().icon) && d().off is bool;
+      }
+      function sbMineOk() {
+        return d().off == true
+            || (sbProfile().ladder == true && d().userName != '' && d().userName == sbProfile().userName
+                && d().country == sbProfile().get('country', '') && d().icon == sbProfile().get('icon', ''));
+      }
+      allow read: if signedIn();
+      allow create: if signedIn() && boardUid == myUid()
+                    && d().keys().hasOnly(['uid', 'userName', 'country', 'icon', 'words', 'appr', 'bw', 'bwords', 'bappr',
+                                           'lastAt', 'off', 'hidden', 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().keys().hasAll(['uid', 'userName', 'country', 'icon', 'words', 'appr', 'bw', 'bwords', 'bappr',
+                                          'lastAt', 'off', 'hidden', 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().uid == myUid() && d().hidden == false && d().off == false && sbBodyOk() && sbMineOk()
+                    && d().lastAt == request.time && d().schemaVersion == 1 && d().createdBy == myUid()
+                    && d().createdAt == request.time && d().updatedAt == request.time;
+      allow update: if signedIn() && boardUid == myUid()
+                    && d().diff(resource.data).affectedKeys().hasOnly(['userName', 'country', 'icon', 'words', 'appr', 'bw',
+                                                                        'bwords', 'bappr', 'lastAt', 'off', 'updatedAt'])
+                    && sbBodyOk() && sbMineOk()
+                    && (d().lastAt == resource.data.lastAt || d().lastAt == request.time)
+                    && d().updatedAt == request.time;
+      allow update: if isPlatformAdmin()
+                    && d().diff(resource.data).affectedKeys().hasOnly(['hidden', 'updatedAt'])
+                    && d().hidden is bool && d().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /appFeedback/{feedbackId} {
+      allow read: if signedIn() && (resource.data.uid == myUid() || isPlatformAdmin());
+      allow create: if signedIn()
+                    && d().keys().hasOnly(['uid', 'kind', 'rating', 'text', 'feature', 'app', 'version', 'device',
+                                           'status', 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'])
+                    && d().uid == myUid() && d().kind in ['like', 'suggestion', 'issue', 'comment']
+                    && (d().rating == null || (d().rating is int && d().rating >= 1 && d().rating <= 5))
+                    && d().text is string && d().text.size() <= 2000
+                    && d().feature is string && d().feature.size() <= 40
+                    && d().app in ['msa', 'qr'] && d().version is string && d().version.size() <= 20
+                    && d().device in ['phone', 'tablet', 'computer'] && d().status == 'new'
+                    && d().schemaVersion == 1 && d().createdBy == myUid()
+                    && d().createdAt == request.time && d().updatedAt == request.time;
+      allow update: if isPlatformAdmin()
+                    && d().diff(resource.data).affectedKeys().hasOnly(['status', 'reply', 'updatedAt'])
+                    && d().status in ['new', 'seen', 'planned', 'done']
+                    && d().get('reply', '') is string && d().get('reply', '').size() <= 2000
+                    && d().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}
