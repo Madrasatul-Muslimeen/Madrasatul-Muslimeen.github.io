@@ -22732,7 +22732,7 @@
         closeLearnNextSheet();
         await openWordOccurrenceAt(surah, ayah, position, "read");
         const undo = landVocabWord(surah, ayah, position);
-        setAppReturn(t("Back to Learn next"), "", () => { renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
+        setAppReturn(t("Back to Learn next"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
       }
     }
     async function openLearnNextSheet() {
@@ -22802,7 +22802,7 @@
       await openWordOccurrenceAt(surah, ayah, position, "read");
       const undo = landVocabWord(surah, ayah, position); // J54
       // The way-back law (decision 86): the list again, at the same place.
-      setAppReturn(t("Back to Learn next"), "", () => { renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
+      setAppReturn(t("Back to Learn next"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
     }
 
     /**

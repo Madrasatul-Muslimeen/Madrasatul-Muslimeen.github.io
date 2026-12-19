@@ -3493,3 +3493,4 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.78** (2026-12-18): Invited accounts get an account record.
 - **v16.79** (2026-12-19): Study time, user names, weekly leagues, knowledge boards and feedback.
 - **v16.80** (2026-12-19): Scholars Database v1.31: classical sources for the research columns.
+- **v16.81** (2026-12-19): Learn next no longer freezes a phone when it opens again.

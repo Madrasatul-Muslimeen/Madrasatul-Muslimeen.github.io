@@ -25242,3 +25242,12 @@ The Owner, 18 Dec 2026: "Yes, check with classical works. Wikipedia is not our p
 - Fixed: the session handover had conflict markers left from v16.76; both lines are kept.
 - QuranRevival Knowledge: one RELEASES line.
 - v16.79 is RESERVED in the ledger for PR #2010, which merges first; the next free number is v16.81.
+
+## v16.81 — 19 Dec 2026 (Sydney) — Learn next no longer freezes a phone when it opens again
+
+The Owner's bug report (ABR reproduced it): Learn next > Word groups > a word > an example āyah > "Back to Learn next", and then nothing scrolls. Any second opening of Learn next under 900 px did it, from v15.08.
+
+- `app/js/home-window.js` `placeAtHome()`: with no home rect (a phone, or before the home window was placed) it now also clears inline `right`, `bottom` and `transform`. `minimise.js` `floatRoot()` runs once per sheet (`data-mm-float`) and pins `right: auto`, `bottom: auto`, `transform: none` with the first opening's size; the old null branch cleared only `left`/`top`/`width`/`height`, so a reopened sheet grew to its whole list's height. Learn next (`showLearnNextSheet`) and Known words (`openVocabulary`) both go through it.
+- `app/quranrevival.html`: both "Back to Learn next" ways back (from Word groups and from a Learn next row) close the Word card (`closeWordCard` + `clearWordCardMounts`, the walk's pattern) before the list opens again, so the card no longer stays open behind it.
+- Not changed: the Āyah card's ← Back sitting under the Word card's legend button needs a real phone to check; left for the Architect.
+- QuranRevival Knowledge: one RELEASES line.
