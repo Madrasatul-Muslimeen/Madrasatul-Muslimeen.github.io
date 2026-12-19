@@ -5083,6 +5083,7 @@ export const BN = {
   "Where to read the tafsīr": "তাফসীর কোথায় পড়বেন",
   "Words": "শব্দ",
   "Meaning in this hadith": "এই হাদীসে অর্থ",
+  "No meaning is listed for this word yet. Nothing is guessed here.": "এই শব্দের কোনো অর্থ এখনও তালিকাভুক্ত নেই। এখানে কিছু অনুমান করা হয়নি।",
   "HadeethEnc gives no meaning for this word. Nothing is guessed here.": "এই শব্দের কোনো অর্থ HadeethEnc দেয়নি। এখানে কিছু অনুমান করা হয়নি।",
   "Source: HadeethEnc's list of word meanings for this hadith.": "উৎস: এই হাদীসের জন্য HadeethEnc-এর শব্দার্থের তালিকা।",
   "Word {n} of {total}": "শব্দ {n} / {total}",
