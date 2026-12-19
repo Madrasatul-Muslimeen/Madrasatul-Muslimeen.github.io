@@ -63,9 +63,10 @@ function levelBody(i, ctx) {
   const body = el("div", "hwc-body");
   if (i === 0) {
     const w = well(t("Meaning in this hadith"));
-    w.appendChild(wm ? el("p", null, wm.meaning || "—") : noData(t("HadeethEnc gives no meaning for this word. Nothing is guessed here.")));
+    if (wm?.meaning) w.appendChild(el("p", null, wm.meaning));
+    else if (!entry?.[3]) w.appendChild(wm ? el("p", null, "—") : noData(t("HadeethEnc gives no meaning for this word. Nothing is guessed here.")));
     if (wm) w.appendChild(el("p", "hwc-src", t("Source: HadeethEnc's list of word meanings for this hadith.")));
-    if (!wm && entry?.[3]) { w.appendChild(el("p", null, cleanGloss(entry[3]))); w.appendChild(suggested()); }
+    if (!wm?.meaning && entry?.[3]) { w.appendChild(el("p", null, cleanGloss(entry[3]))); w.appendChild(suggested()); }
     body.appendChild(w);
     body.appendChild(well(t("Word {n} of {total}", { n: num(tok.pos), total: num(tokens.length) })));
   } else if (i === 1) {
