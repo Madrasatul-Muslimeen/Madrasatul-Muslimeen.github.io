@@ -3488,10 +3488,8 @@ This session's own MMSA-only PCF check was deleted, with the first PCF, on the O
 - **v16.72** (2026-12-17): Nasa'i Sughra bab names.
 - **v16.73** (2026-12-17): Ibn al-Sunni bab names.
 - **v16.74** (2026-12-17): Learn next: the four switches in one row; Word groups scroll hardening.
-<<<<<<< HEAD
 - **v16.75** (2026-12-18): Five fixes for a Bangla reader: the wheel, "The Map", the language switch, the Word card and Vocabulary, Home and Back on the Read bar.
-=======
 - **v16.76** (2026-12-17): Scholars Database v1.18.
->>>>>>> 362c678 (v16.76: Scholars Database v1.18 (century box sizing, Focus, arrow lines, pop-up boxes, two research columns))
 - **v16.78** (2026-12-18): Invited accounts get an account record.
 - **v16.79** (2026-12-19): Study time, user names, weekly leagues, knowledge boards and feedback.
+- **v16.80** (2026-12-19): Scholars Database v1.31: classical sources for the research columns.

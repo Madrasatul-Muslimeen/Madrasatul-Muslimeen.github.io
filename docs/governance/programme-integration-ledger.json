@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.79",
+    "version": "16.80",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -8945,8 +8945,20 @@
     {
       "version": "16.79",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Study time per user, user names and pictures, weekly leagues with country and last seen, knowledge boards and the Approach wheel, and feedback, in MSA and QR (the Owner, 15, 18 and 19 Dec 2026).",
+      "integration": {
+        "authorizedOn": "2026-12-19",
+        "integratedOn": "2026-12-19",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.80",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Scholars Database v1.31: classical sources for the research columns, per-column resize, generation by era.",
       "integration": {
         "authorizedOn": "2026-12-19",
         "integratedOn": "2026-12-19",
@@ -8955,8 +8967,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.80",
+  "nextUnallocated": "16.81",
   "nextUnallocatedNote": [
+    "v16.80 was allocated to Scholars Database v1.31, 2026-12-19.",
     "v16.79 was allocated to Study time, user names, weekly leagues, knowledge boards and feedback, 2026-12-19.",
     "v16.78 was allocated to Invited accounts get an account record, 2026-12-18.",
     "v16.77 is NOT USED: it was first taken by PR #2010 (study time, user names, weekly leagues and feedback), which is held on an Owner design decision and takes a new number when it merges. Set by the main chat, 2026-12-18.",
