@@ -1122,4 +1122,6 @@ Any new ID scheme must coexist with all four (I16, D3).
 The phase list (0 Foundation to 15+ Reserved), the Phase 5 cutover gate and the August 2026
 cutover and deployment notes **moved to the end of `docs/governance/brief-history.md` on
 19 Dec 2026**, unchanged, under the Owner's lean-session-start rule. Open it only when a job
-needs that background. **Phase 5 is still the gate** for any cutover of an old app.
+needs that background. **Phase 5 is still the gate** for any cutover of an old app, and the
+authoritative phase status still lives in `PHASE-5-STATUS.md` and the other `PHASE-*-STATUS.md`
+files at the repository root.
