@@ -366,8 +366,13 @@ td.cfolded { background-image: repeating-linear-gradient(135deg, transparent 0 6
 /* a scholar's pop-up from the name cell */
 td.name .npop { float: right; min-height: 28px; min-width: 30px; padding: 0 6px; margin: -4px -4px 0 6px; font-size: 0.9rem; color: var(--accent); border-color: var(--accent); background: var(--surface); }
 /* century and filter pop-outs: the list to the right of the boxes, details below */
-.cpgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 12px; align-items: start; }
-@media (max-width: 700px) { .cpgrid { grid-template-columns: 1fr; } }
+/* v1.56: the century card's boxes, list first, each resized from any side or corner; the bottom stays inside the pop-up */
+.cpgrid { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+.cpbox { position: relative; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--bg); overflow: auto; width: min(var(--cpw, 340px), 100%); height: var(--cph, auto); max-height: var(--cpmax, 70vh); }
+.cpbox.cperas { width: min(var(--cpw, 420px), 100%); flex: 1 1 auto; }
+.cpbox.cplist.wide .plist { column-count: 2; column-gap: 22px; }
+.cpbox.cplist.wide .plist li { break-inside: avoid; }
+.cp2 { margin-left: 8px; min-height: 0; padding: 1px 8px; font: 600 0.72rem var(--sans); border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); cursor: pointer; }
 .cpgrid .psub { margin-top: 0; }
 .pdates { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .cpdetail { margin-top: 14px; border-top: 2px solid var(--rule-strong); padding-top: 10px; }
@@ -441,7 +446,7 @@ let topFolded = false; try { topFolded = localStorage.getItem("sdb-top-folded") 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const cnum = c => parseInt(String(c).match(/\d+/)?.[0] || "0", 10);
 const ord = n => n + ([, "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
-// v1.31: the Owner's generation by era. Every Ṣaḥābī is the 1st; anyone else counts as the era he was formed in (never below the 2nd).
+// v1.22: the Owner's generation by era. Every Ṣaḥābī is the 1st; anyone else counts as the era he was formed in (never below the 2nd).
 const eraGen = r => r.genNo === 1 ? 1 : Math.max(2, r.eraNo || 2);
 const deathAH = r => { const m = String(r.lifeAH).match(/(\d+)\s*AH/g); return m ? parseInt(m[m.length - 1], 10) : 9999; };
 const needsCheck = r => !!(r.draft || r.draftNew || r.authorityDraft || r.genDraft || r.eraDraft || r.ulamaDraft || r.fatwaDraft || r.checkDraft);
@@ -450,9 +455,9 @@ const app = document.getElementById("app");
 const BARS = [["title", "Title"], ["menu", "Menu bar"], ["status", "Message line"], ["count", "Count line"], ["focus", "Folded-centuries bar"], ["filters", "Filter row"], ["letters", "Column letters"], ["notes", "Century notes"]];
 const HEADS = [["green", "Deep green"], ["teal", "Teal blue"], ["maroon", "Maroon"], ["slate", "Dark slate (old)"]];
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } };
-let hiddenBars = new Set(store("sdb-bars") || []), headColour = store("sdb-head") || "green", frz = store("sdb-freeze") || "r2";
+let hiddenBars = new Set(store("sdb-bars") || []), headColour = store("sdb-head") || "green", frz = store("sdb-freeze") || (innerWidth < 1000 ? "0" : "r2");
 // v1.17 view settings, kept on this device: folded columns, the century bar's freeze, the date chips, the Khalīfahs list, the pop-up boxes
-let foldCols = new Set(store("sdb-foldcols") || []), cfrz = store("sdb-cfreeze") || "bar", showDates = store("sdb-dates") ?? true, showRulers = store("sdb-rulers") ?? true, pfLay = store("sdb-pf") || {};
+let foldCols = new Set(store("sdb-foldcols") || []), cfrz = store("sdb-cfreeze") || (innerWidth < 1000 ? "scroll" : "bar"), showDates = store("sdb-dates") ?? true, showRulers = store("sdb-rulers") ?? true, pfLay = store("sdb-pf") || {};
 let qf = null, fstate = { cat: "kind", sub: null };
 
 app.innerHTML = `<div class="wrap">
@@ -463,6 +468,7 @@ app.innerHTML = `<div class="wrap">
       <div class="mlist" role="menu"><button type="button" id="saveBtn2" role="menuitem">Save <kbd>Ctrl</kbd>+<kbd>S</kbd></button><button type="button" id="dlBtn" role="menuitem">Download .html (editable copy)</button><button type="button" id="csvBtn" role="menuitem">Download .csv (for Excel)</button></div></div>
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">Edit</button>
       <div class="mlist" role="menu"><button type="button" id="undoBtn" role="menuitem" disabled>↶ Undo <kbd>Ctrl</kbd>+<kbd>Z</kbd></button><button type="button" id="redoBtn" role="menuitem" disabled>↷ Redo <kbd>Ctrl</kbd>+<kbd>Y</kbd></button><button type="button" id="addBtn" role="menuitem">+ Add a scholar</button></div></div>
+    <button type="button" class="mtopf" id="frzTop" aria-pressed="false" title="Turn the frozen columns, column titles and century bar on or off">❄ Freeze: Off</button>
     <button type="button" class="mtopf" id="filterTop" aria-haspopup="true" aria-expanded="false" data-fmenu>Filter ▾</button>
     <div class="menu"><button type="button" class="mtop" aria-haspopup="true" aria-expanded="false">View</button>
       <div class="mlist" role="menu"><label class="mrow">Show <select id="typeSel"><option value="">All rows</option><option value="draft">Drafts to check</option>${Object.keys(TYPES).map(t => `<option value="${t}">${TYPES[t]}</option>`).join("")}</select></label>
@@ -644,6 +650,9 @@ function stickCenturies() {
 }
 let stickRaf = 0;
 function scrollRowTop(tr) { const sc = $("tbl").parentElement; if (tr) sc.scrollTop = Math.max(0, tr.offsetTop - (document.body.classList.contains("nofrzrows") ? 0 : $("thd").offsetHeight)); }
+// v1.56 (the Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see anything on freeze panes"):
+// one switch on the menu bar turns the frozen panes and the stuck century bar off, and back on as they were. Off at first on phones and tablets.
+function frzLabel() { const b = $("frzTop"); if (!b) return; const on = frz !== "0" || cfrz !== "scroll"; b.textContent = "❄ Freeze: " + (on ? "On" : "Off"); b.setAttribute("aria-pressed", String(on)); }
 function freeze() {
   const t = $("tbl"); if (!t) return;
   for (const el of t.querySelectorAll(".frz")) { el.classList.remove("frz", "frz-edge"); el.style.left = ""; }
@@ -661,7 +670,7 @@ function applyLook() {
   for (const [k] of BARS) document.body.classList.toggle("hide-" + k, hiddenBars.has(k));
   $("menuBack").hidden = !hiddenBars.has("menu");
   for (const b of document.querySelectorAll("[data-bar]")) b.checked = !hiddenBars.has(b.dataset.bar);
-  $("headSel").value = headColour; $("frzSel").value = frz;
+  $("headSel").value = headColour; $("frzSel").value = frz; frzLabel();
   document.body.classList.toggle("nodates", !showDates); document.body.classList.toggle("norulers", !showRulers);
   $("cfrzSel").value = cfrz; $("datesChk").checked = showDates; $("rulersChk").checked = showRulers;
   document.documentElement.style.setProperty("--hrow", ($("hrow")?.offsetHeight || 58) + "px");
@@ -940,15 +949,21 @@ $("focusbar").addEventListener("click", e => { if (e.target.closest('[data-act="
 $("topBtn").addEventListener("click", () => setTop(!topFolded));
 $("topBtn2").addEventListener("click", () => setTop(!topFolded));
 // v1.14 view settings
+$("frzTop").addEventListener("click", () => {
+  const on = frz !== "0" || cfrz !== "scroll";
+  if (on) { store("sdb-frzlast", [frz, cfrz]); frz = "0"; cfrz = "scroll"; }
+  else { const l = store("sdb-frzlast") || ["r2", "bar"]; frz = l[0] === "0" && l[1] === "scroll" ? "r2" : l[0]; cfrz = l[0] === "0" && l[1] === "scroll" ? "bar" : l[1]; }
+  store("sdb-freeze", frz); store("sdb-cfreeze", cfrz); applyLook(); stickCenturies(); status(on ? "Freeze is off: nothing stays fixed while you scroll." : "Freeze is on again.");
+});
 $("frzSel").addEventListener("change", e => { frz = e.target.value; store("sdb-freeze", frz); freeze(); status(frz === "0" ? "Nothing is frozen." : `Frozen: ${e.target.selectedOptions[0].textContent.toLowerCase()}.`); });
 $("headSel").addEventListener("change", e => { headColour = e.target.value; store("sdb-head", headColour); applyLook(); });
 app.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.bar; if (!k) return; e.target.checked ? hiddenBars.delete(k) : hiddenBars.add(k); store("sdb-bars", [...hiddenBars]); applyLook(); if (k === "menu" && !e.target.checked) status("The menu bar is hidden. ☰ Menu brings it back."); });
 $("focusBack").addEventListener("click", () => { setFocusMode(false); foldC.clear(); refold(); status("Showing every century."); });
 $("menuBack").addEventListener("click", () => { hiddenBars.delete("menu"); store("sdb-bars", [...hiddenBars]); applyLook(); });
-addEventListener("resize", () => { freeze(); stickCenturies(); });
+addEventListener("resize", () => { freeze(); stickCenturies(); for (const p of panels) fitCp(p); });
 // v1.17
 $("tbl").parentElement.addEventListener("scroll", () => { if (!stickRaf) stickRaf = requestAnimationFrame(() => { stickRaf = 0; stickCenturies(); }); }, { passive: true });
-$("cfrzSel").addEventListener("change", e => { cfrz = e.target.value; store("sdb-cfreeze", cfrz); stickCenturies(); status(`Century bar: ${e.target.selectedOptions[0].textContent.toLowerCase()}.`); });
+$("cfrzSel").addEventListener("change", e => { cfrz = e.target.value; store("sdb-cfreeze", cfrz); stickCenturies(); frzLabel(); status(`Century bar: ${e.target.selectedOptions[0].textContent.toLowerCase()}.`); });
 $("datesChk").addEventListener("change", e => { showDates = e.target.checked; store("sdb-dates", showDates); applyLook(); render(); });
 $("rulersChk").addEventListener("change", e => { showRulers = e.target.checked; store("sdb-rulers", showRulers); applyLook(); render(); });
 $("unfoldCols").addEventListener("click", () => { foldCols.clear(); store("sdb-foldcols", []); buildHead(); render(); status("Every column is open."); });
@@ -1045,7 +1060,9 @@ function panelBody(p) {
   if (p.kind === "e") return `<p class="pintro">Claude's proposal, to check. Each scholar is placed by the period of their formative years (about age 25, or 30 years before death when the birth year is unknown), and by region where the region had its own history. Each group is also a tag at the end of every scholar's Approaches, like “Era H6 Mongol & Mamluk”, kept after the other approaches and marked as Claude's draft. To filter by one, type its tag in the box under Approaches, or press its button here.</p><ol class="eralist">${(DATA.eraScheme || []).map(e => `<li><b>${esc(e.code)} · ${esc(e.name)}</b> <small>${esc(e.years)} · ${e.count} scholars</small><span>${esc(e.events)}</span><button type="button" data-era="${esc(e.code)}" data-tag="${esc(e.tag || "")}">Show these scholars</button></li>`).join("")}</ol><p class="pnote">Regions marked inside a group: al-Andalus & the Maghrib; Transoxiana & Khurāsān; the Indian subcontinent; Ottoman Anatolia & the Balkans; Yemen; West Africa.</p>`;
   if (p.kind === "c") {
     const rows = DATA.rows.filter(r => cnum(r.century) === p.key).sort((a, b) => deathAH(a) - deathAH(b));
-    return `<div class="cpgrid"><div>${eraChipsHTML(p.key)}</div><div><h4 class="psub">Scholars who died in this century (${rows.length})</h4>${plistHTML(rows, p)}</div></div>${detailHTML(p)}`;
+    const cs = k => { const s = (pfLay.cp || {})[k] || []; return [s[0] ? `--cpw:${s[0]}px` : "", s[1] ? `--cph:${s[1]}px` : ""].filter(Boolean).join(";"); };
+    const wide = ((pfLay.cp || {}).list || [])[0] >= 520;
+    return `<p class="pnote">Click a name to open that scholar in a pop-up of its own. Drag any side or corner of a box to resize it; widen the list and it takes two columns. Double-click a box's edge to put its size back.</p><div class="cpgrid"><div class="cpbox cplist${wide ? " wide" : ""}" data-cp="list" style="${cs("list")}"><h4 class="psub">Scholars who died in this century (${rows.length}) <button type="button" class="cp2" data-cp2="1" title="Two columns, or back to one">⇔ ${wide ? "One column" : "Two columns"}</button></h4>${plistHTML(rows, p)}${HANDLES}</div><div class="cpbox cperas" data-cp="eras" style="${cs("eras")}">${eraChipsHTML(p.key)}${HANDLES}</div></div>`;
   }
   return scholarHTML(rowOf(p.key));
 }
@@ -1078,7 +1095,8 @@ function openPanel(kind, key) {
   const p = { kind, key, el }; panels.push(p); $("panels").appendChild(el);
   fillPanel(p); front(p); wirePanel(p); return p;
 }
-function fillPanel(p) { const pb = p.el.querySelector(".pb"), y = pb.scrollTop; p.el.querySelector(".pt").textContent = panelTitle(p); p.el.setAttribute("aria-label", panelTitle(p)); pb.innerHTML = panelBody(p); pb.scrollTop = y; }
+function fitCp(p) { const pb = p.el.querySelector(".pb"); if (p.kind === "c") pb.style.setProperty("--cpmax", Math.max(140, pb.clientHeight - 64) + "px"); }
+function fillPanel(p) { const pb = p.el.querySelector(".pb"), y = pb.scrollTop; p.el.querySelector(".pt").textContent = panelTitle(p); p.el.setAttribute("aria-label", panelTitle(p)); pb.innerHTML = panelBody(p); pb.scrollTop = y; fitCp(p); }
 function refreshPanels() { for (const p of panels) fillPanel(p); }
 function front(p) { p.el.style.zIndex = ++zTop; }
 function closePanel(p) { p.el.remove(); panels.splice(panels.indexOf(p), 1); }
@@ -1089,10 +1107,15 @@ function wirePanel(p) {
   el.querySelector(".pmax").addEventListener("click", () => {
     if (p.saved) { Object.assign(el.style, p.saved); p.saved = null; }
     else { p.saved = { left: el.style.left, top: el.style.top, width: el.style.width, height: el.style.height }; Object.assign(el.style, { left: "8px", top: "8px", width: (innerWidth - 16) + "px", height: (innerHeight - 16) + "px" }); }
+    fitCp(p);
   });
   const pb = el.querySelector(".pb");
   pb.addEventListener("click", e => {
-    const pk = e.target.closest("[data-pick]"); if (pk) { p.pick = pk.dataset.pick; fillPanel(p); pb.querySelector(".cpdetail")?.scrollIntoView({ block: "nearest" }); return; }
+    const c2 = e.target.closest("[data-cp2]"); if (c2) { pfLay.cp = pfLay.cp || {}; const s = pfLay.cp.list || []; pfLay.cp.list = [s[0] >= 520 ? 340 : 660, s[1] || 0]; store("sdb-pf", pfLay); fillPanel(p); return; }
+    const pk = e.target.closest("[data-pick]");
+    if (pk && p.kind === "c") { p.pick = pk.dataset.pick; for (const b of pb.querySelectorAll("[data-pick]")) b.classList.toggle("on", b === pk); const sp = openPanel("s", pk.dataset.pick), r = el.getBoundingClientRect();
+      if (sp && !sp.moved) { sp.moved = true; const w = sp.el.offsetWidth, room = innerWidth - r.right - 8; if (room >= Math.min(w, 320)) { sp.el.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right + 8)) + "px"; sp.el.style.top = Math.max(8, r.top) + "px"; } } return; }
+    if (pk) { p.pick = pk.dataset.pick; fillPanel(p); pb.querySelector(".cpdetail")?.scrollIntoView({ block: "nearest" }); return; }
     const ly = e.target.closest("[data-lay]"); if (ly) { if (ly.dataset.lay === "reset") pfLay = {}; else pfLay.lay = ly.dataset.lay; store("sdb-pf", pfLay); refreshPanels(); return; }
     const uf = e.target.closest("[data-ufilter]"); if (uf) { const cat = fcats().find(c => c.id === "ulama"), sub = cat.subs.find(s => s.id === uf.dataset.ufilter); if (sub) { fstate = { cat: "ulama", sub: sub.id }; applySub(cat, sub); } return; }
     const eb = e.target.closest("[data-era]");
@@ -1115,6 +1138,11 @@ function wirePanel(p) {
   pb.addEventListener("pointerdown", e => { const hd = e.target.closest(".pf > .bh"); if (!hd) return; const dl = hd.closest(".pfields");
     boxDrag(e, hd, (w, hh) => { if (w != null) { dl.style.setProperty("--pfw", Math.min(w, dl.clientWidth) + "px"); dl.classList.add("pfw"); } if (hh != null) dl.style.setProperty("--pfh", hh + "px"); },
       () => { const w = parseInt(dl.style.getPropertyValue("--pfw")) || 0, hh = parseInt(dl.style.getPropertyValue("--pfh")) || 0; pfLay.sz = [w, hh]; delete pfLay.size; store("sdb-pf", pfLay); refreshPanels(); }); });
+  // v1.56: the century card's boxes resize from any side or corner, each on its own; never past the pop-up's bottom
+  pb.addEventListener("pointerdown", e => { const hd = e.target.closest(".cpbox > .bh"); if (!hd) return; const bx = hd.parentElement, k = bx.dataset.cp;
+    boxDrag(e, hd, (w, hh) => { if (w != null) { w = Math.min(w, pb.clientWidth - 8); bx.style.setProperty("--cpw", w + "px"); if (k === "list") bx.classList.toggle("wide", w >= 520); } if (hh != null) bx.style.setProperty("--cph", Math.min(hh, pb.clientHeight - 16) + "px"); },
+      () => { pfLay.cp = pfLay.cp || {}; pfLay.cp[k] = [parseInt(bx.style.getPropertyValue("--cpw")) || 0, parseInt(bx.style.getPropertyValue("--cph")) || 0]; store("sdb-pf", pfLay); fillPanel(p); }); });
+  pb.addEventListener("dblclick", e => { const ch = e.target.closest(".cpbox > .bh"); if (ch) { if (pfLay.cp) delete pfLay.cp[ch.parentElement.dataset.cp]; store("sdb-pf", pfLay); fillPanel(p); return; } });
   pb.addEventListener("dblclick", e => { if (e.target.closest(".pf > .bh")) { pfLay.sz = []; store("sdb-pf", pfLay); refreshPanels(); return; } pEditAt(e.target); });
   const drag = (handle, fn) => handle.addEventListener("pointerdown", e => {
     if (e.button !== 0 || e.target.closest("button")) return; e.preventDefault();
@@ -1132,6 +1160,7 @@ function wirePanel(p) {
     if (d.includes("s")) el.style.height = Math.max(MINH, r.h + dy) + "px";
     if (d.includes("w")) { const w = Math.max(MINW, r.w - dx); el.style.width = w + "px"; el.style.left = (r.l + r.w - w) + "px"; }
     if (d.includes("n")) { const hh = Math.max(MINH, r.h - dy); el.style.height = hh + "px"; el.style.top = Math.max(0, r.t + r.h - hh) + "px"; }
+    fitCp(p);
   });
 }
 
@@ -1246,7 +1275,7 @@ applyLook();
   tr.classList.add("jump"); tr.tabIndex = -1;
   requestAnimationFrame(() => { const nm = tr.querySelector("td.name"); if (nm) scrollCellIntoView(nm); else tr.scrollIntoView({ block: "center" }); tr.focus({ preventScroll: true }); });
 })();
-// v1.31: drag a column's right edge to set its own width; a click on the edge still folds it.
+// v1.22: drag a column's right edge to set its own width; a click on the edge still folds it.
 function colwCSS() { const w = DATA.colW || {}; let s = document.getElementById("colw"); if (!s) { s = document.createElement("style"); s.id = "colw"; document.head.appendChild(s); }
   s.textContent = Object.keys(w).filter(id => /^[\w-]+$/.test(id)).map(id => `th[data-sort="${id}"]:not(.cfolded), td[data-col="${id}"]:not(.cfolded) { width: ${+w[id]}px !important; min-width: ${+w[id]}px !important; max-width: ${+w[id]}px !important; overflow-wrap: anywhere; }`).join("\n"); }
 let rsJust = false;
