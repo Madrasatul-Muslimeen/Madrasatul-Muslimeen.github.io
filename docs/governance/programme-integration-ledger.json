@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.85",
+    "version": "16.87",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9017,7 +9017,7 @@
     {
       "version": "16.85",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J148: 📍 and 🔍 into ⋮ on tablets (#2031)",
       "integration": {
         "authorizedOn": "2026-12-19",
@@ -9025,10 +9025,29 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "16.86",
+      "owner": "quran",
+      "status": "RESERVED",
+      "note": "Reserved for PR #2043 (Release v16.86), held while its Architect is out of usage; v16.87 merges ahead of it. Set by the main chat, 2026-12-20."
+    },
+    {
+      "version": "16.87",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Scholars Database v1.56: a Freeze on/off switch for phones and tablets, the century card's list on the left with boxes resizable from any side and corner, each scholar in a pop-up of their own (the Owner, 20 Dec 2026). 16.86 is held by PR #2043.",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "16.86",
+  "nextUnallocated": "16.88",
   "nextUnallocatedNote": [
+    "v16.87 was allocated to Scholars Database v1.56: freeze switch, century card boxes, 2026-12-20.",
     "v16.85 was allocated to Tablet ONE Ayah Read bar in one row, 2026-12-19.",
     "v16.84 was allocated to Bukhari draft kitab names, 2026-12-19.",
     "v16.83 was allocated to Hadith pane lists the whole chapter, 2026-12-19.",
