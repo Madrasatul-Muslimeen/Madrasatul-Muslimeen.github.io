@@ -70,7 +70,7 @@ function levelBody(i, ctx) {
 }
 
 /** Opens the five-level sheet. `onClose` runs when it closes (focus returns to the word chip). */
-export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, source = "hadeethenc", onClose }) {
+export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, source = "hadeethenc", marks = null, onClose }) {
   const overlay = el("div", "hwc-overlay");
   const sheet = el("section", "hwc-sheet"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
   sheet.dataset.hwcSheet = String(tok.pos);
@@ -97,7 +97,8 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
     b.addEventListener("click", () => show(i)); tabs.appendChild(b);
   });
   scroll.append(tabs, host); show(0);
-  if (hadithId != null && source === "hadeethenc") scroll.appendChild(hadithMarksRow({ number: hadithId, position: tok.pos })); // Part B: one word's marks
+  if (marks) scroll.appendChild(hadithMarksRow({ number: marks.number, position: tok.pos, collection: marks.collection })); // a book hadith, the Owner's decided book names
+  else if (hadithId != null && source === "hadeethenc") scroll.appendChild(hadithMarksRow({ number: hadithId, position: tok.pos })); // Part B: one word's marks
   overlay.appendChild(sheet); document.body.appendChild(overlay);
   const close = () => { document.removeEventListener("keydown", onKey); overlay.remove(); onClose?.(); };
   function onKey(e) { if (e.key === "Escape") close(); }
@@ -112,7 +113,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
  * The "Words" section of a hadith card: an ON/OFF switch (J109) that, when on, lists the words as buttons.
  * `arabic` is the hadith's Arabic text (hadithArabicText); `getForms` resolves the Qur'an form index.
  */
-export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, source = "hadeethenc", getForms = loadQuranForms }) {
+export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, source = "hadeethenc", marks = null, getForms = loadQuranForms }) {
   const box = el("div", "hwc-words"); box.dataset.hwcWords = String(id);
   const tokens = tokeniseHadith(arabic);
   if (!tokens.length) return box;
@@ -142,7 +143,7 @@ export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, sou
       } else {
         node = el("button", "hwc-chip hwc-h"); node.type = "button"; node.dataset.hwcKind = "h";
         node.textContent = tok.written;
-        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, source, onClose: () => node.focus() }));
+        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, source, marks, onClose: () => node.focus() }));
       }
       node.lang = "ar"; node.dir = "rtl"; node.dataset.hwcPos = String(tok.pos);
       row.appendChild(node);

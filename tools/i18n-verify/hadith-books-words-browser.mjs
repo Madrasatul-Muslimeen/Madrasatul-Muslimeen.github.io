@@ -1,7 +1,8 @@
 // The Owner (19 Dec 2026): "there's no Hadith words opens the Hadith (Quran) word card, nor a Hadith WC." The Words switch lived only on
 // HadeethEnc cards; the Books reader (Bukhari, Muslim, Musnad Ahmad ...) had none. Now a book hadith has the same Words switch:
 // a word with a root in the Qur'an is a link into QR's Word card (with the way back), any other opens the Hadith Word Card.
-// Book hadith carry no marks yet (their permanent key shape is the Owner's choice) and no HadeethEnc meaning text.
+// Marks on a book hadith's words (the Owner, 19 Dec 2026: "Musnad-Ahmad, Saheeh-Bukhari"): the key is hadithword:<book name>:<passage n>:<word place>;
+// a book without a decided name has no marks row. No HadeethEnc meaning text on a book hadith.
 // Run from the repository root with serve.js on :8080.   --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -9,7 +10,8 @@ import { chromium, newContext, openPage } from "./harness.mjs";
 
 const MUT = {
   nowords: ["js/hadith-browser.js", 'if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({', 'if (false) card.appendChild(hadithWordsSection({'],
-  marks: ["js/hadith-word-card.js", 'hadithId != null && source === "hadeethenc"', "hadithId != null"],
+  anybook: ["js/hadith-key-marks.js", "export const bookMarkName = (versionUri) => BOOK_MARK_NAMES[versionUri] ?? null;", "export const bookMarkName = () => \"saheeh-bukhari\";"],
+  wrongname: ["js/hadith-key-marks.js", '"0241IbnHanbal.Musnad.Shamela0025794-ara1": "musnad-ahmad"', '"0241IbnHanbal.Musnad.Shamela0025794-ara1": "saheeh-bukhari"'],
   hesays: ["js/hadith-word-card.js", 'ctx.source !== "hadeethenc"', "false"],
   noback: ["js/hadith-word-card.js", "node.href = qrWordHref(hit.ref, id);", "node.href = qrWordHref(hit.ref, id).replace(\"&back=1\", \"\");"],
 };
@@ -32,12 +34,13 @@ const check = (name, ok, detail = "") => {
   if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); }
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-const BOOKS = [["0241IbnHanbal.Musnad.Shamela0025794-ara1", "Musnad Ahmad"], ["0256Bukhari.Sahih.JK000110-ara1", "Bukhari"]];
+const BOOKS = [["0241IbnHanbal.Musnad.Shamela0025794-ara1", "Musnad Ahmad", "musnad-ahmad"], ["0256Bukhari.Sahih.JK000110-ara1", "Bukhari", "saheeh-bukhari"], ["0261Muslim.Sahih.Shamela0001727-ara1", "Muslim", null]];
 const press = (p, sel) => p.$eval(sel, (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
-for (const [BOOK, name] of BOOKS) for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
+for (const [BOOK, name, MARK] of BOOKS) for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
   const tag = `[${name} ${lang} ${width}]`;
   console.log(`\n===== ${tag} =====`);
-  const ctx = await newContext(browser, { appLang: lang, viewport: { width, height: 900 }, extraSeedJs: "window.__stubApplyUpdates = true;" });
+  const extraSeedJs = `window.__stubApplyUpdates = true; DATA.hadithKeyMarks = [{ _id: "t1__p1__musnad-ahmad", tenantId: "t1", scope: "p1", collection: "musnad-ahmad", schemaVersion: 1, createdBy: "test-uid", entries: {} }, { _id: "t1__p1__saheeh-bukhari", tenantId: "t1", scope: "p1", collection: "saheeh-bukhari", schemaVersion: 1, createdBy: "test-uid", entries: {} }];`;
+  const ctx = await newContext(browser, { appLang: lang, viewport: { width, height: 900 }, extraSeedJs });
   if (MUTATE) {
     const [file, a, b] = MUT[MUTATE];
     if (!fs.readFileSync(`app/${file}`, "utf8").includes(a)) { console.log(`  FAIL  mutation anchor missing: ${MUTATE}`); process.exit(1); }
@@ -75,7 +78,18 @@ for (const [BOOK, name] of BOOKS) for (const [lang, width] of [["en", 1280], ["b
     if (opened) {
       check(`${tag} five levels`, (await P.$$(".hwc-tab")).length === 5);
       check(`${tag} no HadeethEnc wording on a book hadith`, !/HadeethEnc/.test(await P.$eval(".hwc-host", (n) => n.textContent)), await P.$eval(".hwc-host", (n) => n.textContent.slice(0, 80)));
-      check(`${tag} no marks row yet (key shape not chosen)`, (await P.$$(".hwc-sheet .hkm-row")).length === 0);
+      const rows = (await P.$$(".hwc-sheet .hkm-row")).length;
+      if (!MARK) check(`${tag} a book with no decided name has no marks row`, rows === 0, String(rows));
+      else {
+        check(`${tag} the sheet has the marks row`, rows === 1, String(rows));
+        const n = await P.$eval(".openiti-passage", (e) => e.dataset.openitiPassage);
+        const pos = await P.$eval("[data-hwc-sheet]", (e) => e.dataset.hwcSheet);
+        check(`${tag} the row is this passage and word`, (await P.$eval(".hwc-sheet .hkm-row", (e) => e.dataset.hkmRow)) === `${n}:${pos}`);
+        await P.click('.hwc-sheet [data-hkm-mark]'); await P.waitForTimeout(600);
+        const ws = await P.evaluate(() => (window.__stubWriteData || []).filter((w) => w.col === "hadithKeyMarks"));
+        const all = JSON.stringify(ws);
+        check(`${tag} a mark is saved under hadithword:${MARK}:${n}:${pos}`, all.includes(`hadithword:${MARK}:${n}:${pos}`) && all.includes(MARK), all.slice(0, 200));
+      }
       await P.click("[data-hwc-back]");
       check(`${tag} ← Back closes it`, (await P.$$("[data-hwc-sheet]")).length === 0);
     }
