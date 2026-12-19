@@ -171,7 +171,9 @@ service cloud.firestore {
                       && d().lastMin is int && d().lastMin >= 0 && d().lastMin <= 1440
                       && lgPointsOk()
                       && (d().off == true
-                          ? d().dayPts == resource.data.dayPts
+                          ? (d().dayPts == resource.data.dayPts && d().userName == resource.data.userName
+                             && d().country == resource.data.country
+                             && d().get('icon', '') == resource.data.get('icon', ''))
                           : (get(lgProfilePath()).data.ladder == true
                              && d().userName == get(lgProfilePath()).data.userName
                              && d().country == get(lgProfilePath()).data.get('country', '')
@@ -218,8 +220,10 @@ service cloud.firestore {
             && d().icon is string && studyIconOk(d().icon) && d().off is bool;
       }
       function sbMineOk() {
-        return d().off == true
-            || (sbProfile().ladder == true && d().userName != '' && d().userName == sbProfile().userName
+        // Switched off: nothing on the entry changes but the switch itself (ABR, 19 Dec 2026).
+        return (d().off == true && d().userName == resource.data.userName && d().country == resource.data.country
+                && d().icon == resource.data.icon && d().words == resource.data.words && d().appr == resource.data.appr)
+            || (d().off == false && sbProfile().ladder == true && d().userName != '' && d().userName == sbProfile().userName
                 && d().country == sbProfile().get('country', '') && d().icon == sbProfile().get('icon', ''));
       }
       allow read: if signedIn();

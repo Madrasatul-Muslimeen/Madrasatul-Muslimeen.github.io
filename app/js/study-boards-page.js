@@ -51,14 +51,15 @@ function boardHtml(rows, { total, unit, get, sort, scope, me, country, isAdmin }
     ${shown.length ? `<table class="st-table"><thead><tr><th>#</th><th>${esc(t("User name"))}</th><th>${esc(t(unit))}</th><th>%</th><th>${esc(t("This week"))}</th><th>${esc(t("Last seen"))}</th>${isAdmin ? "<th></th>" : ""}</tr></thead><tbody>
       ${shown.map((r) => {
         const p = (r.n / total) * 100;
-        return `<tr class="${r.e.id === me ? "st-me" : ""}"><td>${num(list.indexOf(r) + 1)}</td><td>${who(r.e)}</td><td>${esc(num(r.n))}</td>
-          <td><b>${esc(pctText(p))}%</b> ${badgeFor(p)}<span class="st-bar-track" style="display:block;height:0.35rem;margin-top:0.15rem"><span class="st-bar-fill" style="width:${Math.max(1, p)}%"></span></span></td>
+        return `<tr class="${r.e.id === me ? "st-me" : ""}"><td>${num(list.indexOf(r) + 1)}</td><td>${who(r.e)}</td><td style="white-space:nowrap">${esc(num(r.n))}</td>
+          <td style="white-space:nowrap"><b>${esc(pctText(p))}%</b> ${badgeFor(p)}<span class="st-bar-track" style="display:block;height:0.35rem;margin-top:0.15rem"><span class="st-bar-fill" style="width:${Math.max(1, p)}%"></span></span></td>
           <td>+${esc(num(r.g))}</td><td class="st-muted">${esc(seenText(r.e))}</td>
           ${isAdmin ? `<td><button type="button" data-hide-board="${esc(r.e.id)}">${esc(t("Hide"))}</button></td>` : ""}</tr>`;
       }).join("")}</tbody></table>` : `<p class="st-muted">${esc(t("No one is on this board yet."))}</p>`}`;
 }
 
-const apprOf = (id, by) => (e) => Number(e.appr?.[id]?.[by === "surah" ? "s" : "a"]) || 0;
+/** An Approach's count from an entry, capped at the Qur'an's total, so a forged entry can never draw past the wheel's rim. */
+const apprOf = (id, by) => (e) => Math.max(0, Math.min(by === "surah" ? SURAH_TOTAL : AYAH_TOTAL, Math.round(Number(e.appr?.[id]?.[by === "surah" ? "s" : "a"]) || 0)));
 
 /** The Approach wheel: every Approach a slice, in one of three designs. */
 function wheelHtml(rows, list, ctx) {
@@ -136,7 +137,7 @@ function wheelHtml(rows, list, ctx) {
   const slice = ranked[list.indexOf(s)] || [];
   const meIdx = slice.findIndex((r) => r.e.id === me);
   const sliceList = s ? `<b>${esc(s.id.slice(-2))} ${esc(t(s.short))}</b>: ${esc(by === "surah" ? t("Surahs finished, of 114") : t("Ayat Achieved or Mastered, of 6,236"))}
-    <table class="st-table"><tbody>${slice.slice(0, 10).map((r, j) => `<tr class="${r.e.id === me ? "st-me" : ""}"><td>${["🥇", "🥈", "🥉"][j] || num(j + 1)}</td><td>${who(r.e)}</td><td>${esc(num(r.n))}</td><td>${esc(pctText((r.n / total) * 100))}%</td></tr>`).join("")}</tbody></table>
+    <table class="st-table"><tbody>${slice.slice(0, 10).map((r, j) => `<tr class="${r.e.id === me ? "st-me" : ""}"><td>${["🥇", "🥈", "🥉"][j] || num(j + 1)}</td><td>${who(r.e)}</td><td style="white-space:nowrap">${esc(num(r.n))}</td><td style="white-space:nowrap">${esc(pctText((r.n / total) * 100))}%</td></tr>`).join("")}</tbody></table>
     ${meIdx >= 10 ? `<p class="st-muted">${esc(t("You are number {n} here.", { n: num(meIdx + 1) }))}</p>` : ""}` : "";
   return `<svg viewBox="-205 -205 410 410" style="width:100%;max-width:30rem;display:block;margin:0 auto" role="img" aria-label="${esc(t("The Approach wheel"))}">${h}</svg>
     <div style="font-size:0.88rem;margin:0.4rem 0">${legend}</div><div>${sliceList}</div>`;
