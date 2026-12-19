@@ -56,8 +56,13 @@ try {
           inEnd: !!document.getElementById("readBarEnd")?.contains(document.getElementById("readOnSwitch")), page: document.querySelector("[data-read-loc-page]")?.textContent.trim() };
       });
       check(`${tag} Read on is the first of the right-hand group`, m.inEnd);
-      check(`${tag} MUTATION TARGET (readonleft): Read on sits on 🔍's row, right beside it (gap <= 12px)`, !!m.on && !!m.search && Math.abs(m.on.t - m.search.t) < 4 && m.search.l - m.on.r >= 0 && m.search.l - m.on.r <= 12, JSON.stringify([m.on, m.search]));
-      if (width >= 400) check(`${tag} MUTATION TARGET (noloc): the 📍 location button is on the bar, 36px+ wide and 40px tall`, !!m.loc && m.loc.w >= 35.5 && m.loc.h >= 39.5 && m.loc.r <= m.vw + 0.5, JSON.stringify(m.loc));
+      // UPDATED IN PLACE 19 Dec 2026 (PCF MSA J148, the Owner: "Put location n search buttons inside dot button"): from 600 to 1024px the ONE Ayah view
+      // (Read on off) carries 📍 and 🔍 in the ⋮ menu, so there they are asserted OFF the bar; the other cases are unchanged.
+      const tabletOneAyah = width >= 600 && width <= 1024 && !readOn;
+      if (tabletOneAyah) check(`${tag} J148: 📍 and 🔍 are off the tablet ONE Ayah bar (they are in the ⋮ menu)`, !!m.loc && m.loc.w === 0 && !!m.search && m.search.w === 0, JSON.stringify([m.loc, m.search]));
+      else check(`${tag} MUTATION TARGET (readonleft): Read on sits on 🔍's row, right beside it (gap <= 12px)`, !!m.on && !!m.search && Math.abs(m.on.t - m.search.t) < 4 && m.search.l - m.on.r >= 0 && m.search.l - m.on.r <= 12, JSON.stringify([m.on, m.search]));
+      if (tabletOneAyah) { /* J148: checked above */ }
+      else if (width >= 400) check(`${tag} MUTATION TARGET (noloc): the 📍 location button is on the bar, 36px+ wide and 40px tall`, !!m.loc && m.loc.w >= 35.5 && m.loc.h >= 39.5 && m.loc.r <= m.vw + 0.5, JSON.stringify(m.loc));
       else {
         check(`${tag} the 📍 is off the bar below 400px (it moved into the ⋮ menu)`, !!m.loc && m.loc.w === 0, JSON.stringify(m.loc));
         await page.evaluate(() => document.querySelector("#readBar .ayah-quick-btn")?.click()); await page.waitForTimeout(500);
