@@ -82,3 +82,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 ## Releases since this handover was written
 
 - **v16.81** (2026-12-19): Learn next no longer freezes a phone when it opens again.
+- **v16.82** (2026-12-19): Stumble Surah and Ayah pull-downs.

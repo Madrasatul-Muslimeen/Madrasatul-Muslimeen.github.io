@@ -1294,3 +1294,4 @@ total). Allocated by the MMSA Architect.
 16.79: Study time, user names, weekly leagues, knowledge boards and feedback. Allocated by the MMSA Architect.
 16.80: Scholars Database v1.31 (classical sources). Allocated by the main chat (16.79 is held by PR #2010).
 16.81: Learn next no longer freezes a phone when it opens again. Allocated by the MMSA Architect.
+16.82: Stumble Surah and Ayah pull-downs. Allocated by the MMSA Architect.
