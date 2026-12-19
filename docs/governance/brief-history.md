@@ -4621,3 +4621,495 @@ wheel is the shape worth considering instead, and it is a real layout change
 on the most tightly measured screen in the app. **A 31st Approach is still not
 built** — the owner said they would edit the list first and see.
 
+---
+
+## Session handover blocks moved out of CLAUDE.md (19 Dec 2026)
+
+These stood at the top of `CLAUDE.md` as "READ THIS SECOND" and its superseded
+predecessors. They moved here unchanged under the Owner's lean-session-start rule, so the
+brief every session loads stays small. The current handover is named in `CLAUDE.md`.
+
+> ## ⇢ SESSION HANDOVER, 12 Oct 2026 — READ THIS SECOND
+>
+> **`docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-12.md`** is the prompt that starts a new
+> session. `main` is at **v10.28** (v10.25–v10.28 by session `015GBL8a`); **nothing is in flight.** The Owner now
+> reads and answers in the **PCF** (PERMANENT RULE above): read it first, update it last. Decisions 104–106 are
+> recorded. **The next job needs nothing from the Owner:** J02's demo on 2:228 across the 13 scholar Approaches,
+> built on the Owner's Scholars Database (`docs/reference/scholars-database/`).
+>
+> **The 11 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 11 Oct 2026 (superseded 12 Oct 2026)
+>
+> **`docs/reports/2026-10-11-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-11b.md`** (written ~08:30 UTC 11 Oct,
+> superseding `NEW-SESSION-PROMPT-2026-10-11.md`) is the prompt that starts a new session; its first job is a demo
+> of the Asma options and the Owner's whole "waiting on you" list. **Read the handover's "LATEST UPDATE" block first:** `main` is at **v10.24**
+> (v10.17–v10.22 by session `018o3et5`, v10.23–v10.24 by session `01G4jmGU`); #742 is finished; **nothing is in
+> flight.** The 167-suite browser sweep is green except `asma-quick-class` 5c, which waits on the Owner's choice of
+> three layouts. **Decision 95 (Read + Note as one) is complete.** The Owner's master feature-discussions file is https://claude.ai/artifact/BJUwQ8hfgnu4FJFo7stqY1
+> (v13); three scholar questions (T20–T22) wait on the Owner there.
+>
+> **The 9 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 9 Oct 2026 (superseded 11 Oct 2026)
+>
+> **`docs/reports/2026-10-09-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-09.md`**
+> is the prompt that starts a new session. `main` reached **v09.150** (v09.136–v09.150 this session; decisions 93–94).
+> **Nothing is in flight. The open question is the Owner's:** make the Read view and the Note view one, with the
+> Mapping My Journey note pane as THE note (demo in handover section 0). The Note view's notes live in a separate
+> store (`ayahNotes`) and never reach Mapping My Journey. **Build nothing of it until the Owner answers**; copying old
+> Note-view notes is a separate Owner Control Gate.
+>
+> **The 8 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 8 Oct 2026 (superseded 9 Oct 2026)
+>
+> **`docs/reports/2026-10-08-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-08.md`**
+> is the prompt that starts a new session (refreshed at v09.135, late on 8 Oct: this session's releases v09.122–v09.135,
+> all six Dua-words rounds, decisions 89–92, and Builder round #665 in flight are in handover section 0's LATEST UPDATE). Earlier, `main` reached **v09.121** on 8 Oct:
+> the Hadith database rounds H-DB1–H-DB5 (four more Arabic books, standard hadith numbers, HadeethEnc
+> translations, the **Dua tab** and **one card per dua** with progress under the permanent key `dua:<n>`,
+> decision 88) and the Asma ul Husna descriptions (v09.120). **Decisions 87 and 88 are done; the queue is
+> empty** — take whatever the Owner sends next, and offer the "possible next" items in handover section 0.
+>
+> **The 7 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 7 Oct 2026 (superseded 8 Oct 2026)
+>
+> **`docs/reports/2026-10-07-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-07.md`**
+> is the prompt that starts a new session. `main` reached v09.107 (Explore: every
+> Approach at once); **Builder round #627, the full-screen writing paper (decision
+> 83), is the one job in flight**; everything else waits on the Owner (handover
+> section 1: the pictures Firebase steps, the Dua talk). **Handover section 3 is the
+> new guard**: `allocate-version.py` appends every release to the handover this
+> block names, and `brief-integrity.mjs` fails when that handover does not name the
+> version in `app/js/version.js` — so this block must always name the NEWEST
+> handover, and a session that has been summarised recommends a fresh one in its
+> next report without being asked.
+>
+> **The 6 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 6 Oct 2026 (superseded 7 Oct 2026)
+>
+> **`docs/reports/2026-10-06-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-06.md`**
+> is the prompt that starts a new session. The Siyagah note-pane port's Part B is
+> finished (v09.86); **Part C was answered on 6 Oct (decision 72)**. The queue
+> (handover section 0): **a Dua module, resources first, build nothing**; then
+> **👥 on the Word Card levels and Hadith "Studied"**; then Part C as answered,
+> with one Rules candidate for the Owner to publish. Decision 71 records the Owner's five
+> requests of 5 Oct (bookmarks, Back, Bismillah, 👥 on every Record card, family
+> members with a year of birth at sign-up).
+>
+> **The 5 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 5 Oct 2026 (superseded 6 Oct 2026)
+>
+> **`docs/reports/2026-10-05-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-05.md`**
+> is the prompt that starts a new session. **The job is the Siyagah note-pane
+> port** (the Owner: "add all functions of the notepane of Siyagah in the
+> notepane"; decision 70): the numbered list is
+> `docs/reference/2026-10-05-siyagah-note-pane-port-list.md`. Part A is done,
+> **Part B is built in order without asking** (minus any number the Owner
+> strikes out), and Part C waits for the Owner's answers. **No prompt from the
+> Owner is needed to continue.**
+>
+> **The 3 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 3 Oct 2026 (superseded 5 Oct 2026)
+>
+> **`docs/reports/2026-10-03-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-03.md`**
+> is the prompt that starts a new session. **The job is the Word card rebuild,
+> all three tabs** (the Owner: "Go, build all three tabs together"; decision 59):
+> the brief is `docs/reference/2026-10-03-word-card-build-spec.md` and the build
+> target, which the real app must match, is
+> `docs/reference/2026-10-03-word-card-demo.html`. Round 1 is data: keep the
+> Quranic Arabic Corpus features the pull currently drops.
+>
+> **The 1 Oct block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 1 Oct 2026 (superseded 3 Oct 2026)
+>
+> **`docs/reports/2026-10-01-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-10-01.md`**
+> is the prompt that starts a new session. They carry the pause point (Builder
+> round #443, Siyagah round 3: folder menus and Trash), the Siyagah seven-round plan
+> (decisions 41–42; round 1 done), the Asma poster demo awaiting the Owner,
+> the four suites already red on `main`, and that **the Firestore emulator now
+> runs in this sandbox** (it found the 100-folder bug fixed in v09.15). The
+> 30 Sep handover's sections 2–3 (running a round; sandbox lessons) still hold.
+>
+> **The 30 Sep block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 30 Sep 2026 (superseded 1 Oct 2026)
+>
+> **`docs/reports/2026-09-30-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-09-30.md`**
+> is the prompt that starts a new session. Together they carry:
+> - where `main` is (v09.06 when written; read it off `version.js`);
+> - that **the Builder queue is empty**, and that the next job (simple
+>   Read-view buttons) is to be **started without waiting for the Owner**
+>   (their words, 30 Sep: *"don't make it wait for me to ask … make it
+>   continue"*);
+> - how the landing **Read** button is placed at each width, and why (so no
+>   round undoes it);
+> - how a round is started (`workflow_dispatch` only) and reviewed;
+> - this session's sandbox lessons: start `node serve.js` in a fresh
+>   container, never wait with `pgrep -f` on a name in your own command line,
+>   give the slow form-meaning suite 25 minutes, stop tests with
+>   `pgrep -f "^node tools/i18n-verify"`, fetch external data yourself when
+>   the Builder cannot;
+> - what waits on the Owner.
+>
+> **The 28 Sep block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION HANDOVER, 28 Sep 2026 (superseded 30 Sep 2026)
+>
+> **`docs/reports/2026-09-28-MMSA-SESSION-HANDOVER.md`** is the current
+> continuation point, and **`docs/governance/NEW-SESSION-PROMPT-2026-09-28.md`**
+> is the prompt that starts a new session. Together they carry:
+> - where `main` is;
+> - the Builder queue (#342 → #348 → #349 → #352 → #354) with its Owner
+>   decisions 17–25;
+> - **how to start a Builder round: `workflow_dispatch` only, never a comment**
+>   (`claude.yml` refuses any comment carrying the Claude Code footer);
+> - why the Builder must push early (#342's first run pushed nothing), and that
+>   it often opens no PR;
+> - the review lessons;
+> - what waits on the Owner;
+> - the scheduled check-in a new session must take over.
+>
+> **The 19 Sep block below is kept as history**, superseded by it.
+>
+> ## ⇢ SESSION CONTINUATION, 19 Sep 2026 (superseded 28 Sep 2026)
+>
+> **`docs/reports/2026-09-19-MMSA-QR-SESSION-CONTINUATION.md`** (and `.html`) is
+> the authoritative deterministic state for the next session: `main` and its
+> version read off the remote rather than quoted, the **D3 chokepoint
+> integration** (done, fast-forward, work commit `57a73a8`), **v08.32
+> UNALLOCATED**, evidence readiness **CLOSED**, **E1 CLOSED**, the **four
+> deployment states** recorded separately, the remaining D3 product work, the
+> shared-file ownership map, and **the exact next recommended task** with what
+> it would make usable for students and what would still block release.
+>
+> **It SUPERSEDES `docs/reports/2026-09-19-MMSA-QR-CONTINUATION-PACKAGE.md`**,
+> which stopped at `main` `db6cb24` / v08.30 with v08.31 still RESERVED and
+> unintegrated — four integrations ago. That package in turn superseded
+> `docs/reports/2026-09-18-SESSION-HANDOVER.md` (`d8f0492` / v08.25). **Both
+> are kept as history — do not work from either**, and where any two disagree
+> the newest wins. The two classification corrections from the 18 Sep handover
+> still stand and are carried forward: the Phase 4 evidence
+> `request.query.limit` is **resolved technically — do NOT amend the
+> candidate**, and the timezone item was **one question, not a UI decision**,
+> now answered as D14.
+>
+> **This pointer was itself STALE, and the episode is the lesson.** It went on
+> naming the `db6cb24` / v08.30 package through the v08.31 integration, the D3
+> integration and a new continuation — so a session reading this brief top-down
+> was sent to a file describing a `main` four integrations behind, while the
+> newer one sat unreferenced beside it. **A superseded handover is not retired
+> by writing a new one; it is retired by repointing whatever names it.** Fixed
+> 19 Sep 2026 under explicit Master Architect authorisation, `CLAUDE.md` being
+> platform-shared.
+>
+> **The single blocking dependency is still ACCESS, not design:** authenticated
+> Firebase access to `study-monitoring` (E1). With it, the first task is deploy
+> **four indexes, then the assembled Rules, in that order**. Without it, nothing
+> in the repository is blocked on a design question — everything outstanding is
+> either E1 or an Owner UI decision.
+
+---
+
+## "Build phases" section moved out of CLAUDE.md (19 Dec 2026)
+
+Moved unchanged under the Owner's lean-session-start rule.
+
+### Build phases
+
+Phase 0 Foundation · 1 Identity & access · 2 Catalogue · 3 Tracking core ·
+4 QuranRevival module · 5 Migration & parity · 6 Deen Study & topic renderer ·
+7 Bookmarks, programs, routines · 8 Monitor & reports · 9 Homework & feedback ·
+10 Classes & provider · 11 Curriculum, grades & resources · 12 Remaining
+modules · 13 Full messaging & extras · 14 Operations · 15+ Reserved.
+
+**Phase 5 is the gate.** No cutover from the old app until the parity checklist
+is derived from a live audit of `index.html` and signed by the owner — not by
+Claude. *(9 Aug 2026: the owner exercised this as their own call, not
+Claude's — chose to cut over before the checklist was fully signed, given no
+other real users existed. The rule stands as the reason a checklist exists
+and gets read seriously; it wasn't overridden by Claude.)*
+
+**Current position: Phase 0, Phase 1 (Identity & access), Phase 2
+(Catalogue), Phase 3 (Tracking core), Phase 4 (QuranRevival module), and
+Phase 6 (Deen Study & topic renderer) all complete and owner-verified.
+Phase 7 (Bookmarks, programs, routines) round 1 is built, not yet
+owner-verified** — see `PHASE-7-STATUS.md` for exactly what's in round 1
+(bookmarks, Continue strip, the routine renderer, Health's real study
+screen, Learn Deen On-the-Go pulled out as its own module) **and round 2**
+(course offers + enrolments, Stage B1 — built after the owner confirmed
+external-student use is now actually on the horizon, reversing round 1's
+own deferral on purpose) **and round 3** (11 Aug 2026, v07.16 — wires
+`bookmarks.resume.programId`/`activity.viaProgramId` into `topic-study.js`/
+`routine-study.js` for real, closing part of the gap round 2 flagged;
+QuranRevival/Asma ul Husna not wired yet at the time) **and round 4**
+(12 Aug 2026, v07.19 — wires QuranRevival and Asma ul Husna too, closing
+that gap for real; also surfaces that `quranrevival.html` never calls
+`touchResume()` at all, a separate pre-existing gap, see
+`PHASE-7-STATUS.md`).
+**Phase 8
+(Monitor & reports) round 1 is also built, not yet owner-verified** — see
+`PHASE-8-STATUS.md`. **Phase 9 (Homework & feedback) round 1 is also
+built, not yet owner-verified** — see `PHASE-9-STATUS.md`, including a
+real guardian-access bug found and fixed in `firestore.rules` (already
+deployed) that predates this phase, **and round 2** (11 Aug 2026, v07.18 —
+closes both the Homework teacher-scoping gap round 1 itself flagged AND the
+matching guardian one, via a denormalized `extraReadersPersonIds[]` field
+rather than a get()-dependent read rule (v07.17's first attempt at the
+teacher half had a real list-query flaw, found and fixed same-day before
+ever being deployed — see that version's own CLAUDE.md paragraph);
+`firestore.rules` for this round NOT yet deployed). **Phase 10 (Classes &
+provider,
+Stage B2) round 1 is built, `firestore.rules` deployed and partially
+owner-verified 11 Aug 2026** (deployed via the Firebase Console, not the
+CLI — see that phase's own paragraph above for why; version badge,
+`classes.html`, and a real class + enrolment all confirmed working; the
+actual teacher-scoping enforcement itself still needs a second real
+`teacher`-only account to prove, since owner/prime's own login bypasses
+it) **and round 2** (12 Aug 2026, v07.19 — the SUBJECT half of the same
+long-parked access-control question, client-side only, no rules change;
+see that round's own note on `enrolPerson()`'s dead `subjectIds[]` param)
+— see `PHASE-10-STATUS.md` for the full build log, the remaining
+verification checklist, and a real gap found and fixed in the same
+sitting, before it ever shipped. **Phase 11 (Curriculum, grades &
+resources, Stage C) round 1 is built, `firestore.rules` deployed via the
+Firebase Console and owner-checked okay (11 Aug 2026)** — see
+`PHASE-11-STATUS.md` for the full build log and an 8-item verification
+checklist. **Phase 12 (Remaining modules) is built** — it turned out to
+already be fully delivered inside Phase 6 round 2 (Arabic, Hadith, General
+Study, Nature-Life) and Phase 7 round 1 (Health); only its own
+`feature-registry.js` status flag was stale, corrected 11 Aug 2026 — no
+new code was needed. **Phase 13 (Full messaging & extras) round 1 is
+built** — Asma ul Husna (99-Name study module + owner-supplied poster
+screensaver) and `about.html` reading the feature registry; messaging
+itself (threads, per-person inbox) is deliberately deferred to a later
+round, pending a real second `teacher`-only account to verify its
+safeguarding rules against — see `PHASE-13-STATUS.md`. See also
+`PHASE-0-STATUS.md`, `PHASE-1-STATUS.md`, `PHASE-2-STATUS.md`,
+`PHASE-3-STATUS.md`, `PHASE-4-STATUS.md`, and `PHASE-6-STATUS.md`. Phase 5
+(Migration & parity) is separately covered below — cutover already
+happened; two small follow-up items remain open, not gating anything.
+
+**Phase 8 (Monitor & reports) — built 10 Aug 2026 (v07.09), round 1, not yet
+owner-verified.** Scope, confirmed with the owner before building: **one
+universal report**, not Quran-only — reads from `records` + `activity`,
+which are already the same shape for every module (ayah, topic, or
+routine), so it reports on whatever's actually been claimed/logged
+regardless of how built-out any given module is. New page `monitor.html` +
+new `js/monitor.js` for the aggregation (plus one small additive read added
+to `records.js`, `listAllRecordsForPerson`), weekly and monthly views,
+per-student and per-subject summaries, CSV export, print — the same shapes
+the *old* app's own Monitor module had (`exportWeekCSV`/`exportMonthCSV`/
+`doPrint` in `index.html`, read directly to confirm this scope before
+building it). Scoped to whoever can already see this data today (owner/
+prime/teacher/guardian/self per existing rules) — no new permission model.
+**Quran gets one extra section on top**: the 30-Approach status breakdown
+for one student at a time (reusing `summarizeStatuses`, already built) —
+richer because Quran has real structured trackable data nothing else does
+yet. Read-only throughout; no schema or security-rule changes made. See
+`PHASE-8-STATUS.md` for the full build log and what's flagged for the
+owner to weigh in on.
+
+**Cutover happened 9 August 2026 — QuranRevival v07.00.**
+`https://madrasatul-muslimeen.github.io/` now redirects into the new app
+(`/app/index.html`); the old app is archived, not deleted, at
+`/legacy/index.html`. The owner made an explicit, informed call to cut over
+before B5 and a real signed-in click-through of rounds 12–14 were resolved
+— both are now post-cutover follow-up, tracked in
+`PHASE-5-PARITY-CHECKLIST.md`, not blockers. Migration itself was closed
+earlier (the owner decided the old app's data is all demo data, not worth
+preserving). **We are now in real-use iteration, not pre-cutover build
+mode — see D13 for whose real use gets priority (owner, then family, then
+external students, then everyone else).** This paragraph was stale for six
+rounds before a 9 Aug note — **check `PHASE-5-STATUS.md` first, every
+session, for what's actually current**; don't rely on this file's own
+"current position" line alone.
+
+**Retired 25 Aug 2026 (v07.78) — there is only one repo now, this one; see
+that version's own entry above.** The paragraph below describes how
+deployment worked from the 9 Aug cutover until then, kept as the
+historical record rather than rewritten out from under itself.
+
+**Post-cutover deployment shape (9 Aug 2026), replacing the old beta-mirror
+setup**: `madrasatul-muslimeen.github.io` is the real production site.
+`https://madrasatul-muslimeen.github.io/app/…` is the live app — any fix
+to this repo's `app/` has to also ship there (that path used to be
+`/beta/app/`; the cutover promoted it to `/app/` directly, so **don't ship
+to a `/beta/app/` path anymore — it no longer exists on that repo**).
+`/beta/` itself is free again for the *next* phase's testing cycle, same
+pattern this project used throughout Phase 5 — check what, if anything,
+currently lives there before assuming it's empty. The old app lives on,
+untouched, at `https://madrasatul-muslimeen.github.io/legacy/index.html` —
+**by direct URL only; no button or link exists in either app pointing to
+the other** (asked and confirmed 9 Aug 2026 — this was a deliberate
+minimal-risk choice at cutover, not an oversight left unfinished. Add one
+only if the owner actually asks for it).
+Same GitHub access that reaches this repo also reaches
+`madrasatul-muslimeen.github.io` (confirmed 9 Aug 2026). **Push there every
+time, without asking — the owner made this standing on 17 Aug 2026
+(v07.48), in their own words: "Push it always, don't need permission."**
+This supersedes the old "it's a live public site, so ask first" rule that
+this file carried from the cutover until then, and it is now the same tier
+as the routine git operations below: finish a chunk of work, merge the PR
+on the dev repo, mirror it, done. The owner's reasoning is the obvious one
+— they test against the live site, so work that stops at `main` has, from
+their side, not shipped. **Diff the whole of `app/` before copying**
+(`diff -rq app /workspace/madrasatul-muslimeen.github.io/app`) rather than
+copying only the files you think you touched: that is what proves the
+mirror had no unrelated drift, and it has caught a stale mirror before.
+
+**Retired 25 Aug 2026 (v07.78) — folded into this one repo; see that
+version's own entry above.** The paragraph below is the historical record
+of how the dev-repo/mirror-repo split worked before then.
+
+**On the CLI (this tool), "the local repo" and "the GitHub repo" are the
+same repo — there is no other way to edit code with it.** The CLI always
+works on a local checkout; that's the tool, not a choice made per session.
+What went wrong once (10 Aug 2026) was a *process* gap, not a *tool* one:
+commits were made locally but never pushed, so GitHub sat 7 commits stale
+for a full session until the owner noticed. Fixed going forward — push to
+`origin/main` is now the automatic last step after every commit here, same
+tier as add/commit, no different from the production-mirror push above
+except this one never needs asking first (see
+[[feedback_push_dev_repo_to_origin]]). Practical effect: GitHub is
+essentially always current within moments of any change, so anyone
+watching the repo (owner on a tablet, a Claude Code *Web* session, anyone
+else) sees real state. **A genuinely GitHub-only, no-local-checkout
+workflow means Claude Code on the web (claude.ai/code) instead of this
+CLI** — a different product entry point, browser-based, each session
+gets its own working branch merged via PR. Confirmed working on a tablet
+browser for *monitoring* (GitHub.com's own UI and the deployed site at
+`madrasatul-muslimeen.github.io` are both standard responsive web — no
+different from any other site on a tablet); *driving* a session from a
+tablet via Claude Code on the web hasn't been tested by anyone on this
+project and shouldn't be assumed smooth without trying it first.
+
+**`PHASE-5-PARITY-CHECKLIST.md` is the actual cutover-gate document** —
+built 9 Aug 2026, consolidating all 14 rounds into the single sign-off
+CLAUDE.md's own "Phase 5 is the gate" rule requires. Read that file, not
+`PHASE-5-STATUS.md`'s full round-by-round history, for "are we ready to
+cut over" — `PHASE-5-STATUS.md` stays the detailed log underneath it.
+
+**Note for future sessions on this owner's test setup:** the owner's actual
+click-through machine is a non-persistent office VDI with no admin rights
+and no Node/Python normally available — `git clone` targets and installed
+software don't survive between logins. If local testing is needed again,
+use Node's portable ZIP distribution (no install/admin needed — see
+`PHASE-4-STATUS.md` round 4 for the exact steps), not the `.msi` installer.
+
+**Open design question, raised during Phase 3 verification, not yet
+resolved:** claiming/confirming only works for the Quran subject today,
+because Approaches (`trackables`) only exist for Quran — every other
+subject (Deen Study, Arabic, General Study, Hadith, Nature-Life, Health)
+has no defined "what does progress look like here" system at all. This
+predates this rebuild; it is not a Phase 3 defect. It doesn't block Phase 4
+(QuranRevival module — Quran-only by definition), but likely needs a design
+conversation, possibly back at the architecture stage, before Phase 6
+(Deen Study & topic renderer) can be planned. See `PHASE-3-STATUS.md`.
+
+**Owner's decision on this, round 6 of Phase 5 (see `PHASE-5-STATUS.md`):**
+needs a long discussion and real resourcing, and should wait until every
+other phase that doesn't depend on it is finished first. **Do not raise this
+proactively again each session** — it's on record here once; leave it alone
+until the owner reopens it themselves.
+
+**Second open access-control question, raised by the owner 2026-07-31 —
+the STUDENT half resolved 11 Aug 2026 (Phase 10 round 1, v07.12), the
+SUBJECT half still open.** The owner's original scenario: a guardian (in a
+Family/Individual tenant, not a Tuition Provider) wants to bring in an
+outside teacher for a few subjects only — that teacher should record/
+confirm progress **only for the specific children they teach** (now real
+and enforced) **and only on the subjects they're actually assigned to
+teach** (still not enforced). Phase 10 was asked directly, before
+building, whether the new class-scoped teacher-assignment mechanism should
+sit alongside today's blanket tenant-wide access or replace it — the owner
+chose replace. `canRecordFor()`/`tenantPeople` roster reads now require
+`isCoEnrolledTeacherOf()`, driven by `enrollments` + the new
+`teacherStudentLinks` mirror. Crucially, this works through **either** a
+`classes.html` class **or** a `course-offers.html` course offer — I1
+("nothing in Layer 2/3 ever requires a `classId`") already meant a
+Family/Individual tenant could use a course offer as the lightweight
+enrolment vehicle without needing a full "class" concept, so the owner's
+original scenario doesn't need its own separate primitive after all — a
+course offer with one teacher and one child enrolled is exactly that.
+**What's still open:** the rule scopes by STUDENT only, not by subject — a
+co-enrolled teacher currently gets full record/confirm authority over that
+student across every subject, not just the ones listed on their
+enrolment's own `subjectIds[]`. Same "Firestore rules can't safely inspect
+one key of an arbitrarily-keyed map" limitation this codebase already
+accepts elsewhere (subjects/trackables/records entries) — enforcing it for
+real needs client-side filtering in the study screens/records.js keyed off
+`subjectIds`, not attempted this round. See `PHASE-10-STATUS.md`.
+
+**Parked, owner-approved 13 Aug 2026 (shell round 9/10): make the Mastery
+Wheel itself reflect the selected Study Unit.** Surfaced while removing the
+duplicated "Tracking:" line from the dock. Today `renderWheel()` is
+hardcoded to the CURRENT AYAH on both axes — its segments come from
+`approachStatusesForCurrentAyah()` (which builds `buildUnitKey.ayah(...)`
+directly) and its centre disc from a literal `SURAH n · AYAH n`. So when
+the Study Unit is Range, Whole Surah, Ruku', Juz or Page, the wheel keeps
+showing the single ayah while "Track this unit" claims against something
+else entirely. v07.26 handled this by keeping the dock's Tracking line
+alive for exactly those five units (hidden only for `ayah`), which is a
+correct stopgap, not the fix. The owner asked for the real thing "later",
+explicitly deferring it — **do not build it unprompted, but do not lose
+it either.** The shape of the fix, worked out at the time: drive the wheel
+off `currentUnitInfo().unitKey` instead of the hardcoded ayah key, and
+label the centre from `currentUnitInfo().label`. **Three of the five are
+free** — range/surah/ruku already chunk to `surah_${n}`, which
+`refreshChunkAndWheel()` has loaded anyway — **but juz and page chunk to
+`subject_quran`**, a different document, so those two need a second
+records read. That lands on the landing page's own startup path, so it is
+an I9 / load-speed-contract conversation (Architecture Part 8: "Landing
+page — card information only"), not just a rendering change. Also
+undecided: what the centre's Arabic text should be when a unit spans many
+ayahs (today it is that one ayah's `uthmaniText`). **Owner's steer, 13 Aug 2026: that
+last part is not one decision but six — treat the centre as configurable
+per unit type, deciding for EACH of `ayah` / `range` / `surah` / `ruku` /
+`juz` / `page` separately what it should show and how it should be
+written.** So the fix is a small per-unit table (what Arabic, if any; what
+reference text), not one global rule bolted onto `renderWheel()`. Ask the
+owner for their six answers when the round is actually picked up — do not
+infer them.
+
+**Done in v07.28 (shell round 11): organise the inside of
+`#panelStudyOptions`.** This was CLAUDE.md's own "next round already
+agreed" item from v07.24 onwards; it is built, to the owner's drawn
+three-bar mockup. See v07.28's paragraph above. What it left behind, all
+of it the owner's own explicit deferral rather than anything discovered
+mid-build:
+
+- ~~**One global language preference, read by every module.**~~ **BUILT in
+  v07.30 (shell round 13)** — see that version's own paragraph above. Both
+  decisions this item said had to be put to the owner were put to them and
+  answered (localStorage now with a Firestore sync later; and two settings,
+  not one). What it left open is `LAYOUT-BACKLOG.md` item 6: the app's own
+  chrome (nav labels, page headings, buttons) is still hardcoded English.
+- **Choosing a translation by the translator's name.** Asked for, and
+  explicitly parked by the owner in the same message ("that build we can do
+  later ... we now concentrate on organising the layout only"). The
+  Reading view card carries a DISABLED `#translationChoiceSelect` and a
+  plain note so the place it will live is visible and honest. The data
+  question comes first: `tools/quran-data-pull` currently packages one
+  English and one Bangla translation per ayah, so more translators means
+  re-pulling and re-packaging the surah files, not just a picker.
+- **The banner-admin block is still the one unrelated thing in the panel.**
+  It sits between the summary strip and `<h2>Study</h2>` only because shell
+  round 5 moved it off the landing page to save height. Not worth its own
+  round; worth remembering if a real Settings surface ever lands.
