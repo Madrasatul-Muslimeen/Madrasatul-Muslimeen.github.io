@@ -16,15 +16,15 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand
 
-- **Live:** v16.81 on `main` (81c335a, 19 Dec 2026): Learn next no longer freezes a phone.
-- **Next free version:** v16.82 (`nextUnallocated` in `docs/governance/programme-integration-ledger.json`;
+- **Live:** v16.83 on `main` (20 Dec 2026): the Hadith pane lists the whole chapter, babs as headings (#2027).
+- **Next free version:** v16.84 (`nextUnallocated` in `docs/governance/programme-integration-ledger.json`;
   v16.77 was never used).
 - **Since 14 Dec** the Architect and QR Lead sessions were paused or out of their limit, so
   v16.54 to v16.81 were built by the Owner's main Claude chat and its building channels. Each
   PR was reviewed by ABR (the Owner's review channel) before merge. Read their CHANGELOG
   entries by `rg -n "^## v16\.(5[4-9]|[67][0-9]|8[01])" CHANGELOG.md`, not by reading the file.
-- **MMSA Architect:** the last chain session (`session_01PL2xbLUxH93uNjk2BY8SNh`) is idle at
-  about 166k tokens. Start a FRESH session from this file instead of waking it.
+- **MMSA Architect:** `session_01PL2xbJyctrPkHiAvVy7nsr` (from 20 Dec). The Owner (19-20 Dec): merge without
+  waiting for ABR when the measured review is clean, to save usage.
 - **MSA-QR Lead:** its queue (A3, B2, B3, B4, B5) is all merged (v16.32 to v16.35, v16.37).
   No QR Lead job is open; new QR jobs come from the Owner.
 - **Hadith Lead:** parked. PR #1810 is open and stays parked unless the Owner asks.
@@ -83,3 +83,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 
 - **v16.81** (2026-12-19): Learn next no longer freezes a phone when it opens again.
 - **v16.82** (2026-12-19): Stumble Surah and Ayah pull-downs.
+- **v16.83** (2026-12-19): Hadith pane lists the whole chapter.

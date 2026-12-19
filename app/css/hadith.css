@@ -830,3 +830,9 @@ body.book-page-open { overflow: hidden; }
   .hadith-reader-grid > [data-reader-pane="chapters"] .hadith-pane-title { display: none; }
   .hadith-reader-grid > [data-reader-pane="chapters"] .hadith-pane-tools { margin-inline-start: auto; }
 }
+
+/* The Hadith pane lists the whole chapter; a sub-chapter (bab) is a heading inside the list (the Owner, 19 Dec 2026). */
+.hadith-reader-bab { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; margin-top: 0.35rem; min-height: 36px;
+  background: #eef0f5; border-bottom: 1px solid var(--hadith-rule); color: var(--hadith-ink); font-weight: 600; font-size: 0.92rem; }
+.hadith-reader-bab.on { box-shadow: inset 3px 0 0 var(--hadith-gold); }
+[data-card-look="night"] .hadith-reader-bab { background: rgba(255,255,255,0.08); color: var(--card-text); border-bottom-color: var(--card-line); }

@@ -197,7 +197,9 @@ for (const [lang, width, look] of [["en", 1280, "light"], ["bn", 820, "night"]])
   check(`${tag} its row in the middle pane is marked as the one open`, await P.$eval(`[data-openiti-row="${H1.n}"]`, (r) => r.getAttribute("aria-current") === "true"));
   check(`${tag} the open chapter and sub-chapter are marked in the Chapters pane`,
     await P.evaluate((p) => document.querySelector('[data-openiti-chapter="ch-2"]')?.getAttribute("aria-current") === "true" && document.querySelector(`[data-openiti-bab="${p}"]`)?.getAttribute("aria-current") === "true", H1.p));
-  check(`${tag} ‹ is off on the sub-chapter's first hadith`, await P.$eval('[data-reader-step="-1"]', (b) => b.disabled));
+  // UPDATED IN PLACE 19 Dec 2026 (the Owner: the Hadith pane lists the WHOLE chapter, not one sub-chapter): ‹ steps through the chapter, so it is off only
+  // on the chapter's very first hadith, and on a sub-chapter's first hadith it is on whenever an earlier sub-chapter exists.
+  check(`${tag} ‹ is off only on the chapter's first hadith`, await P.evaluate((n) => { const rows = [...document.querySelectorAll("[data-openiti-row]")]; const first = rows[0]?.dataset.openitiRow === String(n); return document.querySelector('[data-reader-step="-1"]').disabled === first; }, H1.n));
   await tap(P, '[data-reader-step="1"]');
   await settle(P);
   const c2 = await card(P);

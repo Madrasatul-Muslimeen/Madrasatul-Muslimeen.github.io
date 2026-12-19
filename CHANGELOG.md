@@ -25261,3 +25261,14 @@ The Owner, 19 Dec 2026 (QR Lead job J147): a Surah pull-down and an Āyah pull-d
 - New suite `tools/i18n-verify/stumble-ayah-picker-browser.mjs`: 125 passed, 0 failed at 320–1280px in English and Bangla; 7 of 7 mutations caught (nochange, drafts, nosync, tiny, ownline, nolists, wide). Architect hand mutation (the chosen āyah off by one): 21 checks fail by name.
 - QR Knowledge: one RELEASES line. No shared file changed.
 - Reviewed by the MSA Architect by measurement; the Owner said to merge without ABR this time, to save usage (20 Dec 2026).
+
+## v16.83 — 20 Dec 2026 (Sydney) — Hadith Books: the Hadith pane lists the whole chapter, sub-chapters as headings (#2027)
+
+The Owner, 19 Dec 2026: Bukhari's Kitab al-At'ima showed "Hadith · 4" of 94 — only the sub-chapter (bab) one landed in. The Hadith pane now lists the whole chapter.
+
+- `app/js/hadith-browser.js`: `renderOpenitiBody()` keeps every passage of the chapter; choosing a bab selects its first hadith; stepping ‹ › or tapping a row keeps the highlighted bab in step. `renderReaderHadithList()` puts a heading (Arabic title and count) before each bab's first hadith and scrolls the chosen hadith into view. The pane title counts hadith and passages only.
+- `app/css/hadith.css`: `.hadith-reader-bab` heading, highlighted with a gold edge; a night-look variant.
+- New suite `tools/i18n-verify/hadith-whole-chapter-browser.mjs`: 18 passed, 0 failed (English 1280 and 390, Bangla 820); 4 of 4 mutations caught (filterbab, noheads, noscroll, nosync). Architect hand mutation (heading highlight removed): caught by name.
+- Updated in place: `hadith-study-reader-browser.mjs` (‹ is off only on the chapter's first hadith) 116/0 and `hadith-bab-shard-merge-browser.mjs` (a split bab is one heading) 23/0.
+- MSA only (Hadith Books); no QR RELEASES line. `apps-build-check` 63/0; `build-app qr` builds.
+- Reviewed by the MSA Architect by measurement; the Owner said to merge without ABR, to save usage (20 Dec 2026).
