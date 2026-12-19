@@ -92,6 +92,18 @@ function stripBangla(text) {
   assert.equal(text.split("\n\n" + block).length - 1, 1, "stripBangla: the banglaWords block is not present exactly once");
   return text.replace("\n\n" + block, "\n");
 }
+// UPDATED IN PLACE 15 Dec 2026 (main chat's build thread, the Owner's "Build this feature with your proposals"): firestore.rules
+// is now docs/proposals/study-time.DEPLOYMENT-candidate.rules, the Bangla words file plus exactly the study time block
+// (studyTime, studyProfiles, userNames, studyLadder, appFeedback). The Deploy Firestore Rules workflow publishes it once the
+// Owner approves the run. stripStudy() proves taking that one block out gives the Bangla words file again.
+const STUDY_DEPLOYMENT = () => read("docs/proposals/study-time.DEPLOYMENT-candidate.rules");
+function stripStudy(text) {
+  const cand = read("docs/proposals/study-time.candidate.rules");
+  const block = cand.slice(cand.indexOf("    // ====="), cand.lastIndexOf("  }\n}"));
+  assert.ok(block.length > 1000 && block.includes("match /studyTime/{dayKey}"), "stripStudy: POSITIVE CONTROL, the candidate's block was not found");
+  assert.equal(text.split("\n\n" + block).length - 1, 1, "stripStudy: the study time block is not present exactly once");
+  return text.replace("\n\n" + block, "\n");
+}
 
 let passed = 0, failed = 0;
 function check(name, fn) {
@@ -777,9 +789,10 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
   // file with the duaKey pattern widened in duaEdits and duaShares. The DUA KEYS checks below pin that difference exactly.
   check("DUA SAVING: firestore.rules IS the published deployment file (now the dua-keys file), and carries the candidate's three blocks, the duaKey pattern widened", () => {
     const dep = read("docs/proposals/dua-keys-hisn-quran.DEPLOYMENT-candidate.rules");
-    assert.equal(read("firestore.rules"), BANGLA_DEPLOYMENT(), "firestore.rules differs from docs/proposals/bangla-words.DEPLOYMENT-candidate.rules, which is what production carries since 16 Nov 2026");
-    assert.equal(stripBangla(read("firestore.rules")), NAMES_DEPLOYMENT(), "firestore.rules, with the banglaWords block taken out, differs from docs/proposals/hadith-names.DEPLOYMENT-candidate.rules");
-    const live = stripNames(stripBangla(read("firestore.rules")));
+    assert.equal(read("firestore.rules"), STUDY_DEPLOYMENT(), "firestore.rules differs from docs/proposals/study-time.DEPLOYMENT-candidate.rules");
+    assert.equal(stripStudy(read("firestore.rules")), BANGLA_DEPLOYMENT(), "firestore.rules, with the study time block taken out, differs from docs/proposals/bangla-words.DEPLOYMENT-candidate.rules, which is what production carries since 16 Nov 2026");
+    assert.equal(stripBangla(stripStudy(read("firestore.rules"))), NAMES_DEPLOYMENT(), "firestore.rules, with the banglaWords block taken out, differs from docs/proposals/hadith-names.DEPLOYMENT-candidate.rules");
+    const live = stripNames(stripBangla(stripStudy(read("firestore.rules"))));
     assert.equal(live, GROUPS_DEPLOYMENT(), "firestore.rules, with the hadithNames block taken out, differs from docs/proposals/dua-groups.DEPLOYMENT-candidate.rules");
     assert.equal(stripGroups(live), EFFORT_DEPLOYMENT(), "firestore.rules, with the duaGroups block taken out, differs from docs/proposals/word-effort.DEPLOYMENT-candidate.rules");
     assert.equal(stripEffort(stripGroups(live)), dep, "firestore.rules, with the duaGroups block and the three effort edits taken out, differs from docs/proposals/dua-keys-hisn-quran.DEPLOYMENT-candidate.rules");
@@ -900,7 +913,7 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
     assert.ok(m[1].endsWith("|hisn-[0-9]{1,3}-[0-9]{1,3}|quran-[0-9]{1,3}-[0-9]{1,3}(-[0-9]{1,3})?"), "the app's DUA_KEY lacks the candidate's new forms: " + m[1]);
   });
   check("DUA KEYS PUBLISHED: firestore.rules IS the dua-keys file, byte for byte (the Owner published it, 9 Nov 2026)", () => {
-    const fr = stripNames(stripBangla(read("firestore.rules")));
+    const fr = stripNames(stripBangla(stripStudy(read("firestore.rules"))));
     assert.equal(stripEffort(stripGroups(fr)), cand, "firestore.rules, with the duaGroups block and the effort edits taken out, differs from the published dua-keys file");
     assert.equal(fr.split(NEW).length - 1, 2, "firestore.rules does not carry the widened pattern twice");
   });
@@ -914,7 +927,7 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
 {
   const cand = read("docs/proposals/dua-groups.candidate.rules");
   const dep = read("docs/proposals/dua-groups.DEPLOYMENT-candidate.rules");
-  const live = stripBangla(read("firestore.rules")); // 16 Nov 2026 (Architect 114L): the banglaWords block, published after this one, taken out
+  const live = stripBangla(stripStudy(read("firestore.rules"))); // 16 Nov 2026 (Architect 114L): the banglaWords block, published after this one, taken out
   const blockOf = (src) => src.slice(src.indexOf("    // ====="), src.lastIndexOf("  }\n}")); // the candidate holds one block, opened by its header rule
   check("DUA GROUPS: the candidate governs exactly duaGroups, with no delete, no list, and tenantId/ownerKey/createdBy pinned on update", () => {
     const blocks = [...new Set([...cand.matchAll(/match \/(\w+)\//g)].map((m) => m[1]))].filter((n) => n !== "databases");
@@ -1032,7 +1045,7 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
 {
   const cand = read("tests/firestore/hadith-names-v1.proposed.rules");
   const dep = read("docs/proposals/hadith-names.DEPLOYMENT-candidate.rules");
-  const live = stripBangla(read("firestore.rules")); // 16 Nov 2026 (Architect 114L): the banglaWords block, published after this one, taken out
+  const live = stripBangla(stripStudy(read("firestore.rules"))); // 16 Nov 2026 (Architect 114L): the banglaWords block, published after this one, taken out
   const block = cand.slice(cand.indexOf("    // hadithNames/{tenantId} -- NEW."), cand.lastIndexOf("  }\n}"));
   const sw = read("app/js/hadith-names-switch.js");
   const swVal = (sw.match(/export const HADITH_NAMES_PUBLISHED = (true|false);/) || [])[1];
@@ -1104,7 +1117,7 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
 {
   const cand = read("docs/proposals/bangla-words.candidate.rules");
   const dep = read("docs/proposals/bangla-words.DEPLOYMENT-candidate.rules");
-  const live = read("firestore.rules");
+  const live = stripStudy(read("firestore.rules")); // 15 Dec 2026: the study time block, added after this one, taken out
   const block = cand.slice(cand.indexOf("    // ====="), cand.lastIndexOf("  }\n}"));
   const gate = read("app/js/bangla-words-readiness.js");
   const readyVal = (gate.match(/BANGLA_WORDS_PERSISTENCE_DECLARATION = Object\.freeze\(\{\s*ready: (true|false),/) || [])[1];

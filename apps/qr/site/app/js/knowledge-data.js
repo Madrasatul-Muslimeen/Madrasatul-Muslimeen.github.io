@@ -99,7 +99,9 @@ export const SOON = [
 ];
 
 export const RELEASES = [
-  { v: "16.81", date: "18 Dec 2026", lines: ["On a phone, Learn next scrolls again after you come back to it from a word."] },
+  { v: "16.81", date: "19 Dec 2026", lines: ["On a phone, Learn next scrolls again after you come back to it from a word."] },
+  { v: "16.80", date: "19 Dec 2026", lines: ["The Scholars Database cites classical biographies for 11 more scholars, and modern ones cite al-A'lam where no classical biography exists."] },
+  { v: "16.79", date: "19 Dec 2026", lines: ["Study time: see how long you study and in which part of the app, in Home menu > Study time. Choose a user name so others never see your email, and a picture (flowers, the moon, stars and other things that are not alive). Join the weekly leagues (groups of up to 20 ranked by study time, the top 5 move up each week) and the Boards: words known at each Word card level, each Approach by Surah and by Ayat, and the Approach wheel in three designs. You can also send feedback from Home menu > Feedback, and switch the recording off any time in Settings."] },
   { v: "16.78", date: "18 Dec 2026", lines: ["If you joined by invitation, the language you choose now saves to your account, so it follows you to your other devices."] },
   { v: "16.76", date: "18 Dec 2026", lines: ["The Scholars Database is v1.18: the century boxes can be resized from any side and all take the same size, FOCUS also folds everything above the table, each fact sits on its own arrow line, and the pop-up boxes stay inside the screen and can be edited by double-clicking. Two new columns wait for research: each scholar's key fatwā issue and a fact check with sources."] },
   { v: "16.75", date: "18 Dec 2026", lines: ["The wheel grows when you drag its corner, the bottom tab is now called The Map, the language changes straight away, the Word card shows your progress, Vocabulary opens, and the reading bar has Home and Back buttons."] },

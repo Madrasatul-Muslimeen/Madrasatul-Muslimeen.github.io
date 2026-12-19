@@ -8945,14 +8945,26 @@
     {
       "version": "16.79",
       "owner": "quran",
-      "status": "RESERVED",
-      "note": "Reserved for PR #2010 (study time, user names, weekly leagues and feedback), which merges before v16.80. Set by the main chat, 2026-12-18."
+      "status": "RELEASED",
+      "note": "Study time per user, user names and pictures, weekly leagues with country and last seen, knowledge boards and the Approach wheel, and feedback, in MSA and QR (the Owner, 15, 18 and 19 Dec 2026).",
+      "integration": {
+        "authorizedOn": "2026-12-19",
+        "integratedOn": "2026-12-19",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     },
     {
       "version": "16.80",
       "owner": "quran",
-      "status": "RESERVED",
-      "note": "Reserved for PR #2021 (Scholars Database v1.31), which merges after PR #2010 and before v16.81. Set by the main chat, 2026-12-18."
+      "status": "RELEASED",
+      "note": "Scholars Database v1.31: classical sources for the research columns, per-column resize, generation by era.",
+      "integration": {
+        "authorizedOn": "2026-12-19",
+        "integratedOn": "2026-12-19",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     },
     {
       "version": "16.81",
@@ -8960,8 +8972,8 @@
       "status": "LIVE",
       "note": "On a phone, Learn next and Known words open at their own size again after the first opening, and Back to Learn next closes the Word card.",
       "integration": {
-        "authorizedOn": "2026-12-18",
-        "integratedOn": "2026-12-18",
+        "authorizedOn": "2026-12-19",
+        "integratedOn": "2026-12-19",
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
@@ -8969,7 +8981,9 @@
   ],
   "nextUnallocated": "16.82",
   "nextUnallocatedNote": [
-    "v16.81 was allocated to Learn next no longer freezes a phone when it opens again, 2026-12-18. v16.79 is RESERVED for PR #2010 and v16.80 for PR #2021; both merge first.",
+    "v16.81 was allocated to Learn next no longer freezes a phone when it opens again, 2026-12-19.",
+    "v16.80 was allocated to Scholars Database v1.31, 2026-12-19.",
+    "v16.79 was allocated to Study time, user names, weekly leagues, knowledge boards and feedback, 2026-12-19.",
     "v16.78 was allocated to Invited accounts get an account record, 2026-12-18.",
     "v16.77 is NOT USED: it was first taken by PR #2010 (study time, user names, weekly leagues and feedback), which is held on an Owner design decision and takes a new number when it merges. Set by the main chat, 2026-12-18.",
     "v16.76 was allocated to Scholars Database v1.18, 2026-12-18.",

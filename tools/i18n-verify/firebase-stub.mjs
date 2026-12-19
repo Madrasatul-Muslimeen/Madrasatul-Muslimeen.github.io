@@ -494,6 +494,8 @@ function __held(p) {
   return p.then(function (v) { return new Promise(function (res) { window.addEventListener("online", function () { res(v); }, { once: true }); }); });
 }
 export function setDoc(ref, data, opts) { return __held(__setDoc0(ref, data, opts)); }
+// v16.79 (the Study time page's Feedback form): addDoc is setDoc on a new auto-id document, returning its ref.
+export function addDoc(colRef, data) { var ref = doc(colRef); return setDoc(ref, data).then(function () { return ref; }); }
 export async function updateDoc(ref, data) { return __held(__updateDoc0(ref, data)); } // signature kept: bookmark-folder-edit patches it by text
 async function __setDoc0(ref, data, opts) {
   return __trip("setDoc", ref && ref.__col, ref && ref.__id, function () {

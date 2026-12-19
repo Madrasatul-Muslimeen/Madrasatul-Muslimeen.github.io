@@ -453,7 +453,7 @@ Read this first, every session. It is the standing brief.
 > in the repository is blocked on a design question — everything outstanding is
 > either E1 or an Owner UI decision.
 
-**Current milestone: v16.81 on `main`** (18 Dec 2026 Sydney, shown as "v16.81 - 18.Dec.2026"). Learn next no longer freezes a phone (the Owner's bug report, reproduced by ABR): on a screen under 900px, the second opening of Learn next (or Known words) kept the `right: auto` / `bottom: auto` / `transform: none` that `minimise.js` `floatRoot()` pinned on the first opening, so the sheet grew to its whole list's height and nothing scrolled (since v15.08). `placeAtHome()` in `app/js/home-window.js` now clears those three too when there is no home rect. "Back to Learn next" also closes the Word card first, so it no longer stays open behind the list. MSA and QR share both files; QR Knowledge has one RELEASES line.
+**Current milestone: v16.81 on `main`** (19 Dec 2026 Sydney, shown as "v16.81 - 19.Dec.2026"). Learn next no longer freezes a phone (the Owner's bug report, reproduced by ABR): on a screen under 900px, the second opening of Learn next (or Known words) kept the `right: auto` / `bottom: auto` / `transform: none` that `minimise.js` `floatRoot()` pinned on the first opening, so the sheet grew to its whole list's height and nothing scrolled (since v15.08). `placeAtHome()` in `app/js/home-window.js` now clears those three too when there is no home rect. "Back to Learn next" also closes the Word card first, so it no longer stays open behind the list. MSA and QR share both files; QR Knowledge has one RELEASES line.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

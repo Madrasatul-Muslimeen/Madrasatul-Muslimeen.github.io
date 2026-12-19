@@ -152,7 +152,7 @@
         const context = pickContext(membershipRoles, null);
         if (!context) { whoEl.textContent = t("Not signed in."); return; }
         activeTenantId = context.tenantId;
-        whoEl.textContent = t("Signed in as {email}", { email: user.email });
+        whoEl.textContent = t("Signed in as {email}", { email: window.mmShownAs?.(user) ?? user.email });
         await loadContextData(hydrateMemberships(db, membershipRoles));
       } catch (err) {
         whoEl.textContent += ` — ${err.message}`;
