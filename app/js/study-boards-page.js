@@ -6,6 +6,7 @@ import { t, num } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
 import { localDate } from "./study-time.js";
 import { countryName, flagOf } from "./study-league.js";
+import { settingsNote } from "./study-time-page.js";
 import {
   STUDY_BOARDS, WORD_BOARDS, SURAH_TOTAL, AYAH_TOTAL, badgeFor, readBoards, gainOf,
 } from "./study-boards.js";
@@ -169,7 +170,7 @@ export async function renderBoards(box, ctx) {
   if (!b.appr || !list.some((a) => a.id === b.appr)) b.appr = (list.find((a) => a.id === "approach_05") || list[0])?.id || "";
   const btn = (attr, val, cur, label) => `<button type="button" data-${attr}="${esc(val)}" class="${val === cur ? "st-on" : ""}">${label}</button>`;
   const head = `<div class="st-range">${btn("bview", "words", b.view, `📖 ${esc(t("Words known"))}`)}${btn("bview", "appr", b.view, `🧭 ${esc(t("Approaches"))}`)}${btn("bview", "wheel", b.view, `🎡 ${esc(t("Approach wheel"))}`)}</div>`;
-  const note = prof?.ladder && prof?.userName ? "" : `<p class="st-note">${esc(t("You are not on the boards. Choose a user name and switch on \"Show me in the leagues and boards\" in Settings to join. Your counts are added when you open the Word card or My Status."))}</p>`;
+  const note = prof?.ladder && prof?.userName ? "" : settingsNote(t("You are not on the boards yet. To join, open {settings}, save a user name, then switch on \"Show me in the leagues and boards\". Your counts are added when you open the Word card or My Status."));
   const sortRow = `<div class="st-range">${btn("bsort", "known", b.sort, esc(t("Most known")))}${btn("bsort", "gain", b.sort, esc(t("Most gained this week")))}
     ${btn("bscope", "all", b.scope, `🌍 ${esc(t("Everyone"))}`)}${country ? btn("bscope", "country", b.scope, `${flagOf(country)} ${esc(t("My country"))}`) : ""}</div>`;
   const opts = { sort: b.sort, scope: b.scope === "country" ? "country" : "all", me, country, isAdmin: ctx.isAdmin };

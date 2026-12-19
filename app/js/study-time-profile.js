@@ -163,6 +163,7 @@ export async function mountStudySettings(container, { onChange = () => {} } = {}
         ${esc(t("Record my study time"))}</label>
       <label style="display:flex;gap:0.5rem;align-items:center"><input type="checkbox" data-st-switch="ladder" ${p.ladder ? "checked" : ""} ${p.userName ? "" : "disabled"} />
         ${esc(t("Show me in the leagues and boards"))}</label>
+      ${p.userName ? "" : `<div data-st-needname style="font-size:0.8rem;opacity:0.85">${esc(t("Save a user name above first, then this switch can be turned on."))}</div>`}
       <div style="display:flex;flex-direction:column;gap:0.25rem">${esc(t("Profile picture (shown beside your user name)"))}
         <div data-st-icons role="radiogroup" style="display:flex;flex-wrap:wrap;gap:0.25rem">
           <button type="button" role="radio" data-st-icon="" aria-checked="${p.icon ? "false" : "true"}" style="min-width:36px;min-height:36px;font-size:0.75rem">${esc(t("None"))}</button>
@@ -186,6 +187,7 @@ export async function mountStudySettings(container, { onChange = () => {} } = {}
       if (r.ok) {
         say(t("Saved."));
         container.querySelector('[data-st-switch="ladder"]').disabled = !container.querySelector("[data-st-name]").value.trim();
+        container.querySelector("[data-st-needname]")?.remove();
         onChange();
       } else say(r.why, true);
     } catch (err) {

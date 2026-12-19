@@ -25251,3 +25251,24 @@ The Owner's bug report (ABR reproduced it): Learn next > Word groups > a word > 
 - `app/quranrevival.html`: both "Back to Learn next" ways back (from Word groups and from a Learn next row) close the Word card (`closeWordCard` + `clearWordCardMounts`, the walk's pattern) before the list opens again, so the card no longer stays open behind it.
 - Not changed: the Āyah card's ← Back sitting under the Word card's legend button needs a real phone to check; left for the Architect.
 - QuranRevival Knowledge: one RELEASES line.
+
+## v16.82 — 20 Dec 2026 (Sydney) — Stumble to Unlock: Surah and Āyah pull-downs (#2025)
+
+The Owner, 19 Dec 2026 (QR Lead job J147): a Surah pull-down and an Āyah pull-down on the Stumble page, to choose the āyah to study.
+
+- `app/js/stumble-page.js`: `tabsHtml()` wraps Lessons | Lists | ← Back in `.tabset` and adds `pickHtml()`: a Surah `<select>` (today only Al-Fātiḥah, the one surah with lessons) and an Āyah `<select>` listing the lesson's āyāt (a draft āyah, shown only behind the Owner-review switch, is marked ✎). Choosing an āyah opens its lesson (the Lessons tab) and the pull-down keeps showing it.
+- `app/stumble.html`: `.pick` fills the row's free space; the selects are 44px tall; on a narrow phone they take their own line under the three buttons.
+- New suite `tools/i18n-verify/stumble-ayah-picker-browser.mjs`: 125 passed, 0 failed at 320–1280px in English and Bangla; 7 of 7 mutations caught (nochange, drafts, nosync, tiny, ownline, nolists, wide). Architect hand mutation (the chosen āyah off by one): 21 checks fail by name.
+- QR Knowledge: one RELEASES line. No shared file changed.
+- Reviewed by the MSA Architect by measurement; the Owner said to merge without ABR this time, to save usage (20 Dec 2026).
+
+## v16.83 — 20 Dec 2026 (Sydney) — Hadith Books: the Hadith pane lists the whole chapter, sub-chapters as headings (#2027)
+
+The Owner, 19 Dec 2026: Bukhari's Kitab al-At'ima showed "Hadith · 4" of 94 — only the sub-chapter (bab) one landed in. The Hadith pane now lists the whole chapter.
+
+- `app/js/hadith-browser.js`: `renderOpenitiBody()` keeps every passage of the chapter; choosing a bab selects its first hadith; stepping ‹ › or tapping a row keeps the highlighted bab in step. `renderReaderHadithList()` puts a heading (Arabic title and count) before each bab's first hadith and scrolls the chosen hadith into view. The pane title counts hadith and passages only.
+- `app/css/hadith.css`: `.hadith-reader-bab` heading, highlighted with a gold edge; a night-look variant.
+- New suite `tools/i18n-verify/hadith-whole-chapter-browser.mjs`: 18 passed, 0 failed (English 1280 and 390, Bangla 820); 4 of 4 mutations caught (filterbab, noheads, noscroll, nosync). Architect hand mutation (heading highlight removed): caught by name.
+- Updated in place: `hadith-study-reader-browser.mjs` (‹ is off only on the chapter's first hadith) 116/0 and `hadith-bab-shard-merge-browser.mjs` (a split bab is one heading) 23/0.
+- MSA only (Hadith Books); no QR RELEASES line. `apps-build-check` 63/0; `build-app qr` builds.
+- Reviewed by the MSA Architect by measurement; the Owner said to merge without ABR, to save usage (20 Dec 2026).
