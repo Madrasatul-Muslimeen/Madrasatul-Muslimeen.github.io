@@ -4,7 +4,7 @@
 // The data loads when this page opens: nothing here is on the startup path of any other page.
 import { t, num, surahName } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
-import { getSurah } from "./quran-data.js";
+import { getSurah, getSurahIndex } from "./quran-data.js";
 import * as M from "./stumble-model.js";
 import * as Lm from "./stumble-lists.js";
 import { listsViewHtml } from "./stumble-lists-view.js";
@@ -39,7 +39,10 @@ export async function initStumblePage(root) {
   let mayReview = false;
   try { mayReview = M.canReviewDrafts(JSON.parse(read(CONTEXT_KEY) ?? "null")); } catch { mayReview = false; }
   // Only an owner or prime may see drafts; a saved "1" never reaches anyone else.
-  const S = { review: mayReview && read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null, tab: "lesson", listPrefs: Lm.createPrefs(), openEntry: null, quiz: null, back: null, scrollTo: null };
+  const S = { review: mayReview && read(REVIEW_KEY) === "1", state: M.createState(), ayahN: 2, word: null, prompt: 0, recall: null, tab: "lesson", listPrefs: Lm.createPrefs(), openEntry: null, quiz: null, back: null, scrollTo: null, other: null };
+  // J147 B (the Owner's tick, 19 Dec 2026: "Every sūrah and āyah"): S.other = { surah, ayah } is an āyah chosen in the pull-downs that has no lesson;
+  // it shows the āyah with "No lesson for this āyah yet." The lessons (S.ayahN) are untouched, and nothing about it is saved.
+  let surahIdx = null; const otherSurahs = new Map([[SURAH, quran]]);
   try { const raw = read(LISTS_KEY); if (raw) S.listPrefs = Lm.restorePrefs(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
   // Arriving from another page (the Word Card, the Grammar approach card, ...): ?list=<pillar>[&form=<n>|&term=<id>]&back=1 opens that list, and
   // back=1 draws a way back to the page the reader came from (the way-back law).
@@ -54,6 +57,8 @@ export async function initStumblePage(root) {
     // ?surah=1&ayah=<n>&back=1 (the Ayah Card): open that āyah's lesson.
     const an = +qs.get("ayah");
     if (+qs.get("surah") === SURAH && an >= 1 && !(lp >= 1 && lp <= 9)) S.ayahN = an;
+    const sn = +qs.get("surah");
+    if (sn > 1 && sn <= 114 && an >= 1 && !(lp >= 1 && lp <= 9)) S.other = { surah: sn, ayah: an };
     if (qs.get("back") === "1") S.back = { kind: "page" }; // with or without a list or an āyah (the Grammar approach's walk opens the lessons): a way back to the page the reader came from
   } catch { /* a bad query is ignored */ }
   const saveLists = () => write(LISTS_KEY, JSON.stringify(S.listPrefs));
@@ -130,6 +135,7 @@ export async function initStumblePage(root) {
     const sel = S.word != null ? quranWord(ayah.ayah, S.word) : null;
     const qa = quran.ayahs.find((a) => a.ayah === ayah.ayah);
     const allDone = ayah.words.flatMap((w) => w.prompts).length > 0 && ayah.words.flatMap((w) => w.prompts).every((p) => S.state.prompts[p.id]);
+    const otherSec = S.other ? otherHtml(L) : "";
     root.innerHTML = `
     <header><div><h1>${esc(t("Stumble to Unlock"))}</h1><p class="sub">${esc(t("Read the āyah first. Tap a word that makes you stumble; the grammar term unlocks only when you meet it."))}</p></div>
       <div class="tools"><button class="btn" id="tf" aria-pressed="${S.tryFirst !== false}" title="${esc(t("Guess before the answer is shown. A miss still unlocks the term."))}">🎯 ${esc(t("Try first"))}</button><button class="btn" id="rs">${esc(t("Start again"))}</button></div></header>
@@ -137,7 +143,7 @@ export async function initStumblePage(root) {
     ${M.allPillarsUnlocked(progress) ? `<div class="milestone">★ ${esc(t("All 9 pillars unlocked"))}</div>` : ""}
     ${tabsHtml()}
     ${S.tab === "lists" ? listsBodyHtml() : `<div class="main">
-      <section class="card"><h2>${esc(t("The four-step loop"))}</h2><div class="loop">${steps}</div>
+      ${otherSec || `<section class="card"><h2>${esc(t("The four-step loop"))}</h2><div class="loop">${steps}</div>
         <div class="bar">${L.ayat.map((a) => `<button class="btn" data-ayah="${a.ayah}" aria-pressed="${a.ayah === S.ayahN}">${esc(t("Āyah {surah}:{n}", { surah: num(SURAH), n: num(a.ayah) }))}${a.status !== "live" ? " ✎" : ""}</button>`).join("")}</div>
         ${ayah.status !== "live" ? `<p class="note draft">${esc(t("Draft: awaiting the Owner's review"))}</p>` : ""}
         <div class="ayah" dir="rtl" lang="ar">${wordsHtml}</div>
@@ -145,7 +151,7 @@ export async function initStumblePage(root) {
         <details class="peek"><summary>${esc(t("Peek at the meaning"))}</summary><div>${esc(qa?.translations?.[getAppLang()] ?? qa?.translations?.en ?? "")}</div></details>
         <div class="stumble">${stumbleHtml(L, ayah)}</div>
         ${allDone ? `<div class="stumble"><b>${esc(t("Zoom out: how the words lock together"))}</b><div class="term" style="--pc:var(--accent)"><span class="name">${esc(ayah.sentenceType.en)}</span><p class="rule">${esc(t("Now read the whole āyah once more and name its sentence type."))}</p></div></div>` : ""}
-      </section>
+      </section>`}
       <div style="display:grid;gap:14px;min-width:0">
         <section class="card"><h2>${esc(t("Active Radar"))}</h2><div class="radarwrap">${radarSvg(progress)}</div></section>
         <section class="card"><h2>${esc(t("9-Pillar Mastery"))}</h2><div class="pillars">${M.PILLARS.map((p) => { const g = progress[p.id]; return `<div class="pillar ${g.total && g.unlocked >= g.total ? "full" : ""}" style="--pc:${pc(p.id)}"><div class="top"><b><span class="n">${num(p.id)}</span> ${esc(t(p.en))}</b><span class="note">${num(g.unlocked)}/${num(g.total)}</span></div><div class="ar">${esc(p.ar)} · ${esc(t(p.lens))}</div><div class="pbar"><i style="width:${g.total ? (g.unlocked / g.total) * 100 : 0}%"></i></div></div>`; }).join("")}</div></section>
@@ -162,12 +168,37 @@ export async function initStumblePage(root) {
     return `<div class="bar tabs"><div class="tabset" role="tablist"><button class="btn" role="tab" data-tab="lesson" aria-pressed="${S.tab === "lesson"}" aria-selected="${S.tab === "lesson"}">${esc(t("Lessons"))}</button><button class="btn" role="tab" data-tab="lists" aria-pressed="${S.tab === "lists"}" aria-selected="${S.tab === "lists"}">${esc(t("Lists"))}</button>${back}</div>${pickHtml()}</div>`;
   }
   // J147 (the Owner, 19 Dec 2026): a Surah pull-down and an Āyah pull-down beside Lessons | Lists | ← Back, to choose the āyah to study.
-  // They list only what has a lesson (today Al-Fātiḥah's āyāt the reader may see); choosing one opens that āyah's lesson.
+  // J147 B (the Owner's tick, 19 Dec 2026): they list EVERY sūrah and āyah. An āyah with a lesson opens it; any other shows "No lesson for this āyah yet."
+  // Al-Fātiḥah's āyāt the reader may not see (drafts, without the Owner-review switch) are listed like any other āyah with no lesson.
   function pickHtml() {
-    const ayat = lesson().ayat;
-    const sOpt = `<option value="${SURAH}" selected>${esc(`${num(SURAH)} · ${surahName(SURAH, quran.surahNameEnglish ?? "")}`)}</option>`;
-    const aOpt = ayat.map((a) => `<option value="${a.ayah}" ${a.ayah === S.ayahN ? "selected" : ""}>${esc(num(a.ayah))}${a.status !== "live" ? " ✎" : ""}</option>`).join("");
+    const ayat = lesson().ayat, sNow = S.other?.surah ?? SURAH, aNow = S.other?.ayah ?? S.ayahN;
+    const list = surahIdx ?? [{ surahNumber: SURAH, nameEnglish: quran.surahNameEnglish ?? "", ayahCount: quran.ayahCount ?? quran.ayahs.length }];
+    const sOpt = list.map((x) => `<option value="${x.surahNumber}" ${x.surahNumber === sNow ? "selected" : ""}>${esc(`${num(x.surahNumber)} · ${surahName(x.surahNumber, x.nameEnglish ?? "")}`)}</option>`).join("");
+    const count = list.find((x) => x.surahNumber === sNow)?.ayahCount ?? 0;
+    const aOpt = Array.from({ length: count }, (_, i) => i + 1).map((n) => { const l = sNow === SURAH ? ayat.find((a) => a.ayah === n) : null; return `<option value="${n}" ${n === aNow ? "selected" : ""}>${esc(num(n))}${l && l.status !== "live" ? " ✎" : ""}</option>`; }).join("");
     return `<div class="pick"><select id="pickSurah" aria-label="${esc(t("Surah"))}" title="${esc(t("Surah"))}">${sOpt}</select><select id="pickAyah" aria-label="${esc(t("Ayah"))}" title="${esc(t("Ayah"))}">${aOpt}</select></div>`;
+  }
+  /** Choose sūrah:āyah from the pull-downs: its lesson when it has one the reader may see, else the āyah with "No lesson for this āyah yet." */
+  function chooseAyah(surah, ayahN) {
+    S.tab = "lesson"; S.word = null; S.prompt = 0;
+    if (surah === SURAH && lesson().ayat.some((a) => a.ayah === ayahN)) { S.other = null; S.ayahN = ayahN; render(); return; }
+    S.other = { surah, ayah: ayahN }; render();
+  }
+  function otherHtml(L) {
+    const { surah, ayah: an } = S.other, data = otherSurahs.get(surah);
+    if (!data) {
+      getSurah(surah).then((d) => { otherSurahs.set(surah, d); render(); }).catch(() => { otherSurahs.set(surah, { ayahs: [], failed: true }); render(); });
+      return `<section class="card" id="noLesson"><p class="hint">${esc(t("Loading…"))}</p></section>`;
+    }
+    const qa = data.ayahs.find((a) => a.ayah === an);
+    const arabic = qa ? (qa.words?.length ? qa.words.map((w) => `<span>${esc(w.arabic)}</span>`).join(" ") : esc(qa.uthmaniText ?? "")) : "";
+    const tr = qa?.translations?.[getAppLang()] ?? qa?.translations?.en ?? "";
+    return `<section class="card" id="noLesson"><h2>${esc(t("Āyah {surah}:{n}", { surah: num(surah), n: num(an) }))}</h2>
+        <p class="note" data-no-lesson><b>${esc(t("No lesson for this āyah yet."))}</b></p>
+        <div class="bar">${L.ayat.map((a) => `<button class="btn" data-ayah="${a.ayah}" aria-pressed="false">${esc(t("Āyah {surah}:{n}", { surah: num(SURAH), n: num(a.ayah) }))}${a.status !== "live" ? " ✎" : ""}</button>`).join("")}</div>
+        ${arabic ? `<div class="ayah" dir="rtl" lang="ar">${arabic}</div>` : ""}
+        ${tr ? `<details class="peek"><summary>${esc(t("Peek at the meaning"))}</summary><div>${esc(tr)}</div></details>` : ""}
+      </section>`;
   }
   const pillarName = (id) => t(M.PILLARS[id - 1].en);
   const wordLabel = (ayah, pos) => { const w = quranWord(ayah, pos); return w ? `${w.transliteration}` : String(pos); };
@@ -198,7 +229,7 @@ export async function initStumblePage(root) {
     if (q("[data-back]") && S.back) {
       const b = S.back; S.back = null;
       if (b.kind === "page") { history.back(); return; }
-      if (b.kind === "lesson") { S.tab = "lesson"; S.ayahN = b.ayahN; S.word = b.word; S.prompt = b.prompt; } else { S.tab = "lists"; S.openEntry = b.entryId; S.scrollTo = `pl-${b.pillar}`; }
+      if (b.kind === "lesson") { S.tab = "lesson"; S.other = null; S.ayahN = b.ayahN; S.word = b.word; S.prompt = b.prompt; } else { S.tab = "lists"; S.openEntry = b.entryId; S.scrollTo = `pl-${b.pillar}`; }
       render(); return;
     }
     const lt = q("[data-list-toggle]"); if (lt) { const p = +lt.dataset.listToggle; S.listPrefs = Lm.setListOn(S.listPrefs, p, !Lm.isListOn(S.listPrefs, p)); saveLists(); render(); return; }
@@ -207,7 +238,7 @@ export async function initStumblePage(root) {
     if (go) {
       const from = listsNow().find((l) => l.entries.some((x) => x.id === S.openEntry));
       S.back = { kind: "list", pillar: from?.pillar ?? (String(S.openEntry).startsWith("form:") ? 9 : 1), entryId: S.openEntry };
-      S.tab = "lesson"; S.ayahN = +go.dataset.gotoAyah; S.word = +go.dataset.gotoWord;
+      S.tab = "lesson"; S.other = null; S.ayahN = +go.dataset.gotoAyah; S.word = +go.dataset.gotoWord;
       const w = L.ayat.find((a) => a.ayah === S.ayahN)?.words.find((x) => x.position === S.word);
       S.prompt = Math.max(0, w ? w.prompts.findIndex((p) => p.id === go.dataset.gotoPrompt) : 0);
       render(); return;
@@ -223,7 +254,7 @@ export async function initStumblePage(root) {
     const qs = q("[data-quiz-start]"); if (qs) { S.quiz = { pillar: +qs.dataset.quizStart, seed: Math.floor(S.state.clock + Object.keys(S.state.prompts).length) + 1, picked: null }; render(); return; }
     const qo = q("[data-quiz-opt]"); if (qo && S.quiz) { S.quiz.picked = qo.dataset.quizOpt; render(); return; }
     const qn = q("[data-quiz-next]"); if (qn && S.quiz) { S.quiz = { pillar: S.quiz.pillar, seed: S.quiz.seed + 1, picked: null }; render(); return; }
-    const ay = q("[data-ayah]"); if (ay) { S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
+    const ay = q("[data-ayah]"); if (ay) { S.other = null; S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
     const wd = q("[data-word]"); if (wd) { S.word = +wd.dataset.word; const w = ayah().words.find((x) => x.position === S.word); const next = w.prompts.findIndex((p) => !S.state.prompts[p.id]); S.prompt = Math.max(0, next); render(); return; }
     const pr = q("[data-prompt]"); if (pr) { S.prompt = +pr.dataset.prompt; render(); return; }
     const g = q("[data-guess]"); if (g && prompt()) { S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }
@@ -242,6 +273,7 @@ export async function initStumblePage(root) {
     const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(S.state, S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
     if (q("[data-recall-close]")) { S.recall = null; render(); }
   });
-  root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { S.ayahN = +e.target.value; S.tab = "lesson"; S.word = null; S.prompt = 0; render(); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
+  root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { chooseAyah(S.other?.surah ?? SURAH, +e.target.value); return; } if (e.target.id === "pickSurah") { const n = +e.target.value; chooseAyah(n, n === SURAH ? (lesson().ayat[0]?.ayah ?? 1) : 1); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
   render();
+  getSurahIndex().then((idx) => { surahIdx = idx; render(); }).catch(() => { /* the pull-down keeps Al-Fātiḥah only */ });
 }
