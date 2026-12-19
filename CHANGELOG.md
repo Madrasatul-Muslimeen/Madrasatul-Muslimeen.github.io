@@ -25299,4 +25299,4 @@ The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see 
 - **Century card:** the list box comes first; the list and eras boxes resize from any side or corner, each kept on the device (double-click an edge to reset) and never taller than the pop-up; past 520 px, or with ⇔ Two columns, the list takes two columns.
 - A scholar's name in the century card opens that scholar in a pop-up of their own, placed beside the card where there is room; it resizes from any side or corner and its boxes resize as before.
 - Research rounds: 60 rows' fatwa sources now cite classical works or the scholar's own book (page v1.32 to v1.55).
-- 16.86 is held by PR #2043 (Release v16.86), which merges first.
+- 16.86 is reserved for PR #2043 (Release v16.86), which merges after this release.
