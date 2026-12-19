@@ -1095,7 +1095,10 @@ function openPanel(kind, key) {
   const p = { kind, key, el }; panels.push(p); $("panels").appendChild(el);
   fillPanel(p); front(p); wirePanel(p); return p;
 }
-function fitCp(p) { const pb = p.el.querySelector(".pb"); if (p.kind === "c") pb.style.setProperty("--cpmax", Math.max(140, pb.clientHeight - 64) + "px"); }
+// v1.56 (ABR): the boxes may be no taller than the room between their own top and the pop-up's visible bottom
+function cpRoom(pb, bx) { const cs = getComputedStyle(pb), top = bx.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - (parseFloat(cs.borderTopWidth) || 0);
+  return Math.max(140, Math.floor(pb.clientHeight - top - (parseFloat(cs.paddingBottom) || 0) - 2)); }
+function fitCp(p) { if (p.kind !== "c") return; const pb = p.el.querySelector(".pb"); for (const bx of pb.querySelectorAll(".cpbox")) bx.style.setProperty("--cpmax", cpRoom(pb, bx) + "px"); }
 function fillPanel(p) { const pb = p.el.querySelector(".pb"), y = pb.scrollTop; p.el.querySelector(".pt").textContent = panelTitle(p); p.el.setAttribute("aria-label", panelTitle(p)); pb.innerHTML = panelBody(p); pb.scrollTop = y; fitCp(p); }
 function refreshPanels() { for (const p of panels) fillPanel(p); }
 function front(p) { p.el.style.zIndex = ++zTop; }
@@ -1140,7 +1143,7 @@ function wirePanel(p) {
       () => { const w = parseInt(dl.style.getPropertyValue("--pfw")) || 0, hh = parseInt(dl.style.getPropertyValue("--pfh")) || 0; pfLay.sz = [w, hh]; delete pfLay.size; store("sdb-pf", pfLay); refreshPanels(); }); });
   // v1.56: the century card's boxes resize from any side or corner, each on its own; never past the pop-up's bottom
   pb.addEventListener("pointerdown", e => { const hd = e.target.closest(".cpbox > .bh"); if (!hd) return; const bx = hd.parentElement, k = bx.dataset.cp;
-    boxDrag(e, hd, (w, hh) => { if (w != null) { w = Math.min(w, pb.clientWidth - 8); bx.style.setProperty("--cpw", w + "px"); if (k === "list") bx.classList.toggle("wide", w >= 520); } if (hh != null) bx.style.setProperty("--cph", Math.min(hh, pb.clientHeight - 16) + "px"); },
+    boxDrag(e, hd, (w, hh) => { if (w != null) { w = Math.min(w, pb.clientWidth - 8); bx.style.setProperty("--cpw", w + "px"); if (k === "list") bx.classList.toggle("wide", w >= 520); } if (hh != null) bx.style.setProperty("--cph", Math.min(hh, cpRoom(pb, bx)) + "px"); },
       () => { pfLay.cp = pfLay.cp || {}; pfLay.cp[k] = [parseInt(bx.style.getPropertyValue("--cpw")) || 0, parseInt(bx.style.getPropertyValue("--cph")) || 0]; store("sdb-pf", pfLay); fillPanel(p); }); });
   pb.addEventListener("dblclick", e => { const ch = e.target.closest(".cpbox > .bh"); if (ch) { if (pfLay.cp) delete pfLay.cp[ch.parentElement.dataset.cp]; store("sdb-pf", pfLay); fillPanel(p); return; } });
   pb.addEventListener("dblclick", e => { if (e.target.closest(".pf > .bh")) { pfLay.sz = []; store("sdb-pf", pfLay); refreshPanels(); return; } pEditAt(e.target); });
