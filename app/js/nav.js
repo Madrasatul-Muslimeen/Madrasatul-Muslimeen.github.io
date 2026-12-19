@@ -142,6 +142,11 @@ const SETTINGS_LINKS = [
 
 // Phase 13 round 1: About reads the feature registry live (getFullRegistry()).
 const ABOUT_LINKS = [{ href: "about.html", label: "About" }];
+// Study time (15 Dec 2026): your own study time, the weekly leagues and the feedback form, for everyone signed in.
+const STUDY_TIME_LINKS = [
+  { href: "study-time.html", label: "📊 Study time" },
+  { href: "study-time.html?tab=feedback", label: "💬 Feedback" },
+];
 
 // MAP Phase 6 (P6-F, issue #199): the Mapping My Journey screen's own entry
 // point. Placed under Home rather than Modules -- it is not a study module
@@ -285,8 +290,9 @@ export function renderHomeExtras(roles = []) {
   const accountHtml = `<div class="nav-cat-group"><button type="button" class="nav-link nav-account-btn" data-open-account-card>👤 ${t("My account")}</button></div>`;
   const journeyHtml = `<div class="nav-cat-group">${renderLinks(JOURNEY_LINKS, currentFile, canAdmin)}</div>`;
   const dawahHtml = `<div class="nav-cat-group">${renderLinks(DAWAH_LINKS, currentFile, canAdmin)}</div>`;
+  const studyHtml = `<div class="nav-cat-group">${renderLinks(STUDY_TIME_LINKS, currentFile, canAdmin)}</div>`;
   const aboutHtml = `<div class="nav-cat-group">${renderLinks(ABOUT_LINKS, currentFile, canAdmin)}</div>`;
-  return accountHtml + adminHtml + journeyHtml + dawahHtml + aboutHtml + renderSettings(canAdmin);
+  return accountHtml + adminHtml + journeyHtml + studyHtml + dawahHtml + aboutHtml + renderSettings(canAdmin);
 }
 
 // Shell round 13 (13 Aug 2026) -- Language is a real control now, not the

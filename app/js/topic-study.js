@@ -648,7 +648,7 @@ export function initTopicStudyPage({ moduleId, trackableId, rootSubjectId, resou
       appEl.style.display = "none";
       return;
     }
-    whoEl.textContent = t("Signed in as {email}", { email: user.email });
+    whoEl.textContent = t("Signed in as {email}", { email: window.mmShownAs?.(user) ?? user.email });
     signInBtn.style.display = "none";
     signOutBtn.style.display = "inline-block";
 
