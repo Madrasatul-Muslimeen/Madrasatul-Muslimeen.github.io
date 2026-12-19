@@ -29,6 +29,7 @@ const MUT = {
   eager: ["js/hadith-chapter-en-draft.js", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);", "export const hasDraftChapterEn = (versionUri) => DRAFT_EN_BOOKS.has(versionUri);\nfor (const u of DRAFT_EN_BOOKS) fetch(`${BASE_URL}${encodeURIComponent(u)}.json`);"],
   nobab: ["js/hadith-browser.js", "babNames[`${oi.chapterId}:${bb.dataset.openitiBab}`];", "undefined;"],
   babmark: ["js/hadith-browser.js", 'e.append(" ", el("span", "hadith-draft-mark", t("draft, to be checked")));\n        bb.insertBefore', 'bb.insertBefore'],
+  firstonly: ["js/hadith-browser.js", ' || !sameKitab(c.title, b.ar)) continue;', ") continue;"],
   bukhari: ["js/hadith-chapter-en-draft.js", '  "0256Bukhari.Sahih.JK000110-ara1",\n', ""],
 };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -57,7 +58,10 @@ const files = fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => 
 check(`the 15 books listed in the module are exactly the 15 draft files (positive control: ${listed.length} parsed)`, listed.length === 15 && listed.join() === files.join(), `${listed} | ${files}`);
 // The kitab rows the Owner's MyIndex names in the app (matched by first hadith number, as hadith-browser.js does).
 const MYIDX_FIRSTS = new Set(Object.values(JSON.parse(fs.readFileSync("tools/hadith-data-pull/output/myindex/bukhari.json", "utf8")).books ?? {}).filter((b) => b.en).map((b) => b.first));
-const BUK_OWN = JSON.parse(fs.readFileSync(`${SPLIT}0256Bukhari.Sahih.JK000110-ara1/index.json`, "utf8")).chapters.filter((c) => MYIDX_FIRSTS.has(c.firstNumber)).map((c) => c.id);
+// ...and only when the Arabic kitab names agree too (20 Dec 2026: ch-53 Kitab al-Shirka shares its first number with MyIndex's "Distribution of Water").
+const MYIDX_BY_FIRST = new Map(Object.values(JSON.parse(fs.readFileSync("tools/hadith-data-pull/output/myindex/bukhari.json", "utf8")).books ?? {}).filter((b) => b.en).map((b) => [b.first, b]));
+const kitabName = (s) => String(s ?? "").replace(/[\d٠-٩()\s]+/g, " ").trim().replace(/^(كتاب|باب|أبواب)\s+/, "").trim();
+const BUK_OWN = JSON.parse(fs.readFileSync(`${SPLIT}0256Bukhari.Sahih.JK000110-ara1/index.json`, "utf8")).chapters.filter((c) => MYIDX_FIRSTS.has(c.firstNumber) && kitabName(c.title) === kitabName(MYIDX_BY_FIRST.get(c.firstNumber)?.ar)).map((c) => c.id);
 { const bk = JSON.parse(fs.readFileSync(`${DIR}0256Bukhari.Sahih.JK000110-ara1.json`, "utf8")).chapters ?? {};
   check(`Sahih al-Bukhari's draft leaves out the ${BUK_OWN.length} kitabs MyIndex names (${BUK_OWN.join(" ")}) and names the other ${Object.keys(bk).length}`, BUK_OWN.length >= 4 && BUK_OWN.every((k) => !(k in bk)) && Object.keys(bk).length >= 90, String(Object.keys(bk).length)); }
 let total = 0;
@@ -68,7 +72,7 @@ for (const uri of files) {
   total += names.length;
   check(`${uri}: status "draft", every name is a real chapter id with non-empty English, no Arabic letters`, d.status === "draft" && d.versionUri === uri && names.length > 0 && names.every(([id, en]) => ids.has(id) && typeof en === "string" && en.trim() && !/[؀-ۿ]/.test(en)), String(names.length));
 }
-check(`the draft files hold about 6540 names: 415 top-level + 6125 bab-level (${total})`, total >= 6520 && total <= 6560, String(total));
+check(`the draft files hold about 6541 names: 416 top-level + 6125 bab-level (${total})`, total >= 6521 && total <= 6561, String(total));
 // Bab-level books: EVERY chapter with an Arabic title has its draft name (a half-done book would look finished).
 const BAB = ["0303Nasai.CamalYawmWaLayla.JK000735-ara1", "0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1", "0256Bukhari.AdabMufrad.JK000011-ara1", "0255CabdAllahDarimi.Sunan.JK000842-ara1", "0273IbnMaja.Sunan.JK000141-ara1", "0275AbuDawudSijistani.Sunan.JK000142-ara1"];
 for (const uri of BAB) {
@@ -168,7 +172,8 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
   check("[Riyad 390] no sideways overflow with the bab names", ov <= 0, String(ov));
   await ctx.close();
 }
-// Bukhari: the Owner's MyIndex English stays on the kitabs it names (1-4 and ch-53), unmarked; every later kitab shows its draft, marked (UPDATED IN PLACE 20 Dec 2026).
+// Bukhari: the Owner's MyIndex English stays on the kitabs it truly names (1-4), unmarked; every later kitab shows its draft, marked (UPDATED IN PLACE 20 Dec 2026).
+// MUT 'firstonly' (below) drops the Arabic-name agreement, so MyIndex's wrong label returns to ch-53.
 for (const width of [1280, 390]) {
   const { ctx, P, fetched } = await openBook("en", width, BUK);
   await P.waitForTimeout(800);
@@ -180,6 +185,7 @@ for (const width of [1280, 390]) {
   check(`[Bukhari ${width}] the kitabs MyIndex names keep its English, with no draft beside it`, own, JSON.stringify(by["ch-2"]));
   check(`[Bukhari ${width}] each of the ${later.length} other kitabs (Ghusl onward) shows ONE English name, marked draft`, later.length >= 90 && later.every((x) => x.en.length === 1 && x.en[0].draft) && /Full Bath/.test(by["ch-6"]?.[0]?.text ?? ""), JSON.stringify(later.find((x) => !(x.en.length === 1 && x.en[0].draft))));
   const ov = await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check(`[Bukhari ${width}] ch-53 (Kitab al-Shirka) shows "Book of Partnership", not MyIndex's "Distribution of Water"`, by["ch-53"]?.length === 1 && /Partnership/.test(by["ch-53"][0].text), JSON.stringify(by["ch-53"]));
   check(`[Bukhari ${width}] no sideways overflow`, ov <= 0, String(ov));
   if (width === 390) await P.screenshot({ path: `${process.env.SHOT_DIR || "/tmp"}/bukhari-draft-390.png` });
   await ctx.close();

@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "versionUri": "0256Bukhari.Sahih.JK000110-ara1",
  "status": "draft",
- "note": "DRAFT English chapter (kitab) names, translated from the Arabic titles by Claude (Hadith Lead 16L, PR #1810; ported 20 Dec 2026 on the Owner's word). The kitabs the Owner's MyIndex names in the app (ch-2 to ch-5 and ch-53) are left out. Shown only on rows that have no English name already: MyIndex names and any name typed in the app (Hadith Books > Actions > Edit names) always win. To be checked by the Owner.",
+ "note": "DRAFT English chapter (kitab) names, translated from the Arabic titles by Claude (Hadith Lead 16L, PR #1810; ported 20 Dec 2026 on the Owner's word). The kitabs the Owner's MyIndex names in the app (ch-2 to ch-5, where its Arabic kitab name agrees with the row's) are left out. Shown only on rows that have no English name already: MyIndex names and any name typed in the app (Hadith Books > Actions > Edit names) always win. To be checked by the Owner.",
  "chapters": {
   "ch-6": "Book of the Full Bath",
   "ch-7": "Book of Menstruation",
@@ -51,6 +51,7 @@
   "ch-50": "Book of Disputes",
   "ch-51": "Book of Lost Property",
   "ch-52": "Book of Wrongs and Injustices",
+  "ch-53": "Book of Partnership",
   "ch-54": "Book of Pledges",
   "ch-55": "Book of Freeing Slaves",
   "ch-56": "Book of Gifts and Their Virtue",
