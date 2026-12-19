@@ -2,7 +2,7 @@
 // The Qur'an text, transliteration and translation come from getSurah() (the Qur'an files); the module's own data (data/stumble/) holds grammar only.
 // Phase 1 state lives in THIS BROWSER ONLY (localStorage, always inside try/catch); nothing is written to Firestore. Drafts show only behind the Owner-review switch.
 // The data loads when this page opens: nothing here is on the startup path of any other page.
-import { t, num } from "./i18n.js";
+import { t, num, surahName } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
 import { getSurah } from "./quran-data.js";
 import * as M from "./stumble-model.js";
@@ -159,7 +159,15 @@ export async function initStumblePage(root) {
 
   function tabsHtml() {
     const back = S.back ? `<button class="btn" data-back>← ${esc(S.back.kind === "lesson" ? t("Back to the lesson") : S.back.kind === "page" ? t("Back") : t("Back to the list"))}</button>` : "";
-    return `<div class="bar tabs" role="tablist"><button class="btn" role="tab" data-tab="lesson" aria-pressed="${S.tab === "lesson"}" aria-selected="${S.tab === "lesson"}">${esc(t("Lessons"))}</button><button class="btn" role="tab" data-tab="lists" aria-pressed="${S.tab === "lists"}" aria-selected="${S.tab === "lists"}">${esc(t("Lists"))}</button>${back}</div>`;
+    return `<div class="bar tabs"><div class="tabset" role="tablist"><button class="btn" role="tab" data-tab="lesson" aria-pressed="${S.tab === "lesson"}" aria-selected="${S.tab === "lesson"}">${esc(t("Lessons"))}</button><button class="btn" role="tab" data-tab="lists" aria-pressed="${S.tab === "lists"}" aria-selected="${S.tab === "lists"}">${esc(t("Lists"))}</button>${back}</div>${pickHtml()}</div>`;
+  }
+  // J147 (the Owner, 19 Dec 2026): a Surah pull-down and an Āyah pull-down beside Lessons | Lists | ← Back, to choose the āyah to study.
+  // They list only what has a lesson (today Al-Fātiḥah's āyāt the reader may see); choosing one opens that āyah's lesson.
+  function pickHtml() {
+    const ayat = lesson().ayat;
+    const sOpt = `<option value="${SURAH}" selected>${esc(`${num(SURAH)} · ${surahName(SURAH, quran.surahNameEnglish ?? "")}`)}</option>`;
+    const aOpt = ayat.map((a) => `<option value="${a.ayah}" ${a.ayah === S.ayahN ? "selected" : ""}>${esc(num(a.ayah))}${a.status !== "live" ? " ✎" : ""}</option>`).join("");
+    return `<div class="pick"><select id="pickSurah" aria-label="${esc(t("Surah"))}" title="${esc(t("Surah"))}">${sOpt}</select><select id="pickAyah" aria-label="${esc(t("Ayah"))}" title="${esc(t("Ayah"))}">${aOpt}</select></div>`;
   }
   const pillarName = (id) => t(M.PILLARS[id - 1].en);
   const wordLabel = (ayah, pos) => { const w = quranWord(ayah, pos); return w ? `${w.transliteration}` : String(pos); };
@@ -234,6 +242,6 @@ export async function initStumblePage(root) {
     const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(S.state, S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
     if (q("[data-recall-close]")) { S.recall = null; render(); }
   });
-  root.addEventListener("change", (e) => { if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
+  root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { S.ayahN = +e.target.value; S.tab = "lesson"; S.word = null; S.prompt = 0; render(); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
   render();
 }

@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.81 on `main`** (19 Dec 2026 Sydney, shown as "v16.81 - 19.Dec.2026"). Learn next no longer freezes a phone (the Owner's bug report, reproduced by ABR): on a screen under 900px, the second opening of Learn next (or Known words) kept the `right: auto` / `bottom: auto` / `transform: none` that `minimise.js` `floatRoot()` pinned on the first opening, so the sheet grew to its whole list's height and nothing scrolled (since v15.08). `placeAtHome()` in `app/js/home-window.js` now clears those three too when there is no home rect. "Back to Learn next" also closes the Word card first, so it no longer stays open behind the list. MSA and QR share both files; QR Knowledge has one RELEASES line.
+**Current milestone: v16.82 on `main`** (20 Dec 2026 Sydney, shown as "v16.82 - 20.Dec.2026"). QR Lead job J147 (the Owner, 19 Dec 2026): Stumble to Unlock has a Surah pull-down and an Āyah pull-down beside Lessons | Lists | ← Back (`app/js/stumble-page.js` `pickHtml()`, `app/stumble.html` `.pick`); they list only āyāt with a lesson, and choosing one opens that āyah's lesson. On a narrow phone they take their own line. New suite `tools/i18n-verify/stumble-ayah-picker-browser.mjs` 125/0, 7 of 7 mutations plus an Architect hand mutation caught; reviewed by the Architect without ABR on the Owner's word (20 Dec, to save usage).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
