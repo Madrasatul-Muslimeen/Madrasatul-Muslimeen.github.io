@@ -1125,3 +1125,10 @@ cutover and deployment notes **moved to the end of `docs/governance/brief-histor
 needs that background. **Phase 5 is still the gate** for any cutover of an old app, and the
 authoritative phase status still lives in `PHASE-5-STATUS.md` and the other `PHASE-*-STATUS.md`
 files at the repository root.
+
+**Still live, kept in full in `docs/governance/brief-history.md`** (search there by these words; do not read it whole):
+
+- **Non-Quran progress ("what does progress look like" outside Quran):** the Owner's decision, Phase 5 round 6: it waits until every phase that does not depend on it is done. **Do not raise it proactively again**; leave it until the Owner reopens it.
+- **Parked: the Mastery Wheel reflects the selected Study Unit** (Owner-approved 13 Aug 2026, deferred "later"). Do not build it unprompted; when picked up, ask the Owner for the centre's content per unit type (ayah, range, surah, ruku, juz, page). Juz and page need a second records read on the landing page (I9 / load-speed contract).
+- **Open gap: a co-enrolled teacher can record and confirm on EVERY subject** of a student, not only the subjects on their enrolment's `subjectIds[]` (the student half is enforced since Phase 10 round 1; the subject half is not).
+- **Sandbox lessons (30 Sep 2026):** start `node serve.js` in a fresh container; never wait with `pgrep -f` on a name that is in your own command line; give the slow form-meaning suite 25 minutes; stop tests with `pgrep -f "^node tools/i18n-verify"`; fetch external data yourself when the Builder cannot.
