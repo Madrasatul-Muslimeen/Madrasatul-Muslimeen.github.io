@@ -2785,6 +2785,19 @@
     .qm-sheet .qm-tile.qm-loc-tile { display: flex; }
     #readBar .read-loc-wrap { display: contents; } #readBar .read-loc-btn { display: none; }
   }
+  /* PCF MSA J148 (the Owner, 19 Dec 2026, the ONE Ayah view on a tablet: "Put location n search buttons inside dot button. You might be able to fit
+     in the rest in one bar."): from 600 to 1024px, 📍 and 🔍 leave the bar for the ⋮ menu (tiles that press them) and the bar is one row.
+     Not in the full screen (its own bar, J149), not in Read on or the Mushaf, and phones (< 600px) and computers (> 1024px) are as before. */
+  .qm-sheet .qm-tile.qm-search-tile { display: none; }
+  @media (min-width: 600px) and (max-width: 1024px) {
+    body.one-ayah-plain:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile, .qm-search-tile) { display: flex; }
+    body.one-ayah-plain:not(.immersive-read) #readBar .read-loc-wrap { display: contents; }
+    body.one-ayah-plain:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }
+  }
+  @media (min-width: 600px) and (max-width: 767.98px) { /* measured: below 768px the row still needs ~30px, so the gaps close to 4px and the unit chip takes the phones' two short lines */
+    body.one-ayah-plain:not(.immersive-read) #readBar { gap: 4px; }
+    body.one-ayah-plain:not(.immersive-read) #readBar .read-unit-chip { max-width: 3.6rem; padding: 0.3rem 0.25rem; }
+  }
   @media (max-width: 899.98px) { .read-loc-page { display: none; } .read-loc-btn { padding: 0; width: 36px; min-width: 36px; } } /* tablet: the bar has ~43px to spare, so the pin is icon-only there too */
   /* The Owner, 17 Nov 2026 ("Page should go inside the location button"): from 400 to 899px the pin carries its page, "📍 Page 262", and the gold
      "Page 262" chip that said the same thing steps aside. Only when the unit IS a page: any other unit (Range / Ruku' / Juz / Surah) keeps its own chip and the pin stays icon-only. */
@@ -25149,7 +25162,7 @@
             const p = parseAyahUnitKey(unitKey);
             if (p && p.surah === currentSurahNum && (p.ayah !== currentAyahNum)) { setAyahNum(p.ayah, p.half ?? null); syncAyahSelect(); meaningFocusKey = `${p.surah}:${p.ayah}`; }
           }
-          if (key === "location") { setTimeout(() => document.getElementById("readLocBtn")?.click(), 0); return; } /* after this tile's own click has reached the page, so the palette's outside-click close does not shut it at once */ document.getElementById({ complete: "readCompleteBtn", approach: "readBarTakeBtn", record: "readBarRecordBtn", status: "readBarStatusBtn", stepprevunit: "prevUnitBtn", stepprevayah: "prevAyahBtn", stepnextayah: "nextAyahBtn", stepnextunit: "nextUnitBtn", location: "readLocBtn" }[key])?.click(); },
+          if (key === "location" || key === "search") { setTimeout(() => document.getElementById(key === "search" ? "readSearchBtn" : "readLocBtn")?.click(), 0); return; } /* after this tile's own click has reached the page, so the palette's outside-click close does not shut it at once */ document.getElementById({ complete: "readCompleteBtn", approach: "readBarTakeBtn", record: "readBarRecordBtn", status: "readBarStatusBtn", stepprevunit: "prevUnitBtn", stepprevayah: "prevAyahBtn", stepnextayah: "nextAyahBtn", stepnextunit: "nextUnitBtn", location: "readLocBtn" }[key])?.click(); },
         onTakeNote: (unitKey) => { openNewNoteFromAyahCard(unitKey, { fromQuickMenu: true }); }, // the Owner, 3 Nov 2026: no Note yet, so a new Note
         onToggleBookmark: async (unitKey) => { await toggleAyahBookmark(unitKey, undefined, undefined, { unitChoices: await quickMenuBookmarkChoices(unitKey) }); },
         // The Owner, 9 Oct 2026 (Read view): "there's no button for attaching this Ayah to QCR." The same route as the
@@ -25339,7 +25352,9 @@
         .map(([act, glyph, label, full]) => tileHtml(act, glyph, label, full, " qm-step-tile")).join("");
       // The Owner's Architect (110L, 15 Nov 2026): below 400px the 📍 leaves the bar for this menu, so a way-back label keeps sharing the bar's line.
       const where = tileHtml("location", "📍", t("Where"), t("Where this āyah is"), " qm-loc-tile");
-      return steps + where + textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete"));
+      // J148 (the Owner, 19 Dec 2026): on a tablet in the ONE Ayah view the 🔍 leaves the bar for this menu too (CSS .qm-search-tile).
+      const search = tileHtml("search", "🔍", t("Search"), t("Search the Qur'an"), " qm-search-tile");
+      return steps + where + search + textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete"));
     }
     /** PCF MSA J132 (the Owner, 10 Nov 2026: "Study moves to dot. Place it elegantly."): the Study ▾ pill, the three pickers and the
         Take an Approach | Record Your Progress | Know Your Status pill leave the Read bar and become ONE labelled group at the top of the

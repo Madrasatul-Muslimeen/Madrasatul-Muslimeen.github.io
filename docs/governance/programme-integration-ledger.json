@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.84",
+    "version": "16.85",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9005,8 +9005,20 @@
     {
       "version": "16.84",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Hadith Books: draft English names for Sahih al-Bukhari's kitabs (from #1810)",
+      "integration": {
+        "authorizedOn": "2026-12-19",
+        "integratedOn": "2026-12-19",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.85",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J148: 📍 and 🔍 into ⋮ on tablets (#2031)",
       "integration": {
         "authorizedOn": "2026-12-19",
         "integratedOn": "2026-12-19",
@@ -9015,8 +9027,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.85",
+  "nextUnallocated": "16.86",
   "nextUnallocatedNote": [
+    "v16.85 was allocated to Tablet ONE Ayah Read bar in one row, 2026-12-19.",
     "v16.84 was allocated to Bukhari draft kitab names, 2026-12-19.",
     "v16.83 was allocated to Hadith pane lists the whole chapter, 2026-12-19.",
     "v16.82 was allocated to Stumble Surah and Ayah pull-downs, 2026-12-19.",
