@@ -1097,7 +1097,9 @@ function openPanel(kind, key) {
 }
 // v1.56 (ABR): the boxes may be no taller than the room between their own top and the pop-up's visible bottom
 function cpRoom(pb, bx) { const cs = getComputedStyle(pb), top = bx.getBoundingClientRect().top - pb.getBoundingClientRect().top + pb.scrollTop - (parseFloat(cs.borderTopWidth) || 0);
-  return Math.max(140, Math.floor(pb.clientHeight - top - (parseFloat(cs.paddingBottom) || 0) - 2)); }
+  const pt = parseFloat(cs.paddingTop) || 0, pbm = parseFloat(cs.paddingBottom) || 0, room = pb.clientHeight - top - pbm - 2;
+  // a box stacked below the visible part (phones, upright tablets) is scrolled to, so it may be as tall as the pop-up's visible height
+  return Math.max(140, Math.floor(room >= Math.min(300, pb.clientHeight / 2) ? room : pb.clientHeight - pt - pbm - 4)); }
 function fitCp(p) { if (p.kind !== "c") return; const pb = p.el.querySelector(".pb"); for (const bx of pb.querySelectorAll(".cpbox")) bx.style.setProperty("--cpmax", cpRoom(pb, bx) + "px"); }
 function fillPanel(p) { const pb = p.el.querySelector(".pb"), y = pb.scrollTop; p.el.querySelector(".pt").textContent = panelTitle(p); p.el.setAttribute("aria-label", panelTitle(p)); pb.innerHTML = panelBody(p); pb.scrollTop = y; fitCp(p); }
 function refreshPanels() { for (const p of panels) fillPanel(p); }
