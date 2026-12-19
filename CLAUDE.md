@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.82 on `main`** (20 Dec 2026 Sydney, shown as "v16.82 - 20.Dec.2026"). QR Lead job J147 (the Owner, 19 Dec 2026): Stumble to Unlock has a Surah pull-down and an Āyah pull-down beside Lessons | Lists | ← Back (`app/js/stumble-page.js` `pickHtml()`, `app/stumble.html` `.pick`); they list only āyāt with a lesson, and choosing one opens that āyah's lesson. On a narrow phone they take their own line. New suite `tools/i18n-verify/stumble-ayah-picker-browser.mjs` 125/0, 7 of 7 mutations plus an Architect hand mutation caught; reviewed by the Architect without ABR on the Owner's word (20 Dec, to save usage).
+**Current milestone: v16.83 on `main`** (20 Dec 2026 Sydney, shown as "v16.83 - 20.Dec.2026"). Hadith Lead job (the Owner, 19 Dec 2026): the Hadith pane lists the whole chapter (kitab), not only the sub-chapter (bab) one landed in; each bab is a heading inside the list, the chosen hadith is scrolled into view, and ‹ › step across babs with the highlighted heading following (`app/js/hadith-browser.js` `renderOpenitiBody()` / `renderReaderHadithList()`, `app/css/hadith.css` `.hadith-reader-bab`). New suite `tools/i18n-verify/hadith-whole-chapter-browser.mjs` 18/0, 4 of 4 mutations plus an Architect hand mutation caught; two older checks updated in place. Reviewed by the Architect without ABR on the Owner's word (20 Dec, to save usage).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
