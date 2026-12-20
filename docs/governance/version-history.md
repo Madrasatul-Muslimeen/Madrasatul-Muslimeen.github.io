@@ -1301,3 +1301,4 @@ total). Allocated by the MMSA Architect.
 16.87: Scholars Database v1.56: freeze switch, century card boxes. Allocated by the main chat (16.86 is held by PR #2043).
 16.88: Tablet full screen keeps nav buttons. Allocated by the MMSA Architect.
 16.89: Stumble every ayah. Allocated by the MMSA Architect.
+16.90: Mark the Word six in one row. Allocated by the MMSA Architect.

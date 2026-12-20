@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.90", date: "21 Dec 2026", lines: ["On a phone, Mark the Word's six buttons stay in one row, also when the phone's text is set larger."] },
   { v: "16.89", date: "20 Dec 2026", lines: ["In Stumble, the Sūrah and Āyah pull-downs list all 114 sūrahs and every āyah; an āyah with no lesson yet says so."] },
   { v: "16.88", date: "20 Dec 2026", lines: ["On a tablet in full screen, ⏮ ⏭ ▶ ■ stay on the bar, in the space between 📍 and Read on."] },
   { v: "16.87", date: "20 Dec 2026", lines: ["The Scholars Database is v1.56: a ❄ Freeze switch on its menu bar (off at first on phones and tablets), the century card shows its scholar list on the left with boxes you can resize from any side, and each scholar opens in a pop-up of their own."] },
