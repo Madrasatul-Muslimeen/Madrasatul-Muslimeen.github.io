@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.90 on `main`** (21 Dec 2026 Sydney, shown as "v16.90 - 21.Dec.2026"). Mark the Word's six buttons stay in one row on a phone, also with larger text (J150 (1), #2041).
+
 **Previous milestone: v16.89 on `main`** (20 Dec 2026 Sydney, shown as "v16.89 - 20.Dec.2026"). Stumble pull-downs list all 114 sūrahs and every āyah, with a "No lesson for this āyah yet." note (J147 B, #2037).
 
 **Previous milestone: v16.88 on `main`** (20 Dec 2026 Sydney, shown as "v16.88 - 20.Dec.2026"). Quran Study full screen on a tablet (PCF MSA J149, the Owner, 19 Dec 2026: "Try placing NAV buttons in the marked space"): from 600 to 1024px, in the ONE Ayah view, the bare full-screen bar keeps ⏮ ⏭ ▶ ■ (40px) in the space between 📍 and Read on, still one row. Phones, computers, Read on and the bar outside the full screen are as before. `app/quranrevival.html` CSS only (#2035, QR Lead 8/9). A reader's own single "hide Prev/Next" or "hide Play" choice still holds (Codex P2, fixed by the Architect: the rule needs both hide classes). New suite `read-bar-fullscreen-tablet-nav-browser.mjs` 61/0, 6 of 6 mutations caught plus the Architect's own (range widened to 1400px: caught at 1280). Reviewed by measurement and released by the Architect on the Owner's word.

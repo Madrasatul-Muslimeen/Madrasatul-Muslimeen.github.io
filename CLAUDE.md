@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.90 on `main`** (21 Dec 2026 Sydney, shown as "v16.90 - 21.Dec.2026"). Mark the Word's six buttons stay in one row on a phone, also with larger text (J150 (1), #2041).
+**Current milestone: v16.91 on `main`** (21 Dec 2026 Sydney, shown as "v16.91 - 21.Dec.2026"). Connected āyāt answers at once for an āyah with no Note (J151 (6), #2042).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

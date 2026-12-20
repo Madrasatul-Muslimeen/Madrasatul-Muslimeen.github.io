@@ -1302,3 +1302,4 @@ total). Allocated by the MMSA Architect.
 16.88: Tablet full screen keeps nav buttons. Allocated by the MMSA Architect.
 16.89: Stumble every ayah. Allocated by the MMSA Architect.
 16.90: Mark the Word six in one row. Allocated by the MMSA Architect.
+16.91: Connected ayat fast with no Note. Allocated by the MMSA Architect.
