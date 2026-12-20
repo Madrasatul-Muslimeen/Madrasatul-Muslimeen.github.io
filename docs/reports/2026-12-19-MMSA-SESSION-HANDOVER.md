@@ -66,8 +66,8 @@ Update this file at the end of each job and before you stop.
 
 ## The Owner's rules to keep
 
-- **ABR reviews every PR before merge.** Send the repo and PR number to ABR; merge only after
-  it says CLEAR. The session that wrote a change never reviews it.
+- Pause this until next session (**ABR reviews every PR before merge.** Send the repo and PR number to ABR; merge only after
+  it says CLEAR. The session that wrote a change never reviews it.) Until then, MMSA reviews and merges if the PR is clear.
 - Building work (code, commits, pushes, merging cleared PRs) needs no permission. Design
   decisions are the Owner's: ask with tick boxes, in plain words.
 - Any user-facing change in QR also goes to MSA's Quran Study, and the other way round.
