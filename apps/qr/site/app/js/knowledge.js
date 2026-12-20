@@ -26,6 +26,8 @@ function drawHowto(root) {
     for (const it of g.items) {
       const fig = el("section", { class: "kn-item", id: `how-${it.id}` });
       fig.append(el("h3", { text: it.title }));
+      // What it is for (PCF MSA J137): English, like the title and steps; the Bangla page says the words are English.
+      if (it.purpose) fig.append(el("p", { class: "kn-purpose" }, [el("strong", { text: "What it is for: " }), it.purpose]));
       const img = el("img", { src: `./img/knowledge/${it.id}.jpg`, alt: `${it.title}: the screen`, loading: "lazy", width: "390", height: "844" });
       img.addEventListener("error", () => img.remove(), { once: true });
       fig.append(img);
