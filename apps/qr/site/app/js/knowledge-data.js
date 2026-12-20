@@ -2,6 +2,8 @@
 //   HOWTO    one entry per part of the app a reader can use today: a picture (img/knowledge/<id>.jpg, taken by
 //            tools/apps/qr-verify/knowledge-browser.mjs with SHOTS=…, refreshed after each release by the
 //            qr-knowledge-shots workflow) and two or three plain steps. A part that is locked for now goes in SOON.
+//            purpose: one plain line, "What it is for" (PCF MSA J137, the Owner's B of 10 Nov 2026: a reader-facing
+//            guide to what each part is for), drawn above the picture. Every HOWTO part has one.
 //   SOON     parts that show a lock or are gone for now: one line each, no picture.
 //   RELEASES newest first. A release that changes what a QR reader sees adds ONE plain line here (or two), in the
 //            same PR; MSA-only changes (Hadith books, Stumble, other modules) are left out. Older months are grouped.
@@ -11,12 +13,14 @@ export const HOWTO = [
   {
     group: "Getting started",
     items: [
-      { id: "front", title: "The front page", steps: [
+      { id: "front", title: "The front page",
+        purpose: "One door into QuranRevival's two parts, and one place to choose the language and the look for the whole app.", steps: [
         "Tap Quran Study or Asma ul Husna to open it.",
         "EN / বাং changes the language everywhere in the app; Night / Light changes the look.",
         "The version number at the bottom opens What's new.",
       ] },
-      { id: "home-menu", title: "The Home menu", steps: [
+      { id: "home-menu", title: "The Home menu",
+        purpose: "Your account and the app's own pages in one place: sign in so what you study is kept, and find this guide again.", steps: [
         "In Quran Study, tap Home at the top left.",
         "Sign in with Google here to keep your progress and notes in your account.",
         "QuranRevival Knowledge and the Screensaver settings are here too.",
@@ -26,53 +30,65 @@ export const HOWTO = [
   {
     group: "Quran Study",
     items: [
-      { id: "approach", title: "The Approach wheel", steps: [
+      { id: "approach", title: "The Approach wheel",
+        purpose: "An āyah can be studied in many ways. The wheel gives each way its own slice, so you see at a glance which ways you have gone far in and which you have not begun.", steps: [
         "Quran Study opens on the wheel of Approaches: the ways to study an āyah.",
         "Tap Writing to study by writing. The other Approaches show a lock for now.",
       ] },
-      { id: "study-menu", title: "The Study menu", steps: [
+      { id: "study-menu", title: "The Study menu",
+        purpose: "Every tool for the āyah in front of you starts here, so you never leave the āyah to go and find one.", steps: [
         "Tap Study in the bottom bar.",
         "Choose Read, Notes, Writing sheet, Vocabulary or Options.",
       ] },
-      { id: "read", title: "Reading an āyah", steps: [
+      { id: "read", title: "Reading an āyah",
+        purpose: "Study one āyah closely, or turn Read on to keep reading from there: one view, two ways of reading.", steps: [
         "Tap Study, then Read.",
         "◂ ▸ move one āyah; ⏮ ⏭ move one unit. ▶ plays the recitation and ■ stops it.",
         "Show chooses English, Bangla and Word by Word under the Arabic.",
       ] },
-      { id: "mushaf", title: "The printed Mushaf page", steps: [
+      { id: "mushaf", title: "The printed Mushaf page",
+        purpose: "See the āyāt as they sit on the printed page, so the place you study in the app matches the place in your own Mushaf.", steps: [
         "On the Read bar, tap 📜 Mushaf to see the printed page.",
         "‹ › turn one page back or on.",
       ] },
-      { id: "where", title: "Where this āyah is", steps: [
+      { id: "where", title: "Where this āyah is",
+        purpose: "Know where an āyah sits in the Qur'an's divisions, so you can study it as part of the larger unit around it.", steps: [
         "Tap 📍 on the Read bar.",
         "It lists the āyah's Ruku', Page, Hizb, Juz and Surah; tap one to open its card.",
       ] },
-      { id: "search", title: "Search the Qur'an", steps: [
+      { id: "search", title: "Search the Qur'an",
+        purpose: "Go straight to the word, sūrah or āyah you have in mind, instead of scrolling to find it.", steps: [
         "Tap 🔍 on the Read bar.",
         "Type a word, a surah's name or an āyah number to go there.",
       ] },
-      { id: "word-card", title: "The Word card", steps: [
+      { id: "word-card", title: "The Word card",
+        purpose: "It turns the Qur'an you read into Arabic you learn: you meet each word in its own āyah, see what it belongs to and how well you know it, so what you learn grows from the words you actually read.", steps: [
         "Tap an Arabic word while reading to open its Word card.",
         "It shows the word's meaning, its root and its forms, level by level.",
         "Mark how well you know the word; Vocabulary keeps the count.",
       ] },
-      { id: "notes", title: "Notes", steps: [
+      { id: "notes", title: "Notes",
+        purpose: "Your own thinking about an āyah lives beside the āyah. Each Note stays linked to the āyah you wrote it on, so your reflections are waiting when you come back.", steps: [
         "Tap Study, then Notes.",
         "Write what you learned from the āyah on screen. Sign in to keep your notes.",
       ] },
-      { id: "writing", title: "Writing sheet", steps: [
+      { id: "writing", title: "Writing sheet",
+        purpose: "Writing an āyah slows you down to every letter and word, which helps you remember it and notice what you would read past.", steps: [
         "Tap Study, then Writing sheet.",
         "Practise writing the Arabic of the āyah on screen.",
       ] },
-      { id: "vocabulary", title: "Vocabulary", steps: [
+      { id: "vocabulary", title: "Vocabulary",
+        purpose: "Spend your effort on the words the Qur'an uses most: the most common come first, so each word you learn opens the most of the Qur'an.", steps: [
         "Tap Study, then Vocabulary.",
         "Learn next lists the Qur'an's words, the most frequent first, and shows how many you know.",
       ] },
-      { id: "options", title: "Options", steps: [
+      { id: "options", title: "Options",
+        purpose: "Decide how you want to study before you begin. People learn in different ways, and so does one person on different days, so these choices are yours.", steps: [
         "Tap Study, then Options.",
         "Choose what to study (surah or unit) and how the reading shows.",
       ] },
-      { id: "journey", title: "Mapping My Journey", steps: [
+      { id: "journey", title: "Mapping My Journey",
+        purpose: "Keep the whole of your study journey in one place, so nothing you reflect on is lost and you can look back and see how your understanding has grown.", steps: [
         "Tap The Map in the bottom bar.",
         "Your notes, kept in folders. You need to be signed in.",
       ] },
@@ -81,12 +97,14 @@ export const HOWTO = [
   {
     group: "Asma ul Husna",
     items: [
-      { id: "asma", title: "The 99 Names", steps: [
+      { id: "asma", title: "The 99 Names",
+        purpose: "Come to know Allah by His Names: each Name's meaning, and where it is named in the Qur'an and the hadith.", steps: [
         "On the front page, tap Asma ul Husna.",
         "Tap a Name for its meaning, its poster, and the āyāt and hadith it is named in.",
         "Mark a Name as studied; the ticks stay on this device. No sign-in needed.",
       ] },
-      { id: "asma-groups", title: "Groups", steps: [
+      { id: "asma-groups", title: "Groups",
+        purpose: "See which Names belong together, so each Name is understood beside the Names closest to it.", steps: [
         "Tap Groups to see the Names in their groups, on a wheel.",
       ] },
     ],
