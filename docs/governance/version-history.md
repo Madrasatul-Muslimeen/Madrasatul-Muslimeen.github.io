@@ -1307,3 +1307,4 @@ total). Allocated by the MMSA Architect.
 16.93: Ayah card without Status of Hifz, Related ayat as a row (#2048). Allocated by the MMSA Architect.
 16.94: Names chips markable from the Word card (#2049). Allocated by the MMSA Architect.
 16.95: Stumble retry and Owner review re-choose (#2051). Allocated by the MMSA Architect.
+16.96: Hadith Words on the Books reader (#2030). Allocated by the MMSA Architect.

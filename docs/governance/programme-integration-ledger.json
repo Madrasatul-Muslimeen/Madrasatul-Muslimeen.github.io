@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.95",
+    "version": "16.96",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9131,8 +9131,20 @@
     {
       "version": "16.95",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Stumble tries a sūrah that failed to load again, and re-chooses the āyah when Owner review switches (J154, #2051).",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.96",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Hadith: the Books reader's hadith and passages have Words and the Hadith Word Card (#2030).",
       "integration": {
         "authorizedOn": "2026-12-20",
         "integratedOn": "2026-12-20",
@@ -9141,8 +9153,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.96",
+  "nextUnallocated": "16.97",
   "nextUnallocatedNote": [
+    "v16.96 was allocated to Hadith Words on the Books reader (#2030), 2026-12-20.",
     "v16.95 was allocated to Stumble retry and Owner review re-choose (#2051), 2026-12-20.",
     "v16.94 was allocated to Names chips markable from the Word card (#2049), 2026-12-20.",
     "v16.93 was allocated to Ayah card without Status of Hifz, Related ayat as a row (#2048), 2026-12-20.",
