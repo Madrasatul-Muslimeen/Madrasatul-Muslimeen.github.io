@@ -60,11 +60,16 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1100, height: 800 
     const loading = await page.evaluate(() => document.querySelector("[data-ayah-sheet-related]")?.textContent ?? "");
     check(`${label} the Related block exists as soon as the card opens`, loading.length > 0);
     await page.waitForFunction(() => document.querySelectorAll("[data-ayah-related-jump]").length > 0, null, { timeout: 8000 }).catch(() => {});
+    // UPDATED IN PLACE (PCF J151, the Owner, 20 Dec 2026: Related āyāt is a section row with its own switch, closed at first, like the four
+    // above it): the card is redrawn as its data arrives, so let it settle, then open the Related row before measuring its rows.
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { const h = document.querySelector('[data-ayah-sec-head="related"]'); if (h && h.closest("[data-ayah-sec]")?.querySelector("[data-ayah-sec-body]")?.hidden) h.click(); });
+    await page.waitForTimeout(300);
     const state = await page.evaluate(() => {
       const rows = [...document.querySelectorAll("[data-ayah-related-jump]")];
       const lum = (c) => { const [r, g, b] = c.match(/\d+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
       const contrast = (el) => { const cs = getComputedStyle(el); const a = lum(cs.color), b = lum(cs.backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
-      const subs = [...document.querySelectorAll(".ayah-related-sub")].map((p) => ({ title: p.textContent, jumps: [...(p.nextElementSibling?.querySelectorAll("[data-ayah-related-jump]") ?? [])].map((b) => ({ key: b.dataset.ayahRelatedJump, why: b.querySelector(".ayah-related-why")?.textContent })) }));
+      const subs = [...document.querySelectorAll("[data-ayah-sheet-related] .ayah-related-sub")].map((p) => ({ title: p.textContent, jumps: [...(p.nextElementSibling?.querySelectorAll("[data-ayah-related-jump]") ?? [])].map((b) => ({ key: b.dataset.ayahRelatedJump, why: b.querySelector(".ayah-related-why")?.textContent })) }));
       return {
         count: rows.length,
         subs,
@@ -83,15 +88,14 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1100, height: 800 
     check(`${label} every row is readable (contrast >= 4.5:1)`, state.minContrast >= 4.5, state.minContrast.toFixed(2));
     check(`${label} no sideways scroll with the card open`, state.sw <= 1, `${state.sw}px`);
     if (lang === "bn") {
-      const bnTitle = await page.evaluate(() => document.querySelector("[data-ayah-sheet-related] .ayah-status-heading")?.textContent);
+      const bnTitle = await page.evaluate(() => document.querySelector('[data-ayah-sheet-related] [data-ayah-sec="related"] .ayah-sec-title')?.textContent);
       check(`${label} the Related heading is in Bangla`, bnTitle === "সম্পর্কিত আয়াত", bnTitle);
     }
 
     // UPDATED IN PLACE (J70, ayah-action-sheet.js: "Related āyāt a pull-down above 2"): a list longer than 2 sits in a closed
     // <details data-ayah-related-more>; the rows exist (and pass the checks above) but a tap needs the reader to open it first.
     // The card is redrawn as its data arrives (which closes the fold again), so let it settle before opening.
-    await page.waitForTimeout(1500);
-    await page.evaluate(() => { const d = document.querySelector('[data-ayah-related-jump="20:110"]')?.closest("details[data-ayah-related-more]"); if (d && !d.open) d.querySelector("summary")?.click(); });
+    // UPDATED IN PLACE again (PCF J151): no inner pull-down any more; the Related row was opened above and stays open across redraws (uiOpen.sec).
     await page.click('[data-ayah-related-jump="20:110"]', { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(2000);
     const after = await page.evaluate(() => ({
