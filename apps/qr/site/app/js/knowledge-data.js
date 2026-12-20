@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.88", date: "20 Dec 2026", lines: ["On a tablet in full screen, ⏮ ⏭ ▶ ■ stay on the bar, in the space between 📍 and Read on."] },
   { v: "16.87", date: "20 Dec 2026", lines: ["The Scholars Database is v1.56: a ❄ Freeze switch on its menu bar (off at first on phones and tablets), the century card shows its scholar list on the left with boxes you can resize from any side, and each scholar opens in a pop-up of their own."] },
   { v: "16.85", date: "20 Dec 2026", lines: ["On a tablet, the ONE Ayah Read bar fits on one row: 📍 Where and 🔍 Search are now in the ⋮ menu."] },
   { v: "16.82", date: "20 Dec 2026", lines: ["Stumble to Unlock has a Surah pull-down and an Āyah pull-down beside Lessons and Lists: choose an āyah to open its lesson."] },
