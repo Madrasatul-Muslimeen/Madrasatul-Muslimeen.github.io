@@ -13,6 +13,8 @@ const MUT = {
   anybook: ["js/hadith-key-marks.js", "export const bookMarkName = (versionUri) => BOOK_MARK_NAMES[versionUri] ?? null;", "export const bookMarkName = () => \"saheeh-bukhari\";"],
   wrongname: ["js/hadith-key-marks.js", '"0241IbnHanbal.Musnad.Shamela0025794-ara1": "musnad-ahmad"', '"0241IbnHanbal.Musnad.Shamela0025794-ara1": "saheeh-bukhari"'],
   hesays: ["js/hadith-word-card.js", 'ctx.source !== "hadeethenc"', "false"],
+  nopassage: ["js/hadith-browser.js", 'if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({', 'if (h.kind === "hadith") card.appendChild(hadithWordsSection({'],
+  hadithlabel: ["js/hadith-browser.js", 't(h.kind === "passage" ? "Passage {n}" : "Hadith {n}"', 't("Hadith {n}"'],
   noback: ["js/hadith-word-card.js", "node.href = qrWordHref(hit.ref, id);", "node.href = qrWordHref(hit.ref, id).replace(\"&back=1\", \"\");"],
 };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -34,9 +36,9 @@ const check = (name, ok, detail = "") => {
   if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); }
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-const BOOKS = [["0241IbnHanbal.Musnad.Shamela0025794-ara1", "Musnad Ahmad", "musnad-ahmad"], ["0256Bukhari.Sahih.JK000110-ara1", "Bukhari", "saheeh-bukhari"], ["0261Muslim.Sahih.Shamela0001727-ara1", "Muslim", null]];
+const BOOKS = [["0241IbnHanbal.Musnad.Shamela0025794-ara1", "Musnad Ahmad", "hadith", "musnad-ahmad"], ["0256Bukhari.Sahih.JK000110-ara1", "Bukhari", "hadith", "saheeh-bukhari"], ["0261Muslim.Sahih.Shamela0001727-ara1", "Muslim", "passage", null]]; // [file, name, the kind its Books-reader cards have, the Owner's decided mark name]
 const press = (p, sel) => p.$eval(sel, (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
-for (const [BOOK, name, MARK] of BOOKS) for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
+for (const [BOOK, name, KIND, MARK] of BOOKS) for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
   const tag = `[${name} ${lang} ${width}]`;
   console.log(`\n===== ${tag} =====`);
   const extraSeedJs = `window.__stubApplyUpdates = true; DATA.hadithKeyMarks = [{ _id: "t1__p1__musnad-ahmad", tenantId: "t1", scope: "p1", collection: "musnad-ahmad", schemaVersion: 1, createdBy: "test-uid", entries: {} }, { _id: "t1__p1__saheeh-bukhari", tenantId: "t1", scope: "p1", collection: "saheeh-bukhari", schemaVersion: 1, createdBy: "test-uid", entries: {} }];`;
@@ -56,12 +58,13 @@ for (const [BOOK, name, MARK] of BOOKS) for (const [lang, width] of [["en", 1280
   await P.waitForSelector("[data-openiti-row]", { state: "attached", timeout: 15000 }).catch(() => {});
   if (phone) { await press(P, '[data-reader-show="hadiths"]').catch(() => {}); await P.waitForTimeout(300); }
   // choose the first hadith row
-  const row = await P.$('[data-openiti-row][data-openiti-kind="hadith"]');
+  const row = await P.$(`[data-openiti-row][data-openiti-kind="${KIND}"]`);
   if (row) { await row.evaluate((e) => e.click()); }
   if (phone) { await press(P, '[data-reader-show="text"]').catch(() => {}); }
   await P.waitForSelector(".openiti-passage .hwc-switch", { timeout: 15000 }).catch(() => {});
   const sw = await P.$(".openiti-passage .hwc-switch");
-  check(`${tag} a book hadith has a Words switch`, !!sw);
+  check(`${tag} the card is a ${KIND} card (the kind this book's reader gives)`, (await P.$eval(".openiti-passage", (e) => e.dataset.openitiKind)) === KIND);
+  check(`${tag} a book ${KIND} has a Words switch`, !!sw);
   if (!sw) { await ctx.close(); continue; }
   await sw.evaluate((e) => e.click());
   await P.waitForSelector(".openiti-passage [data-hwc-kind]", { timeout: 20000 }).catch(() => {});
@@ -77,6 +80,9 @@ for (const [BOOK, name, MARK] of BOOKS) for (const [lang, width] of [["en", 1280
     check(`${tag} the Hadith Word Card opens`, opened);
     if (opened) {
       check(`${tag} five levels`, (await P.$$(".hwc-tab")).length === 5);
+      const lab = await P.$eval(".hwc-label", (e) => e.textContent.trim()).catch(() => "");
+      const want = KIND === "passage" ? (lang === "bn" ? /অনুচ্ছেদ/ : /^Passage/) : (lang === "bn" ? /হাদীস/ : /^Hadith/);
+      check(`${tag} the sheet's label says ${KIND}`, want.test(lab), lab);
       check(`${tag} no HadeethEnc wording on a book hadith`, !/HadeethEnc/.test(await P.$eval(".hwc-host", (n) => n.textContent)), await P.$eval(".hwc-host", (n) => n.textContent.slice(0, 80)));
       const rows = (await P.$$(".hwc-sheet .hkm-row")).length;
       if (!MARK) check(`${tag} a book with no decided name has no marks row`, rows === 0, String(rows));
