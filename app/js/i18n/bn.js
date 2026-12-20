@@ -5424,6 +5424,7 @@ export const BN = {
   "Not quite. Here is the rule; it will come back soon.": "ঠিক হয়নি। নিয়মটি এই; শিগগিরই আবার আসবে।",
   "Not that one, and that is exactly how it sticks.": "এটা নয়, আর এভাবেই মনে থাকে।",
   "Nothing to discover in this word yet.": "এই শব্দে এখনও শেখার কিছু নেই।",
+  "No lesson for this āyah yet.": "এই আয়াতের পাঠ এখনও তৈরি হয়নি।", // J147 B (Stumble): wording for the Owner to check
   "Nothing unlocked yet. Start with the āyah above.": "এখনও কিছু আনলক হয়নি। ওপরের আয়াত থেকে শুরু করুন।",
   "Now read the whole āyah once more and name its sentence type.": "এবার পুরো আয়াত আবার পড়ে বাক্যের ধরন বলুন।",
   "Owner review: also show the draft āyāt and terms": "মালিকের যাচাই: খসড়া আয়াত ও পরিভাষাও দেখান",

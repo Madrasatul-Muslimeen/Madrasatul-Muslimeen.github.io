@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.88 on `main`** (20 Dec 2026 Sydney, shown as "v16.88 - 20.Dec.2026"). Quran Study full screen on a tablet (PCF MSA J149, the Owner, 19 Dec 2026: "Try placing NAV buttons in the marked space"): from 600 to 1024px, in the ONE Ayah view, the bare full-screen bar keeps ⏮ ⏭ ▶ ■ (40px) in the space between 📍 and Read on, still one row. Phones, computers, Read on and the bar outside the full screen are as before. `app/quranrevival.html` CSS only (#2035, QR Lead 8/9). A reader's own single "hide Prev/Next" or "hide Play" choice still holds (Codex P2, fixed by the Architect: the rule needs both hide classes). New suite `read-bar-fullscreen-tablet-nav-browser.mjs` 61/0, 6 of 6 mutations caught plus the Architect's own (range widened to 1400px: caught at 1280). Reviewed by measurement and released by the Architect on the Owner's word.
+**Current milestone: v16.89 on `main`** (20 Dec 2026 Sydney, shown as "v16.89 - 20.Dec.2026"). Stumble pull-downs list all 114 sūrahs and every āyah, with a "No lesson for this āyah yet." note (J147 B, #2037).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
