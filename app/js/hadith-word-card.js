@@ -31,7 +31,8 @@ export function loadHadithDictionary(fetchImpl = fetch) {
   return dictPromise;
 }
 const POS = { noun: "noun", noun_prop: "name", noun_quant: "noun", noun_num: "number", adj: "adjective", adj_comp: "adjective", adj_num: "number", verb: "verb", verb_pseudo: "verb", adv: "adverb", prep: "preposition", pron: "pronoun", pron_dem: "pronoun", pron_rel: "pronoun", pron_interrog: "pronoun", conj: "particle", conj_sub: "particle", part_neg: "particle", part_voc: "particle", part: "particle", interj: "particle" };
-const posName = (p) => t(POS[p] ?? "other");
+// CAMeL's part-of-speech tags come in families (part_verb, part_interrog, adv_interrog ...): the tag's first word names the label.
+export const posName = (p) => t(POS[p] ?? ({ part: "particle", conj: "particle", interj: "particle", noun: "noun", adj: "adjective", verb: "verb", adv: "adverb", pron: "pronoun", prep: "preposition" })[String(p).split("_")[0]] ?? "other");
 const suggested = () => el("p", "hwc-src", t("A computer's suggestion (CAMeL Tools), not checked by a scholar."));
 /** "ح.د.ث" -> "ح د ث" */
 const spaced = (root) => root.split(".").join(" ");
@@ -61,6 +62,7 @@ function noData(text) { return el("p", "hwc-nodata", text); }
 
 function levelBody(i, ctx) {
   const { tok, tokens, wm, dict } = ctx;
+  const dictLost = () => noData(t("The word dictionary could not be loaded. Check the connection and open this word again."));
   const entry = dict?.[tok.norm] ?? null;
   const body = el("div", "hwc-body");
   if (i === 0) {
@@ -73,18 +75,21 @@ function levelBody(i, ctx) {
     body.appendChild(well(t("Word {n} of {total}", { n: num(tok.pos), total: num(tokens.length) })));
   } else if (i === 1) {
     if (entry?.[1]) { const r = el("p", "hwc-ar", spaced(entry[1])); r.lang = "ar"; r.dir = "rtl"; body.appendChild(well(t("Root"), r, suggested())); }
+    else if (ctx.dictFailed) body.appendChild(well(t("Root"), dictLost()));
     else body.appendChild(well(t("Root"), noData(t("The Qur'an's dictionaries do not hold this word's root, and no root has been added for it yet."))));
   } else if (i === 2) {
     const same = tokens.filter((x) => x.norm === tok.norm);
     body.appendChild(well(t(ctx.unit === "passage" ? "Same word in this passage" : "Same word in this hadith"), el("p", null, t("{n} times, at word {positions}", { n: num(same.length), positions: same.map((x) => num(x.pos)).join(", ") }))));
     const kin = entry?.[1] ? Object.entries(dict).filter(([f, e]) => e[1] === entry[1] && f !== tok.norm).slice(0, 12).map(([f]) => f) : [];
     if (kin.length) { const l = el("p", "hwc-ar", kin.join("  ·  ")); l.lang = "ar"; l.dir = "rtl"; body.appendChild(well(t("Other words in the dictionary with this root"), l, suggested())); }
+    else if (ctx.dictFailed) body.appendChild(well(null, dictLost()));
     else body.appendChild(well(null, noData(t("Relatives of this word in other hadith are not listed yet."))));
   } else if (i === 3) {
     if (entry?.[0]) {
       const lem = el("p", "hwc-ar", entry[0]); lem.lang = "ar"; lem.dir = "rtl";
       body.appendChild(well(t("Forms"), el("p", "hwc-src", t("Dictionary form")), lem, el("p", null, `${t("Part of speech")}: ${posName(entry[2])}`), suggested()));
-    } else body.appendChild(well(t("Forms"), noData(t("No grammar data for this word yet. The Qur'an's verb tables cover Qur'an words only."))));
+    } else if (ctx.dictFailed) body.appendChild(well(t("Forms"), dictLost()));
+    else body.appendChild(well(t("Forms"), noData(t("No grammar data for this word yet. The Qur'an's verb tables cover Qur'an words only."))));
   } else {
     const lo = Math.max(0, tok.pos - 4), hi = Math.min(tokens.length, tok.pos + 3);
     const line = el("p", "hwc-ar"); line.lang = "ar"; line.dir = "rtl";
@@ -123,7 +128,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
     b.addEventListener("click", () => show(i)); tabs.appendChild(b);
   });
   scroll.append(tabs, host); show(0);
-  loadHadithDictionary().then((d) => { ctx.dict = d; show(Number(tabs.querySelector('[aria-pressed="true"]')?.dataset.level ?? 0)); }).catch(() => {});
+  loadHadithDictionary().then((d) => { ctx.dict = d; show(Number(tabs.querySelector('[aria-pressed="true"]')?.dataset.level ?? 0)); }).catch(() => { ctx.dictFailed = true; show(Number(tabs.querySelector('[aria-pressed="true"]')?.dataset.level ?? 0)); });
   if (hadithId != null && source === "hadeethenc") scroll.appendChild(hadithMarksRow({ number: hadithId, position: tok.pos })); // Part B: one word's marks
   overlay.appendChild(sheet); document.body.appendChild(overlay);
   const close = () => { document.removeEventListener("keydown", onKey); overlay.remove(); onClose?.(); };

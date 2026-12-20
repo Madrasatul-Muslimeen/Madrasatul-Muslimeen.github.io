@@ -2615,6 +2615,7 @@ export const BN = {
   "Root": "ধাতু",
   "A computer's suggestion (CAMeL Tools), not checked by a scholar.": "কম্পিউটারের অনুমান (CAMeL Tools), কোনো আলেম যাচাই করেননি।",
   "Other words in the dictionary with this root": "এই ধাতুর অভিধানের অন্য শব্দ",
+  "The word dictionary could not be loaded. Check the connection and open this word again.": "শব্দ-অভিধান খোলা যায়নি। সংযোগ দেখে নিন এবং শব্দটি আবার খুলুন।",
   "Dictionary form": "অভিধানের রূপ",
   "noun": "বিশেষ্য",
   "name": "নাম",
