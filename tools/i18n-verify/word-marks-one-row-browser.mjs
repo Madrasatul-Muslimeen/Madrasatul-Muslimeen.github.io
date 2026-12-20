@@ -4,12 +4,17 @@
 // 390px with 20px text). Fix: under 560px the six are always six equal columns, and their type is capped by the screen width.
 // Checks, at 320/360/390/412px, in English and Bangla, at ordinary (16px) and larger (20px, 24px) text:
 //   (a) all six buttons share ONE row;  (b) each is at least 40px tall;  (c) no letter of a name or its small line lies outside its button;
-//   (d) at ordinary text the name's size is exactly what it was before (11.2px from 360px up, 9.6px at 320px).
+//   (d) at ordinary text the name's size is exactly what it was before (11.2px from 360px up, 9.6px at 320px);
+//   (d2) J156: so is the small line's (8.96px at 412, 8px at 360-399, 7.68px at 320; 2.2vw alone gave 7.92px at 360);
+//   (e) J156: in Bangla, larger text makes the name larger (0.7rem, 0.6rem at 320px): the caps stay for English only, where they are the
+//       measured limit (one long word must fit its column). 24px text is now measured at every width.
 // The pairing: the same width with ordinary text passes both with and without the fix (the allow); only the larger text, one fact
 // changed, needs it (the denial).  Run from the repo root, serve.js on :8080. --mutate=NAME must make the suite FAIL by name:
 //   nogrid  the six-column rule is gone   -> (a) at larger text
 //   nocap   the width cap on the type is gone -> (c) (the larger type spills out of its button)
 //   nosubcap the small line (<small class="we-sub">) is uncapped and large -> (c): the small line is measured too (Codex P2 on #2041)
+//   nobn    J156: the Bangla rule is gone -> (e) Bangla stays capped at larger text
+//   nofloor J156: the small line's 8px floor is gone -> (d2) at 360px
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -24,6 +29,8 @@ const MUT = {
   nocap: ["font-size: min(0.7rem, 3.12vw);", "font-size: 0.7rem;"],
   // Codex P2 on #2041: the small line is a <small class="we-sub">, so (c) measures it too; with its cap gone it must spill at larger text.
   nosubcap: [".we-sub { font-size: min(0.56rem, 2.2vw); }", ".we-sub { font-size: 0.9rem; }"],
+  nobn: ['html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn { font-size: 0.7rem; }', ""],
+  nofloor: ["font-size: min(0.5rem, max(2.2vw, 8px));", "font-size: min(0.5rem, 2.2vw);"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -64,7 +71,8 @@ const measure = (page) => ev(page, () => {
   return bs.map((b) => {
     const cr = b.getBoundingClientRect();
     const out = [...b.querySelectorAll("span, small")].some((s) => { const r = document.createRange(); r.selectNodeContents(s); return [...r.getClientRects()].some((q) => q.width > 0 && (q.left < cr.left - 0.5 || q.right > cr.right + 0.5)); });
-    return { id: b.dataset.wordMark, top: Math.round(cr.top), h: Math.round(cr.height), w: Math.round(cr.width), out, fs: parseFloat(getComputedStyle(b).fontSize) };
+    const sub = b.querySelector(".we-sub");
+    return { id: b.dataset.wordMark, top: Math.round(cr.top), h: Math.round(cr.height), w: Math.round(cr.width), out, fs: parseFloat(getComputedStyle(b).fontSize), sfs: sub ? parseFloat(getComputedStyle(sub).fontSize) : 0 };
   });
 });
 
@@ -73,7 +81,6 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 412]) {
   try {
     ({ ctx } = await openCard(lang, width).then((o) => (ctx = o.ctx, o)).then(async ({ ctx: c, page }) => {
       for (const root of [16, 20, 24]) {
-        if (root === 24 && width !== 390) continue;
         const tag = `[${lang} ${width}px, text ${root}px]`;
         await ev(page, (f) => { document.documentElement.style.fontSize = f + "px"; }, root);
         await page.waitForTimeout(300);
@@ -82,6 +89,9 @@ for (const lang of ["en", "bn"]) for (const width of [320, 360, 390, 412]) {
         check(`${tag} (b) every button is at least 40px tall`, m.length === 6 && m.every((x) => x.h >= 40), JSON.stringify(m.map((x) => x.h)));
         check(`${tag} (c) no name or small line spills out of its button`, m.length === 6 && m.every((x) => !x.out), JSON.stringify(m.filter((x) => x.out).map((x) => [x.id, x.w, x.fs])));
         if (root === 16) check(`${tag} (d) ordinary text keeps its size`, m.length === 6 && m.every((x) => Math.abs(x.fs - (width < 360 ? 9.6 : 11.2)) < 0.05), JSON.stringify(m.map((x) => x.fs)));
+        const subWas = width < 360 ? 7.68 : width < 400 ? 8 : 8.96;
+        if (root === 16) check(`${tag} (d2) J156 ordinary text keeps its small line's size (${subWas}px)`, m.length === 6 && m.every((x) => Math.abs(x.sfs - subWas) < 0.05), JSON.stringify(m.map((x) => x.sfs)));
+        if (lang === "bn" && root > 16) check(`${tag} (e) J156 in Bangla the name grows with the text`, m.length === 6 && m.every((x) => Math.abs(x.fs - root * (width < 360 ? 0.6 : 0.7)) < 0.05), JSON.stringify(m.map((x) => x.fs)));
       }
       return { ctx: c };
     }));
