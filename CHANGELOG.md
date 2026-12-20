@@ -25272,3 +25272,43 @@ The Owner, 19 Dec 2026: Bukhari's Kitab al-At'ima showed "Hadith · 4" of 94 —
 - Updated in place: `hadith-study-reader-browser.mjs` (‹ is off only on the chapter's first hadith) 116/0 and `hadith-bab-shard-merge-browser.mjs` (a split bab is one heading) 23/0.
 - MSA only (Hadith Books); no QR RELEASES line. `apps-build-check` 63/0; `build-app qr` builds.
 - Reviewed by the MSA Architect by measurement; the Owner said to merge without ABR, to save usage (20 Dec 2026).
+
+## v16.84 — 20 Dec 2026 (Sydney) — Hadith Books: draft English names for Sahih al-Bukhari's kitabs (from #1810)
+
+The Owner, 20 Dec 2026: "Do necessary PR1810". PR #1810 (Hadith Lead 16L, parked since 14 Dec) drafted English chapter names for 15 books. Main has since gained its own draft system for 14 of them (J106: v16.22, v16.38, v16.51 and others), which left out Sahih al-Bukhari because the Owner's MyIndex carries its English. But MyIndex is matched to the chapter rows by first hadith number, and the numbering drifts after Kitab al-Wudu', so only 5 of Bukhari's 100 kitab rows showed English (seen in the v16.83 screenshots: "5 كتاب الغسل" onward had none).
+
+- New `tools/hadith-data-pull/output/chapter-en-draft/0256Bukhari.Sahih.JK000110-ara1.json`: #1810's 95 kitab names (status "draft"), leaving out the 5 rows MyIndex names (ch-2 to ch-5, ch-53). Without this, whichever file loaded first won, and the draft could cover the Owner's words; the suite caught that race at 1280px.
+- `app/js/hadith-chapter-en-draft.js`: Sahih al-Bukhari joins `DRAFT_EN_BOOKS` and the header says why. No code path changed.
+- `tools/i18n-verify/hadith-chapter-en-draft-browser.mjs` updated in place: 15 books, about 6540 names, and Bukhari at 1280 and 390px (its one draft file is read once, the MyIndex rows keep their English with no draft beside it, every other kitab shows one name marked draft, no sideways overflow). 71 passed, 0 failed; 7 of 7 mutations caught (the `bukhari` mutation now removes Bukhari from the list).
+- Neighbouring suites: hadith-myindex 59/0, hadith-books-bar 136/0, hadith-study-reader 116/0, openiti 78/0. `large-text-hadith-study` and `night-hadith-dua` fail on their own before reaching Bukhari: one calls an undefined `ensureGoto` in the test code, and both wait for old tab buttons.
+- Codex review of #2032, both findings fixed: (1) MyIndex English attached to a row by first hadith number alone, so ch-53 (Kitab al-Shirka) wore "Distribution of Water", a wrong label already live on main. `app/js/hadith-browser.js` now takes MyIndex English only when its Arabic kitab name also agrees with the row's title (ch-2 to ch-5 agree; ch-53 does not), and ch-53 gets #1810's "Book of Partnership" (96 draft names). New checks at 1280 and 390, and a mutation `firstonly` (8 of 8 caught, 73/0). hadith-myindex 59/0. (2) `tools/offline/build-offline-files.mjs` adds each book's draft English file to its offline download, so the rows are not Arabic-only offline (all 15 books). offline-ready 183/3, the same 3 failures by name as clean main (the app name and manifest checks).
+- MSA only (Hadith Books): no QR RELEASES line. #1810 is closed as superseded.
+
+## v16.85 — 20 Dec 2026 (Sydney) — Quran Study: the tablet ONE Ayah Read bar fits on one row; 📍 and 🔍 move into ⋮ (#2031)
+
+- PCF MSA J148 (the Owner, 19 Dec 2026): from 600 to 1024px in the ONE Ayah view, 📍 Where and 🔍 Search leave the Read bar for the ⋮ menu (new 🔍 tile; the 📍 tile already existed) and the bar is one row. Below 768px the gaps close to 4px and the unit chip narrows. Phones (< 600px), computers (> 1024px), Read on, the Mushaf and the full screen are unchanged.
+- File: `app/quranrevival.html`. QR RELEASES line added.
+- Checks: `tools/i18n-verify/read-bar-tablet-one-row-browser.mjs` 92/0, 7 of 7 mutations caught; the Architect's own hand mutation (max-width 1400px) caught with 3 fails at 1280px. `read-bar-loc-nav-browser.mjs` updated in place, 125/0. `apps-build-check` 63/0. read-bar-asks (16), read-bar-tidy (2), read-bar-bookmark-layers (11), one-ayah-home (3) fail identically by name on clean main. Looked at 390, 820 and 1400px.
+
+## v16.87 — 20 Dec 2026 (Sydney) — Scholars Database v1.56: freeze switch and the century card's boxes
+
+The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see anything on freeze panes", and for the century card pop-up: every box resizable from any side and corner, the scholars list on the left, the box able to widen to two columns with its bottom on screen, and each scholar opening in a further pop-up whose blocks all resize.
+
+- New `docs/reference/scholars-database/Scholars Database - v1.56.html` and `scholars-database-v1.56.json` (renamed from v1.31); `scholars-database.template.html` follows the page; `SCHOLARS_DB_PAGE` in `app/js/read-next.js` and the three i18n-verify scripts point at v1.56.
+- **❄ Freeze** on the menu bar turns the frozen panes and the stuck century bar off, and back on as they were. With nothing saved on the device it starts off on screens under 1000 px.
+- **Century card:** the list box comes first; the list and eras boxes resize from any side or corner, each kept on the device (double-click an edge to reset) and never taller than the pop-up; past 520 px, or with ⇔ Two columns, the list takes two columns.
+- A scholar's name in the century card opens that scholar in a pop-up of their own, placed beside the card where there is room; it resizes from any side or corner and its boxes resize as before.
+- Research rounds: 60 rows' fatwa sources now cite classical works or the scholar's own book (page v1.32 to v1.55).
+- 16.86 is reserved for PR #2043 (Release v16.86), which merges after this release.
+
+## v16.88 — 20 Dec 2026 (Sydney) — Quran Study: ⏮ ⏭ ▶ ■ on the tablet full-screen bar (#2035)
+
+- v16.86 was reserved for this release but is never used: v16.87 merged first, and a lower number after it would move the app backwards.
+
+- PCF MSA J149 (the Owner, 19 Dec 2026): from 600 to 1024px in the ONE Ayah view, the bare full-screen bar keeps ⏮ ⏭ ▶ ■ in the gap between 📍 and Read on; the bar stays one row. Phones, computers, Read on and the normal bar are unchanged. Only the bare bar (both hide choices on) brings them back, so a reader's own single hide choice still holds (Codex P2 on #2043, fixed by the Architect); the suite also keeps page errors from the load (Codex P2).
+- File: `app/quranrevival.html` (CSS only). QR RELEASES line added. `app/offline-files.json` regenerated after #2031.
+- Checks: `tools/i18n-verify/read-bar-fullscreen-tablet-nav-browser.mjs` 61/0, 6 of 6 mutations caught (new: onechoice); the Architect's own hand mutation (max-width 1400px) caught at 1280px. Looked at 390, 820 and 1400px in full screen.
+
+## v16.89 — 20 Dec 2026 (Sydney) — Stumble pull-downs list every sūrah and āyah (#2037)
+
+J147 B. The Stumble Sūrah pull-down lists all 114 sūrahs and the Āyah pull-down lists every āyah of the chosen sūrah. Picking an āyah that has no lesson yet shows "No lesson for this āyah yet." (one new Bangla key, waiting on the Owner's wording). Reviewed by measurement on current main: stumble-ayah-picker 189/0, 10 of 10 mutations caught, hand mutation caught; apps-build-check 63/0.
