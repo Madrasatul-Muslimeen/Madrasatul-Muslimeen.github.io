@@ -44,18 +44,30 @@ def clean_root(root, lemma=""):
 OUT = Path(__file__).resolve().parent / "output" / "hadith-words"
 forms = json.loads((OUT / "dictionary-forms.json").read_text(encoding="utf8"))["forms"]
 db = MorphologyDB.builtin_db("calima-msa-r13")
-mle = MLEDisambiguator(Analyzer(db))
+mle = MLEDisambiguator.pretrained("calima-msa-r13")  # the pretrained model, as dua-word-grammar.py loads it
 words = [f for f, _ in forms]
 entries = {}
+skipped = 0
 for w in words:
-    d = mle.disambiguate([w])[0]
+    d = mle.disambiguate([w])[0]  # each form alone, never as part of a list
     if not d.analyses:
         continue
     best = d.analyses[0].analysis
-    root = clean_root(best.get("root"), best.get("lex") or "")
+    # Refuse a non-analysis and a foreign stem, as dua-word-grammar.py does: "backoff" is no analysis at all (the word echoed back,
+    # gloss NO_ANALYSIS), and a root of NTWS means a foreign stem that gave nonsense ("والجات" -> "the GATT"). Unlike the Dua words
+    # this list is NORMALISED text (ى folded to ي, hamza seats to alef), so CAMeL's "spvar" (spelling variant) source is the
+    # EXPECTED answer for a correct word (علي -> عَلَى, صلي -> صَلَّى), and dropping it would drop 381 of the commonest 1,500 forms.
+    if best.get("source") == "backoff" or "NTWS" in (best.get("root") or "") or best.get("gloss") == "NO_ANALYSIS":
+        skipped += 1
+        continue
+    lemma = re.sub(r"_\d+$", "", best.get("lex") or "")
+    if not lemma:
+        skipped += 1
+        continue
+    root = clean_root(best.get("root"), lemma)
     gloss = (best.get("gloss") or "").replace("_", " ")
     gloss = re.sub(r"\s+", " ", gloss).strip()
-    entries[w] = [best.get("lex") or "", ".".join(root), best.get("pos") or "", gloss]
+    entries[w] = [lemma, ".".join(root), best.get("pos") or "", gloss]
 (OUT / "dictionary.json").write_text(json.dumps({"schemaVersion": 1, "tool": "CAMeL Tools calima-msa-r13 (MLE)", "count": len(entries), "entries": entries}, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 rooted = sum(1 for e in entries.values() if e[1])
-print(f"{len(entries)} of {len(words)} forms analysed; {rooted} with a root")
+print(f"{len(entries)} of {len(words)} forms analysed ({skipped} refused: no analysis or a foreign stem); {rooted} with a root")
