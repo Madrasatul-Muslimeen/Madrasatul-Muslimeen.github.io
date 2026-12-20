@@ -112,3 +112,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 (suites then fail 0/N with ERR_CONNECTION_REFUSED). Hand over at about 30% context.
 - **v16.90** (2026-12-20): Mark the Word six in one row.
 - **v16.91** (2026-12-20): Connected ayat fast with no Note.
+- **v16.92** (2026-12-20): Related hadith Arabic +10%.

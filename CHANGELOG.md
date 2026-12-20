@@ -25320,3 +25320,7 @@ J150 (1). On a phone whose text size is set larger, the six Mark the Word button
 ## v16.91 — 21 Dec 2026 (Sydney) — Connected āyāt answers at once for an āyah with no Note (#2042)
 
 J151 (6). The Āyah card's Connected āyāt read up to 2,000 of the reader's Note links (20 reads one after another) even for an āyah with no Note, so it sat on "Finding connected āyāt…". It now reads the Notes on this āyah first and reads the links only when there is one. Reviewed by measurement on current main: ayah-connected-fast-browser 4/0 (noskip mutation caught), ayah-connected-browser 49/0, ayah-connected 13/0; a hand mutation (never read the links) failed ayah-connected-browser 16/33.
+
+## v16.92 — 21 Dec 2026 (Sydney) — The related hadith's Arabic 10% larger on the Āyah card (#2045)
+
+J151 (5). The Owner, on the 3:2 card: "Enlarge Arabic text by 10%". The related hadith's Arabic line goes from 1.365rem to 1.5rem. CSS only. Reviewed by measurement on current main: ayah-hadith-arabic-size-browser 24/0, the old-size mutation caught, a hand mutation (1.45rem) failed it 16/8.
