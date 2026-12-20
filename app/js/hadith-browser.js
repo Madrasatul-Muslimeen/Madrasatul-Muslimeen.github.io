@@ -1641,10 +1641,13 @@ function renderOpenitiChapterList(body, oi, index, localRefresh, conc = null, ba
   if (alt) { // Bukhari: the Owner's MyIndex carries each book's English name; the kitab rows take it (one small file, read here for the first time a Bukhari chapter list is drawn)
     loadMyIndex(versionUri).then((data) => {
       const byFirst = new Map(Object.values(data.books ?? {}).map((b) => [b.first, b]));
+      // 20 Dec 2026: the numbering drifts after Kitab al-Wudu', so a first number alone can land on the wrong kitab (ch-53, Kitab al-Shirka,
+      // starts where MyIndex's "Distribution of Water" does). The English is taken only when the Arabic kitab names also agree.
+      const sameKitab = (a, b) => { const n = (s) => String(s ?? "").replace(/[\d٠-٩()\s]+/g, " ").trim().replace(/^(كتاب|باب|أبواب)\s+/, "").trim(); return !!n(a) && n(a) === n(b); };
       for (const c of rows) {
         const b = c.firstNumber != null ? byFirst.get(c.firstNumber) : null;
         const row = list.querySelector(`[data-openiti-chapter="${c.id}"]`);
-        if (!b?.en || !row || row.querySelector("[data-openiti-chapter-en]")) continue;
+        if (!b?.en || !row || row.querySelector("[data-openiti-chapter-en]") || !sameKitab(c.title, b.ar)) continue;
         const e = el("span", "hadith-row-en", b.en); e.dataset.openitiChapterEn = c.id; e.lang = "en";
         row.insertBefore(e, row.querySelector(".hadith-row-meta"));
       }

@@ -16,8 +16,8 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand
 
-- **Live:** v16.83 on `main` (20 Dec 2026): the Hadith pane lists the whole chapter, babs as headings (#2027).
-- **Next free version:** v16.84 (`nextUnallocated` in `docs/governance/programme-integration-ledger.json`;
+- **Live:** v16.84 on `main` (20 Dec 2026): Bukhari's kitabs show draft English names (from #1810).
+- **Next free version:** v16.85 (`nextUnallocated` in `docs/governance/programme-integration-ledger.json`;
   v16.77 was never used).
 - **Since 14 Dec** the Architect and QR Lead sessions were paused or out of their limit, so
   v16.54 to v16.81 were built by the Owner's main Claude chat and its building channels. Each
@@ -26,15 +26,13 @@ Update this file at the end of each job and before you stop.
 - **MMSA Architect:** `session_01PL2xbJyctrPkHiAvVy7nsr` (from 20 Dec). The Owner (19-20 Dec): merge without
   waiting for ABR when the measured review is clean, to save usage.
 - **MSA-QR Lead:** its queue (A3, B2, B3, B4, B5) is all merged (v16.32 to v16.35, v16.37).
-  No QR Lead job is open; new QR jobs come from the Owner.
-- **Hadith Lead:** parked. PR #1810 is open and stays parked unless the Owner asks.
+  QR Lead 8 (`session_01PL2xbMwZxHNGi7kndUvqY9`) is building two more 19 Dec QR jobs; the Architect releases them.
+- **Hadith Lead:** 17L, `session_01PL2xbM8WjLL4CjuJpsrxnc` (from 20 Dec): first job is a report to the Owner on
+  word-by-word Hadith study (PCF MSA J03); no building until the Owner answers.
 
 ## Open pull requests
 
-- **#2023** Study time notices name the real switch and open Settings (no version bump):
-  ABR CLEAR at 21f5030. It was waiting for #2021 and #2022, which are merged; the main chat
-  merges it.
-- **#1810** Hadith draft English chapter names for the other books: parked.
+- **#1810** closed as superseded (20 Dec): its Bukhari names shipped in v16.84; the rest was already on main.
 - **#1454** K2 marks (base `claude/j03-k0-marks`): old; leave alone.
 
 ## Next jobs, in order
@@ -84,3 +82,7 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v16.81** (2026-12-19): Learn next no longer freezes a phone when it opens again.
 - **v16.82** (2026-12-19): Stumble Surah and Ayah pull-downs.
 - **v16.83** (2026-12-19): Hadith pane lists the whole chapter.
+- **v16.84** (2026-12-19): Bukhari draft kitab names.
+- **v16.85** (2026-12-19): Tablet ONE Ayah Read bar in one row.
+- **v16.87** (2026-12-20): Scholars Database v1.56: freeze switch, century card boxes.
+- **v16.88** (2026-12-20): Tablet full screen keeps nav buttons.

@@ -76,6 +76,9 @@ for (const b of summary) {
   const own = json(`${H}/openiti-release/split/${b.versionUri}`).filter((f) => !/\/index\.json$/.test(f));
   const t = tr.find((x) => x.versionUri === b.versionUri);
   if (t) own.push(...json(`${H}/translations/${t.edition}`));
+  // 20 Dec 2026 (Codex on #2032): the book's draft English chapter names, so its rows are not Arabic-only offline.
+  const draftEn = `${H}/chapter-en-draft/${b.versionUri}.json`;
+  if (fs.existsSync(path.join(ROOT, draftEn))) own.push(draftEn);
   books.push({ id: b.versionUri, title: { en: b.titleEn, ar: b.titleAr }, default: false, dirs: grouped(own) });
 }
 
