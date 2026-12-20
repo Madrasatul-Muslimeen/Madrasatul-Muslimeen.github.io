@@ -25308,3 +25308,7 @@ The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see 
 - PCF MSA J149 (the Owner, 19 Dec 2026): from 600 to 1024px in the ONE Ayah view, the bare full-screen bar keeps ⏮ ⏭ ▶ ■ in the gap between 📍 and Read on; the bar stays one row. Phones, computers, Read on and the normal bar are unchanged. Only the bare bar (both hide choices on) brings them back, so a reader's own single hide choice still holds (Codex P2 on #2043, fixed by the Architect); the suite also keeps page errors from the load (Codex P2).
 - File: `app/quranrevival.html` (CSS only). QR RELEASES line added. `app/offline-files.json` regenerated after #2031.
 - Checks: `tools/i18n-verify/read-bar-fullscreen-tablet-nav-browser.mjs` 61/0, 6 of 6 mutations caught (new: onechoice); the Architect's own hand mutation (max-width 1400px) caught at 1280px. Looked at 390, 820 and 1400px in full screen.
+
+## v16.89 — 20 Dec 2026 (Sydney) — Stumble pull-downs list every sūrah and āyah (#2037)
+
+J147 B. The Stumble Sūrah pull-down lists all 114 sūrahs and the Āyah pull-down lists every āyah of the chosen sūrah. Picking an āyah that has no lesson yet shows "No lesson for this āyah yet." (one new Bangla key, waiting on the Owner's wording). Reviewed by measurement on current main: stumble-ayah-picker 189/0, 10 of 10 mutations caught, hand mutation caught; apps-build-check 63/0.
