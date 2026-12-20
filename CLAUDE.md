@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.99 on `main`** (21 Dec 2026 Sydney, shown as "v16.99 - 21.Dec.2026"). QuranRevival Knowledge says what each part is for, in one line under its title (J137, #2061). v16.99 is the last two-digit number in the v16 line: the next release needs the Owner's word on opening v17.
+**Current milestone: v17.01 on `main`** (21 Dec 2026 Sydney, shown as "v17.01 - 21.Dec.2026"). The v17 line opens (the Owner, 21 Dec 2026: "Yes"), v16 is archived as `legacy-v16/` (v16.99), and in Bangla, Mark the Word grows with larger phone text while its small line keeps 8px (J156, #2063).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
