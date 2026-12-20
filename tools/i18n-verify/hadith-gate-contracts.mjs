@@ -183,11 +183,11 @@ check("C2 -- the undecided key is applied by the pre-existing PLATFORM surface, 
   }
 });
 
-check("C2 -- the shared marks layer (ayah-keys-data.js) saves marks on DECIDED keys only: HADITH_KEY_COLLECTIONS is exactly [\"hadeethenc\"]", () => {
+check("C2 -- the shared marks layer (ayah-keys-data.js) saves marks on DECIDED keys only: HADITH_KEY_COLLECTIONS is exactly the Owner's decided names", () => {
   const src = read("app/js/ayah-keys-data.js");
   const m = src.match(/export const HADITH_KEY_COLLECTIONS = Object\.freeze\(\[([^\]]*)\]\)/);
   assert.ok(m, "HADITH_KEY_COLLECTIONS not found");
-  assert.deepEqual([...m[1].matchAll(/"([^"]*)"/g)].map((x) => x[1]), ["hadeethenc"], "a hadith edition other than HadeethEnc can be marked -- its key is not decided");
+  assert.deepEqual([...m[1].matchAll(/"([^"]*)"/g)].map((x) => x[1]), ["hadeethenc", "musnad-ahmad", "saheeh-bukhari"], "a hadith edition other than HadeethEnc, Musnad-Ahmad and Saheeh-Bukhari can be marked -- its key is not decided (the Owner named those two on 19 Dec 2026)");
   assert.match(src, /HADITH_KEY_COLLECTIONS\.includes\(c\)/, "the collection list is declared but not enforced");
 });
 

@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.97 on `main`** (21 Dec 2026 Sydney, shown as "v16.97 - 21.Dec.2026"). Hadith: a word dictionary (the top 5,000 forms) on the Hadith Word Card (#2033).
+**Current milestone: v16.98 on `main`** (21 Dec 2026 Sydney, shown as "v16.98 - 21.Dec.2026"). Hadith: marks on the words of Musnad Ahmad and Saheeh Bukhari hadith (#2039).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

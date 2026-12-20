@@ -69,7 +69,8 @@ const validScope = (s) => typeof s === "string" && s.length > 0 && !s.includes("
  * one here is an Owner decision (tools/i18n-verify/hadith-gate-contracts.mjs holds this list to that). The Rules
  * candidate accepts any a-z/0-9/- id, so a decided edition later needs no Rules change.
  */
-export const HADITH_KEY_COLLECTIONS = Object.freeze(["hadeethenc"]);
+// The Owner, 19 Dec 2026: marks on the words of a book hadith, "Musnad-Ahmad, Saheeh-Bukhari" (decision 7 had HadeethEnc only).
+export const HADITH_KEY_COLLECTIONS = Object.freeze(["hadeethenc", "musnad-ahmad", "saheeh-bukhari"]);
 const validCollection = (c) => typeof c === "string" && /^[a-z0-9-]{1,40}$/.test(c) && HADITH_KEY_COLLECTIONS.includes(c);
 /** A hadith number: a whole number from 1, or digits optionally followed by lower-case letters ("3199", "12a"). */
 function hadithNumber(n) {
