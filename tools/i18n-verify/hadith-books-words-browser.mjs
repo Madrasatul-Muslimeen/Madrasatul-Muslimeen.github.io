@@ -83,6 +83,21 @@ for (const [BOOK, name, KIND, MARK] of BOOKS) for (const [lang, width] of [["en"
       const lab = await P.$eval(".hwc-label", (e) => e.textContent.trim()).catch(() => "");
       const want = KIND === "passage" ? (lang === "bn" ? /অনুচ্ছেদ/ : /^Passage/) : (lang === "bn" ? /হাদীস/ : /^Hadith/);
       check(`${tag} the sheet's label says ${KIND}`, want.test(lab), lab);
+      // A word with no meaning anywhere (no HadeethEnc list for a book hadith, and none in the dictionary): the sheet says so in the
+      // book's own words, never "HadeethEnc gives no meaning". Looked for among the first words, because the dictionary now glosses many.
+      await P.click("[data-hwc-back]");
+      let nomean = "";
+      for (let k = 0; k < 80 && !nomean; k++) {
+        const chip = (await P.$$('.openiti-passage [data-hwc-kind="h"]'))[k];
+        if (!chip) break;
+        await chip.evaluate((e) => e.click());
+        await P.waitForSelector("[data-hwc-sheet]", { timeout: 8000 }).catch(() => {});
+        await P.waitForTimeout(250);
+        nomean = await P.$eval(".hwc-host .hwc-nodata", (n) => n.textContent.trim()).catch(() => "");
+        if (!nomean) await P.click("[data-hwc-back]");
+      }
+      check(`${tag} a word with no meaning anywhere says so without naming HadeethEnc`, /No meaning is listed|কোনো অর্থ/.test(nomean) && !/HadeethEnc/.test(nomean), nomean || "no such word found among the first 80");
+      if (!nomean) { await P.click('.openiti-passage [data-hwc-kind="h"]'); await P.waitForSelector("[data-hwc-sheet]"); }
       check(`${tag} no HadeethEnc wording on a book hadith`, !/HadeethEnc/.test(await P.$eval(".hwc-host", (n) => n.textContent)), await P.$eval(".hwc-host", (n) => n.textContent.slice(0, 80)));
       const rows = (await P.$$(".hwc-sheet .hkm-row")).length;
       if (!MARK) check(`${tag} a book with no decided name has no marks row`, rows === 0, String(rows));
