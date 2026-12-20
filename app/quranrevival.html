@@ -27146,10 +27146,11 @@
         } else {
           const tenantId = activeTenantId;
           const ownerPersonId = selectedPersonId;
-          const [{ rows: homeRows }, allLinks] = await Promise.all([
-            notesForStudyUnit(db, { tenantId, ownerPersonId, unitKey }),
-            loadOwnerNoteSourceLinksBounded(tenantId, ownerPersonId),
-          ]);
+          // PCF J151 (the Owner, 20 Dec 2026, "What 'Connected Ayat' doing?"; the card sat on "Finding connected āyāt…"): every card
+          // read up to 2,000 of the reader's Note links (20 reads one after another) even for an āyah with NO Note, where nothing can
+          // be connected. The Notes on THIS āyah are read first; only when there is one are the links read.
+          const { rows: homeRows } = await notesForStudyUnit(db, { tenantId, ownerPersonId, unitKey });
+          const allLinks = homeRows.length ? await loadOwnerNoteSourceLinksBounded(tenantId, ownerPersonId) : [];
           const homeNoteIds = [...new Set(homeRows.map((row) => row.note.noteId))];
           const titleByNoteId = new Map(homeRows.map((row) => [row.note.noteId, row.note.title?.trim() || t("(untitled Note)")]));
           const linksByNoteId = new Map();
