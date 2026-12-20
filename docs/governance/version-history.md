@@ -1299,3 +1299,4 @@ total). Allocated by the MMSA Architect.
 16.84: Bukhari draft kitab names. Allocated by the MMSA Architect.
 16.85: Tablet ONE Ayah Read bar in one row. Allocated by the MMSA Architect.
 16.87: Scholars Database v1.56: freeze switch, century card boxes. Allocated by the main chat (16.86 is held by PR #2043).
+16.88: Tablet full screen keeps nav buttons. Allocated by the MMSA Architect.
