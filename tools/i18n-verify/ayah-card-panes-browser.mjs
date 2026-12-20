@@ -10,7 +10,8 @@
 //   nobar       in full-text mode the right half vanishes (no bar)   -> the "bar above" check fails
 //   notext      the left pane is empty                               -> the full-text checks fail
 //   noorder     the right half keeps the old order                   -> the order check fails
-//   nopull      Related āyāt is never a pull-down                    -> the pull-down checks fail
+//   nopull      the Related āyāt row does not say how many           -> the Related row checks fail
+//               (UPDATED IN PLACE, PCF J151, 20 Dec 2026: Related āyāt is a section row with a switch, like the four above it, not a pull-down)
 //   nofold      the full text's sections are not remembered          -> the remembered-sections check fails
 //   bar2        bar 2 wraps onto two lines again                     -> the bar-2 check fails
 //   phone       the panes show on a phone                            -> the phone checks fail
@@ -26,7 +27,7 @@ const MUT = {
   nobar: [W, '[data-pane-mode="text"] .ayah-sheet-pane-info > :not(.ayah-sheet-squeezed) { display: none; }', '[data-pane-mode="text"] .ayah-sheet-pane-info { display: none !important; }'],
   notext: [S, '<div class="ayah-sheet-ft" data-ayah-sheet-ft>${fullTextPaneHtml(fullText)}</div>', '<div class="ayah-sheet-ft" data-ayah-sheet-ft></div>'],
   noorder: [W, '.ayah-sheet-pane-info > .ayah-sheet-body { order: 1; }', '.ayah-sheet-pane-info > .ayah-sheet-body { order: 9; }'],
-  nopull: [S, "  return n > 2\n", "  return n > 99\n"],
+  nopull: [S, 'sub: relatedCount(related), open: uiOpen.sec === "related"', 'sub: "", open: uiOpen.sec === "related"'],
   nofold: [W, "    try { localStorage.setItem(FT_KEY, JSON.stringify(ftOpen)); } catch { /* not remembered */ }", "    void 0;"],
   bar2: [W, "  .ayah-sheet[data-ayah-win] .ayah-sheet-header .ayah-sheet-head-tools { order: 2; flex: 0 0 auto; }\n", "  .ayah-sheet[data-ayah-win] .ayah-sheet-header { flex-wrap: wrap !important; }\n"],
   phone: [W, "const WINDOW_FROM = 900;", "const WINDOW_FROM = 0;"],
@@ -66,7 +67,7 @@ const openCard = async (P) => {
   await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
   await P.evaluate(() => document.querySelector('[data-ayah-num-badge="2:255"]')?.click());
   await P.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 8000 });
-  await P.waitForFunction(() => document.querySelector("[data-ayah-related-more], [data-ayah-sheet-related] .ayah-related-item"), null, { timeout: 8000 }).catch(() => {});
+  await P.waitForFunction(() => document.querySelector('[data-ayah-sec="related"] [data-ayah-sec-sub], [data-ayah-sheet-related] .ayah-related-item'), null, { timeout: 8000 }).catch(() => {});
   await P.waitForTimeout(500);
 };
 const state = (P) => P.evaluate(() => {
@@ -108,9 +109,10 @@ for (const [lang, look, width, height] of [["en", "night", 1280, 900], ["bn", "l
   s = await state(P);
   // 3. the right half's order: Approach + Progress, then Status, then Info (Related āyāt)
   check(`${tag} the right half: Take an Approach and Progress first, then Status of this āyah, then Info`, s.body?.y < s.status?.y && s.status?.y < s.infoSec?.y, JSON.stringify({ b: s.body?.y, s: s.status?.y, i: s.infoSec?.y }));
-  // 4. Related āyāt: more than 2 -> a pull-down, closed
-  const rel = await P.evaluate(() => { const d = document.querySelector("[data-ayah-sheet-related] details[data-ayah-related-more]"); return { pull: !!d, open: d?.open ?? null, items: document.querySelectorAll("[data-ayah-sheet-related] .ayah-related-item").length, summary: d?.querySelector("summary")?.textContent.trim() ?? "" }; });
-  check(`${tag} Related āyāt (${rel.items}) is a closed pull-down that says how many`, rel.pull && rel.open === false && rel.items > 2 && /11|১১/.test(rel.summary), JSON.stringify(rel));
+  // 4. Related āyāt. UPDATED IN PLACE (PCF J151, the Owner, 20 Dec 2026: "resemble the '9 Related Ayat' line like the above 4 (with an icon at
+  //    the left, toggle at right)"): it is a section row, closed, with its icon, its count and the switch; the list is in its body.
+  const rel = await P.evaluate(() => { const sec = document.querySelector('[data-ayah-sheet-related] [data-ayah-sec="related"]'); const body = sec?.querySelector("[data-ayah-sec-body]"); return { row: !!sec, closed: !!body?.hidden, icon: sec?.querySelector(".ayah-sec-icon")?.textContent ?? "", sw: !!sec?.querySelector(".ayah-sec-switch"), sub: sec?.querySelector("[data-ayah-sec-sub]")?.textContent ?? "", items: body?.querySelectorAll(".ayah-related-item").length ?? 0, pull: !!document.querySelector("[data-ayah-related-more]") }; });
+  check(`${tag} Related āyāt (${rel.items}) is a closed row like the four above: icon, count, switch`, rel.row && rel.closed && rel.icon === "🔗" && rel.sw && !rel.pull && rel.items > 2 && /11|১১/.test(rel.sub), JSON.stringify(rel));
   // 5. the splitter: drag, then near an edge
   await dragSplitTo(P, 0.65);
   s = await state(P);
@@ -164,12 +166,12 @@ for (const lang of ["en", "bn"]) {
   await ctx.close();
 }
 
-// 9. the renderer itself: 2 related āyāt stay a plain list (no pull-down); 3 become one
+// 9. the renderer itself. UPDATED IN PLACE (PCF J151): no inner pull-down at any count; the Related row counts the āyāt and holds them
 const { renderAyahActionSheetHtml } = await import("../../app/js/ayah-action-sheet.js");
 const item = (i) => ({ surah: 1, ayah: i, ref: `1:${i}`, reason: "r" });
 const two = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", ref: "x", related: { lists: [item(1)], shared: [item(2)] } });
 const three = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", ref: "x", related: { lists: [item(1), item(2)], shared: [item(3)] } });
-check("2 related āyāt: a plain list, no pull-down; 3: a pull-down holding all 3", !/data-ayah-related-more/.test(two) && (two.match(/ayah-related-item/g) || []).length === 2 && /data-ayah-related-more/.test(three) && (three.match(/class="ayah-related-item"/g) || []).length === 3);
+check("2 or 3 related āyāt: no inner pull-down; the Related row counts them (2, 3) and holds every one", !/data-ayah-related-more/.test(two + three) && (two.match(/class="ayah-related-item"/g) || []).length === 2 && (three.match(/class="ayah-related-item"/g) || []).length === 3 && /data-ayah-sec-sub>2</.test(two) && /data-ayah-sec-sub>3</.test(three));
 
 await browser.close();
 console.log(`\n==== Āyah card panes (J70)${MUTATE ? ` [MUTATION ${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
