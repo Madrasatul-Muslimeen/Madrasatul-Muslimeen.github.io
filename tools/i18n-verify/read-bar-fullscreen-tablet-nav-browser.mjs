@@ -7,16 +7,18 @@
 //   phones     the rule reaches phones too                      -> "[en 390 full screen] ⏮ ⏭ ▶ ■ stay hidden, as before"
 //   everyview  the rule also reaches Read on                    -> "[Read on full screen] ⏮ ⏭ ▶ ■ stay hidden, as before"
 //   noplay     only ⏮ ⏭ come back                                -> "⏮ ⏭ ▶ ■ are on the full-screen bar"
+//   onechoice  a reader's own "hide Prev/Next" choice alone brings them back -> "a reader's own hide choice still hides ⏮ ⏭"
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const HTML = "app/quranrevival.html";
 const MUT = {
-  nonav: ["body.one-ayah-plain.immersive-read.fs-hide-transport #readBar :is(#readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.one-ayah-plain.immersive-read.fs-hide-transport #readBar :is(#readPlayBtn, #readStopBtn) { }"],
+  nonav: ["body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { }"],
   bigrule: [":not(#prevUnitBtn):not(#nextUnitBtn):not(#readPlayBtn):not(#readStopBtn) { display: none; }", " { display: none; }"],
   phones: ["@media (min-width: 600px) and (max-width: 1024px) {\n    body.one-ayah-plain.immersive-read", "@media (min-width: 300px) and (max-width: 1024px) {\n    body.one-ayah-plain.immersive-read"],
-  everyview: ["body.one-ayah-plain.immersive-read.fs-hide-readbar #readBar :is(#prevUnitBtn, #nextUnitBtn),\n    body.one-ayah-plain.immersive-read.fs-hide-transport", "body.immersive-read.fs-hide-readbar #readBar :is(#prevUnitBtn, #nextUnitBtn),\n    body.immersive-read.fs-hide-transport"],
-  noplay: ["body.one-ayah-plain.immersive-read.fs-hide-transport #readBar :is(#readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.one-ayah-plain.immersive-read.fs-hide-transport #readBar :is(#readPlayBtn, #readStopBtn) { display: none; }"],
+  everyview: ["body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }"],
+  noplay: ["body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn) { display: inline-flex; }"],
+  onechoice: ["body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }", "body.one-ayah-plain.immersive-read.fs-hide-readbar #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; }"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let pass = 0, fail = 0;
@@ -31,8 +33,8 @@ async function start(lang, width, readOn = false) {
     if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`);
     await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: src.split(a).join(b) }));
   }
-  const { page } = await openPage(ctx, "/app/quranrevival.html");
-  const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+  const opened = await openPage(ctx, "/app/quranrevival.html"); const { page } = opened;
+  const errors = Array.isArray(opened.errors) ? opened.errors : []; if (!Array.isArray(opened.errors)) page.on("pageerror", (e) => errors.push(String(e))); // keep errors from the load too (Codex P2 on #2043)
   if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
   await page.click("#tabReadBtn"); await page.waitForTimeout(1400);
   if (readOn) { await page.evaluate(() => { const c = document.getElementById("readOnCheck"); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); }); await page.waitForTimeout(1200); }
@@ -80,6 +82,16 @@ for (const [lang, width, readOn, name] of [["en", 390, false, "en 390 full scree
     o = await start(lang, width, readOn); const g = await bar(o.page);
     check(`[${name}] ⏮ ⏭ ▶ ■ stay hidden, as before`, g.bare && g.navNone, JSON.stringify(g));
   } catch (err) { check(`[${name}] the run finished`, false, String(err)); }
+  await o?.ctx.close();
+}
+// Codex P2 on #2043: a reader's own single hide choice (Pickers, Prev and Next only) is not overridden by the tablet rule.
+{
+  let o;
+  try {
+    o = await start("en", 800, false); const { page } = o;
+    const v = await page.evaluate(() => { document.body.classList.add("fs-hide-readbar"); document.body.classList.remove("fs-hide-transport"); const w = (id) => document.getElementById(id)?.getBoundingClientRect().width ?? 0; return { prev: w("prevUnitBtn"), next: w("nextUnitBtn"), plain: document.body.classList.contains("one-ayah-plain"), fs: document.body.classList.contains("immersive-read") }; });
+    check("[en 800 one hide choice] a reader's own hide choice still hides ⏮ ⏭", v.plain && v.fs && v.prev === 0 && v.next === 0, JSON.stringify(v));
+  } catch (err) { check("[one hide choice] the run finished", false, String(err)); }
   await o?.ctx.close();
 }
 await browser.close();
