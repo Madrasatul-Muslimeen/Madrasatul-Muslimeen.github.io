@@ -150,7 +150,7 @@ check("the brief's own version claim matches app/js/version.js", () => {
 });
 
 check("the nine reachable lines the brief names are all present", () => {
-  for (const p of ["legacy/index.html", "legacy-v07/index.html", "legacy-v08/index.html", "legacy-v09/index.html", "legacy-v10/index.html", "legacy-v11/index.html", "legacy-v12/index.html", "legacy-v13/index.html", "legacy-v14/index.html", "legacy-v15/index.html", "app/index.html"]) {
+  for (const p of ["legacy/index.html", "legacy-v07/index.html", "legacy-v08/index.html", "legacy-v09/index.html", "legacy-v10/index.html", "legacy-v11/index.html", "legacy-v12/index.html", "legacy-v13/index.html", "legacy-v14/index.html", "legacy-v15/index.html", "legacy-v16/index.html", "app/index.html"]) {
     assert.ok(fs.existsSync(path.join(root, p)), `${p} is named in the brief's own table and is missing`);
   }
 });
@@ -188,6 +188,9 @@ const LEGACY_ARCHIVES = [
   // 5 Dec 2026: legacy-v15/ is app/ as RELEASED at v15.69, the last v15 release (merge commit 48a43d02),
   // archived when v16.01 opened the v16 line (the Owner: "this grammar should make the app version 16. And archive v15."), with the same one change and README.
   { dir: "legacy-v15", release: "v15.69", source: "48a43d02bcb5d5b50c318f4ef64ffe1e91596a1c" },
+  // 21 Dec 2026: legacy-v16/ is app/ as RELEASED at v16.99, the last v16 release (merge commit 08bc6d7a),
+  // archived when v17.01 opened the v17 line (the Owner: "Yes" to opening v17 and archiving v16), with the same one change and README.
+  { dir: "legacy-v16", release: "v16.99", source: "08bc6d7a53e5371c498ed38594e005df7f60d5b2" },
 ];
 for (const { dir: archive, release, source } of LEGACY_ARCHIVES) {
 check(`${archive}/ is still exactly the ${release} release, apart from its one documented change`, () => {

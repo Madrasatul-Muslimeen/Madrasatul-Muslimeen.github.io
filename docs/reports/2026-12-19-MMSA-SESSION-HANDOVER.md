@@ -109,3 +109,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v16.97** (2026-12-20): Hadith word dictionary (#2033).
 - **v16.98** (2026-12-20): Hadith marks on Musnad Ahmad and Saheeh Bukhari words (#2039).
 - **v16.99** (2026-12-20): QR Knowledge says what each part is for (#2061).
+- **v17.01** (2026-12-20): v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla.

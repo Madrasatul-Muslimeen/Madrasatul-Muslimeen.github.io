@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.01", date: "21 Dec 2026", lines: ["In Bangla, Mark the Word now grows when your phone's text is larger, and its small line stays readable (J156)."] },
   { v: "16.99", date: "21 Dec 2026", lines: ["QuranRevival Knowledge says what each part is for, in one line under its title."] },
   { v: "16.95", date: "21 Dec 2026", lines: ["In Stumble, a sūrah that failed to load says so with Try again, and switching Owner review shows the āyah's lesson at once."] },
   { v: "16.94", date: "21 Dec 2026", lines: ["On the Word card, the Allah's Names, Prophet's Names and Well-Known Names chips can be tapped to mark a word into that list."] },

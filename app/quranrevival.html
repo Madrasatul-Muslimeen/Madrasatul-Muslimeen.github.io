@@ -4973,10 +4973,24 @@
     .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.7rem, 3.12vw); }
     .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.56rem, 2.2vw); }
   }
-  @media (max-width: 399.98px) { .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.5rem, 2.2vw); } }
+  /* J156: max(2.2vw, 8px) keeps ordinary text's small line at its pre-v16.90 8px from 360px up (2.2vw alone gave 7.92px at 360). */
+  @media (max-width: 399.98px) { .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.5rem, max(2.2vw, 8px)); } }
   @media (max-width: 359.98px) {
     .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.6rem, 3vw); }
     .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.48rem, 2.4vw); }
+  }
+  /* J156 (the Architect, from a Codex P2 on #2053): the width caps above stop a phone's larger text from growing the six. In ENGLISH they are
+     the measured limit (one long word, "Already" or "assessment", must fit a 43-58px column: at 320-390px and 16-24px text the name can grow
+     at most 0.4px past its cap before a word spills). Bangla words wrap inside the column, so in Bangla the type follows the phone's text
+     size again (the sizes before v16.90), and the six still share one row. */
+  @media (max-width: 559.98px) {
+    html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn { font-size: 0.7rem; }
+    html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: 0.56rem; }
+  }
+  @media (max-width: 399.98px) { html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: 0.5rem; } }
+  @media (max-width: 359.98px) {
+    html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn { font-size: 0.6rem; }
+    html[lang="bn"] .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: 0.48rem; }
   }
   /* J60 (the Owner: "For each meaning with its occurances, give it a distinctive look/ plate"): each meaning is a plate of
      its own -- its own face, a solid edge with a thick purple bar at its start, and a shadow -- so one meaning's places

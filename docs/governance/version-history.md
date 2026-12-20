@@ -1311,3 +1311,4 @@ total). Allocated by the MMSA Architect.
 16.97: Hadith word dictionary (#2033). Allocated by the MMSA Architect.
 16.98: Hadith marks on Musnad Ahmad and Saheeh Bukhari words (#2039). Allocated by the MMSA Architect.
 16.99: QR Knowledge says what each part is for (#2061). Allocated by the MMSA Architect.
+17.01: v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla. Allocated by the MMSA Architect.
