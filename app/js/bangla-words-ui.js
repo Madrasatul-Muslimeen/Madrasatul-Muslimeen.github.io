@@ -7,7 +7,7 @@
 //   * "Bangla list": Admin's | Mine, to choose whose marks are in force
 //   * the count: known with the Bangla words, and the Bangla words' own share
 //   * the list of words in force, a switch for each word, and ONE switch for the whole list in its heading row.
-import { LIST_ADMIN, LIST_MINE, BANGLA_KINDS, banglaKindsOf, canEditList } from "./bangla-words.js";
+import { LIST_ADMIN, LIST_MINE, BANGLA_KINDS, banglaKindsOf, canEditList, banglaWordsOfKind, activeBanglaSet } from "./bangla-words.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -48,7 +48,7 @@ export function banglaBlockHtml({ state, lemma, canAdmin = false, figures = null
     ${listOn === null ? "" : `<div class="bnw-row bnw-saved" data-bangla-saved-row><span class="bnw-lab">${esc(T.savedSwitch)}</span><button type="button" class="bnw-sw" data-bangla-saved-onoff aria-pressed="${listOn === true}" aria-label="${esc(T.savedSwitchLabel)}"></button></div>`}
     ${count ? `<div class="bnw-count" data-bangla-count>${count}</div>` : ""}
     <details class="bnw-list" data-bangla-details${open ? " open" : ""}>
-      <summary><span>${fill(T.listHeading, { n: state.on ? state[state.list].length : 0 })}</span><button type="button" class="bnw-sw" data-bangla-onoff aria-pressed="${state.on}" aria-label="${esc(T.listSwitch)}"></button></summary>
+      <summary><span>${fill(T.listHeading, { n: banglaWordsOfKind(state).length })}</span><button type="button" class="bnw-sw" data-bangla-onoff aria-pressed="${state.on}" aria-label="${esc(T.listSwitch)}"></button></summary>
       <div class="bnw-body">${rowHtml || `<p class="bnw-empty">${esc(T.empty)}</p>`}</div>
       <p class="bnw-sub bnw-device" data-bangla-device>${esc(T.deviceOnly)}</p>
     </details>
@@ -107,7 +107,7 @@ export function banglaWheelSwitchesHtml(state, text = {}) {
 export function wireBanglaWheelSwitches(root, onSwitch) {
   root?.querySelectorAll?.("[data-bangla-wheel]").forEach((b) => b.addEventListener("click", () => onSwitch?.(b.dataset.banglaWheel, b.getAttribute("aria-pressed") !== "true")));
 }
-const inListSet = (state, l) => state.on && new Set(state[state.list]).has(l);
+const inListSet = (state, l) => activeBanglaSet(state).has(l); // J150: a word marked only into a Names list is not "in the Bangla list"
 
 /** One delegated listener. onWord(lemma, on), onList(id), onOnOff(on). A click on the summary's switch never toggles the details. */
 export function wireBanglaBlock(root, { onWord, onList, onOnOff, onSaved } = {}) {

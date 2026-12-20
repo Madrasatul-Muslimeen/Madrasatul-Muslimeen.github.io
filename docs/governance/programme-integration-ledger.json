@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.93",
+    "version": "16.94",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9107,8 +9107,20 @@
     {
       "version": "16.93",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Āyah card drops Status of Hifz and the Info title; Related āyāt is a 🔗 row with its own switch (J151 (3)(4), #2048).",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.94",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Allah's Names, Prophet's Names and Well-Known Names can be marked from the Word card (J150 (2), #2049).",
       "integration": {
         "authorizedOn": "2026-12-20",
         "integratedOn": "2026-12-20",
@@ -9117,8 +9129,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.94",
+  "nextUnallocated": "16.95",
   "nextUnallocatedNote": [
+    "v16.94 was allocated to Names chips markable from the Word card (#2049), 2026-12-20.",
     "v16.93 was allocated to Ayah card without Status of Hifz, Related ayat as a row (#2048), 2026-12-20.",
     "v16.92 was allocated to Related hadith Arabic +10%, 2026-12-20.",
     "v16.91 was allocated to Connected ayat fast with no Note, 2026-12-20.",

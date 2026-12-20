@@ -8803,7 +8803,7 @@
     import { loadSurahKeys, loadPersonSurahKeys, setAyahKey, setWordKey, setWordMarks } from "./js/ayah-keys-data.js";
     import { wordMarksRowHtml, wireWordMarksRow, tapMark, tallyDegrees, effortTableHtml, WORD_EFFORT_CSS } from "./js/word-effort.js"; // MSA · QR J136
     // PCF MSA J119 -- words the Qur'an shares with Bangla (Word Card button + list; marks stay on this device until the Rules are published).
-    import { loadBanglaState, saveBanglaState, setBanglaWord, toggleBanglaKind, setBanglaWheel, banglaWheelPlan, activeBanglaSet, banglaFigures, banglaListPayload, withBanglaList, devicePrefsState, replayBanglaChange } from "./js/bangla-words.js";
+    import { loadBanglaState, saveBanglaState, setBanglaWord, toggleBanglaKind, setBanglaWheel, banglaWheelPlan, activeBanglaSet, activeMarkedSet, banglaFigures, banglaListPayload, withBanglaList, devicePrefsState, replayBanglaChange } from "./js/bangla-words.js";
     import { isBanglaWordsPersistenceReady } from "./js/bangla-words-readiness.js";
     import { banglaBlockHtml, wireBanglaBlock, banglaMarkRowHtml, knownMarksRowHtml, wireBanglaMarkRow, banglaWheelSwitchesHtml, wireBanglaWheelSwitches, BANGLA_CSS } from "./js/bangla-words-ui.js";
     import { TITLE_LINE_CSS } from "./js/title-line.js";
@@ -22281,7 +22281,7 @@
       const c = learnNextCtx;
       if (!c) return [];
       if (!knownGroupsData) return c.data.rows;
-      const ex = excludedFromSteps(knownGroupLemmas(knownGroupsData, [...activeBanglaSet(banglaState)]), (l) => learnNextIsKnown({ l }));
+      const ex = excludedFromSteps(knownGroupLemmas(knownGroupsData, [...activeMarkedSet(banglaState)]), (l) => learnNextIsKnown({ l })); // J150: every card mark, Bangla or a Names list
       if (ex.size === 0) return c.data.rows;
       const sig = [...ex].sort().join("|");
       if (stepRowsCache.base !== c.data.rows || stepRowsCache.sig !== sig) stepRowsCache = { base: c.data.rows, sig, rows: stepRowsExcluding(c.data.rows, ex, c.data.total) };
@@ -22308,7 +22308,8 @@
     }
     function learnNextIsKnown(row) {
       const c = learnNextCtx;
-      if (activeBanglaSet(banglaState).has(row.l)) return true; // PCF MSA J119 (n119b = E): a word shared with Bangla counts as known
+      // PCF MSA J119 (n119b = E): a word shared with Bangla counts as known; PCF J150 (20 Dec 2026): so does a word the reader marked into a Names list.
+      if (activeMarkedSet(banglaState).has(row.l)) return true;
       return !!lemmaViewWithGroup({ tenantId: c.tenantId, personId: c.personId, lemmaId: row.l, confirmationRequired: c.confirmationRequired }).countsAsKnown;
     }
     // ---- The Owner, 15 Nov 2026: "Words you already know" (Learn next's first step) ---------------------------------
@@ -22339,7 +22340,7 @@
       // The Owner, 17 Nov 2026: seven groups in this order; "Words used in the Names in My Language" (bnnames) comes AFTER "Words used in My Language".
       const after = kg.groups.filter((g) => g.k === "bnnames"), before = kg.groups.filter((g) => g.k !== "bnnames");
       const withMarks = (k, lemmas) => ({ k, lemmas: [...knownGroupLemmasWithMarks(k, lemmas, banglaState)] });
-      const all = [{ k: "allah", lemmas: lemmasOfAsmaGroups(asma) }, ...before.map((g) => withMarks(g.k, g.lemmas)), { k: KNOWN_LANGUAGE_GROUP, lemmas: [...activeBanglaSet(banglaState)] }, ...after.map((g) => withMarks(g.k, g.lemmas))];
+      const all = [withMarks("allah", lemmasOfAsmaGroups(asma)), /* J150: Allah's Names can be marked from the card too */ ...before.map((g) => withMarks(g.k, g.lemmas)), { k: KNOWN_LANGUAGE_GROUP, lemmas: [...activeBanglaSet(banglaState)] }, ...after.map((g) => withMarks(g.k, g.lemmas))];
       const settings = knownSettings();
       return { asma, lists: all.filter((l) => !isKnownGroupHidden(settings, l.k)) };
     }

@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.93 on `main`** (21 Dec 2026 Sydney, shown as "v16.93 - 21.Dec.2026"). The Āyah card drops Status of Hifz and the Info title; Related āyāt is a 🔗 row with its own switch (J151 (3)(4), #2048).
+
 **Previous milestone: v16.92 on `main`** (21 Dec 2026 Sydney, shown as "v16.92 - 21.Dec.2026"). The related hadith's Arabic is 10% larger on the Āyah card (J151 (5), #2045).
 
 **Previous milestone: v16.91 on `main`** (21 Dec 2026 Sydney, shown as "v16.91 - 21.Dec.2026"). Connected āyāt answers at once for an āyah with no Note (J151 (6), #2042).

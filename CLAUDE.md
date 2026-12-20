@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.93 on `main`** (21 Dec 2026 Sydney, shown as "v16.93 - 21.Dec.2026"). The Āyah card drops Status of Hifz and the Info title; Related āyāt is a 🔗 row with its own switch (J151 (3)(4), #2048).
+**Current milestone: v16.94 on `main`** (21 Dec 2026 Sydney, shown as "v16.94 - 21.Dec.2026"). Allah's Names, Prophet's Names and Well-Known Names can be marked from the Word card (J150 (2), #2049).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
