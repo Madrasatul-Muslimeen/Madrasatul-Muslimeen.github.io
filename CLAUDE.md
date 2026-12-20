@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.01 on `main`** (21 Dec 2026 Sydney, shown as "v17.01 - 21.Dec.2026"). The v17 line opens (the Owner, 21 Dec 2026: "Yes"), v16 is archived as `legacy-v16/` (v16.99), and in Bangla, Mark the Word grows with larger phone text while its small line keeps 8px (J156, #2063).
+**Current milestone: v17.02 on `main`** (21 Dec 2026 Sydney, shown as "v17.02 - 21.Dec.2026"). Study time, its leagues and boards, the feedback form and the Privacy page are now in Bangla: 171 new Bangla lines, all new wording for the Owner's check (J155, #2066).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
