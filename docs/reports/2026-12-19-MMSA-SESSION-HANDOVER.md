@@ -117,3 +117,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v16.94** (2026-12-20): Names chips markable from the Word card (#2049).
 - **v16.95** (2026-12-20): Stumble retry and Owner review re-choose (#2051).
 - **v16.96** (2026-12-20): Hadith Words on the Books reader (#2030).
+- **v16.97** (2026-12-20): Hadith word dictionary (#2033).
