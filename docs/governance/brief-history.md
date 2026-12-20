@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.97 on `main`** (21 Dec 2026 Sydney, shown as "v16.97 - 21.Dec.2026"). Hadith: a word dictionary (the top 5,000 forms) on the Hadith Word Card (#2033).
+
 **Previous milestone: v16.96 on `main`** (21 Dec 2026 Sydney, shown as "v16.96 - 21.Dec.2026"). Hadith: the Books reader's hadith and passages have Words and the Hadith Word Card (#2030).
 
 **Previous milestone: v16.95 on `main`** (21 Dec 2026 Sydney, shown as "v16.95 - 21.Dec.2026"). Stumble tries a sūrah that failed to load again, and re-chooses the āyah when Owner review switches (J154, #2051).

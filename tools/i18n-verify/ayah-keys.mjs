@@ -530,8 +530,8 @@ await acheck("K0: I15 -- a failed hadith write reaches the user and names hadith
   assert.equal(failures[0].context.collection, "hadithKeyMarks");
   assert.equal(failures[0].context.docId, `${T}__p1__hadeethenc`);
 });
-check("K0: HADITH_KEY_COLLECTIONS is exactly [\"hadeethenc\"] (Owner decision 7; another edition is an Owner decision)", () => {
-  assert.deepEqual([...data.HADITH_KEY_COLLECTIONS], ["hadeethenc"]);
+check("K0: HADITH_KEY_COLLECTIONS is exactly [\"hadeethenc\", \"musnad-ahmad\", \"saheeh-bukhari\"] (Owner decision 7, and the Owner's 19 Dec 2026 names; another book is an Owner decision)", () => {
+  assert.deepEqual([...data.HADITH_KEY_COLLECTIONS], ["hadeethenc", "musnad-ahmad", "saheeh-bukhari"]);
   assert.ok(Object.isFrozen(data.HADITH_KEY_COLLECTIONS));
 });
 check("HADITH_KEY_WRITES lists exactly the four fields a hadith create writes", () => {

@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.97",
+    "version": "16.98",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9155,8 +9155,20 @@
     {
       "version": "16.97",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Hadith: a word dictionary (the top 5,000 forms) on the Hadith Word Card (#2033).",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.98",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Hadith: marks on the words of Musnad Ahmad and Saheeh Bukhari hadith (#2039).",
       "integration": {
         "authorizedOn": "2026-12-20",
         "integratedOn": "2026-12-20",
@@ -9165,8 +9177,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.98",
+  "nextUnallocated": "16.99",
   "nextUnallocatedNote": [
+    "v16.98 was allocated to Hadith marks on Musnad Ahmad and Saheeh Bukhari words (#2039), 2026-12-20.",
     "v16.97 was allocated to Hadith word dictionary (#2033), 2026-12-20.",
     "v16.96 was allocated to Hadith Words on the Books reader (#2030), 2026-12-20.",
     "v16.95 was allocated to Stumble retry and Owner review re-choose (#2051), 2026-12-20.",

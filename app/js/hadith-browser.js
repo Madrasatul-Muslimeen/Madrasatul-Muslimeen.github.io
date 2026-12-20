@@ -31,7 +31,7 @@ import { el, readFailedNote, langNameInProse, loadHadithStudyActions, openitiDis
 import { bookPageButton, isShamelaBook, isKeyedByN } from "./hadith-book-viewer.js"; // the original printed page of a hadith (Owner, 11 Nov 2026)
 import { renderDua } from "./dua-browser.js";
 import { hadithWordsSection } from "./hadith-word-card.js";
-import { hadithMarksRow } from "./hadith-key-marks.js";
+import { hadithMarksRow, bookMarkName } from "./hadith-key-marks.js";
 import { termsFolder } from "./hadith-terms-ui.js";
 import { HADITH_COLOURS, getHadithColours, setHadithColours } from "./hadith-colours.js";
 import { textSizeButton, textSizeBar, bindTextSizeTaps, applyHarakat } from "./hadith-text-size.js"; // the Owner, 14 Dec 2026: text size (Aa bar + tap the text) and harakāt
@@ -1762,7 +1762,7 @@ function openitiPassageCard(h, conc = null, heLinks = null, duaCtx = null, versi
   applyHarakat(card); // harakāt off (the Owner, 14 Dec 2026): shown without its marks; the words are kept
   // The Owner, 19 Dec 2026: the Books reader's hadith had no Words (the Hadith Word Card was only on HadeethEnc cards). The same
   // Words switch, with no meanings list and no marks yet (a book hadith's permanent mark key is the Owner's to choose).
-  if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({ id: `${h.kind === "passage" ? "passage" : "book"}-${h.n}`, arabic: h.text, wordsMeanings: null, hadithLabel: t(h.kind === "passage" ? "Passage {n}" : "Hadith {n}", { n: num(h.number ?? h.n) }), source: "book", unit: h.kind === "passage" ? "passage" : "hadith" }));
+  if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({ id: `${h.kind === "passage" ? "passage" : "book"}-${h.n}`, arabic: h.text, wordsMeanings: null, hadithLabel: t(h.kind === "passage" ? "Passage {n}" : "Hadith {n}", { n: num(h.number ?? h.n) }), source: "book", unit: h.kind === "passage" ? "passage" : "hadith", marks: (bookMarkName(versionUri) && Number.isInteger(h.n) && h.n >= 1) ? { collection: bookMarkName(versionUri), number: h.n } : null }));
 
   if (h.pageRefs && h.pageRefs.length) {
     card.appendChild(el("p", "hadith-availability openiti-page-refs", h.pageRefs.map(openitiPageRef).join(" · ")));
