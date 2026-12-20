@@ -1304,3 +1304,4 @@ total). Allocated by the MMSA Architect.
 16.90: Mark the Word six in one row. Allocated by the MMSA Architect.
 16.91: Connected ayat fast with no Note. Allocated by the MMSA Architect.
 16.92: Related hadith Arabic +10%. Allocated by the MMSA Architect.
+16.93: Ayah card without Status of Hifz, Related ayat as a row (#2048). Allocated by the MMSA Architect.
