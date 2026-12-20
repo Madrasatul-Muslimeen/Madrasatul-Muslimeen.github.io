@@ -25312,3 +25312,11 @@ The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see 
 ## v16.89 — 20 Dec 2026 (Sydney) — Stumble pull-downs list every sūrah and āyah (#2037)
 
 J147 B. The Stumble Sūrah pull-down lists all 114 sūrahs and the Āyah pull-down lists every āyah of the chosen sūrah. Picking an āyah that has no lesson yet shows "No lesson for this āyah yet." (one new Bangla key, waiting on the Owner's wording). Reviewed by measurement on current main: stumble-ayah-picker 189/0, 10 of 10 mutations caught, hand mutation caught; apps-build-check 63/0.
+
+## v16.90 — 21 Dec 2026 (Sydney) — Mark the Word's six buttons in one row on a phone (#2041)
+
+J150 (1). On a phone whose text size is set larger, the six Mark the Word buttons went 5 + 1, with Learn Now alone. Under 560px the row is now always six equal columns and the buttons' type is capped by the screen width; at ordinary text every size is what it was, and tablet and computer are untouched. CSS only. Reviewed by measurement on current main: word-marks-one-row-browser 62/0, nogrid and nocap mutations caught, a hand mutation at 320px caught; apps-build-check 63/0.
+
+## v16.91 — 21 Dec 2026 (Sydney) — Connected āyāt answers at once for an āyah with no Note (#2042)
+
+J151 (6). The Āyah card's Connected āyāt read up to 2,000 of the reader's Note links (20 reads one after another) even for an āyah with no Note, so it sat on "Finding connected āyāt…". It now reads the Notes on this āyah first and reads the links only when there is one. Reviewed by measurement on current main: ayah-connected-fast-browser 4/0 (noskip mutation caught), ayah-connected-browser 49/0, ayah-connected 13/0; a hand mutation (never read the links) failed ayah-connected-browser 16/33.
