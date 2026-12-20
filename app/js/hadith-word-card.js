@@ -64,7 +64,7 @@ function levelBody(i, ctx) {
   if (i === 0) {
     const w = well(t("Meaning in this hadith"));
     if (wm?.meaning) w.appendChild(el("p", null, wm.meaning));
-    else if (!entry?.[3]) w.appendChild(wm ? el("p", null, "—") : noData(t("HadeethEnc gives no meaning for this word. Nothing is guessed here.")));
+    else if (!entry?.[3]) w.appendChild(wm ? el("p", null, "—") : noData(t(ctx.source !== "hadeethenc" ? "No meaning is listed for this word yet. Nothing is guessed here." : "HadeethEnc gives no meaning for this word. Nothing is guessed here.")));
     if (wm) w.appendChild(el("p", "hwc-src", t("Source: HadeethEnc's list of word meanings for this hadith.")));
     if (!wm?.meaning && entry?.[3]) { w.appendChild(el("p", null, cleanGloss(entry[3]))); w.appendChild(suggested()); }
     body.appendChild(w);
@@ -94,7 +94,7 @@ function levelBody(i, ctx) {
 }
 
 /** Opens the five-level sheet. `onClose` runs when it closes (focus returns to the word chip). */
-export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, onClose }) {
+export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, source = "hadeethenc", onClose }) {
   const overlay = el("div", "hwc-overlay");
   const sheet = el("section", "hwc-sheet"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
   sheet.dataset.hwcSheet = String(tok.pos);
@@ -111,7 +111,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
   scroll.appendChild(el("p", "hwc-draft", t("Draft: not yet checked by a scholar.")));
   if (hadithLabel) { const lab = el("p", "hwc-label", hadithLabel); lab.dir = "auto"; scroll.appendChild(lab); }
   const wm = meaningFor(wordsMeanings, tok.norm);
-  const ctx = { tok, tokens, wm, dict: null };
+  const ctx = { tok, tokens, wm, dict: null, source };
   const tabs = el("div", "hwc-tabs"); tabs.setAttribute("role", "tablist");
   const host = el("div", "hwc-host");
   const show = (i) => { for (const b of tabs.children) b.setAttribute("aria-pressed", String(b.dataset.level === String(i))); host.replaceChildren(levelBody(i, ctx)); };
@@ -122,7 +122,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
   });
   scroll.append(tabs, host); show(0);
   loadHadithDictionary().then((d) => { ctx.dict = d; show(Number(tabs.querySelector('[aria-pressed="true"]')?.dataset.level ?? 0)); }).catch(() => {});
-  if (hadithId != null) scroll.appendChild(hadithMarksRow({ number: hadithId, position: tok.pos })); // Part B: one word's marks
+  if (hadithId != null && source === "hadeethenc") scroll.appendChild(hadithMarksRow({ number: hadithId, position: tok.pos })); // Part B: one word's marks
   overlay.appendChild(sheet); document.body.appendChild(overlay);
   const close = () => { document.removeEventListener("keydown", onKey); overlay.remove(); onClose?.(); };
   function onKey(e) { if (e.key === "Escape") close(); }
@@ -137,7 +137,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
  * The "Words" section of a hadith card: an ON/OFF switch (J109) that, when on, lists the words as buttons.
  * `arabic` is the hadith's Arabic text (hadithArabicText); `getForms` resolves the Qur'an form index.
  */
-export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, getForms = loadQuranForms }) {
+export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, source = "hadeethenc", getForms = loadQuranForms }) {
   const box = el("div", "hwc-words"); box.dataset.hwcWords = String(id);
   const tokens = tokeniseHadith(arabic);
   if (!tokens.length) return box;
@@ -167,7 +167,7 @@ export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, get
       } else {
         node = el("button", "hwc-chip hwc-h"); node.type = "button"; node.dataset.hwcKind = "h";
         node.textContent = tok.written;
-        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, onClose: () => node.focus() }));
+        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, source, onClose: () => node.focus() }));
       }
       node.lang = "ar"; node.dir = "rtl"; node.dataset.hwcPos = String(tok.pos);
       row.appendChild(node);

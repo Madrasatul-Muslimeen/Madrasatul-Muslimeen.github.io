@@ -1,0 +1,89 @@
+// The Owner (19 Dec 2026): "there's no Hadith words opens the Hadith (Quran) word card, nor a Hadith WC." The Words switch lived only on
+// HadeethEnc cards; the Books reader (Bukhari, Muslim, Musnad Ahmad ...) had none. Now a book hadith has the same Words switch:
+// a word with a root in the Qur'an is a link into QR's Word card (with the way back), any other opens the Hadith Word Card.
+// Book hadith carry no marks yet (their permanent key shape is the Owner's choice) and no HadeethEnc meaning text.
+// Run from the repository root with serve.js on :8080.   --mutate=<name> serves one deliberate break; --prove runs them all.
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { chromium, newContext, openPage } from "./harness.mjs";
+
+const MUT = {
+  nowords: ["js/hadith-browser.js", 'if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({', 'if (false) card.appendChild(hadithWordsSection({'],
+  marks: ["js/hadith-word-card.js", 'hadithId != null && source === "hadeethenc"', "hadithId != null"],
+  hesays: ["js/hadith-word-card.js", 'ctx.source !== "hadeethenc"', "false"],
+  noback: ["js/hadith-word-card.js", "node.href = qrWordHref(hit.ref, id);", "node.href = qrWordHref(hit.ref, id).replace(\"&back=1\", \"\");"],
+};
+const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
+const MUTATE = arg("mutate");
+if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
+if (process.argv.includes("--prove")) {
+  const missed = []; let caught = 0;
+  for (const name of Object.keys(MUT)) {
+    const r = spawnSync(process.execPath, [process.argv[1], `--mutate=${name}`], { encoding: "utf8", timeout: 900000 });
+    const ff = (r.stdout || "").split("\n").find((l) => l.startsWith("  FAIL  "));
+    if (r.status !== 0 && ff && !/mutation anchor missing/.test(ff)) { caught++; console.log(`  CAUGHT  ${name}: ${ff.trim().slice(0, 130)}`); } else { missed.push(name); console.log(`  MISSED  ${name}`); }
+  }
+  console.log(`\n==== hadith-books-words mutations: ${caught} of ${caught + missed.length} caught ====`);
+  process.exit(missed.length ? 1 : 0);
+}
+let pass = 0, fail = 0;
+const check = (name, ok, detail = "") => {
+  if (typeof ok?.then === "function") throw new Error(`check "${name}" was given a promise`);
+  if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); }
+};
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const BOOKS = [["0241IbnHanbal.Musnad.Shamela0025794-ara1", "Musnad Ahmad"], ["0256Bukhari.Sahih.JK000110-ara1", "Bukhari"]];
+const press = (p, sel) => p.$eval(sel, (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
+for (const [BOOK, name] of BOOKS) for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
+  const tag = `[${name} ${lang} ${width}]`;
+  console.log(`\n===== ${tag} =====`);
+  const ctx = await newContext(browser, { appLang: lang, viewport: { width, height: 900 }, extraSeedJs: "window.__stubApplyUpdates = true;" });
+  if (MUTATE) {
+    const [file, a, b] = MUT[MUTATE];
+    if (!fs.readFileSync(`app/${file}`, "utf8").includes(a)) { console.log(`  FAIL  mutation anchor missing: ${MUTATE}`); process.exit(1); }
+    await ctx.route(`**/app/${file}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: fs.readFileSync(`app/${file}`, "utf8").split(a).join(b) }));
+  }
+  const { page: P, errors } = await openPage(ctx, "/app/hadith-study.html");
+  await P.waitForSelector(`[data-openiti-book="${BOOK}"]`, { state: "attached" });
+  await P.click(`[data-openiti-book="${BOOK}"]`);
+  await P.waitForSelector("[data-openiti-chapter]", { state: "attached" });
+  await P.waitForTimeout(500);
+  await P.$$eval("[data-openiti-chapter]", (ns) => { (ns[1] || ns[0]).scrollIntoView({ block: "center" }); (ns[1] || ns[0]).click(); }); // the first one is the title page, with no hadith
+  const phone = width < 721;
+  await P.waitForSelector("[data-openiti-row]", { state: "attached", timeout: 15000 }).catch(() => {});
+  if (phone) { await press(P, '[data-reader-show="hadiths"]').catch(() => {}); await P.waitForTimeout(300); }
+  // choose the first hadith row
+  const row = await P.$('[data-openiti-row][data-openiti-kind="hadith"]');
+  if (row) { await row.evaluate((e) => e.click()); }
+  if (phone) { await press(P, '[data-reader-show="text"]').catch(() => {}); }
+  await P.waitForSelector(".openiti-passage .hwc-switch", { timeout: 15000 }).catch(() => {});
+  const sw = await P.$(".openiti-passage .hwc-switch");
+  check(`${tag} a book hadith has a Words switch`, !!sw);
+  if (!sw) { await ctx.close(); continue; }
+  await sw.evaluate((e) => e.click());
+  await P.waitForSelector(".openiti-passage [data-hwc-kind]", { timeout: 20000 }).catch(() => {});
+  const ks = await P.$$eval(".openiti-passage [data-hwc-kind]", (ns) => ns.map((n) => ({ k: n.dataset.hwcKind, href: n.getAttribute("href") || "", h: n.getBoundingClientRect().height })));
+  check(`${tag} the words are buttons`, ks.length > 3, String(ks.length));
+  check(`${tag} every Qur'an link carries the way back`, ks.filter((x) => x.k === "q").every((x) => x.href.includes("&back=1")));
+  check(`${tag} chips are at least 40px tall`, ks.every((x) => x.h >= 39.5), String(Math.min(...ks.map((x) => x.h))));
+  const h = ks.findIndex((x) => x.k === "h");
+  check(`${tag} some word opens the Hadith Word Card`, h >= 0);
+  if (h >= 0) {
+    await P.$$eval('.openiti-passage [data-hwc-kind="h"]', (ns) => ns[0].click());
+    const opened = await P.waitForSelector("[data-hwc-sheet]", { timeout: 8000 }).then(() => true).catch(() => false);
+    check(`${tag} the Hadith Word Card opens`, opened);
+    if (opened) {
+      check(`${tag} five levels`, (await P.$$(".hwc-tab")).length === 5);
+      check(`${tag} no HadeethEnc wording on a book hadith`, !/HadeethEnc/.test(await P.$eval(".hwc-host", (n) => n.textContent)), await P.$eval(".hwc-host", (n) => n.textContent.slice(0, 80)));
+      check(`${tag} no marks row yet (key shape not chosen)`, (await P.$$(".hwc-sheet .hkm-row")).length === 0);
+      await P.click("[data-hwc-back]");
+      check(`${tag} ← Back closes it`, (await P.$$("[data-hwc-sheet]")).length === 0);
+    }
+  }
+  check(`${tag} no sideways scroll`, (await P.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 0);
+  check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::/.test(String(e))).length === 0, errors.join(" | ").slice(0, 120));
+  await ctx.close();
+}
+await browser.close();
+console.log(`\n==== hadith-books-words: ${pass} passed, ${fail} failed ====`);
+process.exit(fail ? 1 : 0);
