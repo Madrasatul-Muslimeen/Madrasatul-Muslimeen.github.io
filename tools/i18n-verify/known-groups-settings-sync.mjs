@@ -14,6 +14,10 @@ const MUT = {
   hidemine: ["app/js/known-group-settings.js", "return { ...s, hidden: KNOWN_GROUP_KEYS.filter((k) => set.has(k)) };", "return { titles: {}, hidden: KNOWN_GROUP_KEYS.filter((k) => set.has(k)) };"],
   nomarks: ["app/js/known-groups-sync.js", "if (kind) for (const l of banglaWordsOfKind(banglaState, kind)) out.add(l);", ""],
   staticpress: ["app/js/known-groups-sync.js", "if (kind) return { k, on: mine.has(kind), member:", "if (kind) return { k, on: mine.has(kind) || inStatic, member:"],
+  // PCF J150 (the Owner, 20 Dec 2026: "Why can't i mark them when i need to mark for an word? Fix"): the three Names lists can be marked.
+  nonames: ["app/js/bangla-words.js", "export const STORED_KINDS = Object.freeze([...BANGLA_KINDS, ...NAME_KINDS]);", "export const STORED_KINDS = Object.freeze([...BANGLA_KINDS]);"],
+  namesbangla: ["app/js/bangla-words.js", "return s.on ? new Set(s[s.list].filter((id) => hasBanglaKind(s.kinds[s.list][id]))) : new Set();", "return s.on ? new Set(s[s.list]) : new Set();"],
+  keepnames: ["app/js/bangla-words.js", "else if (names.length) map[lemma] = names;", "else if (false) map[lemma] = names;"],
   langonly: ["app/js/known-groups-sync.js", 'if (key === "language") return new Set([...out, ...activeBanglaSet(banglaState)]);', 'if (key === "language") return out;'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -55,14 +59,42 @@ b = B.toggleBanglaKind(b, "w3", "bangla", { list: "mine" });
 check("a word marked Rituals is in the Ebadah group (and the curated words stay)", Y.knownGroupLemmas("ibadah", ["c1"], b).has("w1") && Y.knownGroupLemmas("ibadah", ["c1"], b).has("c1") && !Y.knownGroupLemmas("ibadah", [], b).has("w2"));
 check("Names in My Language gets the 'names' marks, Daily Life the 'bangla' marks", Y.knownGroupLemmas("bnnames", [], b).has("w2") && Y.knownGroupLemmas("daily", [], b).has("w3") && !Y.knownGroupLemmas("daily", [], b).has("w1"));
 check("My Language holds every marked word", ["w1", "w2", "w3"].every((l) => Y.knownGroupLemmas("language", [], b).has(l)));
-check("the curated Names groups never take a mark", !Y.knownGroupLemmas("allah", [], b).has("w1"));
+// UPDATED IN PLACE (PCF J150, the Owner, 20 Dec 2026: "Why can't i mark them when i need to mark for an word? Fix"): the Names groups
+// now take a mark of their OWN kind; a Bangla kind still never puts a word into them.
+check("a Bangla mark never puts a word into a Names group", !Y.knownGroupLemmas("allah", [], b).has("w1") && !Y.knownGroupLemmas("prophets", [], b).has("w1") && !Y.knownGroupLemmas("people", [], b).has("w1"));
 const groups = [{ k: "allah", lemmas: ["a1"] }, { k: "ibadah", lemmas: [] }, { k: "daily", lemmas: [] }, { k: "language", lemmas: [] }, { k: "bnnames", lemmas: [] }];
 const m1 = Y.knownGroupMarks({ groups, state: b, lemma: "w1" });
-check("the Word card chips for a Rituals word: Ebadah and My Language lit, only the three kinds can be tapped", m1.filter((x) => x.on).map((x) => x.k).join() === "ibadah,language" && m1.filter((x) => x.kind).map((x) => x.k).join() === "ibadah,daily,bnnames", JSON.stringify(m1));
+// UPDATED IN PLACE (PCF J150): Allah's Names can be tapped too (it adds the word); My Language still cannot (it follows from the others).
+check("the Word card chips for a Rituals word: Ebadah and My Language lit; Allah's Names and the three kinds can be tapped, My Language not", m1.filter((x) => x.on).map((x) => x.k).join() === "ibadah,language" && m1.filter((x) => x.kind).map((x) => x.k).join() === "allah,ibadah,daily,bnnames", JSON.stringify(m1));
 // Codex P2s on #1812: a tappable chip shows the STORED kind it toggles, also while the list is off; curated membership is "member", not "on"
 check("a tappable chip is NOT pressed by a curated list alone (the tap would not change what it shows); it is marked as a member", (() => { const g2 = [{ k: "ibadah", lemmas: ["c9"] }]; const m = Y.knownGroupMarks({ groups: g2, state: b, lemma: "c9" })[0]; return m.on === false && m.member === true && m.kind === "rituals"; })());
 check("with the list switched off a stored mark still shows pressed, so a tap on a pressed chip removes it and a tap on an unpressed chip adds one", (() => { const off = { ...b, on: false }; const m = Y.knownGroupMarks({ groups, state: off, lemma: "w1" }).find((x) => x.k === "ibadah"); return m.on === true && m.member === false; })());
 check("a curated Name is lit by its list, not by a mark", Y.knownGroupMarks({ groups, state: b, lemma: "a1" }).find((x) => x.k === "allah").on === true);
+// ---- PCF J150: the three Names lists can be marked from the card ----
+{
+  const g3 = [{ k: "allah", lemmas: ["a1"] }, { k: "prophets", lemmas: ["p1"] }, { k: "people", lemmas: [] }, { k: "language", lemmas: [] }];
+  let n = B.toggleBanglaKind(b, "w9", "allah", { list: "mine" });
+  n = B.toggleBanglaKind(n, "w9", "people", { list: "mine" });
+  check("J150: a word can be marked into Allah's Names and Well-Known Names (the marks are kept)", B.banglaKindsOf(n, "w9").join() === "allah,people", B.banglaKindsOf(n, "w9").join());
+  check("J150: the marked word joins those groups, not Prophet's Names", Y.knownGroupLemmas("allah", ["a1"], n).has("w9") && Y.knownGroupLemmas("people", [], n).has("w9") && !Y.knownGroupLemmas("prophets", ["p1"], n).has("w9"));
+  check("J150: a word marked only into Names lists is NOT a Bangla word (not in the Bangla set, not in My Language, not counted)", !B.activeBanglaSet(n).has("w9") && !Y.knownGroupLemmas("language", [], n).has("w9") && B.banglaWordsOfKind(n).length === 3, String(B.banglaWordsOfKind(n).length));
+  check("J150: ...but it IS a marked (Already Known) word", B.activeMarkedSet(n).has("w9") && B.activeMarkedSet(n).has("w1"));
+  const ch = Y.knownGroupMarks({ groups: g3, state: n, lemma: "w9" });
+  check("J150: its chips: Allah's Names and Well-Known Names pressed, Prophet's Names tappable and off, My Language off and not tappable", JSON.stringify(ch.map((x) => [x.k, x.on, x.kind])) === JSON.stringify([["allah", true, "allah"], ["prophets", false, "prophets"], ["people", true, "people"], ["language", false, null]]), JSON.stringify(ch));
+  const curated = Y.knownGroupMarks({ groups: g3, state: n, lemma: "a1" }).find((x) => x.k === "allah");
+  check("J150: the allow: a word IN the curated list keeps its tick chip (lit, no kind), as before", curated.on === true && curated.kind === null && curated.member === true, JSON.stringify(curated));
+  const un = B.toggleBanglaKind(n, "w9", "allah", { list: "mine" });
+  check("J150: a second tap takes the mark away again (Well-Known Names stays)", B.banglaKindsOf(un, "w9").join() === "people");
+  let both = B.toggleBanglaKind(b, "w1", "prophets", { list: "mine" });
+  both = B.setBanglaWord(both, "w1", false, { list: "mine" });
+  check("J150: switching a word OFF in the Bangla list keeps its Names mark (only its Bangla kinds go)", B.banglaKindsOf(both, "w1").join() === "prophets" && !B.activeBanglaSet(both).has("w1"), B.banglaKindsOf(both, "w1").join());
+  const adminTry = B.toggleBanglaKind({ ...b, list: "admin" }, "w9", "allah", { canAdmin: false });
+  check("J150: the denial: a reader who is not an admin cannot mark into the Admin's list", B.banglaKindsOf(adminTry, "w9", "admin").length === 0);
+  const adminOk = B.toggleBanglaKind({ ...b, list: "admin" }, "w9", "allah", { canAdmin: true });
+  check("J150: the allow, one fact changed (an admin): the mark goes in", B.banglaKindsOf(adminOk, "w9", "admin").join() === "allah");
+  const saved = B.normaliseBanglaState(JSON.parse(JSON.stringify(n)));
+  check("J150: the marks survive a save and a reload (keep1116)", B.banglaKindsOf(saved, "w9").join() === "allah,people" && B.banglaKindsOf(saved, "w1").join() === "rituals");
+}
 check("an unmarked word lights nothing", Y.knownGroupMarks({ groups, state: b, lemma: "zz" }).every((x) => !x.on));
 check("switching the whole list off empties the marked groups (the group lists and My Language), while the chip keeps the stored kind", (() => { const off = { ...b, on: false }; const ms = Y.knownGroupMarks({ groups, state: off, lemma: "w1" }); return !Y.knownGroupLemmas("ibadah", [], off).has("w1") && !Y.knownGroupLemmas("language", [], off).has("w1") && ms.find((x) => x.k === "language").on === false; })());
 console.log(`\n==== Known groups: owner titles, hide, Word card sync${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
