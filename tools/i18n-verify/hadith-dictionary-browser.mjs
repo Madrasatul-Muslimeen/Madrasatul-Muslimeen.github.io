@@ -1,6 +1,6 @@
 // The Hadith word dictionary (the Owner, 19 Dec 2026): a Qur'an-rootless word that the dictionary holds shows its root, relatives and
 // dictionary form on the Hadith Word Card, each marked a computer's suggestion; a word it does not hold still says plainly there is no data.
-// Checked on HadeethEnc 65070: عن (in the dictionary) and ويوشك (not in the commonest-5,000 list). Run from the repository root with serve.js on :8080.
+// Checked on HadeethEnc 65070: صلى (in the dictionary, root ص ل ي) and ويوشك (not in the commonest-5,000 list). Run from the repository root with serve.js on :8080.
 // --mutate=<name> serves one deliberate break; --prove runs them all.
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -28,6 +28,12 @@ const check = (name, ok, detail = "") => {
   if (typeof ok?.then === "function") throw new Error(`check "${name}" was given a promise`);
   if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); }
 };
+{ // the data itself: no malformed root (Codex finding: a weak-letter placeholder once left empty segments, e.g. ك..ن)
+  const entries = JSON.parse(fs.readFileSync("tools/hadith-data-pull/output/hadith-words/dictionary.json", "utf8")).entries;
+  const bad = Object.entries(entries).filter(([, e]) => e[1] && (e[1].split(".").length < 3 || e[1].split(".").some((x) => !x || x === "#")));
+  check("no malformed root in the dictionary data (every root is 3 or more letters, none empty or a placeholder)", bad.length === 0 && Object.keys(entries).length > 1000, JSON.stringify(bad.slice(0, 3)));
+  check("every entry has exactly four fields: lemma, root, part of speech, gloss", Object.values(entries).every((e) => e.length === 4));
+}
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`; console.log(`\n===== ${tag} =====`);
@@ -43,13 +49,14 @@ for (const [lang, width] of [["en", 1280], ["bn", 390]]) {
   await P.click(".hwc-switch"); await P.waitForSelector("[data-hwc-kind]", { timeout: 15000 });
   check(`${tag} the dictionary is not fetched until a word's sheet opens (I9)`, dictFetches === 0, String(dictFetches));
   const body = async (level) => { await P.click(`.hwc-tab[data-level="${level}"]`); await P.waitForTimeout(150); return P.$eval(".hwc-host", (n) => n.textContent.replace(/\s+/g, " ")); };
-  await P.click('[data-hwc-kind="h"]:has-text("عن")'); await P.waitForSelector("[data-hwc-sheet]");
-  await P.waitForFunction(() => /ع ن/.test(document.querySelector(".hwc-host")?.textContent ?? "") || true); await P.waitForTimeout(800);
+  await P.click('[data-hwc-kind="h"]:has-text("صلى")'); await P.waitForSelector("[data-hwc-sheet]");
+  await P.waitForFunction(() => /ص ل ي/.test(document.querySelector(".hwc-host")?.textContent ?? "") || true); await P.waitForTimeout(800);
   check(`${tag} the dictionary was fetched once`, dictFetches === 1, String(dictFetches));
   const root = await body(1);
-  check(`${tag} Root shows the dictionary root`, /ع ن/.test(root), root.slice(0, 100));
+  check(`${tag} Root shows the dictionary root`, /ص ل ي/.test(root), root.slice(0, 100));
   check(`${tag} and says it is a computer's suggestion`, /CAMeL/.test(root), root.slice(0, 100));
-  check(`${tag} Forms shows the dictionary form and part of speech`, /عَن/.test(await body(3)));
+  const forms = (await body(3)).replace(/[\u064B-\u0652\u0670]/g, "");
+  check(`${tag} Forms shows the dictionary form and part of speech`, forms.includes("صلى") && /verb|ক্রিয়া/.test(forms), forms.slice(0, 120));
   await P.click("[data-hwc-back]");
   await P.click('[data-hwc-kind="h"]:has-text("ويوشك")'); await P.waitForSelector("[data-hwc-sheet]"); await P.waitForTimeout(500);
   const lack = await body(1);

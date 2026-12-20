@@ -6,10 +6,10 @@ README.
    position as dua-word-grammar.py.)
   Usage (repository root, after hadith-dictionary-forms.mjs):  python3 tools/hadith-data-pull/hadith-dictionary-build.py
 For each of the commonest Qur'an-rootless hadith word forms (output/hadith-words/dictionary-forms.json) it keeps the analyser's
-best analysis for the form ALONE (no sentence context, so it can be wrong: the card says it is a computer's suggestion) and
-writes output/hadith-words/dictionary.json = { schemaVersion: 1, tool, count, entries: { "<form>": [lemma, root, pos, gloss, alt] } }
-  lemma = the dictionary form with vowels; root = letters joined by '.', or "" when the tool gives none; pos = part of speech;
-  gloss = the tool's English gloss, trimmed; alt = how many OTHER roots the form could also have (0 = unambiguous).
+best analysis for the form ALONE (each form is disambiguated on its own, never as part of a list; no sentence context, so it can still be wrong: the card says it is a computer's suggestion) and
+writes output/hadith-words/dictionary.json = { schemaVersion: 1, tool, count, entries: { "<form>": [lemma, root, pos, gloss] } }
+  lemma = the dictionary form with vowels; root = letters joined by '.', a weak-letter placeholder filled from the dictionary form where exactly one letter fits, or "" when the tool gives none or it cannot be resolved; pos = part of speech;
+  gloss = the tool's English gloss, trimmed.
 """
 import json, re
 from pathlib import Path
@@ -17,23 +17,45 @@ from camel_tools.morphology.database import MorphologyDB
 from camel_tools.morphology.analyzer import Analyzer
 from camel_tools.disambig.mle import MLEDisambiguator
 
+
+# The weak letters a "#" may be filled with (same rule as dua-word-grammar.py::clean_root). Not alif: in a hollow verb the alif stands
+# for و or ي, so a root read from it would be wrong; such a root is left out.
+WEAK = set("ويىأإءئؤ")
+MARKS = re.compile(r"[\u064B-\u0652\u0670]")
+
+
+def clean_root(root, lemma=""):
+    """CAMeL writes a root as "ف.#.ض": "#" stands for a weak letter. It is filled back from the dictionary form when that form holds
+    exactly one weak letter between the root's other letters; otherwise the root is left out rather than guessed. NTWS (a foreign
+    stem), Latin tags and anything under three letters give no root."""
+    parts = [x for x in (root or "").split(".") if x]
+    if len(parts) < 3 or any(re.search(r"[A-Za-z]", x) for x in parts):
+        return ""
+    if "#" not in parts:
+        return "".join(parts)
+    letters = MARKS.sub("", lemma or "")
+    pattern = "".join("([" + "".join(sorted(WEAK)) + "])" if x == "#" else re.escape(x) for x in parts)
+    found = [m for m in re.finditer(pattern, letters)]
+    if len(found) != 1:
+        return ""
+    groups = iter(found[0].groups())
+    return "".join(next(groups).replace("ى", "ي").replace("أ", "ء").replace("إ", "ء").replace("آ", "ء").replace("ئ", "ء").replace("ؤ", "ء") if x == "#" else x for x in parts)
+
 OUT = Path(__file__).resolve().parent / "output" / "hadith-words"
 forms = json.loads((OUT / "dictionary-forms.json").read_text(encoding="utf8"))["forms"]
 db = MorphologyDB.builtin_db("calima-msa-r13")
 mle = MLEDisambiguator(Analyzer(db))
 words = [f for f, _ in forms]
 entries = {}
-for w, d in zip(words, mle.disambiguate(words)):
+for w in words:
+    d = mle.disambiguate([w])[0]
     if not d.analyses:
         continue
     best = d.analyses[0].analysis
-    roots = {a.analysis.get("root") for a in d.analyses if a.analysis.get("root")}
-    root = best.get("root") or ""
-    if not root or "NTWS" in root or root in ("N/A",):
-        root = ""
+    root = clean_root(best.get("root"), best.get("lex") or "")
     gloss = (best.get("gloss") or "").replace("_", " ")
     gloss = re.sub(r"\s+", " ", gloss).strip()
-    entries[w] = [best.get("lex") or "", root.replace("#", "").strip("."), best.get("pos") or "", gloss, max(0, len(roots) - 1)]
+    entries[w] = [best.get("lex") or "", ".".join(root), best.get("pos") or "", gloss]
 (OUT / "dictionary.json").write_text(json.dumps({"schemaVersion": 1, "tool": "CAMeL Tools calima-msa-r13 (MLE)", "count": len(entries), "entries": entries}, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 rooted = sum(1 for e in entries.values() if e[1])
-print(f"{len(entries)} of {len(words)} forms analysed; {rooted} with a root; {sum(1 for e in entries.values() if e[4] == 0)} unambiguous")
+print(f"{len(entries)} of {len(words)} forms analysed; {rooted} with a root")
