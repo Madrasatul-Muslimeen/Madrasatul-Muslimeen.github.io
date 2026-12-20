@@ -50,7 +50,9 @@ export function meaningFor(wordsMeanings, norm) {
   return null;
 }
 
-export function qrWordHref(ref, hadithId) { return `./quranrevival.html?word=${ref}&back=1&from=hadith-${hadithId}`; }
+// "from=hadith-<id>" makes QR's way-back pill say "Back to the hadith"; a book PASSAGE (an id starting "passage-") is not necessarily one
+// hadith, so it goes back with QR's plain "Back" (QR names only hadith- and dua- origins).
+export function qrWordHref(ref, hadithId) { return `./quranrevival.html?word=${ref}&back=1&from=${/^passage-/.test(String(hadithId)) ? "" : "hadith-"}${hadithId}`; }
 
 const LEVELS = [["WbW", "word by word"], ["Root", "where it comes from"], ["Family", "its relatives"], ["Taṣrīf", "its forms"], ["Depth", "the sentence"]];
 
