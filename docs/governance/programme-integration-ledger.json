@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.88",
+    "version": "16.89",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9047,8 +9047,20 @@
     {
       "version": "16.88",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J149: ⏮ ⏭ ▶ ■ on the tablet full-screen bar (#2035)",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.89",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J147 B #2037",
       "integration": {
         "authorizedOn": "2026-12-20",
         "integratedOn": "2026-12-20",
@@ -9057,8 +9069,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.89",
+  "nextUnallocated": "16.90",
   "nextUnallocatedNote": [
+    "v16.89 was allocated to Stumble every ayah, 2026-12-20.",
     "v16.88 was allocated to Tablet full screen keeps nav buttons, 2026-12-20.",
     "v16.87 was allocated to Scholars Database v1.56: freeze switch, century card boxes, 2026-12-20.",
     "v16.85 was allocated to Tablet ONE Ayah Read bar in one row, 2026-12-19.",
