@@ -14,6 +14,7 @@ const MUT = {
   nopassage: ["js/hadith-browser.js", 'if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({', 'if (h.kind === "hadith") card.appendChild(hadithWordsSection({'],
   hadithlabel: ["js/hadith-browser.js", 't(h.kind === "passage" ? "Passage {n}" : "Hadith {n}"', 't("Hadith {n}"'],
   nounit: ["js/hadith-browser.js", 'unit: h.kind === "passage" ? "passage" : "hadith" }', 'unit: "hadith" }'],
+  nofrom: ["js/hadith-browser.js", 'id: `${h.kind === "passage" ? "passage" : "book"}-${h.n}`', 'id: `book-${h.n}`'],
   noback: ["js/hadith-word-card.js", "node.href = qrWordHref(hit.ref, id);", "node.href = qrWordHref(hit.ref, id).replace(\"&back=1\", \"\");"],
 };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -68,6 +69,7 @@ for (const [BOOK, name, KIND] of BOOKS) for (const [lang, width] of [["en", 1280
   await P.waitForSelector(".openiti-passage [data-hwc-kind]", { timeout: 20000 }).catch(() => {});
   const ks = await P.$$eval(".openiti-passage [data-hwc-kind]", (ns) => ns.map((n) => ({ k: n.dataset.hwcKind, href: n.getAttribute("href") || "", h: n.getBoundingClientRect().height })));
   check(`${tag} the words are buttons`, ks.length > 3, String(ks.length));
+  check(`${tag} a Qur'an link names its origin as a ${KIND} (QR's pill says "Back to the hadith" only for a hadith)`, ks.filter((x) => x.k === "q").every((x) => KIND === "passage" ? /from=passage-/.test(x.href) : /from=hadith-/.test(x.href)));
   check(`${tag} every Qur'an link carries the way back`, ks.filter((x) => x.k === "q").every((x) => x.href.includes("&back=1")));
   check(`${tag} chips are at least 40px tall`, ks.every((x) => x.h >= 39.5), String(Math.min(...ks.map((x) => x.h))));
   const h = ks.findIndex((x) => x.k === "h");

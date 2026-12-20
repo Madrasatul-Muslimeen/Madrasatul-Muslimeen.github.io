@@ -1759,7 +1759,7 @@ function openitiPassageCard(h, conc = null, heLinks = null, duaCtx = null, versi
   applyHarakat(card); // harakāt off (the Owner, 14 Dec 2026): shown without its marks; the words are kept
   // The Owner, 19 Dec 2026: the Books reader's hadith had no Words (the Hadith Word Card was only on HadeethEnc cards). The same
   // Words switch, with no meanings list and no marks yet (a book hadith's permanent mark key is the Owner's to choose).
-  if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({ id: `book-${h.n}`, arabic: h.text, wordsMeanings: null, hadithLabel: t(h.kind === "passage" ? "Passage {n}" : "Hadith {n}", { n: num(h.number ?? h.n) }), source: "book", unit: h.kind === "passage" ? "passage" : "hadith" }));
+  if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({ id: `${h.kind === "passage" ? "passage" : "book"}-${h.n}`, arabic: h.text, wordsMeanings: null, hadithLabel: t(h.kind === "passage" ? "Passage {n}" : "Hadith {n}", { n: num(h.number ?? h.n) }), source: "book", unit: h.kind === "passage" ? "passage" : "hadith" }));
 
   if (h.pageRefs && h.pageRefs.length) {
     card.appendChild(el("p", "hadith-availability openiti-page-refs", h.pageRefs.map(openitiPageRef).join(" · ")));
