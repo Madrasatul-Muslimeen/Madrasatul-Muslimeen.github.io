@@ -7,7 +7,6 @@
 //   MUT=latinonly ... mutation: the line drops its Arabic                             -> the "all three scripts" check
 //   MUT=cut ...       mutation: the type is fixed at its biggest size (the cut-off \"Level of Dif…\" the first build had at 390px)  -> the \"nothing cut\" check
 //   MUT=nofit ...     mutation (PCF MSA J157): the type has no cap against the card's width   -> the "nothing cut, larger text" checks
-//   MUT=emgaps ...    mutation (J157): the gaps and the short rule no longer shrink with the type -> the "nothing cut, larger text" checks
 //   MUT=wrap ...      mutation: the line is allowed to wrap onto a second row (type pinned at its biggest, so it must wrap) -> the "one thin row" check
 // What it proves, rendered and measured at 320, 360, 390, 768 and 1280, English and Bangla, with the phone's text at 16px and
 // (J157, 20 Dec 2026) larger, 20 and 24px, where the Āyah card's line was cut by up to 145px before the fix:
@@ -48,7 +47,6 @@ else if (MUT === "notabline") mutate("app/js/quran-word-card.js", /    \$\{title
 else if (MUT === "latinonly") mutate("app/js/title-line.js", /<span class="tl-ar"[^`]*?<\/span>/g, "");
 else if (MUT === "cut") { mutate("app/js/title-line.js", /font-size: min\(clamp\(0\.62rem, 2\.9vw, 0\.78rem\), var\(--tl-fit, 100cqi\)\); /g, ""); mutate("app/js/title-line.js", /font: 600 clamp\(0\.62rem, 2\.9vw, 0\.78rem\)/g, "font: 600 0.78rem"); mutate("app/js/title-line.js", /font-size: 1\.56em;/g, "font-size: 1.56em; margin-inline: 0.5rem;"); }
 else if (MUT === "nofit") mutate("app/js/title-line.js", /--tl-fit: calc\([^;]*\);/g, "--tl-fit: 100cqi;");
-else if (MUT === "emgaps") { mutate("app/js/title-line.js", /gap: min\(clamp\(0\.25rem, 1\.6vw, 0\.5rem\), 0\.65em\)/g, "gap: clamp(0.25rem, 1.6vw, 0.5rem)"); mutate("app/js/title-line.js", /flex: 0 0 min\(clamp\(0rem, 2vw, 0\.8rem\), 1\.03em\)/g, "flex: 0 0 clamp(0rem, 2vw, 0.8rem)"); }
 else if (MUT === "wrap") { mutate("app/js/title-line.js", /white-space: nowrap; /g, "white-space: normal; "); mutate("app/js/title-line.js", /font-size: min\(clamp\(0\.62rem, 2\.9vw, 0\.78rem\), var\(--tl-fit, 100cqi\)\); /g, ""); mutate("app/js/title-line.js", /font: 600 clamp\(0\.62rem, 2\.9vw, 0\.78rem\)/g, "font: 600 0.78rem"); mutate("app/js/title-line.js", /font-size: 1\.56em;/g, "font-size: 1.56em; margin-inline: 0.5rem;"); } // 100L review: wrap alone changed nothing (the line fits at every width), so it pins the type at its biggest, as cut does; then wrapping is what keeps it uncut
 
 const TENANT = "t1";
@@ -101,7 +99,7 @@ try {
     check(`${tag} MUTATION TARGET (noline): the Āyah card has ONE difficulty line`, card.has, JSON.stringify(card).slice(0, 200));
     check(`${tag} MUTATION TARGET (latinonly): it holds all three scripts, "Mustawa al-Ṣuʿūbah", "مستوى الصعوبة" and "${lang === "bn" ? "কঠিনতার স্তর" : "Level of Difficulty"}"`, /Mustawa al-Ṣuʿūbah/.test(card.text) && /مستوى الصعوبة/.test(card.text) && card.text.includes(lang === "bn" ? "কঠিনতার স্তর" : "Level of Difficulty"), card.text);
     check(`${tag} MUTATION TARGET (wrap): it is one thin row (${Math.round(card.h)}px, no wider than its card, nothing cut)`, card.has && card.h > 0 && card.h <= 30 && card.left >= card.sLeft - 1 && card.right <= card.sRight + 1 && card.enRight <= card.sRight + 1 && card.lineClip <= 1, JSON.stringify({ h: card.h, l: card.left, r: card.right, clip: card.lineClip }));
-    check(`${tag} MUTATION TARGET (nofit, emgaps, cut): nothing of the line runs past its edge, the English part included (J157)`, card.has && card.partsOver <= 1 && card.partsLeft >= -1, JSON.stringify({ over: Math.round(card.partsOver), left: Math.round(card.partsLeft), fs: card.fs, W: Math.round((card.right ?? 0) - (card.left ?? 0)) }));
+    check(`${tag} MUTATION TARGET (nofit, cut): nothing of the line runs past its edge, the English part included (J157)`, card.has && card.partsOver <= 1 && card.partsLeft >= -1, JSON.stringify({ over: Math.round(card.partsOver), left: Math.round(card.partsLeft), fs: card.fs, W: Math.round((card.right ?? 0) - (card.left ?? 0)) }));
     if (root === 16) { const want = Math.min(Math.max(0.62 * card.rem, 0.029 * card.vw), 0.78 * card.rem); check(`${tag} at normal text size the type is unchanged by J157's cap (${card.fs}px, as before ${want.toFixed(2)}px)`, Math.abs(card.fs - want) <= 0.1, JSON.stringify({ fs: card.fs, want })); }
     // From 360px larger text must never take the line below the smallest size it has at normal text (0.62 x 16 = 9.92px). The card
     // itself narrows as the text grows (its padding is in rem), so the line may be a little smaller than at normal text on the same

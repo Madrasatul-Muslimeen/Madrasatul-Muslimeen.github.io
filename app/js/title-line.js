@@ -16,9 +16,9 @@ export function titleLineHtml({ key, translit, ar, label }) {
 export const TITLE_LINE_CSS = `
 /* One thin row at every width, never cut: the type scales with the screen (the three parts together need about 290px at 11px), the decorative rules give way first. */
 .title-line-box { container-type: inline-size; min-width: 0; margin: 0 0 0.4rem; }
-.title-line { display: flex; align-items: center; gap: min(clamp(0.25rem, 1.6vw, 0.5rem), 0.65em); min-width: 0; overflow: hidden; white-space: nowrap; margin: 0; font: 600 clamp(0.62rem, 2.9vw, 0.78rem)/1.3 'Inter', system-ui, sans-serif; font-size: min(clamp(0.62rem, 2.9vw, 0.78rem), var(--tl-fit, 100cqi)); color: var(--title-line-gold, #d9b25f); }
-/* J157: the most the type may be for the line to fit its card. 100cqi is the card's width; the short rule and the four gaps take at most
-   the same clamp() sizes they are given below and above (subtracted as written); the three words take, measured on 20 Dec 2026, 28.5 times the type size in English ("Level of Difficulty")
+.title-line { display: flex; align-items: center; gap: clamp(0.25rem, 1.6vw, 0.5rem); min-width: 0; overflow: hidden; white-space: nowrap; margin: 0; font: 600 clamp(0.62rem, 2.9vw, 0.78rem)/1.3 'Inter', system-ui, sans-serif; font-size: min(clamp(0.62rem, 2.9vw, 0.78rem), var(--tl-fit, 100cqi)); color: var(--title-line-gold, #d9b25f); }
+/* J157: the most the type may be for the line to fit its card. 100cqi is the card's width; the short rule and the four gaps take the
+   clamp() sizes they are given here and below, subtracted exactly as written; the three words take, measured on 20 Dec 2026, 28.5 times the type size in English ("Level of Difficulty")
    and 24.1 in Bangla, or 26.75 and 22.6 on the narrowest phones, where the Arabic is smaller. At normal text size the screen-based size
    above is already the smaller, so nothing changes there; the cap acts only for larger text. */
 [data-title-line="difficulty"] { --tl-fit: calc((100cqi - clamp(0rem, 2vw, 0.8rem) - 4 * clamp(0.25rem, 1.6vw, 0.5rem)) / 28.5); }
@@ -26,7 +26,7 @@ html[lang="bn"] [data-title-line="difficulty"] { --tl-fit: calc((100cqi - clamp(
 @media (max-width: 340px) { [data-title-line="difficulty"] { --tl-fit: calc((100cqi - clamp(0rem, 2vw, 0.8rem) - 4 * clamp(0.25rem, 1.6vw, 0.5rem)) / 26.75); } html[lang="bn"] [data-title-line="difficulty"] { --tl-fit: calc((100cqi - clamp(0rem, 2vw, 0.8rem) - 4 * clamp(0.25rem, 1.6vw, 0.5rem)) / 22.6); } }
 
 .title-line::before, .title-line::after { content: ""; height: 1px; background: currentColor; opacity: 0.55; }
-.title-line::before { flex: 0 0 min(clamp(0rem, 2vw, 0.8rem), 1.03em); }
+.title-line::before { flex: 0 0 clamp(0rem, 2vw, 0.8rem); }
 .title-line::after { flex: 1 1 0; min-width: 0; }
 .title-line .tl-ar { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 1.56em; font-weight: 500; line-height: 1; }
 /* The Owner, 13 Nov 2026: the Arabic 20% bigger. At 320px that pushed the line 18px past its row (the Latin and English stay as they were), so the very narrowest phones keep the old size. */
