@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.92 on `main`** (21 Dec 2026 Sydney, shown as "v16.92 - 21.Dec.2026"). The related hadith's Arabic is 10% larger on the Āyah card (J151 (5), #2045).
+
 **Previous milestone: v16.91 on `main`** (21 Dec 2026 Sydney, shown as "v16.91 - 21.Dec.2026"). Connected āyāt answers at once for an āyah with no Note (J151 (6), #2042).
 
 **Previous milestone: v16.90 on `main`** (21 Dec 2026 Sydney, shown as "v16.90 - 21.Dec.2026"). Mark the Word's six buttons stay in one row on a phone, also with larger text (J150 (1), #2041).

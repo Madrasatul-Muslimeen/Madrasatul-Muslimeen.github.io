@@ -337,9 +337,10 @@ console.log(`\n=== Ayah Card -- number badge, Take an Approach, Status B (issue 
   check("Status B.1 renders one dot per active Approach (10 default + the seeded Hifz)", dots.length === 11, String(dots.length));
   check("Status B.1's seeded 'achieved' status (memorise) is coloured with STATUS_COLORS.achieved", dots.some((s) => s?.includes("#5b84c4")), JSON.stringify(dots));
 
-  // --- Status B.3 Hifz: the seeded 'practising' status shows, by name ---
-  const hifzText = await page.evaluate(() => document.querySelector(".ayah-hifz-chip")?.textContent.trim());
-  check("Status B.3 Hifz shows the seeded approach_02 status ('Practising')", hifzText === "Practising", hifzText);
+  // --- Status B.3 Hifz. UPDATED IN PLACE (PCF J151, the Owner, 20 Dec 2026: "Remove 'Status of Hifz', it's already in the approaches"):
+  // the card has no Status of Hifz block any more; the seeded Hifz status is one of the Status of Approach dots counted just above. ---
+  const hifzGone = await page.evaluate(() => !document.querySelector(".ayah-hifz-chip") && !/Status of Hifz/.test(document.querySelector("[data-ayah-sheet]")?.textContent ?? ""));
+  check("Status B.3 Hifz: no Status of Hifz block (J151); Hifz is among the Approach dots", hifzGone && dots.length === 11, String(dots.length));
 
   // --- Status B.2 Word by Word: 2 of 4 known, matching the seed independently ---
   await page.waitForFunction(() => /Known \d+ of \d+ words/.test(document.querySelector(".ayah-wbw-count")?.textContent ?? ""), null, { timeout: 4000 }).catch(() => {});
