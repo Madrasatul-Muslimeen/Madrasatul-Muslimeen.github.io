@@ -62,6 +62,42 @@ try {
   check(r.title === "QuranRevival Knowledge", `the page is titled QuranRevival Knowledge (${r.title})`);
   check(r.items === ids.length && r.howShown, `How to use shows all ${ids.length} parts (${r.items})`);
   check((await small()).length === 0, `every link and button is 40px or taller (${(await small()).join(", ")})`);
+  // What it is for (PCF MSA J137): every part carries one plain purpose line in the data, drawn under its title and
+  // above its picture and steps, inside its card, readable (4.5:1 or more) in Night and in Light.
+  const noPurpose = HOWTO.flatMap((g) => g.items).filter((i) => !(typeof i.purpose === "string" && i.purpose.trim().length >= 30)).map((i) => i.id);
+  check(noPurpose.length === 0, `J137 every How to use part has a What it is for line in knowledge-data.js (missing: ${noPurpose.join(", ") || "none"})`);
+  const purposeOnPage = async () => page.evaluate(() => {
+    const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); };
+    const bgOf = (e) => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b && !/rgba\(.*, 0\)$/.test(b) && b !== "transparent") return b; } return "rgb(255, 255, 255)"; };
+    const bad = [];
+    let drawn = 0, minRatio = 99;
+    for (const it of document.querySelectorAll('[data-k-part="howto"] .kn-item:not(.kn-soon)')) {
+      const p = it.querySelector(":scope > .kn-purpose"), h = it.querySelector(":scope > h3"), ol = it.querySelector(":scope > ol");
+      if (!p) { bad.push(`${it.id}: none`); continue; }
+      drawn++;
+      const r = p.getBoundingClientRect(), c = it.getBoundingClientRect();
+      if (!p.textContent.startsWith("What it is for: ") || p.textContent.length < 46) bad.push(`${it.id}: text "${p.textContent.slice(0, 30)}"`);
+      if (!(h.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) || !(p.compareDocumentPosition(ol) & Node.DOCUMENT_POSITION_FOLLOWING)) bad.push(`${it.id}: not between the title and the steps`);
+      const img = it.querySelector(":scope > img");
+      if (img && !(p.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_FOLLOWING)) bad.push(`${it.id}: below its picture`);
+      if (!r.height || r.left < c.left - 0.5 || r.right > c.right + 0.5) bad.push(`${it.id}: outside its card`);
+      const a = lum(getComputedStyle(p).color), b = lum(bgOf(p));
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      minRatio = Math.min(minRatio, ratio);
+      if (ratio < 4.5) bad.push(`${it.id}: contrast ${ratio.toFixed(2)}`);
+    }
+    return { drawn, bad, minRatio: Math.round(minRatio * 100) / 100 };
+  });
+  for (const [look, vw] of [["Night", 390], ["Light", 390], ["Night", 1280], ["Light", 320]]) {
+    await page.setViewportSize({ width: vw, height: 844 });
+    await page.evaluate((l) => { try { localStorage.setItem("mm_card_look", l === "Light" ? "light" : "night"); } catch {} }, look);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForTimeout(300);
+    check(await page.evaluate(() => document.documentElement.getAttribute("data-card-look")) === look.toLowerCase(), `J137 positive control: the page is in ${look}`);
+    const pu = await purposeOnPage();
+    check(pu.drawn === ids.length && pu.bad.length === 0, `J137 ${look} ${vw}: every part shows What it is for under its title, inside its card, contrast ${pu.minRatio}:1 or more (${pu.drawn}/${ids.length}; ${pu.bad.slice(0, 4).join("; ") || "ok"})`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await tap('[data-k-tab="whatsnew"]');
   const w = await page.evaluate(() => ({ n: document.querySelectorAll('[data-k-part="whatsnew"] .kn-release').length, hash: location.hash, cur: document.querySelector(".kn-current")?.textContent }));
   check(w.n === RELEASES.length && w.hash === "#whats-new", `What's new shows ${RELEASES.length} releases and sets #whats-new (${w.n}, ${w.hash})`);

@@ -14,39 +14,28 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (20 Dec 2026, 1:45 pm Sydney)
+## Where things stand (21 Dec 2026, 6:15 am Sydney)
 
-- **Live:** v16.89 on `main` (8f0e9d0, release PR #2046 from #2037): Stumble pull-downs list every sūrah and āyah.
-- **Next free version:** v16.90. v16.86 and v16.77 were never used. Never release a number lower than main's.
-- **MMSA Architect:** `session_01PL2xbJ5ao54uDVqk49wdUe` handed over here at 30% context. Its session chain is at
-  the depth limit (8 of 8), so it could not start a successor: **the Owner starts the next Architect from the
-  prompt at the end of this file.** The Owner (19-20 Dec): merge without waiting for ABR when the measured review
-  is clean. Auto mode blocks the merge call: do all other work, then end the turn with the exact merge call
-  (`gh api -X PUT .../pulls/N/merge -f sha=<head> -f merge_method=merge`) so the Owner is asked.
-- **QR Lead 9:** `session_01PL2xbJgt4zUkZX1EeScqUA`. **Hadith Lead 17L:** `session_01PL2xbM8WjLL4CjuJpsrxnc`
-  (handing over; its handover is PR #2047, docs only).
+- **Live:** v16.99 on `main` (release PR #2064 from #2061): QR Knowledge says what each part is for.
+  Released this session (Architect `session_01PL2xbKYCTrYmSUqRcawyoy`): v16.90 #2041, v16.91 #2042, v16.92 #2045,
+  v16.93 #2048, v16.94 #2049, v16.95 #2051, v16.96 #2030, v16.97 #2033, v16.98 #2039, v16.99 #2061.
+- **Next version: WAITS ON THE OWNER.** v16.99 is the last two-digit v16 number. The ledger says 17.01 provisionally;
+  opening v17 (and whether v16 is archived as `legacy-v16/`, as at every earlier line) is the Owner's call.
+- **Sandbox note:** `allocate-version.py` fell back to the UTC date (tzdata missing); each release here set
+  `APP_VERSION_DATE` to the Sydney date by hand. Check it on every release.
+- **Leads:** QR Lead 10 `session_01PL2xbKPpRdNFxRPXWoX7Ex` handed over to QR Lead 11 (id via the Owner).
+  Hadith Lead 17L handed over; the next Hadith Lead comes through the Owner.
 
 ## Open pull requests and the queue, in order
 
-1. **#2041** (J150 (1), Mark the Word six in one row): REVIEWED CLEAN on main 2e9a72f (62/0; nogrid, nocap,
-   nosubcap caught; hand mutation at 320px caught; apps-build-check 63/0). Release as **v16.90**.
-2. **#2042** (J151 (6), Connected āyāt fast with no Note): CLEAN (4/0; noskip caught; hand mutation caught;
-   ayah-connected-browser 49/0, ayah-connected 13/0). **v16.91**.
-3. **#2045** (J151 (5), hadith Arabic +10%): CLEAN (24/0; old caught; hand mutation 1.7rem caught;
-   ayah-related-hadith-browser 104/0; one timing failure there did not repeat). **v16.92**.
-4. **#2048** (J151 (3)(4), shared ayah-action-sheet.js): NOT yet reviewed. The Lead names failures that also fail
-   on clean main: quran-ayah-action-sheet (8 Mushaf preconditions), ayah-card-panes (crashes at 📖), show-hide-switch
-   (B). Compare BY NAME in a worktree of origin/main (PORT=8081, QR_BASE). Check the approval conditions.
-5. **#2049** (J150 (2), Names chips markable): CLEAN (known-names-markable 48/0, known-groups-settings-sync 33/0,
-   bangla-marks 138/0; 5 named mutations and a hand mutation caught). Rules: kindsOk() bounds only map size, so no
-   Rules change. Owner chose "A: accept" for the legacy-v15 Codex P2 (in QR Lead 9's chat, recorded in the PR body).
-6. **QR Lead 9's J154 PR** (Codex P2s from #2046: Stumble retry on a failed sūrah, Owner review toggle): opens now.
-7. **Hadith #2030** (Words on Books-reader hadith): CLEAN after 17L added Muslim (passage cards): 96/0, hand
-   mutation caught. MSA-only: no QR RELEASES line. Then **#2033** (dictionary) and **#2039** (book word marks;
-   Owner Control Gate MET: the Owner's words verified by get_event in 17L's session, c698d1bf "Mark on Hadith Words.
-   Fine." and 28ef9b4d "Marks on Book: Musnad-Ahmad, Saheeh-Bukhari."; firestore.rules accepts any [a-z0-9-]{1,40}
-   collection, no Rules publish). Known gap: keys-teacher-view reads only hadeethenc.
-8. **#2047** 17L's handover, docs only. **#1454** leave alone.
+1. **#2063** (J156, Codex P2 from #2053: Mark the Word grows with larger text in Bangla; small line 8px at 360):
+   REVIEWED CLEAN on main 08bc6d7 (word-marks-one-row-browser 96/0; nogrid, nocap caught; hand mutation 90/6).
+   Release as the first v17 number once the Owner answers.
+2. **#2049 and #2051** are released (v16.94, v16.95); their later commits are only main merges: close them.
+3. **J155** (QR Lead 11): Study time has ~140 strings with no Bangla key; bn.js keys plus a by-name suite. Approved.
+4. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). A hand mutation reading marks back
+   under the HadeethEnc name passed 110/0; the write key is proven. For the next Hadith Lead.
+5. **#1454** leave alone.
 
 ## New Owner asks still to ask (20 Dec, via QR Lead 9; PCF items under MSA)
 
@@ -99,8 +88,8 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 
 ## Prompt for the next Architect (the Owner pastes this into a fresh session)
 
-Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbJ5ao54uDVqk49wdUe, 20 Dec 2026 about
-1:45 pm Sydney). Follow CLAUDE.md's LEAN SESSION START rule: read CLAUDE.md BY SECTION only and
+Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKYCTrYmSUqRcawyoy, 21 Dec 2026 about
+6:15 am Sydney). Follow CLAUDE.md's LEAN SESSION START rule: read CLAUDE.md BY SECTION only and
 docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
 PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa (field monitor first and last; What's New is
 the `manual` list, new item right after id wn-head, id wn-vXXYY). Work the queue in the handover's "Open pull
@@ -119,3 +108,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v16.96** (2026-12-20): Hadith Words on the Books reader (#2030).
 - **v16.97** (2026-12-20): Hadith word dictionary (#2033).
 - **v16.98** (2026-12-20): Hadith marks on Musnad Ahmad and Saheeh Bukhari words (#2039).
+- **v16.99** (2026-12-20): QR Knowledge says what each part is for (#2061).

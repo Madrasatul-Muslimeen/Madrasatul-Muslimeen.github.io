@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.98 on `main`** (21 Dec 2026 Sydney, shown as "v16.98 - 21.Dec.2026"). Hadith: marks on the words of Musnad Ahmad and Saheeh Bukhari hadith (#2039).
+
 **Previous milestone: v16.97 on `main`** (21 Dec 2026 Sydney, shown as "v16.97 - 21.Dec.2026"). Hadith: a word dictionary (the top 5,000 forms) on the Hadith Word Card (#2033).
 
 **Previous milestone: v16.96 on `main`** (21 Dec 2026 Sydney, shown as "v16.96 - 21.Dec.2026"). Hadith: the Books reader's hadith and passages have Words and the Hadith Word Card (#2030).
