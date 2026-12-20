@@ -45,7 +45,7 @@ async function run(file) {
   check("the data says it is a draft", data.checked === false && v.checked === false);
   check("no Approach id is written in the module", !/approach_\d/.test(fs.readFileSync(SRC, "utf8").replace(/\/\/.*$/gm, "")));
   // J115 follow-up: the Scholars-row links. Each id must be a REAL row of the database whose death year AH is the person's.
-  const db = JSON.parse(fs.readFileSync("docs/reference/scholars-database/scholars-database-v1.31.json", "utf8")).rows;
+  const db = JSON.parse(fs.readFileSync("docs/reference/scholars-database/scholars-database-v1.56.json", "utf8")).rows;
   const deathAH = (r) => Number((String(r.lifeAH).match(/(\d+)\s*AH(?!.*\d+\s*AH)/) ?? [])[1]);
   const wanted = Object.entries(data.scholarIds ?? {});
   check("scholarIds: 5 entries, each a real database row with the same death year", wanted.length === 5 && wanted.every(([k, id]) => { const r = db.find((x) => x.id === id); return r && deathAH(r) === Number(k.split("|")[1]); }));
