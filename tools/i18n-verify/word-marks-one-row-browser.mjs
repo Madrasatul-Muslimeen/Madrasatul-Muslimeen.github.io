@@ -9,6 +9,7 @@
 // changed, needs it (the denial).  Run from the repo root, serve.js on :8080. --mutate=NAME must make the suite FAIL by name:
 //   nogrid  the six-column rule is gone   -> (a) at larger text
 //   nocap   the width cap on the type is gone -> (c) (the larger type spills out of its button)
+//   nosubcap the small line (<small class="we-sub">) is uncapped and large -> (c): the small line is measured too (Codex P2 on #2041)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -21,6 +22,8 @@ const HTML = "app/quranrevival.html";
 const MUT = {
   nogrid: [".quran-word-card [data-word-marks-row] .we-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); }", ""],
   nocap: ["font-size: min(0.7rem, 3.12vw);", "font-size: 0.7rem;"],
+  // Codex P2 on #2041: the small line is a <small class="we-sub">, so (c) measures it too; with its cap gone it must spill at larger text.
+  nosubcap: [".we-sub { font-size: min(0.56rem, 2.2vw); }", ".we-sub { font-size: 0.9rem; }"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -60,7 +63,7 @@ const measure = (page) => ev(page, () => {
   const bs = [...document.querySelectorAll(".quran-word-card [data-word-mark]")].filter((b) => b.getBoundingClientRect().width > 0);
   return bs.map((b) => {
     const cr = b.getBoundingClientRect();
-    const out = [...b.querySelectorAll("span")].some((s) => { const r = document.createRange(); r.selectNodeContents(s); return [...r.getClientRects()].some((q) => q.width > 0 && (q.left < cr.left - 0.5 || q.right > cr.right + 0.5)); });
+    const out = [...b.querySelectorAll("span, small")].some((s) => { const r = document.createRange(); r.selectNodeContents(s); return [...r.getClientRects()].some((q) => q.width > 0 && (q.left < cr.left - 0.5 || q.right > cr.right + 0.5)); });
     return { id: b.dataset.wordMark, top: Math.round(cr.top), h: Math.round(cr.height), w: Math.round(cr.width), out, fs: parseFloat(getComputedStyle(b).fontSize) };
   });
 });
