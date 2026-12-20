@@ -99,6 +99,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.95", date: "21 Dec 2026", lines: ["In Stumble, a sūrah that failed to load says so with Try again, and switching Owner review shows the āyah's lesson at once."] },
   { v: "16.94", date: "21 Dec 2026", lines: ["On the Word card, the Allah's Names, Prophet's Names and Well-Known Names chips can be tapped to mark a word into that list."] },
   { v: "16.93", date: "21 Dec 2026", lines: ["On the Āyah card, Status of Hifz is gone (Hifz shows under Status of Approach), and Related āyāt is a 🔗 row with its own switch, like the rows above it."] },
   { v: "16.92", date: "21 Dec 2026", lines: ["On the Āyah card, the related hadith's Arabic is 10% larger."] },
