@@ -99,6 +99,8 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "16.87", date: "20 Dec 2026", lines: ["The Scholars Database is v1.56: a ❄ Freeze switch on its menu bar (off at first on phones and tablets), the century card shows its scholar list on the left with boxes you can resize from any side, and each scholar opens in a pop-up of their own."] },
+  { v: "16.85", date: "20 Dec 2026", lines: ["On a tablet, the ONE Ayah Read bar fits on one row: 📍 Where and 🔍 Search are now in the ⋮ menu."] },
   { v: "16.82", date: "20 Dec 2026", lines: ["Stumble to Unlock has a Surah pull-down and an Āyah pull-down beside Lessons and Lists: choose an āyah to open its lesson."] },
   { v: "16.81", date: "19 Dec 2026", lines: ["On a phone, Learn next scrolls again after you come back to it from a word."] },
   { v: "16.80", date: "19 Dec 2026", lines: ["The Scholars Database cites classical biographies for 11 more scholars, and modern ones cite al-A'lam where no classical biography exists."] },

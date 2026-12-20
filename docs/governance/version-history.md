@@ -1297,3 +1297,5 @@ total). Allocated by the MMSA Architect.
 16.82: Stumble Surah and Ayah pull-downs. Allocated by the MMSA Architect.
 16.83: Hadith pane lists the whole chapter. Allocated by the MMSA Architect.
 16.84: Bukhari draft kitab names. Allocated by the MMSA Architect.
+16.85: Tablet ONE Ayah Read bar in one row. Allocated by the MMSA Architect.
+16.87: Scholars Database v1.56: freeze switch, century card boxes. Allocated by the main chat (16.86 is held by PR #2043).

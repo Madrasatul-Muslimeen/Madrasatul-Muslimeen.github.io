@@ -25283,3 +25283,20 @@ The Owner, 20 Dec 2026: "Do necessary PR1810". PR #1810 (Hadith Lead 16L, parked
 - Neighbouring suites: hadith-myindex 59/0, hadith-books-bar 136/0, hadith-study-reader 116/0, openiti 78/0. `large-text-hadith-study` and `night-hadith-dua` fail on their own before reaching Bukhari: one calls an undefined `ensureGoto` in the test code, and both wait for old tab buttons.
 - Codex review of #2032, both findings fixed: (1) MyIndex English attached to a row by first hadith number alone, so ch-53 (Kitab al-Shirka) wore "Distribution of Water", a wrong label already live on main. `app/js/hadith-browser.js` now takes MyIndex English only when its Arabic kitab name also agrees with the row's title (ch-2 to ch-5 agree; ch-53 does not), and ch-53 gets #1810's "Book of Partnership" (96 draft names). New checks at 1280 and 390, and a mutation `firstonly` (8 of 8 caught, 73/0). hadith-myindex 59/0. (2) `tools/offline/build-offline-files.mjs` adds each book's draft English file to its offline download, so the rows are not Arabic-only offline (all 15 books). offline-ready 183/3, the same 3 failures by name as clean main (the app name and manifest checks).
 - MSA only (Hadith Books): no QR RELEASES line. #1810 is closed as superseded.
+
+## v16.85 — 20 Dec 2026 (Sydney) — Quran Study: the tablet ONE Ayah Read bar fits on one row; 📍 and 🔍 move into ⋮ (#2031)
+
+- PCF MSA J148 (the Owner, 19 Dec 2026): from 600 to 1024px in the ONE Ayah view, 📍 Where and 🔍 Search leave the Read bar for the ⋮ menu (new 🔍 tile; the 📍 tile already existed) and the bar is one row. Below 768px the gaps close to 4px and the unit chip narrows. Phones (< 600px), computers (> 1024px), Read on, the Mushaf and the full screen are unchanged.
+- File: `app/quranrevival.html`. QR RELEASES line added.
+- Checks: `tools/i18n-verify/read-bar-tablet-one-row-browser.mjs` 92/0, 7 of 7 mutations caught; the Architect's own hand mutation (max-width 1400px) caught with 3 fails at 1280px. `read-bar-loc-nav-browser.mjs` updated in place, 125/0. `apps-build-check` 63/0. read-bar-asks (16), read-bar-tidy (2), read-bar-bookmark-layers (11), one-ayah-home (3) fail identically by name on clean main. Looked at 390, 820 and 1400px.
+
+## v16.87 — 20 Dec 2026 (Sydney) — Scholars Database v1.56: freeze switch and the century card's boxes
+
+The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see anything on freeze panes", and for the century card pop-up: every box resizable from any side and corner, the scholars list on the left, the box able to widen to two columns with its bottom on screen, and each scholar opening in a further pop-up whose blocks all resize.
+
+- New `docs/reference/scholars-database/Scholars Database - v1.56.html` and `scholars-database-v1.56.json` (renamed from v1.31); `scholars-database.template.html` follows the page; `SCHOLARS_DB_PAGE` in `app/js/read-next.js` and the three i18n-verify scripts point at v1.56.
+- **❄ Freeze** on the menu bar turns the frozen panes and the stuck century bar off, and back on as they were. With nothing saved on the device it starts off on screens under 1000 px.
+- **Century card:** the list box comes first; the list and eras boxes resize from any side or corner, each kept on the device (double-click an edge to reset) and never taller than the pop-up; past 520 px, or with ⇔ Two columns, the list takes two columns.
+- A scholar's name in the century card opens that scholar in a pop-up of their own, placed beside the card where there is room; it resizes from any side or corner and its boxes resize as before.
+- Research rounds: 60 rows' fatwa sources now cite classical works or the scholar's own book (page v1.32 to v1.55).
+- 16.86 is reserved for PR #2043 (Release v16.86), which merges after this release.
