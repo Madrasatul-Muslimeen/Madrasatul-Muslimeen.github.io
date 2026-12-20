@@ -110,3 +110,4 @@ merge call, so end the turn with it as the LAST call. Tell QR Lead 9 and Hadith 
 session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright node_modules/playwright;
 (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root; restart it after any worker restart
 (suites then fail 0/N with ERR_CONNECTION_REFUSED). Hand over at about 30% context.
+- **v16.90** (2026-12-20): Mark the Word six in one row.
