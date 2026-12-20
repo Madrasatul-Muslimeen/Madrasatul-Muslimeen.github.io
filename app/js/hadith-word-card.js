@@ -62,7 +62,7 @@ function levelBody(i, ctx) {
   const entry = dict?.[tok.norm] ?? null;
   const body = el("div", "hwc-body");
   if (i === 0) {
-    const w = well(t("Meaning in this hadith"));
+    const w = well(t(ctx.unit === "passage" ? "Meaning in this passage" : "Meaning in this hadith"));
     if (wm?.meaning) w.appendChild(el("p", null, wm.meaning));
     else if (!entry?.[3]) w.appendChild(wm ? el("p", null, "—") : noData(t(ctx.source !== "hadeethenc" ? "No meaning is listed for this word yet. Nothing is guessed here." : "HadeethEnc gives no meaning for this word. Nothing is guessed here.")));
     if (wm?.meaning) w.appendChild(el("p", "hwc-src", t("Source: HadeethEnc's list of word meanings for this hadith.")));
@@ -74,7 +74,7 @@ function levelBody(i, ctx) {
     else body.appendChild(well(t("Root"), noData(t("The Qur'an's dictionaries do not hold this word's root, and no root has been added for it yet."))));
   } else if (i === 2) {
     const same = tokens.filter((x) => x.norm === tok.norm);
-    body.appendChild(well(t("Same word in this hadith"), el("p", null, t("{n} times, at word {positions}", { n: num(same.length), positions: same.map((x) => num(x.pos)).join(", ") }))));
+    body.appendChild(well(t(ctx.unit === "passage" ? "Same word in this passage" : "Same word in this hadith"), el("p", null, t("{n} times, at word {positions}", { n: num(same.length), positions: same.map((x) => num(x.pos)).join(", ") }))));
     const kin = entry?.[1] ? Object.entries(dict).filter(([f, e]) => e[1] === entry[1] && f !== tok.norm).slice(0, 12).map(([f]) => f) : [];
     if (kin.length) { const l = el("p", "hwc-ar", kin.join("  ·  ")); l.lang = "ar"; l.dir = "rtl"; body.appendChild(well(t("Other words in the dictionary with this root"), l, suggested())); }
     else body.appendChild(well(null, noData(t("Relatives of this word in other hadith are not listed yet."))));
@@ -94,12 +94,12 @@ function levelBody(i, ctx) {
 }
 
 /** Opens the five-level sheet. `onClose` runs when it closes (focus returns to the word chip). */
-export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, source = "hadeethenc", marks = null, onClose }) {
+export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId = null, source = "hadeethenc", marks = null, unit = "hadith", onClose }) {
   const overlay = el("div", "hwc-overlay");
   const sheet = el("section", "hwc-sheet"); sheet.setAttribute("role", "dialog"); sheet.setAttribute("aria-modal", "true");
   sheet.dataset.hwcSheet = String(tok.pos);
   const head = el("div", "hwc-head");
-  const back = el("button", "hwc-back", t("← Back to the hadith card")); back.type = "button"; back.dataset.hwcBack = "true";
+  const back = el("button", "hwc-back", t(unit === "passage" ? "← Back to the passage" : "← Back to the hadith card")); back.type = "button"; back.dataset.hwcBack = "true";
   head.appendChild(back);
   head.appendChild(el("span", "hwc-title", t("Hadith Word Card")));
   const xBtn = el("button", "hwc-close", "✕"); xBtn.type = "button"; xBtn.setAttribute("aria-label", t("Close")); xBtn.title = t("Close"); xBtn.dataset.hwcClose = "true"; // J140 part 3
@@ -111,7 +111,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
   scroll.appendChild(el("p", "hwc-draft", t("Draft: not yet checked by a scholar.")));
   if (hadithLabel) { const lab = el("p", "hwc-label", hadithLabel); lab.dir = "auto"; scroll.appendChild(lab); }
   const wm = meaningFor(wordsMeanings, tok.norm);
-  const ctx = { tok, tokens, wm, dict: null, source };
+  const ctx = { tok, tokens, wm, dict: null, source, unit };
   const tabs = el("div", "hwc-tabs"); tabs.setAttribute("role", "tablist");
   const host = el("div", "hwc-host");
   const show = (i) => { for (const b of tabs.children) b.setAttribute("aria-pressed", String(b.dataset.level === String(i))); host.replaceChildren(levelBody(i, ctx)); };
@@ -138,7 +138,7 @@ export function openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, ha
  * The "Words" section of a hadith card: an ON/OFF switch (J109) that, when on, lists the words as buttons.
  * `arabic` is the hadith's Arabic text (hadithArabicText); `getForms` resolves the Qur'an form index.
  */
-export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, source = "hadeethenc", marks = null, getForms = loadQuranForms }) {
+export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, source = "hadeethenc", marks = null, unit = "hadith", getForms = loadQuranForms }) {
   const box = el("div", "hwc-words"); box.dataset.hwcWords = String(id);
   const tokens = tokeniseHadith(arabic);
   if (!tokens.length) return box;
@@ -168,7 +168,7 @@ export function hadithWordsSection({ id, arabic, wordsMeanings, hadithLabel, sou
       } else {
         node = el("button", "hwc-chip hwc-h"); node.type = "button"; node.dataset.hwcKind = "h";
         node.textContent = tok.written;
-        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, source, marks, onClose: () => node.focus() }));
+        node.addEventListener("click", () => openHadithWordCard({ tok, tokens, wordsMeanings, hadithLabel, hadithId: id, source, marks, unit, onClose: () => node.focus() }));
       }
       node.lang = "ar"; node.dir = "rtl"; node.dataset.hwcPos = String(tok.pos);
       row.appendChild(node);

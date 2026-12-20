@@ -15,6 +15,7 @@ const MUT = {
   hesays: ["js/hadith-word-card.js", 'ctx.source !== "hadeethenc"', "false"],
   nopassage: ["js/hadith-browser.js", 'if (h.kind === "hadith" || h.kind === "passage") card.appendChild(hadithWordsSection({', 'if (h.kind === "hadith") card.appendChild(hadithWordsSection({'],
   hadithlabel: ["js/hadith-browser.js", 't(h.kind === "passage" ? "Passage {n}" : "Hadith {n}"', 't("Hadith {n}"'],
+  nounit: ["js/hadith-browser.js", 'unit: h.kind === "passage" ? "passage" : "hadith"', 'unit: "hadith"'],
   noback: ["js/hadith-word-card.js", "node.href = qrWordHref(hit.ref, id);", "node.href = qrWordHref(hit.ref, id).replace(\"&back=1\", \"\");"],
 };
 const arg = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").slice(k.length + 3);
@@ -82,6 +83,9 @@ for (const [BOOK, name, KIND, MARK] of BOOKS) for (const [lang, width] of [["en"
       check(`${tag} five levels`, (await P.$$(".hwc-tab")).length === 5);
       const lab = await P.$eval(".hwc-label", (e) => e.textContent.trim()).catch(() => "");
       const want = KIND === "passage" ? (lang === "bn" ? /অনুচ্ছেদ/ : /^Passage/) : (lang === "bn" ? /হাদীস/ : /^Hadith/);
+      const lvl0 = await P.$eval(".hwc-host", (n) => n.textContent);
+      const back = await P.$eval("[data-hwc-back]", (n) => n.textContent);
+      check(`${tag} the sheet speaks of a ${KIND}, not the other one (meaning section and back button)`, KIND === "passage" ? (lang === "bn" ? /এই অনুচ্ছেদে অর্থ/.test(lvl0) && /অনুচ্ছেদে/.test(back) : /in this passage/.test(lvl0) && /passage/.test(back) && !/in this hadith/.test(lvl0)) : (lang === "bn" ? /এই হাদীসে অর্থ/.test(lvl0) : /in this hadith/.test(lvl0) && /hadith card/.test(back)), lvl0.slice(0, 60) + " | " + back);
       check(`${tag} the sheet's label says ${KIND}`, want.test(lab), lab);
       // A word with no meaning anywhere (no HadeethEnc list for a book hadith, and none in the dictionary): the sheet says so in the
       // book's own words, never "HadeethEnc gives no meaning". Looked for among the first words, because the dictionary now glosses many.
