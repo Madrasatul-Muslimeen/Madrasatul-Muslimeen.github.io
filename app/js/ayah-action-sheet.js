@@ -378,16 +378,9 @@ function wordByWordStatusHtml(wordStatus) {
   return `<p class="ayah-wbw-count">${escapeHtml(countLine)}</p><div class="ayah-wbw-row">${chips}</div>`;
 }
 
-/**
- * Status part B.3, "Hifz" (issue #295) -- this āyah's status on Approach 2,
- * "Hifz / Memorising" (`approach_02`, a permanent id per I5, stable even if
- * a tenant renamed the Approach). `null` means the tenant has no such
- * Approach at all (e.g. it was removed) -- said in words, never guessed.
- */
-function hifzStatusHtml(hifzStatus) {
-  if (!hifzStatus) return `<p class="ayah-status-empty">${escapeHtml(t("No Hifz Approach set up yet."))}</p>`;
-  return `<span class="ayah-hifz-chip" style="background:${hifzStatus.color}">${escapeHtml(hifzStatus.label)}</span>`;
-}
+/* PCF J151 (the Owner, 20 Dec 2026: "Remove 'Status of Hifz', it's already in the approaches"): the card's "Status of Hifz" block and its
+   renderer are gone. Hifz is Approach 2 (`approach_02`), whose status the card already shows under Status of Approach. `hifzStatus` is still
+   accepted by renderAyahActionSheetHtml() (and ignored) so no caller breaks. */
 
 /**
  * Section C, "Related āyāt" (ayah-related.js decides what is related; the
@@ -413,11 +406,16 @@ function relatedInfoHtml(related) {
     ? `<p class="ayah-related-sub">${escapeHtml(title)}</p><div class="ayah-related-list">${items.map(relatedItemHtml).join("")}</div>`
     : "";
   const body = part(t("In the same QCR collection or Asma Name"), lists) + part(t("Share this āyah's rarer words"), shared);
-  // PCF MSA J70 (the Owner, 22 Oct 2026): "Make 'Related Ayat' as Pull-down (when it is more than 2)".
-  const n = lists.length + shared.length;
-  return n > 2
-    ? `<details class="ayah-related-more" data-ayah-related-more><summary>${escapeHtml(t("Show {n} related āyāt", { n }))}</summary>${body}</details>`
-    : body;
+  // PCF MSA J70 (22 Oct 2026) made more than 2 a pull-down; PCF J151 (the Owner, 20 Dec 2026: "resemble the '9 Related Ayat' line like the
+  // above 4 (with an icon at the left, toggle at right)") makes the whole of Related āyāt a section row with its own switch, so the list
+  // shows straight in that section's body and the inner pull-down is gone.
+  return body;
+}
+/** The count shown on the Related āyāt row ("" while loading, on an error, or when there are none). */
+function relatedCount(related) {
+  if (!related || related.error) return "";
+  const n = (related.lists?.length ?? 0) + (related.shared?.length ?? 0);
+  return n > 0 ? num(n) : "";
 }
 
 /** Stumble to Unlock: "Study this āyah's grammar" -- only when the module is public AND this āyah has a live lesson. The page opens with back=1 (way-back law). */
@@ -570,10 +568,6 @@ export function renderAyahActionSheetHtml({
   const statusBlocksHtml = intro?.opening ? "" : `
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-wbwblock>
           ${ayahSectionHtml({ id: "wbw", icon: "🔤", title: t("Word by Word"), open: uiOpen.sec === "wbw", body: `<div data-ayah-sheet-wbwbody>${wordByWordStatusHtml(wordStatus)}</div>` })}
-        </div>
-        <div class="ayah-status-block">
-          <h4 class="ayah-status-heading">${escapeHtml(t("Status of Hifz:"))}</h4>
-          ${hifzStatusHtml(hifzStatus)}
         </div>`;
   const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm, sections: { open: uiOpen.sec } });
   return `
@@ -621,10 +615,8 @@ export function renderAyahActionSheetHtml({
         </div>${statusBlocksHtml}
       </div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
-        <h3 class="ayah-sheet-section-title">${escapeHtml(t("Info"))}</h3>
-        <div class="ayah-status-block" data-ayah-sheet-related>
-          <h4 class="ayah-status-heading">${escapeHtml(t("Related āyāt"))}</h4>
-          ${relatedInfoHtml(related)}
+        <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-related>
+          ${ayahSectionHtml({ id: "related", icon: "🔗", title: t("Related āyāt"), sub: relatedCount(related), open: uiOpen.sec === "related", body: relatedInfoHtml(related) })}
         </div>
         <div class="ayah-status-block" data-ayah-sheet-hadith>
           <h4 class="ayah-status-heading">${escapeHtml(t("Related hadith"))}</h4>

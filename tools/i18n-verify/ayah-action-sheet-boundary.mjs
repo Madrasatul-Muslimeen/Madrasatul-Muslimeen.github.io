@@ -249,11 +249,13 @@ check("Status B.2 Word by Word: unresolved (null) reads as loading, never a fals
   assert.ok(html.includes("Loading"));
 });
 
-check("Status B.3 Hifz: shows the caller's own status colour and label; null says the Approach isn't set up", () => {
+// UPDATED IN PLACE (PCF J151, the Owner, 20 Dec 2026: "Remove 'Status of Hifz', it's already in the approaches"): the card no longer has a
+// Status of Hifz block. Hifz (approach_02) shows under Status of Approach. The parameter is still accepted, so a caller passing it renders fine.
+check("Status B.3 Hifz: the card shows no Status of Hifz block, whether or not a Hifz status is passed (J151)", () => {
   const html = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", hifzStatus: { statusId: "learning", label: "Learning", color: "#8a6a35" } });
-  assert.ok(html.includes("ayah-hifz-chip") && html.includes("background:#8a6a35") && html.includes(">Learning<"));
+  assert.ok(!html.includes("Status of Hifz") && !html.includes("ayah-hifz-chip") && !html.includes("background:#8a6a35"), "the Hifz block is still drawn");
   const none = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", hifzStatus: null });
-  assert.ok(none.includes("No Hifz Approach set up yet."));
+  assert.ok(!none.includes("No Hifz Approach set up yet.") && none.includes("data-ayah-sheet-status"), "the status part should still be drawn, without Hifz");
 });
 
 // Updated in place (Ayah Card section C part 1): Related āyāt is built now.

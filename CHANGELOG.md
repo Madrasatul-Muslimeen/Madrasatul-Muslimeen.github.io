@@ -25324,3 +25324,7 @@ J151 (6). The Āyah card's Connected āyāt read up to 2,000 of the reader's Not
 ## v16.92 — 21 Dec 2026 (Sydney) — The related hadith's Arabic 10% larger on the Āyah card (#2045)
 
 J151 (5). The Owner, on the 3:2 card: "Enlarge Arabic text by 10%". The related hadith's Arabic line goes from 1.365rem to 1.5rem. CSS only. Reviewed by measurement on current main: ayah-hadith-arabic-size-browser 24/0, the old-size mutation caught, a hand mutation (1.45rem) failed it 16/8.
+
+## v16.93 — 21 Dec 2026 (Sydney) — Āyah card: no Status of Hifz, Related āyāt as a 🔗 row (#2048)
+
+J151 (3)(4). The Owner, on the 3:2 card: "Remove 'Status of Hifz', it's already in the approaches" and "resemble the '9 Related Ayat' line like the above 4 (with an icon at the left, toggle at right). Remove the wording 'Info, related Ayat'." SHARED `app/js/ayah-action-sheet.js`: the Status of Hifz block and `hifzStatusHtml()` are gone (the `hifzStatus` parameter is still accepted and ignored); the Info title is gone; Related āyāt is an `ayahSectionHtml` row (🔗, count, switch), closed at first, one open at a time with the other rows; the inner "Show N related āyāt" pull-down is gone. Reviewed by measurement on current main: ayah-sheet-tidy-browser 80/0, hifz/info/norow mutations caught, a hand mutation (no count) failed it 72/8; ayah-action-sheet-boundary 56/0; ayah-related-browser 43/0; quran-ayah-action-sheet-browser 25/8 and show-hide-switch-browser's crash at (B) are the same by name on clean main.
