@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "16.91",
+    "version": "16.92",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9083,8 +9083,20 @@
     {
       "version": "16.91",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Connected āyāt answers at once for an āyah with no Note (J151 (6), #2042).",
+      "integration": {
+        "authorizedOn": "2026-12-20",
+        "integratedOn": "2026-12-20",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "16.92",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The related hadith's Arabic is 10% larger on the Āyah card (J151 (5), #2045).",
       "integration": {
         "authorizedOn": "2026-12-20",
         "integratedOn": "2026-12-20",
@@ -9093,8 +9105,9 @@
       }
     }
   ],
-  "nextUnallocated": "16.92",
+  "nextUnallocated": "16.93",
   "nextUnallocatedNote": [
+    "v16.92 was allocated to Related hadith Arabic +10%, 2026-12-20.",
     "v16.91 was allocated to Connected ayat fast with no Note, 2026-12-20.",
     "v16.90 was allocated to Mark the Word six in one row, 2026-12-20.",
     "v16.89 was allocated to Stumble every ayah, 2026-12-20.",

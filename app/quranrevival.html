@@ -5822,7 +5822,8 @@
   .ayah-related-item:hover, .ayah-related-item:focus-visible { background: var(--card-bg-inset); filter: brightness(1.15); outline: 2px solid var(--card-button-border); outline-offset: 1px; }
   .ayah-related-ref { font-weight: 600; font-size: 0.92rem; }
   /* The Owner, 14 Dec 2026 (the 2:256 card): "The Arabic texts should be 30% bigger" -- the card's Arabic (hadith line, full text, word chips, intro) x1.3. */
-  .ayah-hadith-line { font-family: var(--quran-font, serif); font-size: 1.365rem; line-height: 1.7; text-align: right; align-self: stretch; overflow-wrap: anywhere; }
+  /* PCF J151 (the Owner, 20 Dec 2026, the 3:2 card: "Enlarge Arabic text by 10%", circling the related hadith): 1.365rem x 1.1 = 1.5rem. */
+  .ayah-hadith-line { font-family: var(--quran-font, serif); font-size: 1.5rem; line-height: 1.7; text-align: right; align-self: stretch; overflow-wrap: anywhere; }
   .ayah-related-why { font-size: 0.78rem; color: var(--card-text-muted); overflow-wrap: anywhere; }
   /* Ayah Card section C part 2 -- Connected āyāt (issue #318): the same
      40px row, plus a studied marker in one of three explicit colours (never

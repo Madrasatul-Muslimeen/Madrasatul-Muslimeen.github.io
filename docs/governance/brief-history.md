@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.91 on `main`** (21 Dec 2026 Sydney, shown as "v16.91 - 21.Dec.2026"). Connected āyāt answers at once for an āyah with no Note (J151 (6), #2042).
+
 **Previous milestone: v16.90 on `main`** (21 Dec 2026 Sydney, shown as "v16.90 - 21.Dec.2026"). Mark the Word's six buttons stay in one row on a phone, also with larger text (J150 (1), #2041).
 
 **Previous milestone: v16.89 on `main`** (20 Dec 2026 Sydney, shown as "v16.89 - 20.Dec.2026"). Stumble pull-downs list all 114 sūrahs and every āyah, with a "No lesson for this āyah yet." note (J147 B, #2037).
