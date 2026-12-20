@@ -1,4 +1,5 @@
-// DRAFT English chapter names for the Hadith books other than Sahih al-Bukhari (PCF MSA J106 n106k, the Owner's "A, Draft them", 11 Dec 2026).
+// DRAFT English chapter names for the Hadith books (PCF MSA J106 n106k, the Owner's "A, Draft them", 11 Dec 2026). Sahih al-Bukhari joined
+// on 20 Dec 2026 (PR #1810's names, on the Owner's word): the Owner's MyIndex names only 5 of its kitab rows in the app, so the draft fills the rest.
 // Translated from each book's Arabic titles and marked "draft, to be checked" wherever they show. They are shown ONLY where the
 // madrasah has no English name of its own: a name the Owner types in Hadith Books > Actions > Edit names always wins.
 // One small file per book, read the first time that book's chapter list is drawn (I9: nothing at startup).
@@ -7,6 +8,7 @@ export const DRAFT_EN_BOOKS = new Set([
   "0273IbnMaja.Sunan.JK000141-ara1",
   "0255CabdAllahDarimi.Sunan.JK000842-ara1",
   "0256Bukhari.AdabMufrad.JK000011-ara1",
+  "0256Bukhari.Sahih.JK000110-ara1",
   "0179MalikIbnAnas.Muwatta.Shamela0028107-ara1",
   "0241IbnHanbal.Musnad.Shamela0025794-ara1",
   "0261Muslim.Sahih.Shamela0001727-ara1",

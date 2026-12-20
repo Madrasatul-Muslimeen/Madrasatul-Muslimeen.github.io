@@ -1,0 +1,22 @@
+Notice for dictionary.json in this folder (Hadith Lead, 19 Dec 2026)
+
+dictionary.json holds, for the commonest Arabic word forms of the 15 Hadith books in
+this library that have no root in the Qur'an, a short machine analysis:
+[dictionary form (lemma), root, part of speech, English gloss, number of other roots].
+The app shows it as a computer's suggestion, not checked by a scholar.
+
+That analysis was DERIVED, at build time, with:
+  - CAMeL Tools 1.6.0 (New York University Abu Dhabi, CAMeL Lab), code under the
+    MIT licence: https://github.com/CAMeL-Lab/camel_tools
+  - its morphology database calima-msa-r13 (installed with
+    `camel_data -i morphology-db-msa-r13`) and its disambiguation database
+    disambig-mle-calima-msa-r13, distributed under GPL-2.0.
+
+Built by tools/hadith-data-pull/hadith-dictionary-forms.mjs (which words) and
+tools/hadith-data-pull/hadith-dictionary-build.py (the analysis). Neither the CAMeL
+code nor its databases ship with the app; only the derived file does. That file is
+offered under the same terms as the databases it was derived from (GPL-2.0), and the
+whole of this repository, including the scripts that make it, is public.
+
+The words themselves come from the Hadith books (OpenITI), not from CAMeL. The same
+position is taken for the Dua words: see ../dua/GRAMMAR-NOTICE.txt.
