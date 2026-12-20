@@ -17,6 +17,14 @@ export const BANGLA_STORAGE_KEY = "mm_bangla_words.v1";
 export const BANGLA_STORAGE_KEY_V2 = "mm_bangla_words.v2";
 /** The kinds, in the Owner's order: Names in Bangla, known by Rituals, used in Bangla. A word carries one or more. */
 export const BANGLA_KINDS = Object.freeze(["names", "rituals", "bangla"]);
+/** PCF J150 (the Owner, 20 Dec 2026, on the Word card's Already Known chips: "Why can't i mark them when i need to mark for an word? Fix"):
+ *  three more marks, one for each fixed Names list -- Allah's Names & Attributes, Prophet's Names, Well-Known Names. They live in the SAME
+ *  list and `kinds` map as the three Bangla kinds (the saving Rules bound only the map's size, never its words, so no Rules change), but they
+ *  are NOT Bangla: a word that carries only these is not counted as a Bangla word, not in the Bangla list and not in its share. */
+export const NAME_KINDS = Object.freeze(["allah", "prophets", "people"]);
+/** Every kind a word may carry, in order. */
+export const STORED_KINDS = Object.freeze([...BANGLA_KINDS, ...NAME_KINDS]);
+const hasBanglaKind = (kinds) => (kinds ?? []).some((k) => BANGLA_KINDS.includes(k));
 export const BANGLA_CONTRACT = "quran-bangla-words:v1";
 export const LIST_ADMIN = "admin";
 export const LIST_MINE = "mine";
@@ -30,8 +38,8 @@ export function emptyBanglaState() {
 
 /** A kinds value read from anywhere becomes the known kinds only, in the Owner's order, no repeats; a word with none is "bangla". */
 const cleanKinds = (v) => {
-  const set = new Set((Array.isArray(v) ? v : []).filter((k) => BANGLA_KINDS.includes(k)));
-  const out = BANGLA_KINDS.filter((k) => set.has(k));
+  const set = new Set((Array.isArray(v) ? v : []).filter((k) => STORED_KINDS.includes(k)));
+  const out = STORED_KINDS.filter((k) => set.has(k));
   return out.length ? out : ["bangla"];
 };
 /** { lemma: [kinds] } for the lemmas of `ids` only: a lemma listed without kinds (every v1 word) is "bangla", so nothing changes for it. */
@@ -126,7 +134,8 @@ export function banglaKindsOf(state, lemma, list) {
 export function banglaWordsOfKind(state, kind) {
   const s = normaliseBanglaState(state);
   if (!s.on) return [];
-  return s[s.list].filter((id) => !kind || s.kinds[s.list][id].includes(kind));
+  // J150: with no `kind`, the Bangla words only (a word marked only into a Names list is not a Bangla word).
+  return s[s.list].filter((id) => (kind ? s.kinds[s.list][id].includes(kind) : hasBanglaKind(s.kinds[s.list][id])));
 }
 
 /** A NEW state with the word's kinds set (the word is added if it was not there; an empty `kinds` array removes it).
@@ -135,7 +144,7 @@ export function setBanglaWordKinds(state, lemma, kinds, { list, canAdmin = false
   const s = normaliseBanglaState(state);
   const target = list ?? s.list;
   if (!BANGLA_LISTS.includes(target) || !canEditList(target, canAdmin) || typeof lemma !== "string" || !lemma) return s;
-  const wanted = (Array.isArray(kinds) ? kinds : []).filter((k) => BANGLA_KINDS.includes(k));
+  const wanted = (Array.isArray(kinds) ? kinds : []).filter((k) => STORED_KINDS.includes(k));
   const ids = new Set(s[target]);
   const map = { ...s.kinds[target] };
   if (!wanted.length) { ids.delete(lemma); delete map[lemma]; } else { ids.add(lemma); map[lemma] = cleanKinds(wanted); }
@@ -147,7 +156,7 @@ export function setBanglaWordKinds(state, lemma, kinds, { list, canAdmin = false
  *  was in the list with no kind of its own (every v1 word) already carries "bangla" ("In Daily Use"), so it shows that chip pressed. */
 export function toggleBanglaKind(state, lemma, kind, { list, canAdmin = false } = {}) {
   const s = normaliseBanglaState(state);
-  if (!BANGLA_KINDS.includes(kind)) return s;
+  if (!STORED_KINDS.includes(kind)) return s;
   const current = banglaKindsOf(s, lemma, list);
   const next = current.includes(kind) ? current.filter((k) => k !== kind) : [...current, kind];
   return setBanglaWordKinds(s, lemma, next, { list, canAdmin });
@@ -161,6 +170,13 @@ export function canEditList(list, canAdmin) {
 /** The set of lemma ids in force: empty when the whole Bangla word list is switched off (the heading-row switch). */
 export function activeBanglaSet(state) {
   const s = normaliseBanglaState(state);
+  return s.on ? new Set(s[s.list].filter((id) => hasBanglaKind(s.kinds[s.list][id]))) : new Set(); // J150: Bangla words only
+}
+
+/** PCF J150: every word marked on the card in force -- a Bangla kind OR a Names list. All of them are "Already Known" (the Owner's
+ *  heading over the six chips), so this is the set the known test reads; activeBanglaSet() above stays the Bangla words alone. */
+export function activeMarkedSet(state) {
+  const s = normaliseBanglaState(state);
   return s.on ? new Set(s[s.list]) : new Set();
 }
 
@@ -172,9 +188,12 @@ export function setBanglaWord(state, lemma, on, { list, canAdmin = false } = {})
   const target = list ?? s.list;
   if (!BANGLA_LISTS.includes(target) || !canEditList(target, canAdmin) || typeof lemma !== "string" || !lemma) return s;
   const set = new Set(s[target]);
-  if (on) set.add(lemma); else set.delete(lemma);
   const map = { ...s.kinds[target] };
-  if (on) map[lemma] = map[lemma] ?? ["bangla"]; else delete map[lemma];
+  // J150: the Bangla list's switch changes the word's BANGLA kinds only; a Names-list mark the word also carries is kept.
+  const names = (map[lemma] ?? []).filter((k) => NAME_KINDS.includes(k));
+  if (on) { set.add(lemma); map[lemma] = hasBanglaKind(map[lemma]) ? map[lemma] : cleanKinds([...names, "bangla"]); }
+  else if (names.length) map[lemma] = names;
+  else { set.delete(lemma); delete map[lemma]; }
   return { ...s, [target]: cleanIds([...set]), kinds: { ...s.kinds, [target]: map } };
 }
 
