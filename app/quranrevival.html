@@ -3103,6 +3103,11 @@
   body.immersive-read.fs-hide-readbar #nextUnitBtn { display: none; }
   body.immersive-read.fs-hide-transport #readPlayBtn,
   body.immersive-read.fs-hide-transport #readStopBtn { display: none; }
+  /* PCF MSA J149 (the Owner, 19 Dec 2026, the full screen on a tablet: "Try placing NAV buttons in the marked space"): in the ONE Ayah view,
+     from 600 to 1024px, ⏮ ⏭ ▶ ■ stay on the full-screen bar, in the space between 📍 and Read on. Phones, computers and the other views as before. */
+  @media (min-width: 600px) and (max-width: 1024px) {
+    body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; } /* only the BARE bar (both hide choices on): a reader's own single "hide Prev/Next" or "hide Play" choice still holds (Codex P2 on #2043) */
+  }
   /* Fix round -- the full-screen button NEVER hides, and that is now
      load-bearing. This rule used to hide the whole bar, which was safe only
      while a tap anywhere on the reading also walked the full-screen cycle:
@@ -3116,7 +3121,7 @@
      top-bar reference is to still say which Surah/āyāt this is in the BARE
      full-screen state, where the strip is otherwise empty apart from the
      full-screen icon. */
-  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar > *:not(#readBarEnd):not(#mushafPageRef):not(#readQuickRow):not(#readListBtn):not(#readHomeBtn):not(#readNavPair):not(#readLocWrap):not(#readMeaningLayersSlot):not(#readOnSwitch):not(#mushafPagePrevBtn):not(#mushafPageNextBtn) { display: none; }
+  body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar > *:not(#readBarEnd):not(#mushafPageRef):not(#readQuickRow):not(#readListBtn):not(#readHomeBtn):not(#readNavPair):not(#readLocWrap):not(#readMeaningLayersSlot):not(#readOnSwitch):not(#mushafPagePrevBtn):not(#mushafPageNextBtn):not(#prevUnitBtn):not(#nextUnitBtn):not(#readPlayBtn):not(#readStopBtn) { display: none; } /* J149: those four are hidden by their own fs-hide-readbar / fs-hide-transport rules above, so a tablet rule below can bring them back */
   /* MSA · QR J132: the bare state keeps the bar's ⋮ too: Study (Take an Approach, Record, Status, the unit and sūrah pickers), Notes and the rest are in its sheet now that the bottom row is gone. */
   body.immersive-read.fs-hide-readbar.fs-hide-transport #readBarEnd > *:not(#hideChromeBtn):not(#readMeaningBtn):not(#readMushafBtn):not(#readBarBookmarkBtn):not(#readSearchBtn):not(#readQuickMenuSlot):not(#readOnSwitch):not(#readInfoBtn) { display: none; } /* #readOnSwitch joined the group on 15 Nov 2026 and stays on the bare bar, as it was */
   /* 10 Oct 2026: 📖 Meaning stays in the bare full-screen state too (the Owner: "visible even in full screen Mushaf

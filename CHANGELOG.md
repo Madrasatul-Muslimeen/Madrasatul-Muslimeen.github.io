@@ -25300,3 +25300,11 @@ The Owner, 20 Dec 2026: "Enable Fane freeze on/off because phone/ Tab can't see 
 - A scholar's name in the century card opens that scholar in a pop-up of their own, placed beside the card where there is room; it resizes from any side or corner and its boxes resize as before.
 - Research rounds: 60 rows' fatwa sources now cite classical works or the scholar's own book (page v1.32 to v1.55).
 - 16.86 is reserved for PR #2043 (Release v16.86), which merges after this release.
+
+## v16.88 — 20 Dec 2026 (Sydney) — Quran Study: ⏮ ⏭ ▶ ■ on the tablet full-screen bar (#2035)
+
+- v16.86 was reserved for this release but is never used: v16.87 merged first, and a lower number after it would move the app backwards.
+
+- PCF MSA J149 (the Owner, 19 Dec 2026): from 600 to 1024px in the ONE Ayah view, the bare full-screen bar keeps ⏮ ⏭ ▶ ■ in the gap between 📍 and Read on; the bar stays one row. Phones, computers, Read on and the normal bar are unchanged. Only the bare bar (both hide choices on) brings them back, so a reader's own single hide choice still holds (Codex P2 on #2043, fixed by the Architect); the suite also keeps page errors from the load (Codex P2).
+- File: `app/quranrevival.html` (CSS only). QR RELEASES line added. `app/offline-files.json` regenerated after #2031.
+- Checks: `tools/i18n-verify/read-bar-fullscreen-tablet-nav-browser.mjs` 61/0, 6 of 6 mutations caught (new: onechoice); the Architect's own hand mutation (max-width 1400px) caught at 1280px. Looked at 390, 820 and 1400px in full screen.

@@ -85,3 +85,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v16.84** (2026-12-19): Bukhari draft kitab names.
 - **v16.85** (2026-12-19): Tablet ONE Ayah Read bar in one row.
 - **v16.87** (2026-12-20): Scholars Database v1.56: freeze switch, century card boxes.
+- **v16.88** (2026-12-20): Tablet full screen keeps nav buttons.
