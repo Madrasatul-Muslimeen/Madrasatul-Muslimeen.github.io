@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v16.95 on `main`** (21 Dec 2026 Sydney, shown as "v16.95 - 21.Dec.2026"). Stumble tries a sūrah that failed to load again, and re-chooses the āyah when Owner review switches (J154, #2051).
+**Current milestone: v16.96 on `main`** (21 Dec 2026 Sydney, shown as "v16.96 - 21.Dec.2026"). Hadith: the Books reader's hadith and passages have Words and the Hadith Word Card (#2030).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

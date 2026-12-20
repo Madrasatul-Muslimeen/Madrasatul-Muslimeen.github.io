@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v16.95 on `main`** (21 Dec 2026 Sydney, shown as "v16.95 - 21.Dec.2026"). Stumble tries a sūrah that failed to load again, and re-chooses the āyah when Owner review switches (J154, #2051).
+
 **Previous milestone: v16.94 on `main`** (21 Dec 2026 Sydney, shown as "v16.94 - 21.Dec.2026"). Allah's Names, Prophet's Names and Well-Known Names can be marked from the Word card (J150 (2), #2049).
 
 **Previous milestone: v16.93 on `main`** (21 Dec 2026 Sydney, shown as "v16.93 - 21.Dec.2026"). The Āyah card drops Status of Hifz and the Info title; Related āyāt is a 🔗 row with its own switch (J151 (3)(4), #2048).
