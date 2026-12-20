@@ -115,3 +115,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v16.92** (2026-12-20): Related hadith Arabic +10%.
 - **v16.93** (2026-12-20): Ayah card without Status of Hifz, Related ayat as a row (#2048).
 - **v16.94** (2026-12-20): Names chips markable from the Word card (#2049).
+- **v16.95** (2026-12-20): Stumble retry and Owner review re-choose (#2051).

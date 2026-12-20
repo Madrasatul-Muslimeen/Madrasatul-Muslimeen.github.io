@@ -43,6 +43,9 @@ export async function initStumblePage(root) {
   // J147 B (the Owner's tick, 19 Dec 2026: "Every sūrah and āyah"): S.other = { surah, ayah } is an āyah chosen in the pull-downs that has no lesson;
   // it shows the āyah with "No lesson for this āyah yet." The lessons (S.ayahN) are untouched, and nothing about it is saved.
   let surahIdx = null; const otherSurahs = new Map([[SURAH, quran]]);
+  // J154 (the Architect, from Codex on #2046): a sūrah that failed to load is NOT cached as empty; it is remembered here only so the page shows
+  // "Couldn't load" with a Try again button instead of fetching in a loop, and Try again (or choosing it again) clears it and fetches afresh.
+  const failedSurahs = new Set();
   try { const raw = read(LISTS_KEY); if (raw) S.listPrefs = Lm.restorePrefs(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
   // Arriving from another page (the Word Card, the Grammar approach card, ...): ?list=<pillar>[&form=<n>|&term=<id>]&back=1 opens that list, and
   // back=1 draws a way back to the page the reader came from (the way-back law).
@@ -182,12 +185,16 @@ export async function initStumblePage(root) {
   function chooseAyah(surah, ayahN) {
     S.tab = "lesson"; S.word = null; S.prompt = 0;
     if (surah === SURAH && lesson().ayat.some((a) => a.ayah === ayahN)) { S.other = null; S.ayahN = ayahN; render(); return; }
+    failedSurahs.delete(surah); // J154: choosing a sūrah again also tries it again
     S.other = { surah, ayah: ayahN }; render();
   }
   function otherHtml(L) {
     const { surah, ayah: an } = S.other, data = otherSurahs.get(surah);
+    if (!data && failedSurahs.has(surah)) {
+      return `<section class="card" id="noLesson"><p class="note" data-load-failed>${esc(t("Couldn't load this unit's text just now."))}</p><div class="bar"><button class="btn" data-retry-surah="${surah}">${esc(t("Try again"))}</button></div></section>`;
+    }
     if (!data) {
-      getSurah(surah).then((d) => { otherSurahs.set(surah, d); render(); }).catch(() => { otherSurahs.set(surah, { ayahs: [], failed: true }); render(); });
+      getSurah(surah).then((d) => { failedSurahs.delete(surah); otherSurahs.set(surah, d); render(); }).catch(() => { failedSurahs.add(surah); render(); });
       return `<section class="card" id="noLesson"><p class="hint">${esc(t("Loading…"))}</p></section>`;
     }
     const qa = data.ayahs.find((a) => a.ayah === an);
@@ -254,6 +261,7 @@ export async function initStumblePage(root) {
     const qs = q("[data-quiz-start]"); if (qs) { S.quiz = { pillar: +qs.dataset.quizStart, seed: Math.floor(S.state.clock + Object.keys(S.state.prompts).length) + 1, picked: null }; render(); return; }
     const qo = q("[data-quiz-opt]"); if (qo && S.quiz) { S.quiz.picked = qo.dataset.quizOpt; render(); return; }
     const qn = q("[data-quiz-next]"); if (qn && S.quiz) { S.quiz = { pillar: S.quiz.pillar, seed: S.quiz.seed + 1, picked: null }; render(); return; }
+    const retry = q("[data-retry-surah]"); if (retry) { failedSurahs.delete(+retry.dataset.retrySurah); render(); return; }
     const ay = q("[data-ayah]"); if (ay) { S.other = null; S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
     const wd = q("[data-word]"); if (wd) { S.word = +wd.dataset.word; const w = ayah().words.find((x) => x.position === S.word); const next = w.prompts.findIndex((p) => !S.state.prompts[p.id]); S.prompt = Math.max(0, next); render(); return; }
     const pr = q("[data-prompt]"); if (pr) { S.prompt = +pr.dataset.prompt; render(); return; }
@@ -273,7 +281,11 @@ export async function initStumblePage(root) {
     const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(S.state, S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
     if (q("[data-recall-close]")) { S.recall = null; render(); }
   });
-  root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { chooseAyah(S.other?.surah ?? SURAH, +e.target.value); return; } if (e.target.id === "pickSurah") { const n = +e.target.value; chooseAyah(n, n === SURAH ? (lesson().ayat[0]?.ayah ?? 1) : 1); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0; render(); } });
+  root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { chooseAyah(S.other?.surah ?? SURAH, +e.target.value); return; } if (e.target.id === "pickSurah") { const n = +e.target.value; chooseAyah(n, n === SURAH ? (lesson().ayat[0]?.ayah ?? 1) : 1); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0;
+      // J154 (the Architect, from Codex on #2046): the āyah on screen is chosen again under the new setting, so a draft āyah that now has a
+      // lesson (review on) shows it, instead of staying on "No lesson for this āyah yet".
+      if (S.other) { chooseAyah(S.other.surah, S.other.ayah); return; }
+      render(); } });
   render();
   getSurahIndex().then((idx) => { surahIdx = idx; render(); }).catch(() => { /* the pull-down keeps Al-Fātiḥah only */ });
 }

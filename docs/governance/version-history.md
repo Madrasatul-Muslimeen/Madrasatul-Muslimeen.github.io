@@ -1306,3 +1306,4 @@ total). Allocated by the MMSA Architect.
 16.92: Related hadith Arabic +10%. Allocated by the MMSA Architect.
 16.93: Ayah card without Status of Hifz, Related ayat as a row (#2048). Allocated by the MMSA Architect.
 16.94: Names chips markable from the Word card (#2049). Allocated by the MMSA Architect.
+16.95: Stumble retry and Owner review re-choose (#2051). Allocated by the MMSA Architect.
