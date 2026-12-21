@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.02",
+    "version": "17.03",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9203,7 +9203,7 @@
     {
       "version": "17.02",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J155 Study time Bangla",
       "integration": {
         "authorizedOn": "2026-12-20",
@@ -9211,10 +9211,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.03",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J157 title line larger text",
+      "integration": {
+        "authorizedOn": "2026-12-21",
+        "integratedOn": "2026-12-21",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.03",
+  "nextUnallocated": "17.04",
   "nextUnallocatedNote": [
+    "v17.03 was allocated to the Ayah card's Level of Difficulty line fits with larger text, 2026-12-21.",
     "v17.02 was allocated to Bangla for Study time, leagues, boards, feedback and Privacy, 2026-12-20.",
     "v17.01 was allocated to v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla, 2026-12-20.",
     "v16.99 was allocated to QR Knowledge says what each part is for (#2061), 2026-12-20.",
