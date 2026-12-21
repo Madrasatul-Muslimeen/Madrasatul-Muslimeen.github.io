@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.04 on `main`** (21 Dec 2026 Sydney, shown as "v17.04 - 21.Dec.2026"). The People page's invite list now has a Name column beside the email, an Edit button (name and role) and Archive / Restore, never a delete (the Owner: "People: Archive. Edit: all.").
+**Current milestone: v17.05 on `main`** (21 Dec 2026 Sydney, shown as "v17.05 - 21.Dec.2026"). The Mushaf's small labels ("Page N", "Tajweed colours", the font-error line, the printed-page credit) now grow with the phone's larger text, and the Quran search's Search button no longer slides off a small phone's screen (J158 #2072, J160 #2074).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
