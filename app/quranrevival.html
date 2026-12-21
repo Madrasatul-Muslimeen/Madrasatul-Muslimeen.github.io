@@ -1174,9 +1174,9 @@
        which buys roughly one extra visible Approach per screen. */
     #wheelSection .ways-list { gap: 4px; }
     #wheelSection .way-row { padding: 5px 8px; gap: 8px; }
-    #wheelSection .way-row .badge { width: 20px; height: 20px; font-size: 10px; }
-    #wheelSection .way-row .status-chip { font-size: 9.5px; padding: 2px 7px; }
-    #wheelSection .ways-group { font-size: 10px; padding: 0 2px; line-height: 1.1; margin: 0 0 -2px; }
+    #wheelSection .way-row .badge { width: 1.25rem; height: 1.25rem; font-size: 0.625rem; } /* J159: rem, so Explore grows with the phone's text (same as 20px/10px at normal text) */
+    #wheelSection .way-row .status-chip { font-size: 0.59375rem; padding: 2px 7px; }
+    #wheelSection .ways-group { font-size: 0.625rem; padding: 0 2px; line-height: 1.1; margin: 0 0 -2px; }
     html[lang="bn"] #wheelSection .ways-group { font-size: 11.5px; }
     /* Shell round 17: on a phone the reading is the screen, so the study card
        gives its gutter back to the text -- full-bleed sides, the same trick
@@ -1245,18 +1245,18 @@
   /* Companion list panel -- index.html's .ways-list / .way-row / .status-chip pattern, alongside the wheel. */
   .wheel-sidebar { flex: 1 1 260px; min-width: 220px; max-width: 340px; }
   .ways-list { display: flex; flex-direction: column; gap: 6px; max-height: 420px; overflow-y: auto; }
-  .way-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid transparent; cursor: pointer; transition: background .12s; }
+  .way-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,0.03); border: 1px solid transparent; cursor: pointer; transition: background .12s; }
   .way-row:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,162,75,0.25); }
-  .way-row .badge { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; flex-shrink: 0; color: #241a06; background: #C9A24B; }
-  .way-row .name { flex: 1; font-size: 13px; color: var(--card-text); }
-  .way-row .status-chip { font-size: 10px; padding: 3px 9px; border-radius: 10px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; white-space: nowrap; }
+  .way-row .badge { width: 1.375rem; height: 1.375rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65625rem; font-weight: 700; flex-shrink: 0; color: #241a06; background: #C9A24B; }
+  .way-row .name { flex: 1; font-size: 0.8125rem; color: var(--card-text); } /* J159: rem (13px at normal text) so Explore's rows grow with the phone's text; when name and chip no longer fit one line (larger text), the row wraps (.way-row flex-wrap) and the chip takes its own line on the right (margin-left: auto) */
+  .way-row .status-chip { margin-left: auto; font-size: 0.625rem; padding: 3px 9px; border-radius: 10px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; white-space: nowrap; }
   /* v08.02 -- the section heading above each group of Approaches. Kept
      deliberately small and tight: it is pure structure, and every pixel here
      costs an Approach row at 390x844, where only four or five ever show. */
   /* 28 Sep 2026, Owner: "Make the section names bright and bold." Dim gold
      #a08a52 (~4.9:1 on the card) -> the bright heading gold #ecd49a (~10:1),
      700 -> 800, and 2px larger at every size. */
-  .ways-group { font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+  .ways-group { font-size: 0.6875rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
                color: #ecd49a; padding: 5px 2px 0; line-height: 1.2; }
   .ways-group:first-child { padding-top: 0; }
   /* Issue #400: the landing list's section heading is a real button (>=40px,
