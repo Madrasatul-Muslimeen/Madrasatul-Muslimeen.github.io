@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.03 on `main`** (21 Dec 2026 Sydney, shown as "v17.03 - 21.Dec.2026"). The Āyah card's gold "Level of Difficulty" line is no longer cut when the phone's text is set larger; at normal text size nothing changes (J157, #2069).
+**Current milestone: v17.04 on `main`** (21 Dec 2026 Sydney, shown as "v17.04 - 21.Dec.2026"). The People page's invite list now has a Name column beside the email, an Edit button (name and role) and Archive / Restore, never a delete (the Owner: "People: Archive. Edit: all.").
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
