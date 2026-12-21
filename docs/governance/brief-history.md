@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.03 on `main`** (21 Dec 2026 Sydney, shown as "v17.03 - 21.Dec.2026"). The Āyah card's gold "Level of Difficulty" line is no longer cut when the phone's text is set larger; at normal text size nothing changes (J157, #2069).
+
 **Previous milestone: v17.02 on `main`** (21 Dec 2026 Sydney, shown as "v17.02 - 21.Dec.2026"). Study time, its leagues and boards, the feedback form and the Privacy page are now in Bangla: 171 new Bangla lines, all new wording for the Owner's check (J155, #2066).
 
 **Previous milestone: v17.01 on `main`** (21 Dec 2026 Sydney, shown as "v17.01 - 21.Dec.2026"). The v17 line opens (the Owner, 21 Dec 2026: "Yes"), v16 is archived as `legacy-v16/` (v16.99), and in Bangla, Mark the Word grows with larger phone text while its small line keeps 8px (J156, #2063).

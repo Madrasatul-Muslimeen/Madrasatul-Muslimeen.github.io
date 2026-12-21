@@ -14,41 +14,40 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (21 Dec 2026, 6:15 am Sydney)
+## Where things stand (21 Dec 2026, 2:30 pm Sydney)
 
-- **Live:** v16.99 on `main` (release PR #2064 from #2061): QR Knowledge says what each part is for.
-  Released this session (Architect `session_01PL2xbKYCTrYmSUqRcawyoy`): v16.90 #2041, v16.91 #2042, v16.92 #2045,
-  v16.93 #2048, v16.94 #2049, v16.95 #2051, v16.96 #2030, v16.97 #2033, v16.98 #2039, v16.99 #2061.
-- **Next version: WAITS ON THE OWNER.** v16.99 is the last two-digit v16 number. The ledger says 17.01 provisionally;
-  opening v17 (and whether v16 is archived as `legacy-v16/`, as at every earlier line) is the Owner's call.
-- **Sandbox note:** `allocate-version.py` fell back to the UTC date (tzdata missing); each release here set
-  `APP_VERSION_DATE` to the Sydney date by hand. Check it on every release.
-- **Leads:** QR Lead 10 `session_01PL2xbKPpRdNFxRPXWoX7Ex` handed over to QR Lead 11 (id via the Owner).
-  Hadith Lead 17L handed over; the next Hadith Lead comes through the Owner.
+- **Live:** v17.03 on `main` (release PR #2070 from #2069, J157). **The v17 line is open** (the Owner, 21 Dec: "Yes"),
+  and v16 is archived as `legacy-v16/` (v16.99, merge 08bc6d7a; brief-integrity checks it file by file).
+  Released by Architect `session_01PL2xbKYCTrYmSUqRcawyoy`: v16.90 to v16.99, v17.01 (#2063 + legacy-v16),
+  v17.02 (#2066, J155 Study time Bangla, 171 new keys for the Owner's check), v17.03 (#2069, J157).
+- **Next free version: v17.04.**
+- **Sandbox note:** `allocate-version.py` falls back to the UTC date (tzdata missing). Set `APP_VERSION_DATE` to the
+  Sydney date by hand on every release. The test server dies on a worker restart: suites then fail 0/N with
+  ERR_CONNECTION_REFUSED, so restart it.
+- **Leads:** QR Lead 13 `session_01PL2xbJGCkmMJVHvkv7rS8P` (Quran Study audit: Mushaf, Explore, Approach card,
+  Records, then J119); no open QR PRs. The next Hadith Lead comes through the Owner.
+- **PCF What's New lines are NOT written for v16.90 to v17.03.** The `manual` list is about 207KB (720 items) and
+  needs a whole-array write; do it in one careful write, or ask the PCA.
 
 ## Open pull requests and the queue, in order
 
-1. **#2063** (J156, Codex P2 from #2053: Mark the Word grows with larger text in Bangla; small line 8px at 360):
-   REVIEWED CLEAN on main 08bc6d7 (word-marks-one-row-browser 96/0; nogrid, nocap caught; hand mutation 90/6).
-   Release as the first v17 number once the Owner answers.
-2. **#2049 and #2051** are released (v16.94, v16.95); their later commits are only main merges: close them.
-3. **J155** (QR Lead 11): Study time has ~140 strings with no Bangla key; bn.js keys plus a by-name suite. Approved.
+1. **People window (the Owner's answer, 21 Dec 2026, 2:30 pm Sydney): "People: Archive. Edit: all."** Add a Name
+   column beside the email; **delete = Archive** (I4/D6: no client-side delete; archived, never destroyed); **edit =
+   every field** the window shows (name, role and the rest). Roles and tenancy are Owner Control Gates and the Owner
+   has now answered, but check what the Firestore Rules allow for `tenantPeople` updates BEFORE building
+   (`rules-authorisation-executable.mjs`): a field the Rules do not let the client change needs a Rules change, which
+   is its own Owner Control Gate (the Owner's GitHub approval to publish). Build it as a Builder round or yourself.
+2. **QuranRevival installable:** quranrevival.github.io ALREADY ships qr.webmanifest and /app/sw.js. Still ask what
+   the Owner meant: People window inside QR / a visible Install button / both.
+3. **#2049 and #2051** are released (v16.94, v16.95); their later commits are only main merges: close them.
 4. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). A hand mutation reading marks back
    under the HadeethEnc name passed 110/0; the write key is proven. For the next Hadith Lead.
 5. **#1454** leave alone.
 
-## New Owner asks still to ask (20 Dec, via QR Lead 9; PCF items under MSA)
-
-- **People window:** Name column beside the email, edit and delete. Tenancy is an Owner Control Gate; D6/I4 forbid
-  client-side delete. Ask with tick boxes: delete = Archive (recommended) / Revoke access / both; edit = name only
-  (recommended) / name and role. (The first ask was lost to a worker restart.)
-- **QuranRevival installable:** quranrevival.github.io ALREADY ships qr.webmanifest and /app/sw.js. Ask what the
-  Owner meant: People window inside QR / a visible Install button / both.
-
 ## Waiting on the Owner (do not nag)
 
 - A look on a real phone at v16.54 to v16.81.
-- Bangla wording; archive.org uploads of 3 recitations.
+- Bangla wording (now including v17.02's 171 Study time lines); archive.org uploads of 3 recitations.
 - The account-save Rules step for Stumble unlocks (Owner Control Gate).
 - Firestore Rules publish for v16.78 / v16.79 where needed (the Owner's GitHub approval).
 - Whether older Hadith books change "the Prophet" / "Messenger of Allah" to the Rasulullah form.
@@ -89,14 +88,15 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 ## Prompt for the next Architect (the Owner pastes this into a fresh session)
 
 Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKYCTrYmSUqRcawyoy, 21 Dec 2026 about
-6:15 am Sydney). Follow CLAUDE.md's LEAN SESSION START rule: read CLAUDE.md BY SECTION only and
+2:30 pm Sydney). Follow CLAUDE.md's LEAN SESSION START rule: read CLAUDE.md BY SECTION only and
 docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
 PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa (field monitor first and last; What's New is
 the `manual` list, new item right after id wn-head, id wn-vXXYY). Work the queue in the handover's "Open pull
-requests and the queue" in order with its RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and
-review by measurement. Merge without waiting for ABR when the measured review is clean; auto mode blocks the
-merge call, so end the turn with it as the LAST call. Tell QR Lead 9 and Hadith Lead 17L (or its successor) your
-session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright node_modules/playwright;
+requests and the queue" in order (first: the People window, Owner's answer "People: Archive. Edit: all.") with its
+RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without waiting
+for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST
+call. Tell QR Lead 13 (session_01PL2xbJGCkmMJVHvkv7rS8P) your session id. Next free version: v17.04.
+Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright node_modules/playwright;
 (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root; restart it after any worker restart
 (suites then fail 0/N with ERR_CONNECTION_REFUSED). Hand over at about 30% context.
 - **v16.90** (2026-12-20): Mark the Word six in one row.
@@ -112,3 +112,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v17.01** (2026-12-20): v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla.
 - **v17.02** (2026-12-20): Bangla for Study time, leagues, boards, feedback and Privacy.
 - **v17.03** (2026-12-21): the Ayah card's Level of Difficulty line fits with larger text.
+- **v17.04** (2026-12-21): People invites: Name, Edit, Archive.

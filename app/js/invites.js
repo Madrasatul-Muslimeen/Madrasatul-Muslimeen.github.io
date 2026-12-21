@@ -29,7 +29,7 @@ const PERSON_ID_ATTEMPTS = 5;
  * and shown in plain language by errors.js's safeWrite) if the tenant's
  * maxInvites limit has already been reached.
  */
-export async function createInvite(db, { tenantId, email, role, uid }) {
+export async function createInvite(db, { tenantId, email, role, uid, name = "" }) {
   const emailLower = email.trim().toLowerCase();
 
   const tenantSnap = await getDoc(doc(db, TENANT.TENANTS, tenantId));
@@ -50,7 +50,7 @@ export async function createInvite(db, { tenantId, email, role, uid }) {
     {
       collectionName: TENANT.TENANT_INVITES,
       docId: `${tenantId}__${emailLower}`,
-      data: { tenantId, email: emailLower, role, status: "pending", consumedAt: null, consumedByUid: null },
+      data: { tenantId, email: emailLower, name: String(name || "").trim(), role, status: "pending", consumedAt: null, consumedByUid: null },
     },
     {
       collectionName: TENANT.INVITE_TOKENS,
@@ -61,6 +61,25 @@ export async function createInvite(db, { tenantId, email, role, uid }) {
   await commitEnvelopeBatch(db, { creates }, uid);
 
   return { token };
+}
+
+/**
+ * Edit an invite's Name and Role, or Archive / Restore it (the Owner, 21 Dec 2026:
+ * "People: Archive. Edit: all."). Never a delete (I4/D6). The email is the
+ * document's key, so it is not editable; to change it, archive and invite again.
+ * Rules: a tenant admin may update any field of their tenant's invite.
+ * Restore only returns an archived invite to pending; a consumed one stays consumed.
+ */
+export async function updateInvite(db, { tenantId, email, name, role, status, uid }) {
+  const data = {};
+  if (name !== undefined) data.name = String(name || "").trim();
+  if (role !== undefined) data.role = role;
+  if (status !== undefined) data.status = status;
+  await commitEnvelopeBatch(
+    db,
+    { updates: [{ collectionName: TENANT.TENANT_INVITES, docId: `${tenantId}__${String(email).trim().toLowerCase()}`, data }] },
+    uid
+  );
 }
 
 /** Every invite for a tenant. No orderBy -- order is not guaranteed. */
