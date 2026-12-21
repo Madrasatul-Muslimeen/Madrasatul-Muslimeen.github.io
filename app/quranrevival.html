@@ -2865,7 +2865,7 @@
   .one-ayah-note .oan-facts { color: #e7d9b0; }
   .one-ayah-note .oan-x { position: absolute; top: 4px; right: 4px; min-width: 40px; min-height: 40px; border: 0; background: none; color: #fff; font-size: 1.2rem; cursor: pointer; }
   .read-search-dlg .ayah-copy-box { width: min(480px, 100%); }
-  .read-search-row { display: flex; gap: 0.4rem; }
+  .read-search-row { display: flex; gap: 0.4rem; min-width: 0; } /* J160: a grid item; without min-width 0 it never gets narrower than the search box's own width, which grows with the phone's text and pushed Search off the screen */
   .read-search-row input { flex: 1 1 auto; min-width: 0; min-height: 44px; box-sizing: border-box; font: inherit; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid var(--card-line, #d6ddd9); background: var(--card-bg-inset, #fff); color: var(--card-text, #13241f); }
   .read-search-row .ayah-copy-go { padding: 0 0.9rem; }
   .read-search-results { display: grid; gap: 0.35rem; }
