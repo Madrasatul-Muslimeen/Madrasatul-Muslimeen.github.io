@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.05",
+    "version": "17.06",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9239,8 +9239,20 @@
     {
       "version": "17.05",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J158 Mushaf labels follow larger text (#2072); J160 Search button on screen (#2074).",
+      "integration": {
+        "authorizedOn": "2026-12-21",
+        "integratedOn": "2026-12-21",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.06",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J159 Explore rows, badges, chips and headings in rem; rows wrap (#2076).",
       "integration": {
         "authorizedOn": "2026-12-21",
         "integratedOn": "2026-12-21",
@@ -9249,8 +9261,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.06",
+  "nextUnallocated": "17.07",
   "nextUnallocatedNote": [
+    "v17.06 was allocated to Explore grows with larger text, 2026-12-21.",
     "v17.05 was allocated to Mushaf labels rem, Search row min-width, 2026-12-21.",
     "v17.04 was allocated to People invites: Name, Edit, Archive, 2026-12-21.",
     "v17.03 was allocated to the Ayah card's Level of Difficulty line fits with larger text, 2026-12-21.",

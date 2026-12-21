@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.05 on `main`** (21 Dec 2026 Sydney, shown as "v17.05 - 21.Dec.2026"). The Mushaf's small labels ("Page N", "Tajweed colours", the font-error line, the printed-page credit) now grow with the phone's larger text, and the Quran search's Search button no longer slides off a small phone's screen (J158 #2072, J160 #2074).
+
 **Previous milestone: v17.04 on `main`** (21 Dec 2026 Sydney, shown as "v17.04 - 21.Dec.2026"). The People page's invite list now has a Name column beside the email, an Edit button (name and role) and Archive / Restore, never a delete (the Owner: "People: Archive. Edit: all.").
 
 **Previous milestone: v17.03 on `main`** (21 Dec 2026 Sydney, shown as "v17.03 - 21.Dec.2026"). The Āyah card's gold "Level of Difficulty" line is no longer cut when the phone's text is set larger; at normal text size nothing changes (J157, #2069).
