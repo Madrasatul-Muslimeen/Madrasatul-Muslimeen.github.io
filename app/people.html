@@ -143,6 +143,9 @@
 
     <fieldset id="inviteBox">
       <legend>Invite someone (they sign in themselves)</legend>
+      <label for="inviteName">Their name (optional)</label>
+      <input id="inviteName" type="text" maxlength="80" />
+
       <label for="inviteEmail">Their email</label>
       <input id="inviteEmail" type="text" maxlength="120" />
 
@@ -164,7 +167,7 @@
       <div id="inviteResult" style="margin-top:0.8rem;"></div>
 
       <table>
-        <thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Link</th></tr></thead>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Link</th><th>Actions</th></tr></thead>
         <tbody id="inviteBody"></tbody>
       </table>
     </fieldset>
@@ -205,7 +208,7 @@
     import { TENANT } from "./js/collections.js";
     import { getTenantRosterSnap } from "./js/roster-access.js";
     import { addPersonToTenant, updatePersonInTenant, setPersonStatus, getRosterRoles, ageFromBirthYear } from "./js/people.js";
-    import { createInvite, listInvitesForTenant, getTokenForPendingInvite } from "./js/invites.js";
+    import { createInvite, updateInvite, listInvitesForTenant, getTokenForPendingInvite } from "./js/invites.js";
     import { langText } from "./js/lang.js";
     import { roleListLabel, roleLabel, entityStatusLabel } from "./js/labels.js";
     import { getAppLang, mountCardLookControl } from "./js/prefs.js";
@@ -258,6 +261,7 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
     const addBtn = document.getElementById("addBtn");
     const resultEl = document.getElementById("result");
     const inviteEmailEl = document.getElementById("inviteEmail");
+    const inviteNameEl = document.getElementById("inviteName");
     const inviteRoleEl = document.getElementById("inviteRole");
     const inviteBtn = document.getElementById("inviteBtn");
     const inviteResultEl = document.getElementById("inviteResult");
@@ -282,7 +286,7 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
     let rosterRoles = new Map(); // personId -> string[] of active roles, fix round (25 Aug 2026)
     let editingPersonId = null; // fix round (25 Aug 2026) -- inline roster edit, catalogue.html's own convention
 
-    showArchivedPeople.addEventListener("change", renderRoster);
+    showArchivedPeople.addEventListener("change", () => { renderRoster(); loadInvites(false); });
 
     // Round 10 fix (8 Aug 2026): old wording told anyone with no account to
     // create one on onboarding.html -- wrong for someone with a real pending
@@ -529,18 +533,54 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
     // browser session an invite was created in). Fetched on click rather
     // than for every row up front, to avoid an extra read per invite on
     // every page load.
-    async function loadInvites() {
-      const invites = await listInvitesForTenant(db, activeTenantId);
+    let editingInviteEmail = null;
+    let invitesCache = [];
+    // After a successful write, patch the local copy and re-render from it (no second round trip).
+    function patchInvite(email, fields) { const inv = invitesCache.find((i) => i.email === email); if (inv) Object.assign(inv, fields); }
+    async function loadInvites(refetch = true) {
+      if (refetch) invitesCache = await listInvitesForTenant(db, activeTenantId);
       inviteBody.innerHTML = "";
+      const invites = invitesCache.filter((inv) => showArchivedPeople.checked || inv.status !== "archived");
       for (const inv of invites) {
-        const linkCell = inv.status === "pending" ? `<button data-email="${escapeHtml(inv.email)}" class="getLinkBtn">${t("Copy link")}</button>` : "—";
         const tr = document.createElement("tr");
-        // The email address is the person's own -- never translated. The role
-        // and the invite's state are stored identifiers, so both go through
-        // their shared label helpers.
-        tr.innerHTML = `<td>${escapeHtml(inv.email)}</td><td>${roleLabel(inv.role)}</td><td>${entityStatusLabel(inv.status)}</td><td>${linkCell}</td>`;
+        if (canAdmin && editingInviteEmail === inv.email) {
+          const roleOpts = EDITABLE_ROLES_UI.map((r) => `<option value="${r}" ${r === inv.role ? "selected" : ""}>${roleLabel(r)}</option>`).join("");
+          tr.innerHTML = `<td><input type="text" class="editInvName" maxlength="80" value="${escapeHtml(inv.name || "")}" /></td><td>${escapeHtml(inv.email)}</td><td><select class="editInvRole">${roleOpts}</select></td><td>${entityStatusLabel(inv.status)}</td><td>—</td><td><button class="small saveInvBtn" data-email="${escapeHtml(inv.email)}">${t("Save")}</button> <button class="small secondary cancelInvBtn">${t("Cancel")}</button></td>`;
+          inviteBody.appendChild(tr);
+          continue;
+        }
+        const linkCell = inv.status === "pending" ? `<button data-email="${escapeHtml(inv.email)}" class="getLinkBtn">${t("Copy link")}</button>` : "—";
+        let actions = "—";
+        if (canAdmin && inv.status !== "consumed") {
+          const arch = inv.status === "archived";
+          actions = `<button class="small secondary editInvBtn" data-email="${escapeHtml(inv.email)}">${t("Edit")}</button> <button class="small secondary archiveInvBtn" data-email="${escapeHtml(inv.email)}" data-next="${arch ? "pending" : "archived"}">${arch ? t("Restore") : t("Archive")}</button>`;
+        } else if (canAdmin) {
+          actions = `<button class="small secondary editInvBtn" data-email="${escapeHtml(inv.email)}">${t("Edit")}</button>`;
+        }
+        // The email address and the typed name are the person's own -- never translated. The role
+        // and the invite's state are stored identifiers, so both go through their shared label helpers.
+        tr.innerHTML = `<td>${escapeHtml(inv.name || "—")}</td><td>${escapeHtml(inv.email)}</td><td>${roleLabel(inv.role)}</td><td>${entityStatusLabel(inv.status)}</td><td>${linkCell}</td><td>${actions}</td>`;
         inviteBody.appendChild(tr);
       }
+      inviteBody.querySelectorAll(".editInvBtn").forEach((b) => b.addEventListener("click", () => { editingInviteEmail = b.dataset.email; loadInvites(false); }));
+      inviteBody.querySelectorAll(".cancelInvBtn").forEach((b) => b.addEventListener("click", () => { editingInviteEmail = null; loadInvites(false); }));
+      inviteBody.querySelectorAll(".saveInvBtn").forEach((b) => b.addEventListener("click", async () => {
+        const row = b.closest("tr");
+        b.disabled = true;
+        const outcome = await safeWrite(
+          () => updateInvite(db, { tenantId: activeTenantId, email: b.dataset.email, name: row.querySelector(".editInvName").value, role: row.querySelector(".editInvRole").value, uid: auth.currentUser.uid }),
+          { collection: "tenantInvites", action: "updateInvite" }
+        );
+        if (outcome.ok) { patchInvite(b.dataset.email, { name: row.querySelector(".editInvName").value.trim(), role: row.querySelector(".editInvRole").value }); editingInviteEmail = null; await loadInvites(false); } else { inviteResultEl.textContent = outcome.entry.message; b.disabled = false; }
+      }));
+      inviteBody.querySelectorAll(".archiveInvBtn").forEach((b) => b.addEventListener("click", async () => {
+        b.disabled = true;
+        const outcome = await safeWrite(
+          () => updateInvite(db, { tenantId: activeTenantId, email: b.dataset.email, status: b.dataset.next, uid: auth.currentUser.uid }),
+          { collection: "tenantInvites", action: "archiveInvite" }
+        );
+        if (outcome.ok) { patchInvite(b.dataset.email, { status: b.dataset.next }); await loadInvites(false); } else { inviteResultEl.textContent = outcome.entry.message; b.disabled = false; }
+      }));
       inviteBody.querySelectorAll(".getLinkBtn").forEach((btn) => {
         btn.addEventListener("click", async () => {
           btn.disabled = true;
@@ -620,7 +660,7 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
         hydratedMembershipsPromise.catch(() => {}); // real failure surfaces via the awaited copy inside loadRoster().
 
         appEl.style.display = "block";
-        await step("load roster and invites", () => Promise.all([loadRoster(hydratedMembershipsPromise), loadInvites()]));
+        await step("load roster and invites", async () => { await Promise.all([loadRoster(hydratedMembershipsPromise), loadInvites()]); await loadInvites(false); });
       } catch (err) {
         // I15: a failure here must never just leave a half-loaded page with
         // no explanation -- show exactly what went wrong, and where.
@@ -636,8 +676,7 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
       setActiveContext({ tenantId: chosen.tenantId, personId: chosen.personId, roles: chosen.roles, viewAsRole: null });
       viewAsWrap.style.display = canUseViewAs(chosen.roles) ? "inline-block" : "none";
       viewAsSelect.value = "";
-      loadRoster();
-      loadInvites();
+      loadRoster().then(() => loadInvites(false));
     });
 
     viewAsSelect.addEventListener("change", () => {
@@ -698,13 +737,14 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
       const role = inviteRoleEl.value;
 
       const outcome = await safeWrite(
-        () => createInvite(db, { tenantId: activeTenantId, email, role, uid: auth.currentUser.uid }),
+        () => createInvite(db, { tenantId: activeTenantId, email, role, name: inviteNameEl.value, uid: auth.currentUser.uid }),
         { collection: "tenantInvites", action: "createInvite" }
       );
 
       if (outcome.ok) {
         inviteResultEl.textContent = t("Invite created — use \"Copy link\" below to get the link.");
         inviteEmailEl.value = "";
+        inviteNameEl.value = "";
         await loadInvites();
       } else {
         inviteResultEl.textContent = outcome.entry.message;
