@@ -56,7 +56,7 @@ const CSS = `
 @media (prefers-reduced-motion:reduce){#mmSaver .mms-slide{transition:none}#mmSaver .mms-slide.kb>*{animation:none}}
 #mmSaver .mms-clock{position:absolute;top:max(2.5vh,env(safe-area-inset-top));right:3vw;color:rgba(255,255,255,.85);font:600 clamp(18px,3.4vw,34px) system-ui;z-index:3}
 #mmSaver .mms-bar{position:absolute;left:0;bottom:0;height:3px;background:#f4501a;width:0;z-index:3}
-#mmSaver .mms-ctl{position:absolute;left:50%;bottom:max(4vh,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;z-index:4;background:rgba(0,0,0,.6);padding:8px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#mmSaver .mms-ctl{position:absolute;left:50%;bottom:max(4vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:4;background:rgba(0,0,0,.6);padding:8px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none}
 #mmSaver .mms-top{position:absolute;top:max(2.5vh,env(safe-area-inset-top));left:3vw;z-index:4;opacity:0;transition:opacity .3s;pointer-events:none}
 #mmSaver.ctl{cursor:default}
 #mmSaver.ctl .mms-ctl,#mmSaver.ctl .mms-top{opacity:1;pointer-events:auto}
