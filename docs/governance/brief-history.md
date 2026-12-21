@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.02 on `main`** (21 Dec 2026 Sydney, shown as "v17.02 - 21.Dec.2026"). Study time, its leagues and boards, the feedback form and the Privacy page are now in Bangla: 171 new Bangla lines, all new wording for the Owner's check (J155, #2066).
+
 **Previous milestone: v17.01 on `main`** (21 Dec 2026 Sydney, shown as "v17.01 - 21.Dec.2026"). The v17 line opens (the Owner, 21 Dec 2026: "Yes"), v16 is archived as `legacy-v16/` (v16.99), and in Bangla, Mark the Word grows with larger phone text while its small line keeps 8px (J156, #2063).
 
 **Previous milestone: v16.99 on `main`** (21 Dec 2026 Sydney, shown as "v16.99 - 21.Dec.2026"). QuranRevival Knowledge says what each part is for, in one line under its title (J137, #2061). v16.99 is the last two-digit number in the v16 line: the next release needs the Owner's word on opening v17.

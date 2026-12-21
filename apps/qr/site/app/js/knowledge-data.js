@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.03", date: "21 Dec 2026", lines: ["The Āyah card's gold \"Level of Difficulty\" line is no longer cut when your phone's text is set larger (J157)."] },
   { v: "17.02", date: "21 Dec 2026", lines: ["Study time, its leagues and boards, the feedback form and the Privacy page are now in Bangla (J155)."] },
   { v: "17.01", date: "21 Dec 2026", lines: ["In Bangla, Mark the Word now grows when your phone's text is larger, and its small line stays readable (J156)."] },
   { v: "16.99", date: "21 Dec 2026", lines: ["QuranRevival Knowledge says what each part is for, in one line under its title."] },

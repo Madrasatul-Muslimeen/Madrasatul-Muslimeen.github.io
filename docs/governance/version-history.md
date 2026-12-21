@@ -1313,3 +1313,4 @@ total). Allocated by the MMSA Architect.
 16.99: QR Knowledge says what each part is for (#2061). Allocated by the MMSA Architect.
 17.01: v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla. Allocated by the MMSA Architect.
 17.02: Bangla for Study time, leagues, boards, feedback and Privacy. Allocated by the MMSA Architect.
+17.03: the Ayah card's Level of Difficulty line fits with larger text. Allocated by the MMSA Architect.

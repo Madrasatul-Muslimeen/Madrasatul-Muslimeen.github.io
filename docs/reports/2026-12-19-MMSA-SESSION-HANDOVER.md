@@ -111,3 +111,4 @@ session id. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modul
 - **v16.99** (2026-12-20): QR Knowledge says what each part is for (#2061).
 - **v17.01** (2026-12-20): v17 opens, legacy-v16 archived, Mark the Word follows larger text in Bangla.
 - **v17.02** (2026-12-20): Bangla for Study time, leagues, boards, feedback and Privacy.
+- **v17.03** (2026-12-21): the Ayah card's Level of Difficulty line fits with larger text.
