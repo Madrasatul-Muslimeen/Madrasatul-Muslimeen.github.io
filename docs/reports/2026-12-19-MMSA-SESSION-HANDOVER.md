@@ -114,3 +114,4 @@ Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwrigh
 - **v17.03** (2026-12-21): the Ayah card's Level of Difficulty line fits with larger text.
 - **v17.04** (2026-12-21): People invites: Name, Edit, Archive.
 - **v17.05** (2026-12-21): Mushaf labels rem, Search row min-width.
+- **v17.06** (2026-12-21): Explore grows with larger text.
