@@ -5279,7 +5279,7 @@
      in -- so the left kept its gutter and the right ran 24px off the screen.
      The owner's "the right side is cut off ... it should be like the left". */
   .hifz-page { background: #fbf6e9; color: #1b1b16; border-radius: 10px; padding: 18px 16px; width: 100%; max-width: 560px; margin: 0 auto 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); container-type: inline-size; box-sizing: border-box; }
-  .hifz-page-num { font-size: 11px; color: #8a7c55; text-align: center; margin-bottom: 10px; letter-spacing: 0.05em; }
+  .hifz-page-num { font-size: 0.6875rem; /* J158: 11px at normal text, grows with the phone's text */ color: #8a7c55; text-align: center; margin-bottom: 10px; letter-spacing: 0.05em; }
   /* Printed page view (the Owner, 11 Nov 2026): the Madinah Mushaf's real page picture (622x917), in the same strip as the text Mushaf. */
   .mushaf-printed-page { padding: 10px; }
   .mushaf-printed-page .printed-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 8px; }
@@ -5289,14 +5289,14 @@
   .mushaf-printed-page .printed-frame.zoomed { overflow: auto; max-height: 80vh; -webkit-overflow-scrolling: touch; }
   .mushaf-printed-page .printed-img { display: block; width: 100%; height: auto; }
   .mushaf-printed-page .printed-frame.zoomed .printed-img { width: 200%; max-width: none; }
-  .mushaf-printed-page .printed-missing { margin: 0; padding: 2rem 1rem; text-align: center; color: #5b4f2a; font: 14px/1.5 'Inter', system-ui, sans-serif; }
-  .mushaf-printed-page .printed-credit { margin: 8px 0 0; font: 11px/1.4 'Inter', system-ui, sans-serif; color: #6b5f3a; text-align: center; }
+  .mushaf-printed-page .printed-missing { margin: 0; padding: 2rem 1rem; text-align: center; color: #5b4f2a; font: 0.875rem/1.5 'Inter', system-ui, sans-serif; }
+  .mushaf-printed-page .printed-credit { margin: 8px 0 0; font: 0.6875rem/1.4 'Inter', system-ui, sans-serif; color: #6b5f3a; text-align: center; }
   /* Issue #332 Part B -- the per-page Tajweed toggle sits beside "Page N"
      (Owner decision 1: not a new bar), so both share one row now; the
      bottom margin moves from .hifz-page-num itself onto the row. */
   .hifz-page-header { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 10px; }
   .hifz-page-header .hifz-page-num { margin-bottom: 0; }
-  .hifz-tajweed-toggle { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding: 0.1rem 0.4rem; font-size: 11px; color: #8a7c55; cursor: pointer; }
+  .hifz-tajweed-toggle { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding: 0.1rem 0.4rem; font-size: 0.6875rem; color: #8a7c55; cursor: pointer; }
   .hifz-tajweed-toggle input[type="checkbox"] { width: 1.1rem; height: 1.1rem; accent-color: #1F3A6E; cursor: pointer; flex-shrink: 0; }
   .hifz-tajweed-toggle.is-disabled { opacity: 0.6; cursor: default; }
   .hifz-tajweed-toggle.is-disabled input[type="checkbox"] { cursor: default; }
@@ -6217,7 +6217,7 @@
   .hifz-opening.solo { font-size: 5.6cqw; line-height: 1; }
   .hifz-opening.solo[data-opening-surah="1"] { font-size: 2.8cqw; } /* QR B1 (the Owner, 5 Dec 2026): Al-Fātiḥah's Aʿūdhu line at half size, in the Qur'an font (hifz-renderer.js); same line height */
   @container (min-width: 500px) { .hifz-opening.both { font-size: 3.3cqw; line-height: 1; } }
-  .hifz-line-error { font-size: 13px; color: #a33; text-align: center; }
+  .hifz-line-error { font-size: 0.8125rem; color: #a33; text-align: center; }
   .page-flow-ayah { border-bottom: 1px solid #eee; padding-bottom: 0.6rem; margin-bottom: 0.6rem; }
   /* Round 27 -- the ayah that is sounding. A tinted band and a coloured edge
      rather than a colour change on the words themselves: the Arabic already
