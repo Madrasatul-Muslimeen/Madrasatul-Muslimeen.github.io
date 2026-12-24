@@ -117,3 +117,4 @@ Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwrigh
 - **v17.06** (2026-12-21): Explore grows with larger text.
 - **v17.07** (2026-12-21): Screensaver bar fits larger text.
 - **v17.08** (2026-12-24): Explore QCR and Asma lists grow with larger text.
+- **v17.09** (2026-12-24): QR gets the Install card.

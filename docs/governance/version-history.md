@@ -1319,3 +1319,4 @@ total). Allocated by the MMSA Architect.
 17.06: Explore grows with larger text. Allocated by the MMSA Architect.
 17.07: Screensaver bar fits larger text. Allocated by the MMSA Architect.
 17.08: Explore QCR and Asma lists grow with larger text. Allocated by the MMSA Architect.
+17.09: QR gets the Install card. Allocated by the MMSA Architect.
