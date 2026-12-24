@@ -21,7 +21,7 @@ const MUT = {
   notile: ["body.read-on-flow:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile, .qm-search-tile) { display: flex; }", "body.read-on-flow:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile) { display: flex; }"],
   noflow: ['document.body.classList.toggle("read-on-flow", ONE_AYAH_VIEW && view === "meaning");', 'document.body.classList.toggle("read-on-flow", false);'],
   wide: ["body.read-on-flow:not(.immersive-read) #readBar { gap: 4px; }", "body.read-on-flow:not(.immersive-read) #readBar { }"],
-  mushafword: ["body.read-on-flow:not(.immersive-read) #readBar #readMeaningBtn .read-meaning-word { display: none; }", ""],
+  mushafword: ["  @media (min-width: 600px) and (max-width: 699.98px) {\n    body.read-on-flow:not(.immersive-read) #readBar #readMeaningBtn { padding: 0; width: 40px; }\n    body.read-on-flow:not(.immersive-read) #readBar #readMeaningBtn .read-meaning-word { display: none; }\n  }\n", ""],
   homestays: ["const giver = oneAyahHome ? home : (roHome && !roHome.hidden", "const giver = oneAyahHome ? home : (false && roHome && !roHome.hidden"],
   homegone: ["giver.classList.add(\"fit-off\");\n      fitWord();\n      if (!(rows() < withRows || (withSplit && !split()))) { giver.classList.remove(\"fit-off\"); fitWord(); }", "giver.classList.add(\"fit-off\");\n      fitWord();"],
   allwidths: ["@media (min-width: 600px) and (max-width: 1024px) {\n    body.read-on-flow", "@media (min-width: 300px) and (max-width: 1024px) {\n    body.read-on-flow"],
