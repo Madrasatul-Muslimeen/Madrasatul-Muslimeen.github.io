@@ -115,6 +115,7 @@ try {
     await p.goto(base + u, { waitUntil: "networkidle" });
     await p.waitForFunction(() => [...document.scripts].some((s) => /install-card\.js/.test(s.src + s.textContent)), null, { timeout: 3000 }).catch(() => {});
     await p.waitForTimeout(400);
+    await p.waitForFunction(() => !document.querySelector(".app-splash-overlay"), null, { timeout: 20000 }).catch(() => {}); // the first-visit splash (z-index 20000) covers the card for a few seconds on a slow machine; the card is meant to show once it closes
     const before = (await cardNow(p)).card;
     const prevented = await offer(p);
     await p.waitForTimeout(100);
