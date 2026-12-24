@@ -43,6 +43,8 @@
      not shrink below its content by default, so a long subject name in "Parent" pushed Add subject 128px off a 320px phone.
      The select now fits its box; the full option text still shows when the list opens. */
   fieldset select { max-width: 100%; }
+  .guideRow > td { padding-top: 0; }
+  .guideBoxWide { display: block; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; max-width: 100%; box-sizing: border-box; position: sticky; left: 0.5rem; }
   .guideBox { font-size: 0.85rem; color: #444; background: #fafafa; padding: 0.5rem; border-radius: 0.3rem; margin-top: 0.3rem; }
   .readonly-note { font-size: 0.85rem; color: #666; margin-top: 0.4rem; }
 
@@ -1641,8 +1643,25 @@ import { mountBookmarkMenu } from "./js/bookmark-nav.js";
 
       trackablesBody.querySelectorAll(".guideBtn").forEach((btn) => {
         btn.addEventListener("click", () => {
+          // J166 (the Owner, 24 Dec 2026: "Fix it horizontally for smooth editing of the text"): the Guide used to open INSIDE its narrow
+          // table column, one word wide. It now opens as its own full-width row under the Approach; the hidden .guideBox stays as its source.
           const box = document.getElementById(`guide-${btn.dataset.id}`);
-          box.style.display = box.style.display === "none" ? "block" : "none";
+          const tr = btn.closest("tr");
+          const open = tr.nextElementSibling?.classList.contains("guideRow") && tr.nextElementSibling.dataset.for === btn.dataset.id;
+          if (open) { tr.nextElementSibling.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+          const row = document.createElement("tr");
+          row.className = "guideRow"; row.dataset.for = btn.dataset.id;
+          const td = document.createElement("td");
+          td.colSpan = tr.cells.length;
+          td.innerHTML = `<div class="guideBox guideBoxWide">${box.innerHTML}</div>`;
+          row.appendChild(td);
+          tr.after(row);
+          // The table can be wider than a phone (it scrolls sideways inside .table-wrap): keep the Guide as wide as what is VISIBLE,
+          // pinned to the left edge, so it is readable without scrolling sideways.
+          const wrap = tr.closest(".table-wrap");
+          const wide = td.firstElementChild;
+          if (wrap) wide.style.width = Math.max(200, wrap.clientWidth - 24) + "px";
+          btn.setAttribute("aria-expanded", "true");
         });
       });
 

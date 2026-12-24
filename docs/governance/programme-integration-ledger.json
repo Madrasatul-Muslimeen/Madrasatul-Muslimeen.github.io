@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.09",
+    "version": "17.10",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9287,8 +9287,20 @@
     {
       "version": "17.09",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J163 #2081",
+      "integration": {
+        "authorizedOn": "2026-12-24",
+        "integratedOn": "2026-12-24",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.10",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J166",
       "integration": {
         "authorizedOn": "2026-12-24",
         "integratedOn": "2026-12-24",
@@ -9297,8 +9309,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.10",
+  "nextUnallocated": "17.11",
   "nextUnallocatedNote": [
+    "v17.10 was allocated to Catalogue Approaches Guide opens wide, 2026-12-24.",
     "v17.09 was allocated to QR gets the Install card, 2026-12-24.",
     "v17.08 was allocated to Explore QCR and Asma lists grow with larger text, 2026-12-24.",
     "v17.07 was allocated to Screensaver bar fits larger text, 2026-12-21.",
