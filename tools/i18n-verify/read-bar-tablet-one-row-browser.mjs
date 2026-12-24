@@ -8,7 +8,7 @@
 //   notile     the 🔍 tile never shows in ⋮                  -> "the ⋮ menu shows the 📍 and 🔍 tiles"
 //   deadtile   the 🔍 tile does nothing                      -> "the 🔍 tile opens the search"
 //   wide       the gaps and unit chip stay wide below 768px  -> "the bar is one row"
-//   everyview  the rule also hides them in Read on           -> "[Read on] 🔍 stays on the bar"
+//   everyview  the rule also hides them in the full screen   -> "[full screen] 🔍 stays on the bar"
 //   allwidths  the rule reaches phones too                   -> "[en 560] 🔍 stays on the bar"
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -20,7 +20,7 @@ const MUT = {
   notile: ["body.one-ayah-plain:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile, .qm-search-tile) { display: flex; }", "body.one-ayah-plain:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile) { display: flex; }"],
   deadtile: ['if (key === "location" || key === "search") {', 'if (key === "search") return; if (key === "location") {'],
   wide: ["body.one-ayah-plain:not(.immersive-read) #readBar { gap: 4px; }", "body.one-ayah-plain:not(.immersive-read) #readBar { }"],
-  everyview: ["body.one-ayah-plain:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }", "body:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }"],
+  everyview: ["body.one-ayah-plain:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }", "body.one-ayah-plain #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }"],
   allwidths: ["@media (min-width: 600px) and (max-width: 1024px) {\n    body.one-ayah-plain", "@media (min-width: 300px) and (max-width: 1024px) {\n    body.one-ayah-plain"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -97,14 +97,16 @@ for (const [lang, width] of [["en", 390], ["en", 560], ["en", 1280]]) {
   } catch (err) { check(`${tag} the run finished`, false, String(err)); }
   await o?.ctx.close();
 }
-// Unchanged on a tablet: Read on and the full screen keep 🔍 on the bar (the full screen's own bar is J149).
+// Unchanged on a tablet: the full screen keeps 🔍 on the bar (the full screen's own bar is J149). Read on: PCF MSA J165 (the Owner, 24 Dec 2026)
+// now moves 📍 and 🔍 into ⋮ there too (read-on-tablet-one-row-browser.mjs), so this check is updated in place: 🔍 is off Read on's tablet bar
+// and the ⋮ menu carries its tile.
 {
   let o;
   try {
     o = await start("en", 800); const { page } = o;
     await page.evaluate(() => { const c = document.getElementById("readOnCheck"); c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); }); await page.waitForTimeout(1200);
     const g = await bar(page);
-    check("[Read on] 🔍 stays on the bar", !g.plain && g.search, g.ids);
+    check("[Read on] 🔍 is in ⋮ there too (J165)", !g.plain && !g.search, g.ids);
   } catch (err) { check("[Read on] the run finished", false, String(err)); }
   await o?.ctx.close();
   try {
