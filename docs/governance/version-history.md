@@ -1317,3 +1317,4 @@ total). Allocated by the MMSA Architect.
 17.04: People invites: Name, Edit, Archive. Allocated by the MMSA Architect.
 17.05: Mushaf labels rem, Search row min-width. Allocated by the MMSA Architect.
 17.06: Explore grows with larger text. Allocated by the MMSA Architect.
+17.07: Screensaver bar fits larger text. Allocated by the MMSA Architect.
