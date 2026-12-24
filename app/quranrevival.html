@@ -31424,5 +31424,16 @@
     import { mountPageAccountCard } from "./js/account-card.js";
     mountPageAccountCard({ movePerson: false, getEmail: () => auth.currentUser?.email || "" });
   </script>
+  <script type="module">
+    // PCF MSA J163 (the Owner, 24 Dec 2026: "Install QR as an app" -> "Add the Install card"): the shared Install card
+    // (js/install-card.js, the one Asma, Hadith, Dua and Health use) shows ONLY in the QuranRevival app, whose build links
+    // qr.webmanifest. MSA's page links manifest.webmanifest, so nothing loads here and MSA is unchanged. A browser offer
+    // that arrives before the card's file has loaded is kept for it (install-card.js reads window.__mmInstallEarly).
+    const qrManifest = document.querySelector('link[rel="manifest"]');
+    if (qrManifest && /(^|\/)qr\.webmanifest$/.test(qrManifest.getAttribute("href") || "")) {
+      addEventListener("beforeinstallprompt", (ev) => { if (!window.__mmInstallEarly) window.__mmInstallEarly = ev; }, { once: true });
+      import("./js/install-card.js");
+    }
+  </script>
 </body>
 </html>
