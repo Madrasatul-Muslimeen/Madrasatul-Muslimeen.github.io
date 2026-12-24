@@ -3108,6 +3108,16 @@
   @media (min-width: 600px) and (max-width: 1024px) {
     body.one-ayah-plain.immersive-read.fs-hide-readbar.fs-hide-transport #readBar :is(#prevUnitBtn, #nextUnitBtn, #readPlayBtn, #readStopBtn) { display: inline-flex; } /* only the BARE bar (both hide choices on): a reader's own single "hide Prev/Next" or "hide Play" choice still holds (Codex P2 on #2043) */
   }
+  /* PCF MSA J164 (the Owner, 24 Dec 2026, Read on in the full screen on a tablet; the bare bar ☰ 🏠 ← [gap] 📍 · Read on 🔍 Mushaf ⤢ ⋮):
+     ▶ Play and ■ Stop go in the empty space between ← and 📍 (as J149 did for the ONE Ayah view). Read on is the view whose own 🏠
+     (#readBarHomeBtn) is not [hidden]. From 600 to 1024px, the BARE bar only; phones, computers and the other views as before. */
+  @media (min-width: 600px) and (max-width: 1024px) {
+    body.immersive-read.fs-hide-readbar.fs-hide-transport:not(.one-ayah-plain) #readBar:has(#readBarHomeBtn:not([hidden])) :is(#readPlayBtn, #readStopBtn) { display: inline-flex; order: -1; }
+  }
+  /* J164, the Owner's answer: "if the row would wrap, 📍 moves into ⋮" (larger text: the bar is fitted by fitReadListWord(), which sets .fs-loc-in-menu). */
+  #readBar.fs-loc-in-menu .read-loc-wrap { display: contents; }
+  #readBar.fs-loc-in-menu .read-loc-btn { display: none; }
+  #readBar.fs-loc-in-menu .qm-sheet .qm-tile.qm-loc-tile { display: flex; }
   /* Fix round -- the full-screen button NEVER hides, and that is now
      load-bearing. This rule used to hide the whole bar, which was safe only
      while a tap anywhere on the reading also walked the full-screen cycle:
@@ -29519,6 +29529,18 @@
           if (b.classList.contains("dup-off")) continue;
           b.classList.remove("fit-off");
           if (rows() > baseRows || (!baseSplit && split())) b.classList.add("fit-off");
+        }
+      }
+      // PCF MSA J164: Read on's bare full-screen bar on a tablet keeps ▶ ■ (CSS); where the row would still wrap (larger text), 📍 moves into ⋮
+      if (bar) {
+        bar.classList.remove("fs-loc-in-menu");
+        const bc = document.body.classList, roHome = document.getElementById("readBarHomeBtn");
+        if (bar.offsetParent && bc.contains("immersive-read") && bc.contains("fs-hide-readbar") && bc.contains("fs-hide-transport") && !bc.contains("one-ayah-plain")
+          && roHome && !roHome.hidden && window.matchMedia("(min-width: 600px) and (max-width: 1024px)").matches) {
+          const btnRows = () => [...bar.querySelectorAll("button, label")].filter((e) => !e.closest(".bar-palette, .quick-menu, .qm-sheet"))
+            .map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).map((r) => r.top).sort((x, y) => x - y)
+            .reduce((acc, top) => (acc.length && top - acc[acc.length - 1] < 20 ? acc : [...acc, top]), []).length; // a new row starts 20px or more lower (⋮ sits a few px higher than its neighbours)
+          if (btnRows() > 1) { bar.classList.add("fs-loc-in-menu"); fitReadListWordOnly(); }
         }
       }
       readNavBarObserver?.takeRecords(); // this fit's own class changes are not news
