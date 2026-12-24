@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.08 on `main`** (24 Dec 2026 Sydney, shown as "v17.08 - 24.Dec.2026"). Explore's Quran Collections and Asma lists now grow with the phone's text size, and a Quran Collections row no longer runs off a 320px screen at larger text (J162 #2080).
+
 **Previous milestone: v17.07 on `main`** (21 Dec 2026 Sydney, shown as "v17.07 - 21.Dec.2026"). The Asma screensaver's control bar now fits a small phone at larger text sizes: its buttons wrap instead of running off the screen, and their labels no longer break over two or three lines (J161 #2078).
 
 **Previous milestone: v17.06 on `main`** (21 Dec 2026 Sydney, shown as "v17.06 - 21.Dec.2026"). Explore's Approach rows, badges, status chips and group headings now grow with the phone's larger text (the Owner: "Make Explore grow"); the status chip drops to its own line on the right when a long name leaves no room (J159 #2076).
