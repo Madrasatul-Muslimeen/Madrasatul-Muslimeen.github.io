@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.07",
+    "version": "17.08",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9263,7 +9263,7 @@
     {
       "version": "17.07",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J161 Asma screensaver control bar wraps and fits a 320px phone at larger text (#2078).",
       "integration": {
         "authorizedOn": "2026-12-21",
@@ -9271,10 +9271,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.08",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J162 #2080",
+      "integration": {
+        "authorizedOn": "2026-12-24",
+        "integratedOn": "2026-12-24",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.08",
+  "nextUnallocated": "17.09",
   "nextUnallocatedNote": [
+    "v17.08 was allocated to Explore QCR and Asma lists grow with larger text, 2026-12-24.",
     "v17.07 was allocated to Screensaver bar fits larger text, 2026-12-21.",
     "v17.06 was allocated to Explore grows with larger text, 2026-12-21.",
     "v17.05 was allocated to Mushaf labels rem, Search row min-width, 2026-12-21.",

@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.07 on `main`** (21 Dec 2026 Sydney, shown as "v17.07 - 21.Dec.2026"). The Asma screensaver's control bar now fits a small phone at larger text sizes: its buttons wrap instead of running off the screen, and their labels no longer break over two or three lines (J161 #2078).
+**Current milestone: v17.08 on `main`** (24 Dec 2026 Sydney, shown as "v17.08 - 24.Dec.2026"). Explore's Quran Collections and Asma lists now grow with the phone's text size, and a Quran Collections row no longer runs off a 320px screen at larger text (J162 #2080).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
