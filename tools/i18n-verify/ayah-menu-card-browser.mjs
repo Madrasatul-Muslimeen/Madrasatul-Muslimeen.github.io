@@ -53,7 +53,9 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   // the bar's Home
   const home = await page.evaluate(() => { const h = document.getElementById("readBarHomeBtn"); if (!h) return null; const r = h.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { w: r.width, h: r.height, l: r.left, r: r.right, hit: !!e && (e === h || h.contains(e)), vw: innerWidth }; });
   if (width < 600) check(`${tag} the Reading View's bar has 🏠 Home (a 36px-wide, 40px-tall target inside the screen, hit by a finger)`, !!home && home.w >= 36 && home.h >= 40 && home.l >= 0 && home.r <= home.vw + 0.5 && home.hit, JSON.stringify(home));
-  else check(`${tag} from 600px the bar is one line and carries no extra Home (the Mushaf and the card have their own)`, !!home && home.w === 0, JSON.stringify(home));
+  // Updated in place 25 Dec 2026 (J181, a stale check): the Owner, 14 Dec 2026, asked for 🏠 on wider screens too, so from 600px Read on's own 🏠
+  // (#readBarHomeBtn) is on the bar (36x40, inside the screen, hit by a finger); it was written when it was phones-only.
+  else check(`${tag} from 600px Read on's own 🏠 is on the bar (36px wide, 40px tall, inside the screen, hit by a finger; the Owner, 14 Dec 2026)`, !!home && home.w >= 36 && home.h >= 40 && home.l >= 0 && home.r <= home.vw + 0.5 && home.hit, JSON.stringify(home));
   check(`${tag} Home is not on the ONE Ayah view's bar (it was asked for the Reading View)`, homeVisiblePlain === false, String(homeVisiblePlain));
   // the ⋮ tiles
   await page.evaluate(() => document.querySelector('.meaning-ayah[data-meaning-key="1:3"] .ayah-quick-btn').click()); await page.waitForTimeout(500);
