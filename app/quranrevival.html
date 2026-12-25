@@ -2881,6 +2881,12 @@
   body.one-ayah-plain #singleAyahNavRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); align-items: center; gap: 0.5rem; }
   @media (max-width: 599.98px) { body.one-ayah-plain #singleAyahNavRow { grid-template-columns: max-content minmax(0, 1fr) max-content; } body.one-ayah-plain .oav-label { max-width: 6.5em; } }
   body.one-ayah-plain #singleAyahNavRow #ayahPosition { margin: 0 !important; text-align: center; min-width: 0; }
+  /* J174: when the title would need more than two lines between the label and ‹ › (a phone with larger text), fitOavRow()
+     adds .oav-stack: the label and ‹ › keep line 1 and the title takes a full-width line under them. */
+  body.one-ayah-plain #singleAyahNavRow.oav-stack { grid-template-columns: max-content minmax(0, 1fr) max-content; grid-template-areas: "label . nav" "title title title"; row-gap: 0.35rem; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-label { grid-area: label; max-width: none; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack #ayahPosition { grid-area: title; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-nav { grid-area: nav; }
   body.one-ayah-plain .oav-label { display: block; justify-self: start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: #B8862F; line-height: 1.2; min-width: 0; }
   body.one-ayah-plain .oav-nav { display: inline-flex; justify-self: end; gap: 0.375rem; }
   body.one-ayah-plain .oav-nav button { width: 2.5rem; height: 2.5rem; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1; }
@@ -9337,6 +9343,21 @@
     const mushafNote = document.getElementById("mushafNote");
     const singleAyahNavRow = document.getElementById("singleAyahNavRow");
     const oavPrevBtn = document.getElementById("oavPrevBtn"), oavNextBtn = document.getElementById("oavNextBtn"); // J174
+    // J174: measure the title on the one-line row; only if it needs more than two lines does it take a line of its own.
+    const oavRow = document.getElementById("singleAyahNavRow"), oavTitle = document.getElementById("ayahPosition");
+    const fitOavRow = () => {
+      if (!oavRow || !oavTitle) return;
+      oavRow.classList.remove("oav-stack");
+      if (!document.body.classList.contains("one-ayah-plain") || !oavTitle.textContent.trim()) return;
+      const cs = getComputedStyle(oavTitle), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25;
+      if (oavTitle.getBoundingClientRect().height > lh * 2.2) oavRow.classList.add("oav-stack");
+    };
+    let oavFitQueued = false;
+    const queueFitOavRow = () => { if (oavFitQueued) return; oavFitQueued = true; requestAnimationFrame(() => { oavFitQueued = false; fitOavRow(); }); };
+    if (oavRow && typeof ResizeObserver === "function") { const ro = new ResizeObserver(queueFitOavRow); ro.observe(oavRow); ro.observe(document.documentElement); }
+    if (oavTitle && typeof MutationObserver === "function") new MutationObserver(queueFitOavRow).observe(oavTitle, { childList: true, characterData: true, subtree: true });
+    if (typeof MutationObserver === "function") new MutationObserver(queueFitOavRow).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", queueFitOavRow);
     const pageViewContainer = document.getElementById("pageViewContainer");
     // Issue #348 -- ONE delegated [data-unit-marker] listener for the whole
     // container's life (wireUnitMarkers() is defined, hoisted, further down

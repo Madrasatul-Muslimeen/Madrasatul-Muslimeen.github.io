@@ -13,6 +13,8 @@
 //   MUT=nonav    › does nothing                     -> "(b) › moves to the next āyah" fails
 //   MUT=nofoot   the note under the āyah not shown  -> "(c) the note under the āyah" fails
 //   MUT=squeeze  the phone grid back to the first try (the title runs into ‹) -> "(a) no overlap" fails at 320
+//   MUT=nostack  the title never takes its own line  -> "(a) the title reads on at most two lines" fails at 320, text 22px
+//   MUT=eagerstack the title always takes its own line -> "(a) normal text: the title stays between the label and ‹ ›" fails
 //   MUT=leak     shown in every view                -> "(d) not in Read on" fails
 // Run from the repository root with serve.js on :8080 (QR_BASE=http://localhost:8081 for a second copy).
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -22,6 +24,8 @@ const MUTS = {
   nonav: [['    oavNextBtn?.addEventListener("click", () => nextAyahBtn.click());\n', ""]],
   nofoot: [["body.one-ayah-plain #oneAyahFoot { display: block;", "body.one-ayah-plain #oneAyahFoot { display: none;"]],
   squeeze: [["@media (max-width: 599.98px) { body.one-ayah-plain #singleAyahNavRow { grid-template-columns: max-content minmax(0, 1fr) max-content; } body.one-ayah-plain .oav-label { max-width: 6.5em; } }", ""]],
+  nostack: [['      if (oavTitle.getBoundingClientRect().height > lh * 2.2) oavRow.classList.add("oav-stack");\n', ""]],
+  eagerstack: [['      if (oavTitle.getBoundingClientRect().height > lh * 2.2) oavRow.classList.add("oav-stack");\n', '      oavRow.classList.add("oav-stack");\n']],
   leak: [["  .oav-label, .oav-nav, #oneAyahFoot { display: none; }\n", "  .oav-label, .oav-nav, #oneAyahFoot { display: block !important; }\n"]],
 };
 if (MUT && !MUTS[MUT]) throw new Error(`unknown mutation ${MUT}`);
@@ -45,6 +49,8 @@ const state = (P) => P.evaluate(() => {
     pos: document.getElementById("ayahPosition").textContent.trim(),
     L: R("oneAyahLabel"), P: R("ayahPosition"), A: R("oavPrevBtn"), B: R("oavNextBtn"), F: R("oneAyahFoot"), panels: R("ayahPanels"),
     prevOff: document.getElementById("oavPrevBtn")?.disabled, vw: innerWidth,
+    stack: document.getElementById("singleAyahNavRow").classList.contains("oav-stack"),
+    titleLh: (() => { const cs = getComputedStyle(document.getElementById("ayahPosition")); return parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; })(),
   };
 });
 const overlap = (a, b) => a && b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
@@ -68,10 +74,16 @@ for (const [w, h] of [[320, 640], [390, 844], [600, 900], [768, 1024], [1024, 76
     await P.waitForFunction(() => document.body.classList.contains("one-ayah-plain") && /\d|[০-৯]/.test(document.getElementById("ayahPosition").textContent));
     await P.evaluate((fs) => { document.documentElement.style.fontSize = fs + "px"; }, fs);
     await P.waitForTimeout(150);
+    await P.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // the row's fit runs on a frame
     let s = await state(P);
+    // Updated in place (J174, Lead 18): with larger text on a phone the title takes a line of its own under the label and
+    // ‹ › (.oav-stack); there "left of" / "right of" mean on line 1, with the title below both.
+    const below = s.stack && s.P.top >= Math.max(s.L.bottom, s.A.bottom) - 0.5;
     // (a)
-    check(`(a) ONE Ayah View on the left ${tag}`, s.label && s.labelText === LABEL[lang] && s.L.right <= s.P.left + 0.5, `${s.label} ${JSON.stringify(s.labelText)}`);
-    check(`(a) ‹ › on the right ${tag}`, s.nav && s.A.left >= s.P.right - 0.5 && s.B.left > s.A.left);
+    check(`(a) ONE Ayah View on the left ${tag}`, s.label && s.labelText === LABEL[lang] && (s.L.right <= s.P.left + 0.5 || (below && s.L.right <= s.A.left + 0.5 && s.L.left <= s.P.left + 1)), `${s.label} ${JSON.stringify(s.labelText)}`);
+    check(`(a) ‹ › on the right ${tag}`, s.nav && (s.A.left >= s.P.right - 0.5 || (below && s.B.right >= s.P.right - 1)) && s.B.left > s.A.left);
+    check(`(a) the title reads on at most two lines ${tag}`, s.P.height <= s.titleLh * 2.2 + 0.5, `${s.pos} ${Math.round(s.P.height)}px, line ${Math.round(s.titleLh)}px, stacked ${s.stack}`);
+    if (fs === 16 && w >= 390) check(`(a) normal text: the title stays between the label and ‹ › ${tag}`, !s.stack);
     check(`(a) no overlap of label, title and ‹ › ${tag}`, !overlap(s.L, s.P) && !overlap(s.P, s.A) && !overlap(s.A, s.B) && !overlap(s.L, s.A), `L ${s.L.left | 0}-${s.L.right | 0} P ${s.P.left | 0}-${s.P.right | 0} A ${s.A.left | 0}-${s.A.right | 0}`);
     check(`(a) inside the window ${tag}`, [s.L, s.P, s.A, s.B].every((r) => r.left >= -0.5 && r.right <= s.vw + 0.5));
     // (b)
