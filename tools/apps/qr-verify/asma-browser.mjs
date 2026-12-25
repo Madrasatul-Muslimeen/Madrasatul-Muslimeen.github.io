@@ -37,7 +37,11 @@ const check = (ok, what) => {
 // QR J02 S1: MMSA's asma-screensaver.js (Firebase, through session-context.js) is now in QR for Quran Study, and
 // screensaver-idle.js (copied unchanged, used by Asma for its settings only) names it in its startScreensaver(),
 // which the Asma app never calls. That one edge is skipped here, and the check below proves nothing in Asma calls it.
-export const UNCALLED = new Set(["app/js/screensaver-idle.js -> app/js/asma-screensaver.js"]);
+// PCF MSA J178 (25 Dec 2026): since v16.79 that same armScreensaver() in screensaver-idle.js also imports MMSA's Study
+// time recorder (study-time.js, which loads Firebase). armScreensaver() is not called by the Asma app (it arms QR's own
+// watcher, qr-screensaver.js), so that edge is skipped too. Whether Asma later records Study time is a separate job (PCF
+// MSA J179); when it does, this walk and asma-offline-browser.mjs's list change with it.
+export const UNCALLED = new Set(["app/js/screensaver-idle.js -> app/js/asma-screensaver.js", "app/js/screensaver-idle.js -> app/js/study-time.js"]);
 {
   const re = /(?:import\s[^'"]*?from\s*|import\s*\(\s*|import\s+)["'](\.{1,2}\/[^"']+\.js|https?:\/\/[^"']+)["']/g;
   const seen = new Set(), remote = [];
