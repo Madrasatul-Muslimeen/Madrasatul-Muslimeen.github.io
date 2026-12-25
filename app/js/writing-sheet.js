@@ -267,6 +267,16 @@ const CSS = `
 #writingSheet.ws-fit2 .ws-row1 .ws-ic-narrow{display:inline}
 #writingSheet.ws-fit2 .ws-row1,#writingSheet.ws-fit2 .ws-row1 .ws-group,#writingSheet.ws-fit2 .ws-row1 .ws-end{gap:3px}
 #writingSheet.ws-fit2 .ws-row1 button{padding:0.3rem 0.2rem;font-size:1rem}
+/* J171 audit (J173): on a 320px phone row 1 still needed 333px of 312 at normal text (Close sat on Clear), and more with
+   larger text. Third step: the Tools switch keeps its switch and drops its word (its name stays in aria-label). Row 2 had
+   no step at all, so with larger text on a 600-700px screen the letter style and ⋯ ran off the screen: it is measured the
+   same way now -- first its words go (icons, as on a phone, .ws-r2fit), then the letter style gives way and the unit keeps at least 4em (.ws-r2fit2). */
+#writingSheet.ws-fit3 .ws-toggle .ws-tw{display:none}
+#writingSheet.ws-r2fit .ws-row2 .ws-tx{display:none}
+#writingSheet.ws-r2fit .ws-row2{gap:3px}
+#writingSheet.ws-r2fit .ws-row2 button:not(.ws-unit){padding:0.3rem 0.2rem;font-size:1rem}
+#writingSheet.ws-r2fit2 .ws-row2 .ws-shade{flex:0 1 auto;min-width:0}
+#writingSheet.ws-r2fit2 .ws-row2 .ws-unit{min-width:max(64px,4em)}
 #writingSheet .ws-toolbar button:disabled{opacity:0.4;cursor:default}
 #writingSheet .ws-toolbar button[aria-pressed="true"],#writingSheet .ws-toolbar button[aria-checked="true"]{background:#B8862F;border-color:#B8862F}
 #writingSheet .ws-title{font-weight:600;font-size:0.95rem;margin-right:4px}
@@ -402,25 +412,38 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     root.dataset.shade = shade;
     root.classList.toggle("ws-tools-hidden", toolsHidden);
     const tg = $('[data-ws="tools"]');
-    tg.innerHTML = `<span class="mm-sw" aria-hidden="true"></span> ${t("Tools")}`; // PCF MSA J109: an ON/OFF switch, not ▾/▴ (css/shell.css)
+    tg.innerHTML = `<span class="mm-sw" aria-hidden="true"></span><span class="ws-tw"> ${t("Tools")}</span>`; // PCF MSA J109: an ON/OFF switch, not ▾/▴ (css/shell.css)
     tg.setAttribute("aria-expanded", String(!toolsHidden));
     tg.setAttribute("aria-label", toolsHidden ? t("Show the tools") : t("Hide the tools"));
     tg.title = tg.getAttribute("aria-label");
     placeChrome();
     fitRow1();
+    fitRow2();
   };
 
   // Close sat on top of Clear when row 1's words did not fit (the Owner, 13 Dec 2026): measure, then step down.
   function fitRow1() {
     const row = $(".ws-row1"), grp = row?.querySelector(".ws-group");
-    root.classList.remove("ws-fit1", "ws-fit2");
+    root.classList.remove("ws-fit1", "ws-fit2", "ws-fit3");
     if (!grp || toolsHidden || !row.clientWidth) return;
     const over = () => grp.scrollWidth > grp.clientWidth + 1 || row.scrollWidth > row.clientWidth + 1;
     if (!over()) return;
     root.classList.add("ws-fit1");
     if (over()) root.classList.add("ws-fit2");
+    if (over()) root.classList.add("ws-fit3");
   }
-  document.fonts?.ready.then(() => { if (!st.destroyed) fitRow1(); });
+  // J173: row 2 the same way. Its unit name shrinks first (flex 1 1 0), so "does not fit" also means the name is under
+  // 4em wide (the 64px the phone rule keeps for it).
+  function fitRow2() {
+    const row = $(".ws-row2"), unit = row?.querySelector(".ws-unit");
+    root.classList.remove("ws-r2fit", "ws-r2fit2");
+    if (!unit || toolsHidden || !row.clientWidth) return;
+    const over = () => row.scrollWidth > row.clientWidth + 1 || unit.getBoundingClientRect().width < 4 * parseFloat(getComputedStyle(unit).fontSize) - 0.5;
+    if (!over()) return;
+    root.classList.add("ws-r2fit");
+    if (over()) root.classList.add("ws-r2fit2");
+  }
+  document.fonts?.ready.then(() => { if (!st.destroyed) { fitRow1(); fitRow2(); } });
 
   // The Owner, 30 Sep 2026: "enable them to be accessible when zoom in". A
   // pinch-zoom enlarges the whole page, so a toolbar pinned to the page slides
@@ -597,6 +620,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       fitRow1();
+      fitRow2();
       sizeAll();
       st.pages.forEach((p) => { paintInk(p); if (p.drawn) paintPage(p); });
     }, 120);

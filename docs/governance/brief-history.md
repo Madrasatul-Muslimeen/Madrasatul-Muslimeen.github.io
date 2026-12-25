@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.21 on `main`** (25 Dec 2026 Sydney, shown as "v17.21 - 25.Dec.2026"). Mapping My Journey: with the phone's text set larger, Folders, Timeline and Path are no longer cut; they take a line of their own under ← and ⋯ (J172).
+
 **Previous milestone: v17.20 on `main`** (25 Dec 2026 Sydney, shown as "v17.20 - 25.Dec.2026"). The ONE Ayah View says what it is: a "ONE Ayah View" label, previous/next buttons beside the title and the note under the āyah (J174).
 
 **Previous milestone: v17.19 on `main`** (25 Dec 2026 Sydney, shown as "v17.19 - 25.Dec.2026"). In the Āyah card's Take an Approach list, sections and Approaches show their numbers, as on the home page (J176).
