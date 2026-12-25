@@ -82,7 +82,9 @@ const precache = [...servedSw.slice(servedSw.indexOf("const PRECACHE = ["), serv
   const re = /(?:import\s[^'"]*?from\s*|import\s*\(\s*|import\s+)["'](\.{1,2}\/[^"']+\.js)["']/g;
   const seen = new Set();
   // screensaver-idle.js -> MMSA's asma-screensaver.js is never called by the Asma app (asma-browser.mjs proves it).
-  const skip = new Set(["app/js/screensaver-idle.js -> app/js/asma-screensaver.js"]);
+  // J178: and its Study time import (study-time.js), from the same armScreensaver(), which the Asma app does not call.
+  // Whether Asma later records Study time is a separate job (PCF MSA J179); this list changes with it.
+  const skip = new Set(["app/js/screensaver-idle.js -> app/js/asma-screensaver.js", "app/js/screensaver-idle.js -> app/js/study-time.js"]);
   const walk = (f) => { if (seen.has(f)) return; seen.add(f); for (const m of fs.readFileSync(f, "utf8").matchAll(re)) { const p = path.normalize(path.join(path.dirname(f), m[1])); if (!skip.has(`${f} -> ${p}`) && fs.existsSync(p)) walk(p); } };
   walk("app/asma.html");
   walk("app/asma-about.html");
