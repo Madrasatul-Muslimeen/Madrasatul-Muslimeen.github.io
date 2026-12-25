@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.13", date: "25 Dec 2026", lines: ["Learn next has a new list, Connector words: and, so, then, or, but and more, with your marks kept as on the Word card (J168)."] },
   { v: "17.12", date: "25 Dec 2026", lines: ["In the full screen on a tablet, Read on keeps its ▶ Play and ■ Stop buttons on the bar (J164)."] },
   { v: "17.11", date: "25 Dec 2026", lines: ["On a tablet, Read on's bar is now one row: 📍 and 🔍 are in the ⋮ menu (J165)."] },
   { v: "17.03", date: "21 Dec 2026", lines: ["The Āyah card's gold \"Level of Difficulty\" line is no longer cut when your phone's text is set larger (J157)."] },
