@@ -119,3 +119,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.16** (2026-12-25): QR Asma larger text.
 - **v17.17** (2026-12-25): Surah list no home flash.
 - **v17.18** (2026-12-25): Status above Take.
+- **v17.19** (2026-12-25): Ayah card Approach numbers.
