@@ -37,7 +37,10 @@ const check = (n, ok, d = "") => {
 };
 const SHOTS = process.env.SHOTS || "";
 const browser = await chromium.launch();
-const ORDER = ["approach", "record", "status", "wbw"];
+// Updated in place for PCF MSA J177 (the Owner, 25 Dec 2026: "Move 'Status...' above the 'Take...'"): Status of Approach
+// is now the first section, above Take an Approach. Was ["approach", "record", "status", "wbw"]. Related āyāt became a fifth
+// section after this suite was written, so the old list already failed on main (9 checks, stale); it is listed here too.
+const ORDER = ["status", "approach", "record", "wbw", "related"];
 
 async function open(lang, width, height) {
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height } });
@@ -92,18 +95,18 @@ for (const [width, height] of [[320, 640], [390, 844], [800, 1000], [1280, 900]]
       const o = await open(lang, width, height); ctx = o.ctx; const { P, errors } = o;
       await openCard(P);
       let s = await secs(P);
-      check(`${tag}: the card has the four sections in order (Take an Approach, Record Your Progress, Status of Approach, Word by Word)`, s.map((x) => x.id).join(",") === ORDER.join(","), s.map((x) => x.id).join(","));
+      check(`${tag}: the card has its five sections in order (Status of Approach, Take an Approach, Record Your Progress, Word by Word, Related āyāt)`, s.map((x) => x.id).join(",") === ORDER.join(","), s.map((x) => x.id).join(","));
       check(`${tag}: all four start closed`, openIds(s) === "" && s.every((x) => x.expanded === "false"), openIds(s));
       const faces = new Set(s.map((x) => x.face));
       check(`${tag}: one title style for every section, in sentence case, not small capitals`, faces.size === 1 && !s[0].face.includes("uppercase"), [...faces].join(" / "));
       check(`${tag}: each title is a 44px row a finger can press, its switch area at least 40px`, s.every((x) => x.toggleH >= 44 && x.headH >= 44 && x.swW >= 40 && x.swH >= 40), s.map((x) => `${x.id} ${x.toggleH}/${x.swW}x${x.swH}`).join(" "));
       check(`${tag}: every section row fits inside the card`, s.every((x) => x.inside));
-      if (lang === "bn") check(`${tag}: the titles are in Bangla`, s[0].title === "একটি পদ্ধতি গ্রহণ করুন" && s[1].title === "আপনার অগ্রগতি লিপিবদ্ধ করুন" && s[3].title === "শব্দে শব্দে" && !/[:：]$/.test(s[2].title), s.map((x) => x.title).join(" | "));
+      if (lang === "bn") check(`${tag}: the titles are in Bangla`, /* J177: read by id, not position (Status moved to the top) */ s.find((x) => x.id === "approach")?.title === "একটি পদ্ধতি গ্রহণ করুন" && s.find((x) => x.id === "record")?.title === "আপনার অগ্রগতি লিপিবদ্ধ করুন" && s.find((x) => x.id === "wbw")?.title === "শব্দে শব্দে" && !/[:：]$/.test(s.find((x) => x.id === "status")?.title || ":"), s.map((x) => x.title).join(" | "));
       if (SHOTS) await P.screenshot({ path: `${SHOTS}/a3-${width}-${lang}-closed.png` });
 
       // Opening one closes the others; a second tap closes it.
       await tapHead(P, "status"); s = await secs(P);
-      check(`${tag}: a tap on Status of Approach opens it (with See on the wheel inside)`, openIds(s) === "status" && s[2].expanded === "true" && await P.evaluate(() => document.querySelector('[data-ayah-sec-body="status"] [data-ayah-sheet-see-wheel]')?.getBoundingClientRect().height > 0), openIds(s));
+      check(`${tag}: a tap on Status of Approach opens it (with See on the wheel inside)`, openIds(s) === "status" && /* J177: by id */ s.find((x) => x.id === "status")?.expanded === "true" && await P.evaluate(() => document.querySelector('[data-ayah-sec-body="status"] [data-ayah-sheet-see-wheel]')?.getBoundingClientRect().height > 0), openIds(s));
       await tapHead(P, "wbw"); s = await secs(P);
       check(`${tag}: opening one closes the others (Word by Word open, Status closed)`, openIds(s) === "wbw", openIds(s));
       await P.evaluate(() => document.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch').click()); s = await secs(P);
@@ -174,7 +177,7 @@ try {
     const ayah = m.renderAyahActionSheetHtml({ unitKey: "ayah:1:2", approachOptionsHtml: '<option value="a1">A</option>' });
     return { plain: /ayah-sec/.test(plain) || !/class="ayah-sheet-select-label gac-record-title"/.test(plain), ayah: (ayah.match(/data-ayah-sec="/g) || []).length };
   });
-  check("the Page/Unit cards' picker keeps its open layout (no sections), and the Āyah card has four", r.plain === false && r.ayah === 4, JSON.stringify(r));
+  check("the Page/Unit cards' picker keeps its open layout (no sections), and the Āyah card has five (J177: Related āyāt is the fifth; was 4, stale on main)", r.plain === false && r.ayah === 5, JSON.stringify(r));
   await ctx.close();
 } catch (e) { check("the Page/Unit picker check ran", false, e.message.split("\n")[0]); }
 
