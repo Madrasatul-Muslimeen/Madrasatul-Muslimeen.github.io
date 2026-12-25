@@ -2113,16 +2113,16 @@
   .way-row .way-click { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; cursor: pointer; background: none; border: none; padding: 0; text-align: left; font-family: inherit; }
   .qcr-way-snippet { flex-basis: 100%; font-size: 0.71875rem; color: var(--card-text-muted); margin: 3px 0 0 2rem; line-height: 1.4; } /* J162: rem (11.5px, 32px at normal text) so Explore's QCR list grows with the phone's text, as J159 did for the Quran lists */
   /* Issue #786: the āyah "+ Add āyah" will add, shown before it is added. */
-  .qcr-add-preview { display: flex; flex-direction: column; gap: 2px; margin-top: 0.4rem; padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 12px; line-height: 1.45; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+  .qcr-add-preview { display: flex; flex-direction: column; gap: 2px; margin-top: 0.4rem; padding: 6px 8px; border-radius: 6px; border: 1px solid #ddd; font-size: 0.75rem; line-height: 1.45; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
   .qcr-add-preview[hidden] { display: none; }
   .qcr-add-preview-ref { font-weight: 600; }
   .qcr-add-preview-ar { font-size: 1.25rem; line-height: 1.8; text-align: right; }
   .qcr-add-preview-tr { color: var(--card-text-muted); }
   .qcr-way-manage { flex-basis: 100%; display: flex; gap: 6px; align-items: center; margin: 6px 0 0 2rem; min-width: 0; }
-  .qcr-way-manage select { font-size: 11px; padding: 2px 4px; border-radius: 5px; border: 1px solid #ddd; max-width: 9rem; }
+  .qcr-way-manage select { font-size: 0.6875rem; padding: 0.125rem 0.25rem; border-radius: 5px; border: 1px solid #ddd; max-width: 9rem; }
 
   .qcr-add-form { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.7rem; width: 100%; }
-  .qcr-add-form select, .qcr-add-form input[type="number"] { font-size: 12px; padding: 4px 6px; border-radius: 6px; border: 1px solid #ddd; }
+  .qcr-add-form select, .qcr-add-form input[type="number"] { font-size: 0.75rem; padding: 0.25rem 0.375rem; border-radius: 6px; border: 1px solid #ddd; }
   .qcr-add-form input[type="number"] { width: 4rem; }
 
   /* Asma-in-Explore round -- #asmaXPanel mirrors #qcrPanel's own shape
@@ -2274,7 +2274,7 @@
   .asma-way-row .badge { width: 2.125rem; height: 2.125rem; font-size: 0.6875rem; } /* J162: rem (34px/11px at normal text) so the number grows with the phone's text and still fits its circle */
   .asma-way-manage { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .asma-way-move {
-    font-size: 11px; padding: 3px 5px; border-radius: 6px; max-width: 8.5rem;
+    font-size: 0.6875rem; padding: 0.1875rem 0.3125rem; border-radius: 6px; max-width: 8.5rem;
     border: 1px solid var(--card-line); background: var(--card-bg-inset); color: var(--card-text);
   }
   .asma-status-chip { color: white; padding: 3px 9px; border-radius: 10px; font-size: 0.625rem; font-weight: 600; white-space: nowrap; margin-left: auto; }
@@ -2292,17 +2292,17 @@
      above, gold to read as "navigate elsewhere" rather than the blue
      Qur'an-reference chips carry. */
   .asma-also-in-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 4px 0 0 44px; }
-  .asma-also-in-label { font-size: 10px; color: var(--card-text-muted); }
+  .asma-also-in-label { font-size: 0.625rem; color: var(--card-text-muted); }
   .asma-also-in-chip {
-    font-size: 10.5px; padding: 1px 8px; border-radius: 999px; font-family: inherit; cursor: pointer;
+    font-size: 0.65625rem; padding: 0.0625rem 0.5rem; border-radius: 999px; font-family: inherit; cursor: pointer;
     background: rgba(201,162,75,0.16); border: 1px solid var(--card-line); color: var(--card-heading);
   }
   .asma-also-in-chip:hover { background: var(--card-line); }
   .asma-belongs-block { margin: 0.6rem 0; }
-  .asma-belongs-label { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--card-text-muted); margin-bottom: 6px; }
+  .asma-belongs-label { font-size: 0.65625rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--card-text-muted); margin-bottom: 6px; }
   .asma-belongs-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .asma-belongs-chip {
-    font-size: 12.5px; padding: 5px 11px; border-radius: 999px; font-family: inherit; cursor: pointer;
+    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; font-family: inherit; cursor: pointer;
     background: rgba(201,162,75,0.16); border: 1px solid var(--card-line); color: var(--card-heading);
   }
   .asma-belongs-chip:hover { background: var(--card-line); }
@@ -2313,12 +2313,15 @@
      (asma-study.html's own copy of these classes is tuned for a light
      page and would read washed-out here). */
   .asma-xref-block { margin: 0.6rem 0; }
-  .asma-xref-label { font-size: 10.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--card-text-muted); margin-bottom: 6px; }
+  .asma-xref-label { font-size: 0.65625rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--card-text-muted); margin-bottom: 6px; }
   .asma-xref-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .asma-xref-chip {
-    font-size: 12.5px; padding: 5px 11px; border-radius: 999px; display: inline-flex;
+    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; display: inline-flex;
     align-items: center; gap: 5px; font-family: inherit; border: 1px solid transparent;
   }
+  /* J170: px -> rem in Explore's Asma Name page, the also-in chips and the managers' QCR/Asma rows, so they grow with the
+     phone's text (identical at 16px); the 📖 Qur'an chip, a button, is finger-sized (was 27px). */
+  .asma-xref-chip.quran { box-sizing: border-box; min-height: 2.5rem; }
   .asma-xref-chip.quran { background: rgba(91,132,196,0.2); border-color: rgba(91,132,196,0.5); color: #a9c3ec; cursor: pointer; }
   .asma-xref-chip.quran:hover { background: rgba(91,132,196,0.34); }
   /* Owner, 9 Oct 2026: a listening bookmark whose sound the browser would not start without a tap. */
@@ -2327,7 +2330,7 @@
   /* Owner, 9 Oct 2026: a Name's cited āyāt under its card (asma-cited-ayat.js), on Explore's dark panel. */
   .asmax-cited { display: grid; gap: 10px; margin-top: 12px; }
   .asmax-cited[hidden] { display: none; }
-  .asmax-cited-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--card-text-muted); }
+  .asmax-cited-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--card-text-muted); }
   .asmax-cited-hint { margin: 0; }
   .asmax-cited-ayah { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; min-width: 0; }
   .asmax-cited-ref { font-weight: 700; color: #a9c3ec; }
@@ -2338,12 +2341,12 @@
   .asmax-cited-word.hit { color: #e3c06a; background: rgba(216,178,90,0.16); box-shadow: inset 0 -2px 0 #d8b25a; }
   .asmax-cited-end { font-size: 1.2rem; color: var(--card-text-muted); align-self: center; }
   .asmax-cited-hadith { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; min-width: 0; }
-  .asmax-cited-grade { font-weight: 400; font-size: 12.5px; color: var(--card-text-muted); }
+  .asmax-cited-grade { font-weight: 400; font-size: 0.78125rem; color: var(--card-text-muted); }
   /* The id outranks any button/Bangla face rule; the Arabic keeps the Quranic font chosen in Options. */
   #asmaXCitedHadith .asmax-cited-hadith-ar { font-family: var(--quran-font, serif); font-size: 1.45rem; line-height: 2; text-align: right; overflow-wrap: anywhere; color: #e9eef7; }
-  .asmax-cited-credit { display: inline-flex; align-items: center; min-height: 40px; font-size: 12.5px; color: #a9c3ec; overflow-wrap: anywhere; }
+  .asmax-cited-credit { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.78125rem; color: #a9c3ec; overflow-wrap: anywhere; }
   .asmax-cited-open { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; background: #d8b25a; color: #1b2430; font-weight: 700; text-decoration: none; }
-  .asmax-cited-tr { font-size: 14px; line-height: 1.55; color: #e9eef7; }
+  .asmax-cited-tr { font-size: 0.875rem; line-height: 1.55; color: #e9eef7; }
   .asmax-cited-tr.bn { font-family: 'Noto Sans Bengali', sans-serif; }
   .asmax-cited-acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .asmax-cited-card { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 0; background: #d8b25a; color: #1b2430; font-weight: 700; cursor: pointer; }
@@ -2515,7 +2518,7 @@
   .poster-bn { font-size: 0.95rem; margin-top: 0.5rem; line-height: 1.5; max-width: 22ch; }
   .poster-ref { font-size: 0.68rem; color: #a8987a; margin-top: auto; padding-top: 0.7rem; }
   .poster-footer { font-size: 0.5rem; letter-spacing: 0.1em; color: #6d6448; text-transform: uppercase; margin-top: 0.3rem; }
-  .qcr-add-form button { font-size: 12px; padding: 4px 10px; }
+  .qcr-add-form button { font-size: 0.75rem; padding: 0.25rem 0.625rem; }
   /* Audit part 8 (PCF J29): finger-sized targets in the QCR collections view. */
   #qcrLevelSelect, #qcrApproachSelect { box-sizing: border-box; min-height: 40px; } /* audit8 qcrselects */
   #qcrPaletteBtn { width: 40px; height: 40px; } /* audit8 qcrpalette */
