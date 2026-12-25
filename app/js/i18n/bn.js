@@ -5534,6 +5534,8 @@ export const BN = {
   // DRAFT for the Owner's check: every line here is new Bangla wording. Lines marked // ? first.
   // ---------------------------------------------------------------------
   "📊 Study time": "📊 পড়াশোনার সময়",
+  // Version History (the Owner, 25 Dec 2026): Home menu ▸ 🆕 Version History.
+  "🆕 Version History": "🆕 সংস্করণের ইতিহাস",
   "💬 Feedback": "💬 মতামত",
   "MMSA — Study time": "MMSA — পড়াশোনার সময়",
   "MMSA — Privacy": "MMSA — গোপনীয়তা",

@@ -142,6 +142,9 @@ const SETTINGS_LINKS = [
 
 // Phase 13 round 1: About reads the feature registry live (getFullRegistry()).
 const ABOUT_LINKS = [{ href: "about.html", label: "About" }];
+// Version History (the Owner, 25 Dec 2026 Sydney): "file their updates in the APP's home page, under the HOME button
+// named 'Version History'". First in Home for everyone signed in; the page lists "What's NEW in v…", newest first.
+const VERSION_LINKS = [{ href: "version-history.html", label: "🆕 Version History" }];
 // Study time (15 Dec 2026): your own study time, the weekly leagues and the feedback form, for everyone signed in.
 const STUDY_TIME_LINKS = [
   { href: "study-time.html", label: "📊 Study time" },
@@ -292,7 +295,8 @@ export function renderHomeExtras(roles = []) {
   const dawahHtml = `<div class="nav-cat-group">${renderLinks(DAWAH_LINKS, currentFile, canAdmin)}</div>`;
   const studyHtml = `<div class="nav-cat-group">${renderLinks(STUDY_TIME_LINKS, currentFile, canAdmin)}</div>`;
   const aboutHtml = `<div class="nav-cat-group">${renderLinks(ABOUT_LINKS, currentFile, canAdmin)}</div>`;
-  return accountHtml + adminHtml + journeyHtml + studyHtml + dawahHtml + aboutHtml + renderSettings(canAdmin);
+  const versionHtml = `<div class="nav-cat-group">${renderLinks(VERSION_LINKS, currentFile, canAdmin)}</div>`;
+  return versionHtml + accountHtml + adminHtml + journeyHtml + studyHtml + dawahHtml + aboutHtml + renderSettings(canAdmin);
 }
 
 // Shell round 13 (13 Aug 2026) -- Language is a real control now, not the

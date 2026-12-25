@@ -7,9 +7,9 @@ import { APP_VERSION } from "./qr-version.js";
 import { HOWTO, SOON, RELEASES } from "./knowledge-data.js";
 
 const TEXT = {
-  en: { back: "← Back", howto: "How to use", whatsnew: "What's new", soon: "Coming soon, En Shaa Allah", current: "You have v{v}.",
+  en: { back: "← Back", howto: "How to use", whatsnew: "Version History", soon: "Coming soon, En Shaa Allah", current: "You have v{v}.",
     only: "" },
-  bn: { back: "← ফিরুন", howto: "ব্যবহারের নিয়ম", whatsnew: "নতুন কী এসেছে", soon: "শীঘ্রই আসছে, ইন শা আল্লাহ", current: "আপনার সংস্করণ v{v}।",
+  bn: { back: "← ফিরুন", howto: "ব্যবহারের নিয়ম", whatsnew: "সংস্করণের ইতিহাস", soon: "শীঘ্রই আসছে, ইন শা আল্লাহ", current: "আপনার সংস্করণ v{v}।",
     only: "এই পাতার লেখা এখন শুধু ইংরেজিতে।" },
 };
 
@@ -45,7 +45,7 @@ function drawReleases(root) {
   root.append(el("p", { class: "kn-current", "data-k-t": "current" }));
   for (const r of RELEASES) {
     const box = el("section", { class: "kn-item kn-release" });
-    box.append(el("h3", { text: r.month || `v${r.v}` }));
+    box.append(el("h3", { text: r.month || `What's NEW in v${r.v}` }));
     if (r.date) box.append(el("p", { class: "kn-date", text: r.date }));
     box.append(el("ul", {}, r.lines.map((s) => el("li", { text: s }))));
     root.append(box);

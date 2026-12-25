@@ -135,11 +135,11 @@ Read this first, every session. It is the standing brief.
 >   **"What's NEW in v<version>"**, with the Sydney date and one to three plain-English lines a reader understands
 >   (what changed and where to find it). MSA and QR both get it: MSA's list holds every release, QR's holds the
 >   QR-visible ones. The RELEASES rule for `apps/qr/site/app/js/knowledge-data.js` stays: RELEASES is QR's list.
->   **Not built yet (25 Dec 2026):** MSA's Home menu (`app/js/nav.js`) has no Version History item, and QR's What's new
->   (`knowledge.html#whats-new`) opens from the version number, not from Home, and titles its entries "v17.03". The next
->   release that can take it builds it: a "Version History" item under Home in MSA and QR, a page listing the entries
->   newest first with the "What's NEW in v…" titles, and every release since v16.89 (20 Dec 2026, the last PMS line)
->   filled in from CHANGELOG.md and the merged PRs. It is a screen change: ABR phone check before merge.
+>   **Built in v17.24 (26 Dec 2026):** Home ▸ 🆕 Version History (`app/version-history.html`, first item in Home,
+>   `nav.js` renderHomeExtras). MSA's list is `app/js/version-history-data.js` (VERSIONS: `{v, date, lines}`, newest
+>   first): every release adds its entry at the top. QR's page shows QR's RELEASES (overlay
+>   `apps/qr/site/app/js/version-history-data.js`), so a QR-visible release adds its RELEASES line as before; QR's
+>   Knowledge "Version History" tab shows the same list.
 
 > ## ⇢ ONE HOME FOR EVERY APP PART (the Owner, PCA J71, 16 Oct 2026) — BINDING
 >
@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.23 on `main`** (25 Dec 2026 Sydney, shown as "v17.23 - 25.Dec.2026"). The pop-out writing paper's top bar wraps onto a second line on a phone instead of running off the edge (J180).
+**Current milestone: v17.24 on `main`** (26 Dec 2026 Sydney, shown as "v17.24 - 26.Dec.2026"). Home ▸ 🆕 Version History, in MSA and QR: every version since v16.25 titled "What's NEW in vX.YY", newest first; QR's Knowledge "What's new" is now "Version History" with the same titles (the Owner's 25 Dec rule, replacing the PMS What's New lines).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
