@@ -13,7 +13,7 @@ import { getActiveContext } from "./session-context.js";
 import { t } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
 import { el } from "./hadith-shared-ui.js";
-import { LEVEL_IDS, keyName, levelsIn } from "./ayah-keys.js";
+import { LEVEL_IDS, MARK_IDS, keyName, levelsIn, marksIn } from "./ayah-keys.js";
 import { loadHadithKeys, setHadithKey, setHadithWordKey } from "./ayah-keys-data.js";
 import { buildUnitKey } from "./unit-keys.js";
 import { hadeethEncUnitKey } from "./hadith-study-actions.js"; // the ONE authorised builder of the HadeethEnc key (hadith-gate-contracts C2)
@@ -60,12 +60,15 @@ export function hadithMarksRow({ number, position = null, label = null, collecti
   const note = el("p", "hkm-note"); note.hidden = true; note.setAttribute("role", "status");
   const lang = getAppLang();
   const buttons = new Map();
-  for (const id of LEVEL_IDS) { // J183 step 2 (the Owner, 26 Dec 2026): the eight levels of understanding; an old `done` is READ as Easy
+  // J183 step 2 (the Owner, 26 Dec 2026): the eight levels of understanding go on the WHOLE hadith only; a hadith WORD is a Word card
+  // and keeps the three old marks (hard / practice / done), exactly as before.
+  const ids = position ? MARK_IDS : LEVEL_IDS, readIn = position ? marksIn : levelsIn;
+  for (const id of ids) { // on the whole hadith an old `done` is READ as Easy
     const b = el("button", "hkm-btn", keyName(id, lang)); b.type = "button"; b.dataset.hkmMark = id; b.setAttribute("aria-pressed", "false");
     buttons.set(id, b); row.appendChild(b);
   }
   row.appendChild(note);
-  const paint = (keys) => { const have = levelsIn(keys); for (const [id, b] of buttons) b.setAttribute("aria-pressed", String(have.includes(id))); };
+  const paint = (keys) => { const have = readIn(keys); for (const [id, b] of buttons) b.setAttribute("aria-pressed", String(have.includes(id))); };
   const say = (text) => { note.textContent = text ?? ""; note.hidden = !text; };
   const session = marksSession();
   if (!session) { say(t("Sign in to put marks on this.")); for (const b of buttons.values()) b.disabled = true; return row; }
@@ -76,14 +79,14 @@ export function hadithMarksRow({ number, position = null, label = null, collecti
   for (const [id, b] of buttons) {
     b.addEventListener("click", async () => {
       say(null);
-      const on = !levelsIn(current).includes(id);
+      const on = !readIn(current).includes(id);
       const args = { scope: session.personId, collection, number: String(number), keyId: id, on };
       b.disabled = true;
       let res;
       try { res = position ? await setHadithWordKey(db, session, { ...args, position }) : await setHadithKey(db, session, args); }
       catch { res = { ok: false }; }
-      // Turning Easy off also clears an old `done` (read as Easy), as on the Āyah card; nothing is rewritten otherwise (I4).
-      if (res?.ok && id === "easy" && !on && res.keys.includes("done")) res = (position ? await setHadithWordKey(db, session, { ...args, keyId: "done", position }) : await setHadithKey(db, session, { ...args, keyId: "done" })) ?? res;
+      // On the whole hadith, turning Easy off also clears an old `done` (read as Easy), as on the Āyah card; nothing is rewritten otherwise (I4).
+      if (!position && res?.ok && id === "easy" && !on && res.keys.includes("done")) res = (await setHadithKey(db, session, { ...args, keyId: "done" })) ?? res;
       b.disabled = false;
       if (res?.ok) {
         current = res.keys; paint(current);

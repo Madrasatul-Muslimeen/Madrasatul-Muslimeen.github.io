@@ -117,7 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
-  { v: "17.27", date: "27 Dec 2026", lines: ["On a hadith card and on a hadith word, the marks are now the same eight levels of understanding as on the Āyah card (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions); an old Done reads as Easy and nothing you saved is changed (J183)."] },
+  { v: "17.27", date: "27 Dec 2026", lines: ["On a hadith card, the marks are now the same eight levels of understanding as on the Āyah card (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions); an old Done reads as Easy and nothing you saved is changed. A hadith word keeps its three marks (J183)."] },
   { v: "17.25", date: "26 Dec 2026", lines: ["On the Āyah card, the difficulty chips are now eight levels of understanding (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions) under the title \"Mark Your Level of Understanding\"; an old Done reads as Easy. \"Related hadith\" and \"Connected āyāt\" now match the card's other titles (J183)."] },
   { v: "17.22", date: "25 Dec 2026", lines: ["The Writing sheet's two tool rows now fit a small phone: the ✕ no longer covers 🗑, and with larger text the second row steps down instead of running off the screen (J173)."] },
   { v: "17.21", date: "25 Dec 2026", lines: ["In Mapping My Journey, with your phone's text set larger, Folders, Timeline and Path are no longer cut: they take a line of their own under ← and ⋯ (J172)."] },

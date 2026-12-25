@@ -19,11 +19,13 @@ const MUT = {
   eagerread: ["js/hadith-key-marks.js", "export const MARKS_COLLECTION = \"hadeethenc\";", "export const MARKS_COLLECTION = \"hadeethenc\";\nsetTimeout(() => { const s = { tenantId: \"t1\", personId: \"p1\", uid: \"test-uid\" }; loadHadithKeys(db, s, \"hadeethenc\").catch(() => {}); }, 0);"],
   // RE-ANCHORED IN PLACE (Lead 20): the cache became a Map (`reads`), so the old anchor was no longer in the file and the mutation never ran ("MISSED").
   noreadonce: ["js/hadith-key-marks.js", "  if (reads.has(who)) return reads.get(who);", ""],
-  keepon: ["js/hadith-key-marks.js", "const on = !levelsIn(current).includes(id);", "const on = true;"],
+  keepon: ["js/hadith-key-marks.js", "const on = !readIn(current).includes(id);", "const on = true;"],
   // J183 step 2 (26 Dec 2026): the row is the eight levels, an old `done` reads as Easy, and turning Easy off clears that old `done`.
-  threemarks: ["js/hadith-key-marks.js", "for (const id of LEVEL_IDS) {", "for (const id of [\"hard\", \"practice\", \"done\"]) {"],
-  donenoteasy: ["js/hadith-key-marks.js", "const have = levelsIn(keys);", "const have = levelsIn(keys.filter((k) => k !== \"done\"));"],
-  donestays: ["js/hadith-key-marks.js", "if (res?.ok && id === \"easy\" && !on && res.keys.includes(\"done\"))", "if (false)"],
+  // REWORKED (the Owner, 26 Dec 2026: the eight levels are for the Ayah card and the whole hadith ONLY; a hadith WORD keeps the three old marks).
+  threemarks: ["js/hadith-key-marks.js", "const ids = position ? MARK_IDS : LEVEL_IDS,", "const ids = MARK_IDS,"],
+  wordeight: ["js/hadith-key-marks.js", "const ids = position ? MARK_IDS : LEVEL_IDS,", "const ids = LEVEL_IDS,"],
+  donenoteasy: ["js/hadith-key-marks.js", "const have = readIn(keys);", "const have = readIn(keys.filter((k) => k !== \"done\"));"],
+  donestays: ["js/hadith-key-marks.js", "if (!position && res?.ok && id === \"easy\" && !on && res.keys.includes(\"done\"))", "if (false)"],
   // Two edits: the shared admin-touch.css keeps every button 40px by itself, so a break of this round's own rule alone goes uncaught.
   smallbtn: [["css/hadith.css", ".hkm-btn { min-height: 40px;", ".hkm-btn { min-height: 20px; height: 20px; padding: 0;"],
     ["css/admin-touch.css", "box-sizing: border-box; min-height: 40px; } /* audit3 buttons */", "box-sizing: border-box; } /* audit3 buttons */"]],
@@ -120,7 +122,7 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   await P.waitForTimeout(300);
   check(`${tag} opening a word's marks does not read the document again (once per page, I9)`, (await reads(P)) === readsBefore, `${readsBefore} -> ${await reads(P)}`);
   const wordRow = `65070:${POS}`;
-  check(`${tag} the Word Card has its own eight levels, numbered by the shared tokeniser (word ${POS})`, (await P.$$(`[data-hkm-row="${wordRow}"] [data-hkm-mark]`)).length === 8);
+  check(`${tag} the Word Card has its own THREE marks (Difficult, Need practice, Done: the Owner, 26 Dec 2026, a word is a Word card), numbered by the shared tokeniser (word ${POS})`, JSON.stringify(await P.$$eval(`[data-hkm-row="${wordRow}"] [data-hkm-mark]`, (bs) => bs.map((b) => b.dataset.hkmMark))) === '["hard","practice","done"]');
   await P.click(`[data-hkm-row="${wordRow}"] [data-hkm-mark="practice"]`);
   await P.waitForFunction((r) => document.querySelector(`[data-hkm-row="${r}"] [data-hkm-mark="practice"]`)?.getAttribute("aria-pressed") === "true", wordRow, { timeout: 8000 }).catch(() => {});
   const wk = lastEntry(await writes(P), `hadithword:hadeethenc:65070:${POS}`);
@@ -129,10 +131,10 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   check(`${tag} the sheet's mark buttons are at least 40px tall`, (await P.$$eval(`[data-hkm-row="${wordRow}"] .hkm-btn`, (ns) => Math.min(...ns.map((n) => n.getBoundingClientRect().height)))) >= 39.5);
   // a refused save
   await P.evaluate(() => { window.__stubFailWrites = true; });
-  await P.click(`[data-hkm-row="${wordRow}"] [data-hkm-mark="easy"]`);
+  await P.click(`[data-hkm-row="${wordRow}"] [data-hkm-mark="done"]`);
   await P.waitForTimeout(600);
   const note = await P.$eval(`[data-hkm-row="${wordRow}"] .hkm-note`, (n) => ({ hidden: n.hidden, text: n.textContent })).catch(() => null);
-  check(`${tag} a refused save is said in words and the mark is not shown as set (I15)`, !!note && !note.hidden && note.text.length > 15 && (await pressed(P, wordRow, "easy")) === "false", JSON.stringify(note));
+  check(`${tag} a refused save is said in words and the mark is not shown as set (I15)`, !!note && !note.hidden && note.text.length > 15 && (await pressed(P, wordRow, "done")) === "false", JSON.stringify(note));
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource|\[write failure\]/i.test(e)).length === 0, errors.slice(0, 2).join(" | ")); // the refused write's own console line (I15) is the deliberate one
   await ctx.close();
 }
