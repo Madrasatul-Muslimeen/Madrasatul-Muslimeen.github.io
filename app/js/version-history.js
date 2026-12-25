@@ -29,6 +29,11 @@ for (const r of VERSIONS) {
   list.append(box);
 }
 
+// Opened in the computer's page window (page-window.js loads it with ?inWindow=1): the window's own ← Back and ✕ close
+// it, so the page's Back is hidden (it would send the whole tab away). Same as the other menu pages.
+let inWin = new URLSearchParams(location.search).get("inWindow") === "1";
+try { inWin = inWin || window.self !== window.top; } catch { inWin = true; }
+if (inWin) document.querySelector(".vh-top").hidden = true;
 document.querySelector("[data-vh-back]").addEventListener("click", (e) => {
   let fromHere = false;
   try { fromHere = new URL(document.referrer).origin === location.origin; } catch { /* no referrer */ }
