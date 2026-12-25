@@ -25422,3 +25422,7 @@ PCF MSA J171 (QR larger-text audit). In `apps/qr/site/app/css/asma.css` (QR's ow
 ## v17.17 — 25 Dec 2026 (Sydney) — Read > Surah list no longer flashes the home page (J175, #2102)
 
 The Surah list was closed before the chosen Surah loaded, so the page beneath (Home) showed during the load. It now stays up until the Read view is on screen, then closes. Applies to Surah, Juz and typed-ayah picks. QR-own `quranrevival.html` only. Suite `read-list-no-home-flash-browser` 60/0 (fails 8 when the early close is put back); `read-list-button-browser` waits for the list to close, updated in place.
+
+## v17.18 — 25 Dec 2026 (Sydney) — Āyah card: Status of Approach above Take an Approach (J177, #2105)
+
+The Owner asked: "Move 'Status...' above the 'Take...'". The Status of Approach block moves, in its own `ayah-sheet-status-top` wrapper, to just before Take an Approach in the shared `ayah-action-sheet.js` (the Mushaf and Hifz cards use the same sheet); the opening intro card keeps it where it was. Two CSS lines move the dividing line. New suite `ayah-card-status-top-browser` 96/0 (320/390/768/1280, en/bn, 16/22px); `ayah-card-sections-browser` ORDER updated in place 157/0; mutation fails 64.

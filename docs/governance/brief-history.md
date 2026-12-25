@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.17 on `main`** (25 Dec 2026 Sydney, shown as "v17.17 - 25.Dec.2026"). Read > Surah list: tapping a Surah, Juz or typed ayah goes straight to the reading screen, with no flash of the home page (J175).
+
 **Previous milestone: v17.16 on `main`** (25 Dec 2026 Sydney, shown as "v17.16 - 25.Dec.2026"). QR's Asma ul Husna app grows with larger phone text, and its title no longer runs under the EN and Night switches at 320px (J171).
 
 **Previous milestone: v17.15 on `main`** (25 Dec 2026 Sydney, shown as "v17.15 - 25.Dec.2026"). In Explore ▸ Asma ul Husna, a Name's page (also-in chips, the managers' QCR/Asma rows) now grows with larger phone text, and its 📖 Qur'an chip is finger-sized, 40px (J170).
