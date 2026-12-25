@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.15", date: "25 Dec 2026", lines: ["In Explore ▸ Asma ul Husna, a Name's page (its āyāt, hadith and groups) now grows when your phone's text is set larger, and its 📖 Qur'an buttons are big enough for a finger (J170)."] },
   { v: "17.14", date: "25 Dec 2026", lines: ["On a Page unit, Word by Word now offers \"Study this page\": the whole page opens in Read on with the words under every āyah (J167)."] },
   { v: "17.13", date: "25 Dec 2026", lines: ["Learn next has a new list, Connector words: and, so, then, or, but and more, with your marks kept as on the Word card (J168)."] },
   { v: "17.12", date: "25 Dec 2026", lines: ["In the full screen on a tablet, Read on keeps its ▶ Play and ■ Stop buttons on the bar (J164)."] },
