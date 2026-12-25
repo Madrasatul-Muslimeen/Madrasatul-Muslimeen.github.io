@@ -20,7 +20,7 @@
 //   MUT=ctr      cited translation back to 14px          -> "(a) cited translation grows" fails
 //   MUT=add      the add rows' button back to 12px       -> "(a) add button grows" fails
 //   MUT=chip40   the 📖 chip's 40px floor removed         -> "(g) every Qur'an chip is at least 40px tall" fails
-//   MUT=wide     the group chip made 30rem wide          -> "(c) inside the window" fails
+//   MUT=wide     the group chip made at least 30rem wide -> "(c) inside the window" fails (min-width: a flex item may shrink below a width)
 // Run from the repository root with serve.js on :8080 (QR_BASE to change it).
 import { chromium, newContext, openPage } from "./harness.mjs";
 
@@ -39,7 +39,7 @@ const MUTS = {
   ctr: [".asmax-cited-tr { font-size: 0.875rem;", ".asmax-cited-tr { font-size: 14px;"],
   add: [".qcr-add-form button { font-size: 0.75rem;", ".qcr-add-form button { font-size: 12px;"],
   chip40: ["  .asma-xref-chip.quran { box-sizing: border-box; min-height: 2.5rem; }\n", ""],
-  wide: ["    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; font-family: inherit; cursor: pointer;", "    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; font-family: inherit; cursor: pointer; width: 30rem;"],
+  wide: ["    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; font-family: inherit; cursor: pointer;", "    font-size: 0.78125rem; padding: 0.3125rem 0.6875rem; border-radius: 999px; font-family: inherit; cursor: pointer; min-width: 30rem;"],
 };
 if (MUT && !MUTS[MUT]) throw new Error(`unknown mutation ${MUT}`);
 let mutApplied = 0;
