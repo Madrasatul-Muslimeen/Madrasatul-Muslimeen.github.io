@@ -12,7 +12,7 @@
 //
 // The view names and the marks' colours are the Owner's J03 demo v2 (docs/reference/2026-11-04-keys-demo).
 
-import { MARK_IDS, marksIn, keyName } from "./ayah-keys.js";
+import { MARK_IDS, LEVEL_IDS, marksIn, levelsIn, keyName } from "./ayah-keys.js";
 import { buildUnitKey } from "./unit-keys.js";
 import { t, num } from "./i18n.js";
 
@@ -22,10 +22,12 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 export const MARKS_WHEEL_VIEWS = Object.freeze(["ayat", "ayah-words", "all-words"]);
 
 /** One row of the three marks. `keys` = the stored key ids of this item; `disabled` = a read-only viewer. */
-export function marksRowHtml({ unitKey, keys = [], lang = "en", disabled = false, heading = "", busy = false, names = null, ariaLabel = "" } = {}) {
+export function marksRowHtml({ unitKey, keys = [], lang = "en", disabled = false, heading = "", busy = false, names = null, ariaLabel = "", levels = false } = {}) {
   // MSA · QR J135: `names` ({ keyId: label }) renames buttons for ONE surface (the Word card says Learn / Learned); the saved key ids never change.
-  const on = marksIn(keys);
-  const buttons = MARK_IDS.map((id) => `<button type="button" class="mk-btn mk-${id}" data-mark-key="${id}" aria-pressed="${on.includes(id)}"${disabled || busy ? " disabled" : ""}>${esc(names?.[id] ?? keyName(id, lang))}</button>`).join("");
+  // J183: `levels: true` shows the eight LEVELS OF UNDERSTANDING (the Āyah card first; the Word card, hadith cards and the Wheel follow), an old
+  // `done` reading as Easy; without it the row is the three marks, exactly as before.
+  const on = levels ? levelsIn(keys) : marksIn(keys);
+  const buttons = (levels ? LEVEL_IDS : MARK_IDS).map((id) => `<button type="button" class="mk-btn mk-${id}" data-mark-key="${id}" aria-pressed="${on.includes(id)}"${disabled || busy ? " disabled" : ""}>${esc(names?.[id] ?? keyName(id, lang))}</button>`).join("");
   return `<div class="marks-row" data-marks-row data-marks-unit="${esc(unitKey)}" role="group" aria-label="${esc(ariaLabel || heading || t("Marks"))}">`
     + `${heading ? `<span class="marks-row-label">${esc(heading)}</span>` : ""}<span class="marks-row-buttons">${buttons}</span></div>`;
 }
@@ -134,8 +136,10 @@ export function marksLegendHtml(lang = "en") {
 /** CSS for everything above, in the page's own colours; one place, appended once by the page. */
 export const MARKS_CSS = `
 .marks-row { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; margin:.4rem 0; }
-.marks-row { --mk-label:#c9d3ea; --mk-hard:#f89480; --mk-practice:#e5b04a; --mk-done:#58c08c; --mk-on:#0e1630; }
-[data-card-look="light"] .marks-row { --mk-label:#46536b; --mk-hard:#b3321d; --mk-practice:#7a5410; --mk-done:#1b6f45; --mk-on:#ffffff; }
+.marks-row { --mk-label:#c9d3ea; --mk-hard:#f89480; --mk-practice:#e5b04a; --mk-done:#58c08c; --mk-on:#0e1630;
+  --mk-easy:#58c08c; --mk-little-hard:#cfc85a; --mk-not-understood:#c9a2f2; --mk-reconcile:#86b6f2; --mk-clarify:#62d3d3; --mk-questions:#f293c4; }
+[data-card-look="light"] .marks-row { --mk-label:#46536b; --mk-hard:#b3321d; --mk-practice:#7a5410; --mk-done:#1b6f45; --mk-on:#ffffff;
+  --mk-easy:#1b6f45; --mk-little-hard:#6b6a0a; --mk-not-understood:#6b2fa0; --mk-reconcile:#1f5a9a; --mk-clarify:#0f6b6b; --mk-questions:#a3245f; }
 .marks-row-label { font-size:.82rem; color:var(--mk-label); }
 .marks-row-buttons { display:flex; flex-wrap:wrap; gap:.4rem; }
 .mk-btn { min-height:40px; padding:.3rem .8rem; border-radius:999px; border:1.5px solid currentColor; background:transparent; font:inherit; font-size:.9rem; cursor:pointer; }
@@ -146,6 +150,12 @@ export const MARKS_CSS = `
 .marks-row .mk-hard[aria-pressed="true"] { background:var(--mk-hard); color:var(--mk-on); border-color:var(--mk-hard); }
 .marks-row .mk-practice[aria-pressed="true"] { background:var(--mk-practice); color:var(--mk-on); border-color:var(--mk-practice); }
 .marks-row .mk-done[aria-pressed="true"] { background:var(--mk-done); color:var(--mk-on); border-color:var(--mk-done); }
+.marks-row .mk-easy { color:var(--mk-easy); } .marks-row .mk-easy[aria-pressed="true"] { background:var(--mk-easy); color:var(--mk-on); border-color:var(--mk-easy); }
+.marks-row .mk-little-hard { color:var(--mk-little-hard); } .marks-row .mk-little-hard[aria-pressed="true"] { background:var(--mk-little-hard); color:var(--mk-on); border-color:var(--mk-little-hard); }
+.marks-row .mk-not-understood { color:var(--mk-not-understood); } .marks-row .mk-not-understood[aria-pressed="true"] { background:var(--mk-not-understood); color:var(--mk-on); border-color:var(--mk-not-understood); }
+.marks-row .mk-reconcile { color:var(--mk-reconcile); } .marks-row .mk-reconcile[aria-pressed="true"] { background:var(--mk-reconcile); color:var(--mk-on); border-color:var(--mk-reconcile); }
+.marks-row .mk-clarify { color:var(--mk-clarify); } .marks-row .mk-clarify[aria-pressed="true"] { background:var(--mk-clarify); color:var(--mk-on); border-color:var(--mk-clarify); }
+.marks-row .mk-questions { color:var(--mk-questions); } .marks-row .mk-questions[aria-pressed="true"] { background:var(--mk-questions); color:var(--mk-on); border-color:var(--mk-questions); }
 .mk-wheel-wrap { width:100%; flex:1 1 100%; min-width:0; }
 .mk-wheel-for { display:block; width:100%; box-sizing:border-box; margin:.25rem 0 .1rem; text-align:center; overflow-wrap:anywhere; }
 .mk-wheel { width:100%; max-width:420px; height:auto; display:block; margin:0 auto; }

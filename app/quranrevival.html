@@ -26852,11 +26852,11 @@
     // MSA · QR J135 (the Owner, 9 Nov 2026): on the Word card the marks read Difficult · Learn · Learned (the same saved marks as
     // Difficult · Need practice · Done on the Āyah card and the Marks wheel).
     function wordMarkNames() { return { practice: t("Learn"), done: t("Learned") }; }
-    function marksRowFor(unitKey, surah, heading, names = null, ariaLabel = "") {
+    function marksRowFor(unitKey, surah, heading, names = null, ariaLabel = "", levels = false) {
       if (!marksCtx()) return "";
       ensureSurahMarks(surah);
       if (!marksReadyFor(surah)) return "";
-      return marksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], lang: marksLang(), heading, busy: marksBusy.has(unitKey), names, ariaLabel });
+      return marksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], lang: marksLang(), heading, busy: marksBusy.has(unitKey), names, ariaLabel, levels });
     }
     // MSA · QR J136 (the Owner, 10 Nov 2026: "Approved with recommended"): ONE "Mark the Word" set on the Word card --
     // Already Known · Difficult · Learn · Learned Easy · Very Hard (js/word-effort.js). Difficult / Learn / Learned Easy are
@@ -26913,7 +26913,10 @@
       marksBusy.add(unitKey); repaintMarks();
       const base = { scope: c.personId, surah, ayah: Number(a), keyId, on };
       try {
-        const res = type === "qword" ? await setWordKey(db, c, { ...base, position: Number(w) }) : await setAyahKey(db, c, base);
+        let res = type === "qword" ? await setWordKey(db, c, { ...base, position: Number(w) }) : await setAyahKey(db, c, base);
+        // J183: an old saved `done` is READ as Easy (read time only), so turning Easy off on an āyah must also take that `done` away, or it would
+        // stay pressed. Nothing else is touched; the saved `done` itself was never rewritten (I4).
+        if (res?.ok && type !== "qword" && keyId === "easy" && !on && res.keys.includes("done")) res = await setAyahKey(db, c, { ...base, keyId: "done", on: false }) ?? res;
         // Failed saves are already reported (I15); the mark simply stays as it was.
         if (res?.ok && marksStore.id === marksStoreId(c, surah)) marksStore.mine = { ...marksStore.mine, [unitKey]: res.keys };
         // MSA · QR J135 (the Owner, 9 Nov 2026): marking a word 📖 Learn also takes the reader to learn it -- the ten-question practise round
@@ -26982,7 +26985,7 @@
         connected: ayahSheetConnected,
         hadith: ayahSheetHadith,
         ladderHtml,
-        marksHtml: isOpeningSheet ? "" : (() => { const r = parseAyahUnitKey(ayahSheetUnitKey).record ?? ayahNum; return marksRowFor(`ayah:${surah}:${r}`, surah, "", null, t("Level of Difficulty")); })(),
+        marksHtml: isOpeningSheet ? "" : (() => { const r = parseAyahUnitKey(ayahSheetUnitKey).record ?? ayahNum; return marksRowFor(`ayah:${surah}:${r}`, surah, "", null, t("Mark Your Level of Understanding"), true); })(),
         canPrev: !!ayahCardNeighbour(ayahSheetUnitKey, -1),
         canNext: !!ayahCardNeighbour(ayahSheetUnitKey, 1),
         // PCF MSA J70 -- the left pane of the card as a window: the āyah's own text, from the sūrah already on screen.
