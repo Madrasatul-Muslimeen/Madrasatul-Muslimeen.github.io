@@ -35,3 +35,16 @@ I would not name a person I cannot verify. The Owner chooses them; I prepare the
 
 ## Where it lives
 Data: `tools/hadith-data-pull/output/musnad-translation/` (manifest, one file per chunk). Display files (complete chunks only): `tools/hadith-data-pull/output/translations/musnad-ahmad/<en|bn>/<k>.json`. Showing them in the Books reader is app code, a separate round for the Architect's review, after the first chunks are checked.
+
+
+## Owner decisions, 25 Dec 2026 (binding on every translator and reviewer)
+
+1. **After رحمه الله:** kept as a transliteration, not translated. English: "Rahimullah" (the Owner's spelling); Bangla: রহিমুল্লাহ।. (The usual spelling is Rahimahullah / রহিমাহুল্লাহ; the Owner is asked to confirm, and until they say otherwise the Owner's spelling stands.) This replaces "may Allah have mercy on him" in c0001 n=22.
+2. **The chain of narrators is kept word for word** in both languages: haddathana, akhbarana, 'an and the rest are translated, not summarised ("Chain: A; B; C." is retired). Chunks c0001-c0004 were done the old way and must be redone for the chain before they are finished.
+3. **No reader may see any AI translation except the Owner.** Every translation is hidden by default, and the Owner has a tick for each translation (per hadith, in both languages) that allows readers to see it. Nothing in the app may show a translation, and no translation file may be linked from any page, until the Owner ticks it.
+
+### Open: how to really hide them
+Files committed to this repository are served by GitHub Pages, so anyone who guesses a file's address can fetch it, even though no page links to it. Hidden in the app is not hidden from the web. Options (the Owner chooses; B needs Firestore Rules, an Owner Control Gate):
+- A: keep the translations out of the served site (a private repository or private storage), and publish only ticked ones into the site.
+- B: store them in Firestore, readable only by the Owner, with an "approved for readers" field the Owner ticks; the Rules let readers read a translation only when it is ticked.
+Until the Owner chooses, the pipeline's `publish` command must not be run.
