@@ -28,7 +28,7 @@ Update this file at the end of each job and before you stop.
   restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
   `node tools/apps/serve-app.mjs build/qr &`.
 - **Leads:** QR Lead 16 `session_01PL2xbJYjgmbXrpJVzrvLGW` (took over from Lead 15 on 25 Dec; drives the four PRs below; Lead 15 is finished). J166 was done by the Architect. The next Hadith Lead comes through the Owner.
-- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Held:** the What's New back-fill (v16.90 to v17.14): draft PR 2089 says release notes go to Home > Version History instead; do it only if the Owner still wants it in the PMS.
+- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Decided 25 Dec (Owner, "No"):** the What's New back-fill (v16.90 to now) in the PMS manual is NOT wanted; do not write it or ask again. Release notes follow the Owner's rule in draft PR 2089 (Home > Version History).
 - **Release gotcha:** the QR-knowledge bot pushes a "pictures" commit onto a release PR, so a merge pinned to your head gets 409: re-read the PR head and pin to that (it only adds images; CI results of your own commit stand).
 
 ## Open pull requests and the queue, in order
