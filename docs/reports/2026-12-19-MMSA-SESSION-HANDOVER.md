@@ -123,3 +123,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.20** (2026-12-25): ONE Ayah View direction.
 - **v17.21** (2026-12-25): Journey view row larger text.
 - **v17.22** (2026-12-25): Writing sheet rows larger text.
+- **v17.23** (2026-12-25): Pop-out writing paper top bar wraps.
