@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.22", date: "25 Dec 2026", lines: ["In the pop-out writing paper, on a phone the buttons along the top (A+, size, Close) are no longer pushed off the right edge: when they do not fit, they take a second line (J180)."] },
   { v: "17.21", date: "25 Dec 2026", lines: ["In Mapping My Journey, with your phone's text set larger, Folders, Timeline and Path are no longer cut: they take a line of their own under ← and ⋯ (J172)."] },
   { v: "17.20", date: "25 Dec 2026", lines: ["The ONE Ayah View now says what it is: \"ONE Ayah View\" on the left of the āyah's title, ‹ › on its right to go to the previous or next āyah, and the ⓘ note under the āyah (J174)."] },
   { v: "17.19", date: "25 Dec 2026", lines: ["In the Āyah card's Take an Approach list, each section shows its number (S1, S2 …) and each Approach its number (1, 2 …), the same numbers as on the home page (J176)."] },
