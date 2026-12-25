@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.20 on `main`** (25 Dec 2026 Sydney, shown as "v17.20 - 25.Dec.2026"). The ONE Ayah View says what it is: a "ONE Ayah View" label, previous/next buttons beside the title and the note under the āyah (J174).
+**Current milestone: v17.21 on `main`** (25 Dec 2026 Sydney, shown as "v17.21 - 25.Dec.2026"). Mapping My Journey: with the phone's text set larger, Folders, Timeline and Path are no longer cut; they take a line of their own under ← and ⋯ (J172).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
