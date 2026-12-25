@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.26", date: "26 Dec 2026", lines: ["In the ONE AYAH view, the note at the bottom is now a quiet tinted box with three short tips (WbW for word-by-word meaning, tap a word for the Word Card, tap the Arabic number for the Ayah Card), and \"AYAH\" is written in capitals in the label and the note (J184)."] },
   { v: "17.22", date: "25 Dec 2026", lines: ["The Writing sheet's two tool rows now fit a small phone: the ✕ no longer covers 🗑, and with larger text the second row steps down instead of running off the screen (J173)."] },
   { v: "17.21", date: "25 Dec 2026", lines: ["In Mapping My Journey, with your phone's text set larger, Folders, Timeline and Path are no longer cut: they take a line of their own under ← and ⋯ (J172)."] },
   { v: "17.20", date: "25 Dec 2026", lines: ["The ONE Ayah View now says what it is: \"ONE Ayah View\" on the left of the āyah's title, ‹ › on its right to go to the previous or next āyah, and the ⓘ note under the āyah (J174)."] },
