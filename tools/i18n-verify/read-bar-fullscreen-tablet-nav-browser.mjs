@@ -5,7 +5,7 @@
 //   nonav      the tablet rule is gone                         -> "⏮ ⏭ ▶ ■ are on the full-screen bar"
 //   bigrule    the bare-bar rule hides the four again           -> "⏮ ⏭ ▶ ■ are on the full-screen bar"
 //   phones     the rule reaches phones too                      -> "[en 390 full screen] ⏮ ⏭ ▶ ■ stay hidden, as before"
-//   everyview  the rule also reaches Read on                    -> "[Read on full screen] ⏮ ⏭ ▶ ■ stay hidden, as before"
+//   everyview  the rule also reaches Read on                    -> "[Read on full screen] ⏮ ⏭ stay hidden; ▶ ■ show (J164)"
 //   noplay     only ⏮ ⏭ come back                                -> "⏮ ⏭ ▶ ■ are on the full-screen bar"
 //   onechoice  a reader's own "hide Prev/Next" choice alone brings them back -> "a reader's own hide choice still hides ⏮ ⏭"
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -75,12 +75,14 @@ for (const [lang, width] of [["en", 600], ["en", 700], ["en", 768], ["en", 800],
   } catch (err) { check(`${tag} the run finished`, false, String(err)); }
   await o?.ctx.close();
 }
-// As before: phones and the computer hide them in the bare full screen; so does Read on on a tablet.
+// As before: phones and the computer hide them in the bare full screen. Read on on a tablet: PCF MSA J164 (the Owner, 24 Dec 2026) now keeps
+// ▶ ■ there (read-on-fullscreen-play-browser.mjs), so its check is updated in place: ⏮ ⏭ stay hidden, ▶ ■ show.
 for (const [lang, width, readOn, name] of [["en", 390, false, "en 390 full screen"], ["en", 560, false, "en 560 full screen"], ["en", 1280, false, "en 1280 full screen"], ["en", 800, true, "Read on full screen"]]) {
   let o;
   try {
     o = await start(lang, width, readOn); const g = await bar(o.page);
-    check(`[${name}] ⏮ ⏭ ▶ ■ stay hidden, as before`, g.bare && g.navNone, JSON.stringify(g));
+    if (readOn) check(`[${name}] ⏮ ⏭ stay hidden; ▶ ■ show (J164)`, g.bare && !g.nav[0] && !g.nav[1] && !!g.nav[2] && !!g.nav[3], JSON.stringify(g));
+    else check(`[${name}] ⏮ ⏭ ▶ ■ stay hidden, as before`, g.bare && g.navNone, JSON.stringify(g));
   } catch (err) { check(`[${name}] the run finished`, false, String(err)); }
   await o?.ctx.close();
 }

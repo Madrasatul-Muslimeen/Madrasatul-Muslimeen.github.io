@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.11 on `main`** (25 Dec 2026 Sydney, shown as "v17.11 - 25.Dec.2026"). On a tablet (600 to 1024px wide), Read on's bar is now one row: 📍 and 🔍 move into the ⋮ menu, as J148 did for the ONE Ayah view (J165).
+**Current milestone: v17.12 on `main`** (25 Dec 2026 Sydney, shown as "v17.12 - 25.Dec.2026"). In the full screen on a tablet, Read on's bare bar keeps ▶ Play and ■ Stop between ← and 📍; where larger text would wrap the row, 📍 moves into ⋮ (J164).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
