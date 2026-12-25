@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.19 on `main`** (25 Dec 2026 Sydney, shown as "v17.19 - 25.Dec.2026"). In the Āyah card's Take an Approach list, sections and Approaches show their numbers, as on the home page (J176).
+**Current milestone: v17.20 on `main`** (25 Dec 2026 Sydney, shown as "v17.20 - 25.Dec.2026"). The ONE Ayah View says what it is: a "ONE Ayah View" label, previous/next buttons beside the title and the note under the āyah (J174).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
