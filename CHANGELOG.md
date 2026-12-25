@@ -25438,3 +25438,7 @@ The Owner asked for a direction in the ONE Ayah View: "ONE Ayah View" left of th
 ## v17.21 — 25 Dec 2026 (Sydney) — Mapping My Journey: the three views are no longer cut at larger text (J172, #2116)
 
 With the phone's text set larger, "Folders", "Timeline" and "Path" were cut ("Folde", "Timeli"). The three views now sit in their own wrapper; only when a word would be cut do they take a tidy line of their own under ← and ⋯ (the MSA Architect's Option 2). At normal text nothing changes. Shared `app/journey-map.html`, named in the PR. New suite `journey-view-row-larger-text-browser` 172/0 (320/390/768/1280, en/bn, 16 to 24px); journey-note-pane 315/12, audit-part58 720/0 and audit-part60 1250/15 are identical to clean main, journey-tray 227/0; mutation fails 16.
+
+## v17.22 — 25 Dec 2026 (Sydney) — Writing sheet: the two tool rows fit at larger text (J173, #2118)
+
+On a 320px phone row 1 needed more room than it had, and with larger text row 2 ran off the screen on 600-700px screens. Row 1 gains a third step (the Tools switch keeps its switch and drops its word; its name stays in aria-label). Row 2 is now measured the same way: its words go first, then the letter style gives way, and the unit keeps at least 4em. QR-own `app/js/writing-sheet.js`. New suite `writing-sheet-rows-larger-text-browser` 688/0; `writing-sheet-unit-toolbar` 54/0; `writing-sheet-popout` 330/12 and `writing-sheet` 212/2 identical to clean main by name; my mutation (drop the third step) fails 16.

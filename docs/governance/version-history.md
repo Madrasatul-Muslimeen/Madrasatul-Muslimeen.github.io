@@ -1332,3 +1332,4 @@ total). Allocated by the MMSA Architect.
 17.19: Ayah card Approach numbers. Allocated by the MMSA Architect.
 17.20: ONE Ayah View direction. Allocated by the MMSA Architect.
 17.21: Journey view row larger text. Allocated by the MMSA Architect.
+17.22: Writing sheet rows larger text. Allocated by the MMSA Architect.
