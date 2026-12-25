@@ -27,13 +27,13 @@ Update this file at the end of each job and before you stop.
 - **Sandbox note:** `allocate-version.py` falls back to the UTC date. Set `APP_VERSION_DATE` by hand. The test server dies on a worker
   restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
   `node tools/apps/serve-app.mjs build/qr &`.
-- **Leads:** QR Lead 15 `session_01PL2xbKm95vbDmQ7vcPv7iq` (queue J165, J164, J168, J167; J166 was done by the Architect). The next Hadith Lead comes through the Owner.
+- **Leads:** QR Lead 16 `session_01PL2xbJYjgmbXrpJVzrvLGW` (took over from Lead 15 on 25 Dec; drives the four PRs below; Lead 15 is finished). J166 was done by the Architect. The next Hadith Lead comes through the Owner.
 - **NOT DONE, do first:** (1) PCF `p/mmsa.monitor` is stale (describes v17.05): rewrite it. (2) PCF What's New lines are NOT written for v16.90 to v17.10: the `manual` list is
   about 207KB, needs one whole-array write after id `wn-head` (ids `wn-vXXYY`), or ask the PCA. (3) Check `main`'s checks after v17.08, v17.09, v17.10 (not looked at).
 
 ## Open pull requests and the queue, in order
 
-1. **Review and release QR Lead 15's PRs as they arrive** (J165 Read on tablet, J164 Read on full screen tablet, J168 Learn next Connector words, J167 WbW by Page). Method: fetch `refs/pull/N/head`, merge into a test branch from fresh `origin/main` (take `--theirs` on `app/offline-files.json` and regenerate), read the diff, run the PR's suite and neighbours by exit code, one hand mutation of your own, `node tools/apps/apps-build-check.mjs`, then release.
+1. **Review and release these four READY PRs, in order: #2085 (J165 Read on tablet one row), #2087 (J164 Read on full-screen tablet keeps play/stop), #2088 (J168 Learn next Connector words list; the Bangla wording awaits the Owner, PCF J168 n168b), #2090 (J167 WbW on a Page unit: "Study this page"; shared file bn.js only, two new Quran keys).** Each is against v17.10, so merge order matters for `app/offline-files.json` only (regenerate). Method: fetch `refs/pull/N/head`, merge into a test branch from fresh `origin/main` (take `--theirs` on `app/offline-files.json` and regenerate), read the diff, run the PR's suite and neighbours by exit code, one hand mutation of your own, `node tools/apps/apps-build-check.mjs`, then release.
 2. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). For the next Hadith Lead.
 3. **Known baseline, left alone:** the shared ayah-copy header is about 10px too wide at 320px, English, 24px text (shared; a possible job).
 4. **#1454** leave alone. #2049, #2051, #2081 are closed.
@@ -86,8 +86,8 @@ rule: read CLAUDE.md BY SECTION only and docs/reports/2026-12-19-MMSA-SESSION-HA
 First do the three "NOT DONE" items in "Where things stand" (PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa: field monitor first and last;
 What's New is the `manual` list, new item right after id wn-head, id wn-vXXYY; every write pinned with ifVersion and a full UTC `at`). Then work the queue
 in "Open pull requests and the queue" with the RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without
-waiting for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST call. Tell QR Lead 15
-(session_01PL2xbKm95vbDmQ7vcPv7iq) your session id. Next free version: v17.11. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright
+waiting for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST call. Tell QR Lead 16
+(session_01PL2xbJYjgmbXrpJVzrvLGW) your session id. Next free version: v17.11. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright
 node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root. Hand over at about 30% context USED (not 70%).
 
 ## Releases since this handover was written
