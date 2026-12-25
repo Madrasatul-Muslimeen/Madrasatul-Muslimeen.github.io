@@ -62,6 +62,15 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     border-radius: 999px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E;
   }
   .view-toggle-btn[aria-pressed="true"] { background: #1F3A6E; color: #fff; }
+  /* PCF MSA J172 (QR Lead audit, the MSA Architect's Option 2, 25 Dec 2026): the three views sit in their own wrapper,
+     which takes the row's middle exactly as the three buttons did (so normal text is unchanged). When a word would be cut
+     (phone text set larger), fitViewRow() adds .vt-own-line: ← and ⋯ stay on line 1 and the three views take a tidy
+     line of their own, each at least its word's width. */
+  .view-toggle-views { display: flex; gap: 0.3rem; flex: 1 1 0; min-width: 0; align-items: center; }
+  #viewToggle.vt-own-line { flex-wrap: wrap; row-gap: 0.4rem; }
+  #viewToggle.vt-own-line .view-toggle-views { order: 3; flex: 1 0 100%; flex-wrap: wrap; row-gap: 0.3rem; }
+  #viewToggle.vt-own-line .view-toggle-btn { flex: 1 0 auto; }
+  #viewToggle.vt-own-line .page-menu-wrap { margin-left: auto; }
 
   #emptyMsg { color: #666; font-size: 0.9rem; margin: 1rem 0; }
 
@@ -557,9 +566,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     <div id="listPane">
     <div id="viewToggle" role="group" aria-label="View">
       <a id="backLink" href="quranrevival.html?navBack=1" title="Go back" aria-label="Go back"><span aria-hidden="true">←</span></a>
+      <span class="view-toggle-views"><!-- PCF MSA J172: the three views' own wrapper (see fitViewRow) -->
       <button type="button" class="view-toggle-btn" data-view="folders">Folders</button>
       <button type="button" class="view-toggle-btn" data-view="timeline">Timeline</button>
       <button type="button" class="view-toggle-btn" data-view="path">Path</button>
+      </span>
       <span class="bar-palette-wrap page-menu-wrap" data-bar-palette-wrap="pageMenu">
         <button type="button" class="folder-menu-btn bar-palette-toggle" data-bar-palette-toggle="pageMenu" aria-haspopup="true" aria-expanded="false" title="More" aria-label="More">⋯</button>
         <div class="bar-palette" data-bar-palette="pageMenu">
@@ -861,6 +872,25 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     const readOnlyMsg = document.getElementById("readOnlyMsg");
     const pageStatusMsg = document.getElementById("pageStatusMsg");
     const viewToggle = document.getElementById("viewToggle");
+    // PCF MSA J172: with the phone's text set larger, Folders / Timeline / Path were cut ("Folde", "Timeli") on a phone.
+    // Measure the words on the one-line row; only if one is cut do the three views take a line of their own.
+    const fitViewRow = () => {
+      viewToggle.classList.remove("vt-own-line");
+      const cut = [...viewToggle.querySelectorAll(".view-toggle-btn")].some((b) => b.clientWidth > 0 && b.scrollWidth > b.clientWidth + 1);
+      if (cut) viewToggle.classList.add("vt-own-line");
+    };
+    let fitViewRowQueued = false;
+    const queueFitViewRow = () => { if (fitViewRowQueued) return; fitViewRowQueued = true; requestAnimationFrame(() => { fitViewRowQueued = false; fitViewRow(); }); };
+    if (typeof ResizeObserver === "function") {
+      const fitObs = new ResizeObserver(queueFitViewRow);
+      fitObs.observe(viewToggle);
+      fitObs.observe(document.documentElement);
+    }
+    // A label translated (Bangla) after this runs changes the words without changing the row's size: watch the text too.
+    if (typeof MutationObserver === "function") new MutationObserver(queueFitViewRow).observe(viewToggle, { childList: true, characterData: true, subtree: true });
+    addEventListener("resize", queueFitViewRow);
+    document.fonts?.ready?.then(queueFitViewRow);
+    queueFitViewRow();
     const viewFolders = document.getElementById("viewFolders");
     const viewTimeline = document.getElementById("viewTimeline");
     const viewPath = document.getElementById("viewPath");
