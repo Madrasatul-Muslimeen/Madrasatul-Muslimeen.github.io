@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.29", date: "27 Dec 2026", lines: ["In the teacher's view of what students marked, each student now shows the eight levels of understanding, and the \"marked by most students\" list counts every level but Easy; an old Done counts as Easy and nothing saved is changed (J183)."] },
   { v: "17.25", date: "26 Dec 2026", lines: ["On the Āyah card, the difficulty chips are now eight levels of understanding (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions) under the title \"Mark Your Level of Understanding\"; an old Done reads as Easy. \"Related hadith\" and \"Connected āyāt\" now match the card's other titles (J183)."] },
   { v: "17.22", date: "25 Dec 2026", lines: ["The Writing sheet's two tool rows now fit a small phone: the ✕ no longer covers 🗑, and with larger text the second row steps down instead of running off the screen (J173)."] },
   { v: "17.21", date: "25 Dec 2026", lines: ["In Mapping My Journey, with your phone's text set larger, Folders, Timeline and Path are no longer cut: they take a line of their own under ← and ⋯ (J172)."] },

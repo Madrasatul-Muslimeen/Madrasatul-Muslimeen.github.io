@@ -3,7 +3,7 @@
 // PURE: imports nothing but the mark vocabulary, reads and writes nothing, touches no DOM. Given each student's
 // own marks documents' `entries` (ayah-keys-data.js's loadPersonSurahKeys / loadPersonHadithKeys), it says:
 //   - per student, how many āyāt, Qur'an words, hadith and hadith words carry each mark (Difficult, Need
-//     practice, Done) -- an item with two marks counts once under each;
+//     practice, Done) -- an item with two levels counts once under each (J183 step 3b: the eight levels; Done is read as Easy);
 //   - "marked by most students": every āyah, word, hadith and hadith word that at least one student marked
 //     Difficult or Need practice, ordered by how many DISTINCT students did (ties by the unit key, so the order is
 //     the same on every device). Done is "known / studied", the opposite of a difficulty, so it never ranks an
@@ -13,15 +13,15 @@
 // would be a corrupt row and is ignored, never counted. The hadith document is one collection's, the whole of it:
 // its counts do not depend on the sūrah picked.
 
-import { MARK_IDS, marksIn } from "./ayah-keys.js";
+import { LEVEL_IDS, levelsIn } from "./ayah-keys.js";
 
 /** The four kinds of item a mark can sit on, in the order the view shows them. */
 export const KEY_KINDS = Object.freeze(["ayah", "qword", "hadith", "hadithword"]);
 
-/** The marks that make an item a difficulty (Done is not one). */
-export const DIFFICULTY_MARKS = Object.freeze(MARK_IDS.filter((m) => m !== "done"));
+/** The levels that make an item a difficulty (J183 step 3b: every level but Easy; an old `done` is read as Easy, so it is not one). */
+export const DIFFICULTY_MARKS = Object.freeze(LEVEL_IDS.filter((m) => m !== "easy"));
 
-const zero = () => Object.fromEntries(MARK_IDS.map((m) => [m, 0]));
+const zero = () => Object.fromEntries(LEVEL_IDS.map((m) => [m, 0]));
 
 /**
  * The kind and parts of one unit key, or null when it is not a key the view counts for `surah`.
@@ -49,7 +49,7 @@ export function parseKeyUnit(unitKey, surah) {
  * key ids) or null/undefined when nothing is marked. A student whose read failed carries `error` and is listed
  * with no counts.
  * Returns { surah, students: [{ personId, name, error, counts: { ayah: {hard,practice,done}, qword, hadith,
- * hadithword }, total }], mostMarked: [{ unitKey, kind, ...parts, students, byMark: {hard,practice,done} }] }.
+ * hadithword }, total }], mostMarked: [{ unitKey, kind, ...parts, students, byMark: {easy,little-hard,hard,practice,...} }] }.
  */
 export function teacherViewModel(students, surah) {
   const rows = [];
@@ -62,12 +62,12 @@ export function teacherViewModel(students, surah) {
         for (const [unitKey, ids] of Object.entries(doc || {})) {
           const parsed = parseKeyUnit(unitKey, surah);
           if (!parsed) continue;
-          const marks = marksIn(ids);
+          const marks = levelsIn(ids);
           if (!marks.length) continue;
           total++;
           for (const m of marks) counts[parsed.kind][m]++;
           let row = tally.get(unitKey);
-          if (!row) { row = { parsed, who: new Set(), byMark: Object.fromEntries(MARK_IDS.map((m) => [m, new Set()])) }; tally.set(unitKey, row); }
+          if (!row) { row = { parsed, who: new Set(), byMark: Object.fromEntries(LEVEL_IDS.map((m) => [m, new Set()])) }; tally.set(unitKey, row); }
           for (const m of marks) row.byMark[m].add(s.personId);
           if (marks.some((m) => DIFFICULTY_MARKS.includes(m))) row.who.add(s.personId);
         }
@@ -79,7 +79,7 @@ export function teacherViewModel(students, surah) {
     .filter(([, r]) => r.who.size > 0)
     .map(([unitKey, r]) => ({
       unitKey, ...r.parsed, students: r.who.size,
-      byMark: Object.fromEntries(MARK_IDS.map((m) => [m, r.byMark[m].size])),
+      byMark: Object.fromEntries(LEVEL_IDS.map((m) => [m, r.byMark[m].size])),
     }))
     .sort((a, b) => b.students - a.students || (a.unitKey < b.unitKey ? -1 : a.unitKey > b.unitKey ? 1 : 0));
   return { surah, students: rows, mostMarked };

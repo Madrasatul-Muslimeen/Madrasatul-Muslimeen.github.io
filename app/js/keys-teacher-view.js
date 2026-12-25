@@ -3,7 +3,7 @@
 //
 // renderKeysTeacherView(host, { db, ctx, people, lang }) draws, for one sūrah (a picker, 1-114, default 1):
 //   - one row per student in `people` (the students the viewer may record for: monitor.html's own scoped roster),
-//     with how many āyāt, Qur'an words, hadith and hadith words they marked Difficult, Need practice and Done, and a
+//     with how many āyāt, Qur'an words, hadith and hadith words they marked at each level of understanding, and a
 //     "Show on wheel" link;
 //   - "Marked by most students": what most students marked Difficult or Need practice, each linking to its āyah or
 //     hadith with back=1 (the way-back law, decision 86).
@@ -22,7 +22,7 @@
 // Shared component: the QR Lead may place the same view beside the wheel; it needs only a host element.
 
 import { t, num, surahName } from "./i18n.js";
-import { keyName, MARK_IDS } from "./ayah-keys.js";
+import { keyName, LEVEL_IDS } from "./ayah-keys.js";
 import { loadPersonSurahKeys, loadPersonHadithKeys, HADITH_KEY_COLLECTIONS } from "./ayah-keys-data.js";
 import { teacherViewModel, KEY_KINDS } from "./keys-teacher-view-model.js";
 import { getSurahIndex } from "./quran-data.js";
@@ -47,6 +47,12 @@ const CSS = `
 .ktv-chip-hard { background: #fbe3e0; color: #7a1f14; border-color: #e6b3ac; }
 .ktv-chip-practice { background: #fdecc8; color: #5c3a00; border-color: #e5c27a; }
 .ktv-chip-done { background: #d7efdf; color: #1d5a3c; border-color: #9fd0b0; }
+.ktv-chip-easy { background: #d7efdf; color: #1d5a3c; border-color: #9fd0b0; }
+.ktv-chip-little-hard { background: #f3f0c2; color: #5a5410; border-color: #d6cf7e; }
+.ktv-chip-not-understood { background: #e9ddf8; color: #4a2a78; border-color: #c4a8e6; }
+.ktv-chip-reconcile { background: #d9e8fa; color: #1d4a80; border-color: #a6c6ee; }
+.ktv-chip-clarify { background: #d3f0f0; color: #11524f; border-color: #98d2d0; }
+.ktv-chip-questions { background: #f9dcec; color: #7a1f50; border-color: #e6a8cb; }
 .ktv-go { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 0.4rem 0.9rem;
   margin-top: 0.4rem; border-radius: 0.45rem; border: 1px solid #1F3A6E; color: #1F3A6E; background: #fff; text-decoration: none; font-weight: 600; }
 .ktv-go:hover, .ktv-go:focus-visible { background: #1F3A6E; color: #fff; }
@@ -95,7 +101,7 @@ function refLabel(item) {
 }
 
 function chips(counts, lang) {
-  return MARK_IDS.map((m) => el("span", `ktv-chip ktv-chip-${m}`, `${keyName(m, lang)} ${num(counts[m] || 0)}`));
+  return LEVEL_IDS.map((m) => el("span", `ktv-chip ktv-chip-${m}`, `${keyName(m, lang)} ${num(counts[m] || 0)}`));
 }
 
 const refused = (err) => err && (err.code === "permission-denied" || /permission/i.test(String(err.message || "")));
@@ -109,7 +115,7 @@ export function renderKeysTeacherView(host, { db, ctx, people, lang = "en" } = {
   host.textContent = "";
   const root = el("div", "ktv");
   root.setAttribute("data-ktv", "");
-  root.appendChild(el("p", "ktv-lede", t("Your students mark āyāt, words and hadith for themselves: Difficult, Need practice or Done. Here you see each student's marks for one sūrah, and their hadith marks.")));
+  root.appendChild(el("p", "ktv-lede", t("Your students mark āyāt, words and hadith with their level of understanding. Here you see each student's marks for one sūrah, and their hadith marks.")));
   const pick = el("label", "ktv-pick", t("Sūrah"));
   const select = el("select");
   select.setAttribute("data-ktv-surah", "");
@@ -190,7 +196,7 @@ export function renderKeysTeacherView(host, { db, ctx, people, lang = "en" } = {
     body.appendChild(list);
 
     body.appendChild(el("h3", null, t("Marked by most students")));
-    body.appendChild(el("p", "ktv-n", t("What your students marked Difficult or Need practice, most students first. Done is counted beside it.")));
+    body.appendChild(el("p", "ktv-n", t("What your students marked at any level but Easy, most students first. Easy is counted beside it.")));
     if (!model.mostMarked.length) {
       body.appendChild(el("p", "ktv-n", t("Nothing in this sūrah or the hadith is marked Difficult or Need practice yet.")));
       return;
