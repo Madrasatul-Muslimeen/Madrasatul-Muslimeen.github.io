@@ -1,6 +1,6 @@
 // Word groups in Learn next (the Owner, 14 Dec 2026: "Build a lists of words with meaning, uses, Ayah references, study
 // pathways for prepositions, with same study progress connected to word card", then "Build with all pathway and attach
-// this in Vocab list", then "Also build another list of كَنَ variety", then, for six more groups, "Do all. Ma Shaa Allah", then "Add قَلَ group too. In كَنَ group, add all those different forms of it"). An item may carry `forms`: every written form with its count. One file per group under tools/quran-data-pull/output/word-groups/, fetched on FIRST USE only
+// this in Vocab list", then "Also build another list of كَنَ variety", then, for six more groups, "Do all. Ma Shaa Allah", then "Add قَلَ group too. In كَنَ group, add all those different forms of it", then, PCF MSA J168, a Connector words list: "Joining + linking"; built by tools/quran-data-pull/build-word-group-connectors.mjs). An item may carry `forms`: every written form with its count. One file per group under tools/quran-data-pull/output/word-groups/, fetched on FIRST USE only
 // (I9), then cached. Read-only: no Firestore here. The page writes the marks through the Word card's own lemma mark.
 //
 // A group file ("word-group:v1"): items (each with a mark `key`: the dictionary word, or "prefix:" + the letter for a
@@ -16,6 +16,7 @@ export const WORD_GROUPS = Object.freeze([
   { id: "questions", en: "Question words", bn: "প্রশ্নবোধক শব্দ" },
   { id: "negation", en: "Negation words", bn: "না-বোধক শব্দ" },
   { id: "conditions", en: "Condition words", bn: "শর্তবোধক শব্দ" },
+  { id: "connectors", en: "Connector words", bn: "সংযোজক শব্দ" }, // PCF MSA J168 (the Owner, 24 Dec 2026: "Joining + linking"); the Bangla name awaits the Owner's check
 ]);
 export const WG_STATES = Object.freeze(["not_started", "learning", "practising", "achieved", "mastered"]);
 const cache = new Map();
