@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.20", date: "25 Dec 2026", lines: ["The ONE Ayah View now says what it is: \"ONE Ayah View\" on the left of the āyah's title, ‹ › on its right to go to the previous or next āyah, and the ⓘ note under the āyah (J174)."] },
   { v: "17.16", date: "25 Dec 2026", lines: ["In the Asma ul Husna app, the tabs, Back, \"Mark as studied\" and the cited āyāt and hadith now grow when your phone's text is set larger, and on a small phone the title no longer runs under the EN and Night switches (J171)."] },
   { v: "17.15", date: "25 Dec 2026", lines: ["In Explore ▸ Asma ul Husna, a Name's page (its āyāt, hadith and groups) now grows when your phone's text is set larger, and its 📖 Qur'an buttons are big enough for a finger (J170)."] },
   { v: "17.14", date: "25 Dec 2026", lines: ["On a Page unit, Word by Word now offers \"Study this page\": the whole page opens in Read on with the words under every āyah (J167)."] },
