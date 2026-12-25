@@ -29906,7 +29906,6 @@
         syncAyahSelect();
         prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== "b";
         nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== "a";
-        oavPrevBtn.disabled = prevAyahBtn.disabled; oavNextBtn.disabled = nextAyahBtn.disabled; // J174: the row's own ‹ ›
         ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangsFor(currentSurahNum, currentAyahNum), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {
           tajweedOn: tajweedToggle.checked,
           langs: translationLangsFor(currentSurahNum, currentAyahNum),
@@ -29914,6 +29913,8 @@
           wordCardInteractive: true,
           surahNumber: currentSurahNum,
         }, currentHalf());
+        // J174: the row's own ‹ › copy the bar's ⏮ ⏭ (set just above; kept apart from them so QR's own edit of those lines still fits).
+        oavPrevBtn.disabled = prevAyahBtn.disabled; oavNextBtn.disabled = nextAyahBtn.disabled;
         // The Owner, 15 Nov 2026: the status stripe (Approaches, Notes, Words marked, QCR, Asma) sits beside the āyah number here too.
         ayahPanels.querySelector(".ayah-num-row")?.insertAdjacentHTML("afterbegin", ayahStripeHtml(currentSurahNum, currentAyahNum) + trSwitchHtml(currentSurahNum, currentAyahNum));
         scheduleStripeData();
