@@ -8,7 +8,7 @@
 //   nowbw      the words are not turned on for the page        -> "every āyah of the page has its words under it"
 //   noback     no way back to the walk                         -> "a visible Back to the walk"
 //   nohold     the walk forgets the page study                 -> "back at the walk: the question, over the page"
-//   norestore  the reader's WbW choice is not restored         -> "the reader's own view is back"
+//   norestore  the reader's WbW choice is not restored         -> "[en 834] the reader's own Read on is back: Word by Word off, as they left it"
 //   allunits   a Range is offered the page card too            -> "[Range] still asks which āyah"
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -95,6 +95,18 @@ for (const [lang, width] of [["en", 390], ["en", 834], ["en", 1280], ["bn", 390]
     // the walk then records for the page itself: the record screen's stages are there
     await page.evaluate(() => document.querySelector('#approachWalkHost [data-aw="skip"]')?.click()); await page.waitForTimeout(300);
     check(`${tag} Skip to record offers the stages for the page`, await page.evaluate(() => document.querySelectorAll("#approachWalkHost [data-aw-stage]").length > 0));
+    if (width === 834) {
+      // this reader keeps Word by Word OFF in Read on: the page study turned it on for the walk only, so their own Read on shows no words again
+      await page.evaluate(() => document.querySelector('#approachWalkHost [data-aw="leave"]')?.click()); await page.waitForTimeout(400);
+      if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
+      await page.click("#tabReadBtn"); await page.waitForTimeout(1200);
+      await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (!c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } });
+      await page.waitForFunction(() => document.querySelectorAll("#pageViewContainer .meaning-ayah").length > 0, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(600);
+      const own = await page.evaluate(() => ({ n: document.querySelectorAll("#pageViewContainer .meaning-ayah:not(.out)").length, words: [...document.querySelectorAll("#pageViewContainer .meaning-ayah:not(.out) .wbw-strip")].filter((e) => e.getBoundingClientRect().height > 0).length,
+        box: document.querySelector('#readMeaningLayersSlot [data-meaning-layer="wbw"]')?.checked }));
+      check(`${tag} the reader's own Read on is back: Word by Word off, as they left it`, own.n > 0 && own.words === 0 && own.box === false, JSON.stringify(own));
+    }
     check(`${tag} no page errors`, o.errors.length === 0, o.errors.join(" | "));
   } catch (err) { check(`${tag} the run finished`, false, String(err)); }
   await o?.ctx.close();
