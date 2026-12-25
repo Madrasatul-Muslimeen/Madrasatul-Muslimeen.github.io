@@ -113,3 +113,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.10** (2026-12-24): Catalogue Approaches Guide opens wide.
 - **v17.11** (2026-12-25): Read on tablet bar one row.
 - **v17.12** (2026-12-25): Read on full-screen tablet bar keeps play and stop.
+- **v17.13** (2026-12-25): Connector words list.
