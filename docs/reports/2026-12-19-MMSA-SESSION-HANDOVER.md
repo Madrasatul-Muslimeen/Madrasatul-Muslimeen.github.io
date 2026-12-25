@@ -14,35 +14,29 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (21 Dec 2026, 2:30 pm Sydney)
+## Where things stand (25 Dec 2026, Sydney)
 
-- **Live:** v17.03 on `main` (release PR #2070 from #2069, J157). **The v17 line is open** (the Owner, 21 Dec: "Yes"),
-  and v16 is archived as `legacy-v16/` (v16.99, merge 08bc6d7a; brief-integrity checks it file by file).
-  Released by Architect `session_01PL2xbKYCTrYmSUqRcawyoy`: v16.90 to v16.99, v17.01 (#2063 + legacy-v16),
-  v17.02 (#2066, J155 Study time Bangla, 171 new keys for the Owner's check), v17.03 (#2069, J157).
-- **Next free version: v17.04.**
-- **Sandbox note:** `allocate-version.py` falls back to the UTC date (tzdata missing). Set `APP_VERSION_DATE` to the
-  Sydney date by hand on every release. The test server dies on a worker restart: suites then fail 0/N with
-  ERR_CONNECTION_REFUSED, so restart it.
-- **Leads:** QR Lead 13 `session_01PL2xbJGCkmMJVHvkv7rS8P` (Quran Study audit: Mushaf, Explore, Approach card,
-  Records, then J119); no open QR PRs. The next Hadith Lead comes through the Owner.
-- **PCF What's New lines are NOT written for v16.90 to v17.03.** The `manual` list is about 207KB (720 items) and
-  needs a whole-array write; do it in one careful write, or ask the PCA.
+- **Live:** v17.10 on `main` (PR 2084, merge 7a762d6). Released by Architect `session_01PL2xbKnqHZ6wp4xJim28p7`:
+  v17.04 (People invites: Name, Edit, Archive/Restore, J: the People window, DONE), v17.05, v17.06, v17.07 (QR Lead
+  13/14 larger-text audit), v17.08 (J162), v17.09 (J163 QR Install card; the Architect added a wait for the first-visit
+  splash in `tools/apps/qr-verify/install-browser.mjs`), v17.10 (J166 Catalogue Approaches Guide opens wide).
+- **Next free version: v17.11.**
+- **Release tool call shape:** `APP_VERSION_DATE=<Sydney date> python3 tools/governance/allocate-version.py 17.NN 17.MM "SHORT" "NOTE" "$(cat /tmp/ms)" "$(cat /tmp/cl)"` (version WITHOUT the `v`; a `v` gives `vv`),
+  then `python3 -I tools/governance/release-card.py 17.NN`, `node tools/offline/build-offline-files.mjs`, commit, push `release-v17.NN`, open a
+  NON-draft PR, wait for CI. Only `brief-integrity`, `programme-ledger`, `programme-ledger-mutations` fail pre-merge: comment that, then merge pinned to the head SHA as the LAST call.
+- **Sandbox note:** `allocate-version.py` falls back to the UTC date. Set `APP_VERSION_DATE` by hand. The test server dies on a worker
+  restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
+  `node tools/apps/serve-app.mjs build/qr &`.
+- **Leads:** QR Lead 15 `session_01PL2xbKm95vbDmQ7vcPv7iq` (queue J165, J164, J168, J167; J166 was done by the Architect). The next Hadith Lead comes through the Owner.
+- **NOT DONE, do first:** (1) PCF `p/mmsa.monitor` is stale (describes v17.05): rewrite it. (2) PCF What's New lines are NOT written for v16.90 to v17.10: the `manual` list is
+  about 207KB, needs one whole-array write after id `wn-head` (ids `wn-vXXYY`), or ask the PCA. (3) Check `main`'s checks after v17.08, v17.09, v17.10 (not looked at).
 
 ## Open pull requests and the queue, in order
 
-1. **People window (the Owner's answer, 21 Dec 2026, 2:30 pm Sydney): "People: Archive. Edit: all."** Add a Name
-   column beside the email; **delete = Archive** (I4/D6: no client-side delete; archived, never destroyed); **edit =
-   every field** the window shows (name, role and the rest). Roles and tenancy are Owner Control Gates and the Owner
-   has now answered, but check what the Firestore Rules allow for `tenantPeople` updates BEFORE building
-   (`rules-authorisation-executable.mjs`): a field the Rules do not let the client change needs a Rules change, which
-   is its own Owner Control Gate (the Owner's GitHub approval to publish). Build it as a Builder round or yourself.
-2. **QuranRevival installable:** quranrevival.github.io ALREADY ships qr.webmanifest and /app/sw.js. Still ask what
-   the Owner meant: People window inside QR / a visible Install button / both.
-3. **#2049 and #2051** are released (v16.94, v16.95); their later commits are only main merges: close them.
-4. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). A hand mutation reading marks back
-   under the HadeethEnc name passed 110/0; the write key is proven. For the next Hadith Lead.
-5. **#1454** leave alone.
+1. **Review and release QR Lead 15's PRs as they arrive** (J165 Read on tablet, J164 Read on full screen tablet, J168 Learn next Connector words, J167 WbW by Page). Method: fetch `refs/pull/N/head`, merge into a test branch from fresh `origin/main` (take `--theirs` on `app/offline-files.json` and regenerate), read the diff, run the PR's suite and neighbours by exit code, one hand mutation of your own, `node tools/apps/apps-build-check.mjs`, then release.
+2. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). For the next Hadith Lead.
+3. **Known baseline, left alone:** the shared ayah-copy header is about 10px too wide at 320px, English, 24px text (shared; a possible job).
+4. **#1454** leave alone. #2049, #2051, #2081 are closed.
 
 ## Waiting on the Owner (do not nag)
 
@@ -87,18 +81,16 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 
 ## Prompt for the next Architect (the Owner pastes this into a fresh session)
 
-Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKYCTrYmSUqRcawyoy, 21 Dec 2026 about
-2:30 pm Sydney). Follow CLAUDE.md's LEAN SESSION START rule: read CLAUDE.md BY SECTION only and
-docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
-PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa (field monitor first and last; What's New is
-the `manual` list, new item right after id wn-head, id wn-vXXYY). Work the queue in the handover's "Open pull
-requests and the queue" in order (first: the People window, Owner's answer "People: Archive. Edit: all.") with its
-RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without waiting
-for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST
-call. Tell QR Lead 13 (session_01PL2xbJGCkmMJVHvkv7rS8P) your session id. Next free version: v17.04.
-Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright node_modules/playwright;
-(setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root; restart it after any worker restart
-(suites then fail 0/N with ERR_CONNECTION_REFUSED). Hand over at about 30% context.
+Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKnqHZ6wp4xJim28p7, 25 Dec 2026). Follow CLAUDE.md's LEAN SESSION START
+rule: read CLAUDE.md BY SECTION only and docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
+First do the three "NOT DONE" items in "Where things stand" (PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa: field monitor first and last;
+What's New is the `manual` list, new item right after id wn-head, id wn-vXXYY; every write pinned with ifVersion and a full UTC `at`). Then work the queue
+in "Open pull requests and the queue" with the RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without
+waiting for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST call. Tell QR Lead 15
+(session_01PL2xbKm95vbDmQ7vcPv7iq) your session id. Next free version: v17.11. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright
+node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root. Hand over at about 30% context USED (not 70%).
+
+## Releases since this handover was written
 - **v16.90** (2026-12-20): Mark the Word six in one row.
 - **v16.91** (2026-12-20): Connected ayat fast with no Note.
 - **v16.92** (2026-12-20): Related hadith Arabic +10%.
@@ -118,3 +110,4 @@ Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwrigh
 - **v17.07** (2026-12-21): Screensaver bar fits larger text.
 - **v17.08** (2026-12-24): Explore QCR and Asma lists grow with larger text.
 - **v17.09** (2026-12-24): QR gets the Install card.
+- **v17.10** (2026-12-24): Catalogue Approaches Guide opens wide.

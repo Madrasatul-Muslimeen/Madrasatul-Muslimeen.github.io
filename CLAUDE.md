@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.09 on `main`** (24 Dec 2026 Sydney, shown as "v17.09 - 24.Dec.2026"). QuranRevival now offers an "Install QuranRevival" card, on its front page and on the Quran page, so it can be added to a phone or computer as its own app. MSA is unchanged (J163 #2081).
+**Current milestone: v17.10 on `main`** (24 Dec 2026 Sydney, shown as "v17.10 - 24.Dec.2026"). In Catalogue ▸ Approaches, the Guide (What / How / Measure) now opens as a wide row under its Approach instead of a one-word-wide column, so its text can be read and edited horizontally (J166).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
