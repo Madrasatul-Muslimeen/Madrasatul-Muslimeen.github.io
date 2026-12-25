@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.15",
+    "version": "17.16",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9359,8 +9359,20 @@
     {
       "version": "17.15",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J170: Asma Name page follows larger text. Built by QR Lead 16.",
+      "integration": {
+        "authorizedOn": "2026-12-25",
+        "integratedOn": "2026-12-25",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.16",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J171: QR Asma app follows larger text. Built by QR Lead 17.",
       "integration": {
         "authorizedOn": "2026-12-25",
         "integratedOn": "2026-12-25",
@@ -9369,8 +9381,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.16",
+  "nextUnallocated": "17.17",
   "nextUnallocatedNote": [
+    "v17.16 was allocated to QR Asma larger text, 2026-12-25.",
     "v17.15 was allocated to Asma Name page larger text, 2026-12-25.",
     "v17.14 was allocated to Word by Word on a Page unit, 2026-12-25.",
     "v17.13 was allocated to Connector words list, 2026-12-25.",
