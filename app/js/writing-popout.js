@@ -54,7 +54,7 @@ const CSS = `
 .wp-full .wp-win[data-mm-float]{left:0!important;top:0!important;width:100%!important;height:100%!important}
 .wp-full .wp-win{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;resize:none}
 .wp-bar{flex:0 0 auto;display:flex;flex-direction:column;gap:4px;padding:6px 4px;background:#1F3A6E;color:#fff}
-.wp-row{display:flex;gap:3px;align-items:center;min-width:0;flex-wrap:nowrap}
+.wp-row{display:flex;gap:3px;align-items:center;min-width:0;flex-wrap:wrap}
 @media (max-width:480px){.wp-bar .wp-tx{display:none}.wp-bar button[data-wp-mode]{padding-left:0.25rem;padding-right:0.25rem}}
 .wp-bar .wp-br{display:none}
 @media (max-width:380px){.wp-bar{flex-direction:row;flex-wrap:wrap;gap:3px}.wp-row{display:contents}.wp-bar .wp-sp{display:none}
