@@ -39,7 +39,7 @@ Data: `tools/hadith-data-pull/output/musnad-translation/` (manifest, one file pe
 
 ## Owner decisions, 25 Dec 2026 (binding on every translator and reviewer)
 
-1. **After رحمه الله:** kept as a transliteration, not translated. English: "Rahimullah" (the Owner's spelling); Bangla: রহিমুল্লাহ।. (The usual spelling is Rahimahullah / রহিমাহুল্লাহ; the Owner is asked to confirm, and until they say otherwise the Owner's spelling stands.) This replaces "may Allah have mercy on him" in c0001 n=22.
+1. **After رحمه الله:** kept as a transliteration, not translated. English: "Rahimahullah"; Bangla: রহিমাহুল্লাহ।. (The Owner first wrote "Rahimullah" and corrected it the same day: "My mistake. It would be Rahimahullah.") This replaces "may Allah have mercy on him" in c0001 n=22.
 2. **The chain of narrators is kept word for word** in both languages: haddathana, akhbarana, 'an and the rest are translated, not summarised ("Chain: A; B; C." is retired). Chunks c0001-c0004 were done the old way and must be redone for the chain before they are finished.
 3. **No reader may see any AI translation except the Owner.** Every translation is hidden by default, and the Owner has a tick for each translation (per hadith, in both languages) that allows readers to see it. Nothing in the app may show a translation, and no translation file may be linked from any page, until the Owner ticks it.
 
