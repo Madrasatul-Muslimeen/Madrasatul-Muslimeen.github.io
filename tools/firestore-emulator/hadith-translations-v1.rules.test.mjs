@@ -61,6 +61,21 @@ test("hadithTranslations candidate Rules: owner-only, hidden until ticked", asyn
     await assertFails(setDoc(doc(otherOwner, "hadithTranslations", id(3)), body(3, { createdBy: "uid-other-owner" }))); // owner of t2, writing t1
     await assertSucceeds(setDoc(doc(owner, "hadithTranslations", id(3)), body(3)));                          // PAIRED: right in every fact
 
+    // UPDATE IS OWNER-ONLY, proved by the ACTOR alone (each uses the actor's OWN uid, so the approvedBy==me check cannot be what refuses it).
+    // id(1) is unticked, id(2) is ticked. Each denial is paired below by the owner's success on the same shape.
+    const ownTick = (uid) => ({ approved: true, approvedBy: uid, approvedAt: new Date("2026-12-26"), updatedAt: new Date("2026-12-26") });
+    await assertFails(updateDoc(doc(prime, "hadithTranslations", id(1)), ownTick("uid-prime")));            // prime ticks as itself
+    await assertFails(updateDoc(doc(student, "hadithTranslations", id(1)), ownTick("uid-student")));        // student ticks as itself
+    await assertFails(updateDoc(doc(prime, "hadithTranslations", id(2)), { approved: false, updatedAt: new Date("2026-12-26") }));   // prime un-ticks
+    await assertFails(updateDoc(doc(student, "hadithTranslations", id(2)), { approved: false, updatedAt: new Date("2026-12-26") })); // student un-ticks
+    await assertFails(updateDoc(doc(prime, "hadithTranslations", id(1)), { en: "prime edit", updatedAt: new Date("2026-12-26") }));    // prime corrects text
+    await assertFails(updateDoc(doc(student, "hadithTranslations", id(1)), { en: "student edit", updatedAt: new Date("2026-12-26") }));// student corrects text
+    // CORRECTION IS EXACT: on an unticked doc the owner may change only en/bn/note/updatedAt -- a stray field is refused.
+    await assertFails(updateDoc(doc(owner, "hadithTranslations", id(1)), { en: "x", approvedBy: "uid-owner", updatedAt: new Date("2026-12-26") }));
+    await assertFails(updateDoc(doc(owner, "hadithTranslations", id(1)), { en: "x", createdBy: "uid-prime", updatedAt: new Date("2026-12-26") }));
+    await assertFails(updateDoc(doc(owner, "hadithTranslations", id(1)), { en: "x", approvedAt: new Date("2026-12-26"), updatedAt: new Date("2026-12-26") }));
+    await assertSucceeds(updateDoc(doc(owner, "hadithTranslations", id(1)), { en: "owner edit", note: "for a scholar", updatedAt: new Date("2026-12-26") })); // PAIRED: the same shape, right in every fact
+
     // TICK: owner only; must stamp approvedBy = me and a timestamp
     const tick = { approved: true, approvedBy: "uid-owner", approvedAt: new Date("2026-12-26"), updatedAt: new Date("2026-12-26") };
     await assertFails(updateDoc(doc(prime, "hadithTranslations", id(1)), tick));
