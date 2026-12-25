@@ -28,7 +28,7 @@ Update this file at the end of each job and before you stop.
   restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
   `node tools/apps/serve-app.mjs build/qr &`.
 - **Leads:** QR Lead 16 `session_01PL2xbJYjgmbXrpJVzrvLGW` (took over from Lead 15 on 25 Dec; drives the four PRs below; Lead 15 is finished). J166 was done by the Architect. The next Hadith Lead comes through the Owner.
-- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Decided 25 Dec (Owner, "No"):** the What's New back-fill (v16.90 to now) in the PMS manual is NOT wanted; do not write it or ask again. Release notes follow the Owner's rule in draft PR 2089 (Home > Version History).
+- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Decided 25 Dec (Owner, "No"):** the What's New back-fill (v16.90 to now) in the PMS manual is NOT wanted; do not write it or ask again. Release notes follow the Owner's rule in CLAUDE.md (🆕 Version History: Home > Version History, "What's NEW in v…").
 - **Release gotcha:** the QR-knowledge bot pushes a "pictures" commit onto a release PR, so a merge pinned to your head gets 409: re-read the PR head and pin to that (it only adds images; CI results of your own commit stand).
 
 ## Open pull requests and the queue, in order
@@ -83,8 +83,8 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 
 Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKnqHZ6wp4xJim28p7, 25 Dec 2026). Follow CLAUDE.md's LEAN SESSION START
 rule: read CLAUDE.md BY SECTION only and docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
-First do the three "NOT DONE" items in "Where things stand" (PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa: field monitor first and last;
-What's New is the `manual` list, new item right after id wn-head, id wn-vXXYY; every write pinned with ifVersion and a full UTC `at`). Then work the queue
+First check "Where things stand" (PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa: field monitor first and last;
+every write pinned with ifVersion and a full UTC `at`; no What's New lines there any more, see CLAUDE.md's 🆕 Version History rule). Then work the queue
 in "Open pull requests and the queue" with the RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without
 waiting for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST call. Tell QR Lead 16
 (session_01PL2xbJYjgmbXrpJVzrvLGW) your session id. Next free version: v17.11. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright
