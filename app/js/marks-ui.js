@@ -71,9 +71,11 @@ function arc(cx, cy, r0, r1, a0, a1) {
 }
 
 /** Counts of each LEVEL across the pieces: { easy, "little-hard", hard, practice, ... } (J183 step 3: an old `done` counts as easy). */
-export function countMarks(pieces, entries) {
-  const c = Object.fromEntries(LEVEL_IDS.map((id) => [id, 0]));
-  for (const p of pieces) for (const m of levelsIn(entries?.[p.key])) c[m]++;
+export function countMarks(pieces, entries, levels = true) {
+  // The Owner (26 Dec 2026): the eight levels are only for the Ayah card and the Hadith card; a WORD keeps the three old marks.
+  const ids = levels ? LEVEL_IDS : MARK_IDS, read = levels ? levelsIn : marksIn;
+  const c = Object.fromEntries(ids.map((id) => [id, 0]));
+  for (const p of pieces) for (const m of read(entries?.[p.key])) c[m]++;
   return c;
 }
 
@@ -82,33 +84,42 @@ export function countMarks(pieces, entries) {
  * (a sūrah of one āyah, an āyah of one word) is drawn as two halves so the arc is never degenerate.
  * Each piece is `<g class="mk-piece" data-mk-go="<index>" role="button" tabindex="0" aria-label="…">`.
  */
-export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "" } = {}) {
+export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "", levels = true } = {}) {
   const S = 360, c = S / 2, n = pieces.length;
   if (!n) return `<p class="mk-wheel-empty" data-mk-wheel-empty>${esc(t("Nothing to show here yet."))}</p>`;
   const gap = n > 200 ? 0 : Math.min(0.012, 0.6 / n);
   // J183 step 3 (the Owner, 26 Dec 2026): eight bands, outer to inner in the order of the levels (Easy outermost). The old `done` band is the Easy band.
-  const bands = LEVEL_IDS.map((id, i) => [id, 176 - i * 8.5 - 7.2, 176 - i * 8.5]);
+  // A word view (levels = false) keeps the three bands it always had: outer Difficult, middle Need practice, inner Done.
+  const bands = levels ? LEVEL_IDS.map((id, i) => [id, 176 - i * 8.5 - 7.2, 176 - i * 8.5]) : [["hard", 150, 174], ["practice", 126, 148], ["done", 104, 124]];
+  const innerId = levels ? "easy" : "done", read = levels ? levelsIn : marksIn, inR = levels ? 108 : 104, outR = levels ? 178 : 176;
   const pathsFor = (a0, a1, r0, r1) => (a1 - a0 > Math.PI * 1.99
     ? [arc(c, c, r0, r1, 0, Math.PI), arc(c, c, r0, r1, Math.PI, 2 * Math.PI - 0.0001)]
     : [arc(c, c, r0, r1, a0, a1)]);
   let lastGroup = null;
   const segs = pieces.map((p, i) => {
     const a0 = (i / n) * 2 * Math.PI + gap, a1 = ((i + 1) / n) * 2 * Math.PI - gap;
-    const have = levelsIn(entries?.[p.key]);
+    const have = read(entries?.[p.key]);
     const names = have.map((m) => keyName(m, lang)).join(", ");
     const effName = effort?.[p.key] === "known" ? "Already Known" : effort?.[p.key] === "little" ? "Little Hard" : effort?.[p.key] === "very" ? "Very Hard" : "";
     const label = `${p.label}${names || effName ? ` · ${[names, effName].filter(Boolean).join(", ")}` : ""}`;
     // MSA · QR J136: a word whose stored effort is "known" or "very" lights the INNER band in its own colour (blue / purple);
     // Learned Easy is the `done` key and keeps the green it always had. `effort` is the reader's map of unit key -> word.
     const eff = effort?.[p.key] === "known" || effort?.[p.key] === "little" || effort?.[p.key] === "very" ? effort[p.key] : null;
-    const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === "easy" && eff) ? " on" : ""}${id === "easy" && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
-    const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, 108, 178, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
+    const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === innerId && eff) ? " on" : ""}${id === innerId && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
+    const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, inR, outR, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
     lastGroup = p.group;
     return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title>${paths}${tick}</g>`;
   }).join("");
-  const cnt = countMarks(pieces, entries);
+  const cnt = countMarks(pieces, entries, levels);
   // The names of the eight counts are in the legend (marksLegendHtml, which also prints the counts).
-  const centre = (centreTop ? `<text x="${c}" y="${c - 44}" text-anchor="middle" class="mk-centre-top" font-size="22">${esc(centreTop)}</text>` : "")
+  const line = (y, id, text) => `<text x="${c}" y="${y}" text-anchor="middle" class="mk-count mk-count-${id}" font-size="13">${esc(text)}</text>`;
+  const centre = !levels ? (centreTop ? `<text x="${c}" y="${c - 34}" text-anchor="middle" class="mk-centre-top" font-size="22">${esc(centreTop)}</text>` : "")
+    + (centreSub ? `<text x="${c}" y="${c - 12}" text-anchor="middle" class="mk-centre-sub" font-size="13">${esc(centreSub)}</text>` : "")
+    + line(c + 8, "hard", `${keyName("hard", lang)} ${num(cnt.hard)}`)
+    + line(c + 26, "practice", `${keyName("practice", lang)} ${num(cnt.practice)}`)
+    + line(c + 44, "done", `${keyName("done", lang)} ${num(cnt.done)}`)
+    + `<text x="${c}" y="${c + 62}" text-anchor="middle" class="mk-count-total" font-size="11">/ ${num(n)}</text>`
+    : (centreTop ? `<text x="${c}" y="${c - 44}" text-anchor="middle" class="mk-centre-top" font-size="22">${esc(centreTop)}</text>` : "")
     + (centreSub ? `<text x="${c}" y="${c - 24}" text-anchor="middle" class="mk-centre-sub" font-size="13">${esc(centreSub)}</text>` : "")
     + `<text x="${c}" y="${c - 6}" text-anchor="middle" class="mk-count-total" font-size="12">/ ${num(n)}</text>`
     // The eight counts: two rows of four coloured numbers in the band colours (names are in the legend and in each number's title).
@@ -126,11 +137,11 @@ export function wireMarksWheel(root, pieces, onGo) {
 }
 
 /** The legend under the wheel (colour swatches with the mark names). */
-export function marksLegendHtml(lang = "en", counts = null) {
+export function marksLegendHtml(lang = "en", counts = null, levels = true) {
   // MSA · QR J136: the word views also show Already Known (blue) and Very Hard (purple) on the inner band.
   const extra = [["known", lang === "bn" ? "আগে থেকেই জানা" : "Already Known"], ["little", lang === "bn" ? "একটু কঠিন" : "Little Hard"], ["very", lang === "bn" ? "খুব কঠিন" : "Very Hard"]]
     .map(([id, name]) => `<span class="mk-legend-item mk-legend-eff"><i class="mk-swatch mk-swatch-eff-${id}"></i>${esc(name)}</span>`).join("");
-  return `<p class="mk-legend" data-mk-legend>${LEVEL_IDS.map((id) => `<span class="mk-legend-item mk-count-${id}" data-mk-level="${id}"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}${counts ? ` ${esc(num(counts[id] ?? 0))}` : ""}</span>`).join("")}${extra}</p>`;
+  return `<p class="mk-legend" data-mk-legend>${(levels ? LEVEL_IDS : MARK_IDS).map((id) => `<span class="mk-legend-item mk-count-${id}" data-mk-level="${id}"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}${counts ? ` ${esc(num(counts[id] ?? 0))}` : ""}</span>`).join("")}${extra}</p>`;
 }
 
 /** CSS for everything above, in the page's own colours; one place, appended once by the page. */

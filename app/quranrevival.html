@@ -12587,8 +12587,8 @@
       const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
       const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
-      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine)); // J183 step 3: the eight counts are in the legend
-      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, title: t("My Level of Understanding") })}</div>`;
+      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine, marksWheelView === "ayat"), marksWheelView === "ayat"); // J183 step 3: the eight counts are in the legend (āyāt only; a word view keeps the three marks, the Owner 26 Dec 2026)
+      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, levels: marksWheelView === "ayat", title: marksWheelView === "ayat" ? t("My Level of Understanding") : "" })}</div>`;
       wireMarksWheel(wheelContainer, pieces, (p) => {
         if (p.go.kind === "ayah") openAyahActionSheet(`${surah}:${p.go.ayah}`);
         else openWordCardForOccurrenceId(`quran-word-occurrence:v1:${surah}:${p.go.ayah}:${p.go.position}`);
@@ -12610,8 +12610,8 @@
       const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
       const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
-      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, viewMarks.marks));
-      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${head}${switchHtml}${marksWheelHtml(pieces, viewMarks.marks, { lang, centreTop: top, centreSub: names[marksWheelView] })}</div>`;
+      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, viewMarks.marks, marksWheelView === "ayat"), marksWheelView === "ayat");
+      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${head}${switchHtml}${marksWheelHtml(pieces, viewMarks.marks, { lang, centreTop: top, centreSub: names[marksWheelView], levels: marksWheelView === "ayat" })}</div>`;
       wheelContainer.querySelectorAll("[data-mk-view]").forEach((b) => b.addEventListener("click", () => { marksWheelView = b.dataset.mkView; renderWheel(); }));
       done();
     }
