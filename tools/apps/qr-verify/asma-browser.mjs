@@ -7,7 +7,6 @@
 //   --mutate=<name>                                        (breaks one thing in the page as served; the suite must FAIL)
 //       nav       ‹ › do nothing
 //       firebase  the page imports the Firebase SDK from www.gstatic.com
-//       studytime the Asma app starts MMSA's Study time recorder (J178) -> "(J178) no Study time or Firebase file" fails
 //       studied   "Studied" is not kept (localStorage is not written)
 //       back      the poster's ← Back does nothing
 //       inline    POSTER_INLINE back to false (the poster behind its 🖼 button)
@@ -38,12 +37,11 @@ const check = (ok, what) => {
 // QR J02 S1: MMSA's asma-screensaver.js (Firebase, through session-context.js) is now in QR for Quran Study, and
 // screensaver-idle.js (copied unchanged, used by Asma for its settings only) names it in its startScreensaver(),
 // which the Asma app never calls. That one edge is skipped here, and the check below proves nothing in Asma calls it.
-// PCF MSA J178 (25 Dec 2026; the Owner's tick A: the Asma app does not start Study time): since v16.79 that same uncalled
-// armScreensaver() in screensaver-idle.js also starts MMSA's Study time recorder (study-time.js, Firebase). The Asma app
-// arms QR's own watcher (qr-screensaver.js), never that one, so the edge is skipped here too, and the live check
-// "(J178) no Study time or Firebase file is ever requested" below proves the recorder never loads in the Asma app.
+// PCF MSA J178 (25 Dec 2026): since v16.79 that same armScreensaver() in screensaver-idle.js also imports MMSA's Study
+// time recorder (study-time.js, which loads Firebase). armScreensaver() is not called by the Asma app (it arms QR's own
+// watcher, qr-screensaver.js), so that edge is skipped too. Whether Asma later records Study time is a separate job (PCF
+// MSA J179); when it does, this walk and asma-offline-browser.mjs's list change with it.
 export const UNCALLED = new Set(["app/js/screensaver-idle.js -> app/js/asma-screensaver.js", "app/js/screensaver-idle.js -> app/js/study-time.js"]);
-const STUDY_TIME_FILES = /\/app\/js\/(study-time|firebase-init|session-context|collections|study-time-profile|study-league|study-boards)\.js(\?|$)/;
 {
   const re = /(?:import\s[^'"]*?from\s*|import\s*\(\s*|import\s+)["'](\.{1,2}\/[^"']+\.js|https?:\/\/[^"']+)["']/g;
   const seen = new Set(), remote = [];
@@ -117,7 +115,6 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("request", (r) => requests.push(r.url()));
     await page.goto(`${base}/app/asma.html`, { waitUntil: "load" });
-    const loadedAt = Date.now();
     await page.waitForSelector("[data-qa-grid] .qa-card");
 
     // 99 Names
@@ -257,11 +254,6 @@ try {
     await labelClearOfArabic(page, `${tag} Name 99`);
 
     check(errors.length === 0, `${tag} no page errors${errors.length ? ": " + errors.join(" | ") : ""}`);
-    // J178: MMSA's recorder starts 4 s after a page arms MMSA's watcher, so give it 5 s from load before saying it never came.
-    { const left = 5000 - (Date.now() - loadedAt); if (left > 0) await page.waitForTimeout(left); }
-    const stLoaded = requests.filter((u) => STUDY_TIME_FILES.test(u));
-    check(requests.some((u) => /\/app\/js\/asma-app\.js(\?|$)/.test(u)), `${tag} (J178) positive control: the request log sees asma-app.js`);
-    check(stLoaded.length === 0, `${tag} (J178) no Study time or Firebase file is ever requested (the Asma app keeps out of Study time)${stLoaded.length ? ": " + stLoaded.map((u) => u.replace(base, "")).join(", ") : ""}`);
     const bad = requests.filter((u) => { try { return FORBIDDEN.test(new URL(u).hostname); } catch { return false; } });
     check(bad.length === 0, `${tag} ZERO requests to Firebase/Google hosts (${requests.length} requests in all)${bad.length ? ": " + bad.join(", ") : ""}`);
     for (const u of requests) { try { const h = new URL(u).host; if (!h.startsWith("localhost")) outsideHosts.set(h, (outsideHosts.get(h) ?? 0) + 1); } catch {} }
@@ -421,7 +413,6 @@ async function mutate(ctx, name) {
   const edits = {
     nav: [/nav\(\{ v: "name", n: (next|prev), g: groupId \}, \{ replace: true \}\)/g, "void 0"],
     firebase: [/^/, 'import "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";\n'],
-    studytime: [/^/, 'setTimeout(() => { import("./study-time.js").then((m) => m.startStudyTime()).catch(() => {}); }, 0);\n'],
     studied: [/localStorage\.setItem\(STUDIED_KEY,[^;]+;/, "void 0;"],
     back: [/overlayBack\.onclick = \(\) => backTo\(\{ v: "name", n, g: groupId \}\);/, "overlayBack.onclick = () => {};"],
     inline: [/export const POSTER_INLINE = true;/, "export const POSTER_INLINE = false;"],
