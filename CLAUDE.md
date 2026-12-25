@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.15 on `main`** (25 Dec 2026 Sydney, shown as "v17.15 - 25.Dec.2026"). In Explore ▸ Asma ul Husna, a Name's page (also-in chips, the managers' QCR/Asma rows) now grows with larger phone text, and its 📖 Qur'an chip is finger-sized, 40px (J170).
+**Current milestone: v17.16 on `main`** (25 Dec 2026 Sydney, shown as "v17.16 - 25.Dec.2026"). QR's Asma ul Husna app grows with larger phone text, and its title no longer runs under the EN and Night switches at 320px (J171).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

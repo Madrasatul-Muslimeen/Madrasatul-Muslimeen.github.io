@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.15 on `main`** (25 Dec 2026 Sydney, shown as "v17.15 - 25.Dec.2026"). In Explore ▸ Asma ul Husna, a Name's page (also-in chips, the managers' QCR/Asma rows) now grows with larger phone text, and its 📖 Qur'an chip is finger-sized, 40px (J170).
+
 **Previous milestone: v17.14 on `main`** (25 Dec 2026 Sydney, shown as "v17.14 - 25.Dec.2026"). On a Page unit, the Word by Word Approach offers "Study this page": the whole page opens in Read on with the words under every āyah, with "Back to the walk" (J167).
 
 **Previous milestone: v17.13 on `main`** (25 Dec 2026 Sydney, shown as "v17.13 - 25.Dec.2026"). Learn next ▸ Word groups gains a Connector words list of 14 words (and, so, then, or, but, rather, until, the words for when), with the same marks as the Word card (J168).
