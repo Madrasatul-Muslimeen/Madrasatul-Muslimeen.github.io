@@ -1321,3 +1321,4 @@ total). Allocated by the MMSA Architect.
 17.08: Explore QCR and Asma lists grow with larger text. Allocated by the MMSA Architect.
 17.09: QR gets the Install card. Allocated by the MMSA Architect.
 17.10: Catalogue Approaches Guide opens wide. Allocated by the MMSA Architect.
+17.11: Read on tablet bar one row. Allocated by the MMSA Architect.
