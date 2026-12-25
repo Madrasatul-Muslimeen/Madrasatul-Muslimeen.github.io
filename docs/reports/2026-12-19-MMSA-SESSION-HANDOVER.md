@@ -115,3 +115,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.12** (2026-12-25): Read on full-screen tablet bar keeps play and stop.
 - **v17.13** (2026-12-25): Connector words list.
 - **v17.14** (2026-12-25): Word by Word on a Page unit.
+- **v17.15** (2026-12-25): Asma Name page larger text.
