@@ -2875,6 +2875,22 @@
      (body.one-ayah-plain: ONE_AYAH_VIEW on and the ONE Ayah view showing) to make the room. */
   #readBar #readInfoBtn { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; width: 40px; height: 40px; box-sizing: border-box; padding: 0; font-size: 1.15rem; }
   #readBar #readInfoBtn[hidden] { display: none; }
+  /* J174: the ONE Ayah view says what it is and where to go -- "ONE Ayah View" left of the title, ‹ › on its right, and the
+     ⓘ note under the āyah. Nothing of it shows anywhere else (Read on, the Mushaf, other units' rows). */
+  .oav-label, .oav-nav, #oneAyahFoot { display: none; }
+  body.one-ayah-plain #singleAyahNavRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+  @media (max-width: 599.98px) { body.one-ayah-plain #singleAyahNavRow { grid-template-columns: max-content minmax(0, 1fr) max-content; } body.one-ayah-plain .oav-label { max-width: 6.5em; } }
+  body.one-ayah-plain #singleAyahNavRow #ayahPosition { margin: 0 !important; text-align: center; min-width: 0; }
+  /* J174: when the title would need more than two lines between the label and ‹ › (a phone with larger text), fitOavRow()
+     adds .oav-stack: the label and ‹ › keep line 1 and the title takes a full-width line under them. */
+  body.one-ayah-plain #singleAyahNavRow.oav-stack { grid-template-columns: max-content minmax(0, 1fr) max-content; grid-template-areas: "label . nav" "title title title"; row-gap: 0.35rem; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-label { grid-area: label; max-width: none; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack #ayahPosition { grid-area: title; }
+  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-nav { grid-area: nav; }
+  body.one-ayah-plain .oav-label { display: block; justify-self: start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: #B8862F; line-height: 1.2; min-width: 0; }
+  body.one-ayah-plain .oav-nav { display: inline-flex; justify-self: end; gap: 0.375rem; }
+  body.one-ayah-plain .oav-nav button { width: 2.5rem; height: 2.5rem; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1; }
+  body.one-ayah-plain #oneAyahFoot { display: block; margin: 1.25rem 0 0.5rem; padding: 0.75rem 0.9rem; border-top: 1px solid rgba(184, 134, 47, 0.35); font-size: 0.9rem; line-height: 1.5; color: #666; text-align: center; }
   @media (max-width: 599.98px) {
     body.one-ayah-plain #readBar #readListBtn .read-list-word { display: none; }
     body.one-ayah-plain.read-from-contents #readBar #readListBtn { padding: 0; width: 40px; min-width: 40px; }
@@ -5802,6 +5818,10 @@
      actions below it take the dividing line instead. */
   .ayah-sheet-header + .ayah-sheet-status[data-ayah-sheet-status] { border-top: 0; margin-top: 0; padding-top: 0.15rem; }
   .ayah-sheet-status[data-ayah-sheet-status] + .ayah-sheet-body { border-top: 1px solid var(--card-line); margin-top: 0.4rem; padding-top: 0.3rem; }
+  /* PCF MSA J177 (the Owner, 25 Dec 2026): Status of Approach sits at the top of the card's lower half, above Take an
+     Approach; Take an Approach takes the dividing line under it. */
+  .ayah-sheet-status.ayah-sheet-status-top { border-top: 0; margin-top: 0; padding-top: 0.15rem; }
+  .ayah-sheet-status-top + .ayah-sheet-body { border-top: 1px solid var(--card-line); margin-top: 0.4rem; padding-top: 0.3rem; }
   /* PCF MSA J70 (the Owner, 22 Oct 2026) -- the card as a window (js/ayah-card-window.js sets [data-ayah-win] from 900px)
      is bars 1-3 and two panes: the full text left, Status / Approach / Progress / Info right (its CSS is in that module).
      Anywhere else -- a phone, a tablet -- the panes are invisible wrappers: no text pane, no splitter, no squeezed bars,
@@ -7647,10 +7667,17 @@
                  It is hidden unless that origin exists, so ordinary Study or
                  Note navigation never shows it. -->
             <div id="wordCardReturnBar" hidden></div>
+            <!-- J174 (the Owner, 25 Dec 2026): "This is AYAH View. Stuck in one Ayah. But regular user not used to it. Therefore,
+                 we should have a direction. 1. Writing 'ONE Ayah View' on the left of the Ayah title, 2. placing nav buttons on the
+                 right. Also 3. Writing the same note that are in INFO button now, at the bottom of the Ayah." Shown in the ONE Ayah
+                 view only (body.one-ayah-plain); ‹ › are the bar's own previous / next āyah (the same handlers). -->
             <div class="row" id="singleAyahNavRow">
+              <span class="oav-label" id="oneAyahLabel">ONE Ayah View</span>
               <div id="ayahPosition" style="align-self:center; font-size:0.85rem; color:#666; margin:0 auto;"></div>
+              <span class="oav-nav"><button type="button" class="secondary qr-ico" id="oavPrevBtn" aria-label="Previous āyah" title="Previous āyah">‹</button><button type="button" class="secondary qr-ico" id="oavNextBtn" aria-label="Next āyah" title="Next āyah">›</button></span>
             </div>
             <div id="ayahPanels"></div>
+            <p class="one-ayah-foot" id="oneAyahFoot">This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah.</p>
             <div id="pageViewContainer" style="display:none;"></div>
           </div><!-- /#studyScreen -->
         </div>
@@ -9319,6 +9346,22 @@
     const mushafToggle = document.getElementById("mushafToggle");
     const mushafNote = document.getElementById("mushafNote");
     const singleAyahNavRow = document.getElementById("singleAyahNavRow");
+    const oavPrevBtn = document.getElementById("oavPrevBtn"), oavNextBtn = document.getElementById("oavNextBtn"); // J174
+    // J174: measure the title on the one-line row; only if it needs more than two lines does it take a line of its own.
+    const oavRow = document.getElementById("singleAyahNavRow"), oavTitle = document.getElementById("ayahPosition");
+    const fitOavRow = () => {
+      if (!oavRow || !oavTitle) return;
+      oavRow.classList.remove("oav-stack");
+      if (!document.body.classList.contains("one-ayah-plain") || !oavTitle.textContent.trim()) return;
+      const cs = getComputedStyle(oavTitle), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25;
+      if (oavTitle.getBoundingClientRect().height > lh * 2.2) oavRow.classList.add("oav-stack");
+    };
+    let oavFitQueued = false;
+    const queueFitOavRow = () => { if (oavFitQueued) return; oavFitQueued = true; requestAnimationFrame(() => { oavFitQueued = false; fitOavRow(); }); };
+    if (oavRow && typeof ResizeObserver === "function") { const ro = new ResizeObserver(queueFitOavRow); ro.observe(oavRow); ro.observe(document.documentElement); }
+    if (oavTitle && typeof MutationObserver === "function") new MutationObserver(queueFitOavRow).observe(oavTitle, { childList: true, characterData: true, subtree: true });
+    if (typeof MutationObserver === "function") new MutationObserver(queueFitOavRow).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    addEventListener("resize", queueFitOavRow);
     const pageViewContainer = document.getElementById("pageViewContainer");
     // Issue #348 -- ONE delegated [data-unit-marker] listener for the whole
     // container's life (wireUnitMarkers() is defined, hoisted, further down
@@ -10593,10 +10636,14 @@
       if (!quranTrackables.length) return `<option value="">${t("(no Quran Approaches yet)")}</option>`;
       const groups = groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc));
       return groups.map((sec) => {
-        const label = langText(sec.name, getAppLang(), "");
+        // J176 (the Owner, 25 Dec 2026): "Approach list in Ayah card. Should show the numbers of both sections and
+        // approaches." The same numbers the landing list shows: the section's badge (t("S{n}")) and approachNo().
+        const secName = langText(sec.name, getAppLang(), "");
+        const label = secName && sec.n != null ? `${t("S{n}", { n: num(sec.n) })} · ${secName}` : secName;
         const options = sec.items.map((tr) => {
           const statusId = statusOf(tr.id);
-          const name = langText(tr.name, getAppLang(), tr.id);
+          const no = approachNo(tr);
+          const name = `${no !== "" ? `${num(no)}. ` : ""}${langText(tr.name, getAppLang(), tr.id)}`;
           // Owner, 2 Oct 2026 (a photo of this list, every "Not started" circled):
           // "written 'Not Started' with approaches names, why? Fix." Only real
           // progress is written after a name; Not started says nothing.
@@ -29859,6 +29906,7 @@
         syncAyahSelect();
         prevAyahBtn.disabled = currentAyahNum <= 1 && currentHalf() !== "b";
         nextAyahBtn.disabled = currentAyahNum >= currentSurahData.ayahCount && currentHalf() !== "a";
+        oavPrevBtn.disabled = prevAyahBtn.disabled; oavNextBtn.disabled = nextAyahBtn.disabled; // J174: the row's own ‹ ›
         ayahPanels.innerHTML = bismillahHtmlFor(currentSurahNum, currentAyahNum, { panels, langs: translationLangsFor(currentSurahNum, currentAyahNum), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked }) + layoutAParts(ayah, panels, {
           tajweedOn: tajweedToggle.checked,
           langs: translationLangsFor(currentSurahNum, currentAyahNum),
@@ -31062,6 +31110,9 @@
     nextAyahBtn.addEventListener("click", (ev) => stepAyahInFlow(1, ev));
     prevAyahBtn.addEventListener("click", () => { if (currentAyahNum > 1 || currentHalf() === "b") { stopDrill(); stepAyahBy(-1); renderStudyScreen(); renderWheel(); } });
     nextAyahBtn.addEventListener("click", () => { if (currentAyahNum < currentSurahData.ayahCount || currentHalf() === "a") { stopDrill(); stepAyahBy(1); renderStudyScreen(); renderWheel(); } });
+    // J174: the ONE Ayah view's own ‹ › beside its title do exactly what the bar's previous / next āyah do.
+    oavPrevBtn?.addEventListener("click", () => prevAyahBtn.click());
+    oavNextBtn?.addEventListener("click", () => nextAyahBtn.click());
     // Issue #325 point 2 -- tapping the top-bar reference opens the "This
     // page" card, claiming the printed page as one unit (Owner decision 3).
     // dataset.page is stamped by updateMushafPageRef() only while a real
