@@ -1322,3 +1322,4 @@ total). Allocated by the MMSA Architect.
 17.09: QR gets the Install card. Allocated by the MMSA Architect.
 17.10: Catalogue Approaches Guide opens wide. Allocated by the MMSA Architect.
 17.11: Read on tablet bar one row. Allocated by the MMSA Architect.
+17.12: Read on full-screen tablet bar keeps play and stop. Allocated by the MMSA Architect.
