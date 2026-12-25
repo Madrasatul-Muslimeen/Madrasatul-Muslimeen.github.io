@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =====================================================================
+    // MUSNAD AHMAD AI TRANSLATIONS -- CANDIDATE Rules (Hadith Lead 17L, 25 Dec 2026).
+    //
+    // STATUS: CANDIDATE. NOT MERGED INTO firestore.rules. NOT DEPLOYED. Rules are an
+    // Owner Control Gate and firestore.rules is a protected path: the Owner approved
+    // option B in chat on 25 Dec 2026 ("Yes, approve B, draft the Rules change"); the
+    // MSA Architect reviews and merges this, the Owner publishes it. NOTHING in the
+    // app reads or writes hadithTranslations yet.
+    //
+    // THE OWNER'S RULE: no reader may see any AI translation unless the Owner has
+    // ticked it. So the unit of secrecy is ONE DOCUMENT PER HADITH: a Rules read
+    // decision is all-or-nothing per document, so a document holding many hadith
+    // could not hide the unticked ones. Id: {tenantId}__{collection}__{n}, e.g.
+    // t1__musnad-ahmad__17. Fields: tenantId, collection, n, schemaVersion,
+    // createdBy, createdAt, updatedAt, en, bn (strings), approved (boolean),
+    // approvedAt, approvedBy (set when ticked), note (optional string for a scholar).
+    //
+    // WHO: the Owner (role owner of the tenant) and platformAdmin write and read
+    // everything. Any other member of the tenant reads a document ONLY when
+    // approved == true. A prime is deliberately NOT given write or tick here: the
+    // Owner said "me, the owner". A reader's list query must carry
+    // where("approved","==",true) or Firestore refuses it.
+    //
+    // THE TICK is an update of ONLY approved, approvedAt, approvedBy, updatedAt.
+    // The text (en, bn) can also be corrected by the Owner (update of en, bn, note,
+    // updatedAt) but a correction on an approved document is refused: un-tick first,
+    // so a text readers see is never changed silently under them.
+    // No delete (I4/D6): a translation is withdrawn by un-ticking.
+    //
+    // NOT ENFORCED HERE: that en/bn hold the Owner's terms rule (checked by the
+    // pipeline's lint, outside Rules), and that n matches the id (checked client-side).
+    // The bulk load of ~27,000 documents is an admin import (Admin SDK bypasses Rules),
+    // not a client write; a client create is allowed for the Owner but only unticked.
+    //
+    // A SELF-CONTAINED extract: helpers reproduced from the deployed rules unchanged.
+    // It must never be deployed as a whole file.
+    // =====================================================================
+
+    function signedIn() { return request.auth != null; }
+    function myUid() { return request.auth.uid; }
+    function tenantMemberRef(tenantId) {
+      return /databases/$(database)/documents/tenantMemberUids/$(tenantId + '__' + myUid());
+    }
+    function tenantMemberHeld(tenantId) { return signedIn() && exists(tenantMemberRef(tenantId)); }
+    function tenantMemberDoc(tenantId)  { return get(tenantMemberRef(tenantId)).data; }
+    function myRolesIn(tenantId)        { return tenantMemberHeld(tenantId) ? tenantMemberDoc(tenantId).roles : []; }
+    function hasRoleIn(tenantId, role)  { return role in myRolesIn(tenantId); }
+    function isPlatformAdmin() {
+      return signedIn()
+          && exists(/databases/$(database)/documents/userIndex/$(myUid()))
+          && get(/databases/$(database)/documents/userIndex/$(myUid())).data.get('platformAdmin', false) == true;
+    }
+    function isOwnerIn(tenantId) { return hasRoleIn(tenantId, 'owner'); }
+    function ownerOrAdmin(tenantId) { return isOwnerIn(tenantId) || isPlatformAdmin(); }
+    function anyMemberOf(tenantId) { return myRolesIn(tenantId).size() > 0; }
+
+    // hadithTranslations/{docId} -- NEW. One document per hadith.
+    match /hadithTranslations/{docId} {
+      allow read: if ownerOrAdmin(resource.data.tenantId);
+      allow read: if resource.data.get('approved', false) == true
+                  && anyMemberOf(resource.data.tenantId);
+      // Create: the Owner only, always UNTICKED, nothing but the known fields.
+      allow create: if ownerOrAdmin(request.resource.data.tenantId)
+                    && docId == request.resource.data.tenantId + '__' + request.resource.data.collection + '__' + string(request.resource.data.n)
+                    && request.resource.data.keys().hasOnly(['tenantId', 'collection', 'n', 'schemaVersion', 'createdBy', 'createdAt', 'updatedAt', 'en', 'bn', 'approved', 'note'])
+                    && request.resource.data.keys().hasAll(['tenantId', 'collection', 'n', 'schemaVersion', 'createdBy', 'createdAt', 'en', 'bn', 'approved'])
+                    && request.resource.data.get('schemaVersion', 0) == 1
+                    && request.resource.data.get('createdBy', null) == myUid()
+                    && request.resource.data.get('createdAt', null) is timestamp
+                    && request.resource.data.collection is string
+                    && request.resource.data.n is int
+                    && request.resource.data.en is string && request.resource.data.en.size() <= 20000
+                    && request.resource.data.bn is string && request.resource.data.bn.size() <= 20000
+                    && request.resource.data.approved == false;
+      // Update: the Owner only; identity is frozen; either TICK/UN-TICK or CORRECT TEXT.
+      // `resource != null` keeps a create from tripping this clause.
+      allow update: if resource != null
+                    && ownerOrAdmin(resource.data.tenantId)
+                    && request.resource.data.tenantId == resource.data.tenantId
+                    && request.resource.data.collection == resource.data.collection
+                    && request.resource.data.n == resource.data.n
+                    && (
+                         // the tick (or un-tick)
+                         ( request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved', 'approvedAt', 'approvedBy', 'updatedAt'])
+                           && request.resource.data.approved is bool
+                           && ( request.resource.data.approved == false
+                                || ( request.resource.data.get('approvedBy', null) == myUid()
+                                     && request.resource.data.get('approvedAt', null) is timestamp ) ) )
+                      || // a text correction, refused while the document is ticked
+                         ( resource.data.get('approved', false) == false
+                           && request.resource.data.approved == false
+                           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['en', 'bn', 'note', 'updatedAt'])
+                           && request.resource.data.en is string && request.resource.data.en.size() <= 20000
+                           && request.resource.data.bn is string && request.resource.data.bn.size() <= 20000 )
+                       );
+      // No delete (I4/D6): withdraw a translation by un-ticking it.
+    }
+  }
+}
