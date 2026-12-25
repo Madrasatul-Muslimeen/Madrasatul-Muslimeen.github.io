@@ -10597,10 +10597,14 @@
       if (!quranTrackables.length) return `<option value="">${t("(no Quran Approaches yet)")}</option>`;
       const groups = groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc));
       return groups.map((sec) => {
-        const label = langText(sec.name, getAppLang(), "");
+        // J176 (the Owner, 25 Dec 2026): "Approach list in Ayah card. Should show the numbers of both sections and
+        // approaches." The same numbers the landing list shows: the section's badge (t("S{n}")) and approachNo().
+        const secName = langText(sec.name, getAppLang(), "");
+        const label = secName && sec.n != null ? `${t("S{n}", { n: num(sec.n) })} · ${secName}` : secName;
         const options = sec.items.map((tr) => {
           const statusId = statusOf(tr.id);
-          const name = langText(tr.name, getAppLang(), tr.id);
+          const no = approachNo(tr);
+          const name = `${no !== "" ? `${num(no)}. ` : ""}${langText(tr.name, getAppLang(), tr.id)}`;
           // Owner, 2 Oct 2026 (a photo of this list, every "Not started" circled):
           // "written 'Not Started' with approaches names, why? Fix." Only real
           // progress is written after a name; Not started says nothing.
