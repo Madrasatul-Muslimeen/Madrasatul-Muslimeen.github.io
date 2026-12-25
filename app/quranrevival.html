@@ -15706,7 +15706,9 @@
 
     /** Set the unit exactly as the Study options pickers do, then open Read. */
     async function openReadContentsRow(kind, n) {
-      closeReadContents({ restoreFocus: false }); // a row was chosen: the Read view takes over, not the opener
+      // J175 (the Owner, 25 Dec 2026): "when clicks on a Surah, it shows the home screen first But before it takes to
+      // the reading screen." The list was closed here, BEFORE the surah loaded, so the page under it (Home) showed for
+      // the whole load. It now stays up until the Read view is on screen, and closes then (below).
       stopDrill();
       mushafToggle.checked = true;
       mushafToggle.dispatchEvent(new Event("change"));
@@ -15733,6 +15735,7 @@
         await goToUnitNumber(n);
       }
       openReadingScreen();
+      closeReadContents({ restoreFocus: false }); // a row was chosen: the Read view takes over, not the opener
       // Issue #419 -- set AFTER the stage is on Read (setStageView clears it on
       // leaving Read), so only this route shows the three quick buttons.
       document.body.classList.add("read-from-contents");
@@ -15799,10 +15802,10 @@
     });
     /** The typed āyah (or range): the "Go to" box's own jump, then the Read view on it. */
     async function openReadContentsAyah(row) {
-      closeReadContents({ restoreFocus: false });
       const to = row.dataset.rcTo ? Number(row.dataset.rcTo) : null;
       await goToReference(Number(row.dataset.rcN), Number(row.dataset.rcFrom), to, row.dataset.rcHalf || null);
       openReadingScreen();
+      closeReadContents({ restoreFocus: false }); // J175: only once the Read view is on screen
       await scrollFlowToCurrentAyah();
     }
     readContentsBodyEl?.addEventListener("click", (e) => {
