@@ -5818,6 +5818,10 @@
      actions below it take the dividing line instead. */
   .ayah-sheet-header + .ayah-sheet-status[data-ayah-sheet-status] { border-top: 0; margin-top: 0; padding-top: 0.15rem; }
   .ayah-sheet-status[data-ayah-sheet-status] + .ayah-sheet-body { border-top: 1px solid var(--card-line); margin-top: 0.4rem; padding-top: 0.3rem; }
+  /* PCF MSA J177 (the Owner, 25 Dec 2026): Status of Approach sits at the top of the card's lower half, above Take an
+     Approach; Take an Approach takes the dividing line under it. */
+  .ayah-sheet-status.ayah-sheet-status-top { border-top: 0; margin-top: 0; padding-top: 0.15rem; }
+  .ayah-sheet-status-top + .ayah-sheet-body { border-top: 1px solid var(--card-line); margin-top: 0.4rem; padding-top: 0.3rem; }
   /* PCF MSA J70 (the Owner, 22 Oct 2026) -- the card as a window (js/ayah-card-window.js sets [data-ayah-win] from 900px)
      is bars 1-3 and two panes: the full text left, Status / Approach / Progress / Info right (its CSS is in that module).
      Anywhere else -- a phone, a tablet -- the panes are invisible wrappers: no text pane, no splitter, no squeezed bars,
@@ -10632,10 +10636,14 @@
       if (!quranTrackables.length) return `<option value="">${t("(no Quran Approaches yet)")}</option>`;
       const groups = groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc));
       return groups.map((sec) => {
-        const label = langText(sec.name, getAppLang(), "");
+        // J176 (the Owner, 25 Dec 2026): "Approach list in Ayah card. Should show the numbers of both sections and
+        // approaches." The same numbers the landing list shows: the section's badge (t("S{n}")) and approachNo().
+        const secName = langText(sec.name, getAppLang(), "");
+        const label = secName && sec.n != null ? `${t("S{n}", { n: num(sec.n) })} · ${secName}` : secName;
         const options = sec.items.map((tr) => {
           const statusId = statusOf(tr.id);
-          const name = langText(tr.name, getAppLang(), tr.id);
+          const no = approachNo(tr);
+          const name = `${no !== "" ? `${num(no)}. ` : ""}${langText(tr.name, getAppLang(), tr.id)}`;
           // Owner, 2 Oct 2026 (a photo of this list, every "Not started" circled):
           // "written 'Not Started' with approaches names, why? Fix." Only real
           // progress is written after a name; Not started says nothing.
