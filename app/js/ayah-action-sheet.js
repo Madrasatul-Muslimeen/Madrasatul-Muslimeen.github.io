@@ -569,6 +569,13 @@ export function renderAyahActionSheetHtml({
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-wbwblock>
           ${ayahSectionHtml({ id: "wbw", icon: "🔤", title: t("Word by Word"), open: uiOpen.sec === "wbw", body: `<div data-ayah-sheet-wbwbody>${wordByWordStatusHtml(wordStatus)}</div>` })}
         </div>`;
+  // PCF MSA J177: the Status of Approach block, built once. On the Āyah card it sits ABOVE Take an Approach in its own
+  // wrapper; the opening intro card (Status heading, no wheel button) keeps it where it was.
+  const approachStatusBlockHtml = `
+        <div class="ayah-status-block ayah-sec-group">
+          ${ayahSectionHtml({ id: "status", icon: "📊", title: t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
+            + (intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel><span aria-hidden="true">🎡</span> ${escapeHtml(t("See on the wheel"))}</button>`) })}
+        </div>`;
   const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm, sections: { open: uiOpen.sec } });
   return `
     <div class="ayah-sheet" data-ayah-sheet data-unit-key="${escapeHtml(unitKey)}" role="dialog" aria-modal="true" aria-label="${escapeHtml(ref || t("This āyah"))}">
@@ -602,6 +609,8 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-splitter" data-ayah-sheet-splitter role="separator" aria-orientation="vertical" tabindex="0" aria-label="${escapeHtml(t("Drag to resize the two halves"))}" title="${escapeHtml(t("Drag to resize the two halves"))}"></div>
       <div class="ayah-sheet-pane-info" data-ayah-sheet-paneinfo>
       <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="info"><span aria-hidden="true">🎯</span> ${escapeHtml(t("Status, Approach and Info"))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
+      ${intro?.opening ? "" : `<div class="ayah-sheet-status ayah-sheet-status-top" data-ayah-sheet-status-top>${approachStatusBlockHtml}
+      </div>`}<!-- PCF MSA J177 (the Owner, 25 Dec 2026): "Move 'Status...' above the 'Take...'" -->
       <div class="ayah-sheet-body">${pickerHtml}</div>
       <div class="ayah-sheet-status" data-ayah-sheet-status>
         ${intro?.opening ? `<h3 class="ayah-sheet-section-title">${escapeHtml(t("Status"))}</h3>` : ""}
@@ -609,10 +618,7 @@ export function renderAyahActionSheetHtml({
           ${titleLineHtml({ key: "difficulty", translit: "Mustawa al-Ṣuʿūbah", ar: "مستوى الصعوبة", label: t("Level of Difficulty") })}
           ${marksHtml}
         </div>` : ""}
-        <div class="ayah-status-block ayah-sec-group">
-          ${ayahSectionHtml({ id: "status", icon: "📊", title: t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
-            + (intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel><span aria-hidden="true">🎡</span> ${escapeHtml(t("See on the wheel"))}</button>`) })}
-        </div>${statusBlocksHtml}
+        ${intro?.opening ? approachStatusBlockHtml : ""}${statusBlocksHtml}
       </div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-related>

@@ -1327,3 +1327,7 @@ total). Allocated by the MMSA Architect.
 17.14: Word by Word on a Page unit. Allocated by the MMSA Architect.
 17.15: Asma Name page larger text. Allocated by the MMSA Architect.
 17.16: QR Asma larger text. Allocated by the MMSA Architect.
+17.17: Surah list no home flash. Allocated by the MMSA Architect.
+17.18: Status above Take. Allocated by the MMSA Architect.
+17.19: Ayah card Approach numbers. Allocated by the MMSA Architect.
+17.20: ONE Ayah View direction. Allocated by the MMSA Architect.

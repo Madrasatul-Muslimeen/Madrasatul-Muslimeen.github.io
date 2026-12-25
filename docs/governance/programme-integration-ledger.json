@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.16",
+    "version": "17.20",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9371,8 +9371,56 @@
     {
       "version": "17.16",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J171: QR Asma app follows larger text. Built by QR Lead 17.",
+      "integration": {
+        "authorizedOn": "2026-12-25",
+        "integratedOn": "2026-12-25",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.17",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Read > Surah list goes straight to the reading screen (J175)",
+      "integration": {
+        "authorizedOn": "2026-12-25",
+        "integratedOn": "2026-12-25",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.18",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Ayah card: Status of Approach first (J177)",
+      "integration": {
+        "authorizedOn": "2026-12-25",
+        "integratedOn": "2026-12-25",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.19",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Ayah card Approach list shows numbers (J176)",
+      "integration": {
+        "authorizedOn": "2026-12-25",
+        "integratedOn": "2026-12-25",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.20",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "ONE Ayah View: label, nav, note (J174)",
       "integration": {
         "authorizedOn": "2026-12-25",
         "integratedOn": "2026-12-25",
@@ -9381,8 +9429,12 @@
       }
     }
   ],
-  "nextUnallocated": "17.17",
+  "nextUnallocated": "17.21",
   "nextUnallocatedNote": [
+    "v17.20 was allocated to ONE Ayah View direction, 2026-12-25.",
+    "v17.19 was allocated to Ayah card Approach numbers, 2026-12-25.",
+    "v17.18 was allocated to Status above Take, 2026-12-25.",
+    "v17.17 was allocated to Surah list no home flash, 2026-12-25.",
     "v17.16 was allocated to QR Asma larger text, 2026-12-25.",
     "v17.15 was allocated to Asma Name page larger text, 2026-12-25.",
     "v17.14 was allocated to Word by Word on a Page unit, 2026-12-25.",

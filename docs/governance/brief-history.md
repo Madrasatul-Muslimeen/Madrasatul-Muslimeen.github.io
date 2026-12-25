@@ -14,6 +14,14 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.19 on `main`** (25 Dec 2026 Sydney, shown as "v17.19 - 25.Dec.2026"). In the Āyah card's Take an Approach list, sections and Approaches show their numbers, as on the home page (J176).
+
+**Previous milestone: v17.18 on `main`** (25 Dec 2026 Sydney, shown as "v17.18 - 25.Dec.2026"). In the Āyah card, Status of Approach now comes first, above Take an Approach (J177).
+
+**Previous milestone: v17.17 on `main`** (25 Dec 2026 Sydney, shown as "v17.17 - 25.Dec.2026"). Read > Surah list: tapping a Surah, Juz or typed ayah goes straight to the reading screen, with no flash of the home page (J175).
+
+**Previous milestone: v17.16 on `main`** (25 Dec 2026 Sydney, shown as "v17.16 - 25.Dec.2026"). QR's Asma ul Husna app grows with larger phone text, and its title no longer runs under the EN and Night switches at 320px (J171).
+
 **Previous milestone: v17.15 on `main`** (25 Dec 2026 Sydney, shown as "v17.15 - 25.Dec.2026"). In Explore ▸ Asma ul Husna, a Name's page (also-in chips, the managers' QCR/Asma rows) now grows with larger phone text, and its 📖 Qur'an chip is finger-sized, 40px (J170).
 
 **Previous milestone: v17.14 on `main`** (25 Dec 2026 Sydney, shown as "v17.14 - 25.Dec.2026"). On a Page unit, the Word by Word Approach offers "Study this page": the whole page opens in Read on with the words under every āyah, with "Back to the walk" (J167).

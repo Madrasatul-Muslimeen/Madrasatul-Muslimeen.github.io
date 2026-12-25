@@ -25418,3 +25418,19 @@ PCF MSA J170 (QR larger-text audit). In `app/quranrevival.html`, Explore ▸ Asm
 ## v17.16 — 25 Dec 2026 (Sydney) — QR's Asma app follows larger text (J171, #2099)
 
 PCF MSA J171 (QR larger-text audit). In `apps/qr/site/app/css/asma.css` (QR's own file; no shared file touched) the Asma ul Husna app's base font was fixed `16px`, so its tabs, Back, "Mark as studied" and the cited āyāt and hadith stayed small when the phone's text was larger; it is `1rem` now (identical at 16px), and the top row wraps so the title no longer runs under the EN and Night switches at 320px. Built by QR Lead 17, reviewed by measurement by the Architect: new QR suite `asma-larger-text-browser` 2892/0; hand mutation (`nowrap`, the top row's wrap removed) fails 70 checks; apps-build-check 63/0. Neighbours `asma-browser` (272/2) and `asma-offline-browser` (57/1) show the same failures on clean main (closure/worker file lists, not this change). The release merge needed one hand step: the `RELEASES` line (17.16) sat beside 17.15's in `knowledge-data.js`.
+
+## v17.17 — 25 Dec 2026 (Sydney) — Read > Surah list no longer flashes the home page (J175, #2102)
+
+The Surah list was closed before the chosen Surah loaded, so the page beneath (Home) showed during the load. It now stays up until the Read view is on screen, then closes. Applies to Surah, Juz and typed-ayah picks. QR-own `quranrevival.html` only. Suite `read-list-no-home-flash-browser` 60/0 (fails 8 when the early close is put back); `read-list-button-browser` waits for the list to close, updated in place.
+
+## v17.18 — 25 Dec 2026 (Sydney) — Āyah card: Status of Approach above Take an Approach (J177, #2105)
+
+The Owner asked: "Move 'Status...' above the 'Take...'". The Status of Approach block moves, in its own `ayah-sheet-status-top` wrapper, to just before Take an Approach in the shared `ayah-action-sheet.js` (the Mushaf and Hifz cards use the same sheet); the opening intro card keeps it where it was. Two CSS lines move the dividing line. New suite `ayah-card-status-top-browser` 96/0 (320/390/768/1280, en/bn, 16/22px); `ayah-card-sections-browser` ORDER updated in place 157/0; mutation fails 64.
+
+## v17.19 — 25 Dec 2026 (Sydney) — Āyah card Approach list shows section and Approach numbers (J176, #2107)
+
+The Owner asked that the Approach list in the Āyah card show the numbers of both sections and Approaches. Each section now reads "S1 · name" and each Approach "1. name", the same as the home list. QR-own `quranrevival.html` only. New suite `ayah-card-approach-numbers-browser` 60/0; J177 neighbours unchanged (96/0, 157/0, 80/0, 170/0, 56/0); mutation fails.
+
+## v17.20 — 25 Dec 2026 (Sydney) — ONE Ayah View: label, ‹ › beside the title, note under the āyah (J174, #2111)
+
+The Owner asked for a direction in the ONE Ayah View: "ONE Ayah View" left of the āyah's title, previous/next buttons on its right, and the ⓘ note repeated under the āyah. Shown only in the ONE Ayah view; ‹ › click the bar's own previous/next. At 320px with larger text, the title takes its own line only when it needs more than two. QR-own `quranrevival.html` only, plus a re-anchor of QR edit `7q` in `apps/qr/edits.json` (the PR inserted a line inside its anchor, which stopped QR's build). Suite `one-ayah-direction-browser` 430/0; neighbours unchanged; QR `lang-switch` 297/0, `fatiha-opening` 36/0. The Bangla note still reads "READ ON" in Latin (existing ⓘ text): flagged for the Owner.
