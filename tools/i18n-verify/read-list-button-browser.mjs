@@ -36,7 +36,9 @@ const pickRow = async (page, tab, n) => {
   if (tab !== "surah") await page.click(`[data-rc-tab="${tab}"]`);
   await page.waitForFunction((t) => document.querySelector(`#readContentsBody .rc-row[data-rc-kind="${t}"]`), tab);
   await page.click(`#readContentsBody .rc-row[data-rc-kind="${tab}"][data-rc-n="${n}"]`);
-  await page.waitForFunction(() => document.body.classList.contains("read-from-contents"));
+  // UPDATED IN PLACE, J175 (25 Dec 2026): the list now stays up until the Read view is on screen, so wait for it to be
+  // CLOSED too -- read-from-contents is already on the page from an earlier pick, and alone it no longer says the pick is done.
+  await page.waitForFunction(() => document.body.classList.contains("read-from-contents") && document.getElementById("readContentsMount")?.hidden);
   await page.waitForTimeout(300);
 };
 const btn = (page) => page.evaluate(() => {

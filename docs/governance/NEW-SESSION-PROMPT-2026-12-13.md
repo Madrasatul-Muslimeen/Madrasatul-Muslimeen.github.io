@@ -25,7 +25,8 @@ conflicts: git checkout --theirs it, regenerate with node tools/offline/build-of
 non-draft PR "Release vX.YY" (gh api .../pulls -F draft=false); write milestone and changelog text to files
 ("## vX.YY — D Mon 2026 (Sydney) — title (#NNNN)", see "## v16.25" in CHANGELOG.md); run
 python3 tools/governance/allocate-version.py VER NEXT "SHORT" "NOTE" "$(cat ms)" "$(cat cl)" (VER without v),
-python3 -I tools/governance/release-card.py VER, regenerate offline files, commit, push. PR CI: only
+python3 -I tools/governance/release-card.py VER, add the "What's NEW in vX.YY" entry at the top of
+Home > Version History (CLAUDE.md 🆕 Version History rule; never the PMS), regenerate offline files, commit, push. PR CI: only
 "Deterministic governance suites" fails, with exactly brief-integrity, programme-ledger,
 programme-ledger-mutations (gh api .../actions/jobs/<id>/logs | grep "  exit [1-9]"); comment that these are
 the expected pre-merge state. Merge pinned (gh api -X PUT .../pulls/N/merge -f sha=<head> -f

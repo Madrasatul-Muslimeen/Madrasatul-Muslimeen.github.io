@@ -128,10 +128,18 @@ Read this first, every session. It is the standing brief.
 >   Done line, tick and edit written to the PCF carries its full time, never a bare date. Write `at` as UTC read off
 >   the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), e.g. `2026-10-15T02:13:00Z`; the PCF shows it in Sydney time beside
 >   the entry, and a job's "Updated" shows the time of its latest act.
-> - **🆕 What's New in the User Manual (the Owner's PCF General rule, 15 Oct 2026, PCA J46, PCF v02.48)**: every release
->   adds one line at the TOP of the PCF User Manual (`p/mmsa.manual`), under the heading "🆕 What's New (newest first)"
->   (`h: true`): "vX.YY · date time (Sydney) · what changed, in plain words, and where to find it (job)", with a full UTC
->   `at`. Write it in the same step as the release; the PCA checks at every :25/:55 that each release has its line.
+> - **🆕 Version History in the app, NOT in the PMS/PCF (the Owner, 25 Dec 2026; replaces the PCA J46 What's New rule
+>   of 15 Oct 2026)**: release notes no longer go to the PMS or the PCF. Do not write What's New / User Manual lines to
+>   `p/mmsa.manual` any more, and do not back-fill the missing ones there (leave what is already in the PMS as it is).
+>   Instead every release adds, in the same PR, one entry at the TOP of the app's **Home > Version History**, titled
+>   **"What's NEW in v<version>"**, with the Sydney date and one to three plain-English lines a reader understands
+>   (what changed and where to find it). MSA and QR both get it: MSA's list holds every release, QR's holds the
+>   QR-visible ones. The RELEASES rule for `apps/qr/site/app/js/knowledge-data.js` stays: RELEASES is QR's list.
+>   **Not built yet (25 Dec 2026):** MSA's Home menu (`app/js/nav.js`) has no Version History item, and QR's What's new
+>   (`knowledge.html#whats-new`) opens from the version number, not from Home, and titles its entries "v17.03". The next
+>   release that can take it builds it: a "Version History" item under Home in MSA and QR, a page listing the entries
+>   newest first with the "What's NEW in v…" titles, and every release since v16.89 (20 Dec 2026, the last PMS line)
+>   filled in from CHANGELOG.md and the merged PRs. It is a screen change: ABR phone check before merge.
 
 > ## ⇢ ONE HOME FOR EVERY APP PART (the Owner, PCA J71, 16 Oct 2026) — BINDING
 >
@@ -288,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.16 on `main`** (25 Dec 2026 Sydney, shown as "v17.16 - 25.Dec.2026"). QR's Asma ul Husna app grows with larger phone text, and its title no longer runs under the EN and Night switches at 320px (J171).
+**Current milestone: v17.17 on `main`** (25 Dec 2026 Sydney, shown as "v17.17 - 25.Dec.2026"). Read > Surah list: tapping a Surah, Juz or typed ayah goes straight to the reading screen, with no flash of the home page (J175).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
