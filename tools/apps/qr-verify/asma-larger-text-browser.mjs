@@ -10,14 +10,17 @@
 // 16/20/22/24px, on the 99 Names, Groups, a group, a Name with cited āyāt (1) and a Name with a cited hadith (99):
 //   (a) each piece grows with the text (size at N px = 16 x N/16);
 //   (b) the title sits inside its own box and does not run under the switches; the switches are inside the window;
-//   (c) at normal text (16px), from 390px up, the title and the switches still share one line, as before;
+//   (c) at normal text (16px), from 390px up, the title and the switches still share one line, as before; when
+//       they cannot, the switches sit on the right;
 //   (d) nothing scrolls sideways, and every button and link on screen sits inside the window.
 //   (e) at normal text (16px) every size is exactly 16px, as before.
 // Mutations rewrite the SERVED css/asma.css by route, never the file on disk (every occurrence; "mutation text not
 // found" if none):
 //   --mutate=base     the page's base back to 16px          -> "(a) … grows" fails
-//   --mutate=nowrap   the top row may not wrap again         -> "(b) title clear of the switches" fails at 320
-//   --mutate=shrink   the title may shrink again (flex 0 1)  -> "(b) title inside its box" fails at 320
+//   --mutate=nowrap   the top row may not wrap again         -> "(b) title inside its box" fails at 320
+//   --mutate=left     the switches' own line not on the right -> "(c) switches on their own line sit on the right" fails
+//   (A first "shrink" mutation -- the title allowed to shrink -- passed: a wrapping row breaks its lines at each
+//    piece's own width before anything shrinks, so that rule was not needed and is not in the fix.)
 //   --mutate=wrap16   the switches always on their own line  -> "(c) one line at normal text" fails
 //   --mutate=wide     the EN/বাং switch made 30rem wide        -> "(d) inside the window" fails
 //
@@ -32,7 +35,7 @@ const base = process.env.QR_BASE;
 const MUTS = {
   base: [["  font: 1rem/1.5 system-ui,", "  font: 16px/1.5 system-ui,"]],
   nowrap: [[".qa-top-row { display: flex; flex-wrap: wrap;", ".qa-top-row { display: flex;"]],
-  shrink: [["justify-content: center; min-width: 0; flex: 0 0 auto; max-width: 100%; }", "justify-content: center; min-width: 0; flex: 0 1 auto; max-width: 100%; }"]],
+  left: [[".qa-switches { display: flex; gap: 8px; flex: 0 0 auto; margin-left: auto; }", ".qa-switches { display: flex; gap: 8px; flex: 0 0 auto; }"]],
   wrap16: [[".qa-switches { display: flex; gap: 8px; flex: 0 0 auto; margin-left: auto; }", ".qa-switches { display: flex; gap: 8px; flex: 0 0 auto; margin-left: auto; } .qa-title { flex-basis: 100%; }"]],
   wide: [[".qa-seg { display: inline-flex;", ".qa-seg { min-width: 30rem; display: inline-flex;"]],
 };
@@ -107,11 +110,12 @@ for (const [w, h] of SIZES) for (const lang of ["en", "bn"]) {
           const overlap = !(t.right <= s.left + 0.5 || s.right <= t.left + 0.5 || t.bottom <= s.top + 0.5 || s.bottom <= t.top + 0.5);
           const inBox = parts.every((r) => r.left >= t.left - 0.5 && r.right <= t.right + 0.5) && [...title.children].every((e) => e.scrollWidth <= e.clientWidth + 1);
           const oneLine = Math.abs((t.top + t.bottom) / 2 - (s.top + s.bottom) / 2) < 8;
+          const row = R(title.parentElement), onRight = Math.abs(s.right - row.right) < 1;
           const outside = [...document.querySelectorAll("button, a, select, input")].filter(vis)
             .filter((e) => !e.closest("[hidden]") && !e.closest("svg"))
             .map((e) => [e, R(e)]).filter(([, r]) => r.left < -0.5 || r.right > innerWidth + 0.5)
             .map(([e, r]) => `${(e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 24)} ${r.left | 0}-${r.right | 0}`);
-          return { sizes, overlap, inBox, oneLine, swIn: s.left >= -0.5 && s.right <= innerWidth + 0.5, docW: document.documentElement.scrollWidth, vw: innerWidth, outside };
+          return { sizes, overlap, inBox, oneLine, onRight, swIn: s.left >= -0.5 && s.right <= innerWidth + 0.5, docW: document.documentElement.scrollWidth, vw: innerWidth, outside };
         }, [fs, pieces]);
       }
       {
@@ -129,6 +133,7 @@ for (const [w, h] of SIZES) for (const lang of ["en", "bn"]) {
           check(`(b) title inside its box at text ${fs}px ${v}`, r.inBox);
           check(`(b) title clear of the switches at text ${fs}px ${v}`, !r.overlap);
           check(`(b) switches inside the window at text ${fs}px ${v}`, r.swIn);
+          if (!r.oneLine) check(`(c) switches on their own line sit on the right at text ${fs}px ${v}`, r.onRight);
           check(`(d) nothing scrolls sideways at text ${fs}px ${v}`, r.docW <= r.vw, `${r.docW} > ${r.vw}`);
           check(`(d) every button and link inside the window at text ${fs}px ${v}`, r.outside.length === 0, r.outside.slice(0, 4).join("; "));
         }

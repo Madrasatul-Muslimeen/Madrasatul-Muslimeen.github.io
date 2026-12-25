@@ -60,9 +60,9 @@ body.qa-poster-open { overflow: hidden; }
   padding-top: max(8px, env(safe-area-inset-top));
 }
 .qa-top-row, .qa-tabs { max-width: 1200px; margin: 0 auto; }
-/* J171: the title never shrinks under the switches; when they cannot share a line, the switches take their own, on the right. */
+/* J171: the row wraps (lines break at each piece's own width, so the title never runs under the switches); when they cannot share a line, the switches take their own, on the right. */
 .qa-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
-.qa-title { display: flex; flex-direction: column; text-decoration: none; color: var(--heading); min-height: 40px; justify-content: center; min-width: 0; flex: 0 0 auto; max-width: 100%; }
+.qa-title { display: flex; flex-direction: column; text-decoration: none; color: var(--heading); min-height: 40px; justify-content: center; min-width: 0; }
 .qa-title-ar { font-size: 1.05rem; line-height: 1.2; color: var(--gold); }
 .qa-title-en { font-weight: 700; font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
 .qa-switches { display: flex; gap: 8px; flex: 0 0 auto; margin-left: auto; }
