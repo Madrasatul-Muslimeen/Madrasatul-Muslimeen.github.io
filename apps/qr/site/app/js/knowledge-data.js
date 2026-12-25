@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.21", date: "25 Dec 2026", lines: ["In the Āyah card, Status of Approach now comes first, above Take an Approach (J177)."] },
   { v: "17.17", date: "25 Dec 2026", lines: ["Read ▸ the Surah list: tapping a Surah (or a Juz, or a typed āyah) now goes straight to the reading screen; the home page no longer shows for a moment in between (J175)."] },
   { v: "17.16", date: "25 Dec 2026", lines: ["In the Asma ul Husna app, the tabs, Back, \"Mark as studied\" and the cited āyāt and hadith now grow when your phone's text is set larger, and on a small phone the title no longer runs under the EN and Night switches (J171)."] },
   { v: "17.15", date: "25 Dec 2026", lines: ["In Explore ▸ Asma ul Husna, a Name's page (its āyāt, hadith and groups) now grows when your phone's text is set larger, and its 📖 Qur'an buttons are big enough for a finger (J170)."] },
