@@ -25418,3 +25418,7 @@ PCF MSA J170 (QR larger-text audit). In `app/quranrevival.html`, Explore ▸ Asm
 ## v17.16 — 25 Dec 2026 (Sydney) — QR's Asma app follows larger text (J171, #2099)
 
 PCF MSA J171 (QR larger-text audit). In `apps/qr/site/app/css/asma.css` (QR's own file; no shared file touched) the Asma ul Husna app's base font was fixed `16px`, so its tabs, Back, "Mark as studied" and the cited āyāt and hadith stayed small when the phone's text was larger; it is `1rem` now (identical at 16px), and the top row wraps so the title no longer runs under the EN and Night switches at 320px. Built by QR Lead 17, reviewed by measurement by the Architect: new QR suite `asma-larger-text-browser` 2892/0; hand mutation (`nowrap`, the top row's wrap removed) fails 70 checks; apps-build-check 63/0. Neighbours `asma-browser` (272/2) and `asma-offline-browser` (57/1) show the same failures on clean main (closure/worker file lists, not this change). The release merge needed one hand step: the `RELEASES` line (17.16) sat beside 17.15's in `knowledge-data.js`.
+
+## v17.17 — 25 Dec 2026 (Sydney) — Read > Surah list no longer flashes the home page (J175, #2102)
+
+The Surah list was closed before the chosen Surah loaded, so the page beneath (Home) showed during the load. It now stays up until the Read view is on screen, then closes. Applies to Surah, Juz and typed-ayah picks. QR-own `quranrevival.html` only. Suite `read-list-no-home-flash-browser` 60/0 (fails 8 when the early close is put back); `read-list-button-browser` waits for the list to close, updated in place.
