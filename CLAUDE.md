@@ -288,7 +288,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.13 on `main`** (25 Dec 2026 Sydney, shown as "v17.13 - 25.Dec.2026"). Learn next ▸ Word groups gains a Connector words list of 14 words (and, so, then, or, but, rather, until, the words for when), with the same marks as the Word card (J168).
+**Current milestone: v17.14 on `main`** (25 Dec 2026 Sydney, shown as "v17.14 - 25.Dec.2026"). On a Page unit, the Word by Word Approach offers "Study this page": the whole page opens in Read on with the words under every āyah, with "Back to the walk" (J167).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

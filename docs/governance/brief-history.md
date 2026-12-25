@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.13 on `main`** (25 Dec 2026 Sydney, shown as "v17.13 - 25.Dec.2026"). Learn next ▸ Word groups gains a Connector words list of 14 words (and, so, then, or, but, rather, until, the words for when), with the same marks as the Word card (J168).
+
 **Previous milestone: v17.12 on `main`** (25 Dec 2026 Sydney, shown as "v17.12 - 25.Dec.2026"). In the full screen on a tablet, Read on's bare bar keeps ▶ Play and ■ Stop between ← and 📍; where larger text would wrap the row, 📍 moves into ⋮ (J164).
 
 **Previous milestone: v17.11 on `main`** (25 Dec 2026 Sydney, shown as "v17.11 - 25.Dec.2026"). On a tablet (600 to 1024px wide), Read on's bar is now one row: 📍 and 🔍 move into the ⋮ menu, as J148 did for the ONE Ayah view (J165).

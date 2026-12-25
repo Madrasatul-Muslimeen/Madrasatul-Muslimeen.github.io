@@ -13856,7 +13856,19 @@
       // Choose a Unit panel's WHEEL_HUB_MIRRORS): a change sets that control and re-fires its own change, then the card re-draws for the new choice.
       const headHtml = `<div class="aw-head"><select class="aw-title" data-aw-approach aria-label="${escapeHtml(t("Approach"))}">${approachOpts}</select><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>`;
       const unitPickersHtml = walkUnitPickersHtml();
-      if (walkNeedsAyahChoice(walk, info.unitType)) {
+      // PCF MSA J167 (the Owner, 24 Dec 2026, Word by Word on a Page unit: "Enable Approach by page"; ticked "Open the whole page"): on a Page unit
+      // the card offers "Study this page" instead of the āyah choice. It opens that page in Read on with the words under every āyah, with
+      // "Back to the walk"; from then on the walk goes on over the page itself (w.pageStudy holds the page's unit key) and records for the page.
+      const pageStudy = info.unitType === "page" && w.pageStudy === info.unitKey;
+      if (info.unitType === "page" && !pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {
+        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">${headHtml}
+          ${unitPickersHtml}
+          <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("This page"))}</div>
+          <p class="aw-q">${escapeHtml(t("Word by Word on the whole page: every āyah, with its words under it."))}</p>
+          <div class="aw-nav"><span></span><button type="button" class="aw-primary" data-aw="studypage">${escapeHtml(t("Study this page"))}</button></div></div></div>`;
+        return;
+      }
+      if (!pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {
         // Word by Word studies ONE āyah's words at a time: choose which āyah of the unit, then walk it.
         const [from, to] = currentUnitAyahBounds();
         const opts = (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => `<option value="${a.ayah}"${a.ayah === currentAyahNum ? " selected" : ""}>${escapeHtml(num(a.ayah))}</option>`).join("");
@@ -13891,7 +13903,7 @@
       else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
       approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">
         ${headHtml}
-        ${unitPickersHtml}${ay ? `<div class="aw-unitrow">${walkGoButtonsHtml()}</div>` : ""}
+        ${unitPickersHtml}${ay ? `<div class="aw-unitrow">${walkGoButtonsHtml()}</div>` : ""}${pageStudy ? `<div class="aw-unitrow"><span class="aw-go"><button type="button" data-aw-go="page" aria-label="${escapeHtml(t("Study this page"))}" title="${escapeHtml(t("Study this page"))}"><span aria-hidden="true">📖</span>${escapeHtml(t("Study this page"))}</button></span></div>` : ""}
         <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
         ${text}${body}<p class="aw-result" role="alert" data-aw-result>${escapeHtml(resultText)}</p>${nav}</div></div>`;
       if (screen.kind === "record" && w.saved === null) mountClaimForPicker(approachWalkHost, "[data-aw-record-title]"); // 👥 who this records for
@@ -13921,12 +13933,13 @@
       const w = approachWalk;
       if (!w) return;
       const s = currentSurahNum, a = currentAyahNum;
-      const was = { stage: stageView, mushaf: mushafToggle.checked, meaning: readMeaningOn };
+      const was = { stage: stageView, mushaf: mushafToggle.checked, meaning: readMeaningOn, wbw: !!readMeaningLayers.wbw };
       w.hidden = true; approachWalkHost.innerHTML = "";
       const backToWalk = async () => {
         if (go === "card") closeAyahActionSheet();
         if (go !== "card") {
           if (readMeaningOn !== was.meaning) { readMeaningOn = was.meaning; try { localStorage.setItem(READ_MEANING_KEY, was.meaning ? "1" : "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
+          if (!!readMeaningLayers.wbw !== was.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: was.wbw }; // J167: the page's words were shown for the walk only
           if (mushafToggle.checked !== was.mushaf) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
           if (stageView !== was.stage) { closeAllPanels(); setStageView(was.stage); if (was.stage === "wheel") renderWheel(); }
         }
@@ -13934,6 +13947,13 @@
       };
       if (go === "card") {
         openAyahActionSheet(`${s}:${a}`);
+      } else if (go === "page") {
+        // J167: the whole page in Read on, the words under every āyah (the Read on view draws exactly the Page unit's page)
+        closeAllPanels();
+        if (mushafToggle.checked) { mushafToggle.checked = false; mushafToggle.dispatchEvent(new Event("change")); }
+        if (!readMeaningLayers.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: true }; // not kept: the way back restores the reader's own choice
+        if (!readMeaningOn) { readMeaningOn = true; try { localStorage.setItem(READ_MEANING_KEY, "1"); } catch { /* per device only */ } paintReadMeaningBtn(); }
+        await navigateToAyah(s, a, "read");
       } else {
         closeAllPanels();
         if (readMeaningOn) { readMeaningOn = false; try { localStorage.setItem(READ_MEANING_KEY, "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
@@ -13969,6 +13989,7 @@
       if (!act) return;
       const walk = walkFor(w.approachId);
       if (act === "next" || act === "prev" || act === "skip" || act === "notyet") { w.at = walkMove(walk, w.at, act === "notyet" ? "notYet" : act); w.covered = true; paintApproachWalk(); return; }
+      if (act === "studypage") { const info = currentUnitInfo(); if (info.unitType !== "page") return; w.pageStudy = info.unitKey; w.at = 0; w.saved = null; await walkGoTo("page"); return; }
       if (act === "pickayah") {
         const n = Number(approachWalkHost.querySelector("[data-aw-ayah]")?.value);
         if (!n) return;

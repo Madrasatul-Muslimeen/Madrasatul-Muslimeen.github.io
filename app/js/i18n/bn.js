@@ -5470,6 +5470,9 @@ export const BN = {
   "Study this āyah": "এই আয়াত পড়ুন",
   "Open the Word Card": "ওয়ার্ড কার্ড খুলুন",
   "Back to the walk": "ওয়াকে ফিরুন",
+  // PCF MSA J167 (Word by Word on a Page unit): new Bangla wording, for the Owner's check
+  "Study this page": "এই পৃষ্ঠা পড়ুন",
+  "Word by Word on the whole page: every āyah, with its words under it.": "পুরো পৃষ্ঠায় শব্দে শব্দে: প্রতিটি আয়াত, নিচে তার শব্দগুলো।",
   "Saved as {stage}": "সংরক্ষিত: {stage}",
   "What next?": "এরপর কী?",
   "Same Approach on the next āyah": "পরের আয়াতে একই পদ্ধতি",
