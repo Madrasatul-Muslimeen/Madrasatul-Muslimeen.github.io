@@ -2794,6 +2794,24 @@
     body.one-ayah-plain:not(.immersive-read) #readBar .read-loc-wrap { display: contents; }
     body.one-ayah-plain:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }
   }
+  /* PCF MSA J165 (the Owner, 24 Dec 2026, Read on on a tablet, the bar on two rows: 📍 and 🔍 into ⋮, "exactly as J148 did for the ONE Ayah view"):
+     the same tiles and the same one row in Read on (body.read-on-flow), not in the full screen (J164). Measured at 600px (en): with 📍 and 🔍 gone
+     the row still needed ~65px (Read on has six transport buttons where the ONE Ayah view has four), so below 700px 📜 Mushaf is its icon alone
+     (its name stays its tip and spoken name) and Read on's 🏠 gives way only where it would still cost a row (fitReadListWordOnly()). */
+  @media (min-width: 600px) and (max-width: 1024px) {
+    body.read-on-flow:not(.immersive-read) .qm-sheet .qm-tile:is(.qm-loc-tile, .qm-search-tile) { display: flex; }
+    body.read-on-flow:not(.immersive-read) #readBar .read-loc-wrap { display: contents; }
+    body.read-on-flow:not(.immersive-read) #readBar :is(.read-loc-btn, #readSearchBtn) { display: none; }
+  }
+  @media (min-width: 600px) and (max-width: 767.98px) {
+    body.read-on-flow:not(.immersive-read) #readBar { gap: 4px; }
+    body.read-on-flow:not(.immersive-read) #readBar .read-unit-chip { max-width: 3.6rem; padding: 0.3rem 0.25rem; }
+  }
+  @media (min-width: 600px) and (max-width: 699.98px) {
+    body.read-on-flow:not(.immersive-read) #readBar #readMeaningBtn { padding: 0; width: 40px; }
+    body.read-on-flow:not(.immersive-read) #readBar #readMeaningBtn .read-meaning-word { display: none; }
+  }
+  #readBar #readBarHomeBtn.fit-off:not([hidden]) { display: none; }
   @media (min-width: 600px) and (max-width: 767.98px) { /* measured: below 768px the row still needs ~30px, so the gaps close to 4px and the unit chip takes the phones' two short lines */
     body.one-ayah-plain:not(.immersive-read) #readBar { gap: 4px; }
     body.one-ayah-plain:not(.immersive-read) #readBar .read-unit-chip { max-width: 3.6rem; padding: 0.3rem 0.25rem; }
@@ -23738,6 +23756,7 @@
       paintReadOnSwitch();
       { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
       { const i = document.getElementById("readInfoBtn"); if (i) { i.hidden = !(ONE_AYAH_VIEW && view === "plain"); if (i.hidden) closeOneAyahInfo(); } } // ⓘ, the ONE Ayah view only
+      document.body.classList.toggle("read-on-flow", ONE_AYAH_VIEW && view === "meaning"); // PCF MSA J165: Read on's tablet bar is one row (CSS)
       document.body.classList.toggle("one-ayah-plain", ONE_AYAH_VIEW && view === "plain"); // ☰ is its icon alone on a phone in the ONE Ayah view only (the "single bar view"); Read on and the Mushaf keep their word
       { const h = document.getElementById("readHomeBtn"); // the Owner, 11 Dec 2026: 🏠 in the ONE Ayah view (phones); ☰'s word is fitted again when it comes or goes
         if (h && h.classList.contains("read-home-oneayah") !== (view === "plain")) { h.classList.toggle("read-home-oneayah", view === "plain"); requestAnimationFrame(() => fitReadListWord()); } }
@@ -29487,13 +29506,18 @@
       };
       // the ONE Ayah view's 🏠 (A4) gives way when it would cost the bar a row even with ☰'s word gone (the bare full-screen bar: ☰, Read on, 🔍, 📜 fill the line)
       const home = document.getElementById("readHomeBtn"), oneAyahHome = !!home?.classList.contains("read-home-oneayah");
+      // PCF MSA J165: on a tablet (600-1024px), Read on's own 🏠 gives way the same way, so its bar stays one row (phones and computers as before)
+      const roHome = document.getElementById("readBarHomeBtn"), b = document.body;
+      roHome?.classList.remove("fit-off");
+      const giver = oneAyahHome ? home : (roHome && !roHome.hidden && b.classList.contains("read-on-flow") && !b.classList.contains("immersive-read")
+        && window.matchMedia("(min-width: 600px) and (max-width: 1024px)").matches ? roHome : null);
       home?.classList.remove("fit-off");
       fitWord();
-      if (!oneAyahHome || (rows() < 2 && !split())) return;
+      if (!giver || (rows() < 2 && !split())) return;
       const withRows = rows(), withSplit = split();
-      home.classList.add("fit-off");
+      giver.classList.add("fit-off");
       fitWord();
-      if (!(rows() < withRows || (withSplit && !split()))) { home.classList.remove("fit-off"); fitWord(); }
+      if (!(rows() < withRows || (withSplit && !split()))) { giver.classList.remove("fit-off"); fitWord(); }
     }
     /* v16.75 (ABR's review): the bar is first fitted exactly as before, with both buttons of the 🏠 ← pair off the bar, so ☰'s word
        and the view's own 🏠 settle the same way every time. Only then is each pair button tried, 🏠 before ←, and kept only where it
