@@ -12,7 +12,8 @@ const PG = "app/quranrevival.html", MODF = "app/js/approach-walk.js";
 const MUT = {
   // Updated in place (QR B5, 13 Dec 2026): the pickers are now the title itself (Approach) and the Unit row where the chip was; hide the row.
   nopickers: [PG, '<div class="aw-unitpick" data-aw-unitpick>', '<div class="aw-unitpick" style="display:none" data-x="'],
-  noaskayah: [PG, 'if (walkNeedsAyahChoice(walk, info.unitType)) {', 'if (false) {'],
+  // Updated in place (PCF MSA J167, 25 Dec 2026): the āyah-choice test now also skips a page already being studied whole.
+  noaskayah: [PG, 'if (!pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {', 'if (false) {'],
   nowordcard: [PG, '${way.opensWordCard && ay?.words?.length ?', '${false ?'],
   norow: [PG, '#wbPanelUnit { flex-direction: row; flex-wrap: wrap;', '#wbPanelUnit { flex-direction: column; flex-wrap: wrap;'],
 };
