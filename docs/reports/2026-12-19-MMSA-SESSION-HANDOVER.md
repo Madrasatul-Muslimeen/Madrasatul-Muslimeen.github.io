@@ -16,11 +16,11 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (25 Dec 2026, Sydney)
 
-- **Live:** v17.10 on `main` (PR 2084, merge 7a762d6). Released by Architect `session_01PL2xbKnqHZ6wp4xJim28p7`:
+- **Live:** v17.14 on `main`. Session `session_01PL2xbMB1JscWQL2SF47TKt` released v17.11 (J165, PR 2092), v17.12 (J164, PR 2093), v17.13 (J168, PR 2094), v17.14 (J167, PR 2095). Earlier: v17.10 (PR 2084, merge 7a762d6). Released by Architect `session_01PL2xbKnqHZ6wp4xJim28p7`:
   v17.04 (People invites: Name, Edit, Archive/Restore, J: the People window, DONE), v17.05, v17.06, v17.07 (QR Lead
   13/14 larger-text audit), v17.08 (J162), v17.09 (J163 QR Install card; the Architect added a wait for the first-visit
   splash in `tools/apps/qr-verify/install-browser.mjs`), v17.10 (J166 Catalogue Approaches Guide opens wide).
-- **Next free version: v17.11.**
+- **Next free version: v17.15.**
 - **Release tool call shape:** `APP_VERSION_DATE=<Sydney date> python3 tools/governance/allocate-version.py 17.NN 17.MM "SHORT" "NOTE" "$(cat /tmp/ms)" "$(cat /tmp/cl)"` (version WITHOUT the `v`; a `v` gives `vv`),
   then `python3 -I tools/governance/release-card.py 17.NN`, `node tools/offline/build-offline-files.mjs`, commit, push `release-v17.NN`, open a
   NON-draft PR, wait for CI. Only `brief-integrity`, `programme-ledger`, `programme-ledger-mutations` fail pre-merge: comment that, then merge pinned to the head SHA as the LAST call.
@@ -28,8 +28,8 @@ Update this file at the end of each job and before you stop.
   restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
   `node tools/apps/serve-app.mjs build/qr &`.
 - **Leads:** QR Lead 16 `session_01PL2xbJYjgmbXrpJVzrvLGW` (took over from Lead 15 on 25 Dec; drives the four PRs below; Lead 15 is finished). J166 was done by the Architect. The next Hadith Lead comes through the Owner.
-- **NOT DONE, do first:** (1) PCF `p/mmsa.monitor` is stale (describes v17.05): rewrite it. (2) PCF What's New lines are NOT written for v16.90 to v17.10: the `manual` list is
-  about 207KB, needs one whole-array write after id `wn-head` (ids `wn-vXXYY`), or ask the PCA. (3) Check `main`'s checks after v17.08, v17.09, v17.10 (not looked at).
+- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Held:** the What's New back-fill (v16.90 to v17.14): draft PR 2089 says release notes go to Home > Version History instead; do it only if the Owner still wants it in the PMS.
+- **Release gotcha:** the QR-knowledge bot pushes a "pictures" commit onto a release PR, so a merge pinned to your head gets 409: re-read the PR head and pin to that (it only adds images; CI results of your own commit stand).
 
 ## Open pull requests and the queue, in order
 
