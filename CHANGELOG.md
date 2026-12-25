@@ -25430,3 +25430,7 @@ The Owner asked: "Move 'Status...' above the 'Take...'". The Status of Approach 
 ## v17.19 — 25 Dec 2026 (Sydney) — Āyah card Approach list shows section and Approach numbers (J176, #2107)
 
 The Owner asked that the Approach list in the Āyah card show the numbers of both sections and Approaches. Each section now reads "S1 · name" and each Approach "1. name", the same as the home list. QR-own `quranrevival.html` only. New suite `ayah-card-approach-numbers-browser` 60/0; J177 neighbours unchanged (96/0, 157/0, 80/0, 170/0, 56/0); mutation fails.
+
+## v17.20 — 25 Dec 2026 (Sydney) — ONE Ayah View: label, ‹ › beside the title, note under the āyah (J174, #2111)
+
+The Owner asked for a direction in the ONE Ayah View: "ONE Ayah View" left of the āyah's title, previous/next buttons on its right, and the ⓘ note repeated under the āyah. Shown only in the ONE Ayah view; ‹ › click the bar's own previous/next. At 320px with larger text, the title takes its own line only when it needs more than two. QR-own `quranrevival.html` only, plus a re-anchor of QR edit `7q` in `apps/qr/edits.json` (the PR inserted a line inside its anchor, which stopped QR's build). Suite `one-ayah-direction-browser` 430/0; neighbours unchanged; QR `lang-switch` 297/0, `fatiha-opening` 36/0. The Bangla note still reads "READ ON" in Latin (existing ⓘ text): flagged for the Owner.
