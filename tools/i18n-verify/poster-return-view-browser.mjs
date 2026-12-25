@@ -1,0 +1,66 @@
+// J182 -- the way-back law (decision 86): a Poster's <- Back returns to the SAME view the reader left from.
+// Found by ayah-card-window-browser crashing on main: after the Poster page's <- Back the Read view came back as the
+// Mushaf (no ONE Ayah plain view, no number badge). Cause: the browser restores form-control state on a history
+// back, and it put the wrong tick on the page's own view ticks (Mushaf view, Word by Word, Root, Derivatives...)
+// because the page rebuilds them differently from the stored state. Now the six ticks say autocomplete="off".
+// For the ONE Ayah view and for Read on, at 1280x900 and 390x800, en: open an Ayah card, tap Poster, go back:
+//   (a) the Āyah card is open again; (b) the same view is showing (body one-ayah-plain / the Read on flow);
+//   (c) none of the six ticks changed from what they were when the reader left; (d) the number badge is there.
+// Mutation (rewrites the SERVED page by route, every occurrence; "mutation text not found" if none):
+//   --mutate=restore   the six ticks lose autocomplete="off" -> (b)/(c)/(d) fail
+// Run from the repository root with serve.js on :8080.
+import { chromium, newContext, openPage } from "./harness.mjs";
+import fs from "node:fs";
+const MUT = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
+if (MUT && MUT !== "restore") throw new Error("unknown mutation " + MUT);
+let pass = 0, fail = 0, mutHits = 0;
+const check = (n, ok, d = "") => {
+  if (ok && typeof ok.then === "function") throw new Error(`check "${n}" was handed a promise`);
+  return ok ? (pass++, console.log(`  PASS  ${n}`)) : (fail++, console.log(`  FAIL  ${n} ${d}`));
+};
+const IDS = ["readOnCheck", "tajweedToggle", "wbwShowToggle", "rootsToggle", "derivativesToggle", "mushafToggle"];
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+const ticks = (P) => P.evaluate((ids) => ids.map((i) => document.getElementById(i)?.checked), IDS);
+for (const [w, h] of [[1280, 900], [390, 800]]) for (const mode of ["plain", "readon"]) {
+  const tag = `[${w} ${mode}]`;
+  const ctx = await newContext(browser, { appLang: "en", banner: false, viewport: { width: w, height: h }, extraSeedJs: "window.__stubApplyBatches = true;" });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  if (MUT) await ctx.route("**/app/quranrevival.html*", async (r) => {
+    let s = fs.readFileSync("app/quranrevival.html", "utf8");
+    for (const i of IDS) { const a = `id="${i}" autocomplete="off"`; if (s.includes(a)) mutHits++; s = s.split(a).join(`id="${i}"`); }
+    await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: s });
+  });
+  const { page: P } = await openPage(ctx, "/app/quranrevival.html");
+  await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
+  if (!(await P.evaluate(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn"); await P.waitForTimeout(150); }
+  await P.click("#tabReadBtn"); await P.waitForTimeout(600);
+  await P.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "22"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:22:"]'), null, { timeout: 15000 });
+  await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "3"; el.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('[data-ayah-num-badge="22:3"]'), null, { timeout: 8000 });
+  if (mode === "readon") {
+    await P.evaluate(() => document.getElementById("readOnCheck").click());
+    await P.waitForFunction(() => document.querySelectorAll(".meaning-ayah").length > 1, null, { timeout: 10000 });
+  }
+  const wasPlain = await P.evaluate(() => document.body.classList.contains("one-ayah-plain"));
+  check(`${tag} POSITIVE CONTROL: before leaving, the view is ${mode === "plain" ? "the ONE Ayah plain view" : "Read on"}`, mode === "plain" ? wasPlain : !wasPlain);
+  const before = await ticks(P);
+  await P.evaluate(() => document.querySelector('[data-ayah-num-badge="22:3"]').click());
+  await P.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"));
+  await P.waitForTimeout(500);
+  await P.evaluate(() => document.querySelector("[data-ayah-sheet] [data-ayah-sheet-poster]").click());
+  await P.waitForFunction(() => /ayah-poster\.html/.test(location.pathname), null, { timeout: 10000 });
+  await P.goBack({ waitUntil: "networkidle" });
+  await P.waitForFunction(() => document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"), null, { timeout: 12000 }).catch(() => {});
+  await P.waitForTimeout(800);
+  check(`${tag} (a) the Āyah card is open again`, await P.evaluate(() => !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open")));
+  check(`${tag} (b) the same view is showing`, await P.evaluate((m) => m === "plain" ? document.body.classList.contains("one-ayah-plain") : (!document.body.classList.contains("one-ayah-plain") && document.querySelectorAll(".meaning-ayah").length > 1), mode));
+  const after = await ticks(P);
+  check(`${tag} (c) none of the six view ticks changed`, JSON.stringify(before) === JSON.stringify(after), `${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
+  check(`${tag} (d) the number badge is there`, await P.evaluate(() => !!document.querySelector('[data-ayah-num-badge="22:3"]')));
+  await ctx.close();
+}
+await browser.close();
+if (MUT && !mutHits) { console.log("FAIL mutation text not found"); process.exit(1); }
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

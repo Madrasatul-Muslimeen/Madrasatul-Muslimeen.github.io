@@ -7555,7 +7555,7 @@
             <!-- The Owner, 15 Nov 2026 ("move Read on beside the other buttons on the right"): the Read on switch is the first of the right-hand group. -->
             <!-- The Owner, 2 Dec 2026 (the empty space beside the way-back chip, circled): 🏠 Home on the Reading View's bar, first of the right-hand group. -->
             <button type="button" class="secondary qr-ico read-bar-home" id="readBarHomeBtn" aria-label="Home" title="Home" hidden>🏠</button>
-            <label id="readOnSwitch" class="read-on-switch"><input type="checkbox" id="readOnCheck"><span data-read-on-word>Read on</span></label>
+            <label id="readOnSwitch" class="read-on-switch"><input type="checkbox" id="readOnCheck" autocomplete="off"><span data-read-on-word>Read on</span></label>
             <!-- The Owner, 11 Nov 2026 (the empty gap beside Read on, circled on a phone): a quick 🔍 Search on the Read bar. The same search as the
                  banner's 🔍 (openHeadSearch(): Study options with the cursor in the search box, which takes "2:255" or a word). Hidden in the
                  bare full-screen state by the #readBarEnd rule, like every button that is not named there. -->
@@ -8296,12 +8296,12 @@
                means what it always meant, and what "Track this unit" claims is
                untouched. -->
           <div class="reading-ticks">
-            <label id="tajweedControl"><input type="checkbox" id="tajweedToggle" /> Tajweed colours</label>
-            <label id="wbwShowControl"><input type="checkbox" id="wbwShowToggle" /> Word by Word</label>
+            <label id="tajweedControl"><input type="checkbox" id="tajweedToggle" autocomplete="off" /> Tajweed colours</label>
+            <label id="wbwShowControl"><input type="checkbox" id="wbwShowToggle" autocomplete="off" /> Word by Word</label>
             <!-- Round 27: its own choice, not a passenger on Word by Word. The
                  two used to be one panel, so asking for the words always got
                  the grammar table too -- the owner's own report. -->
-            <label id="rootsControl"><input type="checkbox" id="rootsToggle" /> Root</label>
+            <label id="rootsControl"><input type="checkbox" id="rootsToggle" autocomplete="off" /> Root</label>
             <!-- Enhancement round: the owner's own follow-up report -- Root
                  and Derivatives still "appeared together, merged" in the one
                  "Roots & derivatives" panel/tick, the same complaint round 27
@@ -8309,7 +8309,7 @@
                  Root shows the shared root letters + how often that root
                  occurs; Derivatives shows this word's own derived form
                  (part of speech + lemma). -->
-            <label id="derivativesControl"><input type="checkbox" id="derivativesToggle" /> Derivatives</label>
+            <label id="derivativesControl"><input type="checkbox" id="derivativesToggle" autocomplete="off" /> Derivatives</label>
             <!-- Round 28: the owner's own "let the page move from left to
                  right". On by default, because that is what they asked; the
                  tick is the way back for anyone who prefers scrolling. -->
@@ -8323,7 +8323,7 @@
                  ayah highlighted, which is exactly what the owner's one-ayah
                  memorising programme needs) and ticking it greys the other four
                  out rather than hiding them. -->
-            <label id="mushafControl"><input type="checkbox" id="mushafToggle" /> Mushaf view</label>
+            <label id="mushafControl"><input type="checkbox" id="mushafToggle" autocomplete="off" /> Mushaf view</label>
           </div>
           <!-- Issue #348, Owner decision 19 -- "End of Ruku' 3. How did it go?"
                is on by default; this is the way back for a reader who finds it

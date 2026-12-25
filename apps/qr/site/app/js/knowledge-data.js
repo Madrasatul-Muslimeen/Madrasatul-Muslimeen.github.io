@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.24", date: "26 Dec 2026", lines: ["Coming back from a poster (← Back) now returns to the same reading view you left: the ONE Ayah view or Read on no longer turns into the Mushaf, and Tajweed colours, Word by Word, Root and Derivatives are no longer switched on by themselves (J182)."] },
   { v: "17.22", date: "25 Dec 2026", lines: ["The Writing sheet's two tool rows now fit a small phone: the ✕ no longer covers 🗑, and with larger text the second row steps down instead of running off the screen (J173)."] },
   { v: "17.21", date: "25 Dec 2026", lines: ["In Mapping My Journey, with your phone's text set larger, Folders, Timeline and Path are no longer cut: they take a line of their own under ← and ⋯ (J172)."] },
   { v: "17.20", date: "25 Dec 2026", lines: ["The ONE Ayah View now says what it is: \"ONE Ayah View\" on the left of the āyah's title, ‹ › on its right to go to the previous or next āyah, and the ⓘ note under the āyah (J174)."] },
