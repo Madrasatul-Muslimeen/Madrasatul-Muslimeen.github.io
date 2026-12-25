@@ -8879,7 +8879,7 @@
     import { isBanglaWordsPersistenceReady } from "./js/bangla-words-readiness.js";
     import { banglaBlockHtml, wireBanglaBlock, banglaMarkRowHtml, knownMarksRowHtml, wireBanglaMarkRow, banglaWheelSwitchesHtml, wireBanglaWheelSwitches, BANGLA_CSS } from "./js/bangla-words-ui.js";
     import { TITLE_LINE_CSS } from "./js/title-line.js";
-    import { marksRowHtml, wireMarksRow, wheelPieces, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
+    import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
     import { loadAyahHadithHits, describeHit, pickHits, hadithHitHref } from "./js/ayah-hadith.js";
     import { renderReadNext } from "./js/read-next-ui.js"; // J03 K3 "Study Next" (was "Read next") on the Āyah card and the Word card
     import { renderPageApproachCardHtml, attachPageApproachCardHandlers } from "./js/page-approach-card.js";
@@ -12564,7 +12564,7 @@
       const { tenantId, subjectPersonId } = wordProgressActor();
       return !!learnNextCtx && learnNextCtx.tenantId === tenantId && learnNextCtx.personId === subjectPersonId;
     }
-    /** PCF MSA J03 K2 -- the Marks wheel: three bands per piece (outer Difficult, middle Need practice, inner Done), three views. */
+    /** PCF MSA J03 K2 -- the Marks wheel: eight bands per piece (J183 step 3: the levels of understanding, Easy outermost), three views. */
     function renderMarksWheel() {
       if (wheelRingPanelEl) wheelRingPanelEl.hidden = true;
       wheelHubPickers.hidden = true;
@@ -12587,7 +12587,8 @@
       const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
       const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
-      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort })}</div>`;
+      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine)); // J183 step 3: the eight counts are in the legend
+      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, title: t("My Level of Understanding") })}</div>`;
       wireMarksWheel(wheelContainer, pieces, (p) => {
         if (p.go.kind === "ayah") openAyahActionSheet(`${surah}:${p.go.ayah}`);
         else openWordCardForOccurrenceId(`quran-word-occurrence:v1:${surah}:${p.go.ayah}:${p.go.position}`);
@@ -12609,6 +12610,7 @@
       const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
       const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
+      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, viewMarks.marks));
       wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${head}${switchHtml}${marksWheelHtml(pieces, viewMarks.marks, { lang, centreTop: top, centreSub: names[marksWheelView] })}</div>`;
       wheelContainer.querySelectorAll("[data-mk-view]").forEach((b) => b.addEventListener("click", () => { marksWheelView = b.dataset.mkView; renderWheel(); }));
       done();

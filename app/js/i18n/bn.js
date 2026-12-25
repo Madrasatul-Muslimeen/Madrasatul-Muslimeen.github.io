@@ -4727,6 +4727,7 @@ export const BN = {
   "Difficulty Level": "কঠিনতার স্তর",
   "Level of Difficulty": "কঠিনতার স্তর",
   "Mark Your Level of Understanding": "আপনার বোঝার স্তর চিহ্নিত করুন", // ? J183: new wording, for the Owner's check
+  "My Level of Understanding": "আমার বোঝার স্তর", // ? J183 step 3: new wording, for the Owner's check
   "Status of Approach:": "পদ্ধতির অবস্থা:",
   "Status of Hifz:": "হিফজের অবস্থা:",
   "Step-by-Step Learning": "ধাপে ধাপে শেখা",

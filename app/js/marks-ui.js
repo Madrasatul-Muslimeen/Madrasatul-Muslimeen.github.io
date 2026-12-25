@@ -70,10 +70,10 @@ function arc(cx, cy, r0, r1, a0, a1) {
   return `M${f(x0)} ${f(y0)}A${r1} ${r1} 0 ${big} 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${r0} ${r0} 0 ${big} 0 ${f(x3)} ${f(y3)}Z`;
 }
 
-/** Counts of each mark across the pieces: { hard, practice, done }. */
+/** Counts of each LEVEL across the pieces: { easy, "little-hard", hard, practice, ... } (J183 step 3: an old `done` counts as easy). */
 export function countMarks(pieces, entries) {
-  const c = { hard: 0, practice: 0, done: 0 };
-  for (const p of pieces) for (const m of marksIn(entries?.[p.key])) c[m]++;
+  const c = Object.fromEntries(LEVEL_IDS.map((id) => [id, 0]));
+  for (const p of pieces) for (const m of levelsIn(entries?.[p.key])) c[m]++;
   return c;
 }
 
@@ -82,38 +82,38 @@ export function countMarks(pieces, entries) {
  * (a sūrah of one āyah, an āyah of one word) is drawn as two halves so the arc is never degenerate.
  * Each piece is `<g class="mk-piece" data-mk-go="<index>" role="button" tabindex="0" aria-label="…">`.
  */
-export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null } = {}) {
+export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "" } = {}) {
   const S = 360, c = S / 2, n = pieces.length;
   if (!n) return `<p class="mk-wheel-empty" data-mk-wheel-empty>${esc(t("Nothing to show here yet."))}</p>`;
   const gap = n > 200 ? 0 : Math.min(0.012, 0.6 / n);
-  const bands = [["hard", 150, 174], ["practice", 126, 148], ["done", 104, 124]];
+  // J183 step 3 (the Owner, 26 Dec 2026): eight bands, outer to inner in the order of the levels (Easy outermost). The old `done` band is the Easy band.
+  const bands = LEVEL_IDS.map((id, i) => [id, 176 - i * 8.5 - 7.2, 176 - i * 8.5]);
   const pathsFor = (a0, a1, r0, r1) => (a1 - a0 > Math.PI * 1.99
     ? [arc(c, c, r0, r1, 0, Math.PI), arc(c, c, r0, r1, Math.PI, 2 * Math.PI - 0.0001)]
     : [arc(c, c, r0, r1, a0, a1)]);
   let lastGroup = null;
   const segs = pieces.map((p, i) => {
     const a0 = (i / n) * 2 * Math.PI + gap, a1 = ((i + 1) / n) * 2 * Math.PI - gap;
-    const have = marksIn(entries?.[p.key]);
+    const have = levelsIn(entries?.[p.key]);
     const names = have.map((m) => keyName(m, lang)).join(", ");
     const effName = effort?.[p.key] === "known" ? "Already Known" : effort?.[p.key] === "little" ? "Little Hard" : effort?.[p.key] === "very" ? "Very Hard" : "";
     const label = `${p.label}${names || effName ? ` · ${[names, effName].filter(Boolean).join(", ")}` : ""}`;
     // MSA · QR J136: a word whose stored effort is "known" or "very" lights the INNER band in its own colour (blue / purple);
     // Learned Easy is the `done` key and keeps the green it always had. `effort` is the reader's map of unit key -> word.
     const eff = effort?.[p.key] === "known" || effort?.[p.key] === "little" || effort?.[p.key] === "very" ? effort[p.key] : null;
-    const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === "done" && eff) ? " on" : ""}${id === "done" && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
-    const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, 104, 176, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
+    const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === "easy" && eff) ? " on" : ""}${id === "easy" && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
+    const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, 108, 178, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
     lastGroup = p.group;
     return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title>${paths}${tick}</g>`;
   }).join("");
   const cnt = countMarks(pieces, entries);
-  const line = (y, id, text) => `<text x="${c}" y="${y}" text-anchor="middle" class="mk-count mk-count-${id}" font-size="13">${esc(text)}</text>`;
-  const centre = (centreTop ? `<text x="${c}" y="${c - 34}" text-anchor="middle" class="mk-centre-top" font-size="22">${esc(centreTop)}</text>` : "")
-    + (centreSub ? `<text x="${c}" y="${c - 12}" text-anchor="middle" class="mk-centre-sub" font-size="13">${esc(centreSub)}</text>` : "")
-    + line(c + 8, "hard", `${keyName("hard", lang)} ${num(cnt.hard)}`)
-    + line(c + 26, "practice", `${keyName("practice", lang)} ${num(cnt.practice)}`)
-    + line(c + 44, "done", `${keyName("done", lang)} ${num(cnt.done)}`)
-    + `<text x="${c}" y="${c + 62}" text-anchor="middle" class="mk-count-total" font-size="11">/ ${num(n)}</text>`;
-  return `<svg class="mk-wheel" data-mk-wheel viewBox="0 0 ${S} ${S}" role="group" aria-label="${esc(t("Marks wheel"))}">${segs}${centre}</svg>`;
+  // The names of the eight counts are in the legend (marksLegendHtml, which also prints the counts).
+  const centre = (centreTop ? `<text x="${c}" y="${c - 44}" text-anchor="middle" class="mk-centre-top" font-size="22">${esc(centreTop)}</text>` : "")
+    + (centreSub ? `<text x="${c}" y="${c - 24}" text-anchor="middle" class="mk-centre-sub" font-size="13">${esc(centreSub)}</text>` : "")
+    + `<text x="${c}" y="${c - 6}" text-anchor="middle" class="mk-count-total" font-size="12">/ ${num(n)}</text>`
+    // The eight counts: two rows of four coloured numbers in the band colours (names are in the legend and in each number's title).
+    + LEVEL_IDS.map((id, i) => `<text x="${c + ((i % 4) - 1.5) * 38}" y="${c + 22 + Math.floor(i / 4) * 20}" text-anchor="middle" class="mk-num mk-num-${id}" font-size="15"><title>${esc(keyName(id, lang))}</title>${esc(num(cnt[id]))}</text>`).join("");
+  return `${title ? `<p class="mk-wheel-title" data-mk-wheel-title>${esc(title)}</p>` : ""}<svg class="mk-wheel" data-mk-wheel viewBox="0 0 ${S} ${S}" role="group" aria-label="${esc(t("Marks wheel"))}">${segs}${centre}</svg>`;
 }
 
 /** Wire the pieces of a rendered wheel: `onGo(piece)` on a tap, Enter or Space. */
@@ -126,11 +126,11 @@ export function wireMarksWheel(root, pieces, onGo) {
 }
 
 /** The legend under the wheel (colour swatches with the mark names). */
-export function marksLegendHtml(lang = "en") {
+export function marksLegendHtml(lang = "en", counts = null) {
   // MSA · QR J136: the word views also show Already Known (blue) and Very Hard (purple) on the inner band.
   const extra = [["known", lang === "bn" ? "আগে থেকেই জানা" : "Already Known"], ["little", lang === "bn" ? "একটু কঠিন" : "Little Hard"], ["very", lang === "bn" ? "খুব কঠিন" : "Very Hard"]]
     .map(([id, name]) => `<span class="mk-legend-item mk-legend-eff"><i class="mk-swatch mk-swatch-eff-${id}"></i>${esc(name)}</span>`).join("");
-  return `<p class="mk-legend" data-mk-legend>${MARK_IDS.map((id) => `<span class="mk-legend-item"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}</span>`).join("")}${extra}</p>`;
+  return `<p class="mk-legend" data-mk-legend>${LEVEL_IDS.map((id) => `<span class="mk-legend-item mk-count-${id}" data-mk-level="${id}"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}${counts ? ` ${esc(num(counts[id] ?? 0))}` : ""}</span>`).join("")}${extra}</p>`;
 }
 
 /** CSS for everything above, in the page's own colours; one place, appended once by the page. */
@@ -160,7 +160,10 @@ export const MARKS_CSS = `
 .mk-wheel-for { display:block; width:100%; box-sizing:border-box; margin:.25rem 0 .1rem; text-align:center; overflow-wrap:anywhere; }
 .mk-wheel { width:100%; max-width:420px; height:auto; display:block; margin:0 auto; }
 .mk-piece { cursor:pointer; outline:none; } .mk-piece:focus-visible .mk-band { stroke:#fff; stroke-width:1.5; }
-.mk-band { fill:rgba(143,160,194,.22); } .mk-band-hard.on { fill:#c8553d; } .mk-band-practice.on { fill:#d99a2b; } .mk-band-done.on { fill:#2e8b57; }
+.mk-band { fill:rgba(143,160,194,.22); } .mk-band-hard.on { fill:#c8553d; } .mk-band-practice.on { fill:#d99a2b; } .mk-band-easy.on { fill:#2e8b57; }
+.mk-band-little-hard.on { fill:#b8b13a; } .mk-band-not-understood.on { fill:#9a6fd0; } .mk-band-reconcile.on { fill:#4f8fd6; } .mk-band-clarify.on { fill:#2fb3b3; } .mk-band-questions.on { fill:#d0629f; }
+.mk-num-easy { fill:#5cc58a; } .mk-num-little-hard { fill:#d6cf5a; } .mk-num-hard { fill:#e0806b; } .mk-num-practice { fill:#e3b04b; } .mk-num-not-understood { fill:#b794e6; } .mk-num-reconcile { fill:#7fb0ee; } .mk-num-clarify { fill:#5fd0d0; } .mk-num-questions { fill:#ee8fc0; }
+.mk-wheel-title { text-align:center; font-weight:700; margin:.2rem 0 .3rem; }
 .mk-band.mk-eff-known.on { fill:#2f6fb3; } .mk-band.mk-eff-little.on { fill:#8a8a1c; } .mk-band.mk-eff-very.on { fill:#6b3aa6; }
 .mk-tick { fill:#0e1630; }
 .mk-centre-top { fill:#e8ecf7; font-family:"Amiri Quran","Amiri",serif; } .mk-centre-sub, .mk-count-total { fill:#8fa0c2; }
@@ -171,6 +174,7 @@ export const MARKS_CSS = `
 .mk-legend { display:flex; flex-wrap:wrap; gap:.3rem .9rem; justify-content:center; font-size:.85rem; margin:.4rem 0; }
 .mk-swatch { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-inline-end:.3rem; vertical-align:-1px; }
 .mk-swatch-eff-known { background:#2f6fb3; } .mk-swatch-eff-little { background:#8a8a1c; } .mk-swatch-eff-very { background:#6b3aa6; }
-.mk-swatch-hard { background:#c8553d; } .mk-swatch-practice { background:#d99a2b; } .mk-swatch-done { background:#2e8b57; }
+.mk-swatch-hard { background:#c8553d; } .mk-swatch-practice { background:#d99a2b; } .mk-swatch-done, .mk-swatch-easy { background:#2e8b57; }
+.mk-swatch-little-hard { background:#b8b13a; } .mk-swatch-not-understood { background:#9a6fd0; } .mk-swatch-reconcile { background:#4f8fd6; } .mk-swatch-clarify { background:#2fb3b3; } .mk-swatch-questions { background:#d0629f; }
 .mk-wheel-msg, .mk-wheel-empty { text-align:center; color:#8fa0c2; margin:1rem 0; }
 `;

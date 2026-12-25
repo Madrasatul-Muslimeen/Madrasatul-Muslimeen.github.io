@@ -179,16 +179,16 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   await page.waitForSelector("#wheelContainer svg[data-mk-wheel]", { timeout: 6000 }).catch(() => {});
   const wi = (page) => ev(page, () => { const gs = [...document.querySelectorAll("#wheelContainer .mk-piece")]; return { n: gs.length, bands: gs[0]?.querySelectorAll(".mk-band").length ?? 0, marks: gs.map((g) => g.dataset.mkMarks), centre: [...document.querySelectorAll("#wheelContainer svg text")].map((t) => t.textContent).join(" | "), views: [...document.querySelectorAll("[data-mk-view]")].map((b) => [b.dataset.mkView, b.getAttribute("aria-pressed")]) }; });
   let wh = await wi(page);
-  check(`${tag} (4) āyāt view: one piece per āyah (${s1.ayahs.length}), three bands each`, wh.n === s1.ayahs.length && wh.bands === 3, JSON.stringify({ n: wh.n, b: wh.bands }));
+  check(`${tag} (4) āyāt view: one piece per āyah (${s1.ayahs.length}), eight bands each (J183 step 3: the eight levels, was three)`, wh.n === s1.ayahs.length && wh.bands === 8, JSON.stringify({ n: wh.n, b: wh.bands }));
   check(`${tag} (4) three views offered, āyāt pressed`, wh.views.length === 3 && wh.views[0][1] === "true", JSON.stringify(wh.views));
-  check(`${tag} (4) the saved mark (Difficult) is lit on piece 2 only`, wh.marks[1] === "hard" && wh.marks.filter(Boolean).length === 1, JSON.stringify(wh.marks));
-  const dones = await ev(page, () => document.querySelectorAll("#wheelContainer .mk-band-done.on").length);
-  check(`${tag} (4) the Done band is drawn (and lit nowhere in the āyāt view)`, wh.bands === 3 && dones === 0);
+  check(`${tag} (4) the saved marks (Difficult, and Need Clarification pressed above in this run) are lit on piece 2 only`, wh.marks[1] === "hard clarify" && wh.marks.filter(Boolean).length === 1, JSON.stringify(wh.marks));
+  const dones = await ev(page, () => document.querySelectorAll("#wheelContainer .mk-band-easy.on").length);
+  check(`${tag} (4) the Easy band is drawn (and lit nowhere in the āyāt view)`, wh.bands === 8 && dones === 0);
   await ev(page, () => document.querySelector('[data-mk-view="all-words"]').click());
   await settle(page, 400);
   wh = await wi(page);
   const totalWords = s1.ayahs.reduce((n, a) => n + (a.words?.length ?? 0), 0);
-  check(`${tag} (4) all-words view: one piece per word (${totalWords}); 1:1:1 is Difficult+Done, 1:2:1 Need practice`, wh.n === totalWords && wh.marks[0] === "hard done" && /practice/.test(wh.marks.join("|")), JSON.stringify({ n: wh.n, first: wh.marks.slice(0, 2) }));
+  check(`${tag} (4) all-words view: one piece per word (${totalWords}); 1:1:1 is Easy (the old Done) + Difficult, 1:2:1 Need practice`, wh.n === totalWords && wh.marks[0] === "easy hard" && /practice/.test(wh.marks.join("|")), JSON.stringify({ n: wh.n, first: wh.marks.slice(0, 2) }));
   await ev(page, () => document.querySelector('[data-mk-view="ayah-words"]').click());
   await settle(page, 400);
   wh = await wi(page);
@@ -196,6 +196,15 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   check(`${tag} (4) words-of-this-āyah view: ${curWords} pieces`, wh.n === curWords || wh.n === a2.words.length, String(wh.n));
   const geo = await ev(page, () => { const r = document.querySelector("#wheelContainer svg").getBoundingClientRect(); return { l: r.left, r: r.right, over: document.documentElement.scrollWidth - innerWidth, w: r.width }; });
   check(`${tag} (5) the wheel stays on screen, no sideways scroll`, geo.l >= -1 && geo.r <= (width + 1) && geo.over <= 0 && geo.w > 150, JSON.stringify(geo));
+  // J183 step 3 (the Owner, 26 Dec 2026): the wheel is titled "My Level of Understanding"; the eight levels' counts are in the legend under it.
+  const lg = await ev(page, () => { const w = document.querySelector("#wheelLegendContainer"); const r = w?.getBoundingClientRect(); const items = [...(w?.querySelectorAll("[data-mk-level]") ?? [])]; return { title: document.querySelector("[data-mk-wheel-title]")?.textContent.trim() ?? null, ids: items.map((i) => i.dataset.mkLevel).join(), texts: items.map((i) => i.textContent.replace(/\s+/g, " ").trim()), l: r?.left, r: r?.right, over: document.documentElement.scrollWidth - innerWidth }; });
+  check(`${tag} (J183) the wheel is titled "My Level of Understanding"`, lang === "bn" ? lg.title === "আমার বোঝার স্তর" : lg.title === "My Level of Understanding", String(lg.title));
+  check(`${tag} (J183) the legend names the eight levels in order, each with its count`, lg.ids === "easy,little-hard,hard,practice,not-understood,reconcile,clarify,questions" && lg.texts.length === 8 && lg.texts.every((x) => /[0-9০-৯]$/.test(x)), JSON.stringify(lg.texts));
+  const nums = await ev(page, () => [...document.querySelectorAll("#wheelContainer .mk-num")].map((t) => { const b = t.getBoundingClientRect(); const e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return { id: t.classList[1], txt: t.textContent, vis: b.width > 0, hit: !!e?.closest("#wheelContainer"), bottom: Math.round(b.bottom), tabs: Math.round(document.querySelector("#tabApproachBtn")?.getBoundingClientRect().top ?? 9999) }; }));
+  check(`${tag} (J183) the wheel's centre shows the eight counts, none hidden under the tabs`, nums.length === 8 && nums.every((n) => n.vis && n.hit && n.bottom <= n.tabs), JSON.stringify(nums.slice(0, 2)));
+  check(`${tag} (J183) the legend stays on screen, no sideways scroll`, lg.l >= -1 && lg.r <= width + 1 && lg.over <= 0, JSON.stringify({ l: lg.l, r: lg.r, over: lg.over }));
+  await ev(page, () => document.querySelector("#wheelLegendContainer")?.scrollIntoView({ block: "center" }));
+  if (lang === "en") await page.screenshot({ path: `/tmp/marks-k2-legend-${width}.png` }).catch(() => {});
   if (lang === "en") await page.screenshot({ path: `/tmp/marks-k2-wheel-${width}.png` }).catch(() => {});
   // a tap on a piece opens its card
   await ev(page, () => document.querySelector('[data-mk-view="ayat"]').click());
