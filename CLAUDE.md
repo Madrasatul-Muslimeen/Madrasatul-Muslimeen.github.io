@@ -135,8 +135,8 @@ Read this first, every session. It is the standing brief.
 >   **"What's NEW in v<version>"**, with the Sydney date and one to three plain-English lines a reader understands
 >   (what changed and where to find it). MSA and QR both get it: MSA's list holds every release, QR's holds the
 >   QR-visible ones. The RELEASES rule for `apps/qr/site/app/js/knowledge-data.js` stays: RELEASES is QR's list.
->   **Built in v17.24 (26 Dec 2026):** Home ▸ 🆕 Version History (`app/version-history.html`, first item in Home,
->   `nav.js` renderHomeExtras). MSA's list is `app/js/version-history-data.js` (VERSIONS: `{v, date, lines}`, newest
+>   **Built in v17.24 (26 Dec 2026):** Home ▸ 🆕 Version History (`app/version-history.html`, the first line of each
+>   page's own static Home markup, `data-version-history`). MSA's list is `app/js/version-history-data.js` (VERSIONS: `{v, date, lines}`, newest
 >   first): every release adds its entry at the top. QR's page shows QR's RELEASES (overlay
 >   `apps/qr/site/app/js/version-history-data.js`), so a QR-visible release adds its RELEASES line as before; QR's
 >   Knowledge "Version History" tab shows the same list.
