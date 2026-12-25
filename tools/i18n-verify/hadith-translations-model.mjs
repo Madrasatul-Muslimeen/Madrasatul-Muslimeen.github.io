@@ -49,13 +49,23 @@ check("readers are shown a document only when approved === true", () => {
   for (const v of [{ approved: false }, {}, null, { approved: "true" }, { approved: 1 }]) assert.equal(M.visibleToReaders(v), false);
   assert.deepEqual(M.readerFilter("t1"), { tenantId: "t1", approved: true });
 });
-check("NOTHING in app/ imports the model yet (unwired, by any chain)", () => {
+check("the model is imported ONLY by the data layer and the owner panel, and the switch is OFF", () => {
   const files = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(js|mjs|html)$/.test(e.name)) files.push(p); } })("app");
   const positive = files.filter((f) => /hadith-names-model/.test(fs.readFileSync(f, "utf8")) && !f.endsWith("hadith-names-model.js"));
   assert.ok(positive.length > 0, "positive control: the scan must see a known importer");
-  const hits = files.filter((f) => !f.endsWith("hadith-translations-model.js") && /hadith-translations-model/.test(fs.readFileSync(f, "utf8")));
-  assert.deepEqual(hits, []);
+  const hits = files.filter((f) => !f.endsWith("hadith-translations-model.js") && /hadith-translations-model/.test(fs.readFileSync(f, "utf8"))).map((f) => path.basename(f)).sort();
+  assert.deepEqual(hits, ["hadith-study-actions.js", "hadith-translations-ui.js"]);
+  const sw = fs.readFileSync("app/js/hadith-translations-switch.js", "utf8");
+  assert.match(sw, /HADITH_TRANSLATIONS_PUBLISHED = false;/, "the switch must stay OFF until the Owner publishes the Rules");
+});
+check("the panel draws nothing and reads nothing while the switch is off, and only for the Musnad owner", () => {
+  const ui = fs.readFileSync("app/js/hadith-translations-ui.js", "utf8");
+  assert.match(ui, /if \(!translationsEnabled\(\)/);
+  assert.match(ui, /collectionName !== "musnad-ahmad"/);
+  assert.match(ui, /actions\.getTranslationOwnerSession\(\)/);
+  const act = fs.readFileSync("app/js/hadith-study-actions.js", "utf8");
+  assert.match(act, /effRoles\.includes\("owner"\)/, "a prime must not be given the tick");
 });
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
