@@ -4,6 +4,9 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.39", "date": "26 Dec 2026", "lines": ["Hadith: the draft English chapter names now say Rasulullah Sallallahu A'laihi Wa Sallam instead of (peace be upon him), and alaihis salam for the other prophets (303 names in 12 books)."]},
+  {"v": "17.38", "date": "26 Dec 2026", "lines": ["Know Your Status with large text on a phone: the title no longer breaks into letters or pushes ✕ off the screen, the list no longer slides sideways, and the Approach pull-down is readable (J191)."]},
+  {"v": "17.37", "date": "26 Dec 2026", "lines": ["With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190)."]},
   {"v": "17.36", "date": "26 Dec 2026", "lines": ["Learn next with large text on a narrow phone: the step tabs and switches no longer split words, ✕ stays beside the title, and the word list gives each meaning room (J189)."]},
   {"v": "17.35", "date": "26 Dec 2026", "lines": ["Hadith ▸ Musnad Ahmad: in Bangla, chapter and sub-chapter names now show a Bangla draft, marked \"draft, to be checked\"; a name your madrasah types in Edit names replaces it."]},
   {"v": "17.34", "date": "26 Dec 2026", "lines": ["Larger text on a narrow phone: the Poster page's title no longer drops to one letter a line and its choices fit the screen (J187); on the Word card's WbW tab the Root, Dictionary word and Form boxes no longer split a word in two (J188)."]},

@@ -25506,3 +25506,21 @@ Checks: hadith-chapter-bn-draft 21/0 (4 of 4 mutations, plus a reviewer hand mut
 Learn next on a narrow phone with large text: step tabs and switches wrap instead of splitting words, the close button stays in the title row, and each meaning has room (J189). CSS only.
 
 Checks: learn-next-larger-text-browser 54/0 (4 of 4 mutations caught), learn-next 204/0, blocks 108/0, words-left 12/0, known-steps 24/0, known-groups 53/0, apps-build-check 63/0.
+
+## v17.37 — 26 Dec 2026 (Sydney) — Learn and Practise window at larger text (#2167)
+
+With larger text on a narrow phone, the Learn / Practise window pushed ✕ off the screen. Back now folds to its arrow (it keeps its name for screen readers) and the title takes its own line (J190). At normal text nothing changes. CSS and the window's title row only.
+
+Checks: vocab-larger-text-browser 112/0 (4 of 4 mutations caught, plus a hand mutation), apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.
+
+## v17.38 — 26 Dec 2026 (Sydney) — Know Your Status at larger text (#2170)
+
+With large text on a phone the Know Your Status title broke into single letters and pushed ✕ off the screen, the list slid sideways and the detail card's Approach pull-down showed only a few letters (J191). On a card that is narrow for its text the title and the pull-down now take their own line. At normal text nothing changes. CSS only.
+
+Checks: kys-large-text-browser 32/0 (4 of 4 mutations caught, plus a hand mutation), one-approach-wheel 152/0, opening-line 47/0, approach-pick 66/0, apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.
+
+## v17.39 — 26 Dec 2026 (Sydney) — Hadith draft English chapter names: the honorific (#2174)
+
+The Owner: change "(peace be upon him)" to "Rasulullah Sallallahu A'laihi Wa Sallam". 303 draft names in 12 books; other prophets get "alaihis salam". Same files and keys; the names stay marked draft.
+
+Checks: every changed name compared word by word (only honorific wording differs), hadith-chapter-en-draft and bn-draft browser suites pass, offline files rebuilt.
