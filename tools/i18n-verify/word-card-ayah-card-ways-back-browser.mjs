@@ -179,6 +179,19 @@ for (const [lang, width, height] of [["en", 390, 844], ["bn", 390, 844], ["en", 
     // instead of five things squeezed into one. Order, inside and 40px stay.
     if (!rs.every(Boolean)) return { all: false };
     const [ref, prev, next, nv, close] = rs;
+    // UPDATED IN PLACE v17.45 (the Owner, 26 Dec 2026, on a PC: "move all those menu buttons/ icons just above the Ayah", approved as shown):
+    // on the two-column card the top bar is the reference alone, and ← Location 📖 ‹ ▶ › ⋮ 🏠 × ⤢ are ONE row in the Full text half, above
+    // the āyah, in that order, inside the half, 36px targets (the compact row's size).
+    const shEl = document.querySelector("[data-ayah-sheet]");
+    if (shEl.hasAttribute("data-tools-up")) {
+      const g = (sel) => shEl.querySelector(sel)?.getBoundingClientRect(), midY = (r) => (r.top + r.bottom) / 2;
+      const order = ["[data-ayah-sheet-homeback]", "[data-ayah-sheet-location-btn]", "[data-ayah-sheet-noteview]", "[data-ayah-sheet-step='-1']", "[data-ayah-sheet-play]", "[data-ayah-sheet-step='1']", "[data-ayah-sheet-more]", "[data-ayah-sheet-home]", ".ayah-sheet-close", "[data-ayah-sheet-textfull]"].map(g);
+      if (!order.every(Boolean)) return { all: false, up: true };
+      const pane = g(".ayah-sheet-pane-text"), ar = g(".ayah-ft-ar"), hdr = g(".ayah-sheet-header");
+      return { all: true, up: true, row1: hdr.bottom <= Math.min(...order.map((r) => r.top)) + 1, row2: order.every((r) => Math.abs(midY(r) - midY(order[0])) < 4),
+        order: order.every((r, i) => i === 0 || r.left >= order[i - 1].right - 1), above: order.every((r) => r.bottom <= ar.top + 1),
+        inside: order.every((r) => r.left >= pane.left - 1 && r.right <= pane.right + 1), tap: order.every((r) => r.height >= 35.5 && r.width >= 35.5) };
+    }
     // PCF MSA J72: the header now starts with a 40px ← Back (data-ayah-sheet-close too, so the × is taken by its class),
     // on the reference's row, before the reference.
     const hb = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-homeback]")?.getBoundingClientRect();
@@ -196,14 +209,17 @@ for (const [lang, width, height] of [["en", 390, 844], ["bn", 390, 844], ["en", 
       order: nv.left >= loc.right - 1 && prev.left >= nv.right - 1 && play.left >= prev.right - 1 && next.left >= play.right - 1 && more.left >= next.right - 1,
       inside: [...rs, loc, play, more].every((r) => r.left >= sheet.left - 1 && r.right <= sheet.right + 1), tap: [...rs.slice(1), loc, play, more].every((r) => r.height >= 40 && r.width >= 40) };
   });
-  check(`${tag} the header reads: reference … ✕ on row 1, then Location, 📖 Ayah, ‹ ▶ ›, ⋮ on row 2 -- inside the card, 40px targets`, head.all && head.row1 && head.row2 && head.order && head.inside && head.tap, JSON.stringify(head));
+  if (head.up) check(`${tag} the top bar is the reference; ← Location, 📖 Ayah, ‹ ▶ ›, ⋮, 🏠, × and ⤢ are ONE row in the Full text half, in order, above the āyah, inside it, 36px targets`, head.all && head.row1 && head.row2 && head.order && head.above && head.inside && head.tap, JSON.stringify(head));
+  else check(`${tag} the header reads: reference … ✕ on row 1, then Location, 📖 Ayah, ‹ ▶ ›, ⋮ on row 2 -- inside the card, 40px targets`, head.all && head.row1 && head.row2 && head.order && head.inside && head.tap, JSON.stringify(head));
   // The Owner: "all these choices/ actions could be placed below the Ayah name/ number in a row".
   const acts = await page.evaluate(() => {
     // UPDATED IN PLACE (phone layout part 2): the nine tiles are the ⋮ menu; open it as a reader does, then measure.
     const more = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-more]"); if (more && more.getAttribute("aria-expanded") !== "true") more.click();
     const row = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-actions]"); if (!row) return null;
-    const head = document.querySelector("[data-ayah-sheet] .ayah-sheet-header").getBoundingClientRect();
-    const status = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-status]").getBoundingClientRect();
+    // UPDATED v17.45: on the two-column card the ⋮ tiles open under the Full text row and above the āyah, so that is where they are measured.
+    const up = document.querySelector("[data-ayah-sheet]").hasAttribute("data-tools-up");
+    const head = document.querySelector(up ? "[data-ayah-sheet] .ayah-sheet-pane-text .ayah-sheet-pane-head" : "[data-ayah-sheet] .ayah-sheet-header").getBoundingClientRect();
+    const status = document.querySelector(up ? "[data-ayah-sheet] .ayah-ft-ar" : "[data-ayah-sheet] [data-ayah-sheet-status]").getBoundingClientRect();
     const btns = [...row.querySelectorAll("button")]; const rs = btns.map((b) => b.getBoundingClientRect());
     const sheet = document.querySelector("[data-ayah-sheet]").getBoundingClientRect();
     return { n: btns.length, oneNote: document.querySelectorAll("[data-ayah-sheet] [data-ayah-sheet-note]").length === 1 && row.querySelectorAll("[data-ayah-sheet-note]").length === 1 && !row.querySelector("[data-ayah-sheet-takenote]") && !btns.some((b) => b.textContent.includes("✍") && !b.hasAttribute("data-ayah-sheet-writing")),

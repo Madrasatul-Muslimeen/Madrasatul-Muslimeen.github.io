@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.46 on `main`** (27 Dec 2026 Sydney, shown as "v17.46 - 27.Dec.2026"). Monitor, Keys to Understanding: the empty "Marked by most students" line covers every level but Easy.
+
 **Previous milestone: v17.45 on `main`** (26 Dec 2026 Sydney, shown as "v17.45 - 26.Dec.2026"). Stumble to Unlock, Lists: an open entry's hint and buttons stay on a phone screen.
 
 **Previous milestone: v17.44 on `main`** (26 Dec 2026 Sydney, shown as "v17.44 - 26.Dec.2026"). Aʿūdhu and Bismillah are two closed chips at the start of a sūrah; Al-Fātiḥah's Bismillah has an empty circle (J192).

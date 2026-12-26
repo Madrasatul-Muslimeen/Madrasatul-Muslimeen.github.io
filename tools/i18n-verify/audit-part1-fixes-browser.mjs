@@ -150,7 +150,10 @@ for (const lang of ["en", "bn"]) {
       await page.evaluate(() => { const b = document.querySelector("[data-ayah-sheet-location-btn]"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); }); await page.waitForTimeout(250);
       const lad = await page.evaluate(() => { const l = document.querySelector(".unit-ladder"); const lr = l.getBoundingClientRect(); const rungs = [...l.querySelectorAll(".unit-ladder-rung")].map((b) => b.getBoundingClientRect()); return { sw: l.scrollWidth, cw: l.clientWidth, inside: rungs.every((r) => r.left >= lr.left - 0.5 && r.right <= lr.right + 0.5), n: rungs.length, minH: Math.min(...rungs.map((r) => r.height)) }; });
       check(`${tag} unit ladder fits: ${lad.n} rungs inside it, scrollWidth ${lad.sw} <= clientWidth ${lad.cw}`, lad.n >= 3 && lad.sw <= lad.cw + 1 && lad.inside && lad.minH >= 39.5);
-      needBox(`${tag} Āyah card close / step buttons`, await rectsOf(page, [".ayah-sheet-close", ".ayah-sheet-nav"]), 40, 40);
+      // UPDATED v17.45 (the Owner, 26 Dec 2026, approved as shown): on the two-column card these sit in the Full text row, whose compact
+      // steps use 36px buttons (a computer's pointer); everywhere else they are 40px.
+      const up = await page.evaluate(() => document.querySelector("[data-ayah-sheet]")?.hasAttribute("data-tools-up"));
+      needBox(`${tag} Āyah card close / step buttons`, await rectsOf(page, [".ayah-sheet-close", ".ayah-sheet-nav"]), up ? 36 : 40, up ? 36 : 40);
       await page.click("[data-ayah-sheet-close]"); await page.waitForTimeout(300);
       // the translation's āyah badge (Bangla app: the English block follows the app digits)
       await page.evaluate(() => { const s = document.querySelector("#readTranslationToggle"); void s; });

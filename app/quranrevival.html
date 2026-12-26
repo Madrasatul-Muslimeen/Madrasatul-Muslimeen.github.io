@@ -5959,6 +5959,11 @@
   .ayah-sheet-squeezed { align-items: center; gap: 0.5rem; width: 100%; min-height: 40px; padding: 0.3rem 0.7rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 600; cursor: pointer; text-align: start; }
   .ayah-sheet-squeezed-hint { margin-inline-start: auto; font-weight: 500; font-size: 0.8rem; color: var(--card-text-muted); }
   .ayah-ft-ar { margin: 0.2rem 0 0.8rem; font-family: var(--quran-font); font-size: 2.6rem; line-height: 2.1; text-align: right; color: var(--card-text); overflow-wrap: anywhere; }
+  /* The Owner, 26 Dec 2026: each Full text word opens its Word Card -- a quiet hover and a focus ring show it can be tapped, and the
+     Arabic keeps flowing as one text (no boxes). */
+  .ayah-ft-word { cursor: pointer; border-radius: 0.35rem; padding: 0 0.05em; transition: background-color 0.12s; }
+  .ayah-ft-word:hover { background: rgba(184,134,47,0.18); }
+  .ayah-ft-word:focus-visible { outline: 2px solid #B8862F; outline-offset: 2px; }
   .ayah-ft-tr { margin: 0 0 0.7rem; }
   .ayah-ft-tr p { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.6; color: var(--card-text); }
   .ayah-ft-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--card-text-muted); }
@@ -27189,7 +27194,9 @@
           if (isOpeningSheet || surah !== currentSurahNum || !currentSurahData) return null;
           const a = currentSurahData.ayahs?.find((x) => x.ayah === ayahNum);
           return a ? { arabic: a.uthmaniText, en: a.translations?.en ?? "", bn: a.translations?.bn ?? "",
-            words: (a.words ?? []).map((w) => ({ arabic: w.arabic, translit: w.transliteration ?? "", en: w.translation?.en ?? "", bn: w.translation?.bn ?? "" })) } : null;
+            words: (a.words ?? []).map((w) => ({ arabic: w.arabic, translit: w.transliteration ?? "", en: w.translation?.en ?? "", bn: w.translation?.bn ?? "",
+              // The Owner, 26 Dec 2026: each Full text word opens its Word Card (the card only has Full text for the sūrah on screen)
+              occurrenceId: Number.isFinite(w.position) ? `quran-word-occurrence:v1:${surah}:${ayahNum}:${w.position}` : null })) } : null;
         })(),
       });
       // J03 K3 "Study Next" (was "Read next") on the Āyah card: Dictionary words of this āyah, Scholars and Tafsīr. NO Qur'an or Hadith tab -- the
