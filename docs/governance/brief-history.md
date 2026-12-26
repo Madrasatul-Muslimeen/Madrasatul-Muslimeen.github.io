@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.37 on `main`** (26 Dec 2026 Sydney, shown as "v17.37 - 26.Dec.2026"). With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190).
+
 **Previous milestone: v17.36 on `main`** (26 Dec 2026 Sydney, shown as "v17.36 - 26.Dec.2026"). Learn next's tabs, title and word list fit large text on a narrow phone (J189).
 
 **Previous milestone: v17.35 on `main`** (26 Dec 2026 Sydney, shown as "v17.35 - 26.Dec.2026"). Musnad Ahmad shows Bangla draft chapter and sub-chapter names, marked "draft, to be checked" (#2146).

@@ -4097,7 +4097,7 @@
   }
   .my-status-loading { padding: 1.2rem; text-align: center; color: var(--card-text-muted); }
   .my-status-wheel-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: center; }
-  .my-status-list { flex: 1 1 16rem; min-width: 14rem; list-style: none; margin: 0; padding: 0; }
+  .my-status-list { flex: 1 1 16rem; min-width: min(14rem, 100%); list-style: none; margin: 0; padding: 0; }
   .my-status-list li { border-top: 1px solid var(--card-line); }
   .my-status-list li:first-child { border-top: 0; }
   /* Architect review, 27 Sep 2026: name above figure, not side by side -- at
@@ -4221,6 +4221,24 @@
   .my-status-unit-btn[hidden] { display: none; }
   .my-status-unit-btn[aria-expanded="true"] { background: #d8c68a; color: #1F3A6E; }
   .my-status-card header h2#myStatusTitle { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  /* Larger-text audit (J191): at 24px on a phone the title was squeezed between ← Back, the unit button and ×, one
+     letter to a line (320px) or words cut in two (390px), and × ran off the screen. A narrow card (in em, so only at
+     larger text) gives the title its own row under the buttons. */
+  #myStatusCard { container-type: inline-size; }
+  @container (max-width: 18em) {
+    #myStatusCard header { flex-wrap: wrap; }
+    #myStatusCard header h2#myStatusTitle { order: 1; flex-basis: 100%; }
+    #myStatusCard header .my-status-close-btn { margin-left: auto; }
+    #myStatusUnitBtn:not([hidden]) ~ .my-status-close-btn { margin-left: 0; }
+    #myStatusCard header { gap: 0.3rem; }
+    #myStatusCard header .my-status-back-btn, #myStatusUnitBtn { padding: 0 0.35rem; }
+  }
+  /* The same squeeze cut the detail card's Approach pull-down to a few letters. */
+  #myStatusDetailCard { container-type: inline-size; }
+  @container (max-width: 18em) {
+    #myStatusDetailCard header { flex-wrap: wrap; justify-content: flex-end; }
+    #myStatusDetailCard header .my-status-detail-select-wrap { order: 1; flex-basis: 100%; }
+  }
   /* PCF MSA J50 -- the Approach pull-down sits at the top of the list and stays there while the list scrolls. */
   /* flex: 1 1 100% + min-width: 0: below 620px the list's row wraps, and a <select>'s natural width is its LONGEST
      option (a real Approach name), which pushed the list 93px sideways at 320px. */

@@ -25512,3 +25512,9 @@ Checks: learn-next-larger-text-browser 54/0 (4 of 4 mutations caught), learn-nex
 With larger text on a narrow phone, the Learn / Practise window pushed ✕ off the screen. Back now folds to its arrow (it keeps its name for screen readers) and the title takes its own line (J190). At normal text nothing changes. CSS and the window's title row only.
 
 Checks: vocab-larger-text-browser 112/0 (4 of 4 mutations caught, plus a hand mutation), apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.
+
+## v17.38 — 26 Dec 2026 (Sydney) — Know Your Status at larger text (#2170)
+
+With large text on a phone the Know Your Status title broke into single letters and pushed ✕ off the screen, the list slid sideways and the detail card's Approach pull-down showed only a few letters (J191). On a card that is narrow for its text the title and the pull-down now take their own line. At normal text nothing changes. CSS only.
+
+Checks: kys-large-text-browser 32/0 (4 of 4 mutations caught, plus a hand mutation), one-approach-wheel 152/0, opening-line 47/0, approach-pick 66/0, apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.
