@@ -13,7 +13,31 @@ export function titleLineHtml({ key, translit, ar, label }) {
   return `<div class="title-line-box"><div class="title-line" data-title-line="${esc(key)}"><span class="tl-tr" data-i18n-skip>${esc(translit)}</span><span class="tl-ar" lang="ar" dir="rtl" data-i18n-skip>${esc(ar)}</span><span class="tl-en">${esc(label)}</span></div></div>`;
 }
 
+/**
+ * J183 (the Owner, 26 Dec 2026, an annotated screenshot of the Āyah card): a TITLE the size of the card's other titles (Status of Approach,
+ * Take an Approach, Word by Word...): an icon and the English title on the left, and -- when given -- the transliteration and the Arabic on the
+ * right (English left, Arabic and transliteration right). The right-hand pair takes a line of its own only when it does not fit
+ * (flex-wrap), so larger text never cuts it. Used for "Mark Your Level of Understanding".
+ */
+export function sectionTitleHtml({ key, icon, en, translit = "", ar = "" }) {
+  const side = translit || ar ? `<span class="st-side" data-i18n-skip>${translit ? `<span class="st-tr">${esc(translit)}</span>` : ""}${ar ? `<span class="st-ar" lang="ar" dir="rtl">${esc(ar)}</span>` : ""}</span>` : "";
+  return `<div class="sec-title" data-sec-title="${esc(key)}"><span class="st-main"><span class="st-icon" aria-hidden="true">${icon}</span><span class="st-en">${esc(en)}</span></span>${side}</div>`;
+}
+
+/** An icon and a title for a small heading (Related hadith, Connected āyāt): same size as the card's other titles. */
+export function iconHeadingHtml({ icon, text }) {
+  return `<h4 class="ayah-status-heading ayah-status-heading-title"><span class="st-icon" aria-hidden="true">${icon}</span><span class="st-en">${esc(text)}</span></h4>`;
+}
+
 export const TITLE_LINE_CSS = `
+/* J183: titles the size of the card's other section titles (.ayah-sec-toggle: 0.95rem, 600, the icon 1rem). */
+.sec-title, .ayah-sheet .ayah-status-heading-title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.45rem; row-gap: 0; margin: 0 0 0.3rem; min-height: 44px; padding: 0.2rem 0.2rem; box-sizing: border-box; font-size: 0.95rem; font-weight: 600; line-height: 1.3; text-transform: none; letter-spacing: normal; color: var(--card-heading, inherit); }
+.sec-title .st-main { display: flex; align-items: center; column-gap: 0.45rem; flex: 0 1 auto; min-width: 0; }
+.sec-title .st-icon, .ayah-status-heading-title .st-icon { flex: 0 0 auto; font-size: 1rem; }
+.sec-title .st-en, .ayah-status-heading-title .st-en { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sec-title .st-side { display: inline-flex; align-items: baseline; gap: 0.45rem; margin-inline-start: auto; min-width: 0; flex: 0 1 auto; font-weight: 500; color: var(--card-text-muted, inherit); }
+.sec-title .st-tr { font-size: 0.78rem; font-style: italic; }
+.sec-title .st-ar { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 1.15rem; line-height: 1.2; }
 /* One thin row at every width, never cut: the type scales with the screen (the three parts together need about 290px at 11px), the decorative rules give way first. */
 .title-line-box { container-type: inline-size; min-width: 0; margin: 0 0 0.4rem; }
 .title-line { display: flex; align-items: center; gap: clamp(0.25rem, 1.6vw, 0.5rem); min-width: 0; overflow: hidden; white-space: nowrap; margin: 0; font: 600 clamp(0.62rem, 2.9vw, 0.78rem)/1.3 'Inter', system-ui, sans-serif; font-size: min(clamp(0.62rem, 2.9vw, 0.78rem), var(--tl-fit, 100cqi)); color: var(--title-line-gold, #d9b25f); }

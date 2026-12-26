@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.27 on `main`** (26 Dec 2026 Sydney, shown as "v17.27 - 26.Dec.2026"). The owner-only tick of the Musnad AI translations is on: the Owner published the hadithTranslations Rules (26 Dec 2026), the block is in `firestore.rules`, and the panel under a Musnad hadith shows for the owner only (J-Hadith translations, #2125, #2123, #2137).
+
 **Previous milestone: v17.26 on `main`** (26 Dec 2026 Sydney, shown as "v17.26 - 26.Dec.2026"). Study Options reordered, move only (the Owner's 26 Dec ask): Arabic font above Transliteration; after Listening, Full screen hides / Printed pages / PDF, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and the Intention reminder and Question card last.
 
 **Previous milestone: v17.25 on `main`** (26 Dec 2026 Sydney, shown as "v17.25 - 26.Dec.2026"). The Word card's Forms pop-up ("Forms of <root>", from "Forms ▸") has the ⛶ full screen / back to normal size on phone, tablet and computer, in MSA and QR (the Owner's 26 Dec ask).

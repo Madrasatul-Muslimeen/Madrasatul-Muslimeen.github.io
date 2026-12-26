@@ -25,10 +25,32 @@ export const KEY_IDS = Object.freeze([
   { id: "asbab", names: { en: "The reason it came down", bn: "নাযিলের কারণ" } },
   { id: "practice", names: { en: "Need practice", bn: "অনুশীলন দরকার" } },
   { id: "done", names: { en: "Done", bn: "সম্পন্ন" } },
+  // J183 (the Owner, 26 Dec 2026): the levels of understanding. Six new PERMANENT ids (I5), appended; the Bangla names are new
+  // wording for the Owner's check (// ?).
+  { id: "easy", names: { en: "Easy", bn: "সহজ" } }, // ?
+  { id: "little-hard", names: { en: "A little hard", bn: "একটু কঠিন" } }, // ?
+  { id: "not-understood", names: { en: "Didn't understand", bn: "বুঝিনি" } }, // ?
+  { id: "reconcile", names: { en: "Need Reconciliation", bn: "সমন্বয় দরকার" } }, // ?
+  { id: "clarify", names: { en: "Need Clarification", bn: "ব্যাখ্যা দরকার" } }, // ?
+  { id: "questions", names: { en: "Have questions", bn: "প্রশ্ন আছে" } }, // ?
 ]);
 
 /** The three marks of PCF J03 (K0), in the order a card shows them and the Status wheel's bands run (outer to inner). */
 export const MARK_IDS = Object.freeze(["hard", "practice", "done"]);
+
+/**
+ * J183 (the Owner, 26 Dec 2026): the eight LEVELS OF UNDERSTANDING, in the order a card shows them (the Wheel's bands will run
+ * outer to inner in the same order): Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation,
+ * Need Clarification, Have questions. `hard` and `practice` keep their permanent ids and names (I5). The old `done` mark
+ * ("known / studied") is READ as Easy -- at read time only; nothing already saved is rewritten (I4).
+ */
+export const LEVEL_IDS = Object.freeze(["easy", "little-hard", "hard", "practice", "not-understood", "reconcile", "clarify", "questions"]);
+
+/** The levels among a list of stored key ids, in LEVEL_IDS order; a stored `done` counts as `easy`; unknown ids are dropped. */
+export function levelsIn(keyIds) {
+  const have = Array.isArray(keyIds) ? keyIds : [];
+  return LEVEL_IDS.filter((m) => have.includes(m) || (m === "easy" && have.includes("done")));
+}
 
 /** True when `keyId` is one of the three marks. */
 export function isMarkId(keyId) {

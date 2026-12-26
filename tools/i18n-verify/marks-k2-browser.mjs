@@ -15,6 +15,9 @@
 //   nogo      a wheel piece opens nothing                           -> (4)
 //   small     a mark button is only 26px tall                       -> (5)
 //   bnleak    one Bangla string is missing                          -> (1)
+//   noalias   a saved Done is no longer read as Easy (J183)         -> "a saved Done is read as Easy"
+//   keepdone  turning Easy off leaves the old done behind (J183)    -> "turning Easy off removes the old done"
+//   swaporder the levels run in the wrong order (J183)              -> "(1) the eight levels, in order"
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -32,6 +35,10 @@ const MUT = {
   noinner: [UI, 'const bands = [["hard", 150, 174], ["practice", 126, 148], ["done", 104, 124]];', 'const bands = [["hard", 150, 174], ["practice", 126, 148]];'],
   nogo: [UI, "const go = () => { const p = pieces[Number(g.dataset.mkGo)]; if (p) onGo?.(p); };", "const go = () => {};"],
   small: [UI, ".mk-btn { min-height:40px;", ".mk-btn { min-height:26px; padding:0 .8rem; line-height:1;"],
+  // J183: the levels of understanding on the Āyah card
+  noalias: ["app/js/ayah-keys.js", '|| (m === "easy" && have.includes("done"))', "|| false"],
+  keepdone: [HTML, 'if (res?.ok && type !== "qword" && keyId === "easy" && !on && res.keys.includes("done")) res = await setAyahKey(db, c, { ...base, keyId: "done", on: false }) ?? res;', ""],
+  swaporder: ["app/js/ayah-keys.js", '["easy", "little-hard", "hard", "practice",', '["easy", "little-hard", "practice", "hard",'],
   bnleak: [BN, '  "Marks for this āyah": "এই আয়াতের চিহ্ন",\n', ""],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -40,8 +47,10 @@ if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const TENANT = "t1";
 const s1 = JSON.parse(fs.readFileSync("tools/quran-data-pull/output/surahs/surah_001.json", "utf8"));
 const a2 = s1.ayahs.find((a) => a.ayah === 2);
-const SEED = `\nDATA.ayahKeyMarks = [{ _id: "${TENANT}__p1__1", tenantId: "${TENANT}", scope: "p1", surah: 1, entries: { "ayah:1:2": ["hard"], "qword:1:1:1": ["done"], "qword:1:2:1": ["practice"] }, schemaVersion: 1, createdAt: "2026-11-04T00:00:00.000Z", updatedAt: "2026-11-04T00:00:00.000Z", createdBy: "test-uid" }];\n`;
+const SEED = `\nDATA.ayahKeyMarks = [{ _id: "${TENANT}__p1__1", tenantId: "${TENANT}", scope: "p1", surah: 1, entries: { "ayah:1:2": ["hard"], "ayah:1:3": ["done"], "qword:1:1:1": ["done"], "qword:1:2:1": ["practice"] }, schemaVersion: 1, createdAt: "2026-11-04T00:00:00.000Z", updatedAt: "2026-11-04T00:00:00.000Z", createdBy: "test-uid" }];\n`;
 const NAMES = { en: ["Difficult", "Need practice", "Done"], bn: ["কঠিন", "অনুশীলন দরকার", "সম্পন্ন"] };
+// J183 (the Owner, 26 Dec 2026): the Āyah card shows EIGHT levels of understanding (the Word card still shows the three marks until its own step).
+const LEVELS = { en: ["Easy", "A little hard", "Difficult", "Need practice", "Didn't understand", "Need Reconciliation", "Need Clarification", "Have questions"], bn: ["সহজ", "একটু কঠিন", "কঠিন", "অনুশীলন দরকার", "বুঝিনি", "সমন্বয় দরকার", "ব্যাখ্যা দরকার", "প্রশ্ন আছে"] };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ev = (page, f, a) => page.evaluate(f, a);
@@ -90,13 +99,13 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
 
   // (1)
   let m = await marksState(page);
-  check(`${tag} (1) the Āyah card shows the three marks, in order, in ${lang}`, m.length === 3 && m.map((x) => x.text).join("|") === want.join("|"), JSON.stringify(m));
-  check(`${tag} (1) only the saved mark (Difficult) is pressed`, m.length === 3 && m[0].on && !m[1].on && !m[2].on, JSON.stringify(m));
+  check(`${tag} (1) the Āyah card shows the eight levels of understanding, in order, in ${lang}`, m.length === 8 && m.map((x) => x.text).join("|") === LEVELS[lang].join("|"), JSON.stringify(m));
+  check(`${tag} (1) only the saved mark (Difficult) is pressed`, m.length === 8 && m.map((x) => x.on).join() === [false, false, true, false, false, false, false, false].join(), JSON.stringify(m));
   // 11 Nov 2026 (phone-layout PR, Owner "yes build now"): the three titles became ONE line, "Mustawa al-Ṣuʿūbah · مستوى الصعوبة · Level of Difficulty".
   // Its transliteration is the title itself and stays Latin in Bangla (data-i18n-skip), so it is taken out before "all Bangla" is asked.
-  const blockText = await ev(page, () => { const c = document.querySelector("[data-ayah-sheet-marks]")?.cloneNode(true); c?.querySelectorAll(".tl-tr").forEach((e) => e.remove()); return c?.innerText ?? ""; });
-  check(`${tag} (1) the marks block (heading, label, buttons) is ${lang === "bn" ? "all Bangla, no English" : "English"}`, lang === "bn" ? /[ঀ-৿]/.test(blockText) && !/[A-Za-z]/.test(blockText) : /Level of Difficulty/.test(blockText), JSON.stringify(blockText));
-  check(`${tag} (5) every mark button is at least 40px tall`, m.length === 3 && m.every((x) => x.h >= 40), JSON.stringify(m.map((x) => x.h)));
+  const blockText = await ev(page, () => { const c = document.querySelector("[data-ayah-sheet-marks]")?.cloneNode(true); c?.querySelectorAll(".tl-tr, .st-side").forEach((e) => e.remove()); return c?.innerText ?? ""; });
+  check(`${tag} (1) the marks block (heading, label, buttons) is ${lang === "bn" ? "all Bangla, no English" : "English"}`, lang === "bn" ? /[ঀ-৿]/.test(blockText) && !/[A-Za-z]/.test(blockText) : /Mark Your Level of Understanding/.test(blockText), JSON.stringify(blockText));
+  check(`${tag} (5) every mark button is at least 40px tall`, m.length === 8 && m.every((x) => x.h >= 40), JSON.stringify(m.map((x) => x.h)));
   const fitCard = await ev(page, () => { const row = document.querySelector("[data-marks-row]"); if (!row) return { inside: false, over: 0, none: true }; const r = row.getBoundingClientRect(); const sh = document.querySelector("[data-ayah-sheet]").getBoundingClientRect(); return { inside: r.left >= sh.left - 1 && r.right <= sh.right + 1, over: document.documentElement.scrollWidth - innerWidth }; });
   check(`${tag} (5) the marks row sits inside the card, no sideways scroll`, fitCard.inside && fitCard.over <= 0, JSON.stringify(fitCard));
   if (lang === "en" && width === 390) await page.screenshot({ path: "/tmp/marks-k2-card-390.png" }).catch(() => {});
@@ -109,12 +118,34 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   check(`${tag} (2) Need practice saves entries.ayah:1:2 = [hard, practice]`, w.length === 1 && w[0].includes("ayah:1:2") && w[0].includes('"hard","practice"'), JSON.stringify(w));
   await settle(page, 400);
   m = await marksState(page);
-  check(`${tag} (2) the card shows Difficult and Need practice pressed`, m.length === 3 && m[0].on && m[1].on && !m[2].on, JSON.stringify(m));
+  check(`${tag} (2) the card shows Difficult and Need practice pressed`, m.length === 8 && m[2].on && m[3].on && m.filter((x) => x.on).length === 2, JSON.stringify(m));
   // The stub never mutates its data, so the next read is the seed ([hard]) again: tapping Need practice off writes the shorter list [hard].
   await ev(page, () => document.querySelector('[data-ayah-sheet] [data-mark-key="practice"]').click());
   await page.waitForFunction((n) => (window.__stubWriteData || []).filter((x) => x.col === "ayahKeyMarks").length > n, before + 1, { timeout: 5000 }).catch(() => {});
   w = (await writesOf(page)).slice(before + 1);
   check(`${tag} (2) a tap on a pressed mark writes the shorter list (the list without it, never a delete)`, w.length === 1 && w[0].includes('"entries.ayah:1:2":["hard"]') && w[0].includes('"kind":"update"'), JSON.stringify(w));
+  // J183: a new level saves under its own permanent id, in the right place in the list.
+  const before2 = (await writesOf(page)).length;
+  await ev(page, () => document.querySelector('[data-ayah-sheet] [data-mark-key="clarify"]').click());
+  await page.waitForFunction((n) => (window.__stubWriteData || []).filter((x) => x.col === "ayahKeyMarks").length > n, before2, { timeout: 5000 }).catch(() => {});
+  w = (await writesOf(page)).slice(before2);
+  check(`${tag} (J183) Need Clarification saves under its own id: entries.ayah:1:2 = [hard, clarify]`, w.length === 1 && w[0].includes('"entries.ayah:1:2":["hard","clarify"]'), JSON.stringify(w));
+  await ev(page, () => document.querySelector("[data-ayah-sheet-close]")?.click());
+  await settle(page, 300);
+
+  // J183: 1:3 was saved as Done long ago; the card READS it as Easy (pressed), and turning Easy off removes the old `done` (never a delete).
+  await ev(page, () => { const el = document.getElementById("ayahSelect"); el.value = "3"; el.dispatchEvent(new Event("change", { bubbles: true })); });
+  await settle(page, 900);
+  await ev(page, () => document.querySelector('[data-ayah-num-badge="1:3"]')?.click());
+  await page.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 8000 });
+  await page.waitForSelector("[data-ayah-sheet] [data-marks-row]", { timeout: 6000 }).catch(() => {});
+  m = await marksState(page);
+  check(`${tag} (J183) a saved Done is read as Easy: only Easy is pressed on 1:3`, m.length === 8 && m[0].on && m.filter((x) => x.on).length === 1, JSON.stringify(m));
+  const before3 = (await writesOf(page)).length;
+  await ev(page, () => document.querySelector('[data-ayah-sheet] [data-mark-key="easy"]').click());
+  await page.waitForFunction((n) => (window.__stubWriteData || []).filter((x) => x.col === "ayahKeyMarks").length > n, before3, { timeout: 5000 }).catch(() => {});
+  w = (await writesOf(page)).slice(before3);
+  check(`${tag} (J183) turning Easy off removes the old done: entries.ayah:1:3 = [] (an update, never a delete)`, w.length >= 1 && w[w.length - 1].includes('"entries.ayah:1:3":[]') && w.every((x) => x.includes('"kind":"update"')), JSON.stringify(w));
   await ev(page, () => document.querySelector("[data-ayah-sheet-close]")?.click());
   await settle(page, 300);
 

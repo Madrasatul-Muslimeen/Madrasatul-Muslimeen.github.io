@@ -31,7 +31,7 @@
 import { t, num } from "./i18n.js";
 import { statusLabel } from "./unit-keys.js";
 import { wireUnitLadder } from "./unit-ladder.js";
-import { titleLineHtml } from "./title-line.js";
+import { sectionTitleHtml, iconHeadingHtml } from "./title-line.js";
 import { STATUS_COLORS } from "./mastery-wheel.js";
 import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 
@@ -615,7 +615,7 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-status" data-ayah-sheet-status>
         ${intro?.opening ? `<h3 class="ayah-sheet-section-title">${escapeHtml(t("Status"))}</h3>` : ""}
         ${marksHtml && !intro?.opening ? `<div class="ayah-status-block" data-ayah-sheet-marks>
-          ${titleLineHtml({ key: "difficulty", translit: "Mustawa al-Ṣuʿūbah", ar: "مستوى الصعوبة", label: t("Level of Difficulty") })}
+          ${sectionTitleHtml({ key: "understanding", icon: "🧠", en: t("Mark Your Level of Understanding"), translit: "Mustawa al-Fahm", ar: "مستوى الفهم" })}<!-- J183: the Arabic and transliteration are new wording, for the Owner's check -->
           ${marksHtml}
         </div>` : ""}
         ${intro?.opening ? approachStatusBlockHtml : ""}${statusBlocksHtml}
@@ -625,11 +625,11 @@ export function renderAyahActionSheetHtml({
           ${ayahSectionHtml({ id: "related", icon: "🔗", title: t("Related āyāt"), sub: relatedCount(related), open: uiOpen.sec === "related", body: relatedInfoHtml(related) })}
         </div>
         <div class="ayah-status-block" data-ayah-sheet-hadith>
-          <h4 class="ayah-status-heading">${escapeHtml(t("Related hadith"))}</h4>
+          ${iconHeadingHtml({ icon: "📜", text: t("Related hadith") })}
           ${hadithInfoHtml(hadith)}
         </div>
         <div class="ayah-status-block" data-ayah-sheet-connected>
-          <h4 class="ayah-status-heading">${escapeHtml(t("Connected āyāt"))}</h4>
+          ${iconHeadingHtml({ icon: "🧵", text: t("Connected āyāt") })}
           ${connectedInfoHtml(connected)}
         </div>${stumbleLinkHtml(unitKey, intro)}
       </div>
