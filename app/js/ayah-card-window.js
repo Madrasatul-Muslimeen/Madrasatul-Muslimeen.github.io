@@ -110,6 +110,19 @@ body.ayah-win-dragging { user-select: none; }
   .ayah-sheet[data-ayah-win]:not([data-wide]) .ayah-sheet-pane-info { display: flex; }
   .ayah-sheet[data-ayah-win]:not([data-wide]) .ayah-sheet-splitter, .ayah-sheet[data-ayah-win]:not([data-wide]) .ayah-sheet-squeezed { display: none; }
   .ayah-sheet.ayah-win-set { box-sizing: border-box; right: auto; bottom: auto; max-height: none; }
+  /* The Owner, 26 Dec 2026 (a PC screenshot of the 5:1 card: "in PC they are far away from the Ayah ... move all those menu buttons/ icons
+     just above the Ayah"): while the card is two columns, ← 🏠 × and [Location][Ayah][‹ ▶ ›][⋮] sit in the Full text row, beside ⤢ and
+     right above the āyah (placeTools below moves them; their unit buttons and ⋮ tiles open just under that row). Phones, tablets and a
+     card made narrow keep the card's top rows. The row wraps where the half is narrow, and nothing is cut. */
+  .ayah-sheet[data-ayah-win][data-tools-up] .ayah-sheet-pane-head { flex-wrap: wrap; row-gap: 0.35rem; position: sticky; top: -0.4rem; z-index: 2; padding: 0.4rem 0 0.3rem; background: var(--card-bg); } /* stays in reach while a long āyah scrolls */
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-section-title { order: 0; flex: 0 1 auto; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-pane-max { order: 2; flex: 0 0 auto; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homeback { order: 0; flex: 0 0 auto; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-head-tools:not([hidden]) { order: 1; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.25rem; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homebtn { order: 2; flex: 0 0 auto; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-close { order: 3; flex: 0 0 auto; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-text > .ayah-sheet-location, .ayah-sheet[data-tools-up] .ayah-sheet-pane-text > .ayah-sheet-tilebar { margin: 0.3rem 0 0.2rem; }
 }
 `;
 
@@ -176,7 +189,37 @@ export function initAyahCardWindow(mountEl) {
     Object.assign(frame.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
     frame.classList.add("on");
     sheet.toggleAttribute("data-wide", b.width >= WIDE_FROM);
+    placeTools(sheet);
     shownRect = { x: b.left, y: b.top, w: b.width, h: b.height }; shownNow = true;
+  }
+
+  // The Owner, 26 Dec 2026: while the card is a two-column window with its Full text showing, the card's controls (← 🏠 ×, and
+  // Location, Ayah, ‹ ▶ ›, ⋮) move into the Full text row beside ⤢, and the unit buttons and ⋮ tiles they open follow them to just
+  // under that row. Anything else (a phone, a tablet, a card made narrow, the text pane squeezed to a bar) puts them back where the card
+  // draws them. The same elements move, so every handler stays; the card's redraw starts again from its own markup.
+  const TOOLS = [".ayah-sheet-homeback", ".ayah-sheet-head-tools", ".ayah-sheet-homebtn", ".ayah-sheet-close"];
+  function placeTools(sheet) {
+    if (!sheet?.matches?.("[data-ayah-sheet]")) return;
+    const header = sheet.querySelector(":scope > .ayah-sheet-header");
+    const text = sheet.querySelector(".ayah-sheet-pane-text");
+    const head = text?.querySelector(":scope > .ayah-sheet-pane-head");
+    if (!header || !text || !head) return;
+    const up = active() && sheet.hasAttribute("data-wide") && !text.hidden && panes.mode !== "info";
+    const loc = sheet.querySelector("[data-ayah-sheet-location]"), menu = sheet.querySelector(".ayah-sheet-tilebar");
+    let slot = head.querySelector(":scope > .ayah-sheet-pane-tools");
+    if (up) {
+      if (!slot) { slot = document.createElement("div"); slot.className = "ayah-sheet-pane-tools"; head.insertBefore(slot, head.querySelector("[data-ayah-sheet-textfull]")); }
+      for (const sel of TOOLS) { const el = header.querySelector(`:scope > ${sel}`); if (el) slot.appendChild(el); }
+      let after = head;
+      for (const p of [loc, menu]) { if (p && p.parentElement !== text) { after.after(p); } if (p) after = p; }
+      sheet.setAttribute("data-tools-up", "");
+    } else if (slot) {
+      for (const sel of [".ayah-sheet-head-tools", ".ayah-sheet-homeback", ".ayah-sheet-homebtn", ".ayah-sheet-close"]) { const el = slot.querySelector(`:scope > ${sel}`); if (el) header.appendChild(el); } // the card's own order
+      slot.remove();
+      let after = header;
+      for (const p of [loc, menu]) { if (p && p.parentElement === text) after.after(p); if (p) after = p; }
+      sheet.removeAttribute("data-tools-up");
+    }
   }
 
   let panes = loadPanes();
@@ -195,6 +238,7 @@ export function initAyahCardWindow(mountEl) {
   function setPanes(p, persist = true) {
     panes = p;
     applyPanes(sheetEl());
+    placeTools(sheetEl());
     if (persist) savePanes(panes);
   }
   // the splitter: drag (pointer) or arrow keys; nearer an edge than SQUEEZE, the smaller pane becomes a bar above

@@ -9708,7 +9708,7 @@
       "version": "17.44",
       "owner": "quran",
       "status": "LIVE",
-      "note": "v17.44 (DEMO for the Owner's look): on the Āyah card each Full text word opens its Word card (Back to Āyah card), and the card's ⋮ gains English, Bangla, Word by Word, Root, Derivatives, Text size and Mark complete from the reader's āyah ⋮.",
+      "note": "v17.44 (DEMO for the Owner's look): on the Āyah card each Full text word opens its Word card (Back to Āyah card), and on a two-column card the card's controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah.",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9719,7 +9719,7 @@
   ],
   "nextUnallocated": "17.45",
   "nextUnallocatedNote": [
-    "v17.44 was allocated to Āyah card Full text words to the Word card; reader's āyah ⋮ items on the card, 2026-12-26.",
+    "v17.44 was allocated to Āyah card Full text words to the Word card; the card's controls above the āyah on a PC, 2026-12-26.",
     "v17.43 was allocated to Surah list Page tab and bookmark; card sections under switches, 2026-12-26.",
     "v17.42 was allocated to How You Already Knew this Word on the Marks wheel, 2026-12-26.",
     "v17.41 was allocated to draft English chapter names follow the wording rules, 2026-12-26.",

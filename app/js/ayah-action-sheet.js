@@ -328,30 +328,16 @@ function actionRowDefs({ isBookmarked, isSelf, noteWhy, hasPosterNote = null }) 
   return defs;
 }
 
-function actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookmarkAndNote = false, readerTools = null }) {
+function actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookmarkAndNote = false }) {
   let defs = actionRowDefs({ isBookmarked, isSelf, noteWhy, hasPosterNote });
-  // The Owner, 26 Dec 2026 ("place the same all Ayah Menu stuff here"): the reader's āyah ⋮ items the card did not have yet.
-  // English / Bangla act for THIS āyah (as the reader's own āyah ⋮ does); Word by Word, Root and Derivatives are the reader's
-  // switches; Mark complete marks this āyah's reading. Each is an on/off tile (aria-pressed). Text size follows them (textSizeHtml).
-  if (readerTools && !onlyBookmarkAndNote) {
-    const sw = (key, icon, short, label, on) => ({ attr: `data-ayah-sheet-tool="${key}" aria-pressed="${on ? "true" : "false"}"`, icon, short, label, on });
-    defs = defs.concat([
-      sw("en", "En", t("English"), t("English translation"), !!readerTools.en),
-      sw("bn", "বা", "বাংলা", t("Bangla translation"), !!readerTools.bn),
-      sw("wbw", "🔤", t("Word by Word"), t("Word by Word"), !!readerTools.wbw),
-      sw("roots", "🌱", t("Root"), t("Root"), !!readerTools.roots),
-      sw("derivatives", "🌿", t("Derivatives"), t("Derivatives"), !!readerTools.derivatives),
-      { attr: 'data-ayah-sheet-tool="complete"', icon: "✓", short: t("Mark complete"), label: t("Mark this reading complete"), disabled: !!readerTools.completeOff, title: readerTools.completeOff || "" },
-    ]);
-  }
   // PCF J26: Aʿūdhu billāh is not an āyah -- no audio, poster, Asma/QCR or folder filing of its own; the Bookmark and the Note stay.
   if (onlyBookmarkAndNote) defs = defs.filter((d) => /data-ayah-sheet-(bookmark|note)\b/.test(d.attr));
   // MSA · QR phone layout part 2 (the Owner, 11 Nov 2026): the 📝 Note (J131 put it in the bar) is the first tile of the ONE ⋮ menu again,
   // and ▶ Play lives in the ‹ ▶ › group of the main row, so it is not a tile.
-  const buttons = defs.map((d) => `<button type="button" class="ayah-sheet-act${d.disabled ? " is-disabled" : ""}${d.on ? " is-on" : ""}" aria-disabled="${d.disabled ? "true" : "false"}" ${d.attr} aria-label="${escapeHtml(d.label)}" title="${escapeHtml(d.title ? `${d.label} ${d.title}` : d.label)}"><span class="ayah-sheet-act-icon" aria-hidden="true">${d.icon}</span><span class="ayah-sheet-act-label" aria-hidden="true">${escapeHtml(d.short)}</span></button>`).join("");
+  const buttons = defs.map((d) => `<button type="button" class="ayah-sheet-act${d.disabled ? " is-disabled" : ""}" aria-disabled="${d.disabled ? "true" : "false"}" ${d.attr} aria-label="${escapeHtml(d.label)}" title="${escapeHtml(d.title ? `${d.label} ${d.title}` : d.label)}"><span class="ayah-sheet-act-icon" aria-hidden="true">${d.icon}</span><span class="ayah-sheet-act-label" aria-hidden="true">${escapeHtml(d.short)}</span></button>`).join("");
   // The reasons a dimmed item gives (each printed once), and the poster's own "no Note yet" offer.
   const hints = [...new Set(defs.filter((d) => d.disabled && d.hint).map((d) => d.hint))].map((h) => `<p class="ayah-sheet-hint">${escapeHtml(h)}</p>`).join("");
-  return `<div class="ayah-sheet-actrow" data-ayah-sheet-actions>${buttons}${readerTools?.textSizeHtml && !onlyBookmarkAndNote ? readerTools.textSizeHtml : ""}</div>${hints}`;
+  return `<div class="ayah-sheet-actrow" data-ayah-sheet-actions>${buttons}</div>${hints}`;
 }
 
 /**
@@ -574,14 +560,12 @@ export function renderAyahActionSheetHtml({
   fullText = null,
   // PCF MSA J03 K2 -- the three marks (Difficult / Need practice / Done) for this āyah: ready-made HTML from marks-ui.js,
   // "" when the card has none to show (the Before Al-Fātiḥah item, or the marks not loaded yet).
-  marksHtml = "",
-  // The Owner, 26 Dec 2026: { en, bn, wbw, roots, derivatives, completeOff, textSizeHtml } -- the reader's āyah ⋮ items for the card's ⋮.
-  readerTools = null
+  marksHtml = ""
 } = {}) {
   if (uiOpen.key !== unitKey) { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; uiOpen.key = unitKey; }
   void hasNote; // kept for callers that already pass it (icon/wording decisions belong to isBookmarked/isSelf above, not this flag)
   const noteWhy = t("Only your own record can create or file a Note.");
-  const actionRow = actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookmarkAndNote: !!intro?.opening, readerTools });
+  const actionRow = actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookmarkAndNote: !!intro?.opening });
   const introHtml = intro ? `
       <div class="ayah-sheet-intro" data-ayah-sheet-intro>
         <button type="button" class="ayah-sheet-back" data-ayah-sheet-close data-ayah-sheet-back>← ${escapeHtml(intro.backLabel)}</button>
@@ -875,9 +859,4 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
     e.preventDefault();
     w.click();
   });
-  // The reader's āyah ⋮ items on the card's ⋮ (the Owner, 26 Dec 2026). A dimmed one does nothing; the page redraws the card after.
-  sheet.querySelectorAll("[data-ayah-sheet-tool]").forEach((b) => b.addEventListener("click", () => {
-    if (b.getAttribute("aria-disabled") === "true") return;
-    callbacks.onTool?.(b.dataset.ayahSheetTool, unitKey);
-  }));
 }

@@ -5712,12 +5712,6 @@
   .ayah-sheet-act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 52px; min-width: 0; margin: 0; padding: 0.3rem 0.1rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-text); font: inherit; cursor: pointer; }
   .ayah-sheet-act:hover { border-color: var(--card-heading); }
   .ayah-sheet-act.is-disabled { opacity: 0.5; cursor: default; }
-  /* The Owner, 26 Dec 2026: the reader's on/off items on the card's ⋮ (English, Bangla, Word by Word, Root, Derivatives) show ON as the
-     reader's ⋮ does, in the card's green; Text size is the app's A± (its popover opens over the card). */
-  .ayah-sheet-act.is-on { border-color: #1F7A4D; background: rgba(31,122,77,0.14); box-shadow: inset 0 0 0 1px #1F7A4D; }
-  .ayah-sheet-actrow > .text-size-wrap { position: relative; display: flex; min-width: 0; }
-  .ayah-sheet-actrow > .text-size-wrap > .ayah-sheet-act { flex: 1 1 auto; width: 100%; }
-  .ayah-sheet-actrow .text-size-popover { inset-inline-end: 0; z-index: 30; }
   .ayah-sheet-act-icon { font-size: 1.15rem; line-height: 1; }
   .ayah-sheet-act-label { font-size: 0.68rem; line-height: 1.1; max-width: 100%; text-align: center; white-space: normal; overflow-wrap: normal; }
   .ayah-sheet-actrow + .ayah-sheet-hint, .ayah-sheet-actrow ~ .ayah-sheet-hint { margin: 0.3rem 0.2rem 0; }
@@ -5961,15 +5955,14 @@
   .ayah-sheet-pane-max { width: 40px; height: 40px; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-size: 1.15rem; cursor: pointer; }
   .ayah-sheet-squeezed { align-items: center; gap: 0.5rem; width: 100%; min-height: 40px; padding: 0.3rem 0.7rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 600; cursor: pointer; text-align: start; }
   .ayah-sheet-squeezed-hint { margin-inline-start: auto; font-weight: 500; font-size: 0.8rem; color: var(--card-text-muted); }
-  .ayah-ft-ar { margin: 0.2rem 0 0.8rem; font-family: var(--quran-font); font-size: calc(2.6rem * var(--qr-ar-scale, 1)); line-height: 2.1; text-align: right; color: var(--card-text); overflow-wrap: anywhere; }
+  .ayah-ft-ar { margin: 0.2rem 0 0.8rem; font-family: var(--quran-font); font-size: 2.6rem; line-height: 2.1; text-align: right; color: var(--card-text); overflow-wrap: anywhere; }
   /* The Owner, 26 Dec 2026: each Full text word opens its Word Card -- a quiet hover and a focus ring show it can be tapped, and the
-     Arabic keeps flowing as one text (no boxes). Text size (A±) now reaches the card's Full text too. */
+     Arabic keeps flowing as one text (no boxes). */
   .ayah-ft-word { cursor: pointer; border-radius: 0.35rem; padding: 0 0.05em; transition: background-color 0.12s; }
   .ayah-ft-word:hover { background: rgba(184,134,47,0.18); }
   .ayah-ft-word:focus-visible { outline: 2px solid #B8862F; outline-offset: 2px; }
   .ayah-ft-tr { margin: 0 0 0.7rem; }
   .ayah-ft-tr p { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.6; color: var(--card-text); }
-  .ayah-ft-tr p[lang="en"] { font-size: calc(1.02rem * var(--qr-en-scale, 1)); } .ayah-ft-tr p[lang="bn"] { font-size: calc(1.02rem * var(--qr-bn-scale, 1)); }
   .ayah-ft-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--card-text-muted); }
   .ayah-ft-sec { margin: 0 0 0.6rem; border-top: 1px solid var(--card-line); }
   .ayah-ft-sec > summary { min-height: 40px; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 700; color: var(--card-heading); }
@@ -27195,8 +27188,6 @@
               // The Owner, 26 Dec 2026: each Full text word opens its Word Card (the card only has Full text for the sūrah on screen)
               occurrenceId: Number.isFinite(w.position) ? `quran-word-occurrence:v1:${surah}:${ayahNum}:${w.position}` : null })) } : null;
         })(),
-        // The Owner, 26 Dec 2026 ("place the same all Ayah Menu stuff here"): the reader's āyah ⋮ items the card's ⋮ lacked.
-        readerTools: isOpeningSheet ? null : (() => { try { return ayahCardReaderTools(surah, ayahNum); } catch (err) { console.error(err); return null; } })(), // never stops the card drawing
       });
       // J03 K3 "Study Next" (was "Read next") on the Āyah card: Dictionary words of this āyah, Scholars and Tafsīr. NO Qur'an or Hadith tab -- the
       // card's Info block already has Related āyāt and Related hadith. Kept per āyah across the card's redraws.
@@ -27285,42 +27276,7 @@
         // The Owner, 13 Nov 2026: a word tapped here opened the Word Card with no way back. On a phone the Word Card covers the
         // page where the "Back to Āyah card" pill docks, so the way back is carried INSIDE the card (inWordCard).
         onWordTap: (occurrenceId) => { rememberAyahCardReturn(sheetKeyAtRender, { inWordCard: true }); openWordCardForOccurrenceId(occurrenceId); },
-        onTool: (key, unitKey) => ayahCardReaderTool(key, unitKey),
       });
-    }
-
-    /* The Owner, 26 Dec 2026 ("place the same all Ayah Menu stuff here"): the card's ⋮ gains the reader's āyah ⋮ items it lacked,
-       each doing what the reader's own āyah ⋮ does: English / Bangla for THIS āyah, Word by Word / Root / Derivatives (the reader's
-       switches), Text size (the app's one A±), Mark complete (this āyah's reading; only where the reader is on this āyah's sūrah,
-       studying by āyah, and the bar's ✓ can save). The card is redrawn after each, so a switch shows its new state. */
-    function ayahCardReaderTools(surah, ayahNum) {
-      const tr = ayahTrState(surah, ayahNum);
-      const done = document.getElementById("readCompleteBtn"); // looked up here: the card can draw before the page's own consts are set
-      const completeOff = surah !== currentSurahNum || currentUnitType !== "ayah"
-        ? t("Open this āyah in Read, by āyah, to mark it complete.")
-        : (!done || done.disabled ? (done?.title || t("Mark complete is not available here.")) : "");
-      const textSizeHtml = renderTextSizeButtonHtml("ayahcardts", { btnClass: "ayah-sheet-act" })
-        .replace(/>A±<\/button>/, ` aria-label="${escapeHtml(t("Text size"))}"><span class="ayah-sheet-act-icon" aria-hidden="true">A±</span><span class="ayah-sheet-act-label" aria-hidden="true">${escapeHtml(t("Text size"))}</span></button>`);
-      return { en: !!tr.en, bn: !!tr.bn, wbw: !!readMeaningLayers?.wbw, roots: !!rootsToggle?.checked, derivatives: !!derivativesToggle?.checked, completeOff, textSizeHtml };
-    }
-    function ayahCardReaderTool(key, unitKey) {
-      const p = parseAyahUnitKey(unitKey);
-      if (!p) return;
-      if (key === "en" || key === "bn") {
-        const next = { ...ayahTrState(p.surah, p.ayah) };
-        next[key] = !next[key];
-        ayahTrOverride.set(`${p.surah}:${p.ayah}`, next);
-        redrawForTranslation();
-      } else if (key === "wbw") toggleNoteWbw();
-      else if (key === "roots") toggleNoteRoots();
-      else if (key === "derivatives") toggleNoteDerivatives();
-      else if (key === "complete") {
-        const done = document.getElementById("readCompleteBtn");
-        if (p.surah !== currentSurahNum || currentUnitType !== "ayah" || !done || done.disabled) return;
-        if (p.ayah !== currentAyahNum) { setAyahNum(p.ayah, p.half ?? null); syncAyahSelect(); }
-        done.click();
-      }
-      if (ayahSheetUnitKey === unitKey) renderAyahActionSheetNow();
     }
 
     /** Entry point (a): the Mushaf page's own round ayah-end marker
