@@ -14,6 +14,10 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.35 on `main`** (26 Dec 2026 Sydney, shown as "v17.35 - 26.Dec.2026"). Musnad Ahmad shows Bangla draft chapter and sub-chapter names, marked "draft, to be checked" (#2146).
+
+**Previous milestone: v17.34 on `main`** (26 Dec 2026 Sydney, shown as "v17.34 - 26.Dec.2026"). At larger text on a narrow phone, the Poster page's title bar and choices fit (J187) and the Word card's WbW facts no longer split a word (J188).
+
 **Previous milestone: v17.33 on `main`** (26 Dec 2026 Sydney, shown as "v17.33 - 26.Dec.2026"). A Poster's Back returns to the same reading view and Āyah card, without the landing page flashing (J182, #2126).
 
 **Previous milestone: v17.32 on `main`** (26 Dec 2026 Sydney, shown as "v17.32 - 26.Dec.2026"). Know Your Status's teacher view counts the eight levels on āyāt and hadith; words keep three (J183 step 3b, #2134).
