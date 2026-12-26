@@ -129,7 +129,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1100, height: 800 
       () => document.querySelectorAll('[data-ayah-sheet-connected] [data-ayah-related-jump]').length >= 2,
       null, { timeout: 8000 },
     ).catch(() => {});
-    // UPDATED v17.41 (the Owner, 26 Dec 2026): Connected āyāt starts closed under its switch, so it is tapped open before its rows are measured.
+    // UPDATED v17.43 (the Owner, 26 Dec 2026): Connected āyāt starts closed under its switch, so it is tapped open before its rows are measured.
     await page.evaluate(() => { const b = document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="connected"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
     await page.waitForTimeout(250);
 

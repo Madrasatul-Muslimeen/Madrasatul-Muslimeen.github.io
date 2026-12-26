@@ -5640,7 +5640,9 @@
   .ayah-sheet .ayah-sec.is-open .ayah-sec-sub { display: none; } /* open: the full name shows in the body */
   /* J183 kept (ABR, 26 Dec 2026): "Mark Your Level of Understanding" keeps its transliteration and Arabic on the right, open or closed,
      and never cut: they wrap under the English (still on the right) where a phone or larger text has no room beside it. */
-  .ayah-sheet [data-ayah-sec="understanding"] .ayah-sec-sub, .ayah-sheet .ayah-sec.is-open[data-ayah-sec="understanding"] .ayah-sec-sub { display: inline; margin-inline-start: auto; white-space: normal; overflow: visible; text-overflow: clip; text-align: end; }
+  .ayah-sheet [data-ayah-sec="understanding"] .ayah-sec-sub, .ayah-sheet .ayah-sec.is-open[data-ayah-sec="understanding"] .ayah-sec-sub { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; column-gap: 0.45rem; margin-inline-start: auto; white-space: normal; overflow: visible; text-overflow: clip; text-align: end; }
+  .ayah-sheet .ayah-sec-sub .st-tr { font-style: italic; }
+  .ayah-sheet .ayah-sec-sub .st-ar { font-family: 'Amiri Quran', 'Scheherazade New', serif; font-size: 1.15rem; line-height: 1.2; white-space: nowrap; } /* ABR: the Arabic never splits, even at the largest text */
   .ayah-sheet .ayah-sec-switch { flex: 0 0 auto; position: relative; width: 44px; height: 44px; }
   .ayah-sheet .ayah-sec-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #6b7a73; transition: background 0.15s; }
   .ayah-sheet .ayah-sec-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
