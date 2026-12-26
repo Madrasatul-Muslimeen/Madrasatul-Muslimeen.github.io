@@ -25,6 +25,7 @@ const MUT = {
   order: [VIEW, "model.mostMarked.slice(0, MOST_SHOWN)", "model.mostMarked.slice(0, MOST_SHOWN).reverse()"],
   silentrefuse: [VIEW, "if (rows.some((r) => r.refused)) {", "if (false) {"],
   // RE-ANCHORED IN PLACE (Lead 21): chips() takes the kind now (eight levels on an āyah / hadith, three marks on a word).
+  emptytext: [VIEW, "marked at any level but Easy yet.", "marked Difficult or Need practice yet."],
   wrongkind: [VIEW, "for (const c of chips(r.counts[kind], lang, kind))", "for (const c of chips(r.counts.ayah, lang, kind))"],
   wordeight: [VIEW, "return marksOfKind(kind).map(", "return marksOfKind(\"ayah\").map("],
   hadithreread: [VIEW, "if (!hadithCache.has(s.personId)) {", "if (true) {"],
@@ -160,6 +161,21 @@ try {
     check("(5) another sūrah: one Qur'an read per student, and no hadith read again", newReads.length === 3 && newReads.every((r) => r.startsWith("ayahKeyMarks/") && r.endsWith("__36")) && after.filter((r) => r.startsWith("hadithKeyMarks")).length === hadithBefore, JSON.stringify(newReads));
     const y36 = await chipText(page, "p3", "ayah"), yh = await chipText(page, "p3", "hadith");
     check("(5) on sūrah 36 Yusuf has Difficult 2 āyāt, and his hadith still count (Need practice 1)", y36[2] === "Difficult 2" && yh[3] === "Need practice 1", JSON.stringify([y36, yh]));
+    await ctx.close();
+  }
+
+  // --- (4b) only Easy marked: the empty "Marked by most students" says so for every level, not two ---
+  for (const lang of ["en", "bn"]) {
+    const ctx = await newContext(browser, { viewport: { width: 1024, height: 900 }, appLang: lang, extraSeedJs: SEED + `
+DATA.ayahKeyMarks = [{ _id: TENANT_ID + "__p2__1", tenantId: TENANT_ID, scope: "p2", surah: 1, entries: { "ayah:1:1": ["done"] } }];
+DATA.hadithKeyMarks = [];
+` });
+    const { page } = await openPage(ctx, "/app/monitor.html");
+    await page.waitForFunction(() => document.getElementById("personSelect")?.options.length > 0, null, { timeout: 15000 });
+    await openSection(page);
+    const got = await page.evaluate(() => ({ list: !!document.querySelector("[data-ktv-most]"), text: document.querySelector("[data-ktv-body]").innerText }));
+    const want = lang === "bn" ? "সহজ ছাড়া অন্য কোনো স্তরে কিছু চিহ্নিত হয়নি" : "Nothing in this sūrah or the hadith is marked at any level but Easy yet.";
+    check(`(4b) ${lang}: only Easy marked: no list, and the line says "any level but Easy"`, !got.list && got.text.includes(want), got.text.slice(-200));
     await ctx.close();
   }
 

@@ -25557,7 +25557,13 @@ An open entry's hint and its Word Card and Grammar buttons stay inside the part 
 
 Checks: stumble-lists-page 56/0, apps-build-check 63/0, QR build OK, offline list current. Also merged: #2187 (two missing test checks, no app change). Headless browsers only, not a real phone.
 
-## v17.46 — 26 Dec 2026 (Sydney) — Āyah card: Full text words open the Word card; on a PC the card's controls sit right above the āyah
+## v17.46 — 27 Dec 2026 (Sydney) — the empty marked line covers every level but Easy (#2189)
+
+When students marked nothing but Easy, the line now says no level but Easy is marked (it named only Difficult and Need practice). Bangla wording marked for the Owner to check.
+
+Checks: keys-teacher-view-browser 81/0, apps-build-check 63/0, QR build OK, offline list current. Headless browsers only, not a real phone.
+
+## v17.47 — 27 Dec 2026 (Sydney) — Āyah card: Full text words open the Word card; on a PC the card's controls sit right above the āyah
 
 The Owner (26 Dec 2026, a desktop screenshot of the 5:1 Āyah card with its Full text circled): "Is it possible to connect the words of the Ayah Card to the Word Card as well? And place the same all Ayah Menu stuff here? Show me demo." Then, correcting the first demo: "Correction about the Menu buttons/ icons. Tab and Mob already has them. Even the PC also have them. But look at the image, in PC they are far away from the Ayah. So, only thing is you have to move all those menu buttons/ icons just above the Ayah as marked."
 
