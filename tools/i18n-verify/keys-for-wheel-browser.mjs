@@ -26,7 +26,8 @@ DATA.ayahKeyMarks = [
 ];
 DATA.hadithKeyMarks = [];
 `;
-const EXPECT = { p2: ["Difficult 1", "Need practice 1", "Done 2"], p3: ["Difficult 1", "Need practice 0", "Done 1"] };
+// UPDATED IN PLACE (J183 step 3, the Owner 26 Dec 2026): the counts are the legend's eight levels now, and the old `done` counts as Easy.
+const EXPECT = { p2: ["Difficult 1", "Need practice 1", "Easy 2"], p3: ["Difficult 1", "Need practice 0", "Easy 1"] };
 const EXPECT_BN = { p2: [1, 1, 2], p3: [1, 0, 1] };
 const browser = await chromium.launch();
 async function open(lang, width, url) {
@@ -40,7 +41,7 @@ async function open(lang, width, url) {
   const { page } = await openPage(ctx, url);
   return { ctx, page };
 }
-const counts = (page) => page.evaluate(() => ["hard", "practice", "done"].map((k) => document.querySelector(`.mk-count-${k}`)?.textContent?.replace(/\s+/g, " ").trim() ?? null));
+const counts = (page) => page.evaluate(() => ["hard", "practice", "easy"].map((k) => document.querySelector(`.mk-count-${k}`)?.textContent?.replace(/\s+/g, " ").trim() ?? null));
 const QUICK = process.argv.includes("--quick"); // mutation runs: one case (en 360 p2) and the bare-link case
 for (const lang of QUICK ? ["en"] : ["en", "bn"]) for (const width of QUICK ? [360] : [360, 768, 1440]) for (const who of QUICK ? ["p2"] : ["p2", "p3"]) {
   const tag = `[${lang} ${width} ${who}]`;

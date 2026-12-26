@@ -14,29 +14,41 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (25 Dec 2026, Sydney)
+## Where things stand (26 Dec 2026, Sydney)
 
-- **Live:** v17.14 on `main`. Session `session_01PL2xbMB1JscWQL2SF47TKt` released v17.11 (J165, PR 2092), v17.12 (J164, PR 2093), v17.13 (J168, PR 2094), v17.14 (J167, PR 2095). Earlier: v17.10 (PR 2084, merge 7a762d6). Released by Architect `session_01PL2xbKnqHZ6wp4xJim28p7`:
-  v17.04 (People invites: Name, Edit, Archive/Restore, J: the People window, DONE), v17.05, v17.06, v17.07 (QR Lead
-  13/14 larger-text audit), v17.08 (J162), v17.09 (J163 QR Install card; the Architect added a wait for the first-visit
-  splash in `tools/apps/qr-verify/install-browser.mjs`), v17.10 (J166 Catalogue Approaches Guide opens wide).
-- **Next free version: v17.15.**
-- **Release tool call shape:** `APP_VERSION_DATE=<Sydney date> python3 tools/governance/allocate-version.py 17.NN 17.MM "SHORT" "NOTE" "$(cat /tmp/ms)" "$(cat /tmp/cl)"` (version WITHOUT the `v`; a `v` gives `vv`),
-  then `python3 -I tools/governance/release-card.py 17.NN`, `node tools/offline/build-offline-files.mjs`, commit, push `release-v17.NN`, open a
-  NON-draft PR, wait for CI. Only `brief-integrity`, `programme-ledger`, `programme-ledger-mutations` fail pre-merge: comment that, then merge pinned to the head SHA as the LAST call.
-- **Sandbox note:** `allocate-version.py` falls back to the UTC date. Set `APP_VERSION_DATE` by hand. The test server dies on a worker
-  restart (suites then fail 0/N, ERR_CONNECTION_REFUSED): restart it. QR suites need `node tools/apps/build-app.mjs qr` first, then
-  `node tools/apps/serve-app.mjs build/qr &`.
-- **Leads:** QR Lead 16 `session_01PL2xbJYjgmbXrpJVzrvLGW` (took over from Lead 15 on 25 Dec; drives the four PRs below; Lead 15 is finished). J166 was done by the Architect. The next Hadith Lead comes through the Owner.
-- **Done 25 Dec:** PCF `p/mmsa.monitor` rewritten; main's checks green after v17.13. **Decided 25 Dec (Owner, "No"):** the What's New back-fill (v16.90 to now) in the PMS manual is NOT wanted; do not write it or ask again. Release notes follow the Owner's rule in CLAUDE.md (🆕 Version History: Home > Version History, "What's NEW in v…").
-- **Release gotcha:** the QR-knowledge bot pushes a "pictures" commit onto a release PR, so a merge pinned to your head gets 409: re-read the PR head and pin to that (it only adds images; CI results of your own commit stand).
+- **Live:** v17.33 on `main`. **Next free version: v17.34** (re-read `main`). Session `session_01PL2xbMV8EJzx7bPof5eoDg`
+  released v17.29 (J184, #2128), v17.30 to v17.32 (J183 steps 2a, 3a, 3b) and v17.33 (J182, #2126). J183 and J184 are
+  done in the PCF; J182 waits for the Owner's phone check. Checked in headless browsers only, not on a real phone.
+- **Release helper:** version bump by `allocate-version.py` (set `APP_VERSION_DATE` to the Sydney date), then
+  `release-card.py`, offline files, commit, PR, merge pinned to the PR's head after CI (only brief-integrity,
+  programme-ledger and programme-ledger-mutations fail). The QR bot adds a pictures commit to the release PR.
+  In merge conflicts take `--theirs` for `app/offline-files.json` and regenerate; keep main's side for the QR `.jpg`s;
+  keep both `RELEASES` lines (new one first) and add the same line to `app/js/version-history-data.js`.
+- **Leads:** QR Lead 21 `session_01PL2xbNYh4kW4rX31swphmf`; Hadith Lead 19L `session_01PL2xbLCekStcRBXJnmnSLH`.
+  Message them with `mcp__claude-code-remote__send_message` (SendMessage is refused from the cloud).
 
 ## Open pull requests and the queue, in order
 
-1. **Review and release these four READY PRs, in order: #2085 (J165 Read on tablet one row), #2087 (J164 Read on full-screen tablet keeps play/stop), #2088 (J168 Learn next Connector words list; the Bangla wording awaits the Owner, PCF J168 n168b), #2090 (J167 WbW on a Page unit: "Study this page"; shared file bn.js only, two new Quran keys).** Each is against v17.10, so merge order matters for `app/offline-files.json` only (regenerate). Method: fetch `refs/pull/N/head`, merge into a test branch from fresh `origin/main` (take `--theirs` on `app/offline-files.json` and regenerate), read the diff, run the PR's suite and neighbours by exit code, one hand mutation of your own, `node tools/apps/apps-build-check.mjs`, then release.
-2. **Hadith follow-up**: a "save, reload, reopen" check for book-word marks (#2039). For the next Hadith Lead.
-3. **Known baseline, left alone:** the shared ayah-copy header is about 10px too wide at 320px, English, 24px text (shared; a possible job).
-4. **#1454** leave alone. #2049, #2051, #2081 are closed.
+1. **#2153 (J187, Poster page at larger text)** and **#2155 (J188, Word card WbW never splits a word):** not yet
+   reviewed. Review by measurement and release.
+2. **#2146 (Bangla draft chapter names for Musnad Ahmad):** needs a review and a version. Hadith Lead 19L was asked
+   whether it goes now or after two re-reads; no answer yet.
+3. **Small follow-ups sent to QR Lead 21:** no suite covers the student's read-only Marks wheel showing eight bands;
+   the teacher view's empty text still says "Difficult or Need practice".
+4. **HOLD #2110, #2117, #2138** (work files served by URL; the Owner's "where do the work files live" tick). Never run
+   the pipeline's publish. Leave #1454. #2111 and #2116 look like stale PRs of released work (v17.20, v17.21): check, then close.
+
+## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
+
+THE OWNER'S RULE (25 Dec 2026): ONE PCF UPDATE PER SESSION.
+Every write to the PCF shows me an "Allow once" card, so write to the PCF only once per session, not after every step.
+1. While you work, keep a running list of every PCF change you would make (new jobs, status changes, act lines, Done lines, replies, ticks) in a file in your scratchpad, each with its real UTC time (date -u +%Y-%m-%dT%H:%M:%SZ).
+2. Send progress to your Architect or coordinator by message in the meantime, not through the PCF.
+3. Write the whole list to the PCF in ONE db_write call (up to 50 ops; read each document first and pin every op with ifVersion) just before you hand over or stop, and after any job the Owner is waiting to see closed.
+4. Exception: if you need the Owner's tick on a question, write that one item at once, since the Owner can only answer what is in the PCF.
+5. Every other PCF rule still applies: write only to your own project's paths, use full times, put a Done line with a one-line W-T-P-E-O check on each closed job, and never hide or delete the Owner's text.
+6. Copy this rule, word for word, into every successor's brief.
+Also (Owner, 26 Dec): decide successors, handovers and ways of working by efficiency, quality and cost without asking; only real product decisions go to the Owner.
 
 ## Waiting on the Owner (do not nag)
 
@@ -82,17 +94,6 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v16.88** (2026-12-20): Tablet full screen keeps nav buttons.
 - **v16.89** (2026-12-20): Stumble every ayah.
 
-## Prompt for the next Architect (the Owner pastes this into a fresh session)
-
-Bismillah! You are the MMSA Master Architect (successor of session_01PL2xbKnqHZ6wp4xJim28p7, 25 Dec 2026). Follow CLAUDE.md's LEAN SESSION START
-rule: read CLAUDE.md BY SECTION only and docs/reports/2026-12-19-MMSA-SESSION-HANDOVER.md; nothing else unless the job needs it. git fetch origin main.
-First check "Where things stand" (PCF https://claude.ai/artifact/PhW1KKX28qrqj9dE7Ha8dZ, doc p/mmsa: field monitor first and last;
-every write pinned with ifVersion and a full UTC `at`; no What's New lines there any more, see CLAUDE.md's 🆕 Version History rule). Then work the queue
-in "Open pull requests and the queue" with the RELEASE STEPS (docs/governance/NEW-SESSION-PROMPT-2026-12-13.md) and review by measurement. Merge without
-waiting for ABR when the measured review is clean; auto mode may block the merge call, so end the turn with it as the LAST call. Tell QR Lead 16
-(session_01PL2xbJYjgmbXrpJVzrvLGW) your session id. Next free version: v17.11. Sandbox: mkdir -p node_modules && ln -sfn /opt/node-tools/node_modules/playwright
-node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) from the repo root. Hand over at about 30% context USED (not 70%).
-
 ## Releases since this handover was written
 - **v16.90** (2026-12-20): Mark the Word six in one row.
 - **v16.91** (2026-12-20): Connected ayat fast with no Note.
@@ -134,3 +135,7 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.28** (2026-12-26): Eight levels of understanding on the Ayah card.
 - **v17.29** (2026-12-26): ONE AYAH view note with help tips.
 - **v17.30** (2026-12-26): Eight levels on hadith cards.
+- **v17.31** (2026-12-26): Marks wheel eight bands.
+- **v17.32** (2026-12-26): Teacher view eight levels.
+- **v17.33** (2026-12-26): Poster Back keeps the reading view.
+- **v17.34** (2026-12-26): Larger text: Poster page and Word card WbW facts.
