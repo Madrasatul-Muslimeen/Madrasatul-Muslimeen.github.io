@@ -13,11 +13,15 @@
 //   (e) a page restored from the cache (pageshow, persisted) reopens the card, once, and takes qpCard out of the address;
 //   (f) the same on a REAL cache restore (full Chromium with the cache on; the headless shell has none: that part then says SKIP);
 //   --mutate=nopageshow  the pageshow listener is removed -> (e)/(f) fail
+// J182 round 3 (the Owner, same check: "it shows the approach (landing page) for a sec" and "2nd time it took to the reading view, not to the Ayah
+// Card"): (g) Poster > Back > Poster > Back > Poster > Back, three times in a row on the reload route (CPU slowed 4x, as a phone is): the card is
+// open every time, and at no moment from the start of the load does the landing page (#wheelSection) show before the reading view;
+// (f) is the real cache, once. --mutate=nocover (the way-back address is no longer covered) -> (g) fails.
 // Run from the repository root with serve.js on :8080.
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUT = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
-if (MUT && !["restore", "nopageshow"].includes(MUT)) throw new Error("unknown mutation " + MUT);
+if (MUT && !["restore", "nopageshow", "nocover"].includes(MUT)) throw new Error("unknown mutation " + MUT);
 let pass = 0, fail = 0, mutHits = 0;
 const check = (n, ok, d = "") => {
   if (ok && typeof ok.then === "function") throw new Error(`check "${n}" was handed a promise`);
@@ -30,6 +34,7 @@ async function mutate(ctx) {
   await ctx.route("**/app/quranrevival.html*", async (r) => {
     let s = fs.readFileSync("app/quranrevival.html", "utf8");
     if (MUT === "restore") for (const i of IDS) { const a = `id="${i}" autocomplete="off"`; if (s.includes(a)) mutHits++; s = s.split(a).join(`id="${i}"`); }
+    if (MUT === "nocover") { const a = 'var back = !!q.get("qpSurah");'; if (s.includes(a)) mutHits++; s = s.split(a).join("var back = false;"); }
     if (MUT === "nopageshow") { if (s.includes(PAGESHOW)) mutHits++; s = s.split(PAGESHOW).join(""); }
     await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: s });
   });
@@ -87,6 +92,44 @@ for (const [w, h] of [[1280, 900], [390, 800]]) for (const mode of ["plain", "re
   await P.waitForFunction(() => document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"), null, { timeout: 6000 }).catch(() => {});
   check("[e] a page restored from the back/forward cache reopens the Āyah card of 22:3", (await open()) && await P.evaluate(() => /22:3/.test(document.querySelector("[data-ayah-sheet] .ayah-sheet-ref")?.textContent ?? "")));
   check("[e] ...and qpCard has left the address (once)", await P.evaluate(() => !new URLSearchParams(location.search).has("qpCard")), await P.evaluate(() => location.search));
+  await ctx.close();
+}
+// (g) three returns in a row on the reload route, CPU slowed, the landing page never showing.
+{
+  const ctx = await newContext(browser, { appLang: "en", banner: false, latencyMs: 300, viewport: { width: 390, height: 800 }, extraSeedJs: "window.__stubApplyBatches = true;" });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  await mutate(ctx);
+  await ctx.addInitScript(() => {
+    if (!/qpSurah=/.test(location.search)) return; // only a way-back load is watched
+    window.__seen = [];
+    const vis = (id) => { const e = document.getElementById(id); return !!e && e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== "hidden" && getComputedStyle(e).display !== "none"; };
+    const id = setInterval(() => { if (vis("wheelSection")) window.__seen.push(Math.round(performance.now())); }, 20);
+    setTimeout(() => clearInterval(id), 9000);
+  });
+  const { page: P } = await openPage(ctx, "/app/quranrevival.html");
+  await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
+  if (!(await P.evaluate(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn"); await P.waitForTimeout(150); }
+  await P.click("#tabReadBtn"); await P.waitForTimeout(600);
+  await P.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "22"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:22:"]'), null, { timeout: 20000 });
+  await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "3"; el.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('[data-ayah-num-badge="22:3"]'), null, { timeout: 8000 });
+  await P.evaluate(() => document.querySelector('[data-ayah-num-badge="22:3"]').click());
+  const cdp = await ctx.newCDPSession(P); await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  for (let round = 1; round <= 3; round++) {
+    await P.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 15000 });
+    await P.waitForTimeout(400);
+    await P.evaluate(() => document.querySelector("[data-ayah-sheet] [data-ayah-sheet-poster]").click());
+    await P.waitForFunction(() => /ayah-poster\.html/.test(location.pathname), null, { timeout: 15000 });
+    await P.waitForTimeout(600);
+    await P.click("#apBack");
+    await P.waitForFunction(() => /quranrevival/.test(location.pathname), null, { timeout: 15000 });
+    await P.waitForFunction(() => document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"), null, { timeout: 15000 }).catch(() => {});
+    await P.waitForTimeout(800);
+    check(`[g] return ${round}: the reading view is back and the Āyah card is open`, await P.evaluate(() => !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open") && !!document.querySelector('[data-ayah-num-badge="22:3"]')));
+    const seen = await P.evaluate(() => window.__seen ?? null);
+    check(`[g] return ${round}: the landing page never showed while it came back`, Array.isArray(seen) && seen.length === 0, JSON.stringify(seen?.slice?.(0, 4)));
+  }
   await ctx.close();
 }
 // (f) the REAL cache: full Chromium with the back/forward cache on (the headless shell has none).

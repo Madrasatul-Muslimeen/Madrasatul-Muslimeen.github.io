@@ -6916,16 +6916,21 @@
     // Issue #468 -- classic (non-module) script: runs before first paint.
     (function () {
       var q = new URLSearchParams(location.search);
-      if (!(q.get("bookmark") || q.get("goto") || q.get("word") || q.get("resume") || q.get("last") || q.get("keysFor"))) return;
+      // J182 round 3 (the Owner's phone check, 26 Dec 2026: Poster > Back "shows the approach (landing page) for a sec"): the way-back address
+      // (?qpSurah=, written by rememberQuranPlace() before a Poster / Stumble / Notes link leaves) is covered the same way, with no wording:
+      // the landing page never shows while the reading view and the Āyah card are being put back.
+      var back = !!q.get("qpSurah");
+      if (!(back || q.get("bookmark") || q.get("goto") || q.get("word") || q.get("resume") || q.get("last") || q.get("keysFor"))) return;
       var root = document.documentElement;
       root.classList.add("bm-opening");
       var cover = document.getElementById("bmCover");
+      if (back && !(q.get("bookmark") || q.get("goto") || q.get("word") || q.get("resume") || q.get("last") || q.get("keysFor"))) { var ct = document.getElementById("bmCoverText"); if (ct) ct.textContent = ""; } else back = false;
       var h1 = document.querySelector("body > h1");
       if (cover && h1) cover.style.top = Math.ceil(h1.getBoundingClientRect().bottom) + "px";
       window.__bmCoverDone = function (notFound) {
         clearTimeout(window.__bmCoverTimer);
         root.classList.remove("bm-opening");
-        if (notFound && window.__bmShowNotFound) window.__bmShowNotFound();
+        if (notFound && !back && window.__bmShowNotFound) window.__bmShowNotFound(); // a way-back address is not a bookmark: it never says "That bookmark could not be found"
       };
       // Safety net: never leave a blank screen.
       window.__bmCoverTimer = setTimeout(function () { window.__bmCoverDone(true); }, 10000);
