@@ -29485,6 +29485,20 @@
       if (new URLSearchParams(location.search).get("back") === "1" && history.length > 1) setAppReturn(new URLSearchParams(location.search).get("backTo") === "hadith" ? t("Back to the hadith") : t("Back"), "", () => history.back(), { page: true });
     }
 
+    /** J182 (the Owner's phone check, 26 Dec 2026: "On back it comes to the reading view not to the card"): reopen the Āyah card named by ?qpCard=
+        (written by rememberQuranPlace() just before the Poster / Stumble link leaves), once -- the key leaves the address as it is used.
+        Called on a fresh load (openPlaceFromQueryString) AND on a page the browser restores from its back/forward cache (pageshow, persisted):
+        there nothing reloads, the card was put away before the page left, and the address still carries qpCard. */
+    function reopenAyahCardFromQuery() {
+      const params = new URLSearchParams(location.search);
+      const card = params.get("qpCard");
+      if (!card || !card.startsWith("ayah:")) return;
+      try { const u = new URL(location.href); u.searchParams.delete("qpCard"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
+      const c = parseAyahUnitKey(card);
+      if (c.surah === Number(params.get("qpSurah")) && c.ayah === Number(params.get("qpAyah"))) openAyahActionSheet(`${c.surah}:${c.ayah}`, c.half);
+    }
+    addEventListener("pageshow", (e) => { if (e.persisted) reopenAyahCardFromQuery(); });
+
     /** The way-back law: ?qpSurah=&qpAyah=&qpView=note&qpUnit= (written by rememberQuranPlace() just before leaving for
         notes.html) reopens the same surah and āyah, and the Note view when that was open. Malformed values do nothing. */
     async function openPlaceFromQueryString() {
@@ -29494,12 +29508,7 @@
       if (!surahMeta || !Number.isInteger(ayah) || ayah < 1 || ayah > surahMeta.ayahCount) return;
       await goToReference(surah, ayah, null);
       // ...and the Āyah card the reader left from (a poster's ← Back), once: the key leaves the address as it is used.
-      const card = params.get("qpCard");
-      if (card && card.startsWith("ayah:")) {
-        try { const u = new URL(location.href); u.searchParams.delete("qpCard"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
-        const c = parseAyahUnitKey(card);
-        if (c.surah === surah && c.ayah === ayah) openAyahActionSheet(`${c.surah}:${c.ayah}`, c.half);
-      }
+      reopenAyahCardFromQuery();
       // ...and the Word Card the reader left from (the ten-forms link into Stumble), once, on the tab it was on.
       const word = /^(\d{1,3}):(\d{1,3}):(\d{1,3})$/.exec(params.get("qpWord") ?? "");
       if (word && Number(word[1]) === surah && Number(word[2]) === ayah) {

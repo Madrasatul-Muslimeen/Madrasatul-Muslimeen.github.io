@@ -8,28 +8,39 @@
 //   (c) none of the six ticks changed from what they were when the reader left; (d) the number badge is there.
 // Mutation (rewrites the SERVED page by route, every occurrence; "mutation text not found" if none):
 //   --mutate=restore   the six ticks lose autocomplete="off" -> (b)/(c)/(d) fail
+// J182 round 2 (the Owner's phone check, 26 Dec 2026: "On back it comes to the reading view not to the card"): a phone browser restores the
+// page from its BACK/FORWARD CACHE (no reload), the Āyah card was put away before the page left, and nothing read ?qpCard= again. So:
+//   (e) a page restored from the cache (pageshow, persisted) reopens the card, once, and takes qpCard out of the address;
+//   (f) the same on a REAL cache restore (full Chromium with the cache on; the headless shell has none: that part then says SKIP);
+//   --mutate=nopageshow  the pageshow listener is removed -> (e)/(f) fail
 // Run from the repository root with serve.js on :8080.
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 const MUT = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
-if (MUT && MUT !== "restore") throw new Error("unknown mutation " + MUT);
+if (MUT && !["restore", "nopageshow"].includes(MUT)) throw new Error("unknown mutation " + MUT);
 let pass = 0, fail = 0, mutHits = 0;
 const check = (n, ok, d = "") => {
   if (ok && typeof ok.then === "function") throw new Error(`check "${n}" was handed a promise`);
   return ok ? (pass++, console.log(`  PASS  ${n}`)) : (fail++, console.log(`  FAIL  ${n} ${d}`));
 };
 const IDS = ["readOnCheck", "tajweedToggle", "wbwShowToggle", "rootsToggle", "derivativesToggle", "mushafToggle"];
+const PAGESHOW = 'addEventListener("pageshow", (e) => { if (e.persisted) reopenAyahCardFromQuery(); });';
+async function mutate(ctx) {
+  if (!MUT) return;
+  await ctx.route("**/app/quranrevival.html*", async (r) => {
+    let s = fs.readFileSync("app/quranrevival.html", "utf8");
+    if (MUT === "restore") for (const i of IDS) { const a = `id="${i}" autocomplete="off"`; if (s.includes(a)) mutHits++; s = s.split(a).join(`id="${i}"`); }
+    if (MUT === "nopageshow") { if (s.includes(PAGESHOW)) mutHits++; s = s.split(PAGESHOW).join(""); }
+    await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: s });
+  });
+}
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const ticks = (P) => P.evaluate((ids) => ids.map((i) => document.getElementById(i)?.checked), IDS);
 for (const [w, h] of [[1280, 900], [390, 800]]) for (const mode of ["plain", "readon"]) {
   const tag = `[${w} ${mode}]`;
   const ctx = await newContext(browser, { appLang: "en", banner: false, viewport: { width: w, height: h }, extraSeedJs: "window.__stubApplyBatches = true;" });
   await ctx.route("**/archive.org/**", (r) => r.abort());
-  if (MUT) await ctx.route("**/app/quranrevival.html*", async (r) => {
-    let s = fs.readFileSync("app/quranrevival.html", "utf8");
-    for (const i of IDS) { const a = `id="${i}" autocomplete="off"`; if (s.includes(a)) mutHits++; s = s.split(a).join(`id="${i}"`); }
-    await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: s });
-  });
+  await mutate(ctx);
   const { page: P } = await openPage(ctx, "/app/quranrevival.html");
   await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
   if (!(await P.evaluate(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn"); await P.waitForTimeout(150); }
@@ -60,6 +71,53 @@ for (const [w, h] of [[1280, 900], [390, 800]]) for (const mode of ["plain", "re
   check(`${tag} (d) the number badge is there`, await P.evaluate(() => !!document.querySelector('[data-ayah-num-badge="22:3"]')));
   await ctx.close();
 }
+// (e) a page restored from the back/forward cache: the card is closed, qpCard is in the address; pageshow(persisted) reopens it once.
+{
+  const ctx = await newContext(browser, { appLang: "en", banner: false, viewport: { width: 390, height: 800 }, extraSeedJs: "window.__stubApplyBatches = true;" });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  await mutate(ctx);
+  const { page: P } = await openPage(ctx, "/app/quranrevival.html?qpSurah=22&qpAyah=3&qpView=read");
+  await P.waitForFunction(() => document.querySelector('[data-ayah-num-badge="22:3"]'), null, { timeout: 15000 });
+  const open = () => P.evaluate(() => !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"));
+  check("[e] POSITIVE CONTROL: with no qpCard in the address the card is not open", !(await open()));
+  await P.evaluate(() => { const u = new URL(location.href); u.searchParams.set("qpCard", "ayah:22:3"); history.replaceState(history.state, "", u); window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: false })); });
+  await P.waitForTimeout(500);
+  check("[e] a normal pageshow (not from the cache) does not open the card", !(await open()));
+  await P.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+  await P.waitForFunction(() => document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"), null, { timeout: 6000 }).catch(() => {});
+  check("[e] a page restored from the back/forward cache reopens the Āyah card of 22:3", (await open()) && await P.evaluate(() => /22:3/.test(document.querySelector("[data-ayah-sheet] .ayah-sheet-ref")?.textContent ?? "")));
+  check("[e] ...and qpCard has left the address (once)", await P.evaluate(() => !new URLSearchParams(location.search).has("qpCard")), await P.evaluate(() => location.search));
+  await ctx.close();
+}
+// (f) the REAL cache: full Chromium with the back/forward cache on (the headless shell has none).
+const FULL = process.env.CHROMIUM_FULL || "/opt/pw-browsers/chromium";
+if (fs.existsSync(FULL)) {
+  const b2 = await chromium.launch({ executablePath: FULL, ignoreDefaultArgs: ["--disable-back-forward-cache"], args: ["--enable-features=BackForwardCache", "--disable-features=BackForwardCacheMemoryControls"] });
+  const ctx = await newContext(b2, { appLang: "en", banner: false, viewport: { width: 390, height: 800 }, extraSeedJs: "window.__stubApplyBatches = true;" });
+  await ctx.route("**/archive.org/**", (r) => r.abort());
+  await mutate(ctx);
+  const { page: P } = await openPage(ctx, "/app/quranrevival.html");
+  await P.evaluate(() => { window.__sameDocument = true; document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()); });
+  if (!(await P.evaluate(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn"); await P.waitForTimeout(150); }
+  await P.click("#tabReadBtn"); await P.waitForTimeout(600);
+  await P.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "22"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:22:"]'), null, { timeout: 15000 });
+  await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "3"; el.dispatchEvent(new Event("change", { bubbles: true })); });
+  await P.waitForFunction(() => document.querySelector('[data-ayah-num-badge="22:3"]'), null, { timeout: 8000 });
+  await P.evaluate(() => document.querySelector('[data-ayah-num-badge="22:3"]').click());
+  await P.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"));
+  await P.waitForTimeout(500);
+  await P.evaluate(() => document.querySelector("[data-ayah-sheet] [data-ayah-sheet-poster]").click());
+  await P.waitForFunction(() => /ayah-poster\.html/.test(location.pathname), null, { timeout: 10000 });
+  await P.waitForTimeout(800);
+  await P.click("#apBack");
+  await P.waitForFunction(() => /quranrevival/.test(location.pathname), null, { timeout: 10000 });
+  await P.waitForTimeout(2500);
+  const restored = await P.evaluate(() => window.__sameDocument === true);
+  check("[f] POSITIVE CONTROL: the page really came back from the back/forward cache (the same document, no reload)", restored);
+  check("[f] the Poster's ← Back lands on the reading view AND the Āyah card is open again", restored && await P.evaluate(() => !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open")));
+  await b2.close();
+} else console.log("  SKIP  [f] no full Chromium at " + FULL + " (CHROMIUM_FULL=...): the real back/forward cache was not exercised");
 await browser.close();
 if (MUT && !mutHits) { console.log("FAIL mutation text not found"); process.exit(1); }
 console.log(`\n${pass} passed, ${fail} failed`);
