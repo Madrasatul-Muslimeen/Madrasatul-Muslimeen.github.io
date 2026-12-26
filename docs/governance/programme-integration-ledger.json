@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.33",
+    "version": "17.34",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9575,8 +9575,20 @@
     {
       "version": "17.33",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J182: Poster then Back returns to the same view and card (#2126)",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.34",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J187 J188",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9585,8 +9597,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.34",
+  "nextUnallocated": "17.35",
   "nextUnallocatedNote": [
+    "v17.34 was allocated to Larger text: Poster page and Word card WbW facts, 2026-12-26.",
     "v17.33 was allocated to Poster Back keeps the reading view, 2026-12-26.",
     "v17.32 was allocated to Teacher view eight levels, 2026-12-26.",
     "v17.31 was allocated to Marks wheel eight bands, 2026-12-26.",

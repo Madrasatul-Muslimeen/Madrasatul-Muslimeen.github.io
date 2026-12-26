@@ -25488,3 +25488,9 @@ Each student's āyāt and hadith show the eight levels; words keep Difficult, Ne
 ## v17.33 — 26 Dec 2026 (Sydney) — A Poster's Back returns where you were (#2126)
 
 Coming back from a poster returns to the same reading view and Āyah card, the view ticks are not switched by the browser, and the landing page no longer flashes while it comes back.
+
+## v17.34 — 26 Dec 2026 (Sydney) — Larger text: Poster page and Word card WbW facts (#2153, #2155)
+
+Poster page: the title bar wraps, ‹ › stay together and the Study / Dawah choices fit a narrow phone (J187). Word card WbW tab: the Root, Dictionary word and Form boxes wrap instead of splitting a word (J188). Nothing saved changes.
+
+Checks: poster-larger-text-browser 52/0 (3 mutations caught), word-facts-fit-browser 54/0 (2 mutations caught), ayah-poster 39/0, ayah-poster-top 23/0, poster-return-view 32/0, apps-build-check 63/0.
