@@ -41,7 +41,7 @@ const kgTitle = (k, lang) => { const g = KG.find((x) => x.k === k); return lang 
 const bnDigits = (s) => String(s).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/,/g, "");
 
 for (const lang of LANGS) for (const width of WIDTHS) {
-  const tag = `[${lang} ${width}]`, W = { ...L[lang], title: lang === "bn" ? "আগে থেকেই জানা" : "Already Known", chips: ["prophets", "people", "ibadah", "daily", "bnnames"].map((k) => kgTitle(k, lang)) }; // UPDATED IN PLACE (PCF J150, 20 Dec 2026): the Names lists can be marked too
+  const tag = `[${lang} ${width}]`, W = { ...L[lang], title: lang === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word", /* UPDATED IN PLACE v17.25 (the Owner, 26 Dec 2026: the Word card heading renamed) */ chips: ["prophets", "people", "ibadah", "daily", "bnnames"].map((k) => kgTitle(k, lang)) }; // UPDATED IN PLACE (PCF J150, 20 Dec 2026): the Names lists can be marked too
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 1000 : 1100 }, extraSeedJs: "window.__stubApplyBatches = true;" });
   // UPDATED IN PLACE 16 Nov 2026 (Architect 114L, v15.13): the banglaWords gate is ON as shipped, so a signed-in reader's marks now go to the
   // account (proved by bangla-words-account-browser.mjs). This suite proves the DEVICE path, which stays the way back, so it closes the

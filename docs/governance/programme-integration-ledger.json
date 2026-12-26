@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.24",
+    "version": "17.27",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9467,7 +9467,7 @@
     {
       "version": "17.24",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Home ▸ 🆕 Version History in MSA and QR, entries titled What's NEW in v…, newest first (the Owner's 25 Dec rule).",
       "integration": {
         "authorizedOn": "2026-12-25",
@@ -9475,10 +9475,49 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.25",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "The Word card's Forms pop-up gets the shared ⛶ full screen on phone, tablet and computer (the Owner, 26 Dec 2026).",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.26",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Study Options reordered, move only (the Owner, 26 Dec 2026).",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.27",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Rules published by the Owner 26 Dec; firestore.rules = deployment file; switch ON",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.25",
+  "nextUnallocated": "17.28",
   "nextUnallocatedNote": [
+    "v17.27 was allocated to Owner-only Musnad AI translation tick on, 2026-12-26.",
+    "v17.26 was allocated to Study Options reordered, 2026-12-26.",
+    "v17.25 was allocated to Word card Forms pop-up full screen, 2026-12-26.",
     "v17.24 was allocated to Home Version History in MSA and QR, 2026-12-25.",
     "v17.23 was allocated to Pop-out writing paper top bar wraps, 2026-12-25.",
     "v17.22 was allocated to Writing sheet rows larger text, 2026-12-25.",
