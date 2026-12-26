@@ -146,25 +146,25 @@
  {
   "id": "app/quranrevival.html#7j",
   "file": "app/quranrevival.html",
-  "why": "(7) bismillahHtmlFor() takes a {single} option after the opening-blocks `view` and keeps the band above Al-Fātiḥah's āyah 1 in the Single Ayah view (QR J09); re-anchored 30 Nov 2026 for the Aʿūdhu and Basmalah blocks.",
-  "from": "    function bismillahHtmlFor(surahNum, ayahNum, view) {\n      if (ayahNum !== 1) return \"\";\n      const blocks = view ? openingBlocksHtml(surahNum, view) : \"\";\n      if (surahNum === 1) return openingBandHtml() + blocks;",
-  "to": "    function bismillahHtmlFor(surahNum, ayahNum, view, { single = false } = {}) {\n      // QR J09: in the Single Ayah view the band stays above Al-Fātiḥah's āyah 1, its door to the Bismillah and Aʿūdhu billāh.\n      if (single && surahNum === 1 && ayahNum === 2 && fatihaCountApplies(1, fatihaOn())) return openingBandHtml(true);\n      if (ayahNum !== 1) return \"\";\n      const blocks = view ? openingBlocksHtml(surahNum, view) : \"\";\n      if (surahNum === 1) return openingBandHtml(single) + blocks;",
+  "why": "(7) bismillahHtmlFor() takes a {single} option after the opening-blocks `view` and keeps the band above Al-Fātiḥah's āyah 1 in the Single Ayah view (QR J09); re-anchored 30 Nov 2026 for the Aʿūdhu and Basmalah blocks. Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
+  "from": "    function bismillahHtmlFor(surahNum, ayahNum, view) {\n      if (ayahNum !== 1) return \"\";\n      return view ? openingChipsHtml(surahNum) + openingBlocksHtml(surahNum, view) : \"\";\n    }\n",
+  "to": "    function bismillahHtmlFor(surahNum, ayahNum, view, { single = false } = {}) {\n      // QR J09: in the Single Ayah view the band stays above Al-Fātiḥah's āyah 1, its door to the Bismillah and Aʿūdhu billāh.\n      if (single && surahNum === 1 && ayahNum === 2 && fatihaCountApplies(1, fatihaOn())) return openingChipsHtml(1, true);\n      if (ayahNum !== 1) return \"\";\n      return view ? openingChipsHtml(surahNum, single && surahNum === 1) + openingBlocksHtml(surahNum, view) : \"\";\n    }\n",
   "exact": 1
  },
  {
   "id": "app/quranrevival.html#7k",
   "file": "app/quranrevival.html",
-  "why": "(7) openingBandHtml(single) computes the shown item (QR J09).",
-  "from": "    function openingBandHtml() {",
-  "to": "    function openingBandHtml(single = false) {\n      // QR J09: in the Single Ayah view the item shown in the reading space is marked.\n      const shownKey = !single ? null : openingReading === \"taawwudh\" ? OPENING_TAAWWUDH_KEY : currentAyahNum === 1 ? buildUnitKey.ayah(1, 1) : null;",
+  "why": "(7) openingBandHtml(single) computes the shown item (QR J09). Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
+  "from": "    function openingChipsHtml(surahNum) {\n      const ids = openingBlockIds(surahNum);\n",
+  "to": "    function openingChipsHtml(surahNum, single = false) {\n      // QR J09: Al-Fātiḥah's Single Ayah view keeps both items (its list starts at āyah 1, so the Bismillah may be out of view) and marks the one shown.\n      const ids = single ? [\"taawwudh\", \"basmalah\"] : openingBlockIds(surahNum);\n      const shownKey = !single ? null : openingReading === \"taawwudh\" ? OPENING_TAAWWUDH_KEY : currentAyahNum === 1 ? buildUnitKey.ayah(1, 1) : null;\n",
   "exact": 1
  },
  {
   "id": "app/quranrevival.html#7l",
   "file": "app/quranrevival.html",
-  "why": "(7) Band buttons carry data-opening-single and aria-current (QR J09).",
-  "from": "        return `<button type=\"button\" class=\"opening-chip\" data-opening-open=\"${escapeHtml(it.key)}\" aria-label=\"${escapeHtml(t(\"Open {name}\", { name: it.name }))} — ${escapeHtml(statusLabel(st))}\">` +",
-  "to": "        return `<button type=\"button\" class=\"opening-chip\" data-opening-open=\"${escapeHtml(it.key)}\"${single ? \" data-opening-single\" : \"\"}${it.key === shownKey ? ' aria-current=\"true\"' : \"\"} aria-label=\"${escapeHtml(t(\"Open {name}\", { name: it.name }))} — ${escapeHtml(statusLabel(st))}\">` +",
+  "why": "(7) Band buttons carry data-opening-single and aria-current (QR J09). Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
+  "from": "        const st = surahNum === 1 ? openingStatusId(OPENING_TAAWWUDH_KEY) : null;\n        const dot = st ? `<i class=\"opening-chip-dot\" data-opening-dot=\"${st}\" data-opening-key=\"${escapeHtml(OPENING_TAAWWUDH_KEY)}\" style=\"background:${STATUS_COLORS[st] ?? STATUS_COLORS.not_started}\"></i>` : \"\";\n        return `<button type=\"button\" class=\"opening-chip\" data-opening-toggle=\"${id}\" data-opening-surah=\"${surahNum}\" aria-expanded=\"${openingOpen.has(`${surahNum}:${id}`)}\"${st ? ` aria-label=\"${escapeHtml(name)} — ${escapeHtml(statusLabel(st))}\"` : \"\"}>` +\n",
+  "to": "        const key = id === \"taawwudh\" ? OPENING_TAAWWUDH_KEY : buildUnitKey.ayah(1, 1);\n        const st = surahNum === 1 ? openingStatusId(key) : null;\n        const dot = st ? `<i class=\"opening-chip-dot\" data-opening-dot=\"${st}\" data-opening-key=\"${escapeHtml(key)}\" style=\"background:${STATUS_COLORS[st] ?? STATUS_COLORS.not_started}\"></i>` : \"\";\n        return `<button type=\"button\" class=\"opening-chip\" data-opening-toggle=\"${id}\" data-opening-surah=\"${surahNum}\"${single ? ` data-opening-open=\"${escapeHtml(key)}\" data-opening-single${key === shownKey ? ' aria-current=\"true\"' : \"\"}` : ` aria-expanded=\"${openingOpen.has(`${surahNum}:${id}`)}\"`}${st ? ` aria-label=\"${escapeHtml(single ? t(\"Open {name}\", { name }) : name)} — ${escapeHtml(statusLabel(st))}\"` : \"\"}>` +\n",
   "exact": 1
  },
  {
@@ -178,9 +178,9 @@
  {
   "id": "app/quranrevival.html#7n",
   "file": "app/quranrevival.html",
-  "why": "(7) Band click: first tap shows the item in the reading space, a second tap opens its card (QR J09).",
-  "from": "    document.addEventListener(\"click\", (e) => {\n      const btn = e.target?.closest?.(\"[data-opening-open]\");\n      if (btn) openOpeningCard(btn.dataset.openingOpen);",
-  "to": "    document.addEventListener(\"click\", (e) => {\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n      if (card) { openOpeningCard(card.dataset.openingCard); return; }\n      const btn = e.target?.closest?.(\"[data-opening-open]\");\n      if (!btn) return;\n      // QR J09: in the Single Ayah view the first tap shows the item in the reading space; a tap on the one shown opens its card.\n      if (btn.hasAttribute(\"data-opening-single\") && btn.getAttribute(\"aria-current\") !== \"true\") {\n        stopDrill();\n        setAyahNum(1);\n        if (btn.dataset.openingOpen === OPENING_TAAWWUDH_KEY) openingReading = \"taawwudh\";\n        renderStudyScreen(); renderWheel();\n        return;\n      }\n      openOpeningCard(btn.dataset.openingOpen);",
+  "why": "(7) Band click: first tap shows the item in the reading space, a second tap opens its card (QR J09). Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
+  "from": "    document.addEventListener(\"click\", (e) => {\n      const chip = e.target?.closest?.(\"[data-opening-toggle]\");\n      if (!chip) return;\n",
+  "to": "    document.addEventListener(\"click\", (e) => {\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n      if (card && !card.closest(\"[data-opening-block]\")) { openOpeningCard(card.dataset.openingCard); return; }\n      const chip = e.target?.closest?.(\"[data-opening-toggle]\");\n      if (!chip) return;\n      // QR J09: in the Single Ayah view the first tap shows the item in the reading space; a tap on the one shown opens its card.\n      if (chip.hasAttribute(\"data-opening-single\")) {\n        if (chip.getAttribute(\"aria-current\") === \"true\") { openOpeningCard(chip.dataset.openingOpen); return; }\n        stopDrill();\n        setAyahNum(1);\n        if (chip.dataset.openingOpen === OPENING_TAAWWUDH_KEY) openingReading = \"taawwudh\";\n        renderStudyScreen(); renderWheel();\n        return;\n      }\n",
   "exact": 1
  },
  {
@@ -194,9 +194,9 @@
  {
   "id": "app/quranrevival.html#7p",
   "file": "app/quranrevival.html",
-  "why": "(7) Renders Aʿūdhu billāh alone in the reading space (QR J09).",
+  "why": "(7) Renders Aʿūdhu billāh alone in the reading space (QR J09). Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
   "from": "        if (!ayah) return;",
-  "to": "        if (!ayah) return;\n        if (openingReading === \"taawwudh\" && currentSurahNum === 1) {\n          // QR J09 -- Aʿūdhu billāh alone in the reading space (no āyah: no word tools, no ⋮ menu; its text opens its card).\n          ayahPosition.textContent = `${t(\"Surah {n}\", { n: num(1) })} — ${t(\"Aʿūdhu billāh\")}`;\n          syncAyahSelect();\n          prevAyahBtn.disabled = true;\n          nextAyahBtn.disabled = false;\n          ayahPanels.innerHTML = openingBandHtml(true) + taawwudhReadingHtml();\n          delete ayahPanels.dataset.ayahCollapsibleFor;\n          if (ayahPanels.dataset.shownAyah !== \"1:taawwudh\") { ayahPanels.scrollTop = 0; ayahPanels.dataset.shownAyah = \"1:taawwudh\"; }\n          readQuickMenuSlot.innerHTML = \"\";\n          renderPersistentWordCard();\n          renderListeningControls();\n          renderUnitLabel();\n          renderReadTransport();\n          renderUnitSpanReadout();\n          renderUnitNav();\n          syncReadPickers();\n          syncReadNotes();\n          return;\n        }",
+  "to": "        if (!ayah) return;\n        if (openingReading === \"taawwudh\" && currentSurahNum === 1) {\n          // QR J09 -- Aʿūdhu billāh alone in the reading space (no āyah: no word tools, no ⋮ menu; its text opens its card).\n          ayahPosition.textContent = `${t(\"Surah {n}\", { n: num(1) })} — ${t(\"Aʿūdhu billāh\")}`;\n          syncAyahSelect();\n          prevAyahBtn.disabled = true;\n          nextAyahBtn.disabled = false;\n          ayahPanels.innerHTML = openingChipsHtml(1, true) + taawwudhReadingHtml();\n          delete ayahPanels.dataset.ayahCollapsibleFor;\n          if (ayahPanels.dataset.shownAyah !== \"1:taawwudh\") { ayahPanels.scrollTop = 0; ayahPanels.dataset.shownAyah = \"1:taawwudh\"; }\n          readQuickMenuSlot.innerHTML = \"\";\n          renderPersistentWordCard();\n          renderListeningControls();\n          renderUnitLabel();\n          renderReadTransport();\n          renderUnitSpanReadout();\n          renderUnitNav();\n          syncReadPickers();\n          syncReadNotes();\n          return;\n        }",
   "exact": 1
  },
  {
@@ -266,9 +266,9 @@
  {
   "id": "app/quranrevival.html#7u",
   "file": "app/quranrevival.html",
-  "why": "(7, fixed in review) Enter or Space on the Aʿūdhu billāh text (role=button) opens its card, as a tap does (Codex on #956; QR J09).",
+  "why": "(7, fixed in review) Enter or Space on the Aʿūdhu billāh text (role=button) opens its card, as a tap does (Codex on #956; QR J09). Re-anchored 26 Dec 2026 (J192: Aʿūdhu and Bismillah are chips).",
   "from": "    document.addEventListener(\"click\", (e) => {\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n",
-  "to": "    document.addEventListener(\"keydown\", (e) => {\n      if (e.key !== \"Enter\" && e.key !== \" \") return;\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n      if (card) { e.preventDefault(); openOpeningCard(card.dataset.openingCard); }\n    });\n    document.addEventListener(\"click\", (e) => {\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n",
+  "to": "    document.addEventListener(\"keydown\", (e) => {\n      if (e.key !== \"Enter\" && e.key !== \" \") return;\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n      if (card && !card.closest(\"[data-opening-block]\")) { e.preventDefault(); openOpeningCard(card.dataset.openingCard); }\n    });\n    document.addEventListener(\"click\", (e) => {\n      const card = e.target?.closest?.(\"[data-opening-card]\");\n",
   "exact": 1
  },
  {
