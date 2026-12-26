@@ -134,3 +134,6 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.28** (2026-12-26): Eight levels of understanding on the Ayah card.
 - **v17.29** (2026-12-26): ONE AYAH view note with help tips.
 - **v17.30** (2026-12-26): Eight levels on hadith cards.
+- **v17.31** (2026-12-26): Marks wheel eight bands.
+- **v17.32** (2026-12-26): Teacher view eight levels.
+- **v17.33** (2026-12-26): Poster Back keeps the reading view.

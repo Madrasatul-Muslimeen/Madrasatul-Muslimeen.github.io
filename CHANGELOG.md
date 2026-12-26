@@ -25476,3 +25476,15 @@ The label and the note write "AYAH" in capitals, the note is a quiet tinted box,
 ## v17.30 — 26 Dec 2026 (Sydney) — Eight levels of understanding on hadith cards (#2131)
 
 The HadeethEnc whole-hadith card shows the eight levels; a hadith word keeps Difficult, Need practice and Done. An old Done is read as Easy and not rewritten.
+
+## v17.31 — 26 Dec 2026 (Sydney) — The Marks wheel shows the eight levels (#2133)
+
+The āyāt view of the Know Your Status wheel is titled My Level of Understanding, with eight bands and counts; word views are unchanged. An old Done counts as Easy and nothing is rewritten.
+
+## v17.32 — 26 Dec 2026 (Sydney) — The teacher's view counts the eight levels (#2134)
+
+Each student's āyāt and hadith show the eight levels; words keep Difficult, Need practice and Done. Marked by most students ranks āyāt and hadith by every level but Easy. An old Done counts as Easy.
+
+## v17.33 — 26 Dec 2026 (Sydney) — A Poster's Back returns where you were (#2126)
+
+Coming back from a poster returns to the same reading view and Āyah card, the view ticks are not switched by the browser, and the landing page no longer flashes while it comes back.
