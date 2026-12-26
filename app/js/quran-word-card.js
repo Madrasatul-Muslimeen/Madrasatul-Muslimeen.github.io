@@ -218,6 +218,9 @@ export const WORD_CARD_DEFAULT_LABELS = Object.freeze({
   statusHeading: "Know Your Status",
   progressDataHide: "Hide progress data",
   progressDataShow: "Show progress data",
+  // The Owner, 26 Dec 2026: "place 'Hide Progress Data' on the Left align with other titles, Enable with toggle switch. And rename it,
+  // 'Know Your Progress of Words'". One title, a switch beside it (on = the totals show); the old Hide / Show words stay for a page that passes them.
+  progressDataTitle: "Know Your Progress of Words",
   wordNumberLabel: "word {n}",
   ringLabel: "{percent} of the words of the Qur'an known",
   ringUnknown: "Share of the words of the Qur'an known: not loaded yet",
@@ -655,7 +658,7 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
     </div>
     <div class="word-progress-status" data-word-progress-status>
     <h3 class="word-progress-heading word-progress-heading-pc">${escapeHtml(text.statusHeading)}</h3>
-    <button type="button" class="word-progress-data-switch" data-word-progress-data-toggle aria-pressed="${progressDataOn()}">${escapeHtml(String(progressDataOn() ? (text.progressDataHide ?? WORD_CARD_TEXT.progressDataHide) : (text.progressDataShow ?? WORD_CARD_TEXT.progressDataShow)))}</button>
+    <button type="button" class="word-progress-data-switch" data-word-progress-data-toggle aria-pressed="${progressDataOn()}"><span class="word-progress-data-title">${escapeHtml(String(text.progressDataTitle ?? WORD_CARD_TEXT.progressDataTitle))}</span><span class="wc-sw" aria-hidden="true"><span></span></span></button>
     ${progressDataOn() ? `<div class="word-progress-status-top">${ring}${coverageLine}</div>
     ${wholeQuranKnownLines(wbw.wholeQuranTotal, text, formatNumber, wbw.levelTotals, wbw.learnNext)}
     ${wbw.thisWordShareHtml ?? ""}
@@ -1647,7 +1650,10 @@ function formsCardHtml(word, layers, context, formatNumber) {
   const head = `<div class="word-card-dpop-head word-card-forms-head">` +
     `<button type="button" class="word-card-forms-back" data-word-card-forms>${escapeHtml(ft.back)}</button>` +
     `<span class="word-card-dpop-title">${escapeHtml(ft.title).replace("{root}", rootAr)}</span>` +
-    `<button type="button" class="word-card-dpop-close" data-word-card-forms aria-label="${escapeHtml(ft.close)}">✕</button></div>`;
+    // The Owner, 26 Dec 2026 ("Enable the form card to open to full screen"): the ✕ sits in its own group, so the ⛶ that
+    // minimise.js puts beside it (full screen / back to normal size, the shared pattern of every pop-up) stays with it
+    // when the row wraps on a narrow phone.
+    `<span class="word-card-forms-tools"><button type="button" class="word-card-dpop-close" data-word-card-forms aria-label="${escapeHtml(ft.close)}">✕</button></span></div>`;
   const forms = context.rootForms?.forms, lf = context.lemmaForms, vf = context.verbForms;
   let body;
   if (context.verbFormsFailed) body = `<p role="status">${escapeHtml(ft.failed)}</p>`;

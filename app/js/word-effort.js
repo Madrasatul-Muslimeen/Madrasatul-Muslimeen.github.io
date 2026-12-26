@@ -139,11 +139,10 @@ export function wordMarksRowHtml({ unitKey, keys = [], effort = null, lang = "en
   const buttons = WORD_MARKS.map((m) =>
     `<button type="button" class="we-btn we-${m.id}" data-word-mark="${m.id}" aria-pressed="${on[m.id]}"${disabled || busy ? " disabled" : ""}>`
     + `<span class="we-name">${esc(m.names[lang] || m.names.en)}</span><small class="we-sub">${esc(m.sub[lang] || m.sub.en)}</small></button>`).join("");
-  const deg = degreeOf(keys, effort);
-  const counted = deg ? `<p class="we-counts" data-word-effort-counts>${esc(degreeName(deg, lang))}</p>` : "";
+  // The Owner, 26 Dec 2026: the line under the buttons that repeated the pick ("Hard") is gone: the lit button already says it.
   const noteHtml = note ? `<p class="we-note" role="status" data-word-effort-note>${esc(note)}</p>` : "";
   return `<div class="we-row" data-word-marks-row data-marks-unit="${esc(unitKey)}" role="group" aria-label="${esc(heading || "Mark the word")}">`
-    + `${heading ? `<span class="we-label">${esc(heading)}</span>` : ""}<div class="we-buttons">${buttons}</div>${counted}${noteHtml}${detailsHtml}</div>`;
+    + `${heading ? `<span class="we-label">${esc(heading)}</span>` : ""}<div class="we-buttons">${buttons}</div>${noteHtml}${detailsHtml}</div>`;
 }
 
 /** Delegated wiring: `onTap(unitKey, markId)` on a tap of an enabled button of a rendered row. */
@@ -185,7 +184,6 @@ export const WORD_EFFORT_CSS = `
 .we-row .we-known { --we-c:var(--we-known); } .we-row .we-difficult { --we-c:var(--we-hard); } .we-row .we-learn { --we-c:var(--we-learn); }
 .we-row .we-easy { --we-c:var(--we-easy); } .we-row .we-little { --we-c:var(--we-little); } .we-row .we-very { --we-c:var(--we-very); }
 .we-row .we-btn[aria-pressed="true"] { background:var(--we-c); color:var(--we-on); border-color:var(--we-c); }
-.we-counts { margin:.3rem 0 0; font-size:.78rem; }
 .we-note { margin:.35rem 0 0; font-size:.82rem; color:var(--we-learn); font-weight:600; }
 .we-details summary { cursor:pointer; list-style:none; font-size:.9rem; font-weight:600; padding:.3rem 0; }
 .we-details summary::-webkit-details-marker { display:none; }

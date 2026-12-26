@@ -38,6 +38,7 @@ import { langText } from "./lang.js";
 import { getAppLang } from "./prefs.js";
 import { buildUnitKey } from "./unit-keys.js";
 import { writePlan } from "./hadith-names-model.js";
+import { translationDocId, tickPatch } from "./hadith-translations-model.js";
 import { STATUS_MODULE_ID, STATUS_SUBJECT_ID, statusMapFrom, findStatusBookmark, statusPosition } from "./hadith-status-model.js";
 import { chunkKeyFor, getRecordsChunk, claimStatus } from "./records.js";
 import { getBookmarks, saveBookmark, removeSavedBookmark, findSavedBookmark, updateSavedBookmarkFields } from "./bookmarks.js";
@@ -521,3 +522,37 @@ export async function setHadithStatus(session, { versionUri, n, name, status }) 
 
 /** Test hook: forget the kept bookmarks copy. */
 export function resetHadithStatusCache() { statusCache = null; }
+
+
+// ---------------------------------------------------------------------------
+// The Owner-only tick of the Musnad AI translations, hadithTranslations/{tenantId}__{collection}__{n}. The Rules are a
+// CANDIDATE (tests/firestore/hadith-translations-v1.proposed.rules); hadith-translations-switch.js keeps every caller of
+// the functions below OFF until the Owner has published them.
+// ---------------------------------------------------------------------------
+
+export const HADITH_TRANSLATIONS_COLLECTION = "hadithTranslations";
+
+/** Who is looking: only a signed-in OWNER of the active madrasah may see or tick (a prime is not the owner). */
+export async function getTranslationOwnerSession() {
+  const uid = auth.currentUser?.uid ?? null;
+  const ctx = getActiveContext();
+  if (!uid || !ctx?.tenantId) return null;
+  const effRoles = effectiveRoles(ctx.roles ?? [], ctx.viewAsRole ?? null);
+  if (!effRoles.includes("owner")) return null;
+  return { uid, tenantId: ctx.tenantId };
+}
+
+export async function getTranslationDoc(tenantId, collectionName, n) {
+  const snap = await getDoc(doc(db, HADITH_TRANSLATIONS_COLLECTION, translationDocId(tenantId, collectionName, n)));
+  return snap.exists() ? snap.data() : null;
+}
+
+/** Ticks (approved true) or un-ticks (false). I15: a failure reaches the user through safeWrite(); true only when saved. */
+export async function saveTranslationTick({ tenantId, collectionName, n, approved, uid }) {
+  const docId = translationDocId(tenantId, collectionName, n);
+  const res = await safeWrite(
+    () => updateDocument(db, HADITH_TRANSLATIONS_COLLECTION, docId, tickPatch({ approved, uid, now: new Date() })),
+    { action: "tick the translation", collection: HADITH_TRANSLATIONS_COLLECTION, docId },
+  );
+  return !!res?.ok;
+}
