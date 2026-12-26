@@ -5491,7 +5491,11 @@ export const BN = {
   "Vocabulary List": "শব্দ তালিকা",
   "Word Cards": "শব্দ কার্ড",
   // The Owner, 14 Dec 2026 (QR's ONE Ayah view: ⓘ Info, and 🔍 as a search field only).
-  "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah.": "এটি 'এক আয়াত' দৃশ্য, যাতে আপনি একটি আয়াত অধ্যয়ন ও তাদাব্বুর করতে পারেন। পরের আয়াতে যেতে 'READ ON' চাপুন।",
+  "This is 'ONE AYAH' View for enabling you to study and contemplate on ONE AYAH. Click 'READ ON' to scroll to the next Ayah.": "এটি 'এক আয়াত' দৃশ্য, যাতে আপনি একটি আয়াত অধ্যয়ন ও তাদাব্বুর করতে পারেন। পরের আয়াতে যেতে 'পড়তে থাকুন' চাপুন।", // ? J184: the button's own word now, for the Owner's check
+  "Click 'WbW' to see Word by Word meaning.": "শব্দে শব্দে অর্থ দেখতে 'শব্দে শব্দে' চাপুন।", // ? J184
+  "Click a word to open and study it in the 'Word Card'.": "একটি শব্দে চাপ দিন, 'শব্দ কার্ড'-এ খুলে অধ্যয়ন করতে।", // ? J184
+  "Click on the Arabic number of the Ayah above to open the 'Ayah Card' and study the Ayah.": "উপরের আয়াতের আরবি নম্বরে চাপ দিন, 'আয়াত কার্ড' খুলে আয়াতটি অধ্যয়ন করতে।", // ? J184
+  "ONE AYAH View": "এক আয়াত দৃশ্য",
   "An āyah of sajdah": "সিজদার আয়াত",
   // The Owner, 14 Dec 2026 (Hadith card: text size per kind of text, and harakāt on or off).
   "Chapter": "অধ্যায়",
