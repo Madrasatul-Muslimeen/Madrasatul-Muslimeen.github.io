@@ -5720,4 +5720,7 @@ export const BN = {
   "Hide from readers": "পাঠকদের থেকে লুকান", // ?
   "Tick: let readers see it": "টিক দিন: পাঠকেরা দেখতে পাক", // ?
   "This translation could not be read right now.": "এই অনুবাদ এখন পড়া যাচ্ছে না।", // ?
+  // The Owner, 26 Dec 2026: the Āyah card's ⋮ gains the reader's āyah ⋮ items (Mark complete's reasons when it is dimmed).
+  "Open this āyah in Read, by āyah, to mark it complete.": "সম্পন্ন চিহ্নিত করতে এই আয়াতটি পড়ায় আয়াত ধরে খুলুন।", // ?
+  "Mark complete is not available here.": "এখানে সম্পন্ন চিহ্নিত করা যাচ্ছে না।", // ?
 };

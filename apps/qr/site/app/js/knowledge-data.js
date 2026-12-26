@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.44", date: "26 Dec 2026", lines: ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "The Āyah card's ⋮ now also has English, Bangla, Word by Word, Root, Derivatives, Text size and Mark complete, as the reader's āyah ⋮ does."] },
   { v: "17.43", date: "26 Dec 2026", lines: ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."] },
   { v: "17.42", date: "26 Dec 2026", lines: ["In Know Your Status, the Marks wheel's word views now show a gold ring for every word you already knew (How You Already Knew this Word: Allah's Names, Prophet's Names and the other groups), with how many in the list under the wheel."] },
   { v: "17.40", date: "26 Dec 2026", lines: ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."] },
