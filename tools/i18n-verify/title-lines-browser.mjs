@@ -43,13 +43,13 @@ const restoreAll = () => { while (restores.length) restores.pop()(); };
 process.on("exit", restoreAll);
 for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => { restoreAll(); process.exit(1); });
 if (MUT === "oldtitles") mutate("app/js/ayah-action-sheet.js", /\$\{intro\?\.opening \? `<h3 class="ayah-sheet-section-title">\$\{escapeHtml\(t\("Status"\)\)\}<\/h3>` : ""\}/g, '<h3 class="ayah-sheet-section-title">${escapeHtml(t("Marks"))}</h3>');
-else if (MUT === "noline") mutate("app/js/ayah-action-sheet.js", /\$\{sectionTitleHtml\(\{ key: "understanding"[^\n]*\n/g, "\n");
+else if (MUT === "noline") mutate("app/js/ayah-action-sheet.js", /\$\{ayahSectionHtml\(\{ id: "understanding"[^\n]*\n/g, "\n");
 else if (MUT === "notabline") mutate("app/js/quran-word-card.js", /    \$\{titleLineHtml\(\{ key: "word-card-steps"[^\n]*\n/g, "");
-else if (MUT === "latinonly") mutate("app/js/title-line.js", /<span class="st-ar"[^`]*?<\/span>/g, "");
-else if (MUT === "small") mutate("app/js/title-line.js", /box-sizing: border-box; font-size: 0\.95rem; font-weight: 600;/g, "box-sizing: border-box; font-size: 0.7rem; font-weight: 600;");
-else if (MUT === "side") mutate("app/js/title-line.js", /margin-inline-start: auto; min-width: 0; flex: 0 1 auto;/g, "min-width: 0; flex: 0 1 auto;");
-else if (MUT === "cut") { mutate("app/js/title-line.js", /\.sec-title, \.ayah-sheet \.ayah-status-heading-title \{ display: flex; flex-wrap: wrap;/g, ".sec-title, .ayah-sheet .ayah-status-heading-title { display: flex; flex-wrap: nowrap;"); mutate("app/js/title-line.js", /\.sec-title \.st-en, \.ayah-status-heading-title \.st-en \{ flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; \}/g, ".sec-title .st-en, .ayah-status-heading-title .st-en { flex: 0 0 auto; white-space: nowrap; }"); }
-else if (MUT === "oldheads") mutate("app/js/ayah-action-sheet.js", /\$\{iconHeadingHtml\(\{ icon: "📜", text: t\("Related hadith"\) \}\)\}/g, '<h4 class="ayah-status-heading">${escapeHtml(t("Related hadith"))}</h4>');
+else if (MUT === "latinonly") mutate("app/js/ayah-action-sheet.js", /sub: "Mustawa al-Fahm · مستوى الفهم"/g, 'sub: "Mustawa al-Fahm"');
+else if (MUT === "small") mutate("app/quranrevival.html", /  \.ayah-sheet \.ayah-sec-title \{ min-width: 0; \}/g, '  .ayah-sheet .ayah-sec-title { min-width: 0; } .ayah-sheet [data-ayah-sec="understanding"] .ayah-sec-title { font-size: 0.7rem; }');
+else if (MUT === "side") mutate("app/quranrevival.html", /\{ display: inline; margin-inline-start: auto; white-space: normal;/g, "{ display: inline; white-space: normal;");
+else if (MUT === "cut") mutate("app/quranrevival.html", /\{ display: inline; margin-inline-start: auto; white-space: normal; overflow: visible; text-overflow: clip;/g, "{ display: inline; margin-inline-start: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;");
+else if (MUT === "oldheads") mutate("app/js/ayah-action-sheet.js", /\$\{ayahSectionHtml\(\{ id: "hadith", icon: "📜", title: t\("Related hadith"\), open: uiOpen\.sec === "hadith", body: hadithInfoHtml\(hadith\) \}\)\}/g, '<h4 class="ayah-status-heading">${escapeHtml(t("Related hadith"))}</h4>${hadithInfoHtml(hadith)}');
 
 const TENANT = "t1";
 const SEED = `\nDATA.ayahKeyMarks = [{ _id: "${TENANT}__p1__1", tenantId: "${TENANT}", scope: "p1", surah: 1, entries: { "ayah:1:2": ["hard"], "qword:1:1:1": ["done"], "qword:1:2:1": ["practice"] }, schemaVersion: 1, createdAt: "2026-11-04T00:00:00.000Z", updatedAt: "2026-11-04T00:00:00.000Z", createdBy: "test-uid" }];\n`;
@@ -88,30 +88,36 @@ try {
     await page.waitForSelector("[data-ayah-sheet] [data-marks-row]", { timeout: 6000 }).catch(() => {});
     // J183 (the Owner, 26 Dec 2026): the Āyah card's difficulty line became "Mark Your Level of Understanding" -- a TITLE the size of the card's other
     // titles (icon + English on the left, transliteration and Arabic on the right), and the Related hadith / Connected āyāt headings the same size with an icon.
-    // The J157 thin-line checks for this card were rewritten for it (a title that must never be cut, at 16/20/24px); the Word Card's step line is unchanged.
+    // UPDATED IN PLACE v17.41 (the Owner, 26 Dec 2026: "Hide all these sections under the title with toggle switch n open closed by default like
+    // others"): the title IS now the section's switch row (.ayah-sec-toggle, closed at first), so the suite taps it open first, measures the same
+    // things on the new markup, and the "a title, not a control" check became "the title opens its section". Related hadith / Connected āyāt are switch rows too.
+    await ev(page, () => document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="understanding"]')?.click());
+    await settle(page, 300);
     const card = await ev(page, () => {
-      const sheet = document.querySelector("[data-ayah-sheet]"), title = sheet.querySelector('[data-sec-title="understanding"]'), row = sheet.querySelector("[data-marks-row]");
-      const R = (e) => e?.getBoundingClientRect(), sr = R(sheet), tr = R(title), rr = R(row);
-      const ref = sheet.querySelector(".ayah-sec-toggle"), refIcon = sheet.querySelector(".ayah-sec-icon");
+      const sheet = document.querySelector("[data-ayah-sheet]"), title = sheet.querySelector('[data-ayah-sec-toggle="understanding"]'), head = title?.closest(".ayah-sec-head"), row = sheet.querySelector("[data-marks-row]");
+      const R = (e) => e?.getBoundingClientRect(), sr = R(sheet), tr = R(title), hr = R(head), rr = R(row);
+      const ref = sheet.querySelector('[data-ayah-sec-toggle="related"] .ayah-sec-title'), refIcon = sheet.querySelector('[data-ayah-sec-toggle="related"] .ayah-sec-icon');
       const fsz = (e) => (e ? parseFloat(getComputedStyle(e).fontSize) : 0);
-      const en = title?.querySelector(".st-en"), icon = title?.querySelector(".st-icon"), side = title?.querySelector(".st-side"), tl = title?.querySelector(".st-tr"), ar = title?.querySelector(".st-ar");
-      const heads = ["📜", "🧵"].map((ic) => { const h = [...sheet.querySelectorAll(".ayah-status-heading-title")].find((x) => x.textContent.includes(ic)); return h ? { text: h.textContent.trim(), fs: fsz(h), iconFs: fsz(h.querySelector(".st-icon")), upper: getComputedStyle(h).textTransform, right: R(h).right, left: R(h).left } : null; });
-      const parts = title ? [icon, en, tl, ar].filter(Boolean).map((e) => R(e)) : [];
-      return { has: !!title, enText: en?.textContent.trim() ?? "", tlText: tl?.textContent.trim() ?? "", arText: ar?.textContent.trim() ?? "", fs: fsz(en), refFs: fsz(ref), iconFs: fsz(icon), refIconFs: fsz(refIcon),
+      const en = title?.querySelector(".ayah-sec-title"), icon = title?.querySelector(".ayah-sec-icon"), side = title?.querySelector(".ayah-sec-sub");
+      const [tlText = "", arText = ""] = (side?.textContent ?? "").split("·").map((x) => x.trim());
+      const heads = [["hadith", "📜"], ["connected", "🧵"]].map(([id, ic]) => { const tg = sheet.querySelector(`[data-ayah-sec-toggle="${id}"]`), h = tg?.querySelector(".ayah-sec-title"); return h && tg.textContent.includes(ic) ? { text: tg.textContent.trim(), fs: fsz(h), iconFs: fsz(tg.querySelector(".ayah-sec-icon")), upper: getComputedStyle(h).textTransform, right: R(tg).right, left: R(tg).left } : null; });
+      const parts = title ? [icon, en, side].filter(Boolean).map((e) => R(e)) : [];
+      return { has: !!title, enText: en?.textContent.trim() ?? "", tlText, arText, fs: fsz(en), refFs: fsz(ref), iconFs: fsz(icon), refIconFs: fsz(refIcon),
         enLeft: R(en)?.left ?? 0, enBottom: R(en)?.bottom ?? 0, sideTop: R(side)?.top ?? 0, sideLeft: R(side)?.left ?? 0, sideRight: R(side)?.right ?? 0, tLeft: tr?.left ?? 0, tRight: tr?.right ?? 0, sLeft: sr.left, sRight: sr.right,
         partsOver: parts.length ? Math.max(...parts.map((q) => q.right)) - sr.right : 99, partsLeft: parts.length ? Math.min(...parts.map((q) => q.left)) - sr.left : -99,
-        above: !!tr && !!rr && tr.bottom <= rr.top + 1 && rr.top - tr.bottom < 24, interactive: !!title?.querySelector("button, a, [tabindex]"), heads,
+        sideClip: side ? side.scrollWidth - side.clientWidth : 99,
+        above: !!hr && !!rr && rr.height > 0 && hr.bottom <= rr.top + 1 && rr.top - hr.bottom < 24, opens: title?.tagName === "BUTTON" && title.getAttribute("aria-expanded") === "true", heads,
         headings: [...sheet.querySelectorAll("h3, h4, .marks-row-label")].map((h) => h.textContent.trim()) };
     });
     check(`${tag} MUTATION TARGET (noline): the Āyah card has the title "Mark Your Level of Understanding"`, card.has && card.enText === (lang === "bn" ? "আপনার বোঝার স্তর চিহ্নিত করুন" : "Mark Your Level of Understanding"), JSON.stringify(card).slice(0, 200));
     check(`${tag} MUTATION TARGET (latinonly): the transliteration "Mustawa al-Fahm" and the Arabic "مستوى الفهم" are on the card`, card.tlText === "Mustawa al-Fahm" && card.arText === "مستوى الفهم", JSON.stringify({ tl: card.tlText, ar: card.arText }));
     check(`${tag} MUTATION TARGET (small): the title is the size of the card's other titles (${card.fs}px, icon ${card.iconFs}px; the others ${card.refFs}px, icon ${card.refIconFs}px)`, card.has && card.refFs > 0 && Math.abs(card.fs - card.refFs) <= 0.1 && Math.abs(card.iconFs - card.refIconFs) <= 0.1, JSON.stringify({ fs: card.fs, ref: card.refFs, i: card.iconFs, ri: card.refIconFs }));
-    check(`${tag} MUTATION TARGET (side): English is on the left, the transliteration and Arabic are on the right`, card.has && (card.enLeft < card.sideLeft || card.sideTop >= card.enBottom - 1) && card.sideRight >= card.tRight - 8, JSON.stringify({ enLeft: card.enLeft, enBottom: card.enBottom, sideTop: card.sideTop, sideLeft: card.sideLeft, sideRight: card.sideRight, tRight: card.tRight }));
-    check(`${tag} MUTATION TARGET (cut): nothing of the title runs past the card, at any text size`, card.has && card.partsOver <= 1 && card.partsLeft >= -1, JSON.stringify({ over: Math.round(card.partsOver), left: Math.round(card.partsLeft) }));
-    check(`${tag} it sits directly over the eight level chips`, card.above, JSON.stringify({ above: card.above }));
+    check(`${tag} MUTATION TARGET (side): English is on the left, the transliteration and Arabic are on the right`, card.has && (card.enLeft < card.sideLeft || card.sideTop >= card.enBottom - 1) && card.sideRight >= card.tRight - 12, JSON.stringify({ enLeft: card.enLeft, enBottom: card.enBottom, sideTop: card.sideTop, sideLeft: card.sideLeft, sideRight: card.sideRight, tRight: card.tRight }));
+    check(`${tag} MUTATION TARGET (cut): nothing of the title runs past the card, at any text size`, card.has && card.partsOver <= 1 && card.partsLeft >= -1 && card.sideClip <= 1, JSON.stringify({ over: Math.round(card.partsOver), left: Math.round(card.partsLeft), clip: card.sideClip }));
+    check(`${tag} once opened, it sits directly over the eight level chips`, card.above, JSON.stringify({ above: card.above }));
     check(`${tag} MUTATION TARGET (oldheads): "Related hadith" and "Connected āyāt" carry an icon and are the size of the card's other titles, not small capitals`, card.heads.every((h) => h && Math.abs(h.fs - card.refFs) <= 0.1 && Math.abs(h.iconFs - card.refIconFs) <= 0.1 && h.upper === "none" && h.right <= card.sRight + 1 && h.left >= card.sLeft - 1), JSON.stringify(card.heads));
     check(`${tag} MUTATION TARGET (oldtitles): "Status of this āyah", "Marks" and "Marks for this āyah" are gone`, !card.headings.some((h) => /^(Status of this āyah|Marks|Marks for this āyah|এই আয়াতের অবস্থা|চিহ্ন|এই আয়াতের চিহ্ন)$/i.test(h)), JSON.stringify(card.headings));
-    check(`${tag} the title is a title, not a control`, card.has && !card.interactive);
+    check(`${tag} the title opens its section (UPDATED v17.41: it is the section's switch now, a button that reads open once tapped)`, card.has && card.opens);
     if (width === 390 && lang === "en") { await page.screenshot({ path: `${process.env.SHOTS || "/tmp"}/title-line-ayah-${lang}-${width}.png` }); }
     await ev(page, () => document.querySelector("[data-ayah-sheet-close]")?.click());
     await settle(page, 300);

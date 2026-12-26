@@ -98,6 +98,9 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   await ev(page, () => document.querySelector('[data-ayah-num-badge="1:2"]')?.click());
   await page.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 8000 });
   await page.waitForSelector("[data-ayah-sheet] [data-marks-row]", { timeout: 6000 }).catch(() => {});
+  // UPDATED v17.41 (the Owner, 26 Dec 2026): "Mark Your Level of Understanding" starts closed under its switch; it is tapped open first.
+  await ev(page, () => { const b = document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="understanding"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
+  await settle(page, 250);
 
   // (1)
   let m = await marksState(page);
@@ -144,6 +147,9 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   await ev(page, () => document.querySelector('[data-ayah-num-badge="1:3"]')?.click());
   await page.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 8000 });
   await page.waitForSelector("[data-ayah-sheet] [data-marks-row]", { timeout: 6000 }).catch(() => {});
+  // UPDATED v17.41 (the Owner, 26 Dec 2026): "Mark Your Level of Understanding" starts closed under its switch; it is tapped open first.
+  await ev(page, () => { const b = document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="understanding"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
+  await settle(page, 250);
   m = await marksState(page);
   check(`${tag} (J183) a saved Done is read as Easy: only Easy is pressed on 1:3`, m.length === 8 && m[0].on && m.filter((x) => x.on).length === 1, JSON.stringify(m));
   const before3 = (await writesOf(page)).length;

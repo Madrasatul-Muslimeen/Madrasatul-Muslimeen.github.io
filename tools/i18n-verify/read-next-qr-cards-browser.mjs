@@ -63,6 +63,9 @@ for (const lang of ["en", "bn"]) {
     // --- Āyah card
     await page.click("[data-ayah-num-badge]"); await page.waitForSelector("[data-ayah-sheet]", { timeout: 10000 });
     await page.waitForSelector("[data-ayah-sheet] .read-next", { timeout: 10000 }).catch(() => {});
+    // UPDATED v17.41 (the Owner, 26 Dec 2026): on the Āyah card Study Next sits under its own switch, closed at first, so it is tapped open here.
+    await page.evaluate(() => { const b = document.querySelector("[data-ayah-sheet] .read-next [data-read-next-toggle]"); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
+    await page.waitForTimeout(250);
     const a = await page.evaluate(() => {
       const b = document.querySelector("[data-ayah-sheet] .read-next"); if (!b) return null;
       const info = document.querySelector("[data-ayah-sheet-info]"), tabs = [...b.querySelectorAll("[data-read-next-tab]")];

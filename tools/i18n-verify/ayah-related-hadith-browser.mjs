@@ -35,8 +35,14 @@ async function goToAyah(page, surah, ayah) {
 const hadithRows = (page) => page.evaluate(() => [...document.querySelectorAll("[data-ayah-hadith-open]")].map((b) => ({
   text: b.textContent.replace(/\s+/g, " ").trim(), h: b.getBoundingClientRect().height,
 })));
-const waitForHadith = (page) => page.waitForFunction(
-  () => document.querySelector("[data-ayah-hadith-open]") || document.querySelector("[data-ayah-hadith-none]"), null, { timeout: 10000 }).catch(() => {});
+// UPDATED v17.41 (the Owner, 26 Dec 2026: the Āyah card's sections start closed under their switch): once the card is up, the
+// Related hadith section is tapped open (only if it is closed), so the rows below are on screen to measure and tap.
+const waitForHadith = async (page) => {
+  await page.waitForFunction(
+    () => document.querySelector("[data-ayah-hadith-open]") || document.querySelector("[data-ayah-hadith-none]"), null, { timeout: 10000 }).catch(() => {});
+  await page.evaluate(() => { const b = document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="hadith"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
+  await page.waitForTimeout(250);
+};
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 

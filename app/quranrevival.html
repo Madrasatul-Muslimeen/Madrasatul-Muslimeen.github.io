@@ -4059,6 +4059,14 @@
      Under 420px ⌂ Home shows its icon only (its name stays in aria-label), so the header keeps ONE line with the new button. */
   .rc-bm-btn { min-width: 44px; padding: 0 0.5rem; justify-content: center; }
   @media (max-width: 419.98px) { #readContentsHomeBtn .rc-home-word { display: none; } #readContentsHomeBtn { min-width: 44px; justify-content: center; padding: 0 0.5rem; } }
+  /* ABR, 26 Dec 2026: at 360px the row was 22px too wide (14px of it before 🔖 came). Under 420px the row's own spacing tightens
+     (side padding 0.8 to 0.5rem, the gaps 0.5 to 0.3rem, Back and Last read 0.8 to 0.55rem a side): about 38px back, with every
+     button keeping its 40px height and its words. */
+  @media (max-width: 419.98px) {
+    .rc-card header { padding-inline: 0.5rem; gap: 0.3rem; }
+    .rc-header-actions { gap: 0.3rem; }
+    #readContentsBackBtn, #readContentsLastBtn { padding-inline: 0.55rem; }
+  }
   .rc-tabs { display: flex; gap: 0.25rem; padding: 0.4rem 0.5rem 0; border-bottom: 1px solid var(--card-line); }
   .rc-tab {
     flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0.25rem 0.2rem; border: 0; border-bottom: 3px solid transparent; background: none;
@@ -5630,6 +5638,9 @@
   .ayah-sheet .ayah-sec-title { min-width: 0; }
   .ayah-sheet .ayah-sec-sub { flex: 0 1 auto; min-width: 0; font-size: 0.78rem; font-weight: 400; color: var(--card-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
   .ayah-sheet .ayah-sec.is-open .ayah-sec-sub { display: none; } /* open: the full name shows in the body */
+  /* J183 kept (ABR, 26 Dec 2026): "Mark Your Level of Understanding" keeps its transliteration and Arabic on the right, open or closed,
+     and never cut: they wrap under the English (still on the right) where a phone or larger text has no room beside it. */
+  .ayah-sheet [data-ayah-sec="understanding"] .ayah-sec-sub, .ayah-sheet .ayah-sec.is-open[data-ayah-sec="understanding"] .ayah-sec-sub { display: inline; margin-inline-start: auto; white-space: normal; overflow: visible; text-overflow: clip; text-align: end; }
   .ayah-sheet .ayah-sec-switch { flex: 0 0 auto; position: relative; width: 44px; height: 44px; }
   .ayah-sheet .ayah-sec-switch > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #6b7a73; transition: background 0.15s; }
   .ayah-sheet .ayah-sec-switch > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
@@ -15965,7 +15976,8 @@
     // underneath and its ✕ comes back here. Where the top menu is not on the page (Full screen hides it) the Bookmarks page opens, with ← Back.
     document.getElementById("readContentsBookmarkBtn")?.addEventListener("click", () => {
       const d = document.querySelector("#topNav .nav-cat-bookmark");
-      if (d && d.getClientRects().length) { d.open = true; d.querySelector("[data-nav-bm-close]")?.focus(); return; }
+      // ABR, 26 Dec 2026: open it AFTER this tap has finished, or nav.js's tap-outside handler on the document closes it in the same tap.
+      if (d && d.getClientRects().length) { setTimeout(() => { d.open = true; d.querySelector("[data-nav-bm-close]")?.focus(); }, 0); return; }
       location.href = "./bookmarks.html?back=1";
     });
     readContentsMountEl?.addEventListener("click", (e) => { if (e.target === readContentsMountEl) closeReadContents(); });
