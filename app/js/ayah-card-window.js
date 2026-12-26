@@ -139,6 +139,7 @@ body.ayah-win-dragging { user-select: none; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { font-size: 0; } /* the word Ayah is a bare text node: only 📖 shows */
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview > span { font-size: 1.1rem; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-loc, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { height: 36px; padding: 0 0.35rem; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { box-sizing: border-box; min-width: 36px; display: inline-flex; align-items: center; justify-content: center; } /* ABR v4: 📖 alone was 32-35px wide */
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-nav { width: 36px; min-width: 36px; height: 36px; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-more { flex: 0 0 36px; width: 36px; height: 36px; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homeback, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homebtn, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-close { min-width: 36px; min-height: 36px; padding: 0 0.2rem; }
