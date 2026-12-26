@@ -5,7 +5,7 @@
 //   - one row per student in `people` (the students the viewer may record for: monitor.html's own scoped roster),
 //     with how many āyāt, Qur'an words, hadith and hadith words they marked at each level of understanding, and a
 //     "Show on wheel" link;
-//   - "Marked by most students": what most students marked Difficult or Need practice, each linking to its āyah or
+//   - "Marked by most students": what most students marked at any level but Easy, each linking to its āyah or
 //     hadith with back=1 (the way-back law, decision 86).
 // The counting is keys-teacher-view-model.js (pure). Every read is ayah-keys-data.js's: ONE read per student per
 // sūrah (loadPersonSurahKeys) and ONE per student for HadeethEnc (loadPersonHadithKeys, kept for the session, since
@@ -198,7 +198,7 @@ export function renderKeysTeacherView(host, { db, ctx, people, lang = "en" } = {
     body.appendChild(el("h3", null, t("Marked by most students")));
     body.appendChild(el("p", "ktv-n", t("What your students marked at any level but Easy, most students first. Easy is counted beside it.")));
     if (!model.mostMarked.length) {
-      body.appendChild(el("p", "ktv-n", t("Nothing in this sūrah or the hadith is marked Difficult or Need practice yet.")));
+      body.appendChild(el("p", "ktv-n", t("Nothing in this sūrah or the hadith is marked at any level but Easy yet.")));
       return;
     }
     const ol = el("ol", "ktv-most");
