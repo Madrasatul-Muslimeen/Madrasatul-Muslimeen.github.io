@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.29", "date": "26 Dec 2026", "lines": ["In the ONE AYAH view the note at the bottom is now a quiet tinted box with three short tips (WbW, the Word Card, the Ayah Card), and \"AYAH\" is written in capitals in the label and the note (J184)."]},
   {"v": "17.28", "date": "26 Dec 2026", "lines": ["On the Āyah card the three difficulty chips are now eight levels, under \"Mark Your Level of Understanding\": Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions. An earlier Done shows as Easy."]},
   {"v": "17.27", "date": "26 Dec 2026", "lines": ["For the madrasah owner only: under a Musnad Ahmad hadith there is now a section \"AI translation (only you can see this)\" with the English and Bangla draft and a button to tick it. Nobody else sees a translation until the owner ticks it."]},
   {"v": "17.26", "date": "26 Dec 2026", "lines": ["In Study Options, the Arabic font now sits just above Transliteration; after Listening come Full screen hides, Printed pages and the PDF file, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and the Intention reminder and Question card are last. Nothing else changed, and your saved settings stay as they were."]},
