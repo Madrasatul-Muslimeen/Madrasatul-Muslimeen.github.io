@@ -4,7 +4,9 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
-  {"v": "17.41", "date": "26 Dec 2026", "lines": ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."]},
+  {"v": "17.43", "date": "26 Dec 2026", "lines": ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."]},
+  {"v": "17.42", "date": "26 Dec 2026", "lines": ["In Know Your Status, the Marks wheel's word views now show a gold ring for every word you already knew (How You Already Knew this Word: Allah's Names, Prophet's Names and the other groups), with how many in the list under the wheel."]},
+  {"v": "17.41", "date": "26 Dec 2026", "lines": ["Hadith: more draft English chapter names now say Rasulullah Sallallahu A'laihi Wa Sallam, Rabb and Allah (9 books)."]},
   {"v": "17.40", "date": "26 Dec 2026", "lines": ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."]},
   {"v": "17.39", "date": "26 Dec 2026", "lines": ["Hadith: the draft English chapter names now say Rasulullah Sallallahu A'laihi Wa Sallam instead of (peace be upon him), and alaihis salam for the other prophets (303 names in 12 books)."]},
   {"v": "17.38", "date": "26 Dec 2026", "lines": ["Know Your Status with large text on a phone: the title no longer breaks into letters or pushes ✕ off the screen, the list no longer slides sideways, and the Approach pull-down is readable (J191)."]},
