@@ -25480,3 +25480,7 @@ The HadeethEnc whole-hadith card shows the eight levels; a hadith word keeps Dif
 ## v17.31 — 26 Dec 2026 (Sydney) — The Marks wheel shows the eight levels (#2133)
 
 The āyāt view of the Know Your Status wheel is titled My Level of Understanding, with eight bands and counts; word views are unchanged. An old Done counts as Easy and nothing is rewritten.
+
+## v17.32 — 26 Dec 2026 (Sydney) — The teacher's view counts the eight levels (#2134)
+
+Each student's āyāt and hadith show the eight levels; words keep Difficult, Need practice and Done. Marked by most students ranks āyāt and hadith by every level but Easy. An old Done counts as Easy.
