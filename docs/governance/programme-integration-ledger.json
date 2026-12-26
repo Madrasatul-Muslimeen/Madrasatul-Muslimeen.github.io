@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.44",
+    "version": "17.45",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9707,8 +9707,20 @@
     {
       "version": "17.44",
       "owner": "quran",
+      "status": "RELEASED",
+      "note": "J192: opening chips and the unnumbered Bismillah's blank circle (#2185).",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.45",
+      "owner": "quran",
       "status": "LIVE",
-      "note": "v17.44 (DEMO for the Owner's look): on the Āyah card each Full text word opens its Word card (Back to Āyah card), and on a two-column card the card's controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah.",
+      "note": "on the Āyah card each Full text word opens its Word card (Back to Āyah card), and on a two-column card the card's controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah.",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9717,9 +9729,10 @@
       }
     }
   ],
-  "nextUnallocated": "17.45",
+  "nextUnallocated": "17.46",
   "nextUnallocatedNote": [
-    "v17.44 was allocated to Āyah card Full text words to the Word card; the card's controls above the āyah on a PC, 2026-12-26.",
+    "v17.45 was allocated to Āyah card Full text words to the Word card; the card's controls above the āyah on a PC, 2026-12-26.",
+    "v17.44 was allocated to Aʿūdhu and Bismillah as two closed chips (J192), 2026-12-26.",
     "v17.43 was allocated to Surah list Page tab and bookmark; card sections under switches, 2026-12-26.",
     "v17.42 was allocated to How You Already Knew this Word on the Marks wheel, 2026-12-26.",
     "v17.41 was allocated to draft English chapter names follow the wording rules, 2026-12-26.",

@@ -3623,6 +3623,9 @@
      previously it only ever appeared inside the landing wheel's own hub. */
   .ayah-bismillah { font-family: var(--quran-font); direction: rtl; text-align: center; font-size: calc(1.5rem * var(--qr-ar-scale, 1)); line-height: 1.8; color: #1b1b16; margin: 0.2rem 0 0.9rem; }
   /* The Owner, 30 Nov 2026: Aʿūdhu billāh and the Basmalah as blocks before every sūrah's first āyah (they replace the one centred Basmalah line above). */
+  /* J192 (the Owner, 26 Dec 2026): Aʿūdhu and the Bismillah are two chips, closed; a tap opens the block under them. */
+  .opening-chips.one { grid-template-columns: minmax(0, 1fr); }
+  .opening-chip[aria-expanded="true"] { border-color: #b8892c; background: #fdf0c8; }
   .opening-block { border: 1px solid #e3d9b6; border-inline-start: 4px solid #c8a227; border-radius: 0.6rem; background: #fffaf0; padding: 0.4rem 0.7rem 0.6rem; margin: 0.4rem 0 0.8rem; }
   .opening-block-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #7a5f1e; }
   button.opening-block-open { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 40px; padding: 0 0.5rem; margin: 0 0 0 -0.5rem; border: 0; background: transparent; font-family: inherit; cursor: pointer; border-radius: 0.4rem; }
@@ -9185,8 +9188,11 @@
     // Reading flow's own, and the NEXT sūrah's further down), and document.querySelector took the FIRST in the page, a hidden zero-size one, so the lit block and the scroll went
     // nowhere the reader could see. The copy to light is the VISIBLE one that belongs to the sūrah being recited (āyah 1's row of this sūrah), and only that.
     function visibleOpeningBlock(surahNum, id) {
-      const all = [...document.querySelectorAll(`[data-opening-block="${id}"]`)].filter((e) => e.getClientRects().length > 0);
-      return all.find((e) => e.closest(`[data-meaning-key="${surahNum}:1"]`)) ?? all.find((e) => !e.closest("[data-meaning-key]")) ?? null;
+      const pick = (sel) => {
+        const all = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length > 0);
+        return all.find((e) => e.closest(`[data-meaning-key="${surahNum}:1"]`)) ?? all.find((e) => !e.closest("[data-meaning-key]")) ?? null;
+      };
+      return pick(`[data-opening-block="${id}"]`) ?? pick(`[data-opening-toggle="${id}"]`); // J192: a closed block lights its chip
     }
     setOpeningStepHandler((surahNum, id) => {
       document.querySelectorAll(".opening-now-playing").forEach((e) => e.classList.remove("opening-now-playing"));
@@ -20364,14 +20370,12 @@
         // The Owner, 3 Dec 2026 ("Enable Auju n Bism as Ayah Card", option A): the block's title opens its Āyah card, with Record Your Progress, kept in Al-Fātiḥah's records (the keys the band
         // already uses: opening:taawwudh and ayah:1:1). `data-opening-surah` says which sūrah's start the block belongs to.
         const cardLabel = t("Open the {name} card", { name: title });
-        return `<section class="opening-block" data-opening-block="${id}" data-opening-surah="${surahNum}"><button type="button" class="opening-block-title opening-block-open" data-opening-card="${id}" title="${escapeHtml(cardLabel)}" aria-label="${escapeHtml(cardLabel)}">${escapeHtml(title)} <span aria-hidden="true">🎴</span></button>${body}</section>`;
+        return `<section class="opening-block" data-opening-block="${id}" data-opening-surah="${surahNum}"${openingOpen.has(`${surahNum}:${id}`) ? "" : " hidden"}><button type="button" class="opening-block-title opening-block-open" data-opening-card="${id}" title="${escapeHtml(cardLabel)}" aria-label="${escapeHtml(cardLabel)}">${escapeHtml(title)} <span aria-hidden="true">🎴</span></button>${body}</section>`;
       }).join("");
     }
     function bismillahHtmlFor(surahNum, ayahNum, view) {
       if (ayahNum !== 1) return "";
-      const blocks = view ? openingBlocksHtml(surahNum, view) : "";
-      if (surahNum === 1) return openingBandHtml() + blocks;
-      return blocks;
+      return view ? openingChipsHtml(surahNum) + openingBlocksHtml(surahNum, view) : "";
     }
 
     // -----------------------------------------------------------------------
@@ -20383,32 +20387,33 @@
     const OPENING_TAAWWUDH_KEY = buildUnitKey.opening("taawwudh");
     const OPENING_TAAWWUDH_AR = "أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ";
     const OPENING_TAAWWUDH_EN = "I seek refuge in Allah from Shayṭān, the accursed.";
-    function openingItems() {
-      const items = [{ key: OPENING_TAAWWUDH_KEY, opening: true, ar: "أَعُوذُ بِٱللَّهِ", name: t("Aʿūdhu billāh") }];
-      // QR A5 (the Owner, 5 Dec 2026): the Bismillah chip shows whether or not "Bismillah unnumbered" is on, beside Aʿūdhu billāh (on its left), so
-      // the band is never half empty. Its record is ayah:1:1 either way, the same card.
-      items.push({ key: buildUnitKey.ayah(1, 1), opening: false, ar: "بِسْمِ ٱللَّهِ", name: t("Bismillah") });
-      return items;
-    }
+    /** J192: which sūrah's opening blocks the reader has opened (`surah:id`), so a re-render keeps them open. */
+    const openingOpen = new Set();
     function openingStatusId(unitKey) {
       const approachId = endOfUnitApproachId();
       return (approachId && claimedStatusForKey(currentChunk?.entries, unitKey, approachId)) || "not_started";
     }
-    function openingBandHtml() {
-      const chips = openingItems().map((it) => {
-        const st = openingStatusId(it.key);
-        return `<button type="button" class="opening-chip" data-opening-open="${escapeHtml(it.key)}" aria-label="${escapeHtml(t("Open {name}", { name: it.name }))} — ${escapeHtml(statusLabel(st))}">` +
-          `<span class="opening-chip-ar" lang="ar" dir="rtl" data-i18n-skip>${it.ar}</span>` +
-          `<span class="opening-chip-name"><span>${escapeHtml(it.name)}</span><i class="opening-chip-dot" data-opening-dot="${st}" style="background:${STATUS_COLORS[st] ?? STATUS_COLORS.not_started}"></i></span></button>`;
+    /** J192 (the Owner, 26 Dec 2026): a chip for each block that opens this sūrah (Aʿūdhu and the Bismillah; Aʿūdhu alone for Al-Fātiḥah, whose āyah 1
+        is the Bismillah and stays open below, and for At-Tawbah). Al-Fātiḥah keeps its "Before Al-Fātiḥah" title and Aʿūdhu's status dot. */
+    function openingChipsHtml(surahNum) {
+      const ids = openingBlockIds(surahNum);
+      const chips = ids.map((id) => {
+        const name = id === "taawwudh" ? t("Aʿūdhu billāh") : t("Bismillah");
+        const ar = id === "taawwudh" ? "أَعُوذُ بِٱللَّهِ" : "بِسْمِ ٱللَّهِ";
+        const st = surahNum === 1 ? openingStatusId(OPENING_TAAWWUDH_KEY) : null;
+        const dot = st ? `<i class="opening-chip-dot" data-opening-dot="${st}" data-opening-key="${escapeHtml(OPENING_TAAWWUDH_KEY)}" style="background:${STATUS_COLORS[st] ?? STATUS_COLORS.not_started}"></i>` : "";
+        return `<button type="button" class="opening-chip" data-opening-toggle="${id}" data-opening-surah="${surahNum}" aria-expanded="${openingOpen.has(`${surahNum}:${id}`)}"${st ? ` aria-label="${escapeHtml(name)} — ${escapeHtml(statusLabel(st))}"` : ""}>` +
+          `<span class="opening-chip-ar" lang="ar" dir="rtl" data-i18n-skip>${ar}</span>` +
+          `<span class="opening-chip-name"><span>${escapeHtml(name)}</span>${dot}</span></button>`;
       }).join("");
-      return `<div class="opening-band" data-opening-band><span class="opening-band-title">${escapeHtml(t("Before Al-Fātiḥah"))}</span><div class="opening-chips">${chips}</div></div>`;
+      const title = surahNum === 1 ? `<span class="opening-band-title">${escapeHtml(t("Before Al-Fātiḥah"))}</span>` : "";
+      return `<div class="opening-band" data-opening-band>${title}<div class="opening-chips${ids.length === 1 ? " one" : ""}">${chips}</div></div>`;
     }
-    /** Repaints the band's dots in place (no re-render of the page) after a stage press. */
+    /** Repaints the chips' dots in place (no re-render of the page) after a stage press. */
     function paintOpeningBandDots() {
-      document.querySelectorAll("[data-opening-open]").forEach((chip) => {
-        const st = openingStatusId(chip.dataset.openingOpen);
-        const dot = chip.querySelector("[data-opening-dot]");
-        if (dot) { dot.dataset.openingDot = st; dot.style.background = STATUS_COLORS[st] ?? STATUS_COLORS.not_started; }
+      document.querySelectorAll("[data-opening-dot][data-opening-key]").forEach((dot) => {
+        const st = openingStatusId(dot.dataset.openingKey);
+        dot.dataset.openingDot = st; dot.style.background = STATUS_COLORS[st] ?? STATUS_COLORS.not_started;
       });
     }
     /** The card a band button opens: the SAME Āyah card (Approaches, Record Your Progress + 👥, notes, bookmark), with the full Arabic and a translation. */
@@ -20423,8 +20428,13 @@
       openAyahActionSheet(opening ? unitKey : "1:1", null, intro);
     }
     document.addEventListener("click", (e) => {
-      const btn = e.target?.closest?.("[data-opening-open]");
-      if (btn) openOpeningCard(btn.dataset.openingOpen);
+      const chip = e.target?.closest?.("[data-opening-toggle]");
+      if (!chip) return;
+      const id = chip.dataset.openingToggle, key = `${chip.dataset.openingSurah}:${id}`;
+      const open = !openingOpen.has(key);
+      if (open) openingOpen.add(key); else openingOpen.delete(key);
+      document.querySelectorAll(`[data-opening-block="${id}"][data-opening-surah="${chip.dataset.openingSurah}"]`).forEach((el) => { el.hidden = !open; });
+      document.querySelectorAll(`[data-opening-toggle="${id}"][data-opening-surah="${chip.dataset.openingSurah}"]`).forEach((el) => el.setAttribute("aria-expanded", String(open)));
     });
     /** The Owner, 3 Dec 2026 (option A): a block's title opens its Āyah card. The records of both live in Al-Fātiḥah's chunk, so from any other sūrah the reader is taken to Al-Fātiḥah (as a Word card of
         another sūrah does) and the card opens THERE, with a way back to the place they were (the way-back law). */
@@ -24152,7 +24162,7 @@
           // directly above the āyah, so on a sūrah's first āyah the sūrah banner and the Aʿūdhu / Basmalah blocks come FIRST and the bar follows them.
           const introHtml = `${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}`;
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
-            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
+            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
             <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div></article>`;
         }
       }

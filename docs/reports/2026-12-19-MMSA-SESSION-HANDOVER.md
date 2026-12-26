@@ -146,4 +146,5 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.41** (2026-12-26): draft English chapter names follow the wording rules.
 - **v17.42** (2026-12-26): How You Already Knew this Word on the Marks wheel.
 - **v17.43** (2026-12-26): Surah list Page tab and bookmark; card sections under switches.
-- **v17.44** (2026-12-26): Āyah card Full text words to the Word card; the card's controls above the āyah on a PC.
+- **v17.44** (2026-12-26): Aʿūdhu and Bismillah as two closed chips (J192).
+- **v17.45** (2026-12-26): Āyah card Full text words to the Word card; the card's controls above the āyah on a PC.

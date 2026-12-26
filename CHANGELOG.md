@@ -25545,7 +25545,13 @@ The Owner (26 Dec 2026): "'How You already Knew this Word' should show in wheel 
 
 The Owner (26 Dec 2026, three phone pictures, MSA and QR; "Make sure the change appears in all devices appropriately to their sizes"): (1) the Surah list's tabs read Surah, Page, Juz, Hizb, Ruku' (`RC_TABS`), and a 🔖 (`#readContentsBookmarkBtn`, 44px) sits in the header's gap between ← Back and Last read: it opens the top menu's Bookmarks sheet over the list, or the Bookmarks page (with ← Back) where Full screen has hidden the top menu; under 420px ⌂ Home shows its icon only so the header keeps one line. (2) On the Āyah card, Mark Your Level of Understanding (J183's transliteration and Arabic now beside the title on the closed row), Related hadith and Connected āyāt are `ayahSectionHtml` sections (ids understanding, hadith, connected), closed at first, one open at a time like the others; Study Next (`read-next-ui.js`, new `sectionToggle` option, Āyah card only) is a titled section with the same switch, closed at first, with its own handler. (3) On the Word card, How You Already Knew this Word sits in a `details` with the switch (the How hard was it look), closed at first, its open state kept across the card's redraws. Version History and QR RELEASES lines added. Browser suites not run here (no Chromium); the suites that read these blocks while open need a tap first and are for ABR's run.
 
-## v17.44 — 26 Dec 2026 (Sydney) — Āyah card: Full text words open the Word card; on a PC the card's controls sit right above the āyah
+## v17.44 — 26 Dec 2026 (Sydney) — Aʿūdhu and Bismillah as two closed chips (#2185)
+
+The Owner: every sūrah but At-Tawbah shows Aʿūdhu and Bismillah as two closed chips, a tap opens one; At-Tawbah keeps the Aʿūdhu chip alone; Al-Fātiḥah's Bismillah stays open with its number hidden (the verses after it start at 1, saved records unchanged) (J192).
+
+Checks: opening-chips 83/0, fatiha-opening-band 148/0, opening-block-card 10/0, opening-block-wordcard 9/0, apps-build-check 63/0, QR build OK, offline list current. Headless browsers only, not a real phone.
+
+## v17.45 — 26 Dec 2026 (Sydney) — Āyah card: Full text words open the Word card; on a PC the card's controls sit right above the āyah
 
 The Owner (26 Dec 2026, a desktop screenshot of the 5:1 Āyah card with its Full text circled): "Is it possible to connect the words of the Ayah Card to the Word Card as well? And place the same all Ayah Menu stuff here? Show me demo." Then, correcting the first demo: "Correction about the Menu buttons/ icons. Tab and Mob already has them. Even the PC also have them. But look at the image, in PC they are far away from the Ayah. So, only thing is you have to move all those menu buttons/ icons just above the Ayah as marked."
 

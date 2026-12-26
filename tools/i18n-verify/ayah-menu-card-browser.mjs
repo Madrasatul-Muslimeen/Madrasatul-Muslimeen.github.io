@@ -75,13 +75,16 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   const card = await page.evaluate(() => {
     const s = document.querySelector("[data-ayah-sheet]"); if (!s) return null; const r = (e) => { if (!e) return null; const x = e.getBoundingClientRect(); return { l: x.left, r: x.right, t: x.top, b: x.bottom, w: x.width, h: x.height }; };
     const body = s.querySelector(".ayah-sheet-body"), status = s.querySelector("[data-ayah-sheet-status]"), head = s.querySelector(".ayah-sheet-header"), tools = s.querySelector(".ayah-sheet-head-tools");
-    return { key: s.dataset.unitKey, body: r(body), status: r(status), home: r(s.querySelector("[data-ayah-sheet-home]")), close: r(s.querySelector(".ayah-sheet-close")), back: r(s.querySelector(".ayah-sheet-homeback")), tools: r(tools), head: r(head),
+    return { up: s.hasAttribute("data-tools-up"), key: s.dataset.unitKey, body: r(body), status: r(status), home: r(s.querySelector("[data-ayah-sheet-home]")), close: r(s.querySelector(".ayah-sheet-close")), back: r(s.querySelector(".ayah-sheet-homeback")), tools: r(tools), head: r(head),
       sw: r(s.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch')), swOn: s.querySelector('[data-ayah-sec-head="wbw"] [data-ayah-sec-toggle]')?.getAttribute("aria-expanded"), wbwBodyHidden: s.querySelector('[data-ayah-sec-body="wbw"]')?.hidden, order: body && status ? !!(body.compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING) : null };
   });
   check(`${tag} the Ayah Card tile opens the card of āyah 1:3`, !!card && /1:3/.test(card.key ?? ""), JSON.stringify(card?.key));
   if (card) {
-    check(`${tag} the card: the Approach block comes first, under the two top bars (before the status blocks)`, card.order === true && !!card.body && !!card.tools && card.body.t >= card.tools.b - 2 && card.body.t < card.status.t, JSON.stringify({ o: card.order, body: card.body, tools: card.tools, status: card.status }));
-    check(`${tag} the card: 🏠 Home is in the top bar beside ×, a ≥40px target, left of ×`, !!card.home && !!card.close && card.home.w >= 40 && card.home.h >= 40 && card.home.r <= card.close.l + 1 && Math.abs(card.home.t - card.close.t) < 6, JSON.stringify({ home: card.home, close: card.close, back: card.back }));
+    // UPDATED IN PLACE v17.45 (the Owner, 26 Dec 2026: on a PC "move all those menu buttons/ icons just above the Ayah"): on the two-column
+    // card (data-tools-up) the controls sit in the Full text half, so the Approach block is under the card's top bar (the title), not under them.
+    check(`${tag} the card: the Approach block comes first, under the top bar(s) (before the status blocks)`, card.order === true && !!card.body && !!card.tools && card.body.t >= (card.up ? card.head.b : card.tools.b) - 2 && card.body.t < card.status.t, JSON.stringify({ o: card.order, body: card.body, tools: card.tools, status: card.status }));
+    // UPDATED v17.45: on the two-column card 🏠 and × are in the Full text row, where the compact row's buttons are 36px (approved by the Owner, 26 Dec 2026).
+    check(`${tag} the card: 🏠 Home is beside ×, a ≥${card.up ? 36 : 40}px target, left of ×`, !!card.home && !!card.close && card.home.w >= (card.up ? 36 : 40) && card.home.h >= (card.up ? 36 : 40) && card.home.r <= card.close.l + 1 && Math.abs(card.home.t - card.close.t) < 6, JSON.stringify({ home: card.home, close: card.close, back: card.back }));
     check(`${tag} the card's Word by Word section has an on/off switch (a ≥40px target), off at first`, !!card.sw && card.sw.h >= 40 && card.sw.w >= 40 && card.swOn === "false" && card.wbwBodyHidden === true, JSON.stringify({ sw: card.sw, on: card.swOn, hidden: card.wbwBodyHidden }));
     if (card.sw) {
       await page.evaluate(() => document.querySelector('[data-ayah-sec-head="wbw"] .ayah-sec-switch').click()); await page.waitForTimeout(300);
