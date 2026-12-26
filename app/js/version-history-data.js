@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.35", "date": "26 Dec 2026", "lines": ["With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190)."]},
   {"v": "17.34", "date": "26 Dec 2026", "lines": ["Larger text on a narrow phone: the Poster page's title no longer drops to one letter a line and its choices fit the screen (J187); on the Word card's WbW tab the Root, Dictionary word and Form boxes no longer split a word in two (J188)."]},
   {"v": "17.33", "date": "26 Dec 2026", "lines": ["Coming back from a poster (← Back) now returns to the same reading view you left: the ONE Ayah view or Read on no longer turns into the Mushaf, and Tajweed colours, Word by Word, Root and Derivatives are no longer switched on by themselves (J182)."]},
   {"v": "17.32", "date": "26 Dec 2026", "lines": ["In the teacher's view of what students marked, each student now shows the eight levels of understanding for āyāt and whole hadith (words keep their three marks), and the \"marked by most students\" list counts every level but Easy; an old Done counts as Easy and nothing saved is changed (J183)."]},
