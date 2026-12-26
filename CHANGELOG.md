@@ -25472,3 +25472,7 @@ The three difficulty chips are now eight levels (Easy, A little hard, Difficult,
 ## v17.29 — 26 Dec 2026 (Sydney) — ONE AYAH view note with three help tips (#2128)
 
 The label and the note write "AYAH" in capitals, the note is a quiet tinted box, and three tips (WbW, the Word Card, the Ayah Card) sit under it. The foot is capped so the āyah keeps its own height on a small phone.
+
+## v17.30 — 26 Dec 2026 (Sydney) — Eight levels of understanding on hadith cards (#2131)
+
+The HadeethEnc whole-hadith card shows the eight levels; a hadith word keeps Difficult, Need practice and Done. An old Done is read as Easy and not rewritten.
