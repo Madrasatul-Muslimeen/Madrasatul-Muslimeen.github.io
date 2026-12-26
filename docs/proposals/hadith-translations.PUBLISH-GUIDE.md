@@ -2,7 +2,7 @@
 
 **What this does.** It lets the app keep every AI translation of Musnad Ahmad hidden from everyone except you, until you tick it. Without it the tick panel stays off.
 
-**What it changes.** Nothing that exists. The file adds ONE new block to your current rules and removes nothing (checked line by line: 0 lines removed, 82 added). Every other collection keeps exactly the rules it has now.
+**What it changes.** Nothing that exists. The file adds ONE new block to your current rules and removes nothing (checked line by line: 0 lines removed, 83 added). Every other collection keeps exactly the rules it has now.
 
 **The file to publish:** `docs/proposals/hadith-translations.DEPLOYMENT-candidate.rules` (in this repository, on GitHub, after the Architect has merged it).
 
@@ -15,7 +15,7 @@
 2. **Copy all of it.** Use the "Copy raw file" button (two squares icon, top right of the file). Check it copied: the file is about 3,800 lines long.
 3. **Open Firebase.** Go to console.firebase.google.com, click the project **study-monitoring**.
 4. **Go to the rules.** In the left menu click **Build → Firestore Database**, then the **Rules** tab. (Menu words can differ slightly; you are looking for the page that shows the rules text.)
-5. **Keep a way back.** Before changing anything, click inside the text, select all, copy, and paste it into a note on your phone or computer named "old rules 26 Dec". This is your way back.
+5. **Keep a way back, and check nothing is lost.** Before changing anything, click inside the text, select all, copy, and paste it into a note on your phone or computer named "old rules 26 Dec". This is your way back. **Then send that text to the Architect** (paste it in the chat) so they can compare it line by line with the repository's `firestore.rules`. The two were last proven identical on 10 Sep 2026; if you published anything since that is not in the repository, pasting the whole new file would undo it. Publish only after the Architect says the comparison is clean.
 6. **Replace the rules.** Click inside the rules text, select all (Ctrl+A, or Cmd+A on a Mac), and paste the new file over it.
 7. **Look for red.** If the editor shows any red error mark, STOP, do not publish, and tell the Architect. No red means go on.
 8. **Click Publish.** Wait for the green "published" message.

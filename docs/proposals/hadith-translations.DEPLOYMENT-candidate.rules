@@ -3733,8 +3733,8 @@ service cloud.firestore {
     // =====================================================================
     // MUSNAD AHMAD AI TRANSLATIONS -- CANDIDATE Rules (Hadith Lead 17L, 25 Dec 2026).
     //
-    // STATUS: this file is firestore.rules PLUS this one block, for the Owner to publish. Until the Owner publishes it
-    // and the Architect merges it into firestore.rules it is NOT LIVE. Rules are an
+    // STATUS: this file is the complete rules to publish: firestore.rules PLUS this one block. It is NOT LIVE until the
+    // Owner publishes it in the Firebase console, and the Architect then merges it into firestore.rules. Rules are an
     // Owner Control Gate and firestore.rules is a protected path: the Owner approved
     // option B in chat on 25 Dec 2026 ("Yes, approve B, draft the Rules change"); the
     // MSA Architect reviews and merges this, the Owner publishes it. NOTHING in the
@@ -3765,8 +3765,9 @@ service cloud.firestore {
     // The bulk load of ~27,000 documents is an admin import (Admin SDK bypasses Rules),
     // not a client write; a client create is allowed for the Owner but only unticked.
     //
-    // A SELF-CONTAINED extract: helpers reproduced from the deployed rules unchanged.
-    // It must never be deployed as a whole file.
+    // THIS FILE IS THE COMPLETE RULES TO PUBLISH: the current firestore.rules plus this one block. (The small extract in
+    // tests/firestore/hadith-translations-v1.proposed.rules is the part that must never be deployed alone.) The helpers this
+    // block uses (signedIn, myUid, isOwnerIn, isPlatformAdmin, anyMemberOf) are the deployed ones above; ownerOrAdmin is new.
     // =====================================================================
 
     function ownerOrAdmin(tenantId) { return isOwnerIn(tenantId) || isPlatformAdmin(); }
