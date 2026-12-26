@@ -25484,3 +25484,7 @@ The āyāt view of the Know Your Status wheel is titled My Level of Understandin
 ## v17.32 — 26 Dec 2026 (Sydney) — The teacher's view counts the eight levels (#2134)
 
 Each student's āyāt and hadith show the eight levels; words keep Difficult, Need practice and Done. Marked by most students ranks āyāt and hadith by every level but Easy. An old Done counts as Easy.
+
+## v17.33 — 26 Dec 2026 (Sydney) — A Poster's Back returns where you were (#2126)
+
+Coming back from a poster returns to the same reading view and Āyah card, the view ticks are not switched by the browser, and the landing page no longer flashes while it comes back.

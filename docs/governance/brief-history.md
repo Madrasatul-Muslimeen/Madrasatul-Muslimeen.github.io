@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.32 on `main`** (26 Dec 2026 Sydney, shown as "v17.32 - 26.Dec.2026"). Know Your Status's teacher view counts the eight levels on āyāt and hadith; words keep three (J183 step 3b, #2134).
+
 **Previous milestone: v17.31 on `main`** (26 Dec 2026 Sydney, shown as "v17.31 - 26.Dec.2026"). The āyāt Marks wheel is titled My Level of Understanding and draws eight bands with counts; word views keep three (J183 step 3a, #2133).
 
 **Previous milestone: v17.30 on `main`** (26 Dec 2026 Sydney, shown as "v17.30 - 26.Dec.2026"). A whole hadith is marked with the same eight levels as the Āyah card; a hadith word keeps its three marks (J183 step 2a, #2131).

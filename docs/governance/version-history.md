@@ -1343,3 +1343,4 @@ total). Allocated by the MMSA Architect.
 17.30: Eight levels on hadith cards. Allocated by the MMSA Architect.
 17.31: Marks wheel eight bands. Allocated by the MMSA Architect.
 17.32: Teacher view eight levels. Allocated by the MMSA Architect.
+17.33: Poster Back keeps the reading view. Allocated by the MMSA Architect.
