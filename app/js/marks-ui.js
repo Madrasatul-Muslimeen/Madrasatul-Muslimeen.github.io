@@ -84,7 +84,7 @@ export function countMarks(pieces, entries, levels = true) {
  * (a sūrah of one āyah, an āyah of one word) is drawn as two halves so the arc is never degenerate.
  * Each piece is `<g class="mk-piece" data-mk-go="<index>" role="button" tabindex="0" aria-label="…">`.
  */
-export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "", levels = true } = {}) {
+export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "", levels = true, known = null } = {}) {
   const S = 360, c = S / 2, n = pieces.length;
   if (!n) return `<p class="mk-wheel-empty" data-mk-wheel-empty>${esc(t("Nothing to show here yet."))}</p>`;
   const gap = n > 200 ? 0 : Math.min(0.012, 0.6 / n);
@@ -101,14 +101,20 @@ export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", c
     const have = read(entries?.[p.key]);
     const names = have.map((m) => keyName(m, lang)).join(", ");
     const effName = effort?.[p.key] === "known" ? "Already Known" : effort?.[p.key] === "little" ? "Little Hard" : effort?.[p.key] === "very" ? "Very Hard" : "";
-    const label = `${p.label}${names || effName ? ` · ${[names, effName].filter(Boolean).join(", ")}` : ""}`;
+    // The Owner, 26 Dec 2026 ("'How You already Knew this Word' should show in wheel under the 'Know Your Status'"): `known` = the reader's map of
+    // word key -> the titles of the groups the word is known through (the Word card's How You Already Knew this Word). A word in one lights a gold
+    // ring just inside the three bands, and its name says which groups.
+    const knew = !levels && Array.isArray(known?.[p.key]) && known[p.key].length ? known[p.key] : null;
+    const knewName = knew ? `${KNEW_TITLE[lang === "bn" ? "bn" : "en"]}: ${knew.join(", ")}` : "";
+    const label = `${p.label}${names || effName || knewName ? ` · ${[names, effName, knewName].filter(Boolean).join(", ")}` : ""}`;
     // MSA · QR J136: a word whose stored effort is "known" or "very" lights the INNER band in its own colour (blue / purple);
     // Learned Easy is the `done` key and keeps the green it always had. `effort` is the reader's map of unit key -> word.
     const eff = effort?.[p.key] === "known" || effort?.[p.key] === "little" || effort?.[p.key] === "very" ? effort[p.key] : null;
     const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === innerId && eff) ? " on" : ""}${id === innerId && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
+    const knewRing = known && !levels ? pathsFor(a0, a1, 94, 100).map((d) => `<path d="${d}" class="mk-knew${knew ? " on" : ""}"/>`).join("") : "";
     const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, inR, outR, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
     lastGroup = p.group;
-    return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"><title>${esc(label)}</title>${paths}${tick}</g>`;
+    return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"${knew ? " data-mk-knew" : ""}><title>${esc(label)}</title>${paths}${knewRing}${tick}</g>`;
   }).join("");
   const cnt = countMarks(pieces, entries, levels);
   // The names of the eight counts are in the legend (marksLegendHtml, which also prints the counts).
@@ -136,11 +142,17 @@ export function wireMarksWheel(root, pieces, onGo) {
   });
 }
 
-/** The legend under the wheel (colour swatches with the mark names). */
-export function marksLegendHtml(lang = "en", counts = null, levels = true) {
+/** The Owner's title for the Word card's group (26 Dec 2026); Bangla drafted, the Owner: "Go ahead with your translation for now". */
+const KNEW_TITLE = Object.freeze({ en: "How You Already Knew this Word", bn: "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" });
+/** How many pieces of a word view are known through a group (the gold ring). */
+export function countKnew(pieces, known) { return known ? pieces.filter((p) => Array.isArray(known[p.key]) && known[p.key].length).length : 0; }
+
+/** The legend under the wheel (colour swatches with the mark names). `knewCount` (a word view): the gold ring's item with its count. */
+export function marksLegendHtml(lang = "en", counts = null, levels = true, knewCount = null) {
   // MSA · QR J136: the word views also show Already Known (blue) and Very Hard (purple) on the inner band.
   const extra = [["known", lang === "bn" ? "আগে থেকেই জানা" : "Already Known"], ["little", lang === "bn" ? "একটু কঠিন" : "Little Hard"], ["very", lang === "bn" ? "খুব কঠিন" : "Very Hard"]]
-    .map(([id, name]) => `<span class="mk-legend-item mk-legend-eff"><i class="mk-swatch mk-swatch-eff-${id}"></i>${esc(name)}</span>`).join("");
+    .map(([id, name]) => `<span class="mk-legend-item mk-legend-eff"><i class="mk-swatch mk-swatch-eff-${id}"></i>${esc(name)}</span>`).join("")
+    + (knewCount != null && !levels ? `<span class="mk-legend-item mk-legend-knew" data-mk-legend-knew><i class="mk-swatch mk-swatch-knew"></i>${esc(KNEW_TITLE[lang === "bn" ? "bn" : "en"])} ${esc(num(knewCount))}</span>` : "");
   return `<p class="mk-legend" data-mk-legend>${(levels ? LEVEL_IDS : MARK_IDS).map((id) => `<span class="mk-legend-item mk-count-${id}" data-mk-level="${id}"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}${counts ? ` ${esc(num(counts[id] ?? 0))}` : ""}</span>`).join("")}${extra}</p>`;
 }
 
@@ -177,6 +189,7 @@ export const MARKS_CSS = `
 .mk-wheel-title { text-align:center; font-weight:700; margin:.2rem 0 .3rem; }
 .mk-band.mk-eff-known.on { fill:#2f6fb3; } .mk-band.mk-eff-little.on { fill:#8a8a1c; } .mk-band.mk-eff-very.on { fill:#6b3aa6; }
 .mk-tick { fill:#0e1630; }
+.mk-knew { fill:rgba(143,160,194,.22); } .mk-knew.on { fill:#c9a24b; } .mk-piece:focus-visible .mk-knew { stroke:#fff; stroke-width:1.5; } .mk-swatch-knew { background:#c9a24b; } /* the Owner, 26 Dec 2026: How You Already Knew this Word, the card's gold; its own class, not .mk-band (ABR: the three bands stay three) */
 .mk-centre-top { fill:#e8ecf7; font-family:"Amiri Quran","Amiri",serif; } .mk-centre-sub, .mk-count-total { fill:#8fa0c2; }
 .mk-count-hard { fill:#e0806b; } .mk-count-practice { fill:#e3b04b; } .mk-count-done { fill:#5cc58a; }
 .wheel-stage-wrap.wheel-veiled.wheel-marks #wheelContainer svg { filter:none; }

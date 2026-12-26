@@ -25524,3 +25524,23 @@ Checks: kys-large-text-browser 32/0 (4 of 4 mutations caught, plus a hand mutati
 The Owner: change "(peace be upon him)" to "Rasulullah Sallallahu A'laihi Wa Sallam". 303 draft names in 12 books; other prophets get "alaihis salam". Same files and keys; the names stay marked draft.
 
 Checks: every changed name compared word by word (only honorific wording differs), hadith-chapter-en-draft and bn-draft browser suites pass, offline files rebuilt.
+
+## v17.40 — 26 Dec 2026 (Sydney) — the ONE Ayah row at the bottom too (#2177)
+
+The Owner: the "ONE AYAH View" row with ‹ › also shows after the foot note, where the scroll used to end in empty space; its ‹ › show the new āyah from its top (J193). The āyah area is not smaller.
+
+Checks: one-ayah-bottom-row-browser 14/0 (4 of 4 mutations caught), one-ayah-direction 622/0, stripe 48/0, one-ayah-home same known 3 as main, apps-build-check 63/0, QR build OK. Not covered by the suite: the bottom ‹ › being greyed at the first and last āyah. Headless browsers only, not a real phone.
+
+## v17.41 — 26 Dec 2026 (Sydney) — draft English chapter names follow the wording rules (#2181)
+
+The Owner: "Fix the remaining names with my wording rule". 256 draft English chapter names in 9 books were run through hadith-terms.js's rules: "the Prophet" / "the Messenger of Allah" become Rasulullah Sallallahu A'laihi Wa Sallam, "Lord" (Allah) becomes Rabb, "God" becomes Allah. Left as they were: a human master, the Qur'an quotation of 66:1, the ring's engraving, "His Messenger", other prophets.
+
+Checks: hadith-chapter-en-draft-browser 73/0 (Lead), offline list current, the diff compared key by key (same keys, only wording changed). Headless browsers only, not a real phone.
+
+## v17.42 — 26 Dec 2026 (Sydney) — How You Already Knew this Word on the Marks wheel
+
+The Owner (26 Dec 2026): "'How You already Knew this Word' should show in wheel under the 'Know Your Status'". MSA and QR. On the reader's own Marks wheel, in the two word views (Words of this āyah, Words of every āyah), `marksWheelHtml` takes a `known` map (word key -> group titles) and draws a gold ring (r 94–100, `#c9a24b`) just inside the three bands for each word known through a group; the piece's name adds "How You Already Knew this Word: <groups>", and `marksLegendHtml` adds the item with its count (`countKnew`). The map is built in `app/quranrevival.html` (`wheelKnownMap`) exactly as the Word card's group reads it (`knownGroupMarks`, the same visible groups and the reader's own Bangla marks), each lemma worked out once and each list asked through a Set; the groups' data file loads the first time and the wheel redraws. The āyāt view (eight levels) and a student's view-only wheel are unchanged. Nothing stored or written. New pure suite `tools/i18n-verify/marks-wheel-knew.mjs` (10 checks). Browser suites not run here (no Chromium).
+
+## v17.43 — 26 Dec 2026 (Sydney) — Surah list Page tab and 🔖; Āyah card and Word card sections under switches
+
+The Owner (26 Dec 2026, three phone pictures, MSA and QR; "Make sure the change appears in all devices appropriately to their sizes"): (1) the Surah list's tabs read Surah, Page, Juz, Hizb, Ruku' (`RC_TABS`), and a 🔖 (`#readContentsBookmarkBtn`, 44px) sits in the header's gap between ← Back and Last read: it opens the top menu's Bookmarks sheet over the list, or the Bookmarks page (with ← Back) where Full screen has hidden the top menu; under 420px ⌂ Home shows its icon only so the header keeps one line. (2) On the Āyah card, Mark Your Level of Understanding (J183's transliteration and Arabic now beside the title on the closed row), Related hadith and Connected āyāt are `ayahSectionHtml` sections (ids understanding, hadith, connected), closed at first, one open at a time like the others; Study Next (`read-next-ui.js`, new `sectionToggle` option, Āyah card only) is a titled section with the same switch, closed at first, with its own handler. (3) On the Word card, How You Already Knew this Word sits in a `details` with the switch (the How hard was it look), closed at first, its open state kept across the card's redraws. Version History and QR RELEASES lines added. Browser suites not run here (no Chromium); the suites that read these blocks while open need a tap first and are for ABR's run.

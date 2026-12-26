@@ -53,6 +53,10 @@ async function wordChips(page, w) {
   const occ = `quran-word-occurrence:v1:1:1:${w}`;
   await page.waitForFunction((i) => document.querySelector(`#readView [data-word-occurrence="${i}"]`), occ, { timeout: 8000 });
   await ev(page, (i) => document.querySelector(`#readView [data-word-occurrence="${i}"]`).click(), occ);
+  // UPDATED v17.43 (the Owner, 26 Dec 2026): "How You Already Knew this Word" sits under a closed switch on the Word card, so it is opened
+  // first: waitForSelector waits for a VISIBLE chip, and a chip under a closed switch is never visible (ABR: the step must come before the wait).
+  await page.waitForSelector(".quran-word-card details[data-known-details]", { state: "attached", timeout: 8000 });
+  await ev(page, () => { const d = document.querySelector(".quran-word-card details[data-known-details]"); if (d && !d.open) d.querySelector("summary")?.click(); });
   await page.waitForSelector("[data-known-marks] [data-known-group]", { timeout: 8000 });
   await page.waitForTimeout(1000);
   return chips(page);

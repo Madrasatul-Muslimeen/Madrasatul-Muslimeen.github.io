@@ -14,6 +14,14 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.42 on `main`** (26 Dec 2026 Sydney, shown as "v17.42 - 26.Dec.2026"). Know Your Status's Marks wheel, word views: a gold ring marks each word you already knew through a group (the Word card's How You Already Knew this Word), with its count in the legend (the Owner's 26 Dec ask, MSA and QR).
+
+**Previous milestone: v17.41 on `main`** (26 Dec 2026 Sydney, shown as "v17.41 - 26.Dec.2026"). The remaining draft English Hadith chapter names follow the Owner's wording rules (Rasulullah, Rabb, Allah).
+
+**Previous milestone: v17.40 on `main`** (26 Dec 2026 Sydney, shown as "v17.40 - 26.Dec.2026"). The ONE Ayah view repeats its row with ‹ › at the end, after the note (J193).
+
+**Previous milestone: v17.39 on `main`** (26 Dec 2026 Sydney, shown as "v17.39 - 26.Dec.2026"). Draft English Hadith chapter names use Rasulullah Sallallahu A'laihi Wa Sallam.
+
 **Previous milestone: v17.38 on `main`** (26 Dec 2026 Sydney, shown as "v17.38 - 26.Dec.2026"). Know Your Status fits large text on a phone (J191).
 
 **Previous milestone: v17.37 on `main`** (26 Dec 2026 Sydney, shown as "v17.37 - 26.Dec.2026"). With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190).
