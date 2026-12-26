@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.46", "date": "26 Dec 2026", "lines": ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "On a computer, the Āyah card's buttons (Back, Home, ×, Location, Ayah, ‹ ▶ › and ⋮) now sit in the Full text row, right above the āyah."]},
   {"v": "17.45", "date": "26 Dec 2026", "lines": ["Stumble to Unlock, Lists: an open entry's hint and its Word Card and Grammar buttons now stay wholly on screen on a phone (they ran off the side with the wide table)."]},
   {"v": "17.44", "date": "26 Dec 2026", "lines": ["Aʿūdhu and Bismillah are now two closed chips at the start of a sūrah (At-Tawbah: Aʿūdhu alone); tap a chip to open it. In Al-Fātiḥah the Bismillah stays open, with an empty circle where its number was. (J192)."]},
   {"v": "17.43", "date": "26 Dec 2026", "lines": ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."]},

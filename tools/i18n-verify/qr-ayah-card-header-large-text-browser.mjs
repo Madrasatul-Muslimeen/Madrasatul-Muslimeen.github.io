@@ -55,13 +55,17 @@ async function boot(lang, w, h, size) {
 }
 const measure = (page) => page.evaluate(() => {
   const sheet = [...document.querySelectorAll("[data-ayah-sheet]")].find((s) => s.getClientRects().length);
-  const hd = sheet.querySelector(".ayah-sheet-header"), hr = hd.getBoundingClientRect();
+  // UPDATED IN PLACE v17.45 (the Owner, 26 Dec 2026, approved as shown): on the two-column card (1280) the row sits in the Full text half
+  // beside ⤢ (data-tools-up), so it is measured there: inside that row, ONE line at every text size, its compact buttons 36px.
+  const up = sheet.hasAttribute("data-tools-up");
+  const hd = up ? sheet.querySelector(".ayah-sheet-pane-text .ayah-sheet-pane-head") : sheet.querySelector(".ayah-sheet-header"), hr = hd.getBoundingClientRect();
   const rowEls = ["[data-ayah-sheet-location-btn]", "[data-ayah-sheet-noteview]", "[data-ayah-sheet-step='-1']", "[data-ayah-sheet-play]", "[data-ayah-sheet-step='1']", "[data-ayah-sheet-more]"].map((q) => hd.querySelector(q));
+  if (up) rowEls.push(hd.querySelector("[data-ayah-sheet-textfull]"));
   const rects = rowEls.map((e) => e.getBoundingClientRect());
   const items = [...hd.querySelectorAll(".ayah-sheet-ref, .ayah-sheet-close, .ayah-sheet-homeback"), ...rowEls].filter((e) => e.getClientRects().length);
   const outside = items.filter((el) => { const r = el.getBoundingClientRect(); return r.left < hr.left - 1 || r.right > hr.right + 1; }).map((el) => el.className.split(" ")[0] || el.getAttribute("data-ayah-sheet-more") || "item");
   const cut = rowEls.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim().slice(0, 8) || e.getAttribute("aria-label"));
-  return { h: Math.round(hr.height), screen: innerHeight, outside, cut, minH: Math.min(...rects.map((r) => r.height)), rowLines: new Set(rects.map((r) => Math.round(r.top / 4))).size, sideways: document.documentElement.scrollWidth - innerWidth };
+  return { up, h: Math.round(hr.height), screen: innerHeight, outside, cut, minH: Math.min(...rects.map((r) => r.height)), rowLines: new Set(rects.map((r) => Math.round(r.top / 4))).size, sideways: document.documentElement.scrollWidth - innerWidth };
 });
 
 const CASES = [[320, 640, "en"], [320, 640, "bn"], [390, 844, "en"], [390, 844, "bn"], [768, 1024, "en"], [1280, 800, "en"], [844, 390, "en"]];
@@ -70,7 +74,8 @@ for (const [w, h, lang] of CASES) for (const size of ["100%", "150%", "200%"]) {
   await page.waitForTimeout(500);
   const m = await measure(page);
   check(`${t}: MUTATION TARGET (no-wrap): the reference, ✕, Location, Ayah, ‹ ▶ › and ⋮ are all inside the header, the page does not scroll sideways (outside: ${m.outside.join(", ") || "none"})`, m.outside.length === 0 && m.sideways <= 1, JSON.stringify(m));
-  check(`${t}: every button of the row is 40px or more tall`, m.minH >= 39.5, String(m.minH));
+  check(`${t}: every button of the row is ${m.up ? "36" : "40"}px or more tall`, m.minH >= (m.up ? 35.5 : 39.5), String(m.minH));
+  if (m.up) check(`${t}: on the two-column card the row and ⤢ are ONE line above the āyah, at every text size (${m.rowLines} line(s))`, m.rowLines === 1, JSON.stringify(m));
   check(`${t}: MUTATION TARGET (no-min): no word of the row is cut (${m.cut.join(", ") || "none"})`, m.cut.length === 0);
   if (size === "100%" && w >= 320 && h > w) check(`${t}: MUTATION TARGET (no-gap): at ordinary text the row is ONE line (${m.rowLines} line(s))`, m.rowLines === 1);
   // Bangla at 200% on a 320px phone: "অবস্থান" and "আয়াত" are each as wide as the 275px card allows beside nothing else, so three lines are measured and accepted there.

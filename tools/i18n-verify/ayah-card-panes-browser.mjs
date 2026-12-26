@@ -29,7 +29,8 @@ const MUT = {
   noorder: [W, '.ayah-sheet-pane-info > .ayah-sheet-body { order: 1; }', '.ayah-sheet-pane-info > .ayah-sheet-body { order: 9; }'],
   nopull: [S, 'sub: relatedCount(related), open: uiOpen.sec === "related"', 'sub: "", open: uiOpen.sec === "related"'],
   nofold: [W, "    try { localStorage.setItem(FT_KEY, JSON.stringify(ftOpen)); } catch { /* not remembered */ }", "    void 0;"],
-  bar2: [W, "  .ayah-sheet[data-ayah-win] .ayah-sheet-header .ayah-sheet-head-tools { order: 2; flex: 0 0 auto; }\n", "  .ayah-sheet[data-ayah-win] .ayah-sheet-header { flex-wrap: wrap !important; }\n"],
+  // UPDATED v17.45: bar 2's controls live in the Full text row on this two-column card; the mutation stacks that row, which must fail "ONE line".
+  bar2: [W, ".ayah-sheet-pane-tools { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap;", ".ayah-sheet-pane-tools { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; flex-wrap: nowrap;"],
   phone: [W, "const WINDOW_FROM = 900;", "const WINDOW_FROM = 0;"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -95,16 +96,23 @@ for (const [lang, look, width, height] of [["en", "night", 1280, 900], ["bn", "l
   // 2. bars: bar 2 on one line, bar 3 the buttons in one row, both above the panes
   // UPDATED IN PLACE (phone layout part 2, 11 Nov 2026, the Owner, demo v3): bar 2 is now two lines -- the reference and ✕, then ONE row
   // [📍 Location ▾][📖 Ayah][‹ ▶ ›][⋮] -- and bar 3 is the ⋮ menu: the nine tiles, three to a line, shown only while ⋮ is open.
-  const bars = await P.evaluate(() => { const h = document.querySelector("[data-ayah-sheet] .ayah-sheet-header"), mid = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
-    const spreadOf = (parts) => { const ms = parts.map(mid); return Math.max(...ms) - Math.min(...ms); };
-    const row = spreadOf([h.querySelector("[data-ayah-sheet-location-btn]"), h.querySelector("[data-ayah-sheet-noteview]"), h.querySelector("[data-ayah-sheet-step='-1']"), h.querySelector("[data-ayah-sheet-play]"), h.querySelector("[data-ayah-sheet-step='1']"), h.querySelector("[data-ayah-sheet-more]")]);
-    const top = spreadOf([h.querySelector(".ayah-sheet-ref"), h.querySelector("[data-ayah-sheet-close]")]);
-    return { row, top, hidden: ![...document.querySelectorAll("[data-ayah-sheet] .ayah-sheet-act")].some((t) => t.getClientRects().length) }; });
-  check(`${tag} bar 2 is two lines: the reference and ✕, then ONE row of Location, 📖 Ayah, ‹ ▶ › and ⋮`, bars.row < 8 && bars.top < 8 && bars.hidden, JSON.stringify(bars));
+  // UPDATED IN PLACE v17.45 (the Owner, 26 Dec 2026, on a PC: "move all those menu buttons/ icons just above the Ayah", approved as shown):
+  // on this two-column card the top bar is the reference alone, and ← Location 📖 ‹ ▶ › ⋮ 🏠 × and ⤢ are ONE row in the Full text half,
+  // right above the Arabic, inside that half.
+  const bars = await P.evaluate(() => { const sh = document.querySelector("[data-ayah-sheet]"), h = sh.querySelector(".ayah-sheet-header"), mid = (e) => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+    const spreadOf = (parts) => { if (parts.some((e) => !e)) return 99; const ms = parts.map(mid); return Math.max(...ms) - Math.min(...ms); };
+    const q = (sel) => sh.querySelector(sel), headRow = q(".ayah-sheet-pane-text .ayah-sheet-pane-head"), ar = q(".ayah-ft-ar"), pane = q(".ayah-sheet-pane-text");
+    const parts = [q("[data-ayah-sheet-homeback]"), q("[data-ayah-sheet-location-btn]"), q("[data-ayah-sheet-noteview]"), q("[data-ayah-sheet-step='-1']"), q("[data-ayah-sheet-play]"), q("[data-ayah-sheet-step='1']"), q("[data-ayah-sheet-more]"), q("[data-ayah-sheet-home]"), q(".ayah-sheet-close"), q("[data-ayah-sheet-textfull]")];
+    const row = spreadOf(parts), pr = pane.getBoundingClientRect(), rects = parts.filter(Boolean).map((e) => e.getBoundingClientRect());
+    return { up: sh.hasAttribute("data-tools-up"), inHead: parts.every((e) => e && headRow?.contains(e)), headerOnlyRef: !h.querySelector("button:not(.mm-min-btn):not(.mm-full-btn)"), row,
+      above: !!ar && rects.every((r) => r.bottom <= ar.getBoundingClientRect().top + 1), inside: rects.every((r) => r.left >= pr.left - 1 && r.right <= pr.right + 1),
+      hidden: ![...document.querySelectorAll("[data-ayah-sheet] .ayah-sheet-act")].some((t) => t.getClientRects().length) }; });
+  check(`${tag} the top bar is the reference alone; ← Location, 📖 Ayah, ‹ ▶ ›, ⋮, 🏠, × and ⤢ are ONE row in the Full text half, above the āyah`, bars.up && bars.inHead && bars.headerOnlyRef && bars.row < 8 && bars.above && bars.inside && bars.hidden, JSON.stringify(bars));
   await P.evaluate(() => document.querySelector("[data-ayah-sheet-more]").click()); await P.waitForTimeout(300);
   s = await state(P);
-  const menu = await P.evaluate(() => { const tiles = [...document.querySelectorAll("[data-ayah-sheet] .ayah-sheet-act")].filter((t) => t.getClientRects().length); const r = tiles.map((t) => t.getBoundingClientRect()); const bar = document.querySelector("[data-ayah-sheet] .ayah-sheet-tilebar").getBoundingClientRect(), pn = document.querySelector("[data-ayah-sheet-panes]").getBoundingClientRect(), hd = document.querySelector("[data-ayah-sheet] .ayah-sheet-header").getBoundingClientRect(); return { n: tiles.length, lines: new Set(r.map((x) => Math.round(x.top))).size, cols: new Set(r.map((x) => Math.round(x.left))).size, above: bar.bottom <= pn.top + 1, below: hd.bottom <= bar.top + 1 }; });
-  check(`${tag} bar 3 is the ⋮ menu: ${menu.n} buttons, three to a line, between the bar and the two halves`, menu.n === 9 && menu.cols === 3 && menu.lines === 3 && menu.above && menu.below, JSON.stringify(menu));
+  const menu = await P.evaluate(() => { const tiles = [...document.querySelectorAll("[data-ayah-sheet] .ayah-sheet-act")].filter((t) => t.getClientRects().length); const r = tiles.map((t) => t.getBoundingClientRect()); const bar = document.querySelector("[data-ayah-sheet] .ayah-sheet-tilebar").getBoundingClientRect(), pn = document.querySelector("[data-ayah-sheet-panes]").getBoundingClientRect(), hd = document.querySelector("[data-ayah-sheet] .ayah-sheet-pane-text .ayah-sheet-pane-head").getBoundingClientRect(), ar = document.querySelector("[data-ayah-sheet] .ayah-ft-ar").getBoundingClientRect(), tp = document.querySelector("[data-ayah-sheet] .ayah-sheet-pane-text").getBoundingClientRect(); return { n: tiles.length, lines: new Set(r.map((x) => Math.round(x.top))).size, cols: new Set(r.map((x) => Math.round(x.left))).size, above: bar.bottom <= ar.top + 1 && bar.left >= tp.left - 1 && bar.right <= tp.right + 1, below: hd.bottom <= bar.top + 1 }; });
+  // UPDATED v17.45: the ⋮ tiles open just under the Full text row, above the āyah, inside that half.
+  check(`${tag} bar 3 is the ⋮ menu: ${menu.n} buttons, three to a line, under the Full text row and above the āyah`, menu.n === 9 && menu.cols === 3 && menu.lines === 3 && menu.above && menu.below, JSON.stringify(menu));
   await P.evaluate(() => document.querySelector("[data-ayah-sheet-more]").click()); await P.waitForTimeout(200);
   s = await state(P);
   // 3. the right half's order: Approach + Progress, then Status, then Info (Related āyāt)

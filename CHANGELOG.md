@@ -25556,3 +25556,12 @@ Checks: opening-chips 83/0, fatiha-opening-band 148/0, opening-block-card 10/0, 
 An open entry's hint and its Word Card and Grammar buttons stay inside the part of the wide table that is on screen (they ran off the side at 320 and 390 wide).
 
 Checks: stumble-lists-page 56/0, apps-build-check 63/0, QR build OK, offline list current. Also merged: #2187 (two missing test checks, no app change). Headless browsers only, not a real phone.
+
+## v17.46 — 26 Dec 2026 (Sydney) — Āyah card: Full text words open the Word card; on a PC the card's controls sit right above the āyah
+
+The Owner (26 Dec 2026, a desktop screenshot of the 5:1 Āyah card with its Full text circled): "Is it possible to connect the words of the Ayah Card to the Word Card as well? And place the same all Ayah Menu stuff here? Show me demo." Then, correcting the first demo: "Correction about the Menu buttons/ icons. Tab and Mob already has them. Even the PC also have them. But look at the image, in PC they are far away from the Ayah. So, only thing is you have to move all those menu buttons/ icons just above the Ayah as marked."
+
+- **Full text words** (`app/js/ayah-action-sheet.js` fullTextPaneHtml): with the āyah's words to hand (each with its occurrence id, from the sūrah on screen), the Full text Arabic is drawn word by word, each word a `role="button"` span with `data-word-occurrence`; a tap (or Enter / Space) closes the card and opens that word's Word card through the same onWordTap the Word by Word chips use, so "Back to Āyah card" returns. Without the ids it stays the plain text.
+- **The controls above the āyah** (`app/js/ayah-card-window.js` placeTools): while the card is a two-column window (from 900px, card 560px wide or more, the text pane not squeezed), ← Back, the [Location][Ayah][‹ ▶ ›][⋮] row, 🏠 Home and × move into the Full text row beside ⤢, and the unit buttons and ⋮ tiles they open follow to just under it. The same elements move, so every handler stays; anything else puts them back. Phones and tablets are unchanged.
+- The first demo's seven extra ⋮ tiles (English, Bangla, Word by Word, Root, Derivatives, Text size, Mark complete) were taken out on the Owner's correction: the ⋮ keeps main's nine.
+- Pure suite `tools/i18n-verify/ayah-card-words-menu.mjs` (9 checks; mutation-proven where it can be). Browser suites that look for these controls in the card's header from 900px were NOT updated: this is a demo for the Owner's look first.
