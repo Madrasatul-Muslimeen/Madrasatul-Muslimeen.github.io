@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.32", "date": "26 Dec 2026", "lines": ["In the teacher's view of what students marked, each student now shows the eight levels of understanding for āyāt and whole hadith (words keep their three marks), and the \"marked by most students\" list counts every level but Easy; an old Done counts as Easy and nothing saved is changed (J183)."]},
   {"v": "17.31", "date": "26 Dec 2026", "lines": ["In the āyāt view, the Know Your Status wheel is now titled \"My Level of Understanding\" and has eight bands, one for each level (Easy outermost), with the eight counts under it; an old Done counts as Easy and nothing you saved is changed. The word views keep their three marks (J183)."]},
   {"v": "17.30", "date": "26 Dec 2026", "lines": ["On a hadith card, the marks are now the same eight levels of understanding as on the Āyah card (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions); an old Done reads as Easy and nothing you saved is changed. A hadith word keeps its three marks (J183)."]},
   {"v": "17.29", "date": "26 Dec 2026", "lines": ["In the ONE AYAH view the note at the bottom is now a quiet tinted box with three short tips (WbW, the Word Card, the Ayah Card), and \"AYAH\" is written in capitals in the label and the note (J184)."]},
