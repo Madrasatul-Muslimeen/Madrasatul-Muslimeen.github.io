@@ -49,7 +49,7 @@ check("readers are shown a document only when approved === true", () => {
   for (const v of [{ approved: false }, {}, null, { approved: "true" }, { approved: 1 }]) assert.equal(M.visibleToReaders(v), false);
   assert.deepEqual(M.readerFilter("t1"), { tenantId: "t1", approved: true });
 });
-check("the model is imported ONLY by the data layer and the owner panel, and the switch is OFF", () => {
+check("the model is imported ONLY by the data layer and the owner panel, and the switch is ON only because the Rules are in firestore.rules", () => {
   const files = [];
   (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(js|mjs|html)$/.test(e.name)) files.push(p); } })("app");
   const positive = files.filter((f) => /hadith-names-model/.test(fs.readFileSync(f, "utf8")) && !f.endsWith("hadith-names-model.js"));
@@ -57,7 +57,13 @@ check("the model is imported ONLY by the data layer and the owner panel, and the
   const hits = files.filter((f) => !f.endsWith("hadith-translations-model.js") && /hadith-translations-model/.test(fs.readFileSync(f, "utf8"))).map((f) => path.basename(f)).sort();
   assert.deepEqual(hits, ["hadith-study-actions.js", "hadith-translations-ui.js"]);
   const sw = fs.readFileSync("app/js/hadith-translations-switch.js", "utf8");
-  assert.match(sw, /HADITH_TRANSLATIONS_PUBLISHED = false;/, "the switch must stay OFF until the Owner publishes the Rules");
+  // UPDATED IN PLACE (v17.27, 26 Dec 2026): the Owner published the hadithTranslations Rules ("rules published", 26 Dec), the block is
+  // now in firestore.rules, and the switch is ON. The pairing is what the check guards: the switch may be ON only while the block is there.
+  const rules = fs.readFileSync("firestore.rules", "utf8");
+  const blockLive = /match \/hadithTranslations\/\{docId\}/.test(rules);
+  assert.ok(blockLive, "positive control: firestore.rules carries the hadithTranslations block (published by the Owner 26 Dec 2026)");
+  assert.match(sw, /HADITH_TRANSLATIONS_PUBLISHED = true;/, "the switch is ON now that the Rules are published");
+  assert.ok(!/HADITH_TRANSLATIONS_PUBLISHED = true;/.test(sw) || blockLive, "the switch may be ON only while the Rules block is in firestore.rules");
 });
 check("the panel draws nothing and reads nothing while the switch is off, and only for the Musnad owner", () => {
   const ui = fs.readFileSync("app/js/hadith-translations-ui.js", "utf8");

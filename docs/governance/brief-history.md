@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.26 on `main`** (26 Dec 2026 Sydney, shown as "v17.26 - 26.Dec.2026"). Study Options reordered, move only (the Owner's 26 Dec ask): Arabic font above Transliteration; after Listening, Full screen hides / Printed pages / PDF, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and the Intention reminder and Question card last.
+
 **Previous milestone: v17.25 on `main`** (26 Dec 2026 Sydney, shown as "v17.25 - 26.Dec.2026"). The Word card's Forms pop-up ("Forms of <root>", from "Forms ▸") has the ⛶ full screen / back to normal size on phone, tablet and computer, in MSA and QR (the Owner's 26 Dec ask).
 
 **Previous milestone: v17.24 on `main`** (26 Dec 2026 Sydney, shown as "v17.24 - 26.Dec.2026"). Home ▸ 🆕 Version History, in MSA and QR: every version since v16.25 titled "What's NEW in vX.YY", newest first; QR's Knowledge "What's new" is now "Version History" with the same titles (the Owner's 25 Dec rule, replacing the PMS What's New lines).
