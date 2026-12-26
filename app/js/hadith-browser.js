@@ -26,6 +26,7 @@ import { PANEL_TITLE, verifiedRegisterEntries, commentaryForOccurrence, renderPe
 import { HADEETHENC_LANGS, HADEETHENC_STRUCTURE_LANG, loadHadeethEncCategories, childCategories, directHadithIds, resolveCategoryTitle, loadHadithRecords, hadithArabicText, hadeethEncSourceUrl } from "./hadeethenc-corpus.js";
 import { hasMyIndex, loadMyIndex, renderIndexSwitch, renderMyIndex } from "./hadith-myindex.js";
 import { hasDraftChapterEn, loadDraftChapterEn } from "./hadith-chapter-en-draft.js";
+import { hasDraftChapterBn, loadDraftChapterBn } from "./hadith-chapter-bn-draft.js";
 import { OPENITI_CREDIT_URL, loadOpenitiBookSummaries, loadOpenitiBookIndex, loadOpenitiChapter, chapterForHadithNumber, loadOpenitiConcordance, loadOpenitiHadeethEncLinks, loadHadeethEncReferences, loadDuaIndex } from "./openiti-corpus.js";
 import { el, readFailedNote, langNameInProse, loadHadithStudyActions, openitiDisplayTitle, openitiArabicRowName, duaRefLabel, standardTranslationFolds, openitiTranslationFold } from "./hadith-shared-ui.js";
 import { bookPageButton, isShamelaBook, isKeyedByN } from "./hadith-book-viewer.js"; // the original printed page of a hadith (Owner, 11 Nov 2026)
@@ -1676,6 +1677,28 @@ function renderOpenitiChapterList(body, oi, index, localRefresh, conc = null, ba
         bb.insertBefore(e, bb.querySelector(".hadith-row-meta"));
       }
     }).catch(() => { /* English is a help, not a need: the Arabic row stands */ });
+  }
+
+  if (versionUri && getAppLang() === "bn" && hasDraftChapterBn(versionUri)) { // the Owner, 26 Dec 2026: Bangla draft names, marked, only where the madrasah typed no Bangla name
+    loadDraftChapterBn(versionUri).then((names) => {
+      const draftLine = (bn, attr, id) => {
+        const e = el("span", "hadith-row-own-name hadith-row-en-draft", bn); e.dataset[attr] = id; e.dataset.openitiChapterBnDraft = "true"; e.lang = "bn";
+        e.append(" ", el("span", "hadith-draft-mark", t("draft, to be checked")));
+        return e;
+      };
+      for (const c of rows) {
+        const bn = names[c.id];
+        const row = list.querySelector(`[data-openiti-chapter="${c.id}"]`);
+        if (!bn || !row || row.querySelector("[data-hadith-own-name], [data-openiti-chapter-bn]")) continue;
+        row.insertBefore(draftLine(bn, "openitiChapterBn", c.id), row.querySelector(".hadith-row-meta"));
+      }
+      const babNames = names.__babs ?? {};
+      for (const bb of list.querySelectorAll("[data-openiti-bab]")) {
+        const bn = bb.dataset.openitiBabTop ? names[oi.chapterId] : babNames[`${oi.chapterId}:${bb.dataset.openitiBab}`];
+        if (!bn || bb.querySelector("[data-hadith-own-name], [data-openiti-bab-bn]")) continue;
+        bb.insertBefore(draftLine(bn, "openitiBabBn", bb.dataset.openitiBab), bb.querySelector(".hadith-row-meta"));
+      }
+    }).catch(() => { /* Bangla is a help, not a need: the Arabic row stands */ });
   }
 
   if (!oi.showAllChapters && index.chapters.length > OPENITI_CHAPTER_PAGE) {
