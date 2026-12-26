@@ -12,10 +12,15 @@ import { doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, query, 
 const PROJECT = "demo-hadith-translations-v1";
 assert.match(PROJECT, /^demo-/);
 const here = path.dirname(fileURLToPath(import.meta.url));
-const candidate = process.env.MUTANT_FILE
+const FULL = process.env.FULL_RULES_FILE; // repo-relative whole rules file, e.g. docs/proposals/hadith-translations.DEPLOYMENT-candidate.rules
+const candidate = FULL
+  ? fs.readFileSync(path.resolve(here, "../..", FULL), "utf8")
+  : process.env.MUTANT_FILE
   ? fs.readFileSync(process.env.MUTANT_FILE, "utf8")
   : fs.readFileSync(path.resolve(here, "../..", "tests/firestore/hadith-translations-v1.proposed.rules"), "utf8");
-assert.deepEqual([...new Set([...candidate.matchAll(/match \/(\w+)\//g)].map((m) => m[1]))].filter((n) => n !== "databases"), ["hadithTranslations"]);
+const blocks = [...new Set([...candidate.matchAll(/match \/(\w+)\//g)].map((m) => m[1]))].filter((n) => n !== "databases");
+if (FULL) assert.ok(blocks.includes("hadithTranslations") && blocks.length > 20, `the full file must carry hadithTranslations among the rest, saw ${blocks.length} blocks`);
+else assert.deepEqual(blocks, ["hadithTranslations"]);
 const T = "t1", T2 = "t2", C = "musnad-ahmad";
 const id = (n, t = T) => `${t}__${C}__${n}`;
 const body = (n, over = {}) => ({ tenantId: T, collection: C, n, schemaVersion: 1, createdBy: "uid-owner", createdAt: new Date("2026-12-25"), updatedAt: new Date("2026-12-25"), en: "English", bn: "বাংলা", approved: false, ...over });
