@@ -1340,3 +1340,4 @@ total). Allocated by the MMSA Architect.
 17.27: Owner-only Musnad AI translation tick on. Allocated by the MMSA Architect.
 17.28: Eight levels of understanding on the Ayah card. Allocated by the MMSA Architect.
 17.29: ONE AYAH view note with help tips. Allocated by the MMSA Architect.
+17.30: Eight levels on hadith cards. Allocated by the MMSA Architect.

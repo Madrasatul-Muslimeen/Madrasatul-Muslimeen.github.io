@@ -133,3 +133,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.27** (2026-12-26): Owner-only Musnad AI translation tick on.
 - **v17.28** (2026-12-26): Eight levels of understanding on the Ayah card.
 - **v17.29** (2026-12-26): ONE AYAH view note with help tips.
+- **v17.30** (2026-12-26): Eight levels on hadith cards.

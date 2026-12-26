@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.30", date: "26 Dec 2026", lines: ["On a hadith card, the marks are now the same eight levels of understanding as on the Āyah card (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions); an old Done reads as Easy and nothing you saved is changed. A hadith word keeps its three marks (J183)."] },
   { v: "17.29", date: "26 Dec 2026", lines: ["In the ONE AYAH view, the note at the bottom is now a quiet tinted box with three short tips (WbW for word-by-word meaning, tap a word for the Word Card, tap the Arabic number for the Ayah Card), and \"AYAH\" is written in capitals in the label and the note (J184)."] },
   { v: "17.28", date: "26 Dec 2026", lines: ["On the Āyah card, the difficulty chips are now eight levels of understanding (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions) under the title \"Mark Your Level of Understanding\"; an old Done reads as Easy. \"Related hadith\" and \"Connected āyāt\" now match the card's other titles (J183)."] },
   { v: "17.26", date: "26 Dec 2026", lines: ["In Study Options, the Arabic font now sits just above Transliteration; after Listening come Full screen hides, Printed pages and the PDF file, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and the Intention reminder and Question card are last. Nothing else changed, and your saved settings stay as they were."] },
