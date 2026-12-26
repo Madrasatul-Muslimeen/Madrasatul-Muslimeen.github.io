@@ -14,7 +14,7 @@
 ## Steps
 1. **Make a new empty folder** on your computer, for example `musnad-import`, and put the script and the data file in it.
 2. **Open a terminal in that folder** (Windows: open the folder, click the address bar, type `cmd`, press Enter. Mac: right-click the folder, "New Terminal at Folder").
-3. **Install the one tool the script needs:** type `npm install firebase-admin` and press Enter. Wait until it finishes.
+3. **Install the one tool the script needs:** type `npm install firebase-admin@14.7.0` (exactly this, with the version) and press Enter. Wait until it finishes.
 4. **Download your service-account key (the secret).** Firebase console → project **study-monitoring** → the gear icon → **Project settings** → **Service accounts** tab → **Generate new private key** → confirm. Save the file into the same folder and rename it `key.json`. Do not send it to anyone.
 5. **Find your tenant id and user id.** Firebase console → **Firestore Database** → collection **tenantMemberUids**. Find the document that is yours (its name looks like `abc__xyz`; the part after the two underscores `__` is your user id, and you can confirm it under **Authentication → Users → User UID**). The part *before* `__` is the **tenant id**.
 6. **Do a dry run first (writes nothing).** Type, replacing the two words in capitals with your own:

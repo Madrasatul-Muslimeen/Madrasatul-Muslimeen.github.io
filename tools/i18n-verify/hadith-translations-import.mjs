@@ -40,4 +40,24 @@ check("the script uses create (never set/update/delete) and has no AI text", () 
   const src = fs.readFileSync(SRC, "utf8");
   assert.match(src, /\.create\(/); assert.ok(!/\.(set|update|delete)\(/.test(src), "only create is allowed");
 });
+check("the script RUNS from a folder whose path has a space (the Owner's likely case), and prints its result", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imp sp-"));
+  const folder = path.join(dir, "my folder");
+  fs.mkdirSync(folder);
+  const copy = path.join(folder, "import-translations.mjs");
+  fs.copyFileSync(SRC, copy);
+  const f = path.join(folder, "d.json");
+  fs.writeFileSync(f, JSON.stringify([{ n: 7, en: "E", bn: "B" }]));
+  const out = execFileSync("node", ["import-translations.mjs", "--data", "d.json", "--tenant", "t1", "--uid", "u1"], { cwd: folder, encoding: "utf8" });
+  assert.match(out, /1 documents ready/, "a script that prints nothing here would look like success to the Owner");
+});
+check("the script uses firebase-admin's sub-path API, not the removed require(\"firebase-admin\").credential", () => {
+  const src = fs.readFileSync(SRC, "utf8");
+  assert.match(src, /require\("firebase-admin\/app"\)/); assert.match(src, /require\("firebase-admin\/firestore"\)/);
+  assert.ok(!/admin\.credential|admin\.firestore|require\("firebase-admin"\)/.test(src), "the old API is gone in firebase-admin 14");
+});
+check("the guide pins the same firebase-admin version the script was proven against", () => {
+  const guide = fs.readFileSync("docs/proposals/hadith-translations.IMPORT-GUIDE.md", "utf8");
+  assert.match(guide, /npm install firebase-admin@14\.7\.0/);
+});
 console.log(`${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

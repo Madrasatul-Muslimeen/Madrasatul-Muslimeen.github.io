@@ -9,7 +9,9 @@
 // Safety, by construction: documents are CREATED (never overwritten: an existing id is skipped and reported); approved is
 // always false; nothing is deleted; at most 500 documents per run; a bad row stops the run before any write.
 import fs from "node:fs";
+import path from "node:path";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 
 const arg = (name) => { const i = process.argv.indexOf("--" + name); return i < 0 ? null : (process.argv[i + 1] ?? true); };
 const WRITE = process.argv.includes("--write");
@@ -45,14 +47,18 @@ async function main() {
   const keyPath = arg("key");
   if (!keyPath) throw new Error("--write needs --key key.json (your service-account key, kept on your machine)");
   const require = createRequire(import.meta.url);
-  const admin = require("firebase-admin");
-  admin.initializeApp({ credential: admin.credential.cert(JSON.parse(fs.readFileSync(keyPath, "utf8"))) });
-  const db = admin.firestore();
+  // firebase-admin 14 exposes its API through sub-paths ("firebase-admin/app", "firebase-admin/firestore"); the old
+  // the old top-level credential helper is gone. Install exactly: npm install firebase-admin@14.7.0
+  const { initializeApp, cert } = require("firebase-admin/app");
+  const { getFirestore, Timestamp } = require("firebase-admin/firestore");
+  initializeApp({ credential: cert(JSON.parse(fs.readFileSync(keyPath, "utf8"))) });
+  const db = getFirestore();
   let created = 0, skipped = 0;
   for (const { id, data } of docs) {
-    try { await db.collection("hadithTranslations").doc(id).create({ ...data, createdAt: admin.firestore.Timestamp.fromDate(data.createdAt), updatedAt: admin.firestore.Timestamp.fromDate(data.updatedAt) }); created++; }
+    try { await db.collection("hadithTranslations").doc(id).create({ ...data, createdAt: Timestamp.fromDate(data.createdAt), updatedAt: Timestamp.fromDate(data.updatedAt) }); created++; }
     catch (e) { if (e.code === 6 || /ALREADY_EXISTS/.test(String(e))) { skipped++; console.log("already exists, left alone:", id); } else throw e; }
   }
   console.log(`done: ${created} created, ${skipped} already existed and were left alone. Every one is unticked.`);
 }
-if (import.meta.url === `file://${process.argv[1]}`) main().catch((e) => { console.error("STOPPED:", e.message); process.exit(1); });
+// Run only when started directly. pathToFileURL encodes spaces and Windows drive letters; a hand-built file:// string does not.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main().catch((e) => { console.error("STOPPED:", e.message); process.exit(1); });
