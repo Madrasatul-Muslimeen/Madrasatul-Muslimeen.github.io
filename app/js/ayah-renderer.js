@@ -283,6 +283,9 @@ export function tajweedWordButtonsHtml(ayah, surahNumber, langs) {
     single block remains only as the fall-back for the 3 āyāt it cannot
     match. The separate Word-by-Word panel never used tajweed markup and
     stays tappable either way. */
+/** J192: Al-Fātiḥah's Bismillah when it is unnumbered (`displayAyah: null` on āyah 1; the opening blocks are āyah 0 and have no badge). */
+function isBlankBadge(ayah) { return ayah.ayah === 1 && "displayAyah" in ayah && ayah.displayAyah === null; }
+
 export function renderArabicPanel(ayah, { tajweedOn, wordCardInteractive, surahNumber, langs } = {}) {
   const ref = occurrenceRef(ayah, surahNumber);
   const clickable = wordCardInteractive && Number.isInteger(ref.surah) && !!ayah.words?.length;
@@ -323,11 +326,13 @@ export function renderArabicPanel(ayah, { tajweedOn, wordCardInteractive, surahN
   // Issue #482 -- Al-Fātiḥah's display count: an expanded ayah carries
   // `displayAyah` (null = the unnumbered Bismillah). The badge's data
   // attribute stays the INTERNAL "surah:ayah" so the Āyah card still opens.
-  const shown = badgeNumber(ayah);
+  // J192 (the Owner, 26 Dec 2026): Al-Fātiḥah's unnumbered Bismillah keeps its circle (still opens the Āyah card) and marks, with no digit.
+  const blank = isBlankBadge(ayah);
+  const shown = blank ? "" : badgeNumber(ayah);
   const numBadge = shown == null ? ""
     : clickable
-      ? `<button type="button" class="ayah-num-badge" data-ayah-num-badge="${surahNumber}:${ayah.ayah}"${ayah.half ? ' data-ayah-split-half="' + ayah.half + '"' : ""} aria-label="${escapeHtml(t("This āyah"))}">${digitsForLang(shown, "ar")}</button>`
-      : `<span class="ayah-num-badge">${digitsForLang(shown, "ar")}</span>`;
+      ? `<button type="button" class="ayah-num-badge" data-ayah-num-badge="${surahNumber}:${ayah.ayah}"${ayah.half ? ' data-ayah-split-half="' + ayah.half + '"' : ""} aria-label="${escapeHtml(t("This āyah"))}">${blank ? "" : digitsForLang(shown, "ar")}</button>`
+      : `<span class="ayah-num-badge">${blank ? "" : digitsForLang(shown, "ar")}</span>`;
   return `${numBadge ? `<div class="ayah-num-row">${numBadge}</div>` : ""}<div class="ayah-arabic" dir="rtl" lang="ar">${body}</div>`;
 }
 
@@ -341,8 +346,9 @@ export function renderTranslationPanel(ayah, langs = ["en"]) {
       const text = ayah.translations?.[lang];
       if (!text) return "";
       const cls = lang === "bn" ? "ayah-translation ayah-translation-bn" : "ayah-translation";
-      const shown = badgeNumber(ayah);
-      const badge = shown == null ? "" : `<div class="ayah-num-row"><span class="ayah-num-badge">${lang === "bn" ? digitsForLang(shown, lang) : num(shown)}</span></div>`; // audit J29 fix 9: the English block follows the app's digits (Bangla app -> ২৫৫); the Bangla block is always Bengali
+      const blank = isBlankBadge(ayah);
+      const shown = blank ? "" : badgeNumber(ayah);
+      const badge = shown == null ? "" : `<div class="ayah-num-row"${blank ? ' aria-hidden="true"' : ""}><span class="ayah-num-badge">${blank ? "" : lang === "bn" ? digitsForLang(shown, lang) : num(shown)}</span></div>`; // audit J29 fix 9: the English block follows the app's digits (Bangla app -> ২৫৫); the Bangla block is always Bengali
       // The Owner, 20 Nov 2026 (Bewley): an āyah the translators publish is set as their book sets it -- one line per breath, one indent step per
       // nested line, a blank line before a new stanza (quran-data.js puts `rhythm` on it; the joined words stay in translations.en).
       if (lang === "en" && ayah.rhythm?.lines?.length) {
