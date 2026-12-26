@@ -1355,3 +1355,4 @@ total). Allocated by the MMSA Architect.
 17.42: How You Already Knew this Word on the Marks wheel. Allocated by the MMSA Architect.
 17.43: Surah list Page tab and bookmark; card sections under switches. Allocated by the MMSA Architect.
 17.44: Aʿūdhu and Bismillah as two closed chips (J192). Allocated by the MMSA Architect.
+17.45: Stumble lists: an open entry stays on a phone screen. Allocated by the MMSA Architect.
