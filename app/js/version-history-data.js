@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.38", "date": "26 Dec 2026", "lines": ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."]},
   {"v": "17.37", "date": "26 Dec 2026", "lines": ["With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190)."]},
   {"v": "17.36", "date": "26 Dec 2026", "lines": ["Learn next with large text on a narrow phone: the step tabs and switches no longer split words, ✕ stays beside the title, and the word list gives each meaning room (J189)."]},
   {"v": "17.35", "date": "26 Dec 2026", "lines": ["Hadith ▸ Musnad Ahmad: in Bangla, chapter and sub-chapter names now show a Bangla draft, marked \"draft, to be checked\"; a name your madrasah types in Edit names replaces it."]},

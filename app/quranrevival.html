@@ -2877,22 +2877,25 @@
   #readBar #readInfoBtn[hidden] { display: none; }
   /* J174: the ONE Ayah view says what it is and where to go -- "ONE Ayah View" left of the title, ‹ › on its right, and the
      ⓘ note under the āyah. Nothing of it shows anywhere else (Read on, the Mushaf, other units' rows). */
-  .oav-label, .oav-nav, #oneAyahFoot { display: none; }
-  body.one-ayah-plain #singleAyahNavRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); align-items: center; gap: 0.5rem; }
-  @media (max-width: 599.98px) { body.one-ayah-plain #singleAyahNavRow { grid-template-columns: max-content minmax(0, 1fr) max-content; } body.one-ayah-plain .oav-label { max-width: 6.5em; } }
-  body.one-ayah-plain #singleAyahNavRow #ayahPosition { margin: 0 !important; text-align: center; min-width: 0; }
+  .oav-label, .oav-nav, #oneAyahFoot, #singleAyahBottomRow { display: none; }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+  @media (max-width: 599.98px) { body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow) { grid-template-columns: max-content minmax(0, 1fr) max-content; } body.one-ayah-plain .oav-label { max-width: 6.5em; } }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow) .oav-title { margin: 0 !important; text-align: center; min-width: 0; }
   /* J174: when the title would need more than two lines between the label and ‹ › (a phone with larger text), fitOavRow()
      adds .oav-stack: the label and ‹ › keep line 1 and the title takes a full-width line under them. */
-  body.one-ayah-plain #singleAyahNavRow.oav-stack { grid-template-columns: max-content minmax(0, 1fr) max-content; grid-template-areas: "label . nav" "title title title"; row-gap: 0.35rem; }
-  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-label { grid-area: label; max-width: none; }
-  body.one-ayah-plain #singleAyahNavRow.oav-stack #ayahPosition { grid-area: title; }
-  body.one-ayah-plain #singleAyahNavRow.oav-stack .oav-nav { grid-area: nav; }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack { grid-template-columns: max-content minmax(0, 1fr) max-content; grid-template-areas: "label . nav" "title title title"; row-gap: 0.35rem; }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack .oav-label { grid-area: label; max-width: none; }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack .oav-title { grid-area: title; }
+  body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack .oav-nav { grid-area: nav; }
   body.one-ayah-plain .oav-label { display: block; justify-self: start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: #B8862F; line-height: 1.2; min-width: 0; }
   body.one-ayah-plain .oav-nav { display: inline-flex; justify-self: end; gap: 0.375rem; }
   body.one-ayah-plain .oav-nav button { width: 2.5rem; height: 2.5rem; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1; }
   /* J184 (the Owner, 26 Dec 2026): the foot note is a quiet tinted box with a gold edge -- noticeable, not loud -- and, under its first line, three short
      tips, each led by a small gold arrow (drawn in CSS, so no font can drop it). rem-based, so larger text grows it; it wraps, never cuts. */
-  body.one-ayah-plain #oneAyahFoot { display: block; margin: 1.25rem 0 0.5rem; padding: 0.75rem 0.9rem; border-left: 3px solid rgba(184, 134, 47, 0.6); border-radius: 0 8px 8px 0; background: rgba(184, 134, 47, 0.08); font-size: 0.9rem; line-height: 1.5; color: #5a5238; text-align: start; flex: 0 1 auto; min-height: 0; max-height: 34vh; overflow-y: auto; }
+  body.one-ayah-plain #oneAyahFoot { display: block; margin: 1.25rem 0 0.5rem; padding: 0.75rem 0.9rem; border-left: 3px solid rgba(184, 134, 47, 0.6); border-radius: 0 8px 8px 0; background: rgba(184, 134, 47, 0.08); font-size: 0.9rem; line-height: 1.5; color: #5a5238; text-align: start; }
+  /* J193: the note and the bottom row share the one box the note had (same cap, so the āyah keeps its room); the row is reached by scrolling to the end. */
+  body.one-ayah-plain #oneAyahEnd { flex: 0 1 auto; min-height: 0; max-height: 34vh; overflow-y: auto; }
+  body.one-ayah-plain #singleAyahBottomRow { margin: 0 0 0.25rem; }
   /* The foot is a sibling of #ayahPanels, which does all the scrolling and gives way first: a taller foot must not squeeze the āyah to nothing on a small phone. */
   body.read-sideways.one-ayah-plain #ayahPanels { min-height: min(6rem, 22vh); }
   body.one-ayah-plain #oneAyahFoot .oaf-lead { margin: 0 0 0.5rem; }
@@ -7744,10 +7747,11 @@
                  view only (body.one-ayah-plain); ‹ › are the bar's own previous / next āyah (the same handlers). -->
             <div class="row" id="singleAyahNavRow">
               <span class="oav-label" id="oneAyahLabel">ONE AYAH View</span>
-              <div id="ayahPosition" style="align-self:center; font-size:0.85rem; color:#666; margin:0 auto;"></div>
+              <div id="ayahPosition" class="oav-title" style="align-self:center; font-size:0.85rem; color:#666; margin:0 auto;"></div>
               <span class="oav-nav"><button type="button" class="secondary qr-ico" id="oavPrevBtn" aria-label="Previous āyah" title="Previous āyah">‹</button><button type="button" class="secondary qr-ico" id="oavNextBtn" aria-label="Next āyah" title="Next āyah">›</button></span>
             </div>
             <div id="ayahPanels"></div>
+            <div id="oneAyahEnd">
             <div class="one-ayah-foot" id="oneAyahFoot">
               <p class="oaf-lead">This is 'ONE AYAH' View for enabling you to study and contemplate on ONE AYAH. Click 'READ ON' to scroll to the next Ayah.</p>
               <ul class="oaf-tips">
@@ -7756,6 +7760,13 @@
                 <li>Click on the Arabic number of the Ayah above to open the 'Ayah Card' and study the Ayah.</li>
               </ul>
             </div>
+            <!-- J193 (the Owner, 26 Dec 2026): the same row again at the bottom of the ONE Ayah view, where the scroll used to end in empty space. -->
+            <div class="row" id="singleAyahBottomRow">
+              <span class="oav-label">ONE AYAH View</span>
+              <div class="oav-title" id="ayahPositionBottom" style="align-self:center; font-size:0.85rem; color:#666;"></div>
+              <span class="oav-nav"><button type="button" class="secondary qr-ico" id="oavPrevBtnBottom" aria-label="Previous āyah" title="Previous āyah">‹</button><button type="button" class="secondary qr-ico" id="oavNextBtnBottom" aria-label="Next āyah" title="Next āyah">›</button></span>
+            </div>
+            </div><!-- /#oneAyahEnd -->
             <div id="pageViewContainer" style="display:none;"></div>
           </div><!-- /#studyScreen -->
         </div>
@@ -31217,6 +31228,20 @@
     // J174: the ONE Ayah view's own ‹ › beside its title do exactly what the bar's previous / next āyah do.
     oavPrevBtn?.addEventListener("click", () => prevAyahBtn.click());
     oavNextBtn?.addEventListener("click", () => nextAyahBtn.click());
+    // J193: the bottom row mirrors the top one (title, stacked layout, which way can be stepped), whatever draws the top one (QR too).
+    const oavTopRow = document.getElementById("singleAyahNavRow"), oavBottomRow = document.getElementById("singleAyahBottomRow");
+    const oavPrevBottom = document.getElementById("oavPrevBtnBottom"), oavNextBottom = document.getElementById("oavNextBtnBottom");
+    const mirrorOavRow = () => {
+      oavBottomRow.querySelector(".oav-title").textContent = ayahPosition.textContent;
+      oavBottomRow.classList.toggle("oav-stack", oavTopRow.classList.contains("oav-stack"));
+      oavPrevBottom.disabled = oavPrevBtn.disabled; oavNextBottom.disabled = oavNextBtn.disabled;
+    };
+    new MutationObserver(mirrorOavRow).observe(oavTopRow, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "disabled"] });
+    mirrorOavRow();
+    // A step taken from the bottom shows the new āyah from its top.
+    const stepFromBottom = (btn) => { btn.click(); oavTopRow.scrollIntoView({ block: "nearest" }); };
+    oavPrevBottom?.addEventListener("click", () => stepFromBottom(prevAyahBtn));
+    oavNextBottom?.addEventListener("click", () => stepFromBottom(nextAyahBtn));
     // Issue #325 point 2 -- tapping the top-bar reference opens the "This
     // page" card, claiming the printed page as one unit (Owner decision 3).
     // dataset.page is stamped by updateMushafPageRef() only while a real
