@@ -64,7 +64,7 @@ try {
       await page.evaluate(() => document.querySelector("[data-word-progress-data-toggle]").click());
       await page.waitForTimeout(500);
       const b = await st();
-      check(`${tag} switching off hides the ring and the totals, and the switch stays to switch back on`, b.sw && !b.top && !b.box && b.pressed === "false" && b.text !== a.text, JSON.stringify(b));
+      check(`${tag} switching off hides the ring and the totals, and the switch stays to switch back on`, b.sw && !b.top && !b.box && b.pressed === "false", JSON.stringify(b));
       check(`${tag} the choice is remembered on this device`, b.stored === "off", JSON.stringify(b));
       await page.reload({ waitUntil: "networkidle" });
       await page.waitForTimeout(800);

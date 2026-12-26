@@ -131,10 +131,14 @@ for (const [lang, look, width, height] of [["en", "night", 1280, 900], ["bn", "l
   await P.click("[data-ayah-sheet] [data-ayah-sheet-textfull]"); await P.waitForTimeout(250);
   s = await state(P);
   check(`${tag} ⤢ puts the full text across the whole card (the rest a bar above)`, s.mode === "text" && s.barInfo?.shown, s.mode);
-  await P.click("[data-ayah-sheet] [data-ayah-sheet-noteview]"); await P.waitForTimeout(250);
+  // STALE CHECK UPDATED IN PLACE (Lead 20, 27 Dec 2026): the Owner, 14 Dec 2026 ("Yes, same for PC pls"), made the header's 📖 open the
+  // ONE Ayah view on a computer too (ayah-card-window.js leaves it to the card's own handler), which closes the card; the old
+  // "📖 switches back to both halves" described the pre-14-Dec behaviour and the next state() read a card that was gone. ⤢ is the
+  // control that still widens/restores the text pane, so the toggle checks use it, and 📖 is asserted for what it does now.
+  await P.click("[data-ayah-sheet] [data-ayah-sheet-textfull]"); await P.waitForTimeout(250);
   s = await state(P);
-  check(`${tag} 📖 Full text in bar 2 switches back to both halves, and opens no separate window`, s.mode === "split" && !s.popup && !!(await P.$("[data-ayah-sheet]")), JSON.stringify({ m: s.mode, popup: s.popup }));
-  await P.click("[data-ayah-sheet] [data-ayah-sheet-noteview]"); await P.waitForTimeout(250);
+  check(`${tag} ⤢ again brings both halves back, and opens no separate window`, s.mode === "split" && !s.popup && !!(await P.$("[data-ayah-sheet]")), JSON.stringify({ m: s.mode, popup: s.popup }));
+  await P.click("[data-ayah-sheet] [data-ayah-sheet-textfull]"); await P.waitForTimeout(250);
   check(`${tag} ...and again, the full text across the card`, (await state(P)).mode === "text");
   // 7. sections open/closed, remembered; panes remembered
   await P.evaluate(() => { const d = document.querySelector('details[data-ayah-ft-sec="wbw"]'); d.open = true; const t = document.querySelector('details[data-ayah-ft-sec="tr"]'); t.open = false; });

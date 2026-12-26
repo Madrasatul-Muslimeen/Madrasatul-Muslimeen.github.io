@@ -3761,6 +3761,14 @@
   /* PCF MSA J101: the Forms card (the same pop-up as a derived form's places). Each verb is one line of three tiles
      (past, present, command); the nouns are tiles two across; the tile this very word is has a green ring. */
   .word-card-forms-head { flex-wrap: wrap; } .word-card-forms-head .word-card-dpop-close { margin-left: auto; } /* when the row wraps on a narrow phone the ✕ stays at the right, not at the left of its own line (3 Dec 2026) */
+  /* The Owner, 26 Dec 2026 ("Enable the form card to open to full screen"): the Forms pop-up's ⛶ (added by minimise.js, the
+     same full screen / back to normal size as every other pop-up) shows on phone and tablet too, beside the ✕ and styled
+     like it; full screen fills the whole screen above the page, also when the Word card is a window on a computer. */
+  .word-card-forms-tools { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+  #quranWordCardMount .word-card-forms-tools .mm-full-btn { display: inline-flex; align-items: center; justify-content: center; margin: 0; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 0.5rem; background: #f1f4f2; color: #13241f; border: 1px solid #d6ddd9; font-size: 1.15rem; }
+  #quranWordCardMount .word-card-forms-tools .mm-full-btn[aria-pressed="true"] { background: #f3e6c4; border-color: #c9a24b; }
+  .word-card-forms-pop .word-card-dpop-box[data-mm-full] { border-radius: 0; height: 100dvh !important; }
+  #quranWordCardMount:has(.word-card-forms-pop .word-card-dpop-box[data-mm-full]) { z-index: 1300; }
   .word-card-forms-back { flex: 0 0 auto; min-height: 40px; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid #c9a24a; background: #fff7e6; color: #6b4e12; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
   .qcr-pop-grouprow { display: flex; align-items: center; gap: 0.3rem; }
   .qcr-pop-grouprow .note-collection-row { flex: 1 1 auto; min-width: 0; }
@@ -5020,6 +5028,36 @@
     .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.7rem, 3.12vw); }
     .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.56rem, 2.2vw); }
   }
+  /* The Owner, 26 Dec 2026 (the Word card on a tablet), in MSA and QR:
+     1. the titles (Word progress, Mark the Word, How You Already Knew this Word and the two below) keep their size and get a
+        distinct, elegant look: a thin gold bar at their left edge, in the card's own gold (the Owner: "keeping them as it is now");
+     2. Mark the Word's six buttons are ONE row at every width (a phone already was; a tablet or a computer window fell to 4 + 2 or 3 + 3);
+     5. "How hard was it, in this sūrah" takes the same title look, with a toggle switch in place of the ▸ arrow;
+     7. "Hide progress data" is now the title "Know Your Progress of Words" on the left, with a toggle switch (on = the totals show).
+     The switch is the Āyah card's section switch (.ayah-sec-switch), the same size and colours. */
+  .quran-word-card .we-details-title, .quran-word-card .word-progress-data-title {
+    margin: 0; font-size: 0.66rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase; color: var(--card-text-muted); text-align: start;
+  }
+  .quran-word-card .word-progress-heading-phone, .quran-word-card .we-row > .we-label, .quran-word-card .bnk-row > .we-label,
+  .quran-word-card .we-details-title, .quran-word-card .word-progress-data-title { border-inline-start: 3px solid #B8862F; padding-inline-start: 0.45rem; border-radius: 1px; }
+  @media (min-width: 560px) {
+    .quran-word-card [data-word-marks-row] .we-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+    .quran-word-card [data-word-marks-row] .we-btn { overflow-wrap: normal; hyphens: none; padding: 0.25rem 0.15rem; }
+    /* the type is capped by the ROW's own width (the row is its own container), so a narrow side column on a computer
+       (308px at 1280) fits as well as a narrow window (ABR, 26 Dec 2026) */
+    .quran-word-card .we-row[data-word-marks-row] { container-type: inline-size; }
+    .quran-word-card [data-word-marks-row] .we-btn { font-size: clamp(10.4px, 2.7cqi, 0.85rem); } /* floors measured by ABR: what fits a 47px button */
+    .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: clamp(7.7px, 2.15cqi, 0.68rem); }
+  }
+  .quran-word-card .we-details summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; list-style: none; cursor: pointer; }
+  .quran-word-card .we-details summary::before { content: none; }
+  .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed] { font-weight: inherit; } /* beats .word-card-progress button[aria-pressed="true"]: the title row is never drawn as a pressed button (ABR) */
+  .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed], .quran-word-card .word-progress-data-switch { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0.35rem 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-align: start; }
+  .quran-word-card .wc-sw { flex: 0 0 auto; position: relative; width: 44px; height: 44px; margin-inline-start: auto; }
+  .quran-word-card .wc-sw > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #6b7a73; transition: background 0.15s; }
+  .quran-word-card .wc-sw > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }
+  .quran-word-card .we-details[open] > summary .wc-sw > span, .quran-word-card .word-progress-data-switch[aria-pressed="true"] .wc-sw > span { background: #1F7A4D; }
+  .quran-word-card .we-details[open] > summary .wc-sw > span::after, .quran-word-card .word-progress-data-switch[aria-pressed="true"] .wc-sw > span::after { left: 18px; }
   /* J156: max(2.2vw, 8px) keeps ordinary text's small line at its pre-v16.90 8px from 360px up (2.2vw alone gave 7.92px at 360). */
   @media (max-width: 399.98px) { .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.5rem, max(2.2vw, 8px)); } }
   @media (max-width: 359.98px) {
@@ -6937,6 +6975,7 @@
     <details class="nav-cat nav-cat-home">
       <summary>Home</summary>
       <div class="nav-cat-links">
+        <a href="version-history.html?navBack=1" class="nav-legacy-link nav-version-link" data-version-history>🆕 Version History</a>
         <button type="button" class="nav-legacy-link nav-screensaver-link" data-screensaver-settings>🌙 Screensaver</button>
         <details class="nav-legacy-group">
           <summary class="nav-legacy-link nav-legacy-summary">Legacy App</summary>
@@ -8129,7 +8168,6 @@
       <div id="panelStudyOptions" class="qr-panel" hidden>
         <div class="qr-panel-head">Study options <span class="qr-panel-head-actions"><button type="button" class="opt-btn preset-save-btn" id="presetSaveBtn"></button><button type="button" class="qr-panel-x" data-close-panel aria-label="Close">&times;</button></span></div>
         <div class="study-options-body">
-        <div id="intentionOpt"></div><div id="questionCardOpt"></div><!-- the Note question card: on / off --><!-- the intention reminder setting: every time / once a day / off -->
         <!-- Shell round 11 (13 Aug 2026) -- the owner's own three-bar layout,
              from their mockup. The controls are grouped by WHAT KIND of choice
              they are, which is the thing the old flat wrap-as-it-fits row
@@ -8325,11 +8363,20 @@
                  out rather than hiding them. -->
             <label id="mushafControl"><input type="checkbox" id="mushafToggle" /> Mushaf view</label>
           </div>
-          <!-- Issue #348, Owner decision 19 -- "End of Ruku' 3. How did it go?"
-               is on by default; this is the way back for a reader who finds it
-               intrusive. Its OWN row and class, not .reading-ticks: that class
-               means "the reading choices" (checks count it, and Mushaf greys
-               every one of them), and this is not a way of drawing the text. -->
+          <!-- Shell round 23 -- which typeface the Qur'an is set in. The
+               owner's ask, from comparing our Arabic with another app's:
+               "I want the other one to incorporate in our app. Keep the
+               current one as an option to choose from." So the old
+               device-decides behaviour is a CHOICE now, not a removal (I4). -->
+          <div class="row" id="quranFontControl">
+            <div><label for="quranFontSelect">Arabic font</label><select id="quranFontSelect">
+              <option value="scheherazade">Scheherazade</option>
+              <option value="notonaskh">Noto Naskh</option>
+              <option value="amiriquran">Amiri Quran</option>
+              <option value="device">Your device's own</option>
+            </select></div>
+          </div>
+          <p class="opt-note" id="quranFontNote">Indo-Pak script is not here yet: it is written differently, not only drawn differently, so it needs its own copy of the Qur'an text.</p>
           <!-- PCF MSA J58: which script the word-by-word transliteration is printed in. Its OWN row (not .reading-ticks:
                that class is counted by checks and greyed by Mushaf). Unset, it follows the app language. -->
           <div class="translit-script-row" id="translitScriptRow">
@@ -8351,27 +8398,6 @@
             </select>
             <p class="translit-script-note" id="trEnChoiceNote" hidden></p>
           </div>
-          <div class="unit-prompt-ticks">
-            <label id="fatihaCountControl"><input type="checkbox" id="fatihaCountToggle" checked /> Al-Fātiḥah: Bismillah unnumbered (<span lang="ar" dir="rtl" data-i18n-skip>ٱلْحَمْدُ</span> is āyah 1)</label>
-          </div>
-          <div class="unit-prompt-ticks">
-            <label id="endOfUnitPromptControl"><input type="checkbox" id="endOfUnitPromptToggle" checked /> End-of-unit prompt</label>
-          </div>
-          <!-- Owner, 3 Oct 2026: "Enable a switch between known/unknown word
-               marking (whatever user chooses). Marked words should be always
-               less." Its own row and class, not .reading-ticks (that class
-               means the ways of drawing the text, and Mushaf greys them; the
-               marks show on the Mushaf too). Demo:
-               https://claude.ai/artifact/N6iuWKx4Rg5uNNy1RAr5kD -->
-          <div class="mark-words-row" id="markWordsControl">
-            <span class="mark-words-title" id="markWordsTitle">Mark words</span>
-            <div class="mark-words-seg" role="group" aria-labelledby="markWordsTitle">
-              <button type="button" data-mark-words-mode="fewer" aria-pressed="true">Fewer (auto)</button>
-              <button type="button" data-mark-words-mode="known" aria-pressed="false">Known</button>
-              <button type="button" data-mark-words-mode="unknown" aria-pressed="false">Unknown</button>
-            </div>
-            <p class="opt-note" id="markWordsNote" data-mark-words-note></p>
-          </div>
           <div class="row" id="wbwLangControl" style="display:none;">
             <div><label for="wbwLangSelect">Word by Word language</label><select id="wbwLangSelect">
               <option value="auto">Follow translation language</option>
@@ -8381,20 +8407,25 @@
             </select></div>
           </div>
           <p class="opt-note" id="mushafNote" hidden>Mushaf view shows the printed page, so the other reading choices do not apply while it is on.</p>
-          <!-- Shell round 23 -- which typeface the Qur'an is set in. The
-               owner's ask, from comparing our Arabic with another app's:
-               "I want the other one to incorporate in our app. Keep the
-               current one as an option to choose from." So the old
-               device-decides behaviour is a CHOICE now, not a removal (I4). -->
-          <div class="row" id="quranFontControl">
-            <div><label for="quranFontSelect">Arabic font</label><select id="quranFontSelect">
-              <option value="scheherazade">Scheherazade</option>
-              <option value="notonaskh">Noto Naskh</option>
-              <option value="amiriquran">Amiri Quran</option>
-              <option value="device">Your device's own</option>
-            </select></div>
-          </div>
-          <p class="opt-note" id="quranFontNote">Indo-Pak script is not here yet: it is written differently, not only drawn differently, so it needs its own copy of the Qur'an text.</p>
+        </div>
+
+        <!-- Listening: the same shape as Reading view above, on the owner's
+             ask -- one heading, no button, no second "Recitation" heading, and
+             no Stop here (Stop lives on the reading screen, where the listener
+             actually is). One reciter list, then Repeat / Mode / Loop / Play on
+             one line. -->
+        <div class="opt-card" id="listeningCard">
+          <h4>Listening</h4>
+          <div id="audioControls"></div>
+          <div id="drillControls"></div>
+          <div id="recitationOfflineBox" class="recit-off"></div>
+        </div>
+
+        <!-- The Owner, 26 Dec 2026 ("QR 'Study Options' Modifications"): MOVE ONLY, nothing else changed. After Listening come
+             Full screen hides / Printed pages / PDF, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and last the
+             Intention reminder and the Question card (both were at the top, above Search). The Arabic font sits just above
+             Transliteration in Reading view. Same ids, same handlers, so every saved setting keeps working. -->
+        <div class="opt-card" id="screenPrintCard">
           <!-- Shell round 21 -- WHAT Full screen takes away, the owner's own
                answer when asked whether it should hide the reading screen's
                own two bars: not yes or no, but "enable all choices to show
@@ -8415,17 +8446,36 @@
           <div id="printedOfflineBox" class="recit-off"></div>
         </div>
 
-        <!-- Listening: the same shape as Reading view above, on the owner's
-             ask -- one heading, no button, no second "Recitation" heading, and
-             no Stop here (Stop lives on the reading screen, where the listener
-             actually is). One reciter list, then Repeat / Mode / Loop / Play on
-             one line. -->
-        <div class="opt-card" id="listeningCard">
-          <h4>Listening</h4>
-          <div id="audioControls"></div>
-          <div id="drillControls"></div>
-          <div id="recitationOfflineBox" class="recit-off"></div>
+        <div class="opt-card" id="unitPromptCard">
+          <div class="unit-prompt-ticks">
+            <label id="fatihaCountControl"><input type="checkbox" id="fatihaCountToggle" checked /> Al-Fātiḥah: Bismillah unnumbered (<span lang="ar" dir="rtl" data-i18n-skip>ٱلْحَمْدُ</span> is āyah 1)</label>
+          </div>
+          <!-- Issue #348, Owner decision 19 -- "End of Ruku' 3. How did it go?"
+               is on by default; this is the way back for a reader who finds it
+               intrusive. Its OWN row and class, not .reading-ticks: that class
+               means "the reading choices" (checks count it, and Mushaf greys
+               every one of them), and this is not a way of drawing the text. -->
+          <div class="unit-prompt-ticks">
+            <label id="endOfUnitPromptControl"><input type="checkbox" id="endOfUnitPromptToggle" checked /> End-of-unit prompt</label>
+          </div>
+          <!-- Owner, 3 Oct 2026: "Enable a switch between known/unknown word
+               marking (whatever user chooses). Marked words should be always
+               less." Its own row and class, not .reading-ticks (that class
+               means the ways of drawing the text, and Mushaf greys them; the
+               marks show on the Mushaf too). Demo:
+               https://claude.ai/artifact/N6iuWKx4Rg5uNNy1RAr5kD -->
+          <div class="mark-words-row" id="markWordsControl">
+            <span class="mark-words-title" id="markWordsTitle">Mark words</span>
+            <div class="mark-words-seg" role="group" aria-labelledby="markWordsTitle">
+              <button type="button" data-mark-words-mode="fewer" aria-pressed="true">Fewer (auto)</button>
+              <button type="button" data-mark-words-mode="known" aria-pressed="false">Known</button>
+              <button type="button" data-mark-words-mode="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="opt-note" id="markWordsNote" data-mark-words-note></p>
+          </div>
         </div>
+
+        <div id="intentionOpt"></div><div id="questionCardOpt"></div><!-- the Note question card: on / off --><!-- the intention reminder setting: every time / once a day / off -->
 
         <!-- Shell round 14 (15 Aug 2026): the summary strip used to sit here
              ("Person: … · Unit: … · Approach: …"). The owner asked for it
@@ -20676,6 +20726,7 @@
         statusHeading: t("Know Your Status"),
         progressDataHide: t("Hide progress data"),
         progressDataShow: t("Show progress data"),
+        progressDataTitle: getAppLang() === "bn" ? "শব্দে আপনার অগ্রগতি জানুন" : "Know Your Progress of Words", // the Owner, 26 Dec 2026 (Bangla wording awaits the Owner)
         wordNumberLabel: t("word {n}"),
         ringLabel: t("{percent} of the words of the Qur'an known"),
         ringUnknown: t("Share of the words of the Qur'an known: not loaded yet"),
@@ -26777,7 +26828,7 @@
       // the reader's own record holds; a word known through another route (Family, the language list) stays known. The chip shows ticked when the word is known.
       const lnc = learnNextCtx, wordKnown = !!lnc && learnNextIsKnown({ l: lemma });
       const marks = knownGroupMarks({ groups: base.lists, state: banglaState, lemma }).map((m) => ({ ...m, title: knownGroupTitle(m.k).main, ...(!m.kind && m.k !== KNOWN_LANGUAGE_GROUP && m.member && lnc ? { tap: true, known: wordKnown, busy: !!knownBusy } : {}) }));
-      return knownMarksRowHtml({ lemma, heading: knownHeadingText(getAppLang() === "bn" ? "আগে থেকেই জানা" : "Already Known"), marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
+      return knownMarksRowHtml({ lemma, heading: getAppLang() === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word", marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
     }
     /** A Bangla word counts as known, so a mark here changes "You already know N words" and may change the next word: the bar is read again. */
     async function refreshLearnNextBar() {
@@ -26878,7 +26929,7 @@
     function wordEffortDetailsFor(surah) {
       if (!marksCtx() || !marksReadyFor(surah)) return "";
       const lang = marksLang();
-      const detailsHtml = `<details class="we-details" data-word-effort-details><summary>${escapeHtml(t("How hard was it, in this sūrah"))}</summary>${effortTableHtml(wordEffortTally(surah), { lang, scopeLabel: "", countLabel: t("Count"), degreeLabel: t("Degree"), ofWords: t("of {n} words") })}</details>`;
+      const detailsHtml = `<details class="we-details" data-word-effort-details><summary><span class="we-details-title">${escapeHtml(t("How hard was it, in this sūrah"))}</span><span class="wc-sw" aria-hidden="true"><span></span></span></summary>${effortTableHtml(wordEffortTally(surah), { lang, scopeLabel: "", countLabel: t("Count"), degreeLabel: t("Degree"), ofWords: t("of {n} words") })}</details>`;
       return detailsHtml;
     }
     async function onWordMarkTap(unitKey, markId) {

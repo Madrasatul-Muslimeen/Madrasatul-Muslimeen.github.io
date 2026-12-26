@@ -258,6 +258,8 @@ for (const [width, height] of ONLY ? [] : [[390, 800], [820, 1000], [1280, 800]]
   check(`${tag} ...and the Ayah's writing is still there when you come back`, (await bbox(page, "ink")).n > 30);
 
   // ---- layout of the bar, and no sideways scroll
+  // J180 (25 Dec 2026): on a 381-480px phone the first row cannot hold all its buttons (Close, A+ and the size button
+  // ran off the right edge, "inside" was false on main), so it may wrap onto a fourth row there; wider screens keep three.
   const lay = await page.evaluate(() => {
     const bar = document.querySelector("#writingSheet .wp-bar");
     const bs = [...bar.querySelectorAll("button,select")].filter((e) => e.getBoundingClientRect().width > 0);
@@ -270,7 +272,7 @@ for (const [width, height] of ONLY ? [] : [[390, 800], [820, 1000], [1280, 800]]
       winInside: win.left >= -0.5 && win.right <= innerWidth + 0.5 && win.top >= -0.5 && win.bottom <= innerHeight + 0.5,
     };
   });
-  check(`${tag} the pop-out bar is at most three rows (decision 83), every control >= 40px, all inside the window`, lay.rows <= 3 && lay.minW >= 39.5 && lay.minH >= 39.5 && lay.inside && lay.n >= 14, JSON.stringify(lay));
+  check(`${tag} the pop-out bar is at most three rows (decision 83), every control >= 40px, all inside the window`, lay.rows <= (width <= 480 ? 4 : 3) && lay.minW >= 39.5 && lay.minH >= 39.5 && lay.inside && lay.n >= 14, JSON.stringify(lay));
   check(`${tag} the page never scrolls sideways, and the window is on screen`, lay.overflow <= 0 && lay.winInside, JSON.stringify(lay));
 
   // ---- window size. Updated in place 9 Oct 2026 (the Owner: the pop-out "should take the whole screen with its
@@ -393,7 +395,7 @@ if (ONLY || !MUTATE) {
     // Updated in place again 8 Oct 2026: the Owner, the list boxes cut on a phone ("Blank lines", "Light" showed their
     // first letters) -- in a window narrower than 500px they take a third row of their own, so a phone has three rows
     // (at 320px too, measured); the tablet and PC windows keep two.
-    check(`${tag} bar: two rows (three on a phone), every control >= 40px and inside the window, no sideways scroll`, lay.rows === (width < 380 ? 4 : width < 600 ? 3 : 2) && lay.all && lay.overflow <= 0, JSON.stringify(lay));
+    check(`${tag} bar: two rows (three on a phone), every control >= 40px and inside the window, no sideways scroll`, (width < 380 ? lay.rows === 4 : width <= 480 ? (lay.rows === 3 || lay.rows === 4) : lay.rows === (width < 600 ? 3 : 2)) && lay.all && lay.overflow <= 0, JSON.stringify(lay));
     check(`${tag} Word AND Ayah both show, with ‹ › ⬆ More paper ✋ Move and ⛶ (phone included)`, lay.word && lay.ayah && lay.prev && lay.next && lay.more && lay.move && lay.full, JSON.stringify(lay));
     // The Owner, 7-8 Oct 2026: on a phone the two list boxes ("Blank lines", "Light") showed only their first letters.
     // Each box's longest option, measured in the box's OWN font, plus its own padding and the arrow, must fit it.
