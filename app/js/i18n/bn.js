@@ -5535,6 +5535,8 @@ export const BN = {
   // DRAFT for the Owner's check: every line here is new Bangla wording. Lines marked // ? first.
   // ---------------------------------------------------------------------
   "📊 Study time": "📊 পড়াশোনার সময়",
+  // Version History (the Owner, 25 Dec 2026): Home menu ▸ 🆕 Version History.
+  "🆕 Version History": "🆕 সংস্করণের ইতিহাস",
   "💬 Feedback": "💬 মতামত",
   "MMSA — Study time": "MMSA — পড়াশোনার সময়",
   "MMSA — Privacy": "MMSA — গোপনীয়তা",
@@ -5705,4 +5707,12 @@ export const BN = {
   "The knowledge boards and your picture": "জ্ঞানের বোর্ড ও আপনার ছবি",
   "The same switch puts you on the knowledge boards: how many words you know at each Word card level, and how many Surahs and Ayat you have done in each Approach, as your own app counts them for the Word card and My Status, with what you added this week. Everyone signed in can see these counts beside your user name, your country and your picture. Pictures are chosen from a set of non-living things, such as flowers, the moon and stars; no photos can be added. Switching it off takes you off the boards straight away.": "একই সুইচ আপনাকে জ্ঞানের বোর্ডে রাখে: শব্দ কার্ডের প্রতিটি স্তরে আপনি কতগুলো শব্দ জানেন, আর প্রতিটি পদ্ধতিতে কতগুলো সূরা ও আয়াত করেছেন, আপনার নিজের অ্যাপ শব্দ কার্ড ও আমার অবস্থার জন্য যেভাবে গোনে, সঙ্গে এই সপ্তাহে যা যোগ করেছেন। সাইন ইন করা সবাই এই সংখ্যাগুলো আপনার ইউজার নাম, দেশ ও ছবির পাশে দেখতে পান। ছবি বেছে নেওয়া হয় প্রাণহীন জিনিসের একটি সংগ্রহ থেকে, যেমন ফুল, চাঁদ ও তারা; কোনো ফটো যোগ করা যায় না। বন্ধ করলে আপনি সঙ্গে সঙ্গে বোর্ড থেকে সরে যান।",
   "What you send on the Feedback form (what kind, which part of the app, how satisfied you are and your words) is seen by you and the app's administrator, who may reply.": "মতামতের ফর্মে আপনি যা পাঠান (কী ধরনের, অ্যাপের কোন অংশ, কতটা সন্তুষ্ট আর আপনার কথা) তা দেখেন আপনি আর অ্যাপের প্রশাসক, যিনি উত্তর দিতে পারেন।",
+  "AI translation (only you can see this)": "এআই অনুবাদ (শুধু আপনি দেখতে পান)", // ?
+  "No translation has been loaded for this hadith yet.": "এই হাদীসের জন্য এখনও কোনো অনুবাদ আনা হয়নি।", // ?
+  "Ticked: readers can see this translation.": "টিক দেওয়া হয়েছে: পাঠকেরা এই অনুবাদ দেখতে পারেন।", // ?
+  "Not ticked: only you can see this translation.": "টিক দেওয়া হয়নি: শুধু আপনি এই অনুবাদ দেখতে পান।", // ?
+  "Note for a scholar: {note}": "আলেমের জন্য নোট: {note}", // ?
+  "Hide from readers": "পাঠকদের থেকে লুকান", // ?
+  "Tick: let readers see it": "টিক দিন: পাঠকেরা দেখতে পাক", // ?
+  "This translation could not be read right now.": "এই অনুবাদ এখন পড়া যাচ্ছে না।", // ?
 };
