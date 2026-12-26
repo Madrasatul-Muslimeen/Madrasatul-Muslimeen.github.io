@@ -5134,7 +5134,7 @@ export const BN = {
   "Show on wheel": "চাকায় দেখান",
   "Marked by most students": "সবচেয়ে বেশি শিক্ষার্থী যা চিহ্নিত করেছে",
   "What your students marked at any level but Easy, most students first. Easy is counted beside it.": "আপনার শিক্ষার্থীরা সহজ ছাড়া যে কোনো স্তরে যা চিহ্নিত করেছে, বেশি শিক্ষার্থী আগে। সহজ তার পাশে গোনা হয়।", // ? J183 step 3b: reworded for the levels, for the Owner's check
-  "Nothing in this sūrah or the hadith is marked Difficult or Need practice yet.": "এই সূরা বা হাদীসে এখনো কিছু কঠিন বা অনুশীলন দরকার চিহ্নিত হয়নি।",
+  "Nothing in this sūrah or the hadith is marked at any level but Easy yet.": "এই সূরা বা হাদীসে এখনো সহজ ছাড়া অন্য কোনো স্তরে কিছু চিহ্নিত হয়নি।", // ? J183: reworded for the levels, for the Owner's check
   "1 student": "১ জন শিক্ষার্থী",
   "{n} students": "{n} জন শিক্ষার্থী",
   "Open the hadith": "হাদীসটি খুলুন",
