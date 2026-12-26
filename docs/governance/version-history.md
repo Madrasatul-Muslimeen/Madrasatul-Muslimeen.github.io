@@ -1333,3 +1333,11 @@ total). Allocated by the MMSA Architect.
 17.20: ONE Ayah View direction. Allocated by the MMSA Architect.
 17.21: Journey view row larger text. Allocated by the MMSA Architect.
 17.22: Writing sheet rows larger text. Allocated by the MMSA Architect.
+17.23: Pop-out writing paper top bar wraps. Allocated by the MMSA Architect.
+17.24: Home Version History in MSA and QR. Allocated by the MMSA Architect.
+17.25: Word card Forms pop-up full screen. Allocated by the MMSA Architect.
+17.26: Study Options reordered. Allocated by the MMSA Architect.
+17.27: Owner-only Musnad AI translation tick on. Allocated by the MMSA Architect.
+17.28: Eight levels of understanding on the Ayah card. Allocated by the MMSA Architect.
+17.29: ONE AYAH view note with help tips. Allocated by the MMSA Architect.
+17.30: Eight levels on hadith cards. Allocated by the MMSA Architect.

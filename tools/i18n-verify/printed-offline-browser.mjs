@@ -101,7 +101,7 @@ try {
 
     // ---- 1. the box, before anything is downloaded
     const sec = await page.evaluate(() => {
-      const box = document.getElementById("printedOfflineBox"), card = document.getElementById("readingViewCard"), R = (e) => e.getBoundingClientRect();
+      const box = document.getElementById("printedOfflineBox"), card = document.getElementById("screenPrintCard") /* UPDATED IN PLACE v17.26: the box moved below Listening */, R = (e) => e.getBoundingClientRect();
       const btn = document.getElementById("printedOfflineSave"), sel = document.getElementById("printedOfflineScope");
       return { text: box.textContent, btnText: btn?.textContent.trim(), btnH: btn ? R(btn).height : 0, selH: R(sel).height, selText: sel.options[sel.selectedIndex].text,
         inside: R(box).right <= R(card).right + 1 && R(btn).right <= R(card).right + 1, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };

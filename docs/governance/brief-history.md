@@ -14,6 +14,22 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.29 on `main`** (26 Dec 2026 Sydney, shown as "v17.29 - 26.Dec.2026"). The ONE AYAH view's note is a quiet tinted box with three help tips, and "AYAH" is written in capitals (J184, #2128).
+
+**Previous milestone: v17.28 on `main`** (26 Dec 2026 Sydney, shown as "v17.28 - 26.Dec.2026"). The Āyah card marks eight levels of understanding under "Mark Your Level of Understanding"; a saved Done reads as Easy, and nothing saved is rewritten (J183 step 1, #2127).
+
+**Previous milestone: v17.27 on `main`** (26 Dec 2026 Sydney, shown as "v17.27 - 26.Dec.2026"). The owner-only tick of the Musnad AI translations is on: the Owner published the hadithTranslations Rules (26 Dec 2026), the block is in `firestore.rules`, and the panel under a Musnad hadith shows for the owner only (J-Hadith translations, #2125, #2123, #2137).
+
+**Previous milestone: v17.26 on `main`** (26 Dec 2026 Sydney, shown as "v17.26 - 26.Dec.2026"). Study Options reordered, move only (the Owner's 26 Dec ask): Arabic font above Transliteration; after Listening, Full screen hides / Printed pages / PDF, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and the Intention reminder and Question card last.
+
+**Previous milestone: v17.25 on `main`** (26 Dec 2026 Sydney, shown as "v17.25 - 26.Dec.2026"). The Word card's Forms pop-up ("Forms of <root>", from "Forms ▸") has the ⛶ full screen / back to normal size on phone, tablet and computer, in MSA and QR (the Owner's 26 Dec ask).
+
+**Previous milestone: v17.24 on `main`** (26 Dec 2026 Sydney, shown as "v17.24 - 26.Dec.2026"). Home ▸ 🆕 Version History, in MSA and QR: every version since v16.25 titled "What's NEW in vX.YY", newest first; QR's Knowledge "What's new" is now "Version History" with the same titles (the Owner's 25 Dec rule, replacing the PMS What's New lines).
+
+**Previous milestone: v17.23 on `main`** (25 Dec 2026 Sydney, shown as "v17.23 - 25.Dec.2026"). The pop-out writing paper's top bar wraps onto a second line on a phone instead of running off the edge (J180).
+
+**Previous milestone: v17.22 on `main`** (25 Dec 2026 Sydney, shown as "v17.22 - 25.Dec.2026"). The Writing sheet's two tool rows now fit a phone with larger text (J173).
+
 **Previous milestone: v17.21 on `main`** (25 Dec 2026 Sydney, shown as "v17.21 - 25.Dec.2026"). Mapping My Journey: with the phone's text set larger, Folders, Timeline and Path are no longer cut; they take a line of their own under ← and ⋯ (J172).
 
 **Previous milestone: v17.20 on `main`** (25 Dec 2026 Sydney, shown as "v17.20 - 25.Dec.2026"). The ONE Ayah View says what it is: a "ONE Ayah View" label, previous/next buttons beside the title and the note under the āyah (J174).

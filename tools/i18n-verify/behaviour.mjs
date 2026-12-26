@@ -2862,7 +2862,7 @@ const readRef = readingRef; // round 22: #readRef is retired, see readingRef abo
 
   await openStudyOptions(page);
   const bnTicks = await page.evaluate(() => ({
-    heading: [...document.querySelectorAll("#readingViewCard h5")].map((h) => h.textContent.trim()).join("|"),
+    heading: [...document.querySelectorAll("#screenPrintCard h5")] /* UPDATED IN PLACE v17.26: Full screen hides moved below Listening (the Owner, 26 Dec 2026) */.map((h) => h.textContent.trim()).join("|"),
     labels: [...document.querySelectorAll("#fullScreenHides label")].map((l) => l.textContent.trim()),
     values: [...document.querySelectorAll("#fullScreenHides input")].map((i) => i.dataset.fsHide),
   }));

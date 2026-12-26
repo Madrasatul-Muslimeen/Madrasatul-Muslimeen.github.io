@@ -48,6 +48,9 @@ Update this file at the end of each job and before you stop.
 
 ## The Owner's rules to keep
 
+- **Merge then check live (26 Dec 2026):** merge a measured-clean change as its own release, tell the Owner what to check on the
+  live app, revert if wrong. A change already reported failing still needs its fix first. (Replaces the ABR-before-merge line.)
+
 - **ABR reviews every PR before merge.** Send the repo and PR number to ABR; merge only after
   it says CLEAR. The session that wrote a change never reviews it.
 - Building work (code, commits, pushes, merging cleared PRs) needs no permission. Design
@@ -123,3 +126,11 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.20** (2026-12-25): ONE Ayah View direction.
 - **v17.21** (2026-12-25): Journey view row larger text.
 - **v17.22** (2026-12-25): Writing sheet rows larger text.
+- **v17.23** (2026-12-25): Pop-out writing paper top bar wraps.
+- **v17.24** (2026-12-25): Home Version History in MSA and QR.
+- **v17.25** (2026-12-26): Word card Forms pop-up full screen.
+- **v17.26** (2026-12-26): Study Options reordered.
+- **v17.27** (2026-12-26): Owner-only Musnad AI translation tick on.
+- **v17.28** (2026-12-26): Eight levels of understanding on the Ayah card.
+- **v17.29** (2026-12-26): ONE AYAH view note with help tips.
+- **v17.30** (2026-12-26): Eight levels on hadith cards.

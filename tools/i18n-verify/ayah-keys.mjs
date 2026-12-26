@@ -136,8 +136,15 @@ const ACCEPTED = {
   asbab: "The reason it came down",
   practice: "Need practice",
   done: "Done",
+  // J183 (26 Dec 2026): six new permanent ids, appended (the levels of understanding).
+  easy: "Easy",
+  "little-hard": "A little hard",
+  "not-understood": "Didn't understand",
+  reconcile: "Need Reconciliation",
+  clarify: "Need Clarification",
+  questions: "Have questions",
 };
-check("KEY_IDS holds exactly the nine accepted ids, in order", () => {
+check("KEY_IDS holds exactly the fifteen accepted ids (J183: the original nine, then six levels), in order", () => {
   assert.deepEqual(keys.KEY_IDS.map((k) => k.id), Object.keys(ACCEPTED));
 });
 check("each id is bound to its accepted English name", () => {
@@ -157,7 +164,7 @@ check("ids are unique, lower-case, and never a name", () => {
   for (const id of ids) assert.match(id, /^[a-z]+(-[a-z]+)*$/, id);
 });
 check("KEY_IDS is frozen", () => assert.ok(Object.isFrozen(keys.KEY_IDS)));
-check("isKeyId accepts the nine and refuses everything else", () => {
+check("isKeyId accepts the fifteen and refuses everything else", () => {
   for (const id of Object.keys(ACCEPTED)) assert.equal(keys.isKeyId(id), true, id);
   for (const bad of ["", "Hard", "hard ", "unknown", null, undefined, 3, {}, ["hard"], "__proto__", "constructor"]) assert.equal(keys.isKeyId(bad), false, String(bad));
 });
@@ -172,6 +179,24 @@ check("K0: MARK_IDS is exactly hard, practice, done (Difficult, Need practice, D
   assert.deepEqual([...keys.MARK_IDS], ["hard", "practice", "done"]);
   assert.ok(Object.isFrozen(keys.MARK_IDS));
   for (const m of keys.MARK_IDS) assert.equal(keys.isKeyId(m), true, m);
+});
+// J183 (the Owner, 26 Dec 2026): the eight levels of understanding.
+check("J183: LEVEL_IDS is exactly Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions; frozen; each a key id", () => {
+  assert.deepEqual([...keys.LEVEL_IDS], ["easy", "little-hard", "hard", "practice", "not-understood", "reconcile", "clarify", "questions"]);
+  assert.ok(Object.isFrozen(keys.LEVEL_IDS));
+  for (const m of keys.LEVEL_IDS) assert.equal(keys.isKeyId(m), true, m);
+});
+check("J183: the permanent ids `hard` and `practice` are unchanged (I5): the same id, the same English name", () => {
+  assert.equal(keys.KEY_IDS.find((k) => k.id === "hard").names.en, "Difficult");
+  assert.equal(keys.KEY_IDS.find((k) => k.id === "practice").names.en, "Need practice");
+  assert.deepEqual([...keys.MARK_IDS], ["hard", "practice", "done"]);
+});
+check("J183: levelsIn keeps only levels, in LEVEL_IDS order, and READS a saved `done` as Easy (nothing is rewritten)", () => {
+  assert.deepEqual(keys.levelsIn(["done", "gharib", "hard", "x"]), ["easy", "hard"]);
+  assert.deepEqual(keys.levelsIn(["questions", "easy", "done"]), ["easy", "questions"]);
+  assert.deepEqual(keys.levelsIn(["practice", "reconcile", "clarify"]), ["practice", "reconcile", "clarify"]);
+  assert.deepEqual(keys.levelsIn(undefined), []);
+  const stored = ["done", "hard"]; keys.levelsIn(stored); assert.deepEqual(stored, ["done", "hard"]);
 });
 check("K0: isMarkId is true for the three marks only", () => {
   for (const m of ["hard", "practice", "done"]) assert.equal(keys.isMarkId(m), true, m);

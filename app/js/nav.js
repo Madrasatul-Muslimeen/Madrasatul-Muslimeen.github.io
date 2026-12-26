@@ -142,6 +142,8 @@ const SETTINGS_LINKS = [
 
 // Phase 13 round 1: About reads the feature registry live (getFullRegistry()).
 const ABOUT_LINKS = [{ href: "about.html", label: "About" }];
+// Version History (the Owner, 25 Dec 2026 Sydney): the FIRST link in every page's own static Home markup
+// (`data-version-history`, before Screensaver), so it shows before sign-in; not rendered here.
 // Study time (15 Dec 2026): your own study time, the weekly leagues and the feedback form, for everyone signed in.
 const STUDY_TIME_LINKS = [
   { href: "study-time.html", label: "📊 Study time" },
