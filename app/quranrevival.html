@@ -4905,6 +4905,15 @@
   .vo-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid #d6ddd9; flex: 0 0 auto; }
   .vo-back { min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 0.5rem; border: 1px solid #a98bdc; background: #f1e9fb; color: #4b2a85; font: inherit; font-weight: 700; cursor: pointer; }
   .vo-title { margin: 0; font-size: 1.15rem; }
+  /* J190: at larger text on a narrow phone ✕ ran off the screen. When the window is narrow FOR ITS TEXT SIZE, Back folds to its arrow and the
+     title takes its own line under the window icons, so ✕ stays on screen. At normal text nothing changes (18em is 288px there). */
+  #vocabSheet { container: vocab / inline-size; }
+  @container vocab (max-width: 18em) {
+    #vocabSheet .vo-head { flex-wrap: wrap; row-gap: 0.25rem; column-gap: min(0.6rem, 10px); }
+    #vocabSheet .vo-back { white-space: nowrap; padding: 0 min(0.8rem, 13px); }
+    #vocabSheet .vo-back-w { display: none; }
+    #vocabSheet .vo-title { order: 9; flex: 1 0 100%; overflow-wrap: break-word; }
+  }
   .vo-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 0.7rem 0.75rem 1.5rem; max-width: 640px; width: 100%; margin: 0 auto; box-sizing: border-box; }
   .vo-note, .vo-prog { margin: 0 0 0.6rem; padding: 0.45rem 0.65rem; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; border: 1px solid #a98bdc; font-size: 0.88rem; }
   .vo-kinds, .vo-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0 0 0.6rem; }
@@ -23324,7 +23333,7 @@
       if (!v) return;
       const rows = learnNextCtx.data.rows, deck = v.step ? vocabDeck() : [];
       const g = (n) => num(Number(n).toLocaleString("en-US"));
-      const head = (title, back = "close") => `<div class="vo-head"><button type="button" class="vo-back" data-vo="${back}">← ${escapeHtml(t("Back"))}</button><h2 class="vo-title">${escapeHtml(title)}</h2><button type="button" class="vo-close" data-vo="close" aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>`;
+      const head = (title, back = "close") => `<div class="vo-head"><button type="button" class="vo-back" data-vo="${back}" aria-label="${escapeHtml(t("Back"))}">← <span class="vo-back-w">${escapeHtml(t("Back"))}</span></button><h2 class="vo-title">${escapeHtml(title)}</h2><button type="button" class="vo-close" data-vo="close" aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>`;
       const stepName = v.step ? (v.onlyNew ? t("words {a}–{b}", { a: g(stepRange(v.step, true).from), b: g(v.step) }) : t("the first {n} words", { n: g(v.step) })) : "";
       let body = "";
       if ((v.mode === "play" || v.mode === "word") && !v.questions[v.i]) {
