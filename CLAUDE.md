@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.45 on `main`** (26 Dec 2026 Sydney, shown as "v17.45 - 26.Dec.2026"). On the Āyah card each word of the Full text opens its Word card, with "Back to Āyah card", and on a computer, where the card is two columns, its controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah, with the unit buttons and ⋮ tiles opening under it (the Owner, 26 Dec 2026, approved after a demo).
+**Current milestone: v17.46 on `main`** (26 Dec 2026 Sydney, shown as "v17.46 - 26.Dec.2026"). On the Āyah card each word of the Full text opens its Word card, with "Back to Āyah card", and on a computer, where the card is two columns, its controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah, with the unit buttons and ⋮ tiles opening under it (the Owner, 26 Dec 2026, approved after a demo).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

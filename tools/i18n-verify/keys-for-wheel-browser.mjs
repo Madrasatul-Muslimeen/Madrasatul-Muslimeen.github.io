@@ -3,7 +3,7 @@
 // From monitor.html (the real link): Maryam (p2) shows Difficult 1 / Need practice 1 / Done 2 on sūrah 1's āyāt, Yusuf (p3) Difficult 1 /
 // Need practice 0 / Done 1; the head line names the student; tapping a piece opens nothing and writes nothing; the Back pill
 // returns to Monitor; at 360 / 768 / 1440, en and bn; a bare keysFor opens sūrah 1; "Show my own marks" leaves the student's view.
-//   node tools/i18n-verify/keys-for-wheel-browser.mjs [--mutate=nostep|noback|ownmarks]   (serve.js on :8080)
+//   node tools/i18n-verify/keys-for-wheel-browser.mjs [--mutate=nostep|noback|ownmarks|stubands|stulegend|stuwords]   (serve.js on :8080)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,10 @@ const MUT = {
   noback: ["      if (params.get(\"back\") === \"1\" && history.length > 1) setAppReturn(t(\"Back\"), \"\", () => history.back());\n    }\n    function renderVocabWheel", "    }\n    function renderVocabWheel"],
   ownmarks: ["surah, marksViewFor)\n        .then((r) => { if (viewMarks.id", "surah, selectedPersonId)\n        .then((r) => { if (viewMarks.id"],
 };
+// J183: the student's read-only wheel shows the EIGHT levels on the āyāt view and the three marks on a word view.
+MUT.stubands = ['centreSub: names[marksWheelView], levels: marksWheelView === "ayat" })', 'centreSub: names[marksWheelView], levels: false })'];
+MUT.stulegend = ['marksWheelView === "ayat"), marksWheelView === "ayat");', 'marksWheelView === "ayat"), false);'];
+MUT.stuwords = ['centreSub: names[marksWheelView], levels: marksWheelView === "ayat" })', 'centreSub: names[marksWheelView], levels: true })'];
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const SEED = `
@@ -85,6 +89,14 @@ for (const lang of QUICK ? ["en"] : ["en", "bn"]) for (const width of QUICK ? [3
   check("a bare ?keysFor=p2 opens sūrah 1 on the wheel with p2's counts", (await counts(page)).join("|") === EXPECT.p2.join("|"), JSON.stringify(await counts(page)));
   const noPill = await page.evaluate(() => !document.querySelector("#ayahCardBackPill:not([hidden])"));
   check("no back=1 means no Back pill", noPill);
+  const eight = () => page.evaluate(() => ({ bands: [...new Set([...document.querySelectorAll("#wheelContainer .mk-piece")].map((g) => g.querySelectorAll(".mk-band").length))].join(), legend: [...document.querySelectorAll("#wheelLegendContainer [data-mk-level]")].map((i) => i.dataset.mkLevel).join() }));
+  const LEVELS8 = "easy,little-hard,hard,practice,not-understood,reconcile,clarify,questions";
+  let w = await eight();
+  check("the student's āyāt wheel: eight bands on every piece", w.bands === "8", JSON.stringify(w));
+  check("the student's āyāt wheel: the legend names the eight levels in order", w.legend === LEVELS8, JSON.stringify(w));
+  await page.evaluate(() => document.querySelector('[data-mk-view="ayah-words"]').click()); await page.waitForTimeout(600);
+  w = await eight();
+  check("the student's word wheel: three bands and the three marks, not eight", w.bands === "3" && w.legend === "hard,practice,done", JSON.stringify(w));
   await page.click("[data-mk-own]"); await page.waitForTimeout(600);
   check("Show my own marks leaves the student's view", (await page.evaluate(() => !document.querySelector("[data-mk-wheel-for]"))));
   await ctx.close();
