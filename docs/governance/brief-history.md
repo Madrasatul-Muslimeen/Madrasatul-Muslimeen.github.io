@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.40 on `main`** (26 Dec 2026 Sydney, shown as "v17.40 - 26.Dec.2026"). The ONE Ayah view repeats its row with ‹ › at the end, after the note (J193).
+
 **Previous milestone: v17.39 on `main`** (26 Dec 2026 Sydney, shown as "v17.39 - 26.Dec.2026"). Draft English Hadith chapter names use Rasulullah Sallallahu A'laihi Wa Sallam.
 
 **Previous milestone: v17.38 on `main`** (26 Dec 2026 Sydney, shown as "v17.38 - 26.Dec.2026"). Know Your Status fits large text on a phone (J191).
