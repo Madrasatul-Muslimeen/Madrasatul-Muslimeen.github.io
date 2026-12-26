@@ -3,7 +3,7 @@
 Read after `2026-12-26-hadith-lead-25l-handover.md` (PR #2166, merged). Nothing here contains AI translation text.
 
 ## Who to talk to
-- **MSA Architect: `session_01PL2xbJY4zLL2EE1krxm4U9`** (a newer one may message you). Owner = `AAAsapp`: plain words, tick-box questions, no jargon, no money, no keys.
+- **MSA Architect: `session_01PL2xbN1Yp4pKzzSdbKjc3w`** (successor of `session_01PL2xbJY4zLL2EE1krxm4U9`; a newer one may message you). Owner = `AAAsapp`: plain words, tick-box questions, no jargon, no money, no keys.
 - 26L = `session_01PL2xbMYtgbeg8pPc1Mwjc9` (lineage depth 6 of 8, so open a successor only when there is work for it).
 
 ## Done by 26L
