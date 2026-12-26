@@ -1,5 +1,6 @@
 // The Owner, 3 Dec 2026 ("Enable Auju n Bism as Ayah Card", option A): the title of the Aʿūdhu / Bismillah block at a sūrah's start opens that item's Āyah card (with Record Your
 // Progress), kept in Al-Fātiḥah's records. From another sūrah the reader is taken to Al-Fātiḥah and the card opens there, with a way back (the way-back law).
+// UPDATED IN PLACE 26 Dec 2026 (J192): the blocks start closed behind chips, so each block is opened (openChips) before its title is tapped.
 // Run from the repository root:  QR_BASE=http://localhost:8081 node tools/i18n-verify/opening-block-card-browser.mjs [--mutate=NAME]
 //   --mutate=nohandler  the title does nothing                                 -> every "opens the card" check FAILS
 //   --mutate=noback     no way back is set after the move to Al-Fātiḥah         -> the "way back" checks FAIL
@@ -32,6 +33,8 @@ const openSurah = async (n, readOn) => {
   await page.evaluate(() => document.getElementById("tabReadBtn")?.click()); // the Read view
   await page.waitForTimeout(1800);
 };
+// J192: click every closed chip, reading the attribute one at a time (a click changes the others' state too).
+const openChips = async (pg) => { for (;;) { const did = await pg.evaluate(() => { const c = [...document.querySelectorAll('[data-opening-toggle]')].find((e) => e.getAttribute("aria-expanded") === "false" && e.getClientRects().length > 0); c?.click(); return !!c; }); if (!did) return; } };
 const state = () => page.evaluate(() => {
   const ov = document.getElementById("ayahActionSheetOverlay");
   const pill = document.getElementById("ayahCardBackPill");
@@ -46,6 +49,7 @@ const waitFor = async (fn, ms = 6000) => { const t0 = Date.now(); let v; while (
 // 1. Bismillah block of Al-Muṭaffifīn (83), in Read on
 await openSurah(83, true);
 check("the Bismillah block has a title button that names its card", await page.evaluate(() => !!document.querySelector('[data-opening-block="basmalah"][data-opening-surah="83"] button[data-opening-card]')));
+await openChips(page);
 check("a tap finds the visible title", await tapTitle("basmalah", 83));
 let st = await waitFor(async () => { const s = await state(); return s.open && s.surah === "1" ? s : null; }) ?? await state();
 check("the Bismillah card opens, in Al-Fātiḥah (its records live there)", st.open && st.surah === "1" && /Approach|Record|بِسْمِ/.test(st.text), JSON.stringify(st));
@@ -55,6 +59,7 @@ st = await waitFor(async () => { const s = await state(); return s.surah === "83
 if (process.env.DBG) console.log("DBG", JSON.stringify(await state()), await page.evaluate(() => document.getElementById("ayahCardBackPill")?.outerHTML.slice(0, 300)));
 check("the way back returns to Al-Muṭaffifīn with the card closed", st.surah === "83" && !st.open, JSON.stringify(st));
 // 2. Aʿūdhu block of the same sūrah
+await openChips(page);
 check("a tap finds the Aʿūdhu title", await tapTitle("taawwudh", 83));
 st = await waitFor(async () => { const s = await state(); return s.open && s.surah === "1" ? s : null; }) ?? await state();
 check("the Aʿūdhu card opens on its own key, in Al-Fātiḥah", st.open && st.surah === "1" && /opening:taawwudh/.test(st.unit ?? "") , JSON.stringify(st));
@@ -66,6 +71,7 @@ const page1 = o2.page;
 await page1.waitForTimeout(800);
 await page1.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }; set("unitTypeSelect", "surah"); set("surahSelect", "1"); document.getElementById("tabReadBtn")?.click(); const r = document.getElementById("readOnCheck"); if (!r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } });
 await page1.waitForTimeout(2000);
+await openChips(page1);
 const tapF = await page1.evaluate(() => { const b = [...document.querySelectorAll('[data-opening-block="taawwudh"][data-opening-surah="1"] [data-opening-card]')].find((e) => e.getClientRects().length > 0); b?.scrollIntoView({ block: "center" }); b?.click(); return !!b; });
 check("a tap finds the Aʿūdhu title in Al-Fātiḥah", tapF);
 await page1.waitForTimeout(1500);
