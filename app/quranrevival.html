@@ -5043,14 +5043,16 @@
   @media (min-width: 560px) {
     .quran-word-card [data-word-marks-row] .we-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
     .quran-word-card [data-word-marks-row] .we-btn { overflow-wrap: normal; hyphens: none; padding: 0.25rem 0.15rem; }
-    @container wordcard (max-width: 34rem) {
-      .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.85rem, 2.5cqi); }
-      .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.68rem, 1.95cqi); }
-    }
+    /* the type is capped by the ROW's own width (the row is its own container), so a narrow side column on a computer
+       (308px at 1280) fits as well as a narrow window (ABR, 26 Dec 2026) */
+    .quran-word-card .we-row[data-word-marks-row] { container-type: inline-size; }
+    .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.85rem, 2.7cqi); }
+    .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.68rem, 2.15cqi); }
   }
   .quran-word-card .we-details summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; list-style: none; cursor: pointer; }
   .quran-word-card .we-details summary::before { content: none; }
-  .quran-word-card .word-progress-data-switch { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0.35rem 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-align: start; }
+  .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed] { font-weight: inherit; } /* beats .word-card-progress button[aria-pressed="true"]: the title row is never drawn as a pressed button (ABR) */
+  .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed], .quran-word-card .word-progress-data-switch { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0.35rem 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-align: start; }
   .quran-word-card .wc-sw { flex: 0 0 auto; position: relative; width: 44px; height: 44px; margin-inline-start: auto; }
   .quran-word-card .wc-sw > span { position: absolute; left: 50%; top: 50%; width: 34px; height: 18px; margin: -9px 0 0 -17px; border-radius: 9px; background: #6b7a73; transition: background 0.15s; }
   .quran-word-card .wc-sw > span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left 0.15s; }

@@ -3,6 +3,7 @@
 // phone, a tablet and a computer. Word 1:5:2. Run from the repository root with serve.js on :8080:
 //   node tools/i18n-verify/word-card-forms-full-browser.mjs [--mutate=NAME]
 //   nofull   the phone/tablet rule that shows the ⛶ is gone (minimise.js hides it below 900px)  -> "⛶ shows" FAILS at 360 and 768
+//   (from 900px the – sits between ⛶ and ✕: allowed, nothing else may)
 //   nolift   full screen is not lifted above the page on a computer                          -> "above the page" FAILS at 1280
 import { routeGate } from "./stumble-gate-serve.mjs";
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -44,12 +45,14 @@ for (const width of [320, 360, 768, 1024, 1280]) {
     return { box: rb && { l: Math.round(rb.left), t: Math.round(rb.top), w: Math.round(rb.width), h: Math.round(rb.height) }, iw: innerWidth, ih: innerHeight,
       f: rf && { l: Math.round(rf.left), t: Math.round(rf.top), r: Math.round(rf.right), w: Math.round(rf.width), h: Math.round(rf.height) }, x: rx && { l: Math.round(rx.left), t: Math.round(rx.top), r: Math.round(rx.right) },
       fHit: !!rf?.width && document.elementFromPoint(rf.left + rf.width / 2, rf.top + rf.height / 2) === f, pressed: f?.getAttribute("aria-pressed"),
+      // from 900px minimise.js's – shows between ⛶ and ✕ (the normal order of every pop-up): only a visible – may sit between them
+      between: (() => { const out = []; for (let n = f?.nextElementSibling; n && n !== x; n = n.nextElementSibling) if (n.getBoundingClientRect().width > 0) out.push(n.className); return out; })(),
       corners: [hit(4, 4), hit(innerWidth - 4, 4), hit(4, innerHeight - 4), hit(innerWidth - 4, innerHeight - 4)] };
   });
   let r = await read();
   check(`${tag} POSITIVE CONTROL: the Forms pop-up is open with its ✕`, !!r.box && !!r.x, JSON.stringify(r));
   check(`${tag} ⛶ shows in the Forms pop-up's top bar, a 40px tap target the finger hits`, !!r.f && r.f.w >= 40 && r.f.h >= 40 && r.fHit, JSON.stringify(r.f));
-  check(`${tag} ⛶ sits beside the ✕ (same row, just before it, inside the screen)`, !!r.f && !!r.x && Math.abs(r.f.t - r.x.t) <= 4 && r.f.r <= r.x.l && r.x.l - r.f.r <= 16 && r.x.r <= r.iw, JSON.stringify({ f: r.f, x: r.x }));
+  check(`${tag} ⛶ sits beside the ✕ (same row, just before it, inside the screen)`, !!r.f && !!r.x && Math.abs(r.f.t - r.x.t) <= 4 && r.f.r <= r.x.l && r.between.every((c) => /\bmm-min-btn\b/.test(c)) && r.x.l - r.f.r <= 16 + 48 * r.between.length && r.x.r <= r.iw, JSON.stringify({ f: r.f, x: r.x, between: r.between }));
   const before = r.box;
   if (r.f) await page.click("#quranWordCardMount .word-card-forms-head .mm-full-btn");
   await page.waitForTimeout(250);
