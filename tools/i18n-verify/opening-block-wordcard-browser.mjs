@@ -19,6 +19,9 @@ const { page } = await openPage(ctx, "/app/quranrevival.html");
 await page.waitForTimeout(800);
 await page.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }; set("unitTypeSelect", "surah"); set("surahSelect", "83"); document.getElementById("tabReadBtn")?.click(); const r = document.getElementById("readOnCheck"); if (!r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); } });
 await page.waitForTimeout(2000);
+// J192: the blocks start closed behind chips; open every closed one, one at a time.
+const openChips = async () => { for (;;) { const did = await page.evaluate(() => { const c = [...document.querySelectorAll('[data-opening-toggle]')].find((e) => e.getAttribute("aria-expanded") === "false" && e.getClientRects().length > 0); c?.click(); return !!c; }); if (!did) return; } };
+await openChips();
 const sel = (id, s) => `[data-opening-block="${id}"][data-opening-surah="${s}"]`;
 const words = (id, s) => page.evaluate(({ id, s, q }) => [...document.querySelectorAll(`${q} [data-word-occurrence]`)].filter((e) => e.getClientRects().length > 0).map((e) => e.dataset.wordOccurrence), { id, s, q: sel(id, s) });
 const w = await words("basmalah", 83);
@@ -36,6 +39,7 @@ check("...with a way back to Al-Muṭaffifīn", !!s1.pill && /83|Mutaffif/.test(
 await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click());
 const s2 = await waitFor(async () => { const s = await st(); return s.surah === "83" && !s.card ? s : null; }) ?? await st();
 check("the way back returns to Al-Muṭaffifīn with the Word card closed", s2.surah === "83" && !s2.card, JSON.stringify(s2));
+await openChips();
 // Aʿūdhu word 1 (أَعُوذُ): the card opens on 2:67:15, with a way back to where the reader was
 const tapA = await page.evaluate((q) => { const b = [...document.querySelectorAll(`${q} [data-word-occurrence]`)].find((e) => e.getClientRects().length > 0 && /:2:67:15$/.test(e.dataset.wordOccurrence)); b?.scrollIntoView({ block: "center" }); b?.click(); return b ? b.getAttribute("title") ?? "" : null; }, sel("taawwudh", 83));
 check("Aʿūdhu's first word has a tooltip saying where it opens (2:67)", typeof tapA === "string" && /2:67/.test(tapA), String(tapA));
