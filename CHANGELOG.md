@@ -25556,3 +25556,9 @@ Checks: opening-chips 83/0, fatiha-opening-band 148/0, opening-block-card 10/0, 
 An open entry's hint and its Word Card and Grammar buttons stay inside the part of the wide table that is on screen (they ran off the side at 320 and 390 wide).
 
 Checks: stumble-lists-page 56/0, apps-build-check 63/0, QR build OK, offline list current. Also merged: #2187 (two missing test checks, no app change). Headless browsers only, not a real phone.
+
+## v17.46 — 27 Dec 2026 (Sydney) — the empty marked line covers every level but Easy (#2189)
+
+When students marked nothing but Easy, the line now says no level but Easy is marked (it named only Difficult and Need practice). Bangla wording marked for the Owner to check.
+
+Checks: keys-teacher-view-browser 81/0, apps-build-check 63/0, QR build OK, offline list current. Headless browsers only, not a real phone.

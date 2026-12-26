@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.45 on `main`** (26 Dec 2026 Sydney, shown as "v17.45 - 26.Dec.2026"). Stumble to Unlock, Lists: an open entry's hint and buttons stay on a phone screen.
+**Current milestone: v17.46 on `main`** (27 Dec 2026 Sydney, shown as "v17.46 - 27.Dec.2026"). Monitor, Keys to Understanding: the empty "Marked by most students" line covers every level but Easy.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
