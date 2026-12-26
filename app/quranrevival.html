@@ -8168,7 +8168,6 @@
       <div id="panelStudyOptions" class="qr-panel" hidden>
         <div class="qr-panel-head">Study options <span class="qr-panel-head-actions"><button type="button" class="opt-btn preset-save-btn" id="presetSaveBtn"></button><button type="button" class="qr-panel-x" data-close-panel aria-label="Close">&times;</button></span></div>
         <div class="study-options-body">
-        <div id="intentionOpt"></div><div id="questionCardOpt"></div><!-- the Note question card: on / off --><!-- the intention reminder setting: every time / once a day / off -->
         <!-- Shell round 11 (13 Aug 2026) -- the owner's own three-bar layout,
              from their mockup. The controls are grouped by WHAT KIND of choice
              they are, which is the thing the old flat wrap-as-it-fits row
@@ -8364,11 +8363,20 @@
                  out rather than hiding them. -->
             <label id="mushafControl"><input type="checkbox" id="mushafToggle" /> Mushaf view</label>
           </div>
-          <!-- Issue #348, Owner decision 19 -- "End of Ruku' 3. How did it go?"
-               is on by default; this is the way back for a reader who finds it
-               intrusive. Its OWN row and class, not .reading-ticks: that class
-               means "the reading choices" (checks count it, and Mushaf greys
-               every one of them), and this is not a way of drawing the text. -->
+          <!-- Shell round 23 -- which typeface the Qur'an is set in. The
+               owner's ask, from comparing our Arabic with another app's:
+               "I want the other one to incorporate in our app. Keep the
+               current one as an option to choose from." So the old
+               device-decides behaviour is a CHOICE now, not a removal (I4). -->
+          <div class="row" id="quranFontControl">
+            <div><label for="quranFontSelect">Arabic font</label><select id="quranFontSelect">
+              <option value="scheherazade">Scheherazade</option>
+              <option value="notonaskh">Noto Naskh</option>
+              <option value="amiriquran">Amiri Quran</option>
+              <option value="device">Your device's own</option>
+            </select></div>
+          </div>
+          <p class="opt-note" id="quranFontNote">Indo-Pak script is not here yet: it is written differently, not only drawn differently, so it needs its own copy of the Qur'an text.</p>
           <!-- PCF MSA J58: which script the word-by-word transliteration is printed in. Its OWN row (not .reading-ticks:
                that class is counted by checks and greyed by Mushaf). Unset, it follows the app language. -->
           <div class="translit-script-row" id="translitScriptRow">
@@ -8390,27 +8398,6 @@
             </select>
             <p class="translit-script-note" id="trEnChoiceNote" hidden></p>
           </div>
-          <div class="unit-prompt-ticks">
-            <label id="fatihaCountControl"><input type="checkbox" id="fatihaCountToggle" checked /> Al-Fātiḥah: Bismillah unnumbered (<span lang="ar" dir="rtl" data-i18n-skip>ٱلْحَمْدُ</span> is āyah 1)</label>
-          </div>
-          <div class="unit-prompt-ticks">
-            <label id="endOfUnitPromptControl"><input type="checkbox" id="endOfUnitPromptToggle" checked /> End-of-unit prompt</label>
-          </div>
-          <!-- Owner, 3 Oct 2026: "Enable a switch between known/unknown word
-               marking (whatever user chooses). Marked words should be always
-               less." Its own row and class, not .reading-ticks (that class
-               means the ways of drawing the text, and Mushaf greys them; the
-               marks show on the Mushaf too). Demo:
-               https://claude.ai/artifact/N6iuWKx4Rg5uNNy1RAr5kD -->
-          <div class="mark-words-row" id="markWordsControl">
-            <span class="mark-words-title" id="markWordsTitle">Mark words</span>
-            <div class="mark-words-seg" role="group" aria-labelledby="markWordsTitle">
-              <button type="button" data-mark-words-mode="fewer" aria-pressed="true">Fewer (auto)</button>
-              <button type="button" data-mark-words-mode="known" aria-pressed="false">Known</button>
-              <button type="button" data-mark-words-mode="unknown" aria-pressed="false">Unknown</button>
-            </div>
-            <p class="opt-note" id="markWordsNote" data-mark-words-note></p>
-          </div>
           <div class="row" id="wbwLangControl" style="display:none;">
             <div><label for="wbwLangSelect">Word by Word language</label><select id="wbwLangSelect">
               <option value="auto">Follow translation language</option>
@@ -8420,20 +8407,25 @@
             </select></div>
           </div>
           <p class="opt-note" id="mushafNote" hidden>Mushaf view shows the printed page, so the other reading choices do not apply while it is on.</p>
-          <!-- Shell round 23 -- which typeface the Qur'an is set in. The
-               owner's ask, from comparing our Arabic with another app's:
-               "I want the other one to incorporate in our app. Keep the
-               current one as an option to choose from." So the old
-               device-decides behaviour is a CHOICE now, not a removal (I4). -->
-          <div class="row" id="quranFontControl">
-            <div><label for="quranFontSelect">Arabic font</label><select id="quranFontSelect">
-              <option value="scheherazade">Scheherazade</option>
-              <option value="notonaskh">Noto Naskh</option>
-              <option value="amiriquran">Amiri Quran</option>
-              <option value="device">Your device's own</option>
-            </select></div>
-          </div>
-          <p class="opt-note" id="quranFontNote">Indo-Pak script is not here yet: it is written differently, not only drawn differently, so it needs its own copy of the Qur'an text.</p>
+        </div>
+
+        <!-- Listening: the same shape as Reading view above, on the owner's
+             ask -- one heading, no button, no second "Recitation" heading, and
+             no Stop here (Stop lives on the reading screen, where the listener
+             actually is). One reciter list, then Repeat / Mode / Loop / Play on
+             one line. -->
+        <div class="opt-card" id="listeningCard">
+          <h4>Listening</h4>
+          <div id="audioControls"></div>
+          <div id="drillControls"></div>
+          <div id="recitationOfflineBox" class="recit-off"></div>
+        </div>
+
+        <!-- The Owner, 26 Dec 2026 ("QR 'Study Options' Modifications"): MOVE ONLY, nothing else changed. After Listening come
+             Full screen hides / Printed pages / PDF, then the Al-Fātiḥah count, End-of-unit prompt and Mark words, and last the
+             Intention reminder and the Question card (both were at the top, above Search). The Arabic font sits just above
+             Transliteration in Reading view. Same ids, same handlers, so every saved setting keeps working. -->
+        <div class="opt-card" id="screenPrintCard">
           <!-- Shell round 21 -- WHAT Full screen takes away, the owner's own
                answer when asked whether it should hide the reading screen's
                own two bars: not yes or no, but "enable all choices to show
@@ -8454,17 +8446,36 @@
           <div id="printedOfflineBox" class="recit-off"></div>
         </div>
 
-        <!-- Listening: the same shape as Reading view above, on the owner's
-             ask -- one heading, no button, no second "Recitation" heading, and
-             no Stop here (Stop lives on the reading screen, where the listener
-             actually is). One reciter list, then Repeat / Mode / Loop / Play on
-             one line. -->
-        <div class="opt-card" id="listeningCard">
-          <h4>Listening</h4>
-          <div id="audioControls"></div>
-          <div id="drillControls"></div>
-          <div id="recitationOfflineBox" class="recit-off"></div>
+        <div class="opt-card" id="unitPromptCard">
+          <div class="unit-prompt-ticks">
+            <label id="fatihaCountControl"><input type="checkbox" id="fatihaCountToggle" checked /> Al-Fātiḥah: Bismillah unnumbered (<span lang="ar" dir="rtl" data-i18n-skip>ٱلْحَمْدُ</span> is āyah 1)</label>
+          </div>
+          <!-- Issue #348, Owner decision 19 -- "End of Ruku' 3. How did it go?"
+               is on by default; this is the way back for a reader who finds it
+               intrusive. Its OWN row and class, not .reading-ticks: that class
+               means "the reading choices" (checks count it, and Mushaf greys
+               every one of them), and this is not a way of drawing the text. -->
+          <div class="unit-prompt-ticks">
+            <label id="endOfUnitPromptControl"><input type="checkbox" id="endOfUnitPromptToggle" checked /> End-of-unit prompt</label>
+          </div>
+          <!-- Owner, 3 Oct 2026: "Enable a switch between known/unknown word
+               marking (whatever user chooses). Marked words should be always
+               less." Its own row and class, not .reading-ticks (that class
+               means the ways of drawing the text, and Mushaf greys them; the
+               marks show on the Mushaf too). Demo:
+               https://claude.ai/artifact/N6iuWKx4Rg5uNNy1RAr5kD -->
+          <div class="mark-words-row" id="markWordsControl">
+            <span class="mark-words-title" id="markWordsTitle">Mark words</span>
+            <div class="mark-words-seg" role="group" aria-labelledby="markWordsTitle">
+              <button type="button" data-mark-words-mode="fewer" aria-pressed="true">Fewer (auto)</button>
+              <button type="button" data-mark-words-mode="known" aria-pressed="false">Known</button>
+              <button type="button" data-mark-words-mode="unknown" aria-pressed="false">Unknown</button>
+            </div>
+            <p class="opt-note" id="markWordsNote" data-mark-words-note></p>
+          </div>
         </div>
+
+        <div id="intentionOpt"></div><div id="questionCardOpt"></div><!-- the Note question card: on / off --><!-- the intention reminder setting: every time / once a day / off -->
 
         <!-- Shell round 14 (15 Aug 2026): the summary strip used to sit here
              ("Person: … · Unit: … · Approach: …"). The owner asked for it
