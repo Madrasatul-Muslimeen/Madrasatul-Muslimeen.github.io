@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.27",
+    "version": "17.28",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9503,8 +9503,20 @@
     {
       "version": "17.27",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Rules published by the Owner 26 Dec; firestore.rules = deployment file; switch ON",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.28",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J183 step 1 (#2127). Owner: merge then check live.",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9513,8 +9525,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.28",
+  "nextUnallocated": "17.29",
   "nextUnallocatedNote": [
+    "v17.28 was allocated to Eight levels of understanding on the Ayah card, 2026-12-26.",
     "v17.27 was allocated to Owner-only Musnad AI translation tick on, 2026-12-26.",
     "v17.26 was allocated to Study Options reordered, 2026-12-26.",
     "v17.25 was allocated to Word card Forms pop-up full screen, 2026-12-26.",

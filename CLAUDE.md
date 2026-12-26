@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.27 on `main`** (26 Dec 2026 Sydney, shown as "v17.27 - 26.Dec.2026"). The owner-only tick of the Musnad AI translations is on: the Owner published the hadithTranslations Rules (26 Dec 2026), the block is in `firestore.rules`, and the panel under a Musnad hadith shows for the owner only (J-Hadith translations, #2125, #2123, #2137).
+**Current milestone: v17.28 on `main`** (26 Dec 2026 Sydney, shown as "v17.28 - 26.Dec.2026"). The Āyah card marks eight levels of understanding under "Mark Your Level of Understanding"; a saved Done reads as Easy, and nothing saved is rewritten (J183 step 1, #2127).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -48,6 +48,9 @@ Update this file at the end of each job and before you stop.
 
 ## The Owner's rules to keep
 
+- **Merge then check live (26 Dec 2026):** merge a measured-clean change as its own release, tell the Owner what to check on the
+  live app, revert if wrong. A change already reported failing still needs its fix first. (Replaces the ABR-before-merge line.)
+
 - **ABR reviews every PR before merge.** Send the repo and PR number to ABR; merge only after
   it says CLEAR. The session that wrote a change never reviews it.
 - Building work (code, commits, pushes, merging cleared PRs) needs no permission. Design
@@ -128,3 +131,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.25** (2026-12-26): Word card Forms pop-up full screen.
 - **v17.26** (2026-12-26): Study Options reordered.
 - **v17.27** (2026-12-26): Owner-only Musnad AI translation tick on.
+- **v17.28** (2026-12-26): Eight levels of understanding on the Ayah card.

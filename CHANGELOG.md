@@ -25464,3 +25464,7 @@ The Owner (26 Dec 2026, "QR 'Study Options' Modifications ... Show me the study 
 ## v17.27 — 26 Dec 2026 (Sydney) — Owner-only tick of the Musnad AI translations switched on (#2125, #2123, #2137)
 
 The Owner published the `hadithTranslations` Rules on 26 Dec 2026 ("rules published"). This release merges that block into `firestore.rules` (the file is now `docs/proposals/hadith-translations.DEPLOYMENT-candidate.rules`, byte for byte), flips `HADITH_TRANSLATIONS_PUBLISHED` to `true`, and ships the owner-only panel (`hadith-translations-ui.js`, `hadith-translations-model.js`, three functions in `hadith-study-actions.js`, one mount line in `hadith-browser.js`, 8 Bangla strings). The panel draws only for the signed-in owner on a Musnad hadith; readers see no translation until the owner ticks it. No translations are loaded yet. `rules-authorisation-executable` gained a `stripTranslations()` step so its byte-for-byte chain still compares like with like (142/0), and the switch check in `hadith-translations-model.mjs` now pairs "switch ON" with "block in firestore.rules".
+
+## v17.28 — 26 Dec 2026 (Sydney) — Eight levels of understanding on the Āyah card (#2127)
+
+The three difficulty chips are now eight levels (Easy, A little hard, Difficult, Need practice, Didn't understand, Need Reconciliation, Need Clarification, Have questions). `hard` and `practice` keep their ids; six ids are added; an old `done` is read as Easy and not rewritten. The Wheel, hadith cards and teacher's view follow in later releases.
