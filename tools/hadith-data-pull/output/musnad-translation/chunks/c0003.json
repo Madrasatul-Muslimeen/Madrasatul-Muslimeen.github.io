@@ -3,78 +3,198 @@
  "items": {
   "103": {
    "h": "ae78ab81f2",
-   "en": "Chain: Sakan ibn Nafi' al-Bahili; Salih; al-Zuhri. He said: Rabi'ah ibn Darraj told me: that Ali ibn Abi Talib prayed two rak'ahs after the 'asr prayer on the road to Makkah, and Umar observed him and became angry with him, then said: “By Allah, you know that Rasulullah Sallallahu A'laihi Wa Sallam forbade them.”",
-   "bn": "সনদ: সাকান ইবনু নাফি' আল-বাহিলী; সালিহ; আয-যুহরী। তিনি বললেন: রাবী'আহ ইবনু দাররাজ আমাকে জানিয়েছেন: যে আলী ইবনু আবী তালিব মক্কার পথে আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার তাঁকে দেখে তাঁর ওপর ক্ষুব্ধ হলেন, তারপর বললেন: “আল্লাহর কসম, আপনি তো জানেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করেছেন।”",
+   "en": "Sakan ibn Nafi' al-Bahili narrated to us; he said: Salih narrated to us, from al-Zuhri; he said: Rabi'ah ibn Darraj narrated to me: that Ali ibn Abi Talib (RA) prayed two rak'ahs after the 'asr prayer on the road to Makkah, and Umar (RA) observed him and became angry with him, then said: “By Allah, you know that Rasulullah Sallallahu A'laihi Wa Sallam forbade them.”",
+   "bn": "সাকান ইবনু নাফি' আল-বাহিলী আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: সালিহ আমাদের কাছে বর্ণনা করেছেন, আয-যুহরী থেকে; তিনি বললেন: রাবী'আহ ইবনু দাররাজ আমার কাছে বর্ণনা করেছেন: যে আলী ইবনু আবী তালিব (র.আ) মক্কার পথে আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার (র.আ) তাঁকে দেখে তাঁর ওপর ক্ষুব্ধ হলেন, তারপর বললেন: “আল্লাহর কসম, আপনি তো জানেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করেছেন।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Sakan ibn Nafi' al-Bahili; Salih; al-Zuhri. He said: Rabi'ah ibn Darraj told me: that Ali ibn Abi Talib prayed two rak'ahs after the 'asr prayer on the road to Makkah, and Umar observed him and became angry with him, then said: “By Allah, you know that Rasulullah Sallallahu A'laihi Wa Sallam forbade them.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: সাকান ইবনু নাফি' আল-বাহিলী; সালিহ; আয-যুহরী। তিনি বললেন: রাবী'আহ ইবনু দাররাজ আমাকে জানিয়েছেন: যে আলী ইবনু আবী তালিব মক্কার পথে আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার তাঁকে দেখে তাঁর ওপর ক্ষুব্ধ হলেন, তারপর বললেন: “আল্লাহর কসম, আপনি তো জানেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করেছেন।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "104": {
    "h": "120af63327",
-   "en": "Chain: Muhammad ibn Yazid; Muhammad ibn Ishaq. He said: al-Ala ibn Abd al-Rahman ibn Ya'qub narrated to us; from a man of Quraysh of Banu Sahm; from a man of them called Majidah. He said: I wrestled with a boy in Makkah and he bit my ear and cut part of it — or I bit his ear and cut part of it. When Abu Bakr (RA) came to us for Hajj, we brought the matter to him, and he said: “Take them both to Umar ibn al-Khattab; if the one who wounded has reached an age at which retaliation may be taken from him, let retaliation be taken.” He said: When we were brought to Umar he looked at us and said: “Yes, this one has reached an age at which retaliation may be taken from him. Call a cupper for me.” When he mentioned the cupper, he said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘I have given my maternal aunt a boy, and I hope that Allah will bless her in him, and I have forbidden her to make him a cupper, a butcher or a goldsmith.’”",
-   "bn": "সনদ: মুহাম্মাদ ইবনু ইয়াযীদ; মুহাম্মাদ ইবনু ইসহাক। তিনি বললেন: আল-আলা ইবনু আবদির রহমান ইবনি ইয়া'কূব আমাদের কাছে বর্ণনা করেছেন; বনূ সাহমের একজন কুরাইশী ব্যক্তি থেকে; তাদেরই একজন, যাকে মাজিদাহ বলা হতো, তার থেকে। তিনি বললেন: আমি মক্কায় একটি বালকের সঙ্গে কুস্তি লড়লাম, সে আমার কানে কামড় দিল এবং তার কিছু অংশ কেটে ফেলল — অথবা আমি তার কানে কামড় দিলাম এবং তার কিছু অংশ কেটে ফেললাম। আবূ বকর (র.আ) যখন হজের জন্য আমাদের কাছে এলেন, আমরা বিষয়টি তাঁর কাছে উত্থাপন করলাম, তিনি বললেন: “এদের দুজনকে উমার ইবনুল খাত্তাবের কাছে নিয়ে যাও; আঘাতকারী যদি এমন বয়সে পৌঁছে থাকে যে তার কাছ থেকে কিসাস নেওয়া যায়, তবে কিসাস নেওয়া হোক।” তিনি বললেন: আমাদের যখন উমারের কাছে নিয়ে যাওয়া হলো, তিনি আমাদের দিকে তাকালেন এবং বললেন: “হ্যাঁ, এ এমন বয়সে পৌঁছেছে যে তার কাছ থেকে কিসাস নেওয়া যায়। আমার জন্য একজন শিঙ্গা প্রয়োগকারীকে ডাকো।” যখন তিনি শিঙ্গা প্রয়োগকারীর কথা বললেন, তখন বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আমি আমার খালাকে একটি বালক দিয়েছি, আর আমি আশা করি আল্লাহ তাকে তাতে বরকত দেবেন; আর আমি তাকে নিষেধ করেছি তাকে শিঙ্গা প্রয়োগকারী, কসাই বা স্বর্ণকার বানাতে।’”",
+   "en": "Muhammad ibn Yazid narrated to us; Muhammad ibn Ishaq narrated to us; he said: al-Ala ibn Abd al-Rahman ibn Ya'qub narrated to us, from a man of Quraysh of Banu Sahm, from a man of them called Majidah; he said: I wrestled with a boy in Makkah and he bit my ear and cut part of it — or I bit his ear and cut part of it. When Abu Bakr (RA) came to us for Hajj, we brought the matter to him, and he said: “Take them both to Umar ibn al-Khattab (RA); if the one who wounded has reached an age at which retaliation may be taken from him, let retaliation be taken.” He said: When we were brought to Umar (RA) he looked at us and said: “Yes, this one has reached an age at which retaliation may be taken from him. Call a cupper for me.” When he mentioned the cupper, he said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘I have given my maternal aunt a boy, and I hope that Allah will bless her in him, and I have forbidden her to make him a cupper, a butcher or a goldsmith.’”",
+   "bn": "মুহাম্মাদ ইবনু ইয়াযীদ আমাদের কাছে বর্ণনা করেছেন; মুহাম্মাদ ইবনু ইসহাক আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আল-আলা ইবনু আবদির রহমান ইবনি ইয়া'কূব আমাদের কাছে বর্ণনা করেছেন, বনূ সাহমের একজন কুরাইশী ব্যক্তি থেকে, তাদেরই একজন, যাকে মাজিদাহ বলা হতো, তার থেকে; তিনি বললেন: আমি মক্কায় একটি বালকের সঙ্গে কুস্তি লড়লাম, সে আমার কানে কামড় দিল এবং তার কিছু অংশ কেটে ফেলল — অথবা আমি তার কানে কামড় দিলাম এবং তার কিছু অংশ কেটে ফেললাম। আবূ বকর (র.আ) যখন হজের জন্য আমাদের কাছে এলেন, আমরা বিষয়টি তাঁর কাছে উত্থাপন করলাম, তিনি বললেন: “এদের দুজনকে উমার ইবনুল খাত্তাব (র.আ)-এর কাছে নিয়ে যাও; আঘাতকারী যদি এমন বয়সে পৌঁছে থাকে যে তার কাছ থেকে কিসাস নেওয়া যায়, তবে কিসাস নেওয়া হোক।” তিনি বললেন: আমাদের যখন উমার (র.আ)-এর কাছে নিয়ে যাওয়া হলো, তিনি আমাদের দিকে তাকালেন এবং বললেন: “হ্যাঁ, এ এমন বয়সে পৌঁছেছে যে তার কাছ থেকে কিসাস নেওয়া যায়। আমার জন্য একজন শিঙ্গা প্রয়োগকারীকে ডাকো।” যখন তিনি শিঙ্গা প্রয়োগকারীর কথা বললেন, তখন বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আমি আমার খালাকে একটি বালক দিয়েছি, আর আমি আশা করি আল্লাহ তাকে তাতে বরকত দেবেন; আর আমি তাকে নিষেধ করেছি তাকে শিঙ্গা প্রয়োগকারী, কসাই বা স্বর্ণকার বানাতে।’”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Muhammad ibn Yazid; Muhammad ibn Ishaq. He said: al-Ala ibn Abd al-Rahman ibn Ya'qub narrated to us; from a man of Quraysh of Banu Sahm; from a man of them called Majidah. He said: I wrestled with a boy in Makkah and he bit my ear and cut part of it — or I bit his ear and cut part of it. When Abu Bakr (RA) came to us for Hajj, we brought the matter to him, and he said: “Take them both to Umar ibn al-Khattab; if the one who wounded has reached an age at which retaliation may be taken from him, let retaliation be taken.” He said: When we were brought to Umar he looked at us and said: “Yes, this one has reached an age at which retaliation may be taken from him. Call a cupper for me.” When he mentioned the cupper, he said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘I have given my maternal aunt a boy, and I hope that Allah will bless her in him, and I have forbidden her to make him a cupper, a butcher or a goldsmith.’”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: মুহাম্মাদ ইবনু ইয়াযীদ; মুহাম্মাদ ইবনু ইসহাক। তিনি বললেন: আল-আলা ইবনু আবদির রহমান ইবনি ইয়া'কূব আমাদের কাছে বর্ণনা করেছেন; বনূ সাহমের একজন কুরাইশী ব্যক্তি থেকে; তাদেরই একজন, যাকে মাজিদাহ বলা হতো, তার থেকে। তিনি বললেন: আমি মক্কায় একটি বালকের সঙ্গে কুস্তি লড়লাম, সে আমার কানে কামড় দিল এবং তার কিছু অংশ কেটে ফেলল — অথবা আমি তার কানে কামড় দিলাম এবং তার কিছু অংশ কেটে ফেললাম। আবূ বকর (র.আ) যখন হজের জন্য আমাদের কাছে এলেন, আমরা বিষয়টি তাঁর কাছে উত্থাপন করলাম, তিনি বললেন: “এদের দুজনকে উমার ইবনুল খাত্তাবের কাছে নিয়ে যাও; আঘাতকারী যদি এমন বয়সে পৌঁছে থাকে যে তার কাছ থেকে কিসাস নেওয়া যায়, তবে কিসাস নেওয়া হোক।” তিনি বললেন: আমাদের যখন উমারের কাছে নিয়ে যাওয়া হলো, তিনি আমাদের দিকে তাকালেন এবং বললেন: “হ্যাঁ, এ এমন বয়সে পৌঁছেছে যে তার কাছ থেকে কিসাস নেওয়া যায়। আমার জন্য একজন শিঙ্গা প্রয়োগকারীকে ডাকো।” যখন তিনি শিঙ্গা প্রয়োগকারীর কথা বললেন, তখন বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আমি আমার খালাকে একটি বালক দিয়েছি, আর আমি আশা করি আল্লাহ তাকে তাতে বরকত দেবেন; আর আমি তাকে নিষেধ করেছি তাকে শিঙ্গা প্রয়োগকারী, কসাই বা স্বর্ণকার বানাতে।’”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "105": {
    "h": "64596595ee",
-   "en": "Chain: Ya'qub; my father; Ibn Ishaq. He said: and al-Ala ibn Abd al-Rahman narrated to me; from a man of Banu Sahm; from Ibn Majidah al-Sahmi, that he said: Abu Bakr performed Hajj with us during his caliphate… and he mentioned the hadith.",
-   "bn": "সনদ: ইয়া'কূব; আমার পিতা; ইবনু ইসহাক। তিনি বললেন: এবং আল-আলা ইবনু আবদির রহমান আমার কাছে বর্ণনা করেছেন; বনূ সাহমের এক ব্যক্তি থেকে; ইবনু মাজিদাহ আস-সাহমী থেকে, যে তিনি বললেন: আবূ বকর তাঁর খিলাফতকালে আমাদের সঙ্গে হজ করলেন… এরপর তিনি হাদীসটি উল্লেখ করলেন।",
+   "en": "Ya'qub narrated to us; my father narrated to us, from Ibn Ishaq; he said: and al-Ala ibn Abd al-Rahman narrated to me, from a man of Banu Sahm, from Ibn Majidah al-Sahmi, that he said: Abu Bakr (RA) performed Hajj with us during his caliphate… and he mentioned the hadith.",
+   "bn": "ইয়া'কূব আমাদের কাছে বর্ণনা করেছেন; আমার পিতা আমাদের কাছে বর্ণনা করেছেন, ইবনু ইসহাক থেকে; তিনি বললেন: আর আল-আলা ইবনু আবদির রহমান আমার কাছে বর্ণনা করেছেন, বনূ সাহমের এক ব্যক্তি থেকে, ইবনু মাজিদাহ আস-সাহমী থেকে, যে তিনি বললেন: আবূ বকর (র.আ) তাঁর খিলাফতকালে আমাদের সঙ্গে হজ করলেন… এরপর তিনি হাদীসটি উল্লেখ করলেন।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Ya'qub; my father; Ibn Ishaq. He said: and al-Ala ibn Abd al-Rahman narrated to me; from a man of Banu Sahm; from Ibn Majidah al-Sahmi, that he said: Abu Bakr performed Hajj with us during his caliphate… and he mentioned the hadith."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: ইয়া'কূব; আমার পিতা; ইবনু ইসহাক। তিনি বললেন: এবং আল-আলা ইবনু আবদির রহমান আমার কাছে বর্ণনা করেছেন; বনূ সাহমের এক ব্যক্তি থেকে; ইবনু মাজিদাহ আস-সাহমী থেকে, যে তিনি বললেন: আবূ বকর তাঁর খিলাফতকালে আমাদের সঙ্গে হজ করলেন… এরপর তিনি হাদীসটি উল্লেখ করলেন।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "106": {
    "h": "5260be240b",
-   "en": "Chain: Ubaydah ibn Humayd; Dawud ibn Abi Hind; Abu Nadrah; Abu Sa'id. He said: Umar addressed the people and said: “Allah, the Mighty and Majestic, permitted His Nabi Sallallahu A'laihi Wa Sallam whatever He willed, and the Nabi of Allah Sallallahu A'laihi Wa Sallam has gone his way. So complete the Hajj and the 'umrah as Allah, the Mighty and Majestic, has commanded you, and guard the chastity of these women.”",
-   "bn": "সনদ: উবাইদাহ ইবনু হুমাইদ; দাঊদ ইবনু আবী হিন্দ; আবূ নাদরাহ; আবূ সা'ঈদ। তিনি বললেন: উমার লোকদের উদ্দেশে খুতবা দিলেন এবং বললেন: “মহিমান্বিত ও মহাসম্মানিত আল্লাহ তাঁর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে যা ইচ্ছা তা অনুমতি দিয়েছিলেন, আর আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর পথে চলে গেছেন। তাই মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের যেমন আদেশ করেছেন, তেমন হজ ও উমরা পূর্ণ করো, আর এই নারীদের সতীত্ব রক্ষা করো।”",
+   "en": "Ubaydah ibn Humayd narrated to us, from Dawud ibn Abi Hind, from Abu Nadrah, from Abu Sa'id (RA). He said: Umar (RA) addressed the people and said: “Allah, the Mighty and Majestic, permitted His Nabi Sallallahu A'laihi Wa Sallam whatever He willed, and the Nabi of Allah Sallallahu A'laihi Wa Sallam has gone his way. So complete the Hajj and the 'umrah as Allah, the Mighty and Majestic, has commanded you, and guard the chastity of these women.”",
+   "bn": "উবাইদাহ ইবনু হুমাইদ আমাদের কাছে বর্ণনা করেছেন, দাঊদ ইবনু আবী হিন্দ থেকে, আবূ নাদরাহ থেকে, আবূ সা'ঈদ (র.আ) থেকে। তিনি বললেন: উমার (র.আ) লোকদের উদ্দেশে খুতবা দিলেন এবং বললেন: “মহিমান্বিত ও মহাসম্মানিত আল্লাহ তাঁর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে যা ইচ্ছা তা অনুমতি দিয়েছিলেন, আর আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর পথে চলে গেছেন। তাই মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের যেমন আদেশ করেছেন, তেমন হজ ও উমরা পূর্ণ করো, আর এই নারীদের সতীত্ব রক্ষা করো।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Ubaydah ibn Humayd; Dawud ibn Abi Hind; Abu Nadrah; Abu Sa'id. He said: Umar addressed the people and said: “Allah, the Mighty and Majestic, permitted His Nabi Sallallahu A'laihi Wa Sallam whatever He willed, and the Nabi of Allah Sallallahu A'laihi Wa Sallam has gone his way. So complete the Hajj and the 'umrah as Allah, the Mighty and Majestic, has commanded you, and guard the chastity of these women.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: উবাইদাহ ইবনু হুমাইদ; দাঊদ ইবনু আবী হিন্দ; আবূ নাদরাহ; আবূ সা'ঈদ। তিনি বললেন: উমার লোকদের উদ্দেশে খুতবা দিলেন এবং বললেন: “মহিমান্বিত ও মহাসম্মানিত আল্লাহ তাঁর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে যা ইচ্ছা তা অনুমতি দিয়েছিলেন, আর আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর পথে চলে গেছেন। তাই মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের যেমন আদেশ করেছেন, তেমন হজ ও উমরা পূর্ণ করো, আর এই নারীদের সতীত্ব রক্ষা করো।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Abu Sa'id: the Arabic gives only the kunyah; presumed Abu Sa'id al-Khudri (RA), not stated in the text, so not added."
    }
   },
   "107": {
    "h": "494f2fac07",
-   "en": "Chain: Ubaydah ibn Humayd; Ubaydullah ibn Umar; Nafi'; Ibn Umar; Umar ibn al-Khattab (RA). He said: Rasulullah Sallallahu A'laihi Wa Sallam was asked: “May a man sleep when he is in a state of sexual impurity?” He said: “Yes, if he performs wudu.”",
-   "bn": "সনদ: উবাইদাহ ইবনু হুমাইদ; উবাইদুল্লাহ ইবনু উমার; নাফি'; ইবনু উমার; উমার ইবনুল খাত্তাব (র.আ)। তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে জিজ্ঞাসা করা হলো: “কেউ জানাবাতের অবস্থায় ঘুমাতে পারে কি?” তিনি বললেন: “হ্যাঁ, যদি উযূ করে।”",
+   "en": "Ubaydah ibn Humayd narrated to us; Ubaydullah ibn Umar narrated to me, from Nafi', from Ibn Umar (RA), from Umar ibn al-Khattab (RA). He said: Rasulullah Sallallahu A'laihi Wa Sallam was asked: “May a man sleep when he is in a state of sexual impurity?” He said: “Yes, if he performs wudu.”",
+   "bn": "উবাইদাহ ইবনু হুমাইদ আমাদের কাছে বর্ণনা করেছেন; উবাইদুল্লাহ ইবনু উমার আমার কাছে বর্ণনা করেছেন, নাফি' থেকে, ইবনু উমার (র.আ) থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে জিজ্ঞাসা করা হলো: “কেউ জানাবাতের অবস্থায় ঘুমাতে পারে কি?” তিনি বললেন: “হ্যাঁ, যদি উযূ করে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Ubaydah ibn Humayd; Ubaydullah ibn Umar; Nafi'; Ibn Umar; Umar ibn al-Khattab (RA). He said: Rasulullah Sallallahu A'laihi Wa Sallam was asked: “May a man sleep when he is in a state of sexual impurity?” He said: “Yes, if he performs wudu.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: উবাইদাহ ইবনু হুমাইদ; উবাইদুল্লাহ ইবনু উমার; নাফি'; ইবনু উমার; উমার ইবনুল খাত্তাব (র.আ)। তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে জিজ্ঞাসা করা হলো: “কেউ জানাবাতের অবস্থায় ঘুমাতে পারে কি?” তিনি বললেন: “হ্যাঁ, যদি উযূ করে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "108": {
    "h": "6b5adb6805",
-   "en": "Chain: al-Hasan ibn Yahya; Ibn al-Mubarak; Ma'mar; al-Zuhri; Rabi'ah ibn Darraj: that Ali (RA) prayed two rak'ahs after the 'asr prayer, and Umar became angry with him and said: “Do you not know that Rasulullah Sallallahu A'laihi Wa Sallam used to forbid them?”",
-   "bn": "সনদ: আল-হাসান ইবনু ইয়াহইয়া; ইবনুল মুবারক; মা'মার; আয-যুহরী; রাবী'আহ ইবনু দাররাজ: যে আলী (র.আ) আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার তাঁর ওপর ক্ষুব্ধ হলেন এবং বললেন: “আপনি কি জানেন না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করতেন?”",
+   "en": "al-Hasan ibn Yahya narrated to us; he said: Ibn al-Mubarak informed us; he said: Ma'mar narrated to us, from al-Zuhri, from Rabi'ah ibn Darraj: that Ali (RA) prayed two rak'ahs after the 'asr prayer, and Umar (RA) became angry with him and said: “Do you not know that Rasulullah Sallallahu A'laihi Wa Sallam used to forbid them?”",
+   "bn": "আল-হাসান ইবনু ইয়াহইয়া আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: ইবনুল মুবারক আমাদেরকে সংবাদ দিয়েছেন; তিনি বললেন: মা'মার আমাদের কাছে বর্ণনা করেছেন, আয-যুহরী থেকে, রাবী'আহ ইবনু দাররাজ থেকে: যে আলী (র.আ) আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার (র.আ) তাঁর ওপর ক্ষুব্ধ হলেন এবং বললেন: “আপনি কি জানেন না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করতেন?”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: al-Hasan ibn Yahya; Ibn al-Mubarak; Ma'mar; al-Zuhri; Rabi'ah ibn Darraj: that Ali (RA) prayed two rak'ahs after the 'asr prayer, and Umar became angry with him and said: “Do you not know that Rasulullah Sallallahu A'laihi Wa Sallam used to forbid them?”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আল-হাসান ইবনু ইয়াহইয়া; ইবনুল মুবারক; মা'মার; আয-যুহরী; রাবী'আহ ইবনু দাররাজ: যে আলী (র.আ) আসরের পর দুই রাক'আত সালাত আদায় করলেন, উমার তাঁর ওপর ক্ষুব্ধ হলেন এবং বললেন: “আপনি কি জানেন না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এ দুটি নিষেধ করতেন?”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "109": {
    "h": "ad2e2e2f95",
-   "en": "Chain: Abu al-Mughirah; Safwan; Shurayh ibn Ubayd. He said: Umar ibn al-Khattab said: “I went out to confront Rasulullah Sallallahu A'laihi Wa Sallam before I accepted Islam, and found that he had preceded me to the mosque, so I stood behind him. He began Surah al-Haqqah, and I began to marvel at the composition of the Qur'an. I said: ‘By Allah, this is a poet, as Quraysh said.’ He recited: {Indeed, it is the speech of a noble messenger. And it is not the speech of a poet; little do you believe}. I said: ‘A soothsayer.’ He recited: {Nor the speech of a soothsayer; little do you remember. A revelation from the Rabb of the worlds. And if he had made up about Us some sayings, We would have seized him by the right hand; then We would have cut from him the aorta; and none of you could have withheld Us from him} [al-Haqqah: 42-47], to the end of the surah. And Islam fell into my heart in every way.”",
-   "bn": "সনদ: আবুল মুগীরাহ; সাফওয়ান; শুরাইহ ইবনু উবাইদ। তিনি বললেন: উমার ইবনুল খাত্তাব বললেন: “আমি ইসলাম গ্রহণের আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের মুখোমুখি হতে বের হলাম, গিয়ে দেখলাম তিনি আমার আগেই মসজিদে পৌঁছে গেছেন, তাই আমি তাঁর পেছনে দাঁড়ালাম। তিনি সূরা আল-হাক্কাহ শুরু করলেন, আর আমি কুরআনের বিন্যাসে বিস্মিত হতে লাগলাম। আমি বললাম: ‘আল্লাহর কসম, এ তো কবি, যেমন কুরাইশ বলেছে।’ তিনি তিলাওয়াত করলেন: {নিশ্চয়ই এটি এক সম্মানিত রাসূলের বাণী। আর এটি কোনো কবির বাণী নয়; তোমরা খুব কমই ঈমান আনো}। আমি বললাম: ‘গণক।’ তিনি তিলাওয়াত করলেন: {আর এটি কোনো গণকের কথাও নয়; তোমরা খুব কমই উপদেশ গ্রহণ করো। এটি সমগ্র জগতের রবের পক্ষ থেকে অবতীর্ণ। আর সে যদি আমাদের ওপর কিছু কথা রচনা করে চালাত, তবে অবশ্যই আমরা তাকে ডান হাত ধরে পাকড়াও করতাম; তারপর অবশ্যই তার জীবনধমনী কেটে দিতাম; তখন তোমাদের কেউই তাকে রক্ষা করতে পারত না} [আল-হাক্কাহ: ৪২-৪৭] সূরার শেষ পর্যন্ত। আর ইসলাম আমার হৃদয়ে সর্বতোভাবে স্থান করে নিল।”",
+   "en": "Abu al-Mughirah narrated to us; Safwan narrated to us; Shurayh ibn Ubayd narrated to us; he said: Umar ibn al-Khattab (RA) said: “I went out to confront Rasulullah Sallallahu A'laihi Wa Sallam before I accepted Islam, and found that he had preceded me to the mosque, so I stood behind him. He began Surah al-Haqqah, and I began to marvel at the composition of the Qur'an. I said: ‘By Allah, this is a poet, as Quraysh said.’ He recited: {Indeed, it is the speech of a noble messenger. And it is not the speech of a poet; little do you believe}. I said: ‘A soothsayer.’ He recited: {Nor the speech of a soothsayer; little do you remember. A revelation from the Rabb of the worlds. And if he had made up about Us some sayings, We would have seized him by the right hand; then We would have cut from him the aorta; and none of you could have withheld Us from him} [al-Haqqah: 42-47], to the end of the surah. And Islam fell into my heart in every way.”",
+   "bn": "আবুল মুগীরাহ আমাদের কাছে বর্ণনা করেছেন; সাফওয়ান আমাদের কাছে বর্ণনা করেছেন; শুরাইহ ইবনু উবাইদ আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: উমার ইবনুল খাত্তাব (র.আ) বললেন: “আমি ইসলাম গ্রহণের আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের মুখোমুখি হতে বের হলাম, গিয়ে দেখলাম তিনি আমার আগেই মসজিদে পৌঁছে গেছেন, তাই আমি তাঁর পেছনে দাঁড়ালাম। তিনি সূরা আল-হাক্কাহ শুরু করলেন, আর আমি কুরআনের বিন্যাসে বিস্মিত হতে লাগলাম। আমি বললাম: ‘আল্লাহর কসম, এ তো কবি, যেমন কুরাইশ বলেছে।’ তিনি তিলাওয়াত করলেন: {নিশ্চয়ই এটি এক সম্মানিত রাসূলের বাণী। আর এটি কোনো কবির বাণী নয়; তোমরা খুব কমই ঈমান আনো}। আমি বললাম: ‘গণক।’ তিনি তিলাওয়াত করলেন: {আর এটি কোনো গণকের কথাও নয়; তোমরা খুব কমই উপদেশ গ্রহণ করো। এটি সমগ্র জগতের রবের পক্ষ থেকে অবতীর্ণ। আর সে যদি আমাদের ওপর কিছু কথা রচনা করে চালাত, তবে অবশ্যই আমরা তাকে ডান হাত ধরে পাকড়াও করতাম; তারপর অবশ্যই তার জীবনধমনী কেটে দিতাম; তখন তোমাদের কেউই তাকে রক্ষা করতে পারত না} [আল-হাক্কাহ: ৪২-৪৭] সূরার শেষ পর্যন্ত। আর ইসলাম আমার হৃদয়ে সর্বতোভাবে স্থান করে নিল।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Mughirah; Safwan; Shurayh ibn Ubayd. He said: Umar ibn al-Khattab said: “I went out to confront Rasulullah Sallallahu A'laihi Wa Sallam before I accepted Islam, and found that he had preceded me to the mosque, so I stood behind him. He began Surah al-Haqqah, and I began to marvel at the composition of the Qur'an. I said: ‘By Allah, this is a poet, as Quraysh said.’ He recited: {Indeed, it is the speech of a noble messenger. And it is not the speech of a poet; little do you believe}. I said: ‘A soothsayer.’ He recited: {Nor the speech of a soothsayer; little do you remember. A revelation from the Rabb of the worlds. And if he had made up about Us some sayings, We would have seized him by the right hand; then We would have cut from him the aorta; and none of you could have withheld Us from him} [al-Haqqah: 42-47], to the end of the surah. And Islam fell into my heart in every way.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল মুগীরাহ; সাফওয়ান; শুরাইহ ইবনু উবাইদ। তিনি বললেন: উমার ইবনুল খাত্তাব বললেন: “আমি ইসলাম গ্রহণের আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের মুখোমুখি হতে বের হলাম, গিয়ে দেখলাম তিনি আমার আগেই মসজিদে পৌঁছে গেছেন, তাই আমি তাঁর পেছনে দাঁড়ালাম। তিনি সূরা আল-হাক্কাহ শুরু করলেন, আর আমি কুরআনের বিন্যাসে বিস্মিত হতে লাগলাম। আমি বললাম: ‘আল্লাহর কসম, এ তো কবি, যেমন কুরাইশ বলেছে।’ তিনি তিলাওয়াত করলেন: {নিশ্চয়ই এটি এক সম্মানিত রাসূলের বাণী। আর এটি কোনো কবির বাণী নয়; তোমরা খুব কমই ঈমান আনো}। আমি বললাম: ‘গণক।’ তিনি তিলাওয়াত করলেন: {আর এটি কোনো গণকের কথাও নয়; তোমরা খুব কমই উপদেশ গ্রহণ করো। এটি সমগ্র জগতের রবের পক্ষ থেকে অবতীর্ণ। আর সে যদি আমাদের ওপর কিছু কথা রচনা করে চালাত, তবে অবশ্যই আমরা তাকে ডান হাত ধরে পাকড়াও করতাম; তারপর অবশ্যই তার জীবনধমনী কেটে দিতাম; তখন তোমাদের কেউই তাকে রক্ষা করতে পারত না} [আল-হাক্কাহ: ৪২-৪৭] সূরার শেষ পর্যন্ত। আর ইসলাম আমার হৃদয়ে সর্বতোভাবে স্থান করে নিল।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "110": {
    "h": "3bceb35bd8",
-   "en": "Chain: Abu al-Mughirah and Isam ibn Khalid, they said: Safwan narrated to us; Shurayh ibn Ubayd and Rashid ibn Sa'd and others. They said: When Umar ibn al-Khattab reached Sargh he was told that there was a severe plague in Sham. He said: “It has reached me that the plague is severe in Sham, and I said: if my appointed time reaches me while Abu Ubaydah ibn al-Jarrah is alive, I will appoint him as successor; and if Allah asks me: ‘Why did you appoint him over the Ummah of Muhammad Sallallahu A'laihi Wa Sallam?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: Every nabi has a trusted one (amin), and my trusted one is Abu Ubaydah ibn al-Jarrah.’” The people disapproved of that and said: “What of the elite ('uliya) of Quraysh —” meaning Banu Fihr. Then he said: “And if my appointed time reaches me after Abu Ubaydah has died, I will appoint Mu'adh ibn Jabal; and if my Rabb, the Mighty and Majestic, asks me: ‘Why did you appoint him?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: He will be gathered on the Day of Resurrection before the scholars by a stone's throw (nabdhah).’” . . . . . . . . . . . . . . . . . .",
-   "bn": "সনদ: আবুল মুগীরাহ ও ইসাম ইবনু খালিদ, তাঁরা দুজন বললেন: সাফওয়ান আমাদের কাছে বর্ণনা করেছেন; শুরাইহ ইবনু উবাইদ ও রাশিদ ইবনু সা'দ এবং অন্যরা। তাঁরা বললেন: উমার ইবনুল খাত্তাব যখন সারগ-এ পৌঁছলেন, তাঁকে জানানো হলো যে শামে ভয়াবহ মহামারি দেখা দিয়েছে। তিনি বললেন: “আমার কাছে খবর পৌঁছেছে যে শামে মহামারি তীব্র, তখন আমি বললাম: আবূ উবাইদাহ ইবনুল জাররাহ জীবিত থাকা অবস্থায় যদি আমার মৃত্যুর সময় এসে যায়, তবে আমি তাঁকে উত্তরসূরি নিযুক্ত করব; আর আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘তুমি কেন তাঁকে মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের উম্মতের ওপর নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: প্রত্যেক নবীর একজন আমীন (বিশ্বস্ত) থাকে, আর আমার আমীন আবূ উবাইদাহ ইবনুল জাররাহ।’” লোকেরা তা অপছন্দ করল এবং বলল: “কুরাইশের সম্ভ্রান্তদের (উলইয়া) কী হবে —” তারা বনূ ফিহর বোঝাচ্ছিল। তারপর তিনি বললেন: “আর যদি আবূ উবাইদাহ ইন্তেকাল করার পর আমার মৃত্যুর সময় আসে, তবে আমি মু'আয ইবনু জাবালকে উত্তরসূরি নিযুক্ত করব; আর আমার রব মহিমান্বিত ও মহাসম্মানিত আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘কেন তুমি তাঁকে নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: কিয়ামতের দিন তিনি আলেমদের সামনে এক পাথর নিক্ষেপ-দূরত্বে (নাবযাহ) সমবেত হবেন।’” . . . . . . . . . . . . . . . . . .",
+   "en": "Abu al-Mughirah and Isam ibn Khalid narrated to us; the two said: Safwan narrated to us, from Shurayh ibn Ubayd and Rashid ibn Sa'd and others besides them; they said: When Umar ibn al-Khattab (RA) reached Sargh he was told that there was a severe plague in Sham. He said: “It has reached me that the plague is severe in Sham, and I said: if my appointed time reaches me while Abu Ubaydah ibn al-Jarrah (RA) is alive, I will appoint him as successor; and if Allah asks me: ‘Why did you appoint him over the Ummah of Muhammad Sallallahu A'laihi Wa Sallam?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: Every nabi has a trusted one (amin), and my trusted one is Abu Ubaydah ibn al-Jarrah (RA).’” The people disapproved of that and said: “What of the elite ('uliya) of Quraysh —” meaning Banu Fihr. Then he said: “And if my appointed time reaches me after Abu Ubaydah (RA) has died, I will appoint Mu'adh ibn Jabal (RA); and if my Rabb, the Mighty and Majestic, asks me: ‘Why did you appoint him?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: He will be gathered on the Day of Resurrection before the scholars by a stone's throw (nabdhah).’” . . . . . . . . . . . . . . . . . .",
+   "bn": "আবুল মুগীরাহ ও ইসাম ইবনু খালিদ আমাদের কাছে বর্ণনা করেছেন; তাঁরা দুজন বললেন: সাফওয়ান আমাদের কাছে বর্ণনা করেছেন, শুরাইহ ইবনু উবাইদ ও রাশিদ ইবনু সা'দ এবং তাঁদের ছাড়া অন্যদের থেকে; তাঁরা বললেন: উমার ইবনুল খাত্তাব (র.আ) যখন সারগ-এ পৌঁছলেন, তাঁকে জানানো হলো যে শামে ভয়াবহ মহামারি দেখা দিয়েছে। তিনি বললেন: “আমার কাছে খবর পৌঁছেছে যে শামে মহামারি তীব্র, তখন আমি বললাম: আবূ উবাইদাহ ইবনুল জাররাহ (র.আ) জীবিত থাকা অবস্থায় যদি আমার মৃত্যুর সময় এসে যায়, তবে আমি তাঁকে উত্তরসূরি নিযুক্ত করব; আর আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘তুমি কেন তাঁকে মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের উম্মতের ওপর নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: প্রত্যেক নবীর একজন আমীন (বিশ্বস্ত) থাকে, আর আমার আমীন আবূ উবাইদাহ ইবনুল জাররাহ (র.আ)।’” লোকেরা তা অপছন্দ করল এবং বলল: “কুরাইশের সম্ভ্রান্তদের (উলইয়া) কী হবে —” তারা বনূ ফিহর বোঝাচ্ছিল। তারপর তিনি বললেন: “আর যদি আবূ উবাইদাহ (র.আ) ইন্তেকাল করার পর আমার মৃত্যুর সময় আসে, তবে আমি মু'আয ইবনু জাবাল (র.আ)-কে উত্তরসূরি নিযুক্ত করব; আর আমার রব মহিমান্বিত ও মহাসম্মানিত আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘কেন তুমি তাঁকে নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: কিয়ামতের দিন তিনি আলেমদের সামনে এক পাথর নিক্ষেপ-দূরত্বে (নাবযাহ) সমবেত হবেন।’” . . . . . . . . . . . . . . . . . .",
    "hist": [
     {
      "pass": 1,
@@ -85,218 +205,578 @@
      "pass": 1,
      "f": "bn",
      "was": "সনদ: আবুল মুগীরাহ ও ইসাম ইবনু খালিদ, তাঁরা দুজন বললেন: সাফওয়ান আমাদের কাছে বর্ণনা করেছেন; শুরাইহ ইবনু উবাইদ ও রাশিদ ইবনু সা'দ এবং অন্যরা। তাঁরা বললেন: উমার ইবনুল খাত্তাব যখন সারগ-এ পৌঁছলেন, তাঁকে জানানো হলো যে শামে ভয়াবহ মহামারি দেখা দিয়েছে। তিনি বললেন: “আমার কাছে খবর পৌঁছেছে যে শামে মহামারি তীব্র, তখন আমি বললাম: আবূ উবাইদাহ ইবনুল জাররাহ জীবিত থাকা অবস্থায় যদি আমার মৃত্যুর সময় এসে যায়, তবে আমি তাঁকে উত্তরসূরি নিযুক্ত করব; আর আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘তুমি কেন তাঁকে মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের উম্মতের ওপর নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: প্রত্যেক নবীর একজন আমীন (বিশ্বস্ত) থাকে, আর আমার আমীন আবূ উবাইদাহ ইবনুল জাররাহ।’” লোকেরা তা অপছন্দ করল এবং বলল: “কুরাইশের (লোকদের) কী হবে —” তারা বনূ ফিহর বোঝাচ্ছিল। তারপর তিনি বললেন: “আর যদি আবূ উবাইদাহ ইন্তেকাল করার পর আমার মৃত্যুর সময় আসে, তবে আমি মু'আয ইবনু জাবালকে উত্তরসূরি নিযুক্ত করব; আর আমার রব মহিমান্বিত ও মহাসম্মানিত আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘কেন তুমি তাঁকে নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: কিয়ামতের দিন তিনি আলেমদের সামনে এক পাথর নিক্ষেপ-দূরত্বে (নাবযাহ) সমবেত হবেন।’” . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Mughirah and Isam ibn Khalid, they said: Safwan narrated to us; Shurayh ibn Ubayd and Rashid ibn Sa'd and others. They said: When Umar ibn al-Khattab reached Sargh he was told that there was a severe plague in Sham. He said: “It has reached me that the plague is severe in Sham, and I said: if my appointed time reaches me while Abu Ubaydah ibn al-Jarrah is alive, I will appoint him as successor; and if Allah asks me: ‘Why did you appoint him over the Ummah of Muhammad Sallallahu A'laihi Wa Sallam?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: Every nabi has a trusted one (amin), and my trusted one is Abu Ubaydah ibn al-Jarrah.’” The people disapproved of that and said: “What of the elite ('uliya) of Quraysh —” meaning Banu Fihr. Then he said: “And if my appointed time reaches me after Abu Ubaydah has died, I will appoint Mu'adh ibn Jabal; and if my Rabb, the Mighty and Majestic, asks me: ‘Why did you appoint him?’ I will say: ‘I heard Your Messenger Sallallahu A'laihi Wa Sallam say: He will be gathered on the Day of Resurrection before the scholars by a stone's throw (nabdhah).’” . . . . . . . . . . . . . . . . . ."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল মুগীরাহ ও ইসাম ইবনু খালিদ, তাঁরা দুজন বললেন: সাফওয়ান আমাদের কাছে বর্ণনা করেছেন; শুরাইহ ইবনু উবাইদ ও রাশিদ ইবনু সা'দ এবং অন্যরা। তাঁরা বললেন: উমার ইবনুল খাত্তাব যখন সারগ-এ পৌঁছলেন, তাঁকে জানানো হলো যে শামে ভয়াবহ মহামারি দেখা দিয়েছে। তিনি বললেন: “আমার কাছে খবর পৌঁছেছে যে শামে মহামারি তীব্র, তখন আমি বললাম: আবূ উবাইদাহ ইবনুল জাররাহ জীবিত থাকা অবস্থায় যদি আমার মৃত্যুর সময় এসে যায়, তবে আমি তাঁকে উত্তরসূরি নিযুক্ত করব; আর আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘তুমি কেন তাঁকে মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের উম্মতের ওপর নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: প্রত্যেক নবীর একজন আমীন (বিশ্বস্ত) থাকে, আর আমার আমীন আবূ উবাইদাহ ইবনুল জাররাহ।’” লোকেরা তা অপছন্দ করল এবং বলল: “কুরাইশের সম্ভ্রান্তদের (উলইয়া) কী হবে —” তারা বনূ ফিহর বোঝাচ্ছিল। তারপর তিনি বললেন: “আর যদি আবূ উবাইদাহ ইন্তেকাল করার পর আমার মৃত্যুর সময় আসে, তবে আমি মু'আয ইবনু জাবালকে উত্তরসূরি নিযুক্ত করব; আর আমার রব মহিমান্বিত ও মহাসম্মানিত আল্লাহ যদি আমাকে জিজ্ঞাসা করেন: ‘কেন তুমি তাঁকে নিযুক্ত করেছিলে?’ আমি বলব: ‘আমি আপনার রাসূল সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: কিয়ামতের দিন তিনি আলেমদের সামনে এক পাথর নিক্ষেপ-দূরত্বে (নাবযাহ) সমবেত হবেন।’” . . . . . . . . . . . . . . . . . ."
     }
    ],
    "r1": {
     "at": "2026-12-25",
     "en": "fixed",
     "bn": "fixed"
+   },
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "The Arabic «ما بال عليى قريش» (what of the 'uliya of Quraysh) has a doubtful word «عليى» that looks like a scribal slip for «عُلْيا» (the elite); rendered so. The Arabic ends in a row of dots (text elided in the source); kept."
    }
   },
   "111": {
    "h": "1a0be412c6",
-   "en": "Chain: Abu al-Mughirah; Ibn Ayyash. He said: al-Awza'i and others narrated to me; al-Zuhri; Sa'id ibn al-Musayyab; Umar ibn al-Khattab (RA). He said: A boy was born to the brother of Umm Salamah, wife of Nabi Sallallahu A'laihi Wa Sallam, and they named him al-Walid. Nabi Sallallahu A'laihi Wa Sallam said: “You have named him with the names of your pharaohs. There will be a man in this Ummah called al-Walid, who will be worse for this Ummah than Pharaoh was for his people.”",
-   "bn": "সনদ: আবুল মুগীরাহ; ইবনু আইয়াশ। তিনি বললেন: আল-আওযা'ঈ ও অন্যরা আমার কাছে বর্ণনা করেছেন; আয-যুহরী; সা'ঈদ ইবনুল মুসাইয়্যাব; উমার ইবনুল খাত্তাব (র.আ)। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের স্ত্রী উম্মু সালামাহর ভাইয়ের একটি ছেলে জন্ম নিল, তারা তার নাম রাখল আল-ওয়ালীদ। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা তার নাম রেখেছ তোমাদের ফিরআউনদের নামে। এই উম্মতে এমন এক ব্যক্তি হবে, যাকে আল-ওয়ালীদ বলা হবে, সে এই উম্মতের জন্য ফিরআউন তার জাতির জন্য যতটা মন্দ ছিল তার চেয়েও মন্দ হবে।”",
+   "en": "Abu al-Mughirah narrated to us; Ibn Ayyash narrated to us; he said: al-Awza'i and another besides him narrated to me, from al-Zuhri, from Sa'id ibn al-Musayyab, from Umar ibn al-Khattab (RA). He said: A boy was born to the brother of Umm Salamah (RA), wife of Nabi Sallallahu A'laihi Wa Sallam, and they named him al-Walid. Nabi Sallallahu A'laihi Wa Sallam said: “You have named him with the names of your pharaohs. There will be a man in this Ummah called al-Walid, who will be worse for this Ummah than Pharaoh was for his people.”",
+   "bn": "আবুল মুগীরাহ আমাদের কাছে বর্ণনা করেছেন; ইবনু আইয়াশ আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আল-আওযা'ঈ ও তিনি ছাড়া আরেকজন আমার কাছে বর্ণনা করেছেন, আয-যুহরী থেকে, সা'ঈদ ইবনুল মুসাইয়্যাব থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের স্ত্রী উম্মু সালামাহ (র.আ)-এর ভাইয়ের একটি ছেলে জন্ম নিল, তারা তার নাম রাখল আল-ওয়ালীদ। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা তার নাম রেখেছ তোমাদের ফিরআউনদের নামে। এই উম্মতে এমন এক ব্যক্তি হবে, যাকে আল-ওয়ালীদ বলা হবে, সে এই উম্মতের জন্য ফিরআউন তার জাতির জন্য যতটা মন্দ ছিল তার চেয়েও মন্দ হবে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Mughirah; Ibn Ayyash. He said: al-Awza'i and others narrated to me; al-Zuhri; Sa'id ibn al-Musayyab; Umar ibn al-Khattab (RA). He said: A boy was born to the brother of Umm Salamah, wife of Nabi Sallallahu A'laihi Wa Sallam, and they named him al-Walid. Nabi Sallallahu A'laihi Wa Sallam said: “You have named him with the names of your pharaohs. There will be a man in this Ummah called al-Walid, who will be worse for this Ummah than Pharaoh was for his people.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল মুগীরাহ; ইবনু আইয়াশ। তিনি বললেন: আল-আওযা'ঈ ও অন্যরা আমার কাছে বর্ণনা করেছেন; আয-যুহরী; সা'ঈদ ইবনুল মুসাইয়্যাব; উমার ইবনুল খাত্তাব (র.আ)। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের স্ত্রী উম্মু সালামাহর ভাইয়ের একটি ছেলে জন্ম নিল, তারা তার নাম রাখল আল-ওয়ালীদ। নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা তার নাম রেখেছ তোমাদের ফিরআউনদের নামে। এই উম্মতে এমন এক ব্যক্তি হবে, যাকে আল-ওয়ালীদ বলা হবে, সে এই উম্মতের জন্য ফিরআউন তার জাতির জন্য যতটা মন্দ ছিল তার চেয়েও মন্দ হবে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "112": {
    "h": "a5c66bfb07",
-   "en": "Chain: Bahz; Aban; Qatadah; Abu al-Aliyah; Ibn Abbas (RA). He said: Men with whom I was pleased testified to me, among them Umar, and the one with whom I was most pleased was Umar: that the Nabi of Allah Sallallahu A'laihi Wa Sallam used to say: “There is no prayer after the 'asr prayer until the sun sets, and no prayer after the dawn prayer until the sun rises.”",
-   "bn": "সনদ: বাহয; আবান; কাতাদাহ; আবুল আলিয়াহ; ইবনু আব্বাস (র.আ)। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার ছিলেন, আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার: যে আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলতেন: “আসরের সালাতের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই, আর ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই।”",
+   "en": "Bahz narrated to us; Aban narrated to us, from Qatadah, from Abu al-Aliyah, from Ibn Abbas (RA). He said: Men with whom I was pleased testified to me, among them Umar (RA), and the one with whom I was most pleased was Umar (RA): that the Nabi of Allah Sallallahu A'laihi Wa Sallam used to say: “There is no prayer after the 'asr prayer until the sun sets, and no prayer after the dawn prayer until the sun rises.”",
+   "bn": "বাহয আমাদের কাছে বর্ণনা করেছেন; আবান আমাদের কাছে বর্ণনা করেছেন, কাতাদাহ থেকে, আবুল আলিয়াহ থেকে, ইবনু আব্বাস (র.আ) থেকে। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার (র.আ) ছিলেন, আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার (র.আ): যে আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলতেন: “আসরের সালাতের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই, আর ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Bahz; Aban; Qatadah; Abu al-Aliyah; Ibn Abbas (RA). He said: Men with whom I was pleased testified to me, among them Umar, and the one with whom I was most pleased was Umar: that the Nabi of Allah Sallallahu A'laihi Wa Sallam used to say: “There is no prayer after the 'asr prayer until the sun sets, and no prayer after the dawn prayer until the sun rises.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: বাহয; আবান; কাতাদাহ; আবুল আলিয়াহ; ইবনু আব্বাস (র.আ)। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার ছিলেন, আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার: যে আল্লাহর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলতেন: “আসরের সালাতের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই, আর ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "113": {
    "h": "e3c5fb580b",
-   "en": "Chain: Abu al-Mughirah; Safwan; Abd al-Rahman ibn Jubayr ibn Nufayr; al-Harith ibn Mu'awiyah al-Kindi: that he rode to Umar ibn al-Khattab to ask him about three matters. He said: He came to Madinah, and Umar asked him: “What brought you?” He said: “To ask you about three matters.” He said: “What are they?” He said: “Sometimes I and a woman are in a narrow building, and the prayer time arrives. If I pray and she prays, she would be level with me; and if she prays behind me, she would have to leave the building.” Umar said: “Put a cloth screen between you and her, then pray level with you if you wish. And about the two rak'ahs after the 'asr: Rasulullah Sallallahu A'laihi Wa Sallam forbade me from them. And about storytelling (qasas): they wanted me to be a storyteller.” Umar said: “As you wish” — it was as if he disliked forbidding it. He said: “I only wished to arrive at your view.” He said: “I fear for you that you will tell stories and be raised in your own estimation above them, then tell more and be raised more, until it appears to you that you are above them, at the rank of the Pleiades, and Allah will put you beneath their feet on the Day of Resurrection by that measure.”",
-   "bn": "সনদ: আবুল মুগীরাহ; সাফওয়ান; আবদুর রহমান ইবনু জুবাইর ইবনি নুফাইর; আল-হারিস ইবনু মু'আবিয়াহ আল-কিন্দী: যে তিনি উমার ইবনুল খাত্তাবের কাছে তিনটি বিষয়ে জিজ্ঞাসা করতে সওয়ার হয়ে এলেন। তিনি বললেন: তিনি মদীনায় এলেন, উমার তাঁকে জিজ্ঞাসা করলেন: “কী কারণে এসেছ?” তিনি বললেন: “আপনার কাছে তিনটি বিষয় জিজ্ঞাসা করতে।” তিনি বললেন: “সেগুলো কী?” তিনি বললেন: “কখনো কখনো আমি ও একজন নারী একটি সংকীর্ণ ঘরে থাকি, আর সালাতের সময় হয়ে যায়। আমি ও সে সালাত আদায় করলে সে আমার বরাবর হবে; আর সে আমার পেছনে সালাত আদায় করলে তাকে ঘর থেকে বেরিয়ে যেতে হবে।” উমার বললেন: “তোমার ও তার মাঝে একটি কাপড় দিয়ে আড়াল করো, তারপর চাইলে নিজের বরাবর সালাত আদায় করো। আর আসরের পর দুই রাক'আত সম্পর্কে: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে সে দুটি থেকে নিষেধ করেছেন। আর কাসাস (গল্প বলা) সম্পর্কে: তারা আমাকে গল্পকার হতে চেয়েছিল।” উমার বললেন: “তোমার যা ইচ্ছা” — যেন তিনি তাঁকে নিষেধ করা অপছন্দ করলেন। তিনি বললেন: “আমি কেবল আপনার মত জানতে চেয়েছিলাম।” তিনি বললেন: “আমি তোমার ব্যাপারে আশঙ্কা করি, তুমি গল্প বলবে আর নিজের দৃষ্টিতে তাদের ওপরে উঠে যাবে, তারপর আবার বলবে আর আরও উঠবে, এমনকি তোমার মনে হবে তুমি তাদের ওপরে সুরাইয়া নক্ষত্রের মর্যাদায়, আর আল্লাহ কিয়ামতের দিন সেই পরিমাণে তোমাকে তাদের পায়ের নিচে রাখবেন।”",
+   "en": "Abu al-Mughirah narrated to us; Safwan narrated to us; Abd al-Rahman ibn Jubayr ibn Nufayr narrated to us, from al-Harith ibn Mu'awiyah al-Kindi, that he rode to Umar ibn al-Khattab (RA) to ask him about three matters. He said: He came to Madinah, and Umar (RA) asked him: “What brought you?” He said: “To ask you about three matters.” He said: “What are they?” He said: “Sometimes I and a woman are in a narrow building, and the prayer time arrives. If I pray and she prays, she would be level with me; and if she prays behind me, she would have to leave the building.” Umar (RA) said: “Put a cloth screen between you and her, then pray, if you wish, with her level beside you.” [He asked] about the two rak'ahs after the 'asr, and Umar (RA) said: “Rasulullah Sallallahu A'laihi Wa Sallam forbade me from them.” He said: “And about storytelling (qasas): they wanted me to be a storyteller.” Umar (RA) said: “As you wish” — it was as if he disliked to prevent him. He said: “I only wished to arrive at your view.” He said: “I fear for you that you will tell stories and be raised in your own estimation above them, then tell more and be raised more, until it appears to you that you are above them, at the rank of the Pleiades, and Allah will put you beneath their feet on the Day of Resurrection by that measure.”",
+   "bn": "আবুল মুগীরাহ আমাদের কাছে বর্ণনা করেছেন; সাফওয়ান আমাদের কাছে বর্ণনা করেছেন; আবদুর রহমান ইবনু জুবাইর ইবনি নুফাইর আমাদের কাছে বর্ণনা করেছেন, আল-হারিস ইবনু মু'আবিয়াহ আল-কিন্দী থেকে, যে তিনি উমার ইবনুল খাত্তাব (র.আ)-এর কাছে তিনটি বিষয়ে জিজ্ঞাসা করতে সওয়ার হয়ে এলেন। তিনি বললেন: তিনি মদীনায় এলেন, উমার (র.আ) তাঁকে জিজ্ঞাসা করলেন: “কী কারণে এসেছ?” তিনি বললেন: “আপনার কাছে তিনটি বিষয় জিজ্ঞাসা করতে।” তিনি বললেন: “সেগুলো কী?” তিনি বললেন: “কখনো কখনো আমি ও একজন নারী একটি সংকীর্ণ ঘরে থাকি, আর সালাতের সময় হয়ে যায়। আমি ও সে সালাত আদায় করলে সে আমার বরাবর হবে; আর সে আমার পেছনে সালাত আদায় করলে তাকে ঘর থেকে বেরিয়ে যেতে হবে।” উমার (র.আ) বললেন: “তোমার ও তার মাঝে একটি কাপড় দিয়ে আড়াল করো, তারপর চাইলে তাকে তোমার বরাবর রেখে সালাত আদায় করো।” [তিনি] আসরের পর দুই রাক'আত সম্পর্কে [জিজ্ঞাসা করলেন], তখন উমার (র.আ) বললেন: “রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে সে দুটি থেকে নিষেধ করেছেন।” তিনি বললেন: “আর কাসাস (গল্প বলা) সম্পর্কে: তারা আমাকে গল্পকার হতে চেয়েছিল।” উমার (র.আ) বললেন: “তোমার যা ইচ্ছা” — যেন তিনি তাঁকে বাধা দেওয়া অপছন্দ করলেন। তিনি বললেন: “আমি কেবল আপনার মত জানতে চেয়েছিলাম।” তিনি বললেন: “আমি তোমার ব্যাপারে আশঙ্কা করি, তুমি গল্প বলবে আর নিজের দৃষ্টিতে তাদের ওপরে উঠে যাবে, তারপর আবার বলবে আর আরও উঠবে, এমনকি তোমার মনে হবে তুমি তাদের ওপরে সুরাইয়া নক্ষত্রের মর্যাদায়, আর আল্লাহ কিয়ামতের দিন সেই পরিমাণে তোমাকে তাদের পায়ের নিচে রাখবেন।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Mughirah; Safwan; Abd al-Rahman ibn Jubayr ibn Nufayr; al-Harith ibn Mu'awiyah al-Kindi: that he rode to Umar ibn al-Khattab to ask him about three matters. He said: He came to Madinah, and Umar asked him: “What brought you?” He said: “To ask you about three matters.” He said: “What are they?” He said: “Sometimes I and a woman are in a narrow building, and the prayer time arrives. If I pray and she prays, she would be level with me; and if she prays behind me, she would have to leave the building.” Umar said: “Put a cloth screen between you and her, then pray level with you if you wish. And about the two rak'ahs after the 'asr: Rasulullah Sallallahu A'laihi Wa Sallam forbade me from them. And about storytelling (qasas): they wanted me to be a storyteller.” Umar said: “As you wish” — it was as if he disliked forbidding it. He said: “I only wished to arrive at your view.” He said: “I fear for you that you will tell stories and be raised in your own estimation above them, then tell more and be raised more, until it appears to you that you are above them, at the rank of the Pleiades, and Allah will put you beneath their feet on the Day of Resurrection by that measure.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল মুগীরাহ; সাফওয়ান; আবদুর রহমান ইবনু জুবাইর ইবনি নুফাইর; আল-হারিস ইবনু মু'আবিয়াহ আল-কিন্দী: যে তিনি উমার ইবনুল খাত্তাবের কাছে তিনটি বিষয়ে জিজ্ঞাসা করতে সওয়ার হয়ে এলেন। তিনি বললেন: তিনি মদীনায় এলেন, উমার তাঁকে জিজ্ঞাসা করলেন: “কী কারণে এসেছ?” তিনি বললেন: “আপনার কাছে তিনটি বিষয় জিজ্ঞাসা করতে।” তিনি বললেন: “সেগুলো কী?” তিনি বললেন: “কখনো কখনো আমি ও একজন নারী একটি সংকীর্ণ ঘরে থাকি, আর সালাতের সময় হয়ে যায়। আমি ও সে সালাত আদায় করলে সে আমার বরাবর হবে; আর সে আমার পেছনে সালাত আদায় করলে তাকে ঘর থেকে বেরিয়ে যেতে হবে।” উমার বললেন: “তোমার ও তার মাঝে একটি কাপড় দিয়ে আড়াল করো, তারপর চাইলে নিজের বরাবর সালাত আদায় করো। আর আসরের পর দুই রাক'আত সম্পর্কে: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে সে দুটি থেকে নিষেধ করেছেন। আর কাসাস (গল্প বলা) সম্পর্কে: তারা আমাকে গল্পকার হতে চেয়েছিল।” উমার বললেন: “তোমার যা ইচ্ছা” — যেন তিনি তাঁকে নিষেধ করা অপছন্দ করলেন। তিনি বললেন: “আমি কেবল আপনার মত জানতে চেয়েছিলাম।” তিনি বললেন: “আমি তোমার ব্যাপারে আশঙ্কা করি, তুমি গল্প বলবে আর নিজের দৃষ্টিতে তাদের ওপরে উঠে যাবে, তারপর আবার বলবে আর আরও উঠবে, এমনকি তোমার মনে হবে তুমি তাদের ওপরে সুরাইয়া নক্ষত্রের মর্যাদায়, আর আল্লাহ কিয়ামতের দিন সেই পরিমাণে তোমাকে তাদের পায়ের নিচে রাখবেন।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "(1) Speakers re-assigned: in the Arabic the questioner (al-Harith) asks about storytelling and Umar answers «ما شئت»; the earlier draft put the storytelling question in Umar's mouth. (2) «ثم تصلي بحذائك إن شئت» is elliptical (who prays level with whom); rendered 'pray, if you wish, with her level beside you'; a scholar should confirm. (3) al-Harith ibn Mu'awiyah al-Kindi: Companion status is disputed among the scholars, so (RA) is NOT added; scholar to decide. (4) «وعن الركعتين» has no stated asking verb; supplied in square brackets."
    }
   },
   "114": {
    "h": "9f1849ed2a",
-   "en": "Chain: Bishr ibn Shu'ayb ibn Abi Hamzah. He said: my father narrated to me; al-Zuhri said: Salim ibn Abdullah told me that Abdullah ibn Umar told him that Umar ibn al-Khattab said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah, the Mighty and Majestic, forbids you to swear by your fathers.’” Umar said: “By Allah, I have not sworn by them since I heard Rasulullah Sallallahu A'laihi Wa Sallam forbid it, neither mentioning it myself nor reporting it from another.”",
-   "bn": "সনদ: বিশর ইবনু শু'আইব ইবনি আবী হামযাহ। তিনি বললেন: আমার পিতা আমার কাছে বর্ণনা করেছেন; আয-যুহরী বললেন: সালিম ইবনু আবদিল্লাহ আমাকে জানিয়েছেন যে আবদুল্লাহ ইবনু উমার তাঁকে জানিয়েছেন যে উমার ইবনুল খাত্তাব বলেছেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের তোমাদের পিতৃপুরুষদের নামে কসম করতে নিষেধ করেন।’” উমার বললেন: “আল্লাহর কসম, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তা নিষেধ করতে শোনার পর থেকে তাদের নামে কসম করিনি, নিজে উল্লেখ করেও নয়, অন্যের থেকে বর্ণনা করেও নয়।”",
+   "en": "Bishr ibn Shu'ayb ibn Abi Hamzah narrated to us; he said: my father narrated to me, from al-Zuhri; he said: Salim ibn Abdullah informed me that Abdullah ibn Umar (RA) informed him that Umar ibn al-Khattab (RA) said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah, the Mighty and Majestic, forbids you to swear by your fathers.’” Umar (RA) said: “By Allah, I have not sworn by them since I heard Rasulullah Sallallahu A'laihi Wa Sallam forbid it, neither mentioning it myself nor reporting it from another.”",
+   "bn": "বিশর ইবনু শু'আইব ইবনি আবী হামযাহ আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আমার পিতা আমার কাছে বর্ণনা করেছেন, আয-যুহরী থেকে; তিনি বললেন: সালিম ইবনু আবদিল্লাহ আমাকে সংবাদ দিয়েছেন যে আবদুল্লাহ ইবনু উমার (র.আ) তাঁকে সংবাদ দিয়েছেন যে উমার ইবনুল খাত্তাব (র.আ) বলেছেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের তোমাদের পিতৃপুরুষদের নামে কসম করতে নিষেধ করেন।’” উমার (র.আ) বললেন: “আল্লাহর কসম, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তা নিষেধ করতে শোনার পর থেকে তাদের নামে কসম করিনি, নিজে উল্লেখ করেও নয়, অন্যের থেকে বর্ণনা করেও নয়।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Bishr ibn Shu'ayb ibn Abi Hamzah. He said: my father narrated to me; al-Zuhri said: Salim ibn Abdullah told me that Abdullah ibn Umar told him that Umar ibn al-Khattab said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah, the Mighty and Majestic, forbids you to swear by your fathers.’” Umar said: “By Allah, I have not sworn by them since I heard Rasulullah Sallallahu A'laihi Wa Sallam forbid it, neither mentioning it myself nor reporting it from another.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: বিশর ইবনু শু'আইব ইবনি আবী হামযাহ। তিনি বললেন: আমার পিতা আমার কাছে বর্ণনা করেছেন; আয-যুহরী বললেন: সালিম ইবনু আবদিল্লাহ আমাকে জানিয়েছেন যে আবদুল্লাহ ইবনু উমার তাঁকে জানিয়েছেন যে উমার ইবনুল খাত্তাব বলেছেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘মহিমান্বিত ও মহাসম্মানিত আল্লাহ তোমাদের তোমাদের পিতৃপুরুষদের নামে কসম করতে নিষেধ করেন।’” উমার বললেন: “আল্লাহর কসম, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তা নিষেধ করতে শোনার পর থেকে তাদের নামে কসম করিনি, নিজে উল্লেখ করেও নয়, অন্যের থেকে বর্ণনা করেও নয়।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "115": {
    "h": "12e2407e91",
-   "en": "Chain: Abu al-Yaman; Abu Bakr ibn Abdullah; Rashid ibn Sa'd; Umar ibn al-Khattab and Hudhayfah ibn al-Yaman (RA): that Nabi Sallallahu A'laihi Wa Sallam did not take zakah from horses and slaves.",
-   "bn": "সনদ: আবুল ইয়ামান; আবূ বকর ইবনু আবদিল্লাহ; রাশিদ ইবনু সা'দ; উমার ইবনুল খাত্তাব ও হুযাইফাহ ইবনুল ইয়ামান (র.আ): যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ঘোড়া ও দাসদের থেকে যাকাত নিতেন না।",
+   "en": "Abu al-Yaman narrated to us; Abu Bakr ibn Abdullah narrated to us, from Rashid ibn Sa'd, from Umar ibn al-Khattab (RA) and Hudhayfah ibn al-Yaman (RA): that Nabi Sallallahu A'laihi Wa Sallam did not take zakah from horses and slaves.",
+   "bn": "আবুল ইয়ামান আমাদের কাছে বর্ণনা করেছেন; আবূ বকর ইবনু আবদিল্লাহ আমাদের কাছে বর্ণনা করেছেন, রাশিদ ইবনু সা'দ থেকে, উমার ইবনুল খাত্তাব (র.আ) ও হুযাইফাহ ইবনুল ইয়ামান (র.আ) থেকে: যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ঘোড়া ও দাসদের থেকে যাকাত নিতেন না।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Yaman; Abu Bakr ibn Abdullah; Rashid ibn Sa'd; Umar ibn al-Khattab and Hudhayfah ibn al-Yaman (RA): that Nabi Sallallahu A'laihi Wa Sallam did not take zakah from horses and slaves."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল ইয়ামান; আবূ বকর ইবনু আবদিল্লাহ; রাশিদ ইবনু সা'দ; উমার ইবনুল খাত্তাব ও হুযাইফাহ ইবনুল ইয়ামান (র.আ): যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ঘোড়া ও দাসদের থেকে যাকাত নিতেন না।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "116": {
    "h": "766c9c3d2c",
-   "en": "Chain: Ali ibn Ishaq; Abdullah (that is, Ibn al-Mubarak); Muhammad ibn Suqah; Abdullah ibn Dinar; Ibn Umar: that Umar ibn al-Khattab gave a sermon at al-Jabiyah and said: “Rasulullah Sallallahu A'laihi Wa Sallam stood among us as I stand among you, and said: ‘Treat my Companions well, then those who follow them, then those who follow them. Then lying will spread, until a man will begin to give testimony before he is asked for it. Whoever among you wants the centre of Paradise, let him hold to the jama'ah (the community), for Shaytan is with the one, and is further from two. None of you should be alone with a woman, for Shaytan is the third of them. And whoever is pleased by his good deed and grieved by his evil deed, he is a believer.’”",
-   "bn": "সনদ: আলী ইবনু ইসহাক; আবদুল্লাহ (অর্থাৎ ইবনুল মুবারক); মুহাম্মাদ ইবনু সূকাহ; আবদুল্লাহ ইবনু দীনার; ইবনু উমার: যে উমার ইবনুল খাত্তাব আল-জাবিয়াহতে খুতবা দিলেন এবং বললেন: “রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাদের মাঝে দাঁড়িয়েছিলেন, যেমন আমি তোমাদের মাঝে দাঁড়িয়েছি, এবং বলেছিলেন: ‘আমার সাহাবীদের প্রতি উত্তম আচরণ করো, তারপর তাদের পরবর্তীদের, তারপর তাদের পরবর্তীদের। তারপর মিথ্যা ছড়িয়ে পড়বে, এমনকি লোক জিজ্ঞাসিত হওয়ার আগেই সাক্ষ্য দিতে শুরু করবে। তোমাদের মধ্যে যে জান্নাতের মধ্যস্থল চায়, সে যেন জামা'আত আঁকড়ে ধরে, কারণ শয়তান একজনের সঙ্গে থাকে, আর দুজন থেকে সে অধিক দূরে। তোমাদের কেউ যেন কোনো নারীর সঙ্গে নির্জনে না থাকে, কারণ শয়তান তাদের তৃতীয়জন। আর যাকে তার ভালো কাজ আনন্দিত করে এবং মন্দ কাজ ব্যথিত করে, সে মুমিন।’”",
+   "en": "Ali ibn Ishaq narrated to us; Abdullah — that is, Ibn al-Mubarak — informed us; Muhammad ibn Suqah informed us, from Abdullah ibn Dinar, from Ibn Umar (RA): that Umar ibn al-Khattab (RA) gave a sermon at al-Jabiyah and said: “Rasulullah Sallallahu A'laihi Wa Sallam stood among us as I stand among you, and said: ‘Treat my Companions well, then those who follow them, then those who follow them. Then lying will spread, until a man will begin to give testimony before he is asked for it. Whoever among you wants the centre of Paradise, let him hold to the jama'ah (the community), for Shaytan is with the one, and is further from two. None of you should be alone with a woman, for Shaytan is the third of them. And whoever is pleased by his good deed and grieved by his evil deed, he is a believer.’”",
+   "bn": "আলী ইবনু ইসহাক আমাদের কাছে বর্ণনা করেছেন; আবদুল্লাহ (অর্থাৎ ইবনুল মুবারক) আমাদেরকে সংবাদ দিয়েছেন; মুহাম্মাদ ইবনু সূকাহ আমাদেরকে সংবাদ দিয়েছেন, আবদুল্লাহ ইবনু দীনার থেকে, ইবনু উমার (র.আ) থেকে: যে উমার ইবনুল খাত্তাব (র.আ) আল-জাবিয়াহতে খুতবা দিলেন এবং বললেন: “রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাদের মাঝে দাঁড়িয়েছিলেন, যেমন আমি তোমাদের মাঝে দাঁড়িয়েছি, এবং বলেছিলেন: ‘আমার সাহাবীদের প্রতি উত্তম আচরণ করো, তারপর তাদের পরবর্তীদের, তারপর তাদের পরবর্তীদের। তারপর মিথ্যা ছড়িয়ে পড়বে, এমনকি লোক জিজ্ঞাসিত হওয়ার আগেই সাক্ষ্য দিতে শুরু করবে। তোমাদের মধ্যে যে জান্নাতের মধ্যস্থল চায়, সে যেন জামা'আত আঁকড়ে ধরে, কারণ শয়তান একজনের সঙ্গে থাকে, আর দুজন থেকে সে অধিক দূরে। তোমাদের কেউ যেন কোনো নারীর সঙ্গে নির্জনে না থাকে, কারণ শয়তান তাদের তৃতীয়জন। আর যাকে তার ভালো কাজ আনন্দিত করে এবং মন্দ কাজ ব্যথিত করে, সে মুমিন।’”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Ali ibn Ishaq; Abdullah (that is, Ibn al-Mubarak); Muhammad ibn Suqah; Abdullah ibn Dinar; Ibn Umar: that Umar ibn al-Khattab gave a sermon at al-Jabiyah and said: “Rasulullah Sallallahu A'laihi Wa Sallam stood among us as I stand among you, and said: ‘Treat my Companions well, then those who follow them, then those who follow them. Then lying will spread, until a man will begin to give testimony before he is asked for it. Whoever among you wants the centre of Paradise, let him hold to the jama'ah (the community), for Shaytan is with the one, and is further from two. None of you should be alone with a woman, for Shaytan is the third of them. And whoever is pleased by his good deed and grieved by his evil deed, he is a believer.’”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আলী ইবনু ইসহাক; আবদুল্লাহ (অর্থাৎ ইবনুল মুবারক); মুহাম্মাদ ইবনু সূকাহ; আবদুল্লাহ ইবনু দীনার; ইবনু উমার: যে উমার ইবনুল খাত্তাব আল-জাবিয়াহতে খুতবা দিলেন এবং বললেন: “রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাদের মাঝে দাঁড়িয়েছিলেন, যেমন আমি তোমাদের মাঝে দাঁড়িয়েছি, এবং বলেছিলেন: ‘আমার সাহাবীদের প্রতি উত্তম আচরণ করো, তারপর তাদের পরবর্তীদের, তারপর তাদের পরবর্তীদের। তারপর মিথ্যা ছড়িয়ে পড়বে, এমনকি লোক জিজ্ঞাসিত হওয়ার আগেই সাক্ষ্য দিতে শুরু করবে। তোমাদের মধ্যে যে জান্নাতের মধ্যস্থল চায়, সে যেন জামা'আত আঁকড়ে ধরে, কারণ শয়তান একজনের সঙ্গে থাকে, আর দুজন থেকে সে অধিক দূরে। তোমাদের কেউ যেন কোনো নারীর সঙ্গে নির্জনে না থাকে, কারণ শয়তান তাদের তৃতীয়জন। আর যাকে তার ভালো কাজ আনন্দিত করে এবং মন্দ কাজ ব্যথিত করে, সে মুমিন।’”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "117": {
    "h": "3e21273da1",
-   "en": "Chain: Abu al-Yaman; Abu Bakr; Hakim ibn Umayr and Damrah ibn Habib, they said: Umar ibn al-Khattab said: “Whoever would be pleased to look at the guidance of Rasulullah Sallallahu A'laihi Wa Sallam, let him look at the guidance of Amr ibn al-Aswad.”",
-   "bn": "সনদ: আবুল ইয়ামান; আবূ বকর; হাকীম ইবনু উমাইর ও দামরাহ ইবনু হাবীব, তাঁরা দুজন বললেন: উমার ইবনুল খাত্তাব বললেন: “যে ব্যক্তি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের আদর্শ দেখতে পছন্দ করে, সে যেন আমর ইবনুল আসওয়াদের আদর্শ দেখে।”",
+   "en": "Abu al-Yaman narrated to us; Abu Bakr narrated to us, from Hakim ibn Umayr and Damrah ibn Habib; the two said: Umar ibn al-Khattab (RA) said: “Whoever would be pleased to look at the guidance of Rasulullah Sallallahu A'laihi Wa Sallam, let him look at the guidance of Amr ibn al-Aswad.”",
+   "bn": "আবুল ইয়ামান আমাদের কাছে বর্ণনা করেছেন; আবূ বকর আমাদের কাছে বর্ণনা করেছেন, হাকীম ইবনু উমাইর ও দামরাহ ইবনু হাবীব থেকে; তাঁরা দুজন বললেন: উমার ইবনুল খাত্তাব (র.আ) বললেন: “যে ব্যক্তি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের আদর্শ দেখতে পছন্দ করে, সে যেন আমর ইবনুল আসওয়াদের আদর্শ দেখে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Yaman; Abu Bakr; Hakim ibn Umayr and Damrah ibn Habib, they said: Umar ibn al-Khattab said: “Whoever would be pleased to look at the guidance of Rasulullah Sallallahu A'laihi Wa Sallam, let him look at the guidance of Amr ibn al-Aswad.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল ইয়ামান; আবূ বকর; হাকীম ইবনু উমাইর ও দামরাহ ইবনু হাবীব, তাঁরা দুজন বললেন: উমার ইবনুল খাত্তাব বললেন: “যে ব্যক্তি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের আদর্শ দেখতে পছন্দ করে, সে যেন আমর ইবনুল আসওয়াদের আদর্শ দেখে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Amr ibn al-Aswad (al-Ansi/al-Sakuni?) is not identified in the Arabic; not given (RA) because he is generally counted a Tabi'i (mukhadram), scholar to confirm."
    }
   },
   "118": {
    "h": "6753a21a47",
-   "en": "Chain: Abu Sa'id, freed slave of Banu Hashim; Za'idah; Simak; Ikrimah; Ibn Abbas. He said: Umar said: “We were with Rasulullah Sallallahu A'laihi Wa Sallam among a group of riders, and a man said: ‘No, by my father,’ and a man said: ‘Do not swear by your fathers.’ I turned, and behold, it was Rasulullah Sallallahu A'laihi Wa Sallam.”",
-   "bn": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; যাইদাহ; সিমাক; ইকরিমাহ; ইবনু আব্বাস। তিনি বললেন: উমার বললেন: “আমরা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে একটি আরোহী দলে ছিলাম, তখন এক ব্যক্তি বলল: ‘না, আমার পিতার কসম,’ আর এক ব্যক্তি বললেন: ‘তোমাদের পিতৃপুরুষদের নামে কসম করো না।’ আমি ফিরে তাকালাম, দেখি তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম।”",
+   "en": "Abu Sa'id, freed slave of Banu Hashim, narrated to us; he said: Za'idah narrated to us; Simak narrated to us, from Ikrimah, from Ibn Abbas (RA). He said: Umar (RA) said: “We were with Rasulullah Sallallahu A'laihi Wa Sallam among a group of riders, and a man said: ‘No, by my father,’ and a man said: ‘Do not swear by your fathers.’ I turned, and behold, it was Rasulullah Sallallahu A'laihi Wa Sallam.”",
+   "bn": "আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস, আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: যাইদাহ আমাদের কাছে বর্ণনা করেছেন; সিমাক আমাদের কাছে বর্ণনা করেছেন, ইকরিমাহ থেকে, ইবনু আব্বাস (র.আ) থেকে। তিনি বললেন: উমার (র.আ) বললেন: “আমরা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে একটি আরোহী দলে ছিলাম, তখন এক ব্যক্তি বলল: ‘না, আমার পিতার কসম,’ আর এক ব্যক্তি বললেন: ‘তোমাদের পিতৃপুরুষদের নামে কসম করো না।’ আমি ফিরে তাকালাম, দেখি তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id, freed slave of Banu Hashim; Za'idah; Simak; Ikrimah; Ibn Abbas. He said: Umar said: “We were with Rasulullah Sallallahu A'laihi Wa Sallam among a group of riders, and a man said: ‘No, by my father,’ and a man said: ‘Do not swear by your fathers.’ I turned, and behold, it was Rasulullah Sallallahu A'laihi Wa Sallam.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; যাইদাহ; সিমাক; ইকরিমাহ; ইবনু আব্বাস। তিনি বললেন: উমার বললেন: “আমরা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে একটি আরোহী দলে ছিলাম, তখন এক ব্যক্তি বলল: ‘না, আমার পিতার কসম,’ আর এক ব্যক্তি বললেন: ‘তোমাদের পিতৃপুরুষদের নামে কসম করো না।’ আমি ফিরে তাকালাম, দেখি তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "119": {
    "h": "fd8d3150f1",
-   "en": "Chain: Isam ibn Khalid and Abu al-Yaman, they said: Shu'ayb ibn Abi Hamzah told us; al-Zuhri said: Ubaydullah ibn Abdullah ibn Utbah ibn Mas'ud narrated to us that Abu Hurayrah said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, and Abu Bakr came after him, and those among the Arabs who disbelieved disbelieved, Umar said: “O Abu Bakr, how will you fight the people, when Rasulullah Sallallahu A'laihi Wa Sallam said: ‘I have been commanded to fight the people until they say: There is no god but Allah; whoever says: There is no god but Allah has protected from me his wealth and his life, except by its right, and his reckoning is with Allah’?” Abu Bakr said: “By Allah, I will certainly fight — Abu al-Yaman said: I will certainly kill — whoever separates prayer from zakah, for zakah is the due of wealth. By Allah, if they withhold from me a kid goat ('anaq) that they used to pay to Rasulullah Sallallahu A'laihi Wa Sallam, I will fight them for withholding it.” Umar said: “By Allah, it was only that I realised that Allah, the Mighty and Majestic, had opened Abu Bakr's chest to fighting, and I knew that it was the truth.”",
-   "bn": "সনদ: ইসাম ইবনু খালিদ ও আবুল ইয়ামান, তাঁরা দুজন বললেন: শু'আইব ইবনু আবী হামযাহ আমাদের জানিয়েছেন; আয-যুহরী বললেন: উবাইদুল্লাহ ইবনু আবদিল্লাহ ইবনি উতবাহ ইবনি মাস'ঊদ আমাদের কাছে বর্ণনা করেছেন যে আবূ হুরাইরাহ বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম যখন ইন্তেকাল করলেন, তাঁর পর আবূ বকর (খলীফা) হলেন, আর আরবদের মধ্যে যারা কুফরী করার তারা কুফরী করল, তখন উমার বললেন: “হে আবূ বকর, আপনি কীভাবে মানুষের সঙ্গে যুদ্ধ করবেন, অথচ রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘আমাকে আদেশ করা হয়েছে মানুষের সঙ্গে যুদ্ধ করতে, যতক্ষণ না তারা বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই; যে বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই, সে আমার কাছ থেকে তার সম্পদ ও প্রাণ রক্ষা করে নেয়, তবে এর হক ছাড়া, আর তার হিসাব আল্লাহর কাছে’?” আবূ বকর বললেন: “আল্লাহর কসম, আমি অবশ্যই যুদ্ধ করব — আবুল ইয়ামান বললেন: আমি অবশ্যই হত্যা করব — তার সঙ্গে, যে সালাত ও যাকাতের মধ্যে পার্থক্য করে, কারণ যাকাত সম্পদের হক। আল্লাহর কসম, তারা যদি আমার কাছ থেকে একটি ছাগলছানা (আনাক) আটকে রাখে, যা তারা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে দিত, আমি তা আটকে রাখার কারণে তাদের সঙ্গে যুদ্ধ করব।” উমার বললেন: “আল্লাহর কসম, আমি কেবল বুঝতে পারলাম যে মহিমান্বিত ও মহাসম্মানিত আল্লাহ যুদ্ধের জন্য আবূ বকরের বক্ষ খুলে দিয়েছেন, আর আমি জানলাম যে এটিই সত্য।”",
+   "en": "Isam ibn Khalid and Abu al-Yaman narrated to us; the two said: Shu'ayb ibn Abi Hamzah informed us, from al-Zuhri; he said: Ubaydullah ibn Abdullah ibn Utbah ibn Mas'ud narrated to us that Abu Hurayrah (RA) said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, and Abu Bakr (RA) came after him, and those among the Arabs who disbelieved disbelieved, Umar (RA) said: “O Abu Bakr (RA), how will you fight the people, when Rasulullah Sallallahu A'laihi Wa Sallam said: ‘I have been commanded to fight the people until they say: There is no god but Allah; whoever says: There is no god but Allah has protected from me his wealth and his life, except by its right, and his reckoning is with Allah’?” Abu Bakr (RA) said: “By Allah, I will certainly fight — Abu al-Yaman said: I will certainly kill — whoever separates prayer from zakah, for zakah is the due of wealth. By Allah, if they withhold from me a kid goat ('anaq) that they used to pay to Rasulullah Sallallahu A'laihi Wa Sallam, I will fight them for withholding it.” Umar (RA) said: “By Allah, it was only that I realised that Allah, the Mighty and Majestic, had opened the chest of Abu Bakr (RA) to fighting, and I knew that it was the truth.”",
+   "bn": "ইসাম ইবনু খালিদ ও আবুল ইয়ামান আমাদের কাছে বর্ণনা করেছেন; তাঁরা দুজন বললেন: শু'আইব ইবনু আবী হামযাহ আমাদেরকে সংবাদ দিয়েছেন, আয-যুহরী থেকে; তিনি বললেন: উবাইদুল্লাহ ইবনু আবদিল্লাহ ইবনি উতবাহ ইবনি মাস'ঊদ আমাদের কাছে বর্ণনা করেছেন যে আবূ হুরাইরাহ (র.আ) বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম যখন ইন্তেকাল করলেন, তাঁর পর আবূ বকর (র.আ) খলীফা ছিলেন, আর আরবদের মধ্যে যারা কুফরী করার তারা কুফরী করল, তখন উমার (র.আ) বললেন: “হে আবূ বকর (র.আ), আপনি কীভাবে মানুষের সঙ্গে যুদ্ধ করবেন, অথচ রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘আমাকে আদেশ করা হয়েছে মানুষের সঙ্গে যুদ্ধ করতে, যতক্ষণ না তারা বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই; যে বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই, সে আমার কাছ থেকে তার সম্পদ ও প্রাণ রক্ষা করে নেয়, তবে এর হক ছাড়া, আর তার হিসাব আল্লাহর কাছে’?” আবূ বকর (র.আ) বললেন: “আল্লাহর কসম, আমি অবশ্যই যুদ্ধ করব — আবুল ইয়ামান বললেন: আমি অবশ্যই হত্যা করব — তার সঙ্গে, যে সালাত ও যাকাতের মধ্যে পার্থক্য করে, কারণ যাকাত সম্পদের হক। আল্লাহর কসম, তারা যদি আমার কাছ থেকে একটি ছাগলছানা (আনাক) আটকে রাখে, যা তারা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে দিত, আমি তা আটকে রাখার কারণে তাদের সঙ্গে যুদ্ধ করব।” উমার (র.আ) বললেন: “আল্লাহর কসম, আমি কেবল বুঝতে পারলাম যে মহিমান্বিত ও মহাসম্মানিত আল্লাহ যুদ্ধের জন্য আবূ বকর (র.আ)-এর বক্ষ খুলে দিয়েছেন, আর আমি জানলাম যে এটিই সত্য।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Isam ibn Khalid and Abu al-Yaman, they said: Shu'ayb ibn Abi Hamzah told us; al-Zuhri said: Ubaydullah ibn Abdullah ibn Utbah ibn Mas'ud narrated to us that Abu Hurayrah said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, and Abu Bakr came after him, and those among the Arabs who disbelieved disbelieved, Umar said: “O Abu Bakr, how will you fight the people, when Rasulullah Sallallahu A'laihi Wa Sallam said: ‘I have been commanded to fight the people until they say: There is no god but Allah; whoever says: There is no god but Allah has protected from me his wealth and his life, except by its right, and his reckoning is with Allah’?” Abu Bakr said: “By Allah, I will certainly fight — Abu al-Yaman said: I will certainly kill — whoever separates prayer from zakah, for zakah is the due of wealth. By Allah, if they withhold from me a kid goat ('anaq) that they used to pay to Rasulullah Sallallahu A'laihi Wa Sallam, I will fight them for withholding it.” Umar said: “By Allah, it was only that I realised that Allah, the Mighty and Majestic, had opened Abu Bakr's chest to fighting, and I knew that it was the truth.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: ইসাম ইবনু খালিদ ও আবুল ইয়ামান, তাঁরা দুজন বললেন: শু'আইব ইবনু আবী হামযাহ আমাদের জানিয়েছেন; আয-যুহরী বললেন: উবাইদুল্লাহ ইবনু আবদিল্লাহ ইবনি উতবাহ ইবনি মাস'ঊদ আমাদের কাছে বর্ণনা করেছেন যে আবূ হুরাইরাহ বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম যখন ইন্তেকাল করলেন, তাঁর পর আবূ বকর (খলীফা) হলেন, আর আরবদের মধ্যে যারা কুফরী করার তারা কুফরী করল, তখন উমার বললেন: “হে আবূ বকর, আপনি কীভাবে মানুষের সঙ্গে যুদ্ধ করবেন, অথচ রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘আমাকে আদেশ করা হয়েছে মানুষের সঙ্গে যুদ্ধ করতে, যতক্ষণ না তারা বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই; যে বলে: আল্লাহ ছাড়া কোনো ইলাহ নেই, সে আমার কাছ থেকে তার সম্পদ ও প্রাণ রক্ষা করে নেয়, তবে এর হক ছাড়া, আর তার হিসাব আল্লাহর কাছে’?” আবূ বকর বললেন: “আল্লাহর কসম, আমি অবশ্যই যুদ্ধ করব — আবুল ইয়ামান বললেন: আমি অবশ্যই হত্যা করব — তার সঙ্গে, যে সালাত ও যাকাতের মধ্যে পার্থক্য করে, কারণ যাকাত সম্পদের হক। আল্লাহর কসম, তারা যদি আমার কাছ থেকে একটি ছাগলছানা (আনাক) আটকে রাখে, যা তারা রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে দিত, আমি তা আটকে রাখার কারণে তাদের সঙ্গে যুদ্ধ করব।” উমার বললেন: “আল্লাহর কসম, আমি কেবল বুঝতে পারলাম যে মহিমান্বিত ও মহাসম্মানিত আল্লাহ যুদ্ধের জন্য আবূ বকরের বক্ষ খুলে দিয়েছেন, আর আমি জানলাম যে এটিই সত্য।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "120": {
    "h": "e8c2352cdb",
-   "en": "Chain: Abu al-Mughirah; al-Awza'i; Amr ibn Shu'ayb; Abdullah ibn Amr ibn al-As; Umar ibn al-Khattab: that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and none after the 'asr until the sun sets.”",
-   "bn": "সনদ: আবুল মুগীরাহ; আল-আওযা'ঈ; আমর ইবনু শু'আইব; আবদুল্লাহ ইবনু আমর ইবনিল আস; উমার ইবনুল খাত্তাব: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”",
+   "en": "Abu al-Mughirah narrated to us; al-Awza'i narrated to us; Amr ibn Shu'ayb narrated to us, from Abdullah ibn Amr ibn al-As (RA), from Umar ibn al-Khattab (RA), that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and none after the 'asr until the sun sets.”",
+   "bn": "আবুল মুগীরাহ আমাদের কাছে বর্ণনা করেছেন; আল-আওযা'ঈ আমাদের কাছে বর্ণনা করেছেন; আমর ইবনু শু'আইব আমাদের কাছে বর্ণনা করেছেন, আবদুল্লাহ ইবনু আমর ইবনিল আস (র.আ) থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে, যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Mughirah; al-Awza'i; Amr ibn Shu'ayb; Abdullah ibn Amr ibn al-As; Umar ibn al-Khattab: that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and none after the 'asr until the sun sets.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল মুগীরাহ; আল-আওযা'ঈ; আমর ইবনু শু'আইব; আবদুল্লাহ ইবনু আমর ইবনিল আস; উমার ইবনুল খাত্তাব: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের সালাতের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "121": {
    "h": "5baabc02a6",
-   "en": "Chain: al-Hakam ibn Nafi'; Ibn Ayyash; Abu Saba Utbah ibn Tamim; al-Walid ibn Amir al-Yazani; Urwah ibn Mughith al-Ansari; Umar ibn al-Khattab. He said: Nabi Sallallahu A'laihi Wa Sallam ruled that the owner of the riding animal is more entitled to the front of it.",
-   "bn": "সনদ: আল-হাকাম ইবনু নাফি'; ইবনু আইয়াশ; আবূ সাবা উতবাহ ইবনু তামীম; আল-ওয়ালীদ ইবনু আমির আল-ইয়াযানী; উরওয়াহ ইবনু মুগীস আল-আনসারী; উমার ইবনুল খাত্তাব। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ফায়সালা দিয়েছেন যে বাহনের মালিক তার সামনের অংশের অধিক হকদার।",
+   "en": "al-Hakam ibn Nafi' narrated to us; Ibn Ayyash narrated to us, from Abu Saba Utbah ibn Tamim, from al-Walid ibn Amir al-Yazani, from Urwah ibn Mughith al-Ansari, from Umar ibn al-Khattab (RA). He said: Nabi Sallallahu A'laihi Wa Sallam ruled that the owner of the riding animal is more entitled to the front of it.",
+   "bn": "আল-হাকাম ইবনু নাফি' আমাদের কাছে বর্ণনা করেছেন; ইবনু আইয়াশ আমাদের কাছে বর্ণনা করেছেন, আবূ সাবা উতবাহ ইবনু তামীম থেকে, আল-ওয়ালীদ ইবনু আমির আল-ইয়াযানী থেকে, উরওয়াহ ইবনু মুগীস আল-আনসারী থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ফায়সালা দিয়েছেন যে বাহনের মালিক তার সামনের অংশের অধিক হকদার।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: al-Hakam ibn Nafi'; Ibn Ayyash; Abu Saba Utbah ibn Tamim; al-Walid ibn Amir al-Yazani; Urwah ibn Mughith al-Ansari; Umar ibn al-Khattab. He said: Nabi Sallallahu A'laihi Wa Sallam ruled that the owner of the riding animal is more entitled to the front of it."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আল-হাকাম ইবনু নাফি'; ইবনু আইয়াশ; আবূ সাবা উতবাহ ইবনু তামীম; আল-ওয়ালীদ ইবনু আমির আল-ইয়াযানী; উরওয়াহ ইবনু মুগীস আল-আনসারী; উমার ইবনুল খাত্তাব। তিনি বললেন: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ফায়সালা দিয়েছেন যে বাহনের মালিক তার সামনের অংশের অধিক হকদার।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Urwah ibn Mughith al-Ansari: some scholars count him a Companion; not stated in the Arabic, so (RA) is not added. A scholar should decide."
    }
   },
   "122": {
    "h": "ee06fbd01d",
-   "en": "Chain: Abu al-Yaman al-Hakam ibn Nafi'; Abu Bakr ibn Abdullah; Rashid ibn Sa'd; Humrah ibn Abd Kulal. He said: Umar ibn al-Khattab travelled to Sham after his first journey there, and when he drew near it, it reached him and those with him that the plague was widespread in it. His companions said to him: “Turn back and do not plunge into it; if you were to go down into it while it is there, we would not consider it right for you to leave it.” So he turned back to Madinah and made camp for the night, and I was the closest of the people to him. When he set off, I set off with him following him, and I heard him say: “They turned me back from Sham after I had drawn near it, because the plague is in it. Beware: my turning back from it does not delay my appointed time, and my coming to it would not have hastened me from my appointed time. Beware: if I reach Madinah and finish the needs I must attend to, I will certainly travel until I enter Sham, then stay at Hims, for I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah will raise from it on the Day of Resurrection seventy thousand upon whom there is no reckoning and no punishment; their raising will be between the olive tree and its wall, in its red sandy ground.’”",
-   "bn": "সনদ: আবুল ইয়ামান আল-হাকাম ইবনু নাফি'; আবূ বকর ইবনু আবদিল্লাহ; রাশিদ ইবনু সা'দ; হুমরাহ ইবনু আবদি কুলাল। তিনি বললেন: উমার ইবনুল খাত্তাব শামের উদ্দেশে তাঁর প্রথম সফরের পর আবার রওয়ানা হলেন, যখন তিনি তার কাছাকাছি পৌঁছলেন, তাঁর ও তাঁর সঙ্গীদের কাছে খবর পৌঁছল যে সেখানে মহামারি ছড়িয়ে পড়েছে। তাঁর সঙ্গীরা তাঁকে বলল: “ফিরে যান, তাতে ঝাঁপিয়ে পড়বেন না; আপনি যদি সেখানে অবতরণ করেন এবং তা সেখানে থাকে, তাহলে সেখান থেকে বেরিয়ে আসা আমরা আপনার জন্য উচিত মনে করব না।” তাই তিনি মদীনার দিকে ফিরে চললেন, সেই রাতে বিশ্রাম নিলেন, আর আমি লোকদের মধ্যে তাঁর সবচেয়ে কাছে ছিলাম। তিনি যখন রওয়ানা হলেন, আমিও তাঁর পিছু পিছু তাঁর সঙ্গে রওয়ানা হলাম, তখন আমি তাঁকে বলতে শুনলাম: “আমি শামের কাছাকাছি পৌঁছে যাওয়ার পর তারা আমাকে সেখান থেকে ফিরিয়ে দিল, কারণ সেখানে মহামারি আছে। সাবধান! সেখান থেকে আমার ফিরে আসা আমার মৃত্যুর সময়কে পিছিয়ে দেয় না, আর সেখানে আমার যাওয়াও আমার মৃত্যুর সময়কে এগিয়ে আনত না। সাবধান! আমি যদি মদীনায় পৌঁছে আমার অপরিহার্য প্রয়োজনগুলো সেরে নিই, তবে অবশ্যই আমি শামে প্রবেশ না করা পর্যন্ত চলতে থাকব, তারপর হিমসে অবস্থান করব, কারণ আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আল্লাহ কিয়ামতের দিন সেখান থেকে সত্তর হাজার লোককে উত্থিত করবেন, যাদের কোনো হিসাব নেই এবং কোনো শাস্তি নেই; তাদের উত্থান হবে যায়তূন ও তার প্রাচীরের মাঝামাঝি, তার লাল বালুময় ভূমিতে।’”",
+   "en": "Abu al-Yaman al-Hakam ibn Nafi' narrated to us; Abu Bakr ibn Abdullah narrated to us, from Rashid ibn Sa'd, from Humrah ibn Abd Kulal. He said: Umar ibn al-Khattab (RA) travelled to Sham after his first journey there, and when he drew near it, it reached him and those with him that the plague was widespread in it. His companions said to him: “Turn back and do not plunge into it; if you were to go down into it while it is there, we would not consider it right for you to leave it.” So he turned back to Madinah and made camp for the night, and I was the closest of the people to him. When he set off, I set off with him following him, and I heard him say: “They turned me back from Sham after I had drawn near it, because the plague is in it. Beware: my turning back from it does not delay my appointed time, and my coming to it would not have hastened me from my appointed time. Beware: if I reach Madinah and finish the needs I must attend to, I will certainly travel until I enter Sham, then stay at Hims, for I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah will raise from it on the Day of Resurrection seventy thousand upon whom there is no reckoning and no punishment; their raising will be between the olive tree and its wall, in its red sandy ground.’”",
+   "bn": "আবুল ইয়ামান আল-হাকাম ইবনু নাফি' আমাদের কাছে বর্ণনা করেছেন; আবূ বকর ইবনু আবদিল্লাহ আমাদের কাছে বর্ণনা করেছেন, রাশিদ ইবনু সা'দ থেকে, হুমরাহ ইবনু আবদি কুলাল থেকে। তিনি বললেন: উমার ইবনুল খাত্তাব (র.আ) শামের উদ্দেশে তাঁর প্রথম সফরের পর আবার রওয়ানা হলেন, যখন তিনি তার কাছাকাছি পৌঁছলেন, তাঁর ও তাঁর সঙ্গীদের কাছে খবর পৌঁছল যে সেখানে মহামারি ছড়িয়ে পড়েছে। তাঁর সঙ্গীরা তাঁকে বলল: “ফিরে যান, তাতে ঝাঁপিয়ে পড়বেন না; আপনি যদি সেখানে অবতরণ করেন এবং তা সেখানে থাকে, তাহলে সেখান থেকে বেরিয়ে আসা আমরা আপনার জন্য উচিত মনে করব না।” তাই তিনি মদীনার দিকে ফিরে চললেন, সেই রাতে বিশ্রাম নিলেন, আর আমি লোকদের মধ্যে তাঁর সবচেয়ে কাছে ছিলাম। তিনি যখন রওয়ানা হলেন, আমিও তাঁর পিছু পিছু তাঁর সঙ্গে রওয়ানা হলাম, তখন আমি তাঁকে বলতে শুনলাম: “আমি শামের কাছাকাছি পৌঁছে যাওয়ার পর তারা আমাকে সেখান থেকে ফিরিয়ে দিল, কারণ সেখানে মহামারি আছে। সাবধান! সেখান থেকে আমার ফিরে আসা আমার মৃত্যুর সময়কে পিছিয়ে দেয় না, আর সেখানে আমার যাওয়াও আমার মৃত্যুর সময়কে এগিয়ে আনত না। সাবধান! আমি যদি মদীনায় পৌঁছে আমার অপরিহার্য প্রয়োজনগুলো সেরে নিই, তবে অবশ্যই আমি শামে প্রবেশ না করা পর্যন্ত চলতে থাকব, তারপর হিমসে অবস্থান করব, কারণ আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আল্লাহ কিয়ামতের দিন সেখান থেকে সত্তর হাজার লোককে উত্থিত করবেন, যাদের কোনো হিসাব নেই এবং কোনো শাস্তি নেই; তাদের উত্থান হবে যায়তূন ও তার প্রাচীরের মাঝামাঝি, তার লাল বালুময় ভূমিতে।’”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Yaman al-Hakam ibn Nafi'; Abu Bakr ibn Abdullah; Rashid ibn Sa'd; Humrah ibn Abd Kulal. He said: Umar ibn al-Khattab travelled to Sham after his first journey there, and when he drew near it, it reached him and those with him that the plague was widespread in it. His companions said to him: “Turn back and do not plunge into it; if you were to go down into it while it is there, we would not consider it right for you to leave it.” So he turned back to Madinah and made camp for the night, and I was the closest of the people to him. When he set off, I set off with him following him, and I heard him say: “They turned me back from Sham after I had drawn near it, because the plague is in it. Beware: my turning back from it does not delay my appointed time, and my coming to it would not have hastened me from my appointed time. Beware: if I reach Madinah and finish the needs I must attend to, I will certainly travel until I enter Sham, then stay at Hims, for I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Allah will raise from it on the Day of Resurrection seventy thousand upon whom there is no reckoning and no punishment; their raising will be between the olive tree and its wall, in its red sandy ground.’”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল ইয়ামান আল-হাকাম ইবনু নাফি'; আবূ বকর ইবনু আবদিল্লাহ; রাশিদ ইবনু সা'দ; হুমরাহ ইবনু আবদি কুলাল। তিনি বললেন: উমার ইবনুল খাত্তাব শামের উদ্দেশে তাঁর প্রথম সফরের পর আবার রওয়ানা হলেন, যখন তিনি তার কাছাকাছি পৌঁছলেন, তাঁর ও তাঁর সঙ্গীদের কাছে খবর পৌঁছল যে সেখানে মহামারি ছড়িয়ে পড়েছে। তাঁর সঙ্গীরা তাঁকে বলল: “ফিরে যান, তাতে ঝাঁপিয়ে পড়বেন না; আপনি যদি সেখানে অবতরণ করেন এবং তা সেখানে থাকে, তাহলে সেখান থেকে বেরিয়ে আসা আমরা আপনার জন্য উচিত মনে করব না।” তাই তিনি মদীনার দিকে ফিরে চললেন, সেই রাতে বিশ্রাম নিলেন, আর আমি লোকদের মধ্যে তাঁর সবচেয়ে কাছে ছিলাম। তিনি যখন রওয়ানা হলেন, আমিও তাঁর পিছু পিছু তাঁর সঙ্গে রওয়ানা হলাম, তখন আমি তাঁকে বলতে শুনলাম: “আমি শামের কাছাকাছি পৌঁছে যাওয়ার পর তারা আমাকে সেখান থেকে ফিরিয়ে দিল, কারণ সেখানে মহামারি আছে। সাবধান! সেখান থেকে আমার ফিরে আসা আমার মৃত্যুর সময়কে পিছিয়ে দেয় না, আর সেখানে আমার যাওয়াও আমার মৃত্যুর সময়কে এগিয়ে আনত না। সাবধান! আমি যদি মদীনায় পৌঁছে আমার অপরিহার্য প্রয়োজনগুলো সেরে নিই, তবে অবশ্যই আমি শামে প্রবেশ না করা পর্যন্ত চলতে থাকব, তারপর হিমসে অবস্থান করব, কারণ আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘আল্লাহ কিয়ামতের দিন সেখান থেকে সত্তর হাজার লোককে উত্থিত করবেন, যাদের কোনো হিসাব নেই এবং কোনো শাস্তি নেই; তাদের উত্থান হবে যায়তূন ও তার প্রাচীরের মাঝামাঝি, তার লাল বালুময় ভূমিতে।’”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "123": {
    "h": "20f1e430f8",
-   "en": "Chain: Abdullah ibn Yazid; Haywah; Abu Aqil; his cousin; Uqbah ibn Amir: that he went out with Rasulullah Sallallahu A'laihi Wa Sallam in the expedition of Tabuk, and one day Rasulullah Sallallahu A'laihi Wa Sallam sat narrating to his Companions and said: “Whoever stands when the sun has risen, performs wudu and does the wudu well, then stands and prays two rak'ahs, his sins are forgiven and he is as his mother bore him.” Uqbah ibn Amir said: I said: “Praise be to Allah, who provided me that I hear this from Rasulullah Sallallahu A'laihi Wa Sallam.” Umar ibn al-Khattab, who was sitting facing me, said to me: “Do you marvel at this? Rasulullah Sallallahu A'laihi Wa Sallam said something more marvellous than this before you came.” I said: “What was that, may my father and mother be your ransom?” Umar said: Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever performs wudu and does the wudu well, then raises his gaze to the sky and says: I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and Messenger, the eight gates of Paradise are opened for him; he may enter by whichever he wishes.”",
-   "bn": "সনদ: আবদুল্লাহ ইবনু ইয়াযীদ; হাইওয়াহ; আবূ আকীল; তাঁর চাচাতো ভাই; উকবাহ ইবনু আমির: যে তিনি তাবুক যুদ্ধে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে বের হলেন, একদিন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর সাহাবীদের কাছে হাদীস বলতে বসলেন এবং বললেন: “যে ব্যক্তি সূর্য উপরে উঠলে দাঁড়ায়, উযূ করে এবং উত্তমরূপে উযূ করে, তারপর দাঁড়িয়ে দুই রাক'আত সালাত আদায় করে, তার গুনাহসমূহ ক্ষমা করা হয় এবং সে তেমন হয় যেমন তার মা তাকে প্রসব করেছিল।” উকবাহ ইবনু আমির বললেন: আমি বললাম: “আল্লাহর জন্য সমস্ত প্রশংসা, যিনি আমাকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে এটি শোনার সুযোগ দিলেন।” উমার ইবনুল খাত্তাব, যিনি আমার সামনে বসা ছিলেন, আমাকে বললেন: “তুমি কি এতে বিস্মিত হচ্ছ? তুমি আসার আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এর চেয়েও বিস্ময়কর কথা বলেছেন।” আমি বললাম: “সেটি কী, আমার পিতা-মাতা আপনার জন্য উৎসর্গ হোক?” উমার বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ব্যক্তি উযূ করে এবং উত্তমরূপে উযূ করে, তারপর আকাশের দিকে দৃষ্টি তুলে বলে: আমি সাক্ষ্য দিচ্ছি যে এক আল্লাহ ছাড়া কোনো ইলাহ নেই, তাঁর কোনো শরীক নেই, এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মাদ তাঁর বান্দা ও রাসূল, তার জন্য জান্নাতের আটটি দরজা খুলে দেওয়া হয়; সে যেটি দিয়ে ইচ্ছা প্রবেশ করবে।”",
+   "en": "Abdullah ibn Yazid narrated to us; Haywah narrated to us; Abu Aqil informed us, from his cousin, from Uqbah ibn Amir (RA), that he went out with Rasulullah Sallallahu A'laihi Wa Sallam in the expedition of Tabuk, and one day Rasulullah Sallallahu A'laihi Wa Sallam sat narrating to his Companions and said: “Whoever stands when the sun has risen, performs wudu and does the wudu well, then stands and prays two rak'ahs, his sins are forgiven and he is as his mother bore him.” Uqbah ibn Amir (RA) said: I said: “Praise be to Allah, who provided me that I hear this from Rasulullah Sallallahu A'laihi Wa Sallam.” Umar ibn al-Khattab (RA), who was sitting facing me, said to me: “Do you marvel at this? Rasulullah Sallallahu A'laihi Wa Sallam said something more marvellous than this before you came.” I said: “What was that, may my father and mother be your ransom?” Umar (RA) said: Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever performs wudu and does the wudu well, then raises his gaze to the sky and says: I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and Messenger, the eight gates of Paradise are opened for him; he may enter by whichever he wishes.”",
+   "bn": "আবদুল্লাহ ইবনু ইয়াযীদ আমাদের কাছে বর্ণনা করেছেন; হাইওয়াহ আমাদের কাছে বর্ণনা করেছেন; আবূ আকীল আমাদেরকে সংবাদ দিয়েছেন, তাঁর চাচাতো ভাই থেকে, উকবাহ ইবনু আমির (র.আ) থেকে, যে তিনি তাবুক যুদ্ধে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে বের হলেন, একদিন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর সাহাবীদের কাছে হাদীস বলতে বসলেন এবং বললেন: “যে ব্যক্তি সূর্য উপরে উঠলে দাঁড়ায়, উযূ করে এবং উত্তমরূপে উযূ করে, তারপর দাঁড়িয়ে দুই রাক'আত সালাত আদায় করে, তার গুনাহসমূহ ক্ষমা করা হয় এবং সে তেমন হয় যেমন তার মা তাকে প্রসব করেছিল।” উকবাহ ইবনু আমির (র.আ) বললেন: আমি বললাম: “আল্লাহর জন্য সমস্ত প্রশংসা, যিনি আমাকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে এটি শোনার সুযোগ দিলেন।” উমার ইবনুল খাত্তাব (র.আ), যিনি আমার সামনে বসা ছিলেন, আমাকে বললেন: “তুমি কি এতে বিস্মিত হচ্ছ? তুমি আসার আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এর চেয়েও বিস্ময়কর কথা বলেছেন।” আমি বললাম: “সেটি কী, আমার পিতা-মাতা আপনার জন্য উৎসর্গ হোক?” উমার (র.আ) বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ব্যক্তি উযূ করে এবং উত্তমরূপে উযূ করে, তারপর আকাশের দিকে দৃষ্টি তুলে বলে: আমি সাক্ষ্য দিচ্ছি যে এক আল্লাহ ছাড়া কোনো ইলাহ নেই, তাঁর কোনো শরীক নেই, এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মাদ তাঁর বান্দা ও রাসূল, তার জন্য জান্নাতের আটটি দরজা খুলে দেওয়া হয়; সে যেটি দিয়ে ইচ্ছা প্রবেশ করবে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abdullah ibn Yazid; Haywah; Abu Aqil; his cousin; Uqbah ibn Amir: that he went out with Rasulullah Sallallahu A'laihi Wa Sallam in the expedition of Tabuk, and one day Rasulullah Sallallahu A'laihi Wa Sallam sat narrating to his Companions and said: “Whoever stands when the sun has risen, performs wudu and does the wudu well, then stands and prays two rak'ahs, his sins are forgiven and he is as his mother bore him.” Uqbah ibn Amir said: I said: “Praise be to Allah, who provided me that I hear this from Rasulullah Sallallahu A'laihi Wa Sallam.” Umar ibn al-Khattab, who was sitting facing me, said to me: “Do you marvel at this? Rasulullah Sallallahu A'laihi Wa Sallam said something more marvellous than this before you came.” I said: “What was that, may my father and mother be your ransom?” Umar said: Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever performs wudu and does the wudu well, then raises his gaze to the sky and says: I bear witness that there is no god but Allah alone, with no partner, and I bear witness that Muhammad is His servant and Messenger, the eight gates of Paradise are opened for him; he may enter by whichever he wishes.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবদুল্লাহ ইবনু ইয়াযীদ; হাইওয়াহ; আবূ আকীল; তাঁর চাচাতো ভাই; উকবাহ ইবনু আমির: যে তিনি তাবুক যুদ্ধে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে বের হলেন, একদিন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর সাহাবীদের কাছে হাদীস বলতে বসলেন এবং বললেন: “যে ব্যক্তি সূর্য উপরে উঠলে দাঁড়ায়, উযূ করে এবং উত্তমরূপে উযূ করে, তারপর দাঁড়িয়ে দুই রাক'আত সালাত আদায় করে, তার গুনাহসমূহ ক্ষমা করা হয় এবং সে তেমন হয় যেমন তার মা তাকে প্রসব করেছিল।” উকবাহ ইবনু আমির বললেন: আমি বললাম: “আল্লাহর জন্য সমস্ত প্রশংসা, যিনি আমাকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে এটি শোনার সুযোগ দিলেন।” উমার ইবনুল খাত্তাব, যিনি আমার সামনে বসা ছিলেন, আমাকে বললেন: “তুমি কি এতে বিস্মিত হচ্ছ? তুমি আসার আগে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এর চেয়েও বিস্ময়কর কথা বলেছেন।” আমি বললাম: “সেটি কী, আমার পিতা-মাতা আপনার জন্য উৎসর্গ হোক?” উমার বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ব্যক্তি উযূ করে এবং উত্তমরূপে উযূ করে, তারপর আকাশের দিকে দৃষ্টি তুলে বলে: আমি সাক্ষ্য দিচ্ছি যে এক আল্লাহ ছাড়া কোনো ইলাহ নেই, তাঁর কোনো শরীক নেই, এবং আমি সাক্ষ্য দিচ্ছি যে মুহাম্মাদ তাঁর বান্দা ও রাসূল, তার জন্য জান্নাতের আটটি দরজা খুলে দেওয়া হয়; সে যেটি দিয়ে ইচ্ছা প্রবেশ করবে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "124": {
    "h": "7464fd05e8",
-   "en": "Chain: Sulayman ibn Dawud (that is, Abu Dawud al-Tayalisi); Abu Awanah; Dawud al-Awdi; Abd al-Rahman al-Musli; al-Ash'ath ibn Qays. He said: I was a guest of Umar, and he took hold of his wife and struck her, and said: “O Ash'ath, remember from me three things that I remembered from Rasulullah Sallallahu A'laihi Wa Sallam: ‘Do not ask a man why he struck his wife, and do not sleep except after a witr prayer,’” and I forgot the third.",
-   "bn": "সনদ: সুলাইমান ইবনু দাঊদ (অর্থাৎ আবূ দাঊদ আত-তায়ালিসী); আবূ আওয়ানাহ; দাঊদ আল-আওদী; আবদুর রহমান আল-মুসলী; আল-আশ'আস ইবনু কাইস। তিনি বললেন: আমি উমারের মেহমান হলাম, তিনি তাঁর স্ত্রীকে ধরে প্রহার করলেন, এবং বললেন: “হে আশ'আস, আমার কাছ থেকে তিনটি বিষয় মনে রাখো, যেগুলো আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে মনে রেখেছি: ‘কোনো ব্যক্তিকে জিজ্ঞাসা করো না সে কেন তার স্ত্রীকে প্রহার করেছে, আর বিতর সালাত আদায় করা ছাড়া ঘুমিয়ো না,’” আর আমি তৃতীয়টি ভুলে গিয়েছি।",
+   "en": "Sulayman ibn Dawud — that is, Abu Dawud al-Tayalisi — narrated to us; he said: Abu Awanah narrated to us, from Dawud al-Awdi, from Abd al-Rahman al-Musli, from al-Ash'ath ibn Qays (RA). He said: I was a guest of Umar (RA), and he took hold of his wife and struck her, and said: “O Ash'ath (RA), remember from me three things that I remembered from Rasulullah Sallallahu A'laihi Wa Sallam: ‘Do not ask a man why he struck his wife, and do not sleep except after a witr prayer,’” and I forgot the third.",
+   "bn": "সুলাইমান ইবনু দাঊদ (অর্থাৎ আবূ দাঊদ আত-তায়ালিসী) আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আবূ আওয়ানাহ আমাদের কাছে বর্ণনা করেছেন, দাঊদ আল-আওদী থেকে, আবদুর রহমান আল-মুসলী থেকে, আল-আশ'আস ইবনু কাইস (র.আ) থেকে। তিনি বললেন: আমি উমার (র.আ)-এর মেহমান হলাম, তিনি তাঁর স্ত্রীকে ধরে প্রহার করলেন, এবং বললেন: “হে আশ'আস (র.আ), আমার কাছ থেকে তিনটি বিষয় মনে রাখো, যেগুলো আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে মনে রেখেছি: ‘কোনো ব্যক্তিকে জিজ্ঞাসা করো না সে কেন তার স্ত্রীকে প্রহার করেছে, আর বিতর সালাত আদায় করা ছাড়া ঘুমিয়ো না,’” আর আমি তৃতীয়টি ভুলে গিয়েছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Sulayman ibn Dawud (that is, Abu Dawud al-Tayalisi); Abu Awanah; Dawud al-Awdi; Abd al-Rahman al-Musli; al-Ash'ath ibn Qays. He said: I was a guest of Umar, and he took hold of his wife and struck her, and said: “O Ash'ath, remember from me three things that I remembered from Rasulullah Sallallahu A'laihi Wa Sallam: ‘Do not ask a man why he struck his wife, and do not sleep except after a witr prayer,’” and I forgot the third."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: সুলাইমান ইবনু দাঊদ (অর্থাৎ আবূ দাঊদ আত-তায়ালিসী); আবূ আওয়ানাহ; দাঊদ আল-আওদী; আবদুর রহমান আল-মুসলী; আল-আশ'আস ইবনু কাইস। তিনি বললেন: আমি উমারের মেহমান হলাম, তিনি তাঁর স্ত্রীকে ধরে প্রহার করলেন, এবং বললেন: “হে আশ'আস, আমার কাছ থেকে তিনটি বিষয় মনে রাখো, যেগুলো আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম থেকে মনে রেখেছি: ‘কোনো ব্যক্তিকে জিজ্ঞাসা করো না সে কেন তার স্ত্রীকে প্রহার করেছে, আর বিতর সালাত আদায় করা ছাড়া ঘুমিয়ো না,’” আর আমি তৃতীয়টি ভুলে গিয়েছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "125": {
    "h": "45cd50d29e",
-   "en": "Chain: Abd al-Samad; my father; Yazid (that is, al-Rishk); Mu'adhah; Umm Amr bint Abdullah: that she heard Abdullah ibn al-Zubayr say: I heard Umar ibn al-Khattab say in his sermon that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever wears silk in the world will not be clothed in it in the Hereafter.”",
-   "bn": "সনদ: আবদুস সামাদ; আমার পিতা; ইয়াযীদ (অর্থাৎ আর-রিশক); মু'আযাহ; উম্মু আমর বিনতু আবদিল্লাহ: যে তিনি আবদুল্লাহ ইবনুয যুবাইরকে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাবকে তাঁর খুতবায় বলতে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “যে দুনিয়ায় রেশম পরে, আখিরাতে তাকে তা পরানো হবে না।”",
+   "en": "Abd al-Samad narrated to us; my father narrated to me; Yazid — that is, al-Rishk — narrated to us, from Mu'adhah, from Umm Amr bint Abdullah, that she heard Abdullah ibn al-Zubayr (RA) say: I heard Umar ibn al-Khattab (RA) say in his sermon that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever wears silk in the world will not be clothed in it in the Hereafter.”",
+   "bn": "আবদুস সামাদ আমাদের কাছে বর্ণনা করেছেন; আমার পিতা আমার কাছে বর্ণনা করেছেন; ইয়াযীদ (অর্থাৎ আর-রিশক) আমাদের কাছে বর্ণনা করেছেন, মু'আযাহ থেকে, উম্মু আমর বিনতু আবদিল্লাহ থেকে, যে তিনি আবদুল্লাহ ইবনুয যুবাইর (র.আ)-কে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাব (র.আ)-কে তাঁর খুতবায় বলতে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “যে দুনিয়ায় রেশম পরে, আখিরাতে তাকে তা পরানো হবে না।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abd al-Samad; my father; Yazid (that is, al-Rishk); Mu'adhah; Umm Amr bint Abdullah: that she heard Abdullah ibn al-Zubayr say: I heard Umar ibn al-Khattab say in his sermon that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever wears silk in the world will not be clothed in it in the Hereafter.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবদুস সামাদ; আমার পিতা; ইয়াযীদ (অর্থাৎ আর-রিশক); মু'আযাহ; উম্মু আমর বিনতু আবদিল্লাহ: যে তিনি আবদুল্লাহ ইবনুয যুবাইরকে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাবকে তাঁর খুতবায় বলতে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “যে দুনিয়ায় রেশম পরে, আখিরাতে তাকে তা পরানো হবে না।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "126": {
    "h": "6599f2789a",
-   "en": "Chain: Yahya ibn Ishaq; Ibn Lahi'ah; Abu al-Zubayr; Jabir. He said: Umar ibn al-Khattab told me, he said: I heard Nabi Sallallahu A'laihi Wa Sallam say: “A rider will certainly travel the outskirts of Madinah, then say: ‘In this there used to be a great number of believers present.’” My father Ahmad ibn Hanbal said: Hasan al-Ashyab did not carry it through (the chain) to Jabir.",
-   "bn": "সনদ: ইয়াহইয়া ইবনু ইসহাক; ইবনু লাহী'আহ; আবুয যুবাইর; জাবির। তিনি বললেন: উমার ইবনুল খাত্তাব আমাকে জানিয়েছেন, তিনি বললেন: আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “এক আরোহী অবশ্যই মদীনার আশপাশ দিয়ে ভ্রমণ করবে, তারপর বলবে: ‘এখানে মুমিনদের অনেক লোক উপস্থিত থাকত।’” আমার পিতা আহমাদ ইবনু হাম্বল বললেন: হাসান আল-আশইয়াব এটিকে জাবির পর্যন্ত পৌঁছাননি।",
+   "en": "Yahya ibn Ishaq narrated to us; Ibn Lahi'ah narrated to us, from Abu al-Zubayr, from Jabir (RA). He said: Umar ibn al-Khattab (RA) told me, he said: I heard Nabi Sallallahu A'laihi Wa Sallam say: “A rider will certainly travel the outskirts of Madinah, then say: ‘In this there used to be a great number of believers present.’” My father Ahmad ibn Hanbal said: Hasan al-Ashyab did not carry it beyond Jabir (RA).",
+   "bn": "ইয়াহইয়া ইবনু ইসহাক আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন, আবুয যুবাইর থেকে, জাবির (র.আ) থেকে। তিনি বললেন: উমার ইবনুল খাত্তাব (র.আ) আমাকে জানিয়েছেন, তিনি বললেন: আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “এক আরোহী অবশ্যই মদীনার আশপাশ দিয়ে ভ্রমণ করবে, তারপর বলবে: ‘এখানে মুমিনদের অনেক লোক উপস্থিত থাকত।’” আমার পিতা আহমাদ ইবনু হাম্বল বললেন: হাসান আল-আশইয়াব এটিকে জাবির (র.আ)-এর ওপরে নিয়ে যাননি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Yahya ibn Ishaq; Ibn Lahi'ah; Abu al-Zubayr; Jabir. He said: Umar ibn al-Khattab told me, he said: I heard Nabi Sallallahu A'laihi Wa Sallam say: “A rider will certainly travel the outskirts of Madinah, then say: ‘In this there used to be a great number of believers present.’” My father Ahmad ibn Hanbal said: Hasan al-Ashyab did not carry it through (the chain) to Jabir."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: ইয়াহইয়া ইবনু ইসহাক; ইবনু লাহী'আহ; আবুয যুবাইর; জাবির। তিনি বললেন: উমার ইবনুল খাত্তাব আমাকে জানিয়েছেন, তিনি বললেন: আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “এক আরোহী অবশ্যই মদীনার আশপাশ দিয়ে ভ্রমণ করবে, তারপর বলবে: ‘এখানে মুমিনদের অনেক লোক উপস্থিত থাকত।’” আমার পিতা আহমাদ ইবনু হাম্বল বললেন: হাসান আল-আশইয়াব এটিকে জাবির পর্যন্ত পৌঁছাননি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Final remark «ولم يجز به حسن الأشيب جابرا» (Abdullah, reporting his father Ahmad): literally 'Hasan al-Ashyab did not pass beyond Jabir with it'. The earlier draft read it as the opposite ('did not reach Jabir'). A scholar should confirm the intended meaning (probably: in Hasan's narration the chain stops at Jabir, without Umar)."
    }
   },
   "127": {
    "h": "883ffb9b18",
-   "en": "Chain: Harun; Ibn Wahb; Amr ibn al-Harith told me that Umar ibn al-Sa'ib told him that al-Qasim ibn Abi al-Qasim al-Saba'i told him, from the storyteller of the armies at Constantinople, that he heard him narrate that Umar ibn al-Khattab said: “O people, I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever believes in Allah and the Last Day, let him not sit at a table on which wine is passed round; and whoever believes in Allah and the Last Day, let him not enter the bathhouse except with a waist-wrapper; and whichever woman believes in Allah and the Last Day, let her not enter the bathhouse.’”",
-   "bn": "সনদ: হারূন; ইবনু ওয়াহব; আমর ইবনুল হারিস আমাকে জানিয়েছেন যে উমার ইবনুস সাইব তাঁকে জানিয়েছেন যে আল-কাসিম ইবনু আবিল কাসিম আস-সাবাঈ তাঁকে জানিয়েছেন, কনস্টান্টিনোপলে সেনাদলগুলোর গল্পকার থেকে, যে তিনি তাঁকে বর্ণনা করতে শুনেছেন যে উমার ইবনুল খাত্তাব বলেছেন: “হে লোকসকল, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন এমন দস্তরখানে না বসে যেখানে মদ ঘোরানো হয়; আর যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন লুঙ্গি ছাড়া হাম্মামখানায় প্রবেশ না করে; আর যে নারী আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন হাম্মামখানায় প্রবেশ না করে।’”",
+   "en": "Harun narrated to us; Ibn Wahb narrated to us; he said: Amr ibn al-Harith narrated to me that Umar ibn al-Sa'ib narrated to him that al-Qasim ibn Abi al-Qasim al-Saba'i narrated to him, from the storyteller of the armies at Constantinople, that he heard him narrate that Umar ibn al-Khattab (RA) said: “O people, I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever believes in Allah and the Last Day, let him not sit at a table on which wine is passed round; and whoever believes in Allah and the Last Day, let him not enter the bathhouse except with a waist-wrapper; and whichever woman believes in Allah and the Last Day, let her not enter the bathhouse.’”",
+   "bn": "হারূন আমাদের কাছে বর্ণনা করেছেন; ইবনু ওয়াহব আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আমর ইবনুল হারিস আমার কাছে বর্ণনা করেছেন যে উমার ইবনুস সাইব তাঁর কাছে বর্ণনা করেছেন যে আল-কাসিম ইবনু আবিল কাসিম আস-সাবাঈ তাঁর কাছে বর্ণনা করেছেন, কনস্টান্টিনোপলে সেনাদলগুলোর গল্পকার থেকে, যে তিনি তাঁকে বর্ণনা করতে শুনেছেন যে উমার ইবনুল খাত্তাব (র.আ) বলেছেন: “হে লোকসকল, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন এমন দস্তরখানে না বসে যেখানে মদ ঘোরানো হয়; আর যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন লুঙ্গি ছাড়া হাম্মামখানায় প্রবেশ না করে; আর যে নারী আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন হাম্মামখানায় প্রবেশ না করে।’”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Harun; Ibn Wahb; Amr ibn al-Harith told me that Umar ibn al-Sa'ib told him that al-Qasim ibn Abi al-Qasim al-Saba'i told him, from the storyteller of the armies at Constantinople, that he heard him narrate that Umar ibn al-Khattab said: “O people, I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever believes in Allah and the Last Day, let him not sit at a table on which wine is passed round; and whoever believes in Allah and the Last Day, let him not enter the bathhouse except with a waist-wrapper; and whichever woman believes in Allah and the Last Day, let her not enter the bathhouse.’”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: হারূন; ইবনু ওয়াহব; আমর ইবনুল হারিস আমাকে জানিয়েছেন যে উমার ইবনুস সাইব তাঁকে জানিয়েছেন যে আল-কাসিম ইবনু আবিল কাসিম আস-সাবাঈ তাঁকে জানিয়েছেন, কনস্টান্টিনোপলে সেনাদলগুলোর গল্পকার থেকে, যে তিনি তাঁকে বর্ণনা করতে শুনেছেন যে উমার ইবনুল খাত্তাব বলেছেন: “হে লোকসকল, আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন এমন দস্তরখানে না বসে যেখানে মদ ঘোরানো হয়; আর যে আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন লুঙ্গি ছাড়া হাম্মামখানায় প্রবেশ না করে; আর যে নারী আল্লাহ ও আখিরাত দিবসে ঈমান রাখে, সে যেন হাম্মামখানায় প্রবেশ না করে।’”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "128": {
    "h": "aed8b6bd49",
-   "en": "Chain: Abu Salamah al-Khuza'i; Layth and Yunus — Layth narrated to us; Yazid ibn Abdullah ibn Usamah ibn al-Had; al-Walid ibn Abi al-Walid; Uthman ibn Abdullah (that is, Ibn Suraqah); Umar ibn al-Khattab. He said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever shades the head of a fighter (ghazi), Allah will shade him on the Day of Resurrection; whoever equips a fighter until he is able to set out, he will have the like of his reward until he dies — Yunus said: or returns; and whoever builds a mosque for Allah in which the name of Allah, Exalted, is mentioned, Allah will build for him by it a house in Paradise.”",
-   "bn": "সনদ: আবূ সালামাহ আল-খুযা'ঈ; লাইস ও ইউনুস — লাইস আমাদের কাছে বর্ণনা করেছেন; ইয়াযীদ ইবনু আবদিল্লাহ ইবনি উসামাহ ইবনিল হাদ; আল-ওয়ালীদ ইবনু আবিল ওয়ালীদ; উসমান ইবনু আবদিল্লাহ (অর্থাৎ ইবনু সুরাকাহ); উমার ইবনুল খাত্তাব। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “যে ব্যক্তি কোনো গাযীর (যোদ্ধার) মাথায় ছায়া দেয়, আল্লাহ কিয়ামতের দিন তাকে ছায়া দেবেন; যে ব্যক্তি কোনো গাযীকে সজ্জিত করে যতক্ষণ না সে রওয়ানা হতে সক্ষম হয়, তার জন্য সেই গাযীর মৃত্যু পর্যন্ত — ইউনুস বললেন: অথবা তার ফিরে আসা পর্যন্ত — তার সওয়াবের অনুরূপ সওয়াব হবে; আর যে ব্যক্তি আল্লাহর জন্য একটি মসজিদ নির্মাণ করে, যাতে মহান আল্লাহর নাম স্মরণ করা হয়, আল্লাহ তার জন্য এর বিনিময়ে জান্নাতে একটি ঘর নির্মাণ করবেন।”",
+   "en": "Abu Salamah al-Khuza'i narrated to us; Layth informed us, and Yunus; Layth narrated to us, from Yazid ibn Abdullah ibn Usamah ibn al-Had, from al-Walid ibn Abi al-Walid, from Uthman ibn Abdullah — that is, Ibn Suraqah — from Umar ibn al-Khattab (RA). He said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever shades the head of a fighter (ghazi), Allah will shade him on the Day of Resurrection; whoever equips a fighter until he is able to set out, he will have the like of his reward until he dies — Yunus said: or returns; and whoever builds a mosque for Allah in which the name of Allah, Exalted, is mentioned, Allah will build for him by it a house in Paradise.”",
+   "bn": "আবূ সালামাহ আল-খুযা'ঈ আমাদের কাছে বর্ণনা করেছেন; লাইস আমাদেরকে সংবাদ দিয়েছেন, এবং ইউনুস; লাইস আমাদের কাছে বর্ণনা করেছেন, ইয়াযীদ ইবনু আবদিল্লাহ ইবনি উসামাহ ইবনিল হাদ থেকে, আল-ওয়ালীদ ইবনু আবিল ওয়ালীদ থেকে, উসমান ইবনু আবদিল্লাহ (অর্থাৎ ইবনু সুরাকাহ) থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “যে ব্যক্তি কোনো গাযীর (যোদ্ধার) মাথায় ছায়া দেয়, আল্লাহ কিয়ামতের দিন তাকে ছায়া দেবেন; যে ব্যক্তি কোনো গাযীকে সজ্জিত করে যতক্ষণ না সে রওয়ানা হতে সক্ষম হয়, তার জন্য সেই গাযীর মৃত্যু পর্যন্ত — ইউনুস বললেন: অথবা তার ফিরে আসা পর্যন্ত — তার সওয়াবের অনুরূপ সওয়াব হবে; আর যে ব্যক্তি আল্লাহর জন্য একটি মসজিদ নির্মাণ করে, যাতে মহান আল্লাহর নাম স্মরণ করা হয়, আল্লাহ তার জন্য এর বিনিময়ে জান্নাতে একটি ঘর নির্মাণ করবেন।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Salamah al-Khuza'i; Layth and Yunus — Layth narrated to us; Yazid ibn Abdullah ibn Usamah ibn al-Had; al-Walid ibn Abi al-Walid; Uthman ibn Abdullah (that is, Ibn Suraqah); Umar ibn al-Khattab. He said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Whoever shades the head of a fighter (ghazi), Allah will shade him on the Day of Resurrection; whoever equips a fighter until he is able to set out, he will have the like of his reward until he dies — Yunus said: or returns; and whoever builds a mosque for Allah in which the name of Allah, Exalted, is mentioned, Allah will build for him by it a house in Paradise.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সালামাহ আল-খুযা'ঈ; লাইস ও ইউনুস — লাইস আমাদের কাছে বর্ণনা করেছেন; ইয়াযীদ ইবনু আবদিল্লাহ ইবনি উসামাহ ইবনিল হাদ; আল-ওয়ালীদ ইবনু আবিল ওয়ালীদ; উসমান ইবনু আবদিল্লাহ (অর্থাৎ ইবনু সুরাকাহ); উমার ইবনুল খাত্তাব। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “যে ব্যক্তি কোনো গাযীর (যোদ্ধার) মাথায় ছায়া দেয়, আল্লাহ কিয়ামতের দিন তাকে ছায়া দেবেন; যে ব্যক্তি কোনো গাযীকে সজ্জিত করে যতক্ষণ না সে রওয়ানা হতে সক্ষম হয়, তার জন্য সেই গাযীর মৃত্যু পর্যন্ত — ইউনুস বললেন: অথবা তার ফিরে আসা পর্যন্ত — তার সওয়াবের অনুরূপ সওয়াব হবে; আর যে ব্যক্তি আল্লাহর জন্য একটি মসজিদ নির্মাণ করে, যাতে মহান আল্লাহর নাম স্মরণ করা হয়, আল্লাহ তার জন্য এর বিনিময়ে জান্নাতে একটি ঘর নির্মাণ করবেন।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "129": {
    "h": "e374826546",
-   "en": "Chain: Affan; Abu Awanah; Sulayman al-A'mash; Shaqiq; Salman ibn Rabi'ah. He said: I heard Umar say: Rasulullah Sallallahu A'laihi Wa Sallam distributed a share, and I said: “O Rasulullah, others are more entitled to it than these: the People of the Suffah.” Rasulullah Sallallahu A'laihi Wa Sallam said: “You give me a choice between asking me in an unseemly manner and calling me miserly, and I am not miserly.”",
-   "bn": "সনদ: আফফান; আবূ আওয়ানাহ; সুলাইমান আল-আ'মাশ; শাকীক; সালমান ইবনু রাবী'আহ। তিনি বললেন: আমি উমারকে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম কিছু বণ্টন করলেন, আমি বললাম: “হে আল্লাহর রাসূল, এদের চেয়ে অন্যরা এর অধিক হকদার: আহলুস সুফফাহ।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা আমাকে এই দুইয়ের মধ্যে এখতিয়ার দিচ্ছ: হয় অশালীনভাবে আমার কাছে চাইবে, নয়তো আমাকে কৃপণ বলবে; অথচ আমি কৃপণ নই।”",
+   "en": "Affan narrated to us; Abu Awanah narrated to us, from Sulayman al-A'mash, from Shaqiq, from Salman ibn Rabi'ah (RA). He said: I heard Umar (RA) say: Rasulullah Sallallahu A'laihi Wa Sallam distributed a share, and I said: “O Rasulullah, others are more entitled to it than these: the People of the Suffah.” Rasulullah Sallallahu A'laihi Wa Sallam said: “You give me a choice between asking me in an unseemly manner and calling me miserly, and I am not miserly.”",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; আবূ আওয়ানাহ আমাদের কাছে বর্ণনা করেছেন, সুলাইমান আল-আ'মাশ থেকে, শাকীক থেকে, সালমান ইবনু রাবী'আহ (র.আ) থেকে। তিনি বললেন: আমি উমার (র.আ)-কে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম কিছু বণ্টন করলেন, আমি বললাম: “হে আল্লাহর রাসূল, এদের চেয়ে অন্যরা এর অধিক হকদার: আহলুস সুফফাহ।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা আমাকে এই দুইয়ের মধ্যে এখতিয়ার দিচ্ছ: হয় অশালীনভাবে আমার কাছে চাইবে, নয়তো আমাকে কৃপণ বলবে; অথচ আমি কৃপণ নই।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Abu Awanah; Sulayman al-A'mash; Shaqiq; Salman ibn Rabi'ah. He said: I heard Umar say: Rasulullah Sallallahu A'laihi Wa Sallam distributed a share, and I said: “O Rasulullah, others are more entitled to it than these: the People of the Suffah.” Rasulullah Sallallahu A'laihi Wa Sallam said: “You give me a choice between asking me in an unseemly manner and calling me miserly, and I am not miserly.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; আবূ আওয়ানাহ; সুলাইমান আল-আ'মাশ; শাকীক; সালমান ইবনু রাবী'আহ। তিনি বললেন: আমি উমারকে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম কিছু বণ্টন করলেন, আমি বললাম: “হে আল্লাহর রাসূল, এদের চেয়ে অন্যরা এর অধিক হকদার: আহলুস সুফফাহ।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তোমরা আমাকে এই দুইয়ের মধ্যে এখতিয়ার দিচ্ছ: হয় অশালীনভাবে আমার কাছে চাইবে, নয়তো আমাকে কৃপণ বলবে; অথচ আমি কৃপণ নই।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "130": {
    "h": "8cfbe64fc2",
-   "en": "Chain: Affan; Khalid; Yazid ibn Abi Ziyad; Asim ibn Ubaydullah; his father, or his grandfather; Umar ibn al-Khattab. He said: I observed Rasulullah Sallallahu A'laihi Wa Sallam, after a break of wudu, perform wudu and wipe over the leather socks.",
-   "bn": "সনদ: আফফান; খালিদ; ইয়াযীদ ইবনু আবী যিয়াদ; আসিম ইবনু উবাইদিল্লাহ; তাঁর পিতা, অথবা তাঁর দাদা; উমার ইবনুল খাত্তাব। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে উযূ ভঙ্গের পর উযূ করতে এবং চামড়ার মোজার ওপর মাসেহ করতে দেখেছি।",
+   "en": "Affan narrated to us; Khalid narrated to us, from Yazid ibn Abi Ziyad, from Asim ibn Ubaydullah, from his father or from his grandfather, from Umar ibn al-Khattab (RA). He said: I observed Rasulullah Sallallahu A'laihi Wa Sallam, after a break of wudu, perform wudu and wipe over the leather socks.",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; খালিদ আমাদের কাছে বর্ণনা করেছেন, ইয়াযীদ ইবনু আবী যিয়াদ থেকে, আসিম ইবনু উবাইদিল্লাহ থেকে, তাঁর পিতা থেকে অথবা তাঁর দাদা থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে উযূ ভঙ্গের পর উযূ করতে এবং চামড়ার মোজার ওপর মাসেহ করতে দেখেছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Khalid; Yazid ibn Abi Ziyad; Asim ibn Ubaydullah; his father, or his grandfather; Umar ibn al-Khattab. He said: I observed Rasulullah Sallallahu A'laihi Wa Sallam, after a break of wudu, perform wudu and wipe over the leather socks."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; খালিদ; ইয়াযীদ ইবনু আবী যিয়াদ; আসিম ইবনু উবাইদিল্লাহ; তাঁর পিতা, অথবা তাঁর দাদা; উমার ইবনুল খাত্তাব। তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে উযূ ভঙ্গের পর উযূ করতে এবং চামড়ার মোজার ওপর মাসেহ করতে দেখেছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "131": {
    "h": "24541aa410",
-   "en": "Chain: Affan; Hammad ibn Salamah; Ali ibn Zayd; Abu Rafi': that Umar ibn al-Khattab was leaning on Ibn Abbas, with Ibn Umar and Sa'id ibn Zayd present, and said: “Know that I have said nothing about al-kalalah, and I have not appointed anyone as successor after me; and whoever of the Arab captives is alive at my death, he is free, (freed) from the wealth of Allah, the Mighty and Majestic (that is, at the public treasury's expense).” Sa'id ibn Zayd said: “If you were to point to a man of the Muslims, the people would trust you; Abu Bakr did that and the people trusted him.” Umar said: “I have observed an evil eagerness from my Companions. I am placing this matter with these six, with whom Rasulullah Sallallahu A'laihi Wa Sallam was pleased when he died.” Then Umar said: “If either of two men were alive when I place this matter with one of them, I would trust him: Salim, freed slave of Abu Hudhayfah, and Abu Ubaydah ibn al-Jarrah.”",
-   "bn": "সনদ: আফফান; হাম্মাদ ইবনু সালামাহ; আলী ইবনু যায়দ; আবূ রাফি': যে উমার ইবনুল খাত্তাব ইবনু আব্বাসের ওপর ভর দিয়ে ছিলেন, তাঁর কাছে ইবনু উমার ও সা'ঈদ ইবনু যায়দ ছিলেন, তিনি বললেন: “জেনে রাখো, আমি কালালাহ সম্পর্কে কিছু বলিনি, আর আমি আমার পরে কাউকে উত্তরসূরি নিযুক্ত করিনি; আর আরব বন্দীদের মধ্যে যে আমার মৃত্যুর সময় জীবিত থাকবে, সে মহিমান্বিত ও মহাসম্মানিত আল্লাহর সম্পদ থেকে (অর্থাৎ বায়তুল মালের খরচে) মুক্ত (স্বাধীন)।” সা'ঈদ ইবনু যায়দ বললেন: “আপনি যদি মুসলিমদের কোনো একজনের প্রতি ইঙ্গিত করেন, তবে মানুষ আপনাকে বিশ্বাস করবে; আবূ বকর তা করেছিলেন এবং মানুষ তাঁকে বিশ্বাস করেছিল।” উমার বললেন: “আমি আমার সাহাবীদের মধ্যে মন্দ আগ্রহ লক্ষ করেছি। আমি এই বিষয়টি এই ছয়জনের হাতে ন্যস্ত করছি, যাঁদের প্রতি সন্তুষ্ট থাকা অবস্থায় রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করেছেন।” তারপর উমার বললেন: “এই দুজনের কেউ যদি আমার সময় জীবিত থাকতেন, তারপর আমি এই বিষয়টি তাঁর হাতে ন্যস্ত করতাম, তবে আমি তাঁর ওপর আস্থা রাখতাম: আবূ হুযাইফার মুক্তদাস সালিম এবং আবূ উবাইদাহ ইবনুল জাররাহ।”",
+   "en": "Affan narrated to us; Hammad ibn Salamah narrated to us, from Ali ibn Zayd, from Abu Rafi', that Umar ibn al-Khattab (RA) was leaning on Ibn Abbas (RA), with Ibn Umar (RA) and Sa'id ibn Zayd (RA) present, and said: “Know that I have said nothing about al-kalalah, and I have not appointed anyone as successor after me; and whoever of the Arab captives is alive at my death, he is free, (freed) from the wealth of Allah, the Mighty and Majestic (that is, at the public treasury's expense).” Sa'id ibn Zayd (RA) said: “If you were to point to a man of the Muslims, the people would trust you; Abu Bakr (RA) did that and the people trusted him.” Umar (RA) said: “I have observed an evil eagerness from my Companions. I am placing this matter with these six, with whom Rasulullah Sallallahu A'laihi Wa Sallam was pleased when he died.” Then Umar (RA) said: “If either of two men were alive when I place this matter with one of them, I would trust him: Salim (RA), freed slave of Abu Hudhayfah (RA), and Abu Ubaydah ibn al-Jarrah (RA).”",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; হাম্মাদ ইবনু সালামাহ আমাদের কাছে বর্ণনা করেছেন, আলী ইবনু যায়দ থেকে, আবূ রাফি' থেকে, যে উমার ইবনুল খাত্তাব (র.আ) ইবনু আব্বাস (র.আ)-এর ওপর ভর দিয়ে ছিলেন, তাঁর কাছে ইবনু উমার (র.আ) ও সা'ঈদ ইবনু যায়দ (র.আ) ছিলেন, তিনি বললেন: “জেনে রাখো, আমি কালালাহ সম্পর্কে কিছু বলিনি, আর আমি আমার পরে কাউকে উত্তরসূরি নিযুক্ত করিনি; আর আরব বন্দীদের মধ্যে যে আমার মৃত্যুর সময় জীবিত থাকবে, সে মহিমান্বিত ও মহাসম্মানিত আল্লাহর সম্পদ থেকে (অর্থাৎ বায়তুল মালের খরচে) মুক্ত (স্বাধীন)।” সা'ঈদ ইবনু যায়দ (র.আ) বললেন: “আপনি যদি মুসলিমদের কোনো একজনের প্রতি ইঙ্গিত করেন, তবে মানুষ আপনাকে বিশ্বাস করবে; আবূ বকর (র.আ) তা করেছিলেন এবং মানুষ তাঁকে বিশ্বাস করেছিল।” উমার (র.আ) বললেন: “আমি আমার সাহাবীদের মধ্যে মন্দ আগ্রহ লক্ষ করেছি। আমি এই বিষয়টি এই ছয়জনের হাতে ন্যস্ত করছি, যাঁদের প্রতি সন্তুষ্ট থাকা অবস্থায় রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করেছেন।” তারপর উমার (র.আ) বললেন: “এই দুজনের কেউ যদি আমার সময় জীবিত থাকতেন, তারপর আমি এই বিষয়টি তাঁর হাতে ন্যস্ত করতাম, তবে আমি তাঁর ওপর আস্থা রাখতাম: আবূ হুযাইফা (র.আ)-এর মুক্তদাস সালিম (র.আ) এবং আবূ উবাইদাহ ইবনুল জাররাহ (র.আ)।”",
    "hist": [
     {
      "pass": 1,
@@ -307,224 +787,606 @@
      "pass": 1,
      "f": "bn",
      "was": "সনদ: আফফান; হাম্মাদ ইবনু সালামাহ; আলী ইবনু যায়দ; আবূ রাফি': যে উমার ইবনুল খাত্তাব ইবনু আব্বাসের ওপর ভর দিয়ে ছিলেন, তাঁর কাছে ইবনু উমার ও সা'ঈদ ইবনু যায়দ ছিলেন, তিনি বললেন: “জেনে রাখো, আমি কালালাহ সম্পর্কে কিছু বলিনি, আর আমি আমার পরে কাউকে উত্তরসূরি নিযুক্ত করিনি; আর আরব বন্দীদের মধ্যে যে আমার মৃত্যুর সময় জীবিত থাকবে, সে মহিমান্বিত ও মহাসম্মানিত আল্লাহর সম্পদ থেকে মুক্ত (স্বাধীন)।” সা'ঈদ ইবনু যায়দ বললেন: “আপনি যদি মুসলিমদের কোনো একজনের প্রতি ইঙ্গিত করেন, তবে মানুষ আপনাকে বিশ্বাস করবে; আবূ বকর তা করেছিলেন এবং মানুষ তাঁকে বিশ্বাস করেছিল।” উমার বললেন: “আমি আমার সাহাবীদের মধ্যে মন্দ আগ্রহ লক্ষ করেছি। আমি এই বিষয়টি এই ছয়জনের হাতে ন্যস্ত করছি, যাঁদের প্রতি সন্তুষ্ট থাকা অবস্থায় রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করেছেন।” তারপর উমার বললেন: “এই দুজনের কেউ যদি আমার সময় জীবিত থাকতেন, তারপর আমি এই বিষয়টি তাঁর হাতে ন্যস্ত করতাম, তবে আমি তাঁর ওপর আস্থা রাখতাম: আবূ হুযাইফার মুক্তদাস সালিম এবং আবূ উবাইদাহ ইবনুল জাররাহ।”"
+    },
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Hammad ibn Salamah; Ali ibn Zayd; Abu Rafi': that Umar ibn al-Khattab was leaning on Ibn Abbas, with Ibn Umar and Sa'id ibn Zayd present, and said: “Know that I have said nothing about al-kalalah, and I have not appointed anyone as successor after me; and whoever of the Arab captives is alive at my death, he is free, (freed) from the wealth of Allah, the Mighty and Majestic (that is, at the public treasury's expense).” Sa'id ibn Zayd said: “If you were to point to a man of the Muslims, the people would trust you; Abu Bakr did that and the people trusted him.” Umar said: “I have observed an evil eagerness from my Companions. I am placing this matter with these six, with whom Rasulullah Sallallahu A'laihi Wa Sallam was pleased when he died.” Then Umar said: “If either of two men were alive when I place this matter with one of them, I would trust him: Salim, freed slave of Abu Hudhayfah, and Abu Ubaydah ibn al-Jarrah.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; হাম্মাদ ইবনু সালামাহ; আলী ইবনু যায়দ; আবূ রাফি': যে উমার ইবনুল খাত্তাব ইবনু আব্বাসের ওপর ভর দিয়ে ছিলেন, তাঁর কাছে ইবনু উমার ও সা'ঈদ ইবনু যায়দ ছিলেন, তিনি বললেন: “জেনে রাখো, আমি কালালাহ সম্পর্কে কিছু বলিনি, আর আমি আমার পরে কাউকে উত্তরসূরি নিযুক্ত করিনি; আর আরব বন্দীদের মধ্যে যে আমার মৃত্যুর সময় জীবিত থাকবে, সে মহিমান্বিত ও মহাসম্মানিত আল্লাহর সম্পদ থেকে (অর্থাৎ বায়তুল মালের খরচে) মুক্ত (স্বাধীন)।” সা'ঈদ ইবনু যায়দ বললেন: “আপনি যদি মুসলিমদের কোনো একজনের প্রতি ইঙ্গিত করেন, তবে মানুষ আপনাকে বিশ্বাস করবে; আবূ বকর তা করেছিলেন এবং মানুষ তাঁকে বিশ্বাস করেছিল।” উমার বললেন: “আমি আমার সাহাবীদের মধ্যে মন্দ আগ্রহ লক্ষ করেছি। আমি এই বিষয়টি এই ছয়জনের হাতে ন্যস্ত করছি, যাঁদের প্রতি সন্তুষ্ট থাকা অবস্থায় রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করেছেন।” তারপর উমার বললেন: “এই দুজনের কেউ যদি আমার সময় জীবিত থাকতেন, তারপর আমি এই বিষয়টি তাঁর হাতে ন্যস্ত করতাম, তবে আমি তাঁর ওপর আস্থা রাখতাম: আবূ হুযাইফার মুক্তদাস সালিম এবং আবূ উবাইদাহ ইবনুল জাররাহ।”"
     }
    ],
    "r1": {
     "at": "2026-12-25",
     "en": "fixed",
     "bn": "fixed"
+   },
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Abu Rafi' in the chain is not identified in the Arabic (the Companion freed slave of Rasulullah, or the Tabi'i); no (RA) added. The bracketed gloss '(that is, at the public treasury's expense)' is the earlier translator's explanation, not in the Arabic; kept as marked gloss."
    }
   },
   "132": {
    "h": "641271b6f1",
-   "en": "Chain: Affan; Hammam; Qatadah; Abu al-Aliyah told me; Ibn Abbas. He said: Men with whom I was pleased testified to me, among them Umar — and the one with whom I was most pleased was Umar — that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and no prayer after the 'asr until the sun sets.”",
-   "bn": "সনদ: আফফান; হাম্মাম; কাতাদাহ; আবুল আলিয়াহ আমাকে বর্ণনা করেছেন; ইবনু আব্বাস। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার ছিলেন — আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার — যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”",
+   "en": "Affan narrated to us; Hammam narrated to us; Qatadah narrated to us; Abu al-Aliyah narrated to me, from Ibn Abbas (RA). He said: Men with whom I was pleased testified to me, among them Umar (RA) — and the one with whom I was most pleased was Umar (RA) — that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and no prayer after the 'asr until the sun sets.”",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; হাম্মাম আমাদের কাছে বর্ণনা করেছেন; কাতাদাহ আমাদের কাছে বর্ণনা করেছেন; আবুল আলিয়াহ আমার কাছে বর্ণনা করেছেন, ইবনু আব্বাস (র.আ) থেকে। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার (র.আ) ছিলেন — আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার (র.আ) — যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Hammam; Qatadah; Abu al-Aliyah told me; Ibn Abbas. He said: Men with whom I was pleased testified to me, among them Umar — and the one with whom I was most pleased was Umar — that Rasulullah Sallallahu A'laihi Wa Sallam said: “There is no prayer after the dawn prayer until the sun rises, and no prayer after the 'asr until the sun sets.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; হাম্মাম; কাতাদাহ; আবুল আলিয়াহ আমাকে বর্ণনা করেছেন; ইবনু আব্বাস। তিনি বললেন: আমার কাছে সন্তোষজনক কিছু ব্যক্তি সাক্ষ্য দিয়েছেন, তাঁদের মধ্যে উমার ছিলেন — আর আমার কাছে তাঁদের মধ্যে সবচেয়ে সন্তোষজনক ছিলেন উমার — যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “ফজরের পর সূর্য উদিত হওয়া পর্যন্ত কোনো সালাত নেই, আর আসরের পর সূর্য অস্ত যাওয়া পর্যন্ত কোনো সালাত নেই।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "133": {
    "h": "c027106ac1",
-   "en": "Chain: Affan; Wuhayb; Abdullah ibn Uthman ibn Khuthaym; Sa'id ibn Jubayr; Ibn Abbas: that Umar ibn al-Khattab bent over the Corner (the Black Stone) and said: “I know that you are a stone, and had I not observed my beloved Sallallahu A'laihi Wa Sallam kiss you and touch you, I would not touch you nor kiss you. Indeed in Rasulullah there is for you an excellent example.”",
-   "bn": "সনদ: আফফান; ওয়ুহাইব; আবদুল্লাহ ইবনু উসমান ইবনি খুসাইম; সা'ঈদ ইবনু জুবাইর; ইবনু আব্বাস: যে উমার ইবনুল খাত্তাব রুকনের (কালো পাথরের) ওপর ঝুঁকে পড়লেন এবং বললেন: “আমি জানি তুমি একটি পাথর, আর আমি যদি আমার প্রিয়তম সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তোমাকে চুম্বন ও স্পর্শ করতে না দেখতাম, তবে আমি তোমাকে স্পর্শ করতাম না, চুম্বনও করতাম না। নিশ্চয়ই রাসূলুল্লাহর মধ্যে তোমাদের জন্য রয়েছে উত্তম আদর্শ।”",
+   "en": "Affan narrated to us; Wuhayb narrated to us; Abdullah ibn Uthman ibn Khuthaym narrated to us, from Sa'id ibn Jubayr, from Ibn Abbas (RA): that Umar ibn al-Khattab (RA) bent over the Corner (the Black Stone) and said: “I know that you are a stone, and had I not observed my beloved Sallallahu A'laihi Wa Sallam kiss you and touch you, I would not touch you nor kiss you. There has certainly been for you in Rasulullah an excellent example.” [al-Ahzab: 21]",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; ওয়ুহাইব আমাদের কাছে বর্ণনা করেছেন; আবদুল্লাহ ইবনু উসমান ইবনি খুসাইম আমাদের কাছে বর্ণনা করেছেন, সা'ঈদ ইবনু জুবাইর থেকে, ইবনু আব্বাস (র.আ) থেকে: যে উমার ইবনুল খাত্তাব (র.আ) রুকনের (কালো পাথরের) ওপর ঝুঁকে পড়লেন এবং বললেন: “আমি জানি তুমি একটি পাথর, আর আমি যদি আমার প্রিয়তম সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তোমাকে চুম্বন ও স্পর্শ করতে না দেখতাম, তবে আমি তোমাকে স্পর্শ করতাম না, চুম্বনও করতাম না। নিশ্চয়ই তোমাদের জন্য রাসূলুল্লাহর মধ্যে রয়েছে উত্তম আদর্শ।” [আল-আহযাব: ২১]",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Wuhayb; Abdullah ibn Uthman ibn Khuthaym; Sa'id ibn Jubayr; Ibn Abbas: that Umar ibn al-Khattab bent over the Corner (the Black Stone) and said: “I know that you are a stone, and had I not observed my beloved Sallallahu A'laihi Wa Sallam kiss you and touch you, I would not touch you nor kiss you. Indeed in Rasulullah there is for you an excellent example.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; ওয়ুহাইব; আবদুল্লাহ ইবনু উসমান ইবনি খুসাইম; সা'ঈদ ইবনু জুবাইর; ইবনু আব্বাস: যে উমার ইবনুল খাত্তাব রুকনের (কালো পাথরের) ওপর ঝুঁকে পড়লেন এবং বললেন: “আমি জানি তুমি একটি পাথর, আর আমি যদি আমার প্রিয়তম সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে তোমাকে চুম্বন ও স্পর্শ করতে না দেখতাম, তবে আমি তোমাকে স্পর্শ করতাম না, চুম্বনও করতাম না। নিশ্চয়ই রাসূলুল্লাহর মধ্যে তোমাদের জন্য রয়েছে উত্তম আদর্শ।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "The last sentence quotes Qur'an 33:21 (al-Ahzab); the reference was added; the Arabic of the hadith does not cite it."
    }
   },
   "134": {
    "h": "02560cd5d2",
-   "en": "Chain: Affan; Hammad; Ammar ibn Abi Ammar told us that Umar ibn al-Khattab said: Rasulullah Sallallahu A'laihi Wa Sallam observed a gold ring on a man's hand and said: “Throw this away.” He threw it away. Then he wore an iron ring, and he said: “This is worse than it.” Then he wore a silver ring, and he was silent about it.",
-   "bn": "সনদ: আফফান; হাম্মাদ; আম্মার ইবনু আবী আম্মার আমাদের জানিয়েছেন যে উমার ইবনুল খাত্তাব বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এক ব্যক্তির হাতে একটি সোনার আংটি লক্ষ করলেন এবং বললেন: “এটি ফেলে দাও।” সে তা ফেলে দিল। তারপর সে একটি লোহার আংটি পরল, তখন তিনি বললেন: “এটি তার চেয়েও মন্দ।” তারপর সে একটি রূপার আংটি পরল, তখন তিনি তার ব্যাপারে চুপ রইলেন।",
+   "en": "Affan narrated to us; Hammad narrated to us; Ammar ibn Abi Ammar informed us that Umar ibn al-Khattab (RA) said: Rasulullah Sallallahu A'laihi Wa Sallam observed a gold ring on a man's hand and said: “Throw this away.” He threw it away. Then he wore an iron ring, and he said: “This is worse than it.” Then he wore a silver ring, and he was silent about it.",
+   "bn": "আফফান আমাদের কাছে বর্ণনা করেছেন; হাম্মাদ আমাদের কাছে বর্ণনা করেছেন; আম্মার ইবনু আবী আম্মার আমাদেরকে সংবাদ দিয়েছেন যে উমার ইবনুল খাত্তাব (র.আ) বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এক ব্যক্তির হাতে একটি সোনার আংটি লক্ষ করলেন এবং বললেন: “এটি ফেলে দাও।” সে তা ফেলে দিল। তারপর সে একটি লোহার আংটি পরল, তখন তিনি বললেন: “এটি তার চেয়েও মন্দ।” তারপর সে একটি রূপার আংটি পরল, তখন তিনি তার ব্যাপারে চুপ রইলেন।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Affan; Hammad; Ammar ibn Abi Ammar told us that Umar ibn al-Khattab said: Rasulullah Sallallahu A'laihi Wa Sallam observed a gold ring on a man's hand and said: “Throw this away.” He threw it away. Then he wore an iron ring, and he said: “This is worse than it.” Then he wore a silver ring, and he was silent about it."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আফফান; হাম্মাদ; আম্মার ইবনু আবী আম্মার আমাদের জানিয়েছেন যে উমার ইবনুল খাত্তাব বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম এক ব্যক্তির হাতে একটি সোনার আংটি লক্ষ করলেন এবং বললেন: “এটি ফেলে দাও।” সে তা ফেলে দিল। তারপর সে একটি লোহার আংটি পরল, তখন তিনি বললেন: “এটি তার চেয়েও মন্দ।” তারপর সে একটি রূপার আংটি পরল, তখন তিনি তার ব্যাপারে চুপ রইলেন।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "135": {
    "h": "177bb7c802",
-   "en": "Chain: Mu'awiyah ibn Amr; Za'idah; Asim. And Husayn ibn Ali, from Za'idah; Asim; Zirr; Abdullah. He said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, the Ansar said: “From us an amir, and from you an amir.” Umar came to them and said: “O company of the Ansar, do you not know that Rasulullah Sallallahu A'laihi Wa Sallam commanded Abu Bakr to lead the people in prayer? Which of you is willing to go ahead of Abu Bakr?” The Ansar said: “We seek refuge in Allah from going ahead of Abu Bakr.”",
-   "bn": "সনদ: মু'আবিয়াহ ইবনু আমর; যাইদাহ; আসিম। এবং হুসাইন ইবনু আলী, যাইদাহ থেকে; আসিম; যির; আবদুল্লাহ। তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করলে আনসাররা বললেন: “আমাদের থেকে একজন আমীর, আর তোমাদের থেকে একজন আমীর।” উমার তাঁদের কাছে এলেন এবং বললেন: “হে আনসারদের দল, তোমরা কি জানো না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আবূ বকরকে আদেশ করেছেন মানুষের ইমামতি করতে? তোমাদের মধ্যে কে আবূ বকরের আগে এগিয়ে যেতে সন্তুষ্ট?” আনসাররা বললেন: “আবূ বকরের আগে এগিয়ে যাওয়া থেকে আমরা আল্লাহর আশ্রয় চাই।”",
+   "en": "Mu'awiyah ibn Amr narrated to us; Za'idah narrated to us; Asim narrated to us. And Husayn ibn Ali, from Za'idah, from Asim, from Zirr, from Abdullah (RA); he said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, the Ansar said: “From us an amir, and from you an amir.” Umar (RA) came to them and said: “O company of the Ansar, do you not know that Rasulullah Sallallahu A'laihi Wa Sallam commanded Abu Bakr (RA) to lead the people in prayer? Which of you is willing to go ahead of Abu Bakr (RA)?” The Ansar said: “We seek refuge in Allah from going ahead of Abu Bakr (RA).”",
+   "bn": "মু'আবিয়াহ ইবনু আমর আমাদের কাছে বর্ণনা করেছেন; যাইদাহ আমাদের কাছে বর্ণনা করেছেন; আসিম আমাদের কাছে বর্ণনা করেছেন। আর হুসাইন ইবনু আলী, যাইদাহ থেকে, আসিম থেকে, যির থেকে, আবদুল্লাহ (র.আ) থেকে; তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করলে আনসাররা বললেন: “আমাদের থেকে একজন আমীর, আর তোমাদের থেকে একজন আমীর।” উমার (র.আ) তাঁদের কাছে এলেন এবং বললেন: “হে আনসারদের দল, তোমরা কি জানো না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আবূ বকর (র.আ)-কে আদেশ করেছেন মানুষের ইমামতি করতে? তোমাদের মধ্যে কে আবূ বকর (র.আ)-এর আগে এগিয়ে যেতে সন্তুষ্ট?” আনসাররা বললেন: “আবূ বকর (র.আ)-এর আগে এগিয়ে যাওয়া থেকে আমরা আল্লাহর আশ্রয় চাই।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Mu'awiyah ibn Amr; Za'idah; Asim. And Husayn ibn Ali, from Za'idah; Asim; Zirr; Abdullah. He said: When Rasulullah Sallallahu A'laihi Wa Sallam passed away, the Ansar said: “From us an amir, and from you an amir.” Umar came to them and said: “O company of the Ansar, do you not know that Rasulullah Sallallahu A'laihi Wa Sallam commanded Abu Bakr to lead the people in prayer? Which of you is willing to go ahead of Abu Bakr?” The Ansar said: “We seek refuge in Allah from going ahead of Abu Bakr.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: মু'আবিয়াহ ইবনু আমর; যাইদাহ; আসিম। এবং হুসাইন ইবনু আলী, যাইদাহ থেকে; আসিম; যির; আবদুল্লাহ। তিনি বললেন: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম ইন্তেকাল করলে আনসাররা বললেন: “আমাদের থেকে একজন আমীর, আর তোমাদের থেকে একজন আমীর।” উমার তাঁদের কাছে এলেন এবং বললেন: “হে আনসারদের দল, তোমরা কি জানো না যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আবূ বকরকে আদেশ করেছেন মানুষের ইমামতি করতে? তোমাদের মধ্যে কে আবূ বকরের আগে এগিয়ে যেতে সন্তুষ্ট?” আনসাররা বললেন: “আবূ বকরের আগে এগিয়ে যাওয়া থেকে আমরা আল্লাহর আশ্রয় চাই।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "'Abdullah' in the chain is not further identified in the Arabic; (RA) added on the usual reading that he is Abdullah ibn Mas'ud. A scholar to confirm."
    }
   },
   "136": {
    "h": "4caea05805",
-   "en": "Chain: Musa ibn Dawud; Ibn Lahi'ah; Abu al-Zubayr; Jabir: that Umar ibn al-Khattab told him that he observed a man perform wudu for prayer and leave a spot the size of a fingernail on the top of his foot, and Nabi Sallallahu A'laihi Wa Sallam noticed it and said: “Go back and do your wudu well.” So he went back, performed wudu, then prayed.",
-   "bn": "সনদ: মূসা ইবনু দাঊদ; ইবনু লাহী'আহ; আবুয যুবাইর; জাবির: যে উমার ইবনুল খাত্তাব তাঁকে জানিয়েছেন যে তিনি এক ব্যক্তিকে সালাতের জন্য উযূ করতে দেখলেন, সে তার পায়ের পিঠে একটি নখ পরিমাণ জায়গা ছেড়ে দিল, আর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তা লক্ষ করলেন এবং বললেন: “ফিরে যাও এবং তোমার উযূ উত্তমরূপে করো।” তাই সে ফিরে গিয়ে উযূ করল, তারপর সালাত আদায় করল।",
+   "en": "Musa ibn Dawud narrated to us; Ibn Lahi'ah narrated to us, from Abu al-Zubayr, from Jabir (RA), that Umar ibn al-Khattab (RA) told him that he observed a man perform wudu for prayer and leave a spot the size of a fingernail on the top of his foot, and Nabi Sallallahu A'laihi Wa Sallam noticed it and said: “Go back and do your wudu well.” So he went back, performed wudu, then prayed.",
+   "bn": "মূসা ইবনু দাঊদ আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন, আবুয যুবাইর থেকে, জাবির (র.আ) থেকে, যে উমার ইবনুল খাত্তাব (র.আ) তাঁকে জানিয়েছেন যে তিনি এক ব্যক্তিকে সালাতের জন্য উযূ করতে দেখলেন, সে তার পায়ের পিঠে একটি নখ পরিমাণ জায়গা ছেড়ে দিল, আর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তা লক্ষ করলেন এবং বললেন: “ফিরে যাও এবং তোমার উযূ উত্তমরূপে করো।” তাই সে ফিরে গিয়ে উযূ করল, তারপর সালাত আদায় করল।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Musa ibn Dawud; Ibn Lahi'ah; Abu al-Zubayr; Jabir: that Umar ibn al-Khattab told him that he observed a man perform wudu for prayer and leave a spot the size of a fingernail on the top of his foot, and Nabi Sallallahu A'laihi Wa Sallam noticed it and said: “Go back and do your wudu well.” So he went back, performed wudu, then prayed."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: মূসা ইবনু দাঊদ; ইবনু লাহী'আহ; আবুয যুবাইর; জাবির: যে উমার ইবনুল খাত্তাব তাঁকে জানিয়েছেন যে তিনি এক ব্যক্তিকে সালাতের জন্য উযূ করতে দেখলেন, সে তার পায়ের পিঠে একটি নখ পরিমাণ জায়গা ছেড়ে দিল, আর নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তা লক্ষ করলেন এবং বললেন: “ফিরে যাও এবং তোমার উযূ উত্তমরূপে করো।” তাই সে ফিরে গিয়ে উযূ করল, তারপর সালাত আদায় করল।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "137": {
    "h": "3f24fda0ed",
-   "en": "Chain: Abu Sa'id, freed slave of Banu Hashim; al-Haytham ibn Rafi' al-Tatari of Basrah; Abu Yahya, a man of the people of Makkah, narrated to me; Farrukh, freed slave of Uthman: that Umar — who was then Amir al-Mu'minin — went out to the mosque and observed food spread out and said: “What is this food?” They said: “Food brought to us.” He said: “May Allah bless it and whoever brought it.” It was said: “O Amir al-Mu'minin, it has been hoarded.” He said: “Who hoarded it?” They said: “Farrukh, freed slave of Uthman, and so-and-so, freed slave of Umar.” He sent for them both and called them and said: “What made you hoard the food of the Muslims?” They said: “O Amir al-Mu'minin, we buy with our money and we sell.” Umar said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever hoards the food of the Muslims, Allah will strike him with bankruptcy or with leprosy.’” At that Farrukh said: “O Amir al-Mu'minin, I make a covenant with Allah and with you that I will never again deal in food.” As for the freed slave of Umar, he said: “We only buy with our money and sell.” Abu Yahya said: I observed the freed slave of Umar afflicted with leprosy.",
-   "bn": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; আল-হাইসাম ইবনু রাফি' আত-তাতারী, বসরার; আবূ ইয়াহইয়া, মক্কাবাসীদের একজন, আমার কাছে বর্ণনা করেছেন; উসমানের মুক্তদাস ফাররূখ: যে উমার — যিনি তখন আমীরুল মুমিনীন — মসজিদে বের হলেন এবং ছড়িয়ে রাখা খাদ্য লক্ষ করলেন, বললেন: “এই খাদ্য কী?” তারা বলল: “আমাদের কাছে আনা খাদ্য।” তিনি বললেন: “আল্লাহ এতে এবং যে তা এনেছে তাকে বরকত দিন।” বলা হলো: “হে আমীরুল মুমিনীন, এটি মজুদ করা হয়েছিল।” তিনি বললেন: “কে মজুদ করেছিল?” তারা বলল: “উসমানের মুক্তদাস ফাররূখ এবং উমারের মুক্তদাস অমুক।” তিনি তাদের উভয়ের কাছে লোক পাঠিয়ে ডাকলেন এবং বললেন: “কিসে তোমাদের মুসলিমদের খাদ্য মজুদ করতে উদ্বুদ্ধ করল?” তারা বলল: “হে আমীরুল মুমিনীন, আমরা আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” উমার বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে মুসলিমদের খাদ্য মজুদ করে, আল্লাহ তাকে দেউলিয়াত্ব অথবা কুষ্ঠ দিয়ে আঘাত করবেন।’” তখন ফাররূখ বলল: “হে আমীরুল মুমিনীন, আমি আল্লাহর সঙ্গে এবং আপনার সঙ্গে অঙ্গীকার করছি যে আমি আর কখনো খাদ্যের ব্যবসা করব না।” আর উমারের মুক্তদাস বলল: “আমরা কেবল আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” আবূ ইয়াহইয়া বললেন: আমি উমারের মুক্তদাসকে কুষ্ঠরোগে আক্রান্ত দেখেছি।",
+   "en": "Abu Sa'id, freed slave of Banu Hashim, narrated to us; al-Haytham ibn Rafi' al-Tatari, a Basran, narrated to us; Abu Yahya, a man of the people of Makkah, narrated to me, from Farrukh, freed slave of Uthman (RA): that Umar (RA) — who was then Amir al-Mu'minin — went out to the mosque and observed food spread out and said: “What is this food?” They said: “Food brought to us.” He said: “May Allah bless it and whoever brought it.” It was said: “O Amir al-Mu'minin, it has been hoarded.” He said: “Who hoarded it?” They said: “Farrukh, freed slave of Uthman (RA), and so-and-so, freed slave of Umar (RA).” He sent for them both and called them and said: “What made you hoard the food of the Muslims?” They said: “O Amir al-Mu'minin, we buy with our money and we sell.” Umar (RA) said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever hoards the food of the Muslims, Allah will strike him with bankruptcy or with leprosy.’” At that Farrukh said: “O Amir al-Mu'minin, I make a covenant with Allah and with you that I will never again deal in food.” As for the freed slave of Umar (RA), he said: “We only buy with our money and sell.” Abu Yahya said: I observed the freed slave of Umar (RA) afflicted with leprosy.",
+   "bn": "আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস, আমাদের কাছে বর্ণনা করেছেন; আল-হাইসাম ইবনু রাফি' আত-তাতারী, বসরার অধিবাসী, আমাদের কাছে বর্ণনা করেছেন; আবূ ইয়াহইয়া, মক্কাবাসীদের একজন, আমার কাছে বর্ণনা করেছেন, উসমান (র.আ)-এর মুক্তদাস ফাররূখ থেকে: যে উমার (র.আ) — যিনি তখন আমীরুল মুমিনীন — মসজিদে বের হলেন এবং ছড়িয়ে রাখা খাদ্য লক্ষ করলেন, বললেন: “এই খাদ্য কী?” তারা বলল: “আমাদের কাছে আনা খাদ্য।” তিনি বললেন: “আল্লাহ এতে এবং যে তা এনেছে তাকে বরকত দিন।” বলা হলো: “হে আমীরুল মুমিনীন, এটি মজুদ করা হয়েছিল।” তিনি বললেন: “কে মজুদ করেছিল?” তারা বলল: “উসমান (র.আ)-এর মুক্তদাস ফাররূখ এবং উমার (র.আ)-এর মুক্তদাস অমুক।” তিনি তাদের উভয়ের কাছে লোক পাঠিয়ে ডাকলেন এবং বললেন: “কিসে তোমাদের মুসলিমদের খাদ্য মজুদ করতে উদ্বুদ্ধ করল?” তারা বলল: “হে আমীরুল মুমিনীন, আমরা আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” উমার (র.আ) বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে মুসলিমদের খাদ্য মজুদ করে, আল্লাহ তাকে দেউলিয়াত্ব অথবা কুষ্ঠ দিয়ে আঘাত করবেন।’” তখন ফাররূখ বলল: “হে আমীরুল মুমিনীন, আমি আল্লাহর সঙ্গে এবং আপনার সঙ্গে অঙ্গীকার করছি যে আমি আর কখনো খাদ্যের ব্যবসা করব না।” আর উমার (র.আ)-এর মুক্তদাস বলল: “আমরা কেবল আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” আবূ ইয়াহইয়া বললেন: আমি উমার (র.আ)-এর মুক্তদাসকে কুষ্ঠরোগে আক্রান্ত দেখেছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id, freed slave of Banu Hashim; al-Haytham ibn Rafi' al-Tatari of Basrah; Abu Yahya, a man of the people of Makkah, narrated to me; Farrukh, freed slave of Uthman: that Umar — who was then Amir al-Mu'minin — went out to the mosque and observed food spread out and said: “What is this food?” They said: “Food brought to us.” He said: “May Allah bless it and whoever brought it.” It was said: “O Amir al-Mu'minin, it has been hoarded.” He said: “Who hoarded it?” They said: “Farrukh, freed slave of Uthman, and so-and-so, freed slave of Umar.” He sent for them both and called them and said: “What made you hoard the food of the Muslims?” They said: “O Amir al-Mu'minin, we buy with our money and we sell.” Umar said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘Whoever hoards the food of the Muslims, Allah will strike him with bankruptcy or with leprosy.’” At that Farrukh said: “O Amir al-Mu'minin, I make a covenant with Allah and with you that I will never again deal in food.” As for the freed slave of Umar, he said: “We only buy with our money and sell.” Abu Yahya said: I observed the freed slave of Umar afflicted with leprosy."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; আল-হাইসাম ইবনু রাফি' আত-তাতারী, বসরার; আবূ ইয়াহইয়া, মক্কাবাসীদের একজন, আমার কাছে বর্ণনা করেছেন; উসমানের মুক্তদাস ফাররূখ: যে উমার — যিনি তখন আমীরুল মুমিনীন — মসজিদে বের হলেন এবং ছড়িয়ে রাখা খাদ্য লক্ষ করলেন, বললেন: “এই খাদ্য কী?” তারা বলল: “আমাদের কাছে আনা খাদ্য।” তিনি বললেন: “আল্লাহ এতে এবং যে তা এনেছে তাকে বরকত দিন।” বলা হলো: “হে আমীরুল মুমিনীন, এটি মজুদ করা হয়েছিল।” তিনি বললেন: “কে মজুদ করেছিল?” তারা বলল: “উসমানের মুক্তদাস ফাররূখ এবং উমারের মুক্তদাস অমুক।” তিনি তাদের উভয়ের কাছে লোক পাঠিয়ে ডাকলেন এবং বললেন: “কিসে তোমাদের মুসলিমদের খাদ্য মজুদ করতে উদ্বুদ্ধ করল?” তারা বলল: “হে আমীরুল মুমিনীন, আমরা আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” উমার বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘যে মুসলিমদের খাদ্য মজুদ করে, আল্লাহ তাকে দেউলিয়াত্ব অথবা কুষ্ঠ দিয়ে আঘাত করবেন।’” তখন ফাররূখ বলল: “হে আমীরুল মুমিনীন, আমি আল্লাহর সঙ্গে এবং আপনার সঙ্গে অঙ্গীকার করছি যে আমি আর কখনো খাদ্যের ব্যবসা করব না।” আর উমারের মুক্তদাস বলল: “আমরা কেবল আমাদের অর্থ দিয়ে কিনি এবং বিক্রি করি।” আবূ ইয়াহইয়া বললেন: আমি উমারের মুক্তদাসকে কুষ্ঠরোগে আক্রান্ত দেখেছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "138": {
    "h": "9230ffd00a",
-   "en": "Chain: Abu al-Yaman; Shu'ayb; al-Zuhri; Salim ibn Abdullah told us that Abdullah ibn Umar said: I heard Umar say: Nabi Sallallahu A'laihi Wa Sallam used to give me a gift and I would say: “Give it to someone more in need of it than I am,” until once he gave me money, and I said: “Give it to someone more in need of it than I am.” Nabi Sallallahu A'laihi Wa Sallam said: “Take it, make it your property and give it in charity. What comes to you of this wealth while you are neither craving it nor asking for it, take it; and what does not, do not let your soul follow it.”",
-   "bn": "সনদ: আবুল ইয়ামান; শু'আইব; আয-যুহরী; সালিম ইবনু আবদিল্লাহ আমাদের জানিয়েছেন যে আবদুল্লাহ ইবনু উমার বললেন: আমি উমারকে বলতে শুনেছি: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন, আর আমি বলতাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী,” এমনকি একবার তিনি আমাকে অর্থ দিলেন, আমি বললাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী।” তখন নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “এটি নাও, নিজের সম্পদ বানাও এবং সদকা করো। এই সম্পদ থেকে যা তোমার কাছে আসে, যখন তুমি লোভী নও এবং চাওনি, তা নাও; আর যা আসে না, তার পেছনে তোমার মনকে ছুটিয়ো না।”",
+   "en": "Abu al-Yaman narrated to us; Shu'ayb informed us, from al-Zuhri; Salim ibn Abdullah narrated to us that Abdullah ibn Umar (RA) said: I heard Umar (RA) say: Nabi Sallallahu A'laihi Wa Sallam used to give me a gift and I would say: “Give it to someone more in need of it than I am,” until once he gave me money, and I said: “Give it to someone more in need of it than I am.” Nabi Sallallahu A'laihi Wa Sallam said: “Take it, make it your property and give it in charity. What comes to you of this wealth while you are neither craving it nor asking for it, take it; and what does not, do not let your soul follow it.”",
+   "bn": "আবুল ইয়ামান আমাদের কাছে বর্ণনা করেছেন; শু'আইব আমাদেরকে সংবাদ দিয়েছেন, আয-যুহরী থেকে; সালিম ইবনু আবদিল্লাহ আমাদের কাছে বর্ণনা করেছেন যে আবদুল্লাহ ইবনু উমার (র.আ) বললেন: আমি উমার (র.আ)-কে বলতে শুনেছি: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন, আর আমি বলতাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী,” এমনকি একবার তিনি আমাকে অর্থ দিলেন, আমি বললাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী।” তখন নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “এটি নাও, নিজের সম্পদ বানাও এবং সদকা করো। এই সম্পদ থেকে যা তোমার কাছে আসে, যখন তুমি লোভী নও এবং চাওনি, তা নাও; আর যা আসে না, তার পেছনে তোমার মনকে ছুটিয়ো না।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu al-Yaman; Shu'ayb; al-Zuhri; Salim ibn Abdullah told us that Abdullah ibn Umar said: I heard Umar say: Nabi Sallallahu A'laihi Wa Sallam used to give me a gift and I would say: “Give it to someone more in need of it than I am,” until once he gave me money, and I said: “Give it to someone more in need of it than I am.” Nabi Sallallahu A'laihi Wa Sallam said: “Take it, make it your property and give it in charity. What comes to you of this wealth while you are neither craving it nor asking for it, take it; and what does not, do not let your soul follow it.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবুল ইয়ামান; শু'আইব; আয-যুহরী; সালিম ইবনু আবদিল্লাহ আমাদের জানিয়েছেন যে আবদুল্লাহ ইবনু উমার বললেন: আমি উমারকে বলতে শুনেছি: নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন, আর আমি বলতাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী,” এমনকি একবার তিনি আমাকে অর্থ দিলেন, আমি বললাম: “এটি এমন কাউকে দিন যে আমার চেয়ে বেশি অভাবী।” তখন নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “এটি নাও, নিজের সম্পদ বানাও এবং সদকা করো। এই সম্পদ থেকে যা তোমার কাছে আসে, যখন তুমি লোভী নও এবং চাওনি, তা নাও; আর যা আসে না, তার পেছনে তোমার মনকে ছুটিয়ো না।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "139": {
    "h": "02d272a135",
-   "en": "Chain: Harun; Ibn Wahb; Yunus told me; Ibn Shihab; Salim; his father. He said: I heard Umar say: Rasulullah Sallallahu A'laihi Wa Sallam used to give me a gift… and he mentioned its meaning.",
-   "bn": "সনদ: হারূন; ইবনু ওয়াহব; ইউনুস আমাকে জানিয়েছেন; ইবনু শিহাব; সালিম; তাঁর পিতা। তিনি বললেন: আমি উমারকে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন… এরপর তিনি এর অর্থ উল্লেখ করলেন।",
+   "en": "Harun narrated to us; Ibn Wahb narrated to us; Yunus informed me, from Ibn Shihab, from Salim, from his father (RA). He said: I heard Umar (RA) say: Rasulullah Sallallahu A'laihi Wa Sallam used to give me a gift… and he mentioned its meaning.",
+   "bn": "হারূন আমাদের কাছে বর্ণনা করেছেন; ইবনু ওয়াহব আমাদের কাছে বর্ণনা করেছেন; ইউনুস আমাকে সংবাদ দিয়েছেন, ইবনু শিহাব থেকে, সালিম থেকে, তাঁর পিতা (র.আ) থেকে। তিনি বললেন: আমি উমার (র.আ)-কে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন… এরপর তিনি এর অর্থ উল্লেখ করলেন।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Harun; Ibn Wahb; Yunus told me; Ibn Shihab; Salim; his father. He said: I heard Umar say: Rasulullah Sallallahu A'laihi Wa Sallam used to give me a gift… and he mentioned its meaning."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: হারূন; ইবনু ওয়াহব; ইউনুস আমাকে জানিয়েছেন; ইবনু শিহাব; সালিম; তাঁর পিতা। তিনি বললেন: আমি উমারকে বলতে শুনেছি: রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম আমাকে উপহার দিতেন… এরপর তিনি এর অর্থ উল্লেখ করলেন।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "'His father' is Salim's father, Abdullah ibn Umar (RA), named only by the previous hadith; (RA) added on that reading."
    }
   },
   "140": {
    "h": "4839d1769a",
-   "en": "Chain: Hajjaj; Layth; Bukayr told me; Abd al-Malik ibn Sa'id al-Ansari; Jabir ibn Abdullah; Umar ibn al-Khattab. He said: One day I became excited and kissed (my wife) while fasting. I came to Nabi Sallallahu A'laihi Wa Sallam and said: “Today I did something serious: I kissed while I was fasting.” Rasulullah Sallallahu A'laihi Wa Sallam said: “What do you think if you were to rinse your mouth with water while fasting?” I said: “There is no harm in that.” Rasulullah Sallallahu A'laihi Wa Sallam said: “Then what is the matter?”",
-   "bn": "সনদ: হাজ্জাজ; লাইস; বুকাইর আমাকে বর্ণনা করেছেন; আবদুল মালিক ইবনু সা'ঈদ আল-আনসারী; জাবির ইবনু আবদিল্লাহ; উমার ইবনুল খাত্তাব। তিনি বললেন: একদিন আমি উত্তেজিত হয়ে সিয়াম অবস্থায় চুম্বন করলাম। আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে বললাম: “আজ আমি একটি গুরুতর কাজ করেছি: সিয়াম অবস্থায় চুম্বন করেছি।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তুমি কী মনে করো, যদি সিয়াম অবস্থায় পানি দিয়ে কুলি করো?” আমি বললাম: “এতে কোনো অসুবিধা নেই।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তাহলে সমস্যা কী?”",
+   "en": "Hajjaj narrated to us; Layth narrated to us; Bukayr narrated to me, from Abd al-Malik ibn Sa'id al-Ansari, from Jabir ibn Abdullah (RA), from Umar ibn al-Khattab (RA). He said: One day I became excited and kissed (my wife) while fasting. I came to Nabi Sallallahu A'laihi Wa Sallam and said: “Today I did something serious: I kissed while I was fasting.” Rasulullah Sallallahu A'laihi Wa Sallam said: “What do you think if you were to rinse your mouth with water while fasting?” I said: “There is no harm in that.” Rasulullah Sallallahu A'laihi Wa Sallam said: “Then what is the matter?”",
+   "bn": "হাজ্জাজ আমাদের কাছে বর্ণনা করেছেন; লাইস আমাদের কাছে বর্ণনা করেছেন; বুকাইর আমার কাছে বর্ণনা করেছেন, আবদুল মালিক ইবনু সা'ঈদ আল-আনসারী থেকে, জাবির ইবনু আবদিল্লাহ (র.আ) থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে। তিনি বললেন: একদিন আমি উত্তেজিত হয়ে সিয়াম অবস্থায় চুম্বন করলাম। আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে বললাম: “আজ আমি একটি গুরুতর কাজ করেছি: সিয়াম অবস্থায় চুম্বন করেছি।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তুমি কী মনে করো, যদি সিয়াম অবস্থায় পানি দিয়ে কুলি করো?” আমি বললাম: “এতে কোনো অসুবিধা নেই।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তাহলে সমস্যা কী?”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Hajjaj; Layth; Bukayr told me; Abd al-Malik ibn Sa'id al-Ansari; Jabir ibn Abdullah; Umar ibn al-Khattab. He said: One day I became excited and kissed (my wife) while fasting. I came to Nabi Sallallahu A'laihi Wa Sallam and said: “Today I did something serious: I kissed while I was fasting.” Rasulullah Sallallahu A'laihi Wa Sallam said: “What do you think if you were to rinse your mouth with water while fasting?” I said: “There is no harm in that.” Rasulullah Sallallahu A'laihi Wa Sallam said: “Then what is the matter?”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: হাজ্জাজ; লাইস; বুকাইর আমাকে বর্ণনা করেছেন; আবদুল মালিক ইবনু সা'ঈদ আল-আনসারী; জাবির ইবনু আবদিল্লাহ; উমার ইবনুল খাত্তাব। তিনি বললেন: একদিন আমি উত্তেজিত হয়ে সিয়াম অবস্থায় চুম্বন করলাম। আমি নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের কাছে এসে বললাম: “আজ আমি একটি গুরুতর কাজ করেছি: সিয়াম অবস্থায় চুম্বন করেছি।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তুমি কী মনে করো, যদি সিয়াম অবস্থায় পানি দিয়ে কুলি করো?” আমি বললাম: “এতে কোনো অসুবিধা নেই।” রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বললেন: “তাহলে সমস্যা কী?”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "141": {
    "h": "0008c7f61e",
-   "en": "Chain: Yunus ibn Muhammad; Dawud (that is, Ibn Abi al-Furat); Abdullah ibn Buraydah; Abu al-Aswad. He said: I came to Madinah and found that an illness had broken out in it and they were dying in great numbers. I sat with Umar ibn al-Khattab (RA), and a funeral passed by him and its owner was praised with good, and Umar said: “It is established (wajabat).” Then another passed and its owner was praised with good, and Umar said: “It is established.” Then a third passed and its owner was spoken of with evil, and Umar said: “It is established.” Abu al-Aswad said: “What is established, O Amir al-Mu'minin?” He said: “I said as Rasulullah Sallallahu A'laihi Wa Sallam said: ‘Any Muslim for whom four testify to good, Allah admits him to Paradise.’” He said: We said: “And three?” He said: “And three.” We said: “And two?” He said: “And two.” Then we did not ask him about one.",
-   "bn": "সনদ: ইউনুস ইবনু মুহাম্মাদ; দাঊদ (অর্থাৎ ইবনু আবিল ফুরাত); আবদুল্লাহ ইবনু বুরাইদাহ; আবুল আসওয়াদ। তিনি বললেন: আমি মদীনায় এলাম এবং দেখলাম সেখানে রোগ ছড়িয়ে পড়েছে, আর তারা ব্যাপকহারে মারা যাচ্ছে। আমি উমার ইবনুল খাত্তাব (র.আ)-এর কাছে বসলাম, তাঁর পাশ দিয়ে একটি জানাযা গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” তারপর আরেকটি গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” তারপর তৃতীয়টি গেল এবং তার সম্পর্কে মন্দ বলা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” আবুল আসওয়াদ বললেন: “কী ওয়াজিব হয়ে গেছে, হে আমীরুল মুমিনীন?” তিনি বললেন: “আমি তা-ই বলেছি যেমন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘যে কোনো মুসলিমের জন্য চারজন ভালো সাক্ষ্য দেয়, আল্লাহ তাকে জান্নাতে প্রবেশ করান।’” তিনি বললেন: আমরা বললাম: “আর তিনজন?” তিনি বললেন: “আর তিনজন।” আমরা বললাম: “আর দুজন?” তিনি বললেন: “আর দুজন।” তারপর আমরা তাঁকে একজন সম্পর্কে জিজ্ঞাসা করিনি।",
+   "en": "Yunus ibn Muhammad narrated to us; Dawud — that is, Ibn Abi al-Furat — narrated to us, from Abdullah ibn Buraydah, from Abu al-Aswad, that he said: I came to Madinah and found that an illness had broken out in it and they were dying in great numbers. I sat with Umar ibn al-Khattab (RA), and a funeral passed by him and its owner was praised with good, and Umar (RA) said: “It is established (wajabat).” Then another passed and its owner was praised with good, and Umar (RA) said: “It is established.” Then a third passed and its owner was spoken of with evil, and Umar (RA) said: “It is established.” Abu al-Aswad said: “What is established, O Amir al-Mu'minin?” He said: “I said as Rasulullah Sallallahu A'laihi Wa Sallam said: ‘Any Muslim for whom four testify to good, Allah admits him to Paradise.’” He said: We said: “And three?” He said: “And three.” We said: “And two?” He said: “And two.” Then we did not ask him about one.",
+   "bn": "ইউনুস ইবনু মুহাম্মাদ আমাদের কাছে বর্ণনা করেছেন; দাঊদ (অর্থাৎ ইবনু আবিল ফুরাত) আমাদের কাছে বর্ণনা করেছেন, আবদুল্লাহ ইবনু বুরাইদাহ থেকে, আবুল আসওয়াদ থেকে, যে তিনি বললেন: আমি মদীনায় এলাম এবং দেখলাম সেখানে রোগ ছড়িয়ে পড়েছে, আর তারা ব্যাপকহারে মারা যাচ্ছে। আমি উমার ইবনুল খাত্তাব (র.আ)-এর কাছে বসলাম, তাঁর পাশ দিয়ে একটি জানাযা গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার (র.আ) বললেন: “ওয়াজিব হয়ে গেছে।” তারপর আরেকটি গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার (র.আ) বললেন: “ওয়াজিব হয়ে গেছে।” তারপর তৃতীয়টি গেল এবং তার সম্পর্কে মন্দ বলা হলো, উমার (র.আ) বললেন: “ওয়াজিব হয়ে গেছে।” আবুল আসওয়াদ বললেন: “কী ওয়াজিব হয়ে গেছে, হে আমীরুল মুমিনীন?” তিনি বললেন: “আমি তা-ই বলেছি যেমন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘যে কোনো মুসলিমের জন্য চারজন ভালো সাক্ষ্য দেয়, আল্লাহ তাকে জান্নাতে প্রবেশ করান।’” তিনি বললেন: আমরা বললাম: “আর তিনজন?” তিনি বললেন: “আর তিনজন।” আমরা বললাম: “আর দুজন?” তিনি বললেন: “আর দুজন।” তারপর আমরা তাঁকে একজন সম্পর্কে জিজ্ঞাসা করিনি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Yunus ibn Muhammad; Dawud (that is, Ibn Abi al-Furat); Abdullah ibn Buraydah; Abu al-Aswad. He said: I came to Madinah and found that an illness had broken out in it and they were dying in great numbers. I sat with Umar ibn al-Khattab (RA), and a funeral passed by him and its owner was praised with good, and Umar said: “It is established (wajabat).” Then another passed and its owner was praised with good, and Umar said: “It is established.” Then a third passed and its owner was spoken of with evil, and Umar said: “It is established.” Abu al-Aswad said: “What is established, O Amir al-Mu'minin?” He said: “I said as Rasulullah Sallallahu A'laihi Wa Sallam said: ‘Any Muslim for whom four testify to good, Allah admits him to Paradise.’” He said: We said: “And three?” He said: “And three.” We said: “And two?” He said: “And two.” Then we did not ask him about one."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: ইউনুস ইবনু মুহাম্মাদ; দাঊদ (অর্থাৎ ইবনু আবিল ফুরাত); আবদুল্লাহ ইবনু বুরাইদাহ; আবুল আসওয়াদ। তিনি বললেন: আমি মদীনায় এলাম এবং দেখলাম সেখানে রোগ ছড়িয়ে পড়েছে, আর তারা ব্যাপকহারে মারা যাচ্ছে। আমি উমার ইবনুল খাত্তাব (র.আ)-এর কাছে বসলাম, তাঁর পাশ দিয়ে একটি জানাযা গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” তারপর আরেকটি গেল এবং তার মালিকের ভালো প্রশংসা করা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” তারপর তৃতীয়টি গেল এবং তার সম্পর্কে মন্দ বলা হলো, উমার বললেন: “ওয়াজিব হয়ে গেছে।” আবুল আসওয়াদ বললেন: “কী ওয়াজিব হয়ে গেছে, হে আমীরুল মুমিনীন?” তিনি বললেন: “আমি তা-ই বলেছি যেমন রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: ‘যে কোনো মুসলিমের জন্য চারজন ভালো সাক্ষ্য দেয়, আল্লাহ তাকে জান্নাতে প্রবেশ করান।’” তিনি বললেন: আমরা বললাম: “আর তিনজন?” তিনি বললেন: “আর তিনজন।” আমরা বললাম: “আর দুজন?” তিনি বললেন: “আর দুজন।” তারপর আমরা তাঁকে একজন সম্পর্কে জিজ্ঞাসা করিনি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "142": {
    "h": "9ac02974b1",
-   "en": "Chain: Abu Sa'id; Ibn Lahi'ah; Bukayr; Sa'id ibn al-Musayyab; Umar. He said: We went on military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in Ramadan, and the Conquest was in Ramadan, and we broke the fast in both.",
-   "bn": "সনদ: আবূ সা'ঈদ; ইবনু লাহী'আহ; বুকাইর; সা'ঈদ ইবনুল মুসাইয়্যাব; উমার। তিনি বললেন: আমরা রামাদানে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে যুদ্ধাভিযানে গিয়েছি, আর মক্কা বিজয় ছিল রামাদানে, এবং আমরা দুটিতেই সিয়াম ভেঙেছি।",
+   "en": "Abu Sa'id narrated to us; Ibn Lahi'ah narrated to us; Bukayr narrated to us, from Sa'id ibn al-Musayyab, from Umar (RA). He said: We went on military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in Ramadan, and the Conquest was in Ramadan, and we broke the fast in both.",
+   "bn": "আবূ সা'ঈদ আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; বুকাইর আমাদের কাছে বর্ণনা করেছেন, সা'ঈদ ইবনুল মুসাইয়্যাব থেকে, উমার (র.আ) থেকে। তিনি বললেন: আমরা রামাদানে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে যুদ্ধাভিযানে গিয়েছি, আর মক্কা বিজয় ছিল রামাদানে, এবং আমরা দুটিতেই সিয়াম ভেঙেছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id; Ibn Lahi'ah; Bukayr; Sa'id ibn al-Musayyab; Umar. He said: We went on military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in Ramadan, and the Conquest was in Ramadan, and we broke the fast in both."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ; ইবনু লাহী'আহ; বুকাইর; সা'ঈদ ইবনুল মুসাইয়্যাব; উমার। তিনি বললেন: আমরা রামাদানে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে যুদ্ধাভিযানে গিয়েছি, আর মক্কা বিজয় ছিল রামাদানে, এবং আমরা দুটিতেই সিয়াম ভেঙেছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "143": {
    "h": "f485591071",
-   "en": "Chain: Abu Sa'id, freed slave of Banu Hashim; al-Muthanna ibn Awf al-Anazi of Basrah. He said: al-Ghadban ibn Handhalah told me: that his father Handhalah ibn Nu'aym went to Umar as part of a delegation, and whenever someone of the delegation passed by Umar he would ask him which tribe he was from, until my father passed by him and he asked: “From whom are you?” He said: “From Anazah.” He said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘A clan from here, wronged, yet helped (with victory).’”",
-   "bn": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; আল-মুসান্না ইবনু আওফ আল-আনাযী, বসরার। তিনি বললেন: আল-গাদবান ইবনু হানযালাহ আমাকে জানিয়েছেন: যে তাঁর পিতা হানযালাহ ইবনু নু'আইম একটি প্রতিনিধিদলের সঙ্গে উমারের কাছে গেলেন, আর প্রতিনিধিদলের কোনো লোক উমারের পাশ দিয়ে গেলে তিনি তাকে জিজ্ঞাসা করতেন সে কোন গোত্রের, শেষে আমার পিতা তাঁর পাশ দিয়ে গেলেন, তিনি জিজ্ঞাসা করলেন: “আপনি কার (গোত্রের)?” তিনি বললেন: “আনাযাহর।” তিনি বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘এখান থেকে একটি গোত্র, যারা অত্যাচারিত, তবুও সাহায্যপ্রাপ্ত (বিজয়ী)।’”",
+   "en": "Abu Sa'id, freed slave of Banu Hashim, narrated to us; al-Muthanna ibn Awf al-Anazi, a Basran, narrated to us; he said: al-Ghadban ibn Handhalah informed me: that his father Handhalah ibn Nu'aym went to Umar (RA) as part of a delegation, and whenever someone of the delegation passed by Umar (RA) he would ask him which tribe he was from, until my father passed by him and he asked: “From whom are you?” He said: “From Anazah.” He said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘A clan from here, wronged, yet helped (with victory).’”",
+   "bn": "আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস, আমাদের কাছে বর্ণনা করেছেন; আল-মুসান্না ইবনু আওফ আল-আনাযী, বসরার অধিবাসী, আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আল-গাদবান ইবনু হানযালাহ আমাকে সংবাদ দিয়েছেন: যে তাঁর পিতা হানযালাহ ইবনু নু'আইম একটি প্রতিনিধিদলের সঙ্গে উমার (র.আ)-এর কাছে গেলেন, আর প্রতিনিধিদলের কোনো লোক উমার (র.আ)-এর পাশ দিয়ে গেলে তিনি তাকে জিজ্ঞাসা করতেন সে কোন গোত্রের, শেষে আমার পিতা তাঁর পাশ দিয়ে গেলেন, তিনি জিজ্ঞাসা করলেন: “আপনি কার (গোত্রের)?” তিনি বললেন: “আনাযাহর।” তিনি বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘এখান থেকে একটি গোত্র, যারা অত্যাচারিত, তবুও সাহায্যপ্রাপ্ত (বিজয়ী)।’”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id, freed slave of Banu Hashim; al-Muthanna ibn Awf al-Anazi of Basrah. He said: al-Ghadban ibn Handhalah told me: that his father Handhalah ibn Nu'aym went to Umar as part of a delegation, and whenever someone of the delegation passed by Umar he would ask him which tribe he was from, until my father passed by him and he asked: “From whom are you?” He said: “From Anazah.” He said: “I heard Rasulullah Sallallahu A'laihi Wa Sallam say: ‘A clan from here, wronged, yet helped (with victory).’”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ, বনূ হাশিমের মুক্তদাস; আল-মুসান্না ইবনু আওফ আল-আনাযী, বসরার। তিনি বললেন: আল-গাদবান ইবনু হানযালাহ আমাকে জানিয়েছেন: যে তাঁর পিতা হানযালাহ ইবনু নু'আইম একটি প্রতিনিধিদলের সঙ্গে উমারের কাছে গেলেন, আর প্রতিনিধিদলের কোনো লোক উমারের পাশ দিয়ে গেলে তিনি তাকে জিজ্ঞাসা করতেন সে কোন গোত্রের, শেষে আমার পিতা তাঁর পাশ দিয়ে গেলেন, তিনি জিজ্ঞাসা করলেন: “আপনি কার (গোত্রের)?” তিনি বললেন: “আনাযাহর।” তিনি বললেন: “আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: ‘এখান থেকে একটি গোত্র, যারা অত্যাচারিত, তবুও সাহায্যপ্রাপ্ত (বিজয়ী)।’”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "Handhalah ibn Nu'aym (father of al-Ghadban) came with a delegation; some scholars count him a Companion. Not stated in the Arabic, so (RA) is not added; a scholar should decide."
    }
   },
   "144": {
    "h": "4292407853",
-   "en": "Chain: Hasan ibn Musa; Ibn Lahi'ah. He said: Yazid ibn Abi Habib narrated to us; Ma'mar: that he asked Sa'id ibn al-Musayyab about fasting while travelling, and he narrated to him from Umar ibn al-Khattab that he said: We went on two military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in the month of Ramadan: the Day of Badr and the Day of the Conquest, and we broke the fast in both.",
-   "bn": "সনদ: আল-হাসান ইবনু মূসা; ইবনু লাহী'আহ। তিনি বললেন: ইয়াযীদ ইবনু আবী হাবীব আমাদের কাছে বর্ণনা করেছেন; মা'মার: যে তিনি সা'ঈদ ইবনুল মুসাইয়্যাবকে সফরে সিয়াম সম্পর্কে জিজ্ঞাসা করলেন, তিনি তাঁর কাছে উমার ইবনুল খাত্তাব থেকে বর্ণনা করলেন যে তিনি বললেন: আমরা রামাদান মাসে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে দুটি যুদ্ধাভিযানে গিয়েছি: বদরের দিন এবং বিজয়ের দিন, আর আমরা দুটিতেই সিয়াম ভেঙেছি।",
+   "en": "Hasan ibn Musa narrated to us; Ibn Lahi'ah narrated to us; he said: Yazid ibn Abi Habib narrated to us, from Ma'mar, that he asked Sa'id ibn al-Musayyab about fasting while travelling, and he narrated to him from Umar ibn al-Khattab (RA) that he said: We went on two military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in the month of Ramadan: the Day of Badr and the Day of the Conquest, and we broke the fast in both.",
+   "bn": "আল-হাসান ইবনু মূসা আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: ইয়াযীদ ইবনু আবী হাবীব আমাদের কাছে বর্ণনা করেছেন, মা'মার থেকে, যে তিনি সা'ঈদ ইবনুল মুসাইয়্যাবকে সফরে সিয়াম সম্পর্কে জিজ্ঞাসা করলেন, তিনি তাঁর কাছে উমার ইবনুল খাত্তাব (র.আ) থেকে বর্ণনা করলেন যে তিনি বললেন: আমরা রামাদান মাসে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে দুটি যুদ্ধাভিযানে গিয়েছি: বদরের দিন এবং বিজয়ের দিন, আর আমরা দুটিতেই সিয়াম ভেঙেছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Hasan ibn Musa; Ibn Lahi'ah. He said: Yazid ibn Abi Habib narrated to us; Ma'mar: that he asked Sa'id ibn al-Musayyab about fasting while travelling, and he narrated to him from Umar ibn al-Khattab that he said: We went on two military expeditions with Rasulullah Sallallahu A'laihi Wa Sallam in the month of Ramadan: the Day of Badr and the Day of the Conquest, and we broke the fast in both."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আল-হাসান ইবনু মূসা; ইবনু লাহী'আহ। তিনি বললেন: ইয়াযীদ ইবনু আবী হাবীব আমাদের কাছে বর্ণনা করেছেন; মা'মার: যে তিনি সা'ঈদ ইবনুল মুসাইয়্যাবকে সফরে সিয়াম সম্পর্কে জিজ্ঞাসা করলেন, তিনি তাঁর কাছে উমার ইবনুল খাত্তাব থেকে বর্ণনা করলেন যে তিনি বললেন: আমরা রামাদান মাসে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের সঙ্গে দুটি যুদ্ধাভিযানে গিয়েছি: বদরের দিন এবং বিজয়ের দিন, আর আমরা দুটিতেই সিয়াম ভেঙেছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "145": {
    "h": "faef706bcc",
-   "en": "Chain: Abu Sa'id; Daylam ibn Ghazwan, of Abd al-Qays; Maymun al-Kurdi; Abu Uthman al-Nahdi; Umar ibn al-Khattab: that Rasulullah Sallallahu A'laihi Wa Sallam said: “What I fear most for my Ummah is every hypocrite who is knowledgeable in speech.”",
-   "bn": "সনদ: আবূ সা'ঈদ; দাইলাম ইবনু গাযওয়ান, আবদুল কাইস গোত্রের; মাইমূন আল-কুরদী; আবূ উসমান আন-নাহদী; উমার ইবনুল খাত্তাব: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “আমার উম্মতের ব্যাপারে আমি যা সবচেয়ে বেশি ভয় করি, তা হলো প্রত্যেক এমন মুনাফিক, যে কথায় পণ্ডিত।”",
+   "en": "Abu Sa'id narrated to us; Daylam ibn Ghazwan, of Abd al-Qays, narrated to us; Maymun al-Kurdi narrated to us; Abu Uthman al-Nahdi narrated to me, from Umar ibn al-Khattab (RA), that Rasulullah Sallallahu A'laihi Wa Sallam said: “What I fear most for my Ummah is every hypocrite who is knowledgeable in speech.”",
+   "bn": "আবূ সা'ঈদ আমাদের কাছে বর্ণনা করেছেন; দাইলাম ইবনু গাযওয়ান, আবদুল কাইস গোত্রের, আমাদের কাছে বর্ণনা করেছেন; মাইমূন আল-কুরদী আমাদের কাছে বর্ণনা করেছেন; আবূ উসমান আন-নাহদী আমার কাছে বর্ণনা করেছেন, উমার ইবনুল খাত্তাব (র.আ) থেকে, যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “আমার উম্মতের ব্যাপারে আমি যা সবচেয়ে বেশি ভয় করি, তা হলো প্রত্যেক এমন মুনাফিক, যে কথায় পণ্ডিত।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id; Daylam ibn Ghazwan, of Abd al-Qays; Maymun al-Kurdi; Abu Uthman al-Nahdi; Umar ibn al-Khattab: that Rasulullah Sallallahu A'laihi Wa Sallam said: “What I fear most for my Ummah is every hypocrite who is knowledgeable in speech.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ; দাইলাম ইবনু গাযওয়ান, আবদুল কাইস গোত্রের; মাইমূন আল-কুরদী; আবূ উসমান আন-নাহদী; উমার ইবনুল খাত্তাব: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “আমার উম্মতের ব্যাপারে আমি যা সবচেয়ে বেশি ভয় করি, তা হলো প্রত্যেক এমন মুনাফিক, যে কথায় পণ্ডিত।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "146": {
    "h": "9383f98230",
-   "en": "Chain: Abu Sa'id; Abd al-Aziz ibn Muhammad; Salih ibn Muhammad ibn Za'idah; Salim ibn Abdullah: that he was with Maslamah ibn Abd al-Malik in the land of Rum (Byzantium), and stolen booty (ghulul) was found among a man's belongings. He asked Salim ibn Abdullah, who said: Abdullah narrated to me from Umar that Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever you find stolen booty among his belongings, burn it — he said: and I think he said: and beat him.” He said: He brought out his belongings in the market and found a mushaf (copy of the Qur'an) among them, so he asked Salim, who said: “Sell it and give its price in charity.”",
-   "bn": "সনদ: আবূ সা'ঈদ; আবদুল আযীয ইবনু মুহাম্মাদ; সালিহ ইবনু মুহাম্মাদ ইবনি যাইদাহ; সালিম ইবনু আবদিল্লাহ: যে তিনি রূম (বাইযান্টাইন) ভূমিতে মাসলামাহ ইবনু আবদিল মালিকের সঙ্গে ছিলেন, আর এক ব্যক্তির মালপত্রে গনীমতের আত্মসাৎকৃত মাল (গুলূল) পাওয়া গেল। তিনি সালিম ইবনু আবদিল্লাহকে জিজ্ঞাসা করলেন, তিনি বললেন: আবদুল্লাহ আমার কাছে উমার থেকে বর্ণনা করেছেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যার মালপত্রে তোমরা আত্মসাৎকৃত গনীমত পাবে, তা পুড়িয়ে দাও — তিনি বললেন: আমার ধারণা তিনি বলেছেন: এবং তাকে প্রহার করো।” তিনি বললেন: তিনি তার মালপত্র বাজারে বের করলেন এবং তাতে একটি মুসহাফ (কুরআনের কপি) পেলেন, তাই সালিমকে জিজ্ঞাসা করলেন, তিনি বললেন: “এটি বিক্রি করো এবং এর মূল্য সদকা করে দাও।”",
+   "en": "Abu Sa'id narrated to us; Abd al-Aziz ibn Muhammad narrated to us; Salih ibn Muhammad ibn Za'idah narrated to us, from Salim ibn Abdullah, that he was with Maslamah ibn Abd al-Malik in the land of Rum (Byzantium), and stolen booty (ghulul) was found among a man's belongings. He asked Salim ibn Abdullah, who said: Abdullah (RA) narrated to me from Umar (RA) that Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever you find stolen booty among his belongings, burn it — he said: and I think he said: and beat him.” He said: He brought out his belongings in the market and found a mushaf (copy of the Qur'an) among them, so he asked Salim, who said: “Sell it and give its price in charity.”",
+   "bn": "আবূ সা'ঈদ আমাদের কাছে বর্ণনা করেছেন; আবদুল আযীয ইবনু মুহাম্মাদ আমাদের কাছে বর্ণনা করেছেন; সালিহ ইবনু মুহাম্মাদ ইবনি যাইদাহ আমাদের কাছে বর্ণনা করেছেন, সালিম ইবনু আবদিল্লাহ থেকে, যে তিনি রূম (বাইযান্টাইন) ভূমিতে মাসলামাহ ইবনু আবদিল মালিকের সঙ্গে ছিলেন, আর এক ব্যক্তির মালপত্রে গনীমতের আত্মসাৎকৃত মাল (গুলূল) পাওয়া গেল। তিনি সালিম ইবনু আবদিল্লাহকে জিজ্ঞাসা করলেন, তিনি বললেন: আবদুল্লাহ (র.আ) আমার কাছে উমার (র.আ) থেকে বর্ণনা করেছেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যার মালপত্রে তোমরা আত্মসাৎকৃত গনীমত পাবে, তা পুড়িয়ে দাও — তিনি বললেন: আমার ধারণা তিনি বলেছেন: এবং তাকে প্রহার করো।” তিনি বললেন: তিনি তার মালপত্র বাজারে বের করলেন এবং তাতে একটি মুসহাফ (কুরআনের কপি) পেলেন, তাই সালিমকে জিজ্ঞাসা করলেন, তিনি বললেন: “এটি বিক্রি করো এবং এর মূল্য সদকা করে দাও।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id; Abd al-Aziz ibn Muhammad; Salih ibn Muhammad ibn Za'idah; Salim ibn Abdullah: that he was with Maslamah ibn Abd al-Malik in the land of Rum (Byzantium), and stolen booty (ghulul) was found among a man's belongings. He asked Salim ibn Abdullah, who said: Abdullah narrated to me from Umar that Rasulullah Sallallahu A'laihi Wa Sallam said: “Whoever you find stolen booty among his belongings, burn it — he said: and I think he said: and beat him.” He said: He brought out his belongings in the market and found a mushaf (copy of the Qur'an) among them, so he asked Salim, who said: “Sell it and give its price in charity.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ; আবদুল আযীয ইবনু মুহাম্মাদ; সালিহ ইবনু মুহাম্মাদ ইবনি যাইদাহ; সালিম ইবনু আবদিল্লাহ: যে তিনি রূম (বাইযান্টাইন) ভূমিতে মাসলামাহ ইবনু আবদিল মালিকের সঙ্গে ছিলেন, আর এক ব্যক্তির মালপত্রে গনীমতের আত্মসাৎকৃত মাল (গুলূল) পাওয়া গেল। তিনি সালিম ইবনু আবদিল্লাহকে জিজ্ঞাসা করলেন, তিনি বললেন: আবদুল্লাহ আমার কাছে উমার থেকে বর্ণনা করেছেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যার মালপত্রে তোমরা আত্মসাৎকৃত গনীমত পাবে, তা পুড়িয়ে দাও — তিনি বললেন: আমার ধারণা তিনি বলেছেন: এবং তাকে প্রহার করো।” তিনি বললেন: তিনি তার মালপত্র বাজারে বের করলেন এবং তাতে একটি মুসহাফ (কুরআনের কপি) পেলেন, তাই সালিমকে জিজ্ঞাসা করলেন, তিনি বললেন: “এটি বিক্রি করো এবং এর মূল্য সদকা করে দাও।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "'Abdullah' here is Salim's father, Abdullah ibn Umar (RA); (RA) added on that reading (not spelled out in the Arabic)."
    }
   },
   "147": {
    "h": "7ed6ab1b65",
-   "en": "Chain: Abu Sa'id and Husayn ibn Muhammad, they said: Isra'il narrated to us; Abu Ishaq; Amr ibn Maymun; Umar: that Nabi Sallallahu A'laihi Wa Sallam used to seek refuge from five: from miserliness, cowardice, the trial of the chest, the punishment of the grave, and an evil old age.",
-   "bn": "সনদ: আবূ সা'ঈদ ও হুসাইন ইবনু মুহাম্মাদ, তাঁরা দুজন বললেন: ইসরাঈল আমাদের কাছে বর্ণনা করেছেন; আবূ ইসহাক; আমর ইবনু মাইমূন; উমার: যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম পাঁচটি জিনিস থেকে আশ্রয় চাইতেন: কৃপণতা, কাপুরুষতা, বক্ষের ফিতনা, কবরের আযাব এবং মন্দ বার্ধক্য।",
+   "en": "Abu Sa'id and Husayn ibn Muhammad narrated to us; the two said: Isra'il narrated to us, from Abu Ishaq, from Amr ibn Maymun, from Umar (RA), that Nabi Sallallahu A'laihi Wa Sallam used to seek refuge from five: from miserliness, cowardice, the trial of the chest, the punishment of the grave, and an evil old age.",
+   "bn": "আবূ সা'ঈদ ও হুসাইন ইবনু মুহাম্মাদ আমাদের কাছে বর্ণনা করেছেন; তাঁরা দুজন বললেন: ইসরাঈল আমাদের কাছে বর্ণনা করেছেন, আবূ ইসহাক থেকে, আমর ইবনু মাইমূন থেকে, উমার (র.আ) থেকে, যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম পাঁচটি জিনিস থেকে আশ্রয় চাইতেন: কৃপণতা, কাপুরুষতা, বক্ষের ফিতনা, কবরের আযাব এবং মন্দ বার্ধক্য।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id and Husayn ibn Muhammad, they said: Isra'il narrated to us; Abu Ishaq; Amr ibn Maymun; Umar: that Nabi Sallallahu A'laihi Wa Sallam used to seek refuge from five: from miserliness, cowardice, the trial of the chest, the punishment of the grave, and an evil old age."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ ও হুসাইন ইবনু মুহাম্মাদ, তাঁরা দুজন বললেন: ইসরাঈল আমাদের কাছে বর্ণনা করেছেন; আবূ ইসহাক; আমর ইবনু মাইমূন; উমার: যে নবী সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম পাঁচটি জিনিস থেকে আশ্রয় চাইতেন: কৃপণতা, কাপুরুষতা, বক্ষের ফিতনা, কবরের আযাব এবং মন্দ বার্ধক্য।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "148": {
    "h": "eef5cfa76b",
-   "en": "Chain: Abu Sa'id; Ibn Lahi'ah. He said: I heard Ata ibn Dinar; Abu Yazid al-Khawlani: that he heard Fadalah ibn Ubayd say: I heard Umar ibn al-Khattab that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are three: a believer of good faith who meets the enemy and is true to Allah until he is killed; that is the one at whom the people will lift their necks on the Day of Resurrection” — and Rasulullah Sallallahu A'laihi Wa Sallam lifted his head until his cap fell, or Umar's cap — “and a believer of good faith who meets the enemy, as if his skin were struck with the thorns of the talh tree, a stray arrow comes and kills him; he is in the second degree; and a believer of good faith who mixed a good deed with another bad one, who meets the enemy and is true to Allah until he is killed; that one is in the third degree.”",
-   "bn": "সনদ: আবূ সা'ঈদ; ইবনু লাহী'আহ। তিনি বললেন: আমি আতা ইবনু দীনারকে শুনেছি; আবূ ইয়াযীদ আল-খাওলানী: যে তিনি ফাদালাহ ইবনু উবাইদকে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাবকে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “শহীদ তিন ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; এ-ই সেই ব্যক্তি, কিয়ামতের দিন মানুষ যার দিকে তাদের গর্দান উঁচু করে তাকাবে” — আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর মাথা এতটা উঁচু করলেন যে তাঁর টুপি পড়ে গেল, অথবা উমারের টুপি — “আর উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার চামড়ায় তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর উত্তম ঈমানের একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে।”",
+   "en": "Abu Sa'id narrated to us; Ibn Lahi'ah narrated to us; he said: I heard Ata ibn Dinar, from Abu Yazid al-Khawlani, that he heard Fadalah ibn Ubayd (RA) say: I heard Umar ibn al-Khattab (RA) that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are three: a believer of good faith who meets the enemy and is true to Allah until he is killed; that is the one at whom the people will lift their necks on the Day of Resurrection” — and Rasulullah Sallallahu A'laihi Wa Sallam lifted his head until his cap fell, or the cap of Umar (RA) — “and a believer of good faith who meets the enemy, as if his skin were struck with the thorns of the talh tree, a stray arrow comes and kills him; he is in the second degree; and a believer of good faith who mixed a good deed with another bad one, who meets the enemy and is true to Allah until he is killed; that one is in the third degree.”",
+   "bn": "আবূ সা'ঈদ আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; তিনি বললেন: আমি আতা ইবনু দীনারকে (বলতে) শুনেছি, আবূ ইয়াযীদ আল-খাওলানী থেকে, যে তিনি ফাদালাহ ইবনু উবাইদ (র.আ)-কে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাব (র.আ)-কে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “শহীদ তিন ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; এ-ই সেই ব্যক্তি, কিয়ামতের দিন মানুষ যার দিকে তাদের গর্দান উঁচু করে তাকাবে” — আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর মাথা এতটা উঁচু করলেন যে তাঁর টুপি পড়ে গেল, অথবা উমার (র.আ)-এর টুপি — “আর উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার চামড়ায় তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর উত্তম ঈমানের একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id; Ibn Lahi'ah. He said: I heard Ata ibn Dinar; Abu Yazid al-Khawlani: that he heard Fadalah ibn Ubayd say: I heard Umar ibn al-Khattab that he heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are three: a believer of good faith who meets the enemy and is true to Allah until he is killed; that is the one at whom the people will lift their necks on the Day of Resurrection” — and Rasulullah Sallallahu A'laihi Wa Sallam lifted his head until his cap fell, or Umar's cap — “and a believer of good faith who meets the enemy, as if his skin were struck with the thorns of the talh tree, a stray arrow comes and kills him; he is in the second degree; and a believer of good faith who mixed a good deed with another bad one, who meets the enemy and is true to Allah until he is killed; that one is in the third degree.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ; ইবনু লাহী'আহ। তিনি বললেন: আমি আতা ইবনু দীনারকে শুনেছি; আবূ ইয়াযীদ আল-খাওলানী: যে তিনি ফাদালাহ ইবনু উবাইদকে বলতে শুনেছেন: আমি উমার ইবনুল খাত্তাবকে শুনেছি যে তিনি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছেন: “শহীদ তিন ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; এ-ই সেই ব্যক্তি, কিয়ামতের দিন মানুষ যার দিকে তাদের গর্দান উঁচু করে তাকাবে” — আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম তাঁর মাথা এতটা উঁচু করলেন যে তাঁর টুপি পড়ে গেল, অথবা উমারের টুপি — “আর উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার চামড়ায় তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর উত্তম ঈমানের একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "149": {
    "h": "5d42b1130e",
-   "en": "Chain: Abu Sa'id; Abdullah ibn Lahi'ah; Amr ibn Shu'ayb; his father; his grandfather; Umar: that Rasulullah Sallallahu A'laihi Wa Sallam said: “A father is not put to death for (killing) his child.” And Rasulullah Sallallahu A'laihi Wa Sallam said: “The one who inherits the property is the one who inherits the wala' (patronage).”",
-   "bn": "সনদ: আবূ সা'ঈদ; আবদুল্লাহ ইবনু লাহী'আহ; আমর ইবনু শু'আইব; তাঁর পিতা; তাঁর দাদা; উমার: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “পিতাকে সন্তানের (হত্যার) জন্য কিসাস দেওয়া হয় না।” আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ওয়ালা'র (অভিভাবকত্বের) উত্তরাধিকারী হয়, সে-ই সম্পদের উত্তরাধিকারী হয়।”",
+   "en": "Abu Sa'id narrated to us; Abdullah ibn Lahi'ah narrated to us; Amr ibn Shu'ayb narrated to us, from his father, from his grandfather, from Umar (RA), that Rasulullah Sallallahu A'laihi Wa Sallam said: “A father is not put to death for (killing) his child.” And Rasulullah Sallallahu A'laihi Wa Sallam said: “The one who inherits the property is the one who inherits the wala' (patronage).”",
+   "bn": "আবূ সা'ঈদ আমাদের কাছে বর্ণনা করেছেন; আবদুল্লাহ ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; আমর ইবনু শু'আইব আমাদের কাছে বর্ণনা করেছেন, তাঁর পিতা থেকে, তাঁর দাদা থেকে, উমার (র.আ) থেকে, যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “পিতাকে সন্তানের (হত্যার) জন্য কিসাস দেওয়া হয় না।” আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ওয়ালা'র (অভিভাবকত্বের) উত্তরাধিকারী হয়, সে-ই সম্পদের উত্তরাধিকারী হয়।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Abu Sa'id; Abdullah ibn Lahi'ah; Amr ibn Shu'ayb; his father; his grandfather; Umar: that Rasulullah Sallallahu A'laihi Wa Sallam said: “A father is not put to death for (killing) his child.” And Rasulullah Sallallahu A'laihi Wa Sallam said: “The one who inherits the property is the one who inherits the wala' (patronage).”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: আবূ সা'ঈদ; আবদুল্লাহ ইবনু লাহী'আহ; আমর ইবনু শু'আইব; তাঁর পিতা; তাঁর দাদা; উমার: যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “পিতাকে সন্তানের (হত্যার) জন্য কিসাস দেওয়া হয় না।” আর রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লাম বলেছেন: “যে ওয়ালা'র (অভিভাবকত্বের) উত্তরাধিকারী হয়, সে-ই সম্পদের উত্তরাধিকারী হয়।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed",
+    "note": "'His grandfather' (Amr ibn Shu'ayb's) is not named in the Arabic and its identity is a known point of discussion; no (RA) added, scholar to decide. The Arabic gives two sayings with one chain; both kept."
    }
   },
   "150": {
    "h": "9cebe65fa5",
-   "en": "Chain: Hasan; Ibn Lahi'ah; Amr ibn Shu'ayb; his father; Abdullah ibn Amr. He said: Umar ibn al-Khattab said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Retaliation is not taken for a child from his father.”",
-   "bn": "সনদ: হাসান; ইবনু লাহী'আহ; আমর ইবনু শু'আইব; তাঁর পিতা; আবদুল্লাহ ইবনু আমর। তিনি বললেন: উমার ইবনুল খাত্তাব বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “সন্তানের জন্য তার পিতার কাছ থেকে কিসাস নেওয়া হয় না।”",
+   "en": "Hasan narrated to us; Ibn Lahi'ah narrated to us; Amr ibn Shu'ayb narrated to us, from his father, from Abdullah ibn Amr (RA). He said: Umar ibn al-Khattab (RA) said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Retaliation is not taken for a child from his father.”",
+   "bn": "হাসান আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; আমর ইবনু শু'আইব আমাদের কাছে বর্ণনা করেছেন, তাঁর পিতা থেকে, আবদুল্লাহ ইবনু আমর (র.আ) থেকে। তিনি বললেন: উমার ইবনুল খাত্তাব (র.আ) বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “সন্তানের জন্য তার পিতার কাছ থেকে কিসাস নেওয়া হয় না।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Hasan; Ibn Lahi'ah; Amr ibn Shu'ayb; his father; Abdullah ibn Amr. He said: Umar ibn al-Khattab said: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “Retaliation is not taken for a child from his father.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: হাসান; ইবনু লাহী'আহ; আমর ইবনু শু'আইব; তাঁর পিতা; আবদুল্লাহ ইবনু আমর। তিনি বললেন: উমার ইবনুল খাত্তাব বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “সন্তানের জন্য তার পিতার কাছ থেকে কিসাস নেওয়া হয় না।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "151": {
    "h": "de2040d50e",
-   "en": "Chain: Hasan; Ibn Lahi'ah; al-Dahhak ibn Sharahil; Zayd ibn Aslam; his father; Umar ibn al-Khattab, that he said: I observed Rasulullah Sallallahu A'laihi Wa Sallam perform wudu once, once.",
-   "bn": "সনদ: হাসান; ইবনু লাহী'আহ; আদ-দাহহাক ইবনু শারাহীল; যায়দ ইবনু আসলাম; তাঁর পিতা; উমার ইবনুল খাত্তাব, যে তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে এক একবার করে উযূ করতে দেখেছি।",
+   "en": "Hasan narrated to us; Ibn Lahi'ah narrated to us; al-Dahhak ibn Sharahil narrated to us, from Zayd ibn Aslam, from his father, from Umar ibn al-Khattab (RA), that he said: I observed Rasulullah Sallallahu A'laihi Wa Sallam perform wudu once, once.",
+   "bn": "হাসান আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন; আদ-দাহহাক ইবনু শারাহীল আমাদের কাছে বর্ণনা করেছেন, যায়দ ইবনু আসলাম থেকে, তাঁর পিতা থেকে, উমার ইবনুল খাত্তাব (র.আ) থেকে, যে তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে এক একবার করে উযূ করতে দেখেছি।",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Hasan; Ibn Lahi'ah; al-Dahhak ibn Sharahil; Zayd ibn Aslam; his father; Umar ibn al-Khattab, that he said: I observed Rasulullah Sallallahu A'laihi Wa Sallam perform wudu once, once."
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: হাসান; ইবনু লাহী'আহ; আদ-দাহহাক ইবনু শারাহীল; যায়দ ইবনু আসলাম; তাঁর পিতা; উমার ইবনুল খাত্তাব, যে তিনি বললেন: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে এক একবার করে উযূ করতে দেখেছি।"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   },
   "152": {
    "h": "7abaede99f",
-   "en": "Chain: Yahya ibn Ishaq; Ibn Lahi'ah; Ata ibn Dinar; Abu Yazid al-Khawlani. He said: I heard Fadalah ibn Ubayd say: I heard Umar ibn al-Khattab say: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are four: a believer of good faith who meets the enemy and is true to Allah and is killed; that is the one at whom the people look like this” — and he lifted his head until the cap of Rasulullah Sallallahu A'laihi Wa Sallam fell, or Umar's cap — “and the second: a believer who meets the enemy, as if his back were struck with the thorns of the talh tree, a stray arrow comes and kills him; that one is in the second degree; and the third: a believer who mixed a good deed with another bad one, who meets the enemy and is true to Allah, the Mighty and Majestic, until he is killed; that one is in the third degree; and the fourth: a believer who transgressed greatly against himself, who meets the enemy and is true to Allah until he is killed; that one is in the fourth degree.”",
-   "bn": "সনদ: ইয়াহইয়া ইবনু ইসহাক; ইবনু লাহী'আহ; আতা ইবনু দীনার; আবূ ইয়াযীদ আল-খাওলানী। তিনি বললেন: আমি ফাদালাহ ইবনু উবাইদকে বলতে শুনেছি: আমি উমার ইবনুল খাত্তাবকে বলতে শুনেছি: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “শহীদ চার ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, আল্লাহর প্রতি সত্যনিষ্ঠ থাকে এবং নিহত হয়; এ-ই সেই ব্যক্তি, মানুষ যার দিকে এভাবে তাকাবে” — আর তিনি তাঁর মাথা এতটা উঁচু করলেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের টুপি পড়ে গেল, অথবা উমারের টুপি — “আর দ্বিতীয়: একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার পিঠে তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর তৃতীয়: একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং মহিমান্বিত ও মহাসম্মানিত আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে; আর চতুর্থ: একজন মুমিন, যে নিজের ওপর অনেক বাড়াবাড়ি করেছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে চতুর্থ স্তরে।”",
+   "en": "Yahya ibn Ishaq narrated to us; Ibn Lahi'ah narrated to us, from Ata ibn Dinar, from Abu Yazid al-Khawlani. He said: I heard Fadalah ibn Ubayd (RA) say: I heard Umar ibn al-Khattab (RA) say: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are four: a believer of good faith who meets the enemy and is true to Allah and is killed; that is the one at whom the people look like this” — and he lifted his head until the cap of Rasulullah Sallallahu A'laihi Wa Sallam fell, or the cap of Umar (RA) — “and the second: a believer who meets the enemy, as if his back were struck with the thorns of the talh tree, a stray arrow comes and kills him; that one is in the second degree; and the third: a believer who mixed a good deed with another bad one, who meets the enemy and is true to Allah, the Mighty and Majestic, until he is killed; that one is in the third degree; and the fourth: a believer who transgressed greatly against himself, who meets the enemy and is true to Allah until he is killed; that one is in the fourth degree.”",
+   "bn": "ইয়াহইয়া ইবনু ইসহাক আমাদের কাছে বর্ণনা করেছেন; ইবনু লাহী'আহ আমাদের কাছে বর্ণনা করেছেন, আতা ইবনু দীনার থেকে, আবূ ইয়াযীদ আল-খাওলানী থেকে। তিনি বললেন: আমি ফাদালাহ ইবনু উবাইদ (র.আ)-কে বলতে শুনেছি: আমি উমার ইবনুল খাত্তাব (র.আ)-কে বলতে শুনেছি: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “শহীদ চার ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, আল্লাহর প্রতি সত্যনিষ্ঠ থাকে এবং নিহত হয়; এ-ই সেই ব্যক্তি, মানুষ যার দিকে এভাবে তাকাবে” — আর তিনি তাঁর মাথা এতটা উঁচু করলেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের টুপি পড়ে গেল, অথবা উমার (র.আ)-এর টুপি — “আর দ্বিতীয়: একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার পিঠে তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর তৃতীয়: একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং মহিমান্বিত ও মহাসম্মানিত আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে; আর চতুর্থ: একজন মুমিন, যে নিজের ওপর অনেক বাড়াবাড়ি করেছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে চতুর্থ স্তরে।”",
    "r1": {
     "at": "2026-12-25",
     "en": "ok",
     "bn": "ok"
+   },
+   "hist": [
+    {
+     "pass": 2,
+     "f": "en",
+     "was": "Chain: Yahya ibn Ishaq; Ibn Lahi'ah; Ata ibn Dinar; Abu Yazid al-Khawlani. He said: I heard Fadalah ibn Ubayd say: I heard Umar ibn al-Khattab say: I heard Rasulullah Sallallahu A'laihi Wa Sallam say: “The martyrs are four: a believer of good faith who meets the enemy and is true to Allah and is killed; that is the one at whom the people look like this” — and he lifted his head until the cap of Rasulullah Sallallahu A'laihi Wa Sallam fell, or Umar's cap — “and the second: a believer who meets the enemy, as if his back were struck with the thorns of the talh tree, a stray arrow comes and kills him; that one is in the second degree; and the third: a believer who mixed a good deed with another bad one, who meets the enemy and is true to Allah, the Mighty and Majestic, until he is killed; that one is in the third degree; and the fourth: a believer who transgressed greatly against himself, who meets the enemy and is true to Allah until he is killed; that one is in the fourth degree.”"
+    },
+    {
+     "pass": 2,
+     "f": "bn",
+     "was": "সনদ: ইয়াহইয়া ইবনু ইসহাক; ইবনু লাহী'আহ; আতা ইবনু দীনার; আবূ ইয়াযীদ আল-খাওলানী। তিনি বললেন: আমি ফাদালাহ ইবনু উবাইদকে বলতে শুনেছি: আমি উমার ইবনুল খাত্তাবকে বলতে শুনেছি: আমি রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামকে বলতে শুনেছি: “শহীদ চার ধরনের: উত্তম ঈমানের একজন মুমিন, যে শত্রুর মুখোমুখি হয়, আল্লাহর প্রতি সত্যনিষ্ঠ থাকে এবং নিহত হয়; এ-ই সেই ব্যক্তি, মানুষ যার দিকে এভাবে তাকাবে” — আর তিনি তাঁর মাথা এতটা উঁচু করলেন যে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়া সাল্লামের টুপি পড়ে গেল, অথবা উমারের টুপি — “আর দ্বিতীয়: একজন মুমিন, যে শত্রুর মুখোমুখি হয়, যেন তার পিঠে তালহ গাছের কাঁটা দিয়ে আঘাত করা হচ্ছে, তখন একটি অজানা তীর এসে তাকে হত্যা করে; সে দ্বিতীয় স্তরে; আর তৃতীয়: একজন মুমিন, যে একটি ভালো আমলের সঙ্গে আরেকটি মন্দ আমল মিশিয়েছে, শত্রুর মুখোমুখি হয় এবং মহিমান্বিত ও মহাসম্মানিত আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে তৃতীয় স্তরে; আর চতুর্থ: একজন মুমিন, যে নিজের ওপর অনেক বাড়াবাড়ি করেছে, শত্রুর মুখোমুখি হয় এবং আল্লাহর প্রতি সত্যনিষ্ঠ থাকে, যতক্ষণ না নিহত হয়; সে চতুর্থ স্তরে।”"
+    }
+   ],
+   "r2": {
+    "at": "2026-12-26",
+    "en": "fixed",
+    "bn": "fixed"
    }
   }
  },
- "complete": null
+ "complete": {
+  "at": "2026-12-26",
+  "by": "Claude (translated, then re-read twice); not checked by a scholar"
+ }
 }
