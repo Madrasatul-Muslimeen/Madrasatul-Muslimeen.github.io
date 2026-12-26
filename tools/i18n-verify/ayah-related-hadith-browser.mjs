@@ -60,7 +60,7 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     check(`${label} a real tap on the 36:38 number badge reaches it (nothing sits on top)`, tapped, "Playwright's click was intercepted");
     await waitForHadith(page);
     check(`${label} positive control: the surah's index file is fetched once the card opens`, fetched.some((u) => /\/36\.json/.test(u)), fetched.join(" "));
-    const heading = await page.evaluate(() => document.querySelector("[data-ayah-sheet-hadith] .ayah-status-heading")?.textContent);
+    const heading = await page.evaluate(() => document.querySelector("[data-ayah-sheet-hadith] .ayah-sec-title")?.textContent /* UPDATED IN PLACE v17.41: the title is the section toggle now */);
     check(`${label} the section is headed "${lang === "bn" ? "সম্পর্কিত হাদিস" : "Related hadith"}"`, heading === (lang === "bn" ? "সম্পর্কিত হাদিস" : "Related hadith"), heading);
     const rows = await hadithRows(page);
     if (lang === "en") {

@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.41", date: "26 Dec 2026", lines: ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."] },
   { v: "17.40", date: "26 Dec 2026", lines: ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."] },
   { v: "17.38", date: "26 Dec 2026", lines: ["Know Your Status with large text on a phone: the title no longer breaks into letters or pushes ✕ off the screen, the list no longer slides sideways, and the Approach pull-down is readable (J191)."] },
   { v: "17.37", date: "26 Dec 2026", lines: ["With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190)."] },

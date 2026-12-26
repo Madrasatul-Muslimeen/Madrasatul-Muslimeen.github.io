@@ -614,23 +614,22 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-body">${pickerHtml}</div>
       <div class="ayah-sheet-status" data-ayah-sheet-status>
         ${intro?.opening ? `<h3 class="ayah-sheet-section-title">${escapeHtml(t("Status"))}</h3>` : ""}
-        ${marksHtml && !intro?.opening ? `<div class="ayah-status-block" data-ayah-sheet-marks>
-          ${sectionTitleHtml({ key: "understanding", icon: "🧠", en: t("Mark Your Level of Understanding"), translit: "Mustawa al-Fahm", ar: "مستوى الفهم" })}<!-- J183: the Arabic and transliteration are new wording, for the Owner's check -->
-          ${marksHtml}
-        </div>` : ""}
+        ${marksHtml && !intro?.opening ? `<div class="ayah-status-block ayah-sec-group" data-ayah-sheet-marks>
+          ${ayahSectionHtml({ id: "understanding", icon: "🧠", title: t("Mark Your Level of Understanding"), sub: "Mustawa al-Fahm · مستوى الفهم", open: uiOpen.sec === "understanding", body: marksHtml })}
+        </div>` : ""}<!-- The Owner, 26 Dec 2026: "Hide all these sections under the title with toggle switch n open closed by default like others" --
+             Mark Your Level of Understanding, Related hadith and Connected āyāt are titled sections with the card's own switch, closed at first
+             (J183's transliteration and Arabic now ride on the closed row, beside the title). Study Next does the same (read-next-ui.js). -->
         ${intro?.opening ? approachStatusBlockHtml : ""}${statusBlocksHtml}
       </div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-related>
           ${ayahSectionHtml({ id: "related", icon: "🔗", title: t("Related āyāt"), sub: relatedCount(related), open: uiOpen.sec === "related", body: relatedInfoHtml(related) })}
         </div>
-        <div class="ayah-status-block" data-ayah-sheet-hadith>
-          ${iconHeadingHtml({ icon: "📜", text: t("Related hadith") })}
-          ${hadithInfoHtml(hadith)}
+        <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-hadith>
+          ${ayahSectionHtml({ id: "hadith", icon: "📜", title: t("Related hadith"), open: uiOpen.sec === "hadith", body: hadithInfoHtml(hadith) })}
         </div>
-        <div class="ayah-status-block" data-ayah-sheet-connected>
-          ${iconHeadingHtml({ icon: "🧵", text: t("Connected āyāt") })}
-          ${connectedInfoHtml(connected)}
+        <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-connected>
+          ${ayahSectionHtml({ id: "connected", icon: "🧵", title: t("Connected āyāt"), open: uiOpen.sec === "connected", body: connectedInfoHtml(connected) })}
         </div>${stumbleLinkHtml(unitKey, intro)}
       </div>
       </div>

@@ -4055,6 +4055,10 @@
   .rc-recent .rc-recent-empty { margin: 0; opacity: 0.8; }
   .rc-home-btn span[aria-hidden] { font-size: 1.15rem; line-height: 1; }
   .rc-card header h2 { flex: 1 1 auto; min-width: 0; } /* J72: ← Back first, the title, then ⌂ Home and × */
+  /* The Owner, 26 Dec 2026: 🔖 in the gap between ← Back and Last read (the header's space-between centres it there), a 44px square.
+     Under 420px ⌂ Home shows its icon only (its name stays in aria-label), so the header keeps ONE line with the new button. */
+  .rc-bm-btn { min-width: 44px; padding: 0 0.5rem; justify-content: center; }
+  @media (max-width: 419.98px) { #readContentsHomeBtn .rc-home-word { display: none; } #readContentsHomeBtn { min-width: 44px; justify-content: center; padding: 0 0.5rem; } }
   .rc-tabs { display: flex; gap: 0.25rem; padding: 0.4rem 0.5rem 0; border-bottom: 1px solid var(--card-line); }
   .rc-tab {
     flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0.25rem 0.2rem; border: 0; border-bottom: 3px solid transparent; background: none;
@@ -5099,6 +5103,7 @@
   }
   .quran-word-card .we-details summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; list-style: none; cursor: pointer; }
   .quran-word-card .we-details summary::before { content: none; }
+  .quran-word-card .kg-details > .kg-row > .we-label { display: none; } /* the summary is the group's title now (the Owner, 26 Dec 2026) */
   .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed] { font-weight: inherit; } /* beats .word-card-progress button[aria-pressed="true"]: the title row is never drawn as a pressed button (ABR) */
   .quran-word-card .word-card-progress .word-progress-data-switch[aria-pressed], .quran-word-card .word-progress-data-switch { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 44px; margin: 0.35rem 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; text-align: start; }
   .quran-word-card .wc-sw { flex: 0 0 auto; position: relative; width: 44px; height: 44px; margin-inline-start: auto; }
@@ -8767,6 +8772,9 @@
       <header>
         <!-- PCF MSA J72: "must have a back button/ arrow to come back to home screen where it was click from" -->
         <button type="button" id="readContentsBackBtn" class="rc-home-btn rc-back-btn" data-home-back>← <span class="rc-home-word">Back</span></button>
+        <!-- The Owner, 26 Dec 2026 (a phone photo): "Place the bookmark icon in the space marked for handy Access and opening of
+             bookmark from this view." 🔖 sits in the gap between ← Back and Last read and opens the Bookmarks sheet over this list. -->
+        <button type="button" id="readContentsBookmarkBtn" class="rc-home-btn rc-bm-btn"><span aria-hidden="true">🔖</span></button>
         <!-- The Owner, 13 Dec 2026 (a phone photo): the plain "Read" here did nothing and sat among the buttons as if it were
              one. It stays only for screen readers, as the name of this list (aria-labelledby above). -->
         <h2 id="readContentsTitle" class="sr-only">Read</h2>
@@ -15741,7 +15749,7 @@
     const readContentsTabsEl = document.getElementById("readContentsTabs");
     const readContentsBodyEl = document.getElementById("readContentsBody");
     const readContentsSearchEl = document.getElementById("readContentsSearch");
-    const RC_TABS = [["surah", "Surah"], ["juz", "Juz"], ["hizb", "Hizb"], ["page", "Page"], ["ruku", "Ruku'"]];
+    const RC_TABS = [["surah", "Surah"], ["page", "Page"], ["juz", "Juz"], ["hizb", "Hizb"], ["ruku", "Ruku'"]]; // the Owner, 26 Dec 2026: "Move page after Surah"
     let readContentsTab = "surah";
     let readContentsTables = null; // { juz, hizb, page, ruku } once loaded
     let readContentsLoading = null;
@@ -15824,6 +15832,7 @@
       setRecentOpen(false); readContentsLastBtn.querySelector(".rc-home-word").textContent = t("Last read"); readContentsLastBtn.setAttribute("aria-label", t("Last read"));
       document.getElementById("readContentsCloseBtn").setAttribute("aria-label", t("Close"));
       document.getElementById("readContentsHomeBtn").setAttribute("aria-label", t("Home"));
+      { const b = document.getElementById("readContentsBookmarkBtn"); b?.setAttribute("aria-label", t("Bookmarks")); if (b) b.title = t("Bookmarks"); }
       readContentsSearchEl.placeholder = t("Sūrah name or number, or an āyah like 2:255");
       readContentsSearchEl.setAttribute("aria-label", t("Sūrah name or number, or an āyah like 2:255"));
       // How many of each unit, read off the same lists the rows come from.
@@ -15952,6 +15961,13 @@
     document.getElementById("readContentsCloseBtn")?.addEventListener("click", closeReadContents);
     // Owner, 2 Oct 2026: straight from the list to the landing page.
     document.getElementById("readContentsHomeBtn")?.addEventListener("click", () => { closeReadContents({ restoreFocus: false }); openApproachWheel(); });
+    // The Owner, 26 Dec 2026: 🔖 opens the Bookmarks sheet (the top menu's own, a full-screen sheet above this list), so the list stays
+    // underneath and its ✕ comes back here. Where the top menu is not on the page (Full screen hides it) the Bookmarks page opens, with ← Back.
+    document.getElementById("readContentsBookmarkBtn")?.addEventListener("click", () => {
+      const d = document.querySelector("#topNav .nav-cat-bookmark");
+      if (d && d.getClientRects().length) { d.open = true; d.querySelector("[data-nav-bm-close]")?.focus(); return; }
+      location.href = "./bookmarks.html?back=1";
+    });
     readContentsMountEl?.addEventListener("click", (e) => { if (e.target === readContentsMountEl) closeReadContents(); });
     readContentsTabsEl?.addEventListener("click", (e) => {
       const tab = e.target.closest("[data-rc-tab]");
@@ -26882,6 +26898,8 @@
         },
       });
     }
+    let knownDetailsOpen = false; // the Owner, 26 Dec 2026: "How You Already Knew this Word" starts closed; the reader's choice holds while the page is open
+    document.addEventListener("toggle", (e) => { if (e.target instanceof Element && e.target.matches("[data-known-details]")) knownDetailsOpen = e.target.open; }, true);
     /** The Owner, 13 Nov 2026: the marking below Mark the Word. It edits the list the menu is showing (Admin's or Mine). */
     function banglaMarkHtmlFor(word) {
       const lemma = word?.morphology?.lemma;
@@ -26898,7 +26916,11 @@
       // the reader's own record holds; a word known through another route (Family, the language list) stays known. The chip shows ticked when the word is known.
       const lnc = learnNextCtx, wordKnown = !!lnc && learnNextIsKnown({ l: lemma });
       const marks = knownGroupMarks({ groups: base.lists, state: banglaState, lemma }).map((m) => ({ ...m, title: knownGroupTitle(m.k).main, ...(!m.kind && m.k !== KNOWN_LANGUAGE_GROUP && m.member && lnc ? { tap: true, known: wordKnown, busy: !!knownBusy } : {}) }));
-      return knownMarksRowHtml({ lemma, heading: getAppLang() === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word", marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
+      const knownHeading = getAppLang() === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word";
+      const row = knownMarksRowHtml({ lemma, heading: knownHeading, marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
+      // The Owner, 26 Dec 2026 ("Hide this under toggle switch as well"): the group sits under its title with a switch, closed at first,
+      // the same look as "How hard was it, in this sūrah". The open state is kept across the card's redraws (a chip tap redraws it).
+      return row ? `<details class="we-details kg-details" data-known-details${knownDetailsOpen ? " open" : ""}><summary><span class="we-details-title">${escapeHtml(knownHeading)}</span><span class="wc-sw" aria-hidden="true"><span></span></span></summary>${row}</details>` : "";
     }
     /** A Bangla word counts as known, so a mark here changes "You already know N words" and may change the next word: the bar is read again. */
     async function refreshLearnNextBar() {
@@ -27126,7 +27148,7 @@
             const host = document.createElement("div");
             const ayahObj = surah === currentSurahNum ? currentSurahData?.ayahs?.find((x) => x.ayah === ayahNum) : null;
             const lemmas = [...new Set((ayahObj?.words ?? []).map((w) => w.morphology?.lemma).filter(Boolean))];
-            renderReadNext(host, { lemmas, scholars: "tafsir", tafsir: { ayat: [`${surah}:${ayahNum}`] }, eras: () => ({ ref: `${surah}:${ayahNum}`, rows: quranTrackables }), backTo: "ayah" });
+            renderReadNext(host, { lemmas, scholars: "tafsir", tafsir: { ayat: [`${surah}:${ayahNum}`] }, eras: () => ({ ref: `${surah}:${ayahNum}`, rows: quranTrackables }), backTo: "ayah", sectionToggle: true });
             ayahReadNext = { key: ayahSheetUnitKey, box: host.firstElementChild };
           }
           if (ayahReadNext.box) infoEl.appendChild(ayahReadNext.box);
