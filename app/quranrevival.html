@@ -4702,8 +4702,8 @@
   .learn-next-sheet[hidden] { display: none; }
   .ln-head { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid #d6ddd9; flex: 0 0 auto; }
   .ln-back { min-height: 44px; min-width: 44px; padding: 0 0.8rem; border-radius: 0.5rem; border: 1px solid #a98bdc; background: #f1e9fb; color: #4b2a85; font: inherit; font-weight: 700; cursor: pointer; }
-  .ln-title { margin: 0; font-size: 1.15rem; }
-  .ln-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; margin-inline-start: auto; border: 1px solid #a98bdc; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
+  .ln-title { margin: 0; font-size: min(1.15rem, 6.3cqi); flex: 1 1 0; min-width: min-content; max-width: max-content; } /* J189: the title may take two lines so the ✕ stays in its row */
+  .ln-close { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0; margin-inline-start: auto; border: 1px solid #a98bdc; border-radius: 0.5rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 1.3rem; font-weight: 700; cursor: pointer; }
   .ln-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; padding: 0.6rem 0.75rem 1.5rem; }
   /* QR B2: the WbW tab's three blocks -- one title face, a 44px row with a small on/off switch on the right, in Learn next's purple. */
   .ln-blk { border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; margin: 0 0 0.6rem; overflow: hidden; }
@@ -4711,8 +4711,8 @@
   /* The row is its own size container, so the titles size to the row (a phone, the PC window, a pop-up) and every word
      stays whole at 320px. All four switches are the same height and each switch sits at the bottom, so a title that
      takes two lines ("Word groups") does not push its switch below the others. */
-  .ln-blk-row { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 0.25rem; margin: 0 0 0.6rem; }
-  .ln-blk-head { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.1rem; width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 0.3rem 0.1rem 0.15rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.76rem; font-size: clamp(0.66rem, 3.5cqi, 0.86rem); font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
+  .ln-blk-row { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.25rem; margin: 0 0 0.6rem; }
+  .ln-blk-head { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.1rem; min-height: 44px; margin: 0; padding: 0.3rem 0.1rem 0.15rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #f1e9fb; color: #4b2a85; font: inherit; font-size: 0.76rem; font-size: clamp(0.66rem, 3.5cqi, 0.86rem); font-weight: 700; line-height: 1.15; text-align: center; cursor: pointer; touch-action: manipulation; }
   .ln-blk-head:focus-visible { outline: 2px solid #4b2a85; outline-offset: -3px; }
   .ln-blk-title { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; overflow-wrap: normal; word-break: keep-all; hyphens: manual; }
   .ln-blk-switch { flex: 0 0 auto; position: relative; width: 44px; height: 24px; }
@@ -4781,8 +4781,9 @@
   .ln-tile[aria-pressed="true"] { background: #4b2a85; color: #fff; border-color: #4b2a85; }
   .ln-showing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; margin: 0 0 0.5rem; padding: 0.4rem 0.6rem; border: 1px dashed #a98bdc; border-radius: 0.5rem; color: #4b2a85; font-size: 0.85rem; }
   /* MSA · QR J133: the level switch, five buttons in one row that shrinks (never wraps raggedly). */
-  .ln-levels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; margin: 0 0 0.6rem; }
-  .ln-level { min-height: 40px; min-width: 0; padding: 0 0.2rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; color: #4b2a85; font: inherit; font-size: 0.82rem; cursor: pointer; overflow-wrap: anywhere; }
+  /* J189: a step tab or switch takes a new line only when its word does not fit (never a word split in two) */
+  .ln-levels { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.6rem; }
+  .ln-level { flex: 1 1 0; min-height: 40px; padding: 0 0.2rem; border: 1px solid #a98bdc; border-radius: 0.6rem; background: #fff; color: #4b2a85; font: inherit; font-size: 0.82rem; cursor: pointer; overflow-wrap: break-word; }
   .ln-level[aria-pressed="true"] { background: #4b2a85; color: #fff; border-color: #4b2a85; }
   .ln-seg { display: inline-flex; border: 1px solid #a98bdc; border-radius: 1rem; overflow: hidden; }
   .ln-seg button { min-height: 40px; padding: 0 0.75rem; border: 0; background: #fff; color: #4b2a85; font: inherit; font-size: 0.82rem; cursor: pointer; }
@@ -4849,16 +4850,22 @@
   .lnk-w.is-dup { opacity: 0.6; }
   .lnk-w.is-none { cursor: default; opacity: 0.65; background: #f7f4fb; }
   .ln-list { display: flex; flex-direction: column; gap: 0.3rem; }
-  .ln-row { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; grid-template-areas: "rank ar count" "rank mean sofar" "rank tick tick"; column-gap: 0.5rem; align-items: center; width: 100%; min-height: 56px; padding: 0.4rem 0.55rem; text-align: start; border: 1px solid #d6ddd9; border-radius: 0.5rem; background: #fafbfa; color: inherit; font: inherit; cursor: pointer; box-sizing: border-box; }
+  .ln-row { display: grid; grid-template-columns: minmax(min(2.4rem, 39px), auto) minmax(min-content, 1fr) auto; grid-template-areas: "rank ar count" "rank mean sofar" "rank tick tick"; column-gap: 0.5rem; align-items: center; width: 100%; min-height: 56px; padding: 0.4rem 0.55rem; text-align: start; border: 1px solid #d6ddd9; border-radius: 0.5rem; background: #fafbfa; color: inherit; font: inherit; cursor: pointer; box-sizing: border-box; }
   /* J47 (the Owner: "make them a distinct color, so even they are known, eyes get over it again"): a known word is
      unmistakably green -- tinted card, deep green edge and tick -- while a word still to learn stays white. */
   .ln-row.ln-known { background: #d7efdf; border-color: #2e7d55; border-inline-start: 6px solid #2e7d55; }
   .ln-row.ln-known .ln-ar { color: #1d5c3c; }
   .ln-rank { grid-area: rank; font-weight: 800; color: #4b2a85; font-size: 0.85rem; }
   /* J55 (the Owner: "How about placing the Word in the left"): the Arabic starts at the row's left, beside its number. */
-  .ln-ar { grid-area: ar; font-family: var(--quran-font, serif); font-size: 1.5rem; line-height: 1.6; text-align: left; direction: rtl; overflow-wrap: anywhere; }
-  .ln-mean { grid-area: mean; font-size: 0.85rem; overflow-wrap: anywhere; min-width: 0; } .ln-mean-2 { color: #55615c; }
+  .ln-ar { grid-area: ar; font-family: var(--quran-font, serif); font-size: 1.5rem; line-height: 1.6; text-align: left; direction: rtl; overflow-wrap: break-word; }
+  .ln-mean { grid-area: mean; font-size: 0.85rem; overflow-wrap: break-word; min-width: 0; } .ln-mean-2 { color: #55615c; }
   .ln-count { grid-area: count; font-weight: 800; font-size: 0.9rem; } .ln-sofar { grid-area: sofar; font-size: 0.75rem; color: #4b2a85; text-align: end; }
+  /* J189: large text on a narrow phone: the counts go under the word instead of squeezing it (14em of the list's own text) */
+  #learnNextSheet .ln-body { container: lnbody / inline-size; }
+  @container lnbody (max-width: 14em) {
+    #learnNextSheet .ln-row { grid-template-columns: minmax(min(2.4rem, 39px), auto) minmax(0, 1fr); grid-template-areas: "rank ar" "rank mean" "rank count" "rank sofar" "rank tick"; }
+    #learnNextSheet .ln-sofar { text-align: start; }
+  }
   .ln-tick { grid-area: tick; font-size: 0.78rem; font-weight: 800; color: #1d6b4a; }
   /* PCF MSA J48 -- Vocabulary. Purple (#4b2a85 on #f1e9fb) for the module's own parts; known = the J47 green. */
   /* MSA · QR J128: the three marks and Learn are ONE row of four, below the Word Progress buttons. */
@@ -4919,7 +4926,8 @@
      icons; the ✕ stays in that row. When the window is narrow the Back word folds to its arrow, "Review now" to "Review", and if even that cannot fit the
      review strip drops to a line of its own UNDER the title row (the ✕ never leaves the title row). A message that is not "due" (nothing due today, still
      loading) is a whole line, so it always takes that second line. */
-  #learnNextSheet .ln-head { container-type: inline-size; flex-wrap: wrap; row-gap: 0.25rem; }
+  #learnNextSheet .ln-head { container-type: inline-size; flex-wrap: wrap; row-gap: 0.25rem; column-gap: min(0.6rem, 10px); }
+  #learnNextSheet .ln-head .ln-back { padding: 0 min(0.8rem, 13px); }
   #learnNextSheet .ln-head .ln-review { margin: 0; flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; gap: 0.5rem; }
   #learnNextSheet .ln-head .ln-review:has(.ln-review-msg:not(.ln-due)) { order: 9; flex: 1 0 100%; flex-wrap: wrap; }
   #learnNextSheet .ln-head .ln-due { flex: 0 1 auto; font-size: 0.86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
