@@ -24,7 +24,9 @@ const MUT = {
   mostback: [VIEW, "return `./quranrevival.html?goto=${item.surah}:${item.ayah}&back=1`;", "return `./quranrevival.html?goto=${item.surah}:${item.ayah}`;"],
   order: [VIEW, "model.mostMarked.slice(0, MOST_SHOWN)", "model.mostMarked.slice(0, MOST_SHOWN).reverse()"],
   silentrefuse: [VIEW, "if (rows.some((r) => r.refused)) {", "if (false) {"],
-  wrongkind: [VIEW, "for (const c of chips(r.counts[kind], lang))", "for (const c of chips(r.counts.ayah, lang))"],
+  // RE-ANCHORED IN PLACE (Lead 21): chips() takes the kind now (eight levels on an āyah / hadith, three marks on a word).
+  wrongkind: [VIEW, "for (const c of chips(r.counts[kind], lang, kind))", "for (const c of chips(r.counts.ayah, lang, kind))"],
+  wordeight: [VIEW, "return marksOfKind(kind).map(", "return marksOfKind(\"ayah\").map("],
   hadithreread: [VIEW, "if (!hadithCache.has(s.personId)) {", "if (true) {"],
   earlyopen: [MON, "      mountKeysTeacherView(); // J03 K4: an open Keys section (opened before this data arrived, or on another tenant) is drawn now\n", ""],
   bnleak: [BN, '  "Show on wheel": "চাকায় দেখান",\n', ""],
@@ -127,8 +129,10 @@ try {
     check("(2) one row per student in the roster (p1, p2, p3)", JSON.stringify(persons) === JSON.stringify(["p1", "p2", "p3"]), JSON.stringify(persons));
     const m = { ayah: await chipText(page, "p2", "ayah"), qword: await chipText(page, "p2", "qword"), hadith: await chipText(page, "p2", "hadith"), hw: await chipText(page, "p2", "hadithword") };
     check("(2) Maryam's āyāt: Difficult 1, Need practice 1, Easy 2 (the old Done), the other five 0", eight(m.ayah, { Difficult: 1, "Need practice": 1, Easy: 2 }), JSON.stringify(m.ayah));
-    check("(2) Maryam's Qur'an words: Difficult 1", eight(m.qword, { Difficult: 1 }), JSON.stringify(m.qword));
-    check("(2) Maryam's hadith: Difficult 1; hadith words: Need practice 1", eight(m.hadith, { Difficult: 1 }) && eight(m.hw, { "Need practice": 1 }), JSON.stringify([m.hadith, m.hw]));
+    // UPDATED IN PLACE (the Owner, 26 Dec 2026): a Quran WORD and a hadith WORD keep the three old marks (Difficult, Need practice, Done); the eight levels are only for an āyah and a whole hadith.
+    const three = (chips, want) => Array.isArray(chips) && chips.length === 3 && ["Difficult", "Need practice", "Done"].every((n, i) => chips[i] === `${n} ${want[n] ?? 0}`);
+    check("(2) Maryam's Qur'an words: Difficult 1, Need practice 0, Done 0 (three marks, not eight)", three(m.qword, { Difficult: 1 }), JSON.stringify(m.qword));
+    check("(2) Maryam's hadith: Difficult 1; hadith words: Need practice 1", eight(m.hadith, { Difficult: 1 }) && three(m.hw, { "Need practice": 1 }), JSON.stringify([m.hadith, m.hw]));
     const y = await chipText(page, "p3", "ayah");
     check("(2) Yusuf's āyāt: Difficult 1, Easy 1 (the old Done)", eight(y, { Difficult: 1, Easy: 1 }), JSON.stringify(y));
 

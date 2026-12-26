@@ -22,9 +22,9 @@
 // Shared component: the QR Lead may place the same view beside the wheel; it needs only a host element.
 
 import { t, num, surahName } from "./i18n.js";
-import { keyName, LEVEL_IDS } from "./ayah-keys.js";
+import { keyName } from "./ayah-keys.js";
 import { loadPersonSurahKeys, loadPersonHadithKeys, HADITH_KEY_COLLECTIONS } from "./ayah-keys-data.js";
-import { teacherViewModel, KEY_KINDS } from "./keys-teacher-view-model.js";
+import { teacherViewModel, KEY_KINDS, marksOfKind } from "./keys-teacher-view-model.js";
 import { getSurahIndex } from "./quran-data.js";
 import { langText } from "./lang.js";
 
@@ -100,8 +100,8 @@ function refLabel(item) {
   return t("Hadith {n}, word {w}", { n: num(item.number), w: num(item.position) });
 }
 
-function chips(counts, lang) {
-  return LEVEL_IDS.map((m) => el("span", `ktv-chip ktv-chip-${m}`, `${keyName(m, lang)} ${num(counts[m] || 0)}`));
+function chips(counts, lang, kind) { // eight levels on an āyah and a whole hadith; the three old marks on a word (the Owner, 26 Dec 2026)
+  return marksOfKind(kind).map((m) => el("span", `ktv-chip ktv-chip-${m}`, `${keyName(m, lang)} ${num(counts[m] || 0)}`));
 }
 
 const refused = (err) => err && (err.code === "permission-denied" || /permission/i.test(String(err.message || "")));
@@ -183,7 +183,7 @@ export function renderKeysTeacherView(host, { db, ctx, people, lang = "en" } = {
           const line = el("div", "ktv-line");
           line.setAttribute("data-ktv-kind", kind);
           line.appendChild(el("span", "ktv-kind", t(KIND_LABEL[kind])));
-          for (const c of chips(r.counts[kind], lang)) line.appendChild(c);
+          for (const c of chips(r.counts[kind], lang, kind)) line.appendChild(c);
           card.appendChild(line);
         }
         const a = el("a", "ktv-go", t("Show on wheel"));
@@ -211,7 +211,7 @@ export function renderKeysTeacherView(host, { db, ctx, people, lang = "en" } = {
       head.appendChild(el("span", "ktv-n", item.students === 1 ? t("1 student") : t("{n} students", { n: num(item.students) })));
       li.appendChild(head);
       const cs = el("span", "ktv-chips");
-      for (const c of chips(item.byMark, lang)) cs.appendChild(c);
+      for (const c of chips(item.byMark, lang, item.kind)) cs.appendChild(c);
       li.appendChild(cs);
       const a = el("a", "ktv-go", item.kind === "ayah" || item.kind === "qword" ? t("Open the āyah") : t("Open the hadith"));
       a.href = linkForUnit(item);
