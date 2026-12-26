@@ -114,14 +114,37 @@ body.ayah-win-dragging { user-select: none; }
      just above the Ayah"): while the card is two columns, ← 🏠 × and [Location][Ayah][‹ ▶ ›][⋮] sit in the Full text row, beside ⤢ and
      right above the āyah (placeTools below moves them; their unit buttons and ⋮ tiles open just under that row). Phones, tablets and a
      card made narrow keep the card's top rows. The row wraps where the half is narrow, and nothing is cut. */
-  .ayah-sheet[data-ayah-win][data-tools-up] .ayah-sheet-pane-head { flex-wrap: wrap; row-gap: 0.35rem; position: sticky; top: -0.4rem; z-index: 2; padding: 0.4rem 0 0.3rem; background: var(--card-bg); } /* stays in reach while a long āyah scrolls */
-  .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-section-title { order: 0; flex: 0 1 auto; }
-  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem; }
+  /* ONE line from 900px (ABR, 26 Dec 2026: at 900 🏠 and × wrapped and ⤢ sat alone below): the row never wraps; the half's own width
+     (a container query) decides how compact it is. 640px and up: "Full text", the words Location and Ayah, 40px buttons. Under 640px:
+     "Full text" stays for a screen reader only. Under 540px: Location and Ayah keep their icons (names in aria-label) and the buttons
+     are 36px with 2px gaps (a computer's pointer; the phone and tablet card keeps its 40px rows). Only a half made narrower than 390px
+     (the splitter) lets ⤢ take a second line, so nothing is ever cut. */
+  .ayah-sheet[data-ayah-win][data-tools-up] .ayah-sheet-pane-head { container: ftrow / inline-size; flex-wrap: nowrap; gap: 0.35rem; position: sticky; top: -0.4rem; z-index: 2; padding: 0.4rem 0 0.3rem; background: var(--card-bg); } /* stays in reach while a long āyah scrolls */
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-section-title { order: 0; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools { order: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: 0.25rem; }
   .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-pane-max { order: 2; flex: 0 0 auto; }
   .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homeback { order: 0; flex: 0 0 auto; }
-  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-head-tools:not([hidden]) { order: 1; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.25rem; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-head-tools:not([hidden]) { order: 1; display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.25rem; flex: 0 1 auto; min-width: 0; }
+  .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-loc, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { flex: 0 0 auto; min-width: 0; padding: 0 0.5rem; }
   .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homebtn { order: 2; flex: 0 0 auto; }
   .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-close { order: 3; flex: 0 0 auto; }
+  @container ftrow (max-width: 639.98px) {
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @container ftrow (max-width: 539.98px) {
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-head-tools:not([hidden]) { gap: 2px; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-loc-label { display: none; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { font-size: 0; } /* the word Ayah is a bare text node: only 📖 shows */
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview > span { font-size: 1.1rem; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-loc, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-noteview { height: 36px; padding: 0 0.35rem; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-nav { width: 36px; height: 36px; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-more { flex-basis: 36px; width: 36px; height: 36px; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homeback, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homebtn, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-close { min-width: 36px; min-height: 36px; padding: 0 0.2rem; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-pane-max { width: 36px; height: 36px; }
+  }
+  @container ftrow (max-width: 389.98px) {
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools { flex-wrap: wrap; }
+  }
   .ayah-sheet[data-tools-up] .ayah-sheet-pane-text > .ayah-sheet-location, .ayah-sheet[data-tools-up] .ayah-sheet-pane-text > .ayah-sheet-tilebar { margin: 0.3rem 0 0.2rem; }
 }
 `;
