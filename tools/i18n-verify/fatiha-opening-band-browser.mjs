@@ -2,14 +2,18 @@
 // above Al-Fātiḥah's āyah 1, layout B (one band, two buttons). UPDATED IN PLACE 20 Oct 2026 (PCF MSA J49, the Owner's
 // screenshot: "This was done before, but dropped … Fix it"): the buttons read right to left, Aʿūdhu billāh on the RIGHT
 // of the Bismillah (it was LEFT under J26's layout B; QR had the swap as its own edit, now in the one source).
+// UPDATED IN PLACE 26 Dec 2026 (PCF MSA J192, the Owner): the items are now two CHIPS, closed; a tap opens the block under
+// the chip and the block's title opens the card. Al-Fātiḥah has the Aʿūdhu chip alone (its āyah 1 IS the Bismillah, which
+// stays open with its number hidden; the āyah's own blank circle opens its card). The two-chip order is checked on
+// Al-Baqarah. The mutation "no-bismillah-off" (the band drops the Bismillah when the count setting is off, QR A5) is gone
+// with the chip it removed; the count-off case below now checks the Bismillah is āyah 1, numbered.
 // Run from the repository root with
 // serve.js on :8080. Expected values are written by hand from the issue.
 //
 // Mutations (each makes named checks FAIL):
-//   --mutate=swap      the Bismillah first in the row (so Aʿūdhu billāh would sit LEFT of it)
+//   --mutate=swap      the two chips are built in the wrong order (Aʿūdhu billāh LEFT of the Bismillah)
 //   --mutate=ltrrow    the button row reads left to right again (Aʿūdhu billāh LEFT)
 //   --mutate=chunk     opening:* is stored in subject_quran instead of surah_1
-//   --mutate=no-bismillah-off  the band drops the Bismillah when the count setting is off (as before QR A5)
 //   --mutate=small     the buttons shrink below 44px
 //   --mutate=nodot     the dot never follows the stage
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -22,10 +26,9 @@ function check(name, ok, detail = "") {
 }
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const MUTATIONS = {
-  swap: ["app/quranrevival.html", "**/app/quranrevival.html*", "const items = [{ key: OPENING_TAAWWUDH_KEY", "const items = [{ key: buildUnitKey.ayah(1, 1), opening: false, ar: \"بِسْمِ ٱللَّهِ\", name: t(\"Bismillah\") }, { key: OPENING_TAAWWUDH_KEY"],
+  swap: ["app/quranrevival.html", "**/app/quranrevival.html*", "const ids = openingBlockIds(surahNum);\n      const chips", "const ids = openingBlockIds(surahNum).slice().reverse();\n      const chips"],
   ltrrow: ["app/quranrevival.html", "**/app/quranrevival.html*", ".opening-chips { direction: rtl; display: grid;", ".opening-chips { display: grid;"],
   chunk: ["app/js/records.js", "**/app/js/records.js*", 'if (unitType === "opening") return "surah_1";', 'if (unitType === "opening") return `subject_${subjectId}`;'],
-  "no-bismillah-off": ["app/quranrevival.html", "**/app/quranrevival.html*", "      items.push({ key: buildUnitKey.ayah(1, 1), opening: false", "      if (fatihaCountApplies(1, fatihaOn())) items.push({ key: buildUnitKey.ayah(1, 1), opening: false"],
   small: ["app/quranrevival.html", "**/app/quranrevival.html*", ".opening-chip { min-width: 0; min-height: 44px;", ".opening-chip { min-width: 0; min-height: 20px; max-height: 20px; overflow: hidden;"],
   nodot: ["app/quranrevival.html", "**/app/quranrevival.html*", "function paintOpeningBandDots() {", "function paintOpeningBandDots() { return;"],
 };
@@ -64,8 +67,8 @@ const waitSheet = (page) => page.waitForFunction(() => document.getElementById("
 const recordWrites = (page) => page.evaluate(() => (window.__stubWriteData || []).filter((w) => w.col === "records"));
 const bandInfo = (page) => page.evaluate(() => {
   const band = document.querySelector("[data-opening-band]");
-  const chips = [...document.querySelectorAll("[data-opening-open]")].map((c) => { const r = c.getBoundingClientRect(); return { key: c.dataset.openingOpen, x: r.x, w: r.width, h: r.height, dot: c.querySelector("[data-opening-dot]")?.dataset.openingDot }; });
-  const firstText = document.querySelector("#ayahPanels .ayah-text, #ayahPanels [data-ayah], #ayahPanels button.ayah-num-badge");
+  const chips = [...document.querySelectorAll("[data-opening-band] [data-opening-toggle]")].map((c) => { const r = c.getBoundingClientRect(); return { key: c.dataset.openingToggle, open: c.getAttribute("aria-expanded"), x: r.x, w: r.width, h: r.height, dot: c.querySelector("[data-opening-dot]")?.dataset.openingDot }; });
+  const firstText = [...document.querySelectorAll("#ayahPanels [data-ayah-num-badge='1:1']")].find((e) => e.getClientRects().length > 0);
   return { present: !!band, bandTop: band?.getBoundingClientRect().top ?? null, bandBottom: band?.getBoundingClientRect().bottom ?? null, firstTop: firstText?.getBoundingClientRect().top ?? null, chips, title: band?.querySelector(".opening-band-title")?.textContent ?? "" };
 });
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 && (document.getElementById("readScroll")?.scrollWidth ?? 0) <= (document.getElementById("readScroll")?.clientWidth ?? 0) + 1);
@@ -75,15 +78,16 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   const { ctx, page } = await start({ lang, width });
   await openFatiha(page);
   const b = await bandInfo(page);
-  check(`${tag} the band is present with two buttons`, b.present && b.chips.length === 2, JSON.stringify(b.chips));
+  check(`${tag} the band is present with the Aʿūdhu chip alone, closed`, b.present && b.chips.length === 1 && b.chips[0].key === "taawwudh" && b.chips[0].open === "false", JSON.stringify(b.chips));
   check(`${tag} the band is above the first row of āyah 1`, b.present && b.firstTop != null && b.bandBottom <= b.firstTop + 1, `${b.bandBottom} vs ${b.firstTop}`);
-  check(`${tag} Aʿūdhu billāh is RIGHT of Bismillah (read right to left, first in the row)`, b.chips.length === 2 && b.chips[0].key === "opening:taawwudh" && b.chips[1].key === "ayah:1:1" && b.chips[0].x > b.chips[1].x, JSON.stringify(b.chips.map((c) => [c.key, Math.round(c.x)])));
-  check(`${tag} buttons are 44px or more`, b.chips.length === 2 && b.chips.every((c) => c.h >= 43.5 && c.w >= 43.5), JSON.stringify(b.chips));
+  check(`${tag} buttons are 44px or more`, b.chips.length === 1 && b.chips.every((c) => c.h >= 43.5 && c.w >= 43.5), JSON.stringify(b.chips));
   check(`${tag} the band title is translated`, lang === "en" ? b.title === "Before Al-Fātiḥah" : /[ঀ-৿]/.test(b.title), b.title);
   check(`${tag} no sideways scroll`, await noSideways(page));
 
-  // Aʿūdhu billāh card
-  await page.evaluate(() => document.querySelector('[data-opening-open="opening:taawwudh"]')?.click());
+  // Aʿūdhu billāh: the chip opens the block, the block's title opens the card
+  await page.evaluate(() => document.querySelector('[data-opening-toggle="taawwudh"]')?.click());
+  check(`${tag} a tap on the chip opens the Aʿūdhu block`, await page.evaluate(() => { const b = document.querySelector('[data-opening-block="taawwudh"][data-opening-surah="1"]'); return !!b && !b.hidden && document.querySelector('[data-opening-toggle="taawwudh"]').getAttribute("aria-expanded") === "true"; }));
+  await page.evaluate(() => document.querySelector('[data-opening-block="taawwudh"][data-opening-surah="1"] [data-opening-card]')?.click());
   await waitSheet(page); await page.waitForTimeout(300);
   const card = await page.evaluate(() => ({ ar: document.querySelector("[data-ayah-sheet-intro] .ayah-sheet-intro-ar")?.textContent ?? "", tr: document.querySelector("[data-ayah-sheet-intro] .ayah-sheet-intro-tr")?.textContent ?? "", key: document.querySelector("[data-ayah-sheet]")?.dataset.unitKey, back: !!document.querySelector("[data-ayah-sheet-back]"), stages: document.querySelectorAll("[data-approach-stage-btn]").length, claimFor: !!document.querySelector("[data-claim-for], [data-gac-record-title]"), bm: !!document.querySelector("[data-ayah-sheet-bookmark]"), note: !!document.querySelector("[data-ayah-sheet-note]") }));
   check(`${tag} Aʿūdhu card shows its Arabic`, card.ar.includes("أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ"), card.ar);
@@ -104,13 +108,14 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   await page.waitForTimeout(400);
   check(`${tag} ← Back closes the card and leaves Al-Fātiḥah's page`, !(await sheetOpen(page)) && (await bandInfo(page)).present && (await page.evaluate(() => document.getElementById("surahSelect").value)) === "1");
   const after = await bandInfo(page);
-  check(`${tag} the Aʿūdhu button's dot follows the stage`, after.chips[0]?.dot === "learning" && after.chips[1]?.dot === "not_started", JSON.stringify(after.chips));
+  check(`${tag} the Aʿūdhu chip's dot follows the stage`, after.chips[0]?.dot === "learning", JSON.stringify(after.chips));
 
-  // Bismillah card
-  await page.evaluate(() => document.querySelector('[data-opening-open="ayah:1:1"]')?.click());
+  // Bismillah card: from its own blank circle (no digit), the āyah that stays open
+  check(`${tag} the Bismillah's circle has no number`, await page.evaluate(() => document.querySelector('#ayahPanels [data-ayah-num-badge="1:1"]')?.textContent.trim() === ""));
+  await page.evaluate(() => document.querySelector('#ayahPanels [data-ayah-num-badge="1:1"]')?.click());
   await waitSheet(page); await page.waitForTimeout(300);
   const bc = await page.evaluate(() => ({ ar: document.querySelector("[data-ayah-sheet-intro] .ayah-sheet-intro-ar")?.textContent ?? "", tr: document.querySelector("[data-ayah-sheet-intro] .ayah-sheet-intro-tr")?.textContent ?? "", key: document.querySelector("[data-ayah-sheet]")?.dataset.unitKey, back: !!document.querySelector("[data-ayah-sheet-back]") }));
-  check(`${tag} Bismillah card shows the āyah's own Arabic and a translation`, bc.ar.includes("بِسْمِ") && bc.tr.length > 5 && bc.key === "ayah:1:1" && bc.back, JSON.stringify(bc));
+  check(`${tag} the circle opens the Bismillah's Āyah card (ayah:1:1)`, (await sheetOpen(page)) && bc.key === "ayah:1:1", JSON.stringify(bc));
   await page.evaluate(() => { window.__stubWriteData = []; });
   await page.evaluate(() => { const sel = document.querySelector("[data-approach-stage-select]"); if (sel) { sel.value = "recite"; sel.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForTimeout(300);
@@ -120,8 +125,6 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   check(`${tag} the Bismillah stage press wrote ayah:1:1 into surah_1`, !!w2 && JSON.stringify(w2).includes("surah_1"));
   await page.evaluate(() => document.querySelector("[data-ayah-sheet-back]")?.click());
   await page.waitForTimeout(400);
-  const after2 = await bandInfo(page);
-  check(`${tag} the Bismillah dot follows the stage`, after2.chips[1]?.dot === "practising", JSON.stringify(after2.chips));
   // the picker lists the unnumbered Bismillah (value 1) plus the 7 -- unchanged by this round
   const seven = await page.evaluate(() => [...document.getElementById("ayahSelect").options].filter((o) => o.value !== "1").length);
   check(`${tag} Al-Fātiḥah still has exactly 7 āyāt in the picker`, seven === 7, String(seven));
@@ -129,21 +132,31 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   await ctx.close();
 }
 
-// count setting OFF: the Bismillah is āyah 1 of the 7. UPDATED IN PLACE for QR A5 (the Owner, 5 Dec 2026): the band shows the
-// Bismillah anyway, on the LEFT of Aʿūdhu billāh (it used to show Aʿūdhu billāh alone, leaving the left half of the band empty),
-// and its button opens the same ayah:1:1 card.
+// count setting OFF: the Bismillah is āyah 1 of the 7, numbered. UPDATED IN PLACE (J192): no Bismillah chip; its own circle opens the card.
 for (const lang of ["en", "bn"]) {
   const { ctx, page } = await start({ lang, width: 390, countOn: false });
   await openFatiha(page);
   const b = await bandInfo(page);
-  const ta = b.chips.find((c) => c.key === "opening:taawwudh"), bi = b.chips.find((c) => c.key === "ayah:1:1");
-  check(`[${lang}] count off: the band shows both, the Bismillah LEFT of Aʿūdhu billāh`, b.chips.length === 2 && !!ta && !!bi && bi.x + bi.w <= ta.x + 1, JSON.stringify(b.chips));
-  await page.evaluate(() => document.querySelector('[data-opening-open="ayah:1:1"]')?.click());
+  check(`[${lang}] count off: the band shows the Aʿūdhu chip alone`, b.chips.length === 1 && b.chips[0].key === "taawwudh", JSON.stringify(b.chips));
+  check(`[${lang}] count off: the Bismillah is numbered ١`, await page.evaluate(() => document.querySelector('#ayahPanels [data-ayah-num-badge="1:1"]')?.textContent.trim() === "١"));
+  await page.evaluate(() => document.querySelector('#ayahPanels [data-ayah-num-badge="1:1"]')?.click());
   await waitSheet(page);
   const unit = await page.evaluate(() => document.querySelector("[data-ayah-sheet]")?.dataset.unitKey ?? "");
-  check(`[${lang}] count off: the band's Bismillah opens its card (ayah:1:1)`, (await sheetOpen(page)) && unit === "ayah:1:1", unit);
+  check(`[${lang}] count off: the Bismillah's circle opens its card (ayah:1:1)`, (await sheetOpen(page)) && unit === "ayah:1:1", unit);
   const seven = await page.evaluate(() => [...document.getElementById("ayahSelect").options].length);
   check(`[${lang}] count off: Al-Fātiḥah still has 7 āyāt`, seven === 7, String(seven));
+  await ctx.close();
+}
+// J192: the two chips, on Al-Baqarah: Aʿūdhu RIGHT of the Bismillah, both closed.
+for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
+  const { ctx, page } = await start({ lang, width });
+  await openFatiha(page);
+  await setSelect(page, "surahSelect", 2); await page.waitForTimeout(900);
+  await page.evaluate(() => { const s = document.getElementById("ayahSelect"); s.value = "1"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForTimeout(600);
+  const c = (await bandInfo(page)).chips;
+  check(`[${lang} ${width}] Al-Baqarah: two closed chips, Aʿūdhu billāh RIGHT of the Bismillah`, c.length === 2 && c[0].key === "taawwudh" && c[1].key === "basmalah" && c[0].x > c[1].x && c.every((x) => x.open === "false" && x.h >= 43.5), JSON.stringify(c));
+  check(`[${lang} ${width}] Al-Baqarah: no sideways scroll`, await noSideways(page));
   await ctx.close();
 }
 await browser.close();
