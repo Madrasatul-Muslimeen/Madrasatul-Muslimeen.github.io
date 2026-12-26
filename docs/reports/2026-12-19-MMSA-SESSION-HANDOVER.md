@@ -141,3 +141,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.36** (2026-12-26): Learn next at larger text.
 - **v17.37** (2026-12-26): Learn and Practise window at larger text.
 - **v17.38** (2026-12-26): Know Your Status at larger text.
+- **v17.39** (2026-12-26): Hadith draft English names: the honorific.

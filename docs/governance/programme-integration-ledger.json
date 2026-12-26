@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.38",
+    "version": "17.39",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9635,8 +9635,20 @@
     {
       "version": "17.38",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J191, #2170",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.39",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "#2174",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9645,8 +9657,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.39",
+  "nextUnallocated": "17.40",
   "nextUnallocatedNote": [
+    "v17.39 was allocated to Hadith draft English names: the honorific, 2026-12-26.",
     "v17.38 was allocated to Know Your Status at larger text, 2026-12-26.",
     "v17.37 was allocated to Learn and Practise window at larger text, 2026-12-26.",
     "v17.36 was allocated to Learn next at larger text, 2026-12-26.",
