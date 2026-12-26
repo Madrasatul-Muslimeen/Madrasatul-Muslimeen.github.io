@@ -1341,3 +1341,6 @@ total). Allocated by the MMSA Architect.
 17.28: Eight levels of understanding on the Ayah card. Allocated by the MMSA Architect.
 17.29: ONE AYAH view note with help tips. Allocated by the MMSA Architect.
 17.30: Eight levels on hadith cards. Allocated by the MMSA Architect.
+17.31: Marks wheel eight bands. Allocated by the MMSA Architect.
+17.32: Teacher view eight levels. Allocated by the MMSA Architect.
+17.33: Poster Back keeps the reading view. Allocated by the MMSA Architect.

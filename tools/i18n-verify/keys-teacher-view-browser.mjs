@@ -24,12 +24,15 @@ const MUT = {
   mostback: [VIEW, "return `./quranrevival.html?goto=${item.surah}:${item.ayah}&back=1`;", "return `./quranrevival.html?goto=${item.surah}:${item.ayah}`;"],
   order: [VIEW, "model.mostMarked.slice(0, MOST_SHOWN)", "model.mostMarked.slice(0, MOST_SHOWN).reverse()"],
   silentrefuse: [VIEW, "if (rows.some((r) => r.refused)) {", "if (false) {"],
-  wrongkind: [VIEW, "for (const c of chips(r.counts[kind], lang))", "for (const c of chips(r.counts.ayah, lang))"],
+  // RE-ANCHORED IN PLACE (Lead 21): chips() takes the kind now (eight levels on an āyah / hadith, three marks on a word).
+  wrongkind: [VIEW, "for (const c of chips(r.counts[kind], lang, kind))", "for (const c of chips(r.counts.ayah, lang, kind))"],
+  wordeight: [VIEW, "return marksOfKind(kind).map(", "return marksOfKind(\"ayah\").map("],
   hadithreread: [VIEW, "if (!hadithCache.has(s.personId)) {", "if (true) {"],
   earlyopen: [MON, "      mountKeysTeacherView(); // J03 K4: an open Keys section (opened before this data arrived, or on another tenant) is drawn now\n", ""],
   bnleak: [BN, '  "Show on wheel": "চাকায় দেখান",\n', ""],
   wide: [VIEW, "minmax(min(100%, 19rem), 1fr)", "minmax(26rem, 1fr)"],
-  lowcontrast: [VIEW, ".ktv-chip-done { background: #d7efdf; color: #1d5a3c;", ".ktv-chip-done { background: #d7efdf; color: #8fc9a3;"],
+  // RE-ANCHORED IN PLACE (J183 step 3b): the green chip is `.ktv-chip-easy` now (the old `done` chip is no longer drawn), so the old anchor was not found and this went UNPROVEN.
+  lowcontrast: [VIEW, ".ktv-chip-easy { background: #d7efdf; color: #1d5a3c;", ".ktv-chip-easy { background: #d7efdf; color: #8fc9a3;"],
   smalltarget: [VIEW, "box-sizing: border-box; min-height: 44px; padding: 0.4rem 0.9rem;", "box-sizing: border-box; min-height: 20px; padding: 0 0.9rem;"],
 };
 const arg = (n) => (process.argv.find((a) => a.startsWith(`--${n}=`)) || "").slice(n.length + 3);
@@ -118,14 +121,20 @@ try {
     await openSection(page);
     check("(1) POSITIVE CONTROL: opening the section reads the marks", (await keyReads(page)).length > 0);
 
+    // UPDATED IN PLACE (J183 step 3b, the Owner 26 Dec 2026): a student's chips are the EIGHT levels now (the old Done reads as Easy), so each check names
+    // the levels expected and requires every other level to be 0, instead of comparing the old three-chip list.
+    const LEVELS = ["Easy", "A little hard", "Difficult", "Need practice", "Didn't understand", "Need Reconciliation", "Need Clarification", "Have questions"];
+    const eight = (chips, want) => Array.isArray(chips) && chips.length === 8 && LEVELS.every((n, i) => chips[i] === `${n} ${want[n] ?? 0}`);
     const persons = await page.$$eval("[data-ktv-person]", (els) => els.map((e) => e.getAttribute("data-ktv-person")));
     check("(2) one row per student in the roster (p1, p2, p3)", JSON.stringify(persons) === JSON.stringify(["p1", "p2", "p3"]), JSON.stringify(persons));
     const m = { ayah: await chipText(page, "p2", "ayah"), qword: await chipText(page, "p2", "qword"), hadith: await chipText(page, "p2", "hadith"), hw: await chipText(page, "p2", "hadithword") };
-    check("(2) Maryam's āyāt: Difficult 1, Need practice 1, Done 2", JSON.stringify(m.ayah) === JSON.stringify(["Difficult 1", "Need practice 1", "Done 2"]), JSON.stringify(m.ayah));
-    check("(2) Maryam's Qur'an words: Difficult 1", JSON.stringify(m.qword) === JSON.stringify(["Difficult 1", "Need practice 0", "Done 0"]), JSON.stringify(m.qword));
-    check("(2) Maryam's hadith: Difficult 1; hadith words: Need practice 1", JSON.stringify(m.hadith) === JSON.stringify(["Difficult 1", "Need practice 0", "Done 0"]) && JSON.stringify(m.hw) === JSON.stringify(["Difficult 0", "Need practice 1", "Done 0"]), JSON.stringify([m.hadith, m.hw]));
+    check("(2) Maryam's āyāt: Difficult 1, Need practice 1, Easy 2 (the old Done), the other five 0", eight(m.ayah, { Difficult: 1, "Need practice": 1, Easy: 2 }), JSON.stringify(m.ayah));
+    // UPDATED IN PLACE (the Owner, 26 Dec 2026): a Quran WORD and a hadith WORD keep the three old marks (Difficult, Need practice, Done); the eight levels are only for an āyah and a whole hadith.
+    const three = (chips, want) => Array.isArray(chips) && chips.length === 3 && ["Difficult", "Need practice", "Done"].every((n, i) => chips[i] === `${n} ${want[n] ?? 0}`);
+    check("(2) Maryam's Qur'an words: Difficult 1, Need practice 0, Done 0 (three marks, not eight)", three(m.qword, { Difficult: 1 }), JSON.stringify(m.qword));
+    check("(2) Maryam's hadith: Difficult 1; hadith words: Need practice 1", eight(m.hadith, { Difficult: 1 }) && three(m.hw, { "Need practice": 1 }), JSON.stringify([m.hadith, m.hw]));
     const y = await chipText(page, "p3", "ayah");
-    check("(2) Yusuf's āyāt: Difficult 1, Done 1", JSON.stringify(y) === JSON.stringify(["Difficult 1", "Need practice 0", "Done 1"]), JSON.stringify(y));
+    check("(2) Yusuf's āyāt: Difficult 1, Easy 1 (the old Done)", eight(y, { Difficult: 1, Easy: 1 }), JSON.stringify(y));
 
     const wheel = await page.$$eval("[data-ktv-wheel]", (els) => els.map((e) => e.getAttribute("href")));
     check("(3) Show on wheel: ./quranrevival.html?surah=1&keysFor=<id>&back=1 for every student", wheel.length === 3 && wheel.every((h, i) => h === `./quranrevival.html?surah=1&keysFor=p${i + 1}&back=1`), JSON.stringify(wheel));
@@ -139,7 +148,7 @@ try {
     check("(4) a word opens its āyah, goto=1:1&back=1", hrefOf("qword:1:1:2") === "./quranrevival.html?goto=1:1&back=1", hrefOf("qword:1:1:2"));
     check("(4) a hadith opens hadith-study.html?resume=hadith:hadeethenc:3062&back=1", hrefOf("hadith:hadeethenc:3062") === "./hadith-study.html?resume=hadith:hadeethenc:3062&back=1", hrefOf("hadith:hadeethenc:3062"));
     check("(4) every Marked-by-most link carries back=1", most.length > 0 && most.every((x) => /[?&]back=1$/.test(x.href || "")));
-    check("(4) the top item says 2 students and shows its Done count", /2 students/.test(most[0]?.text || "") && /Done 1/.test(most[0]?.text || ""), most[0]?.text);
+    check("(4) the top item says 2 students and shows its Easy count (the old Done)", /2 students/.test(most[0]?.text || "") && /Easy 1/.test(most[0]?.text || ""), most[0]?.text);
     if (shots) await page.screenshot({ path: "tools/i18n-verify/out/keys-teacher/en-1024.png", fullPage: true });
 
     const readsBefore = (await keyReads(page)).length;
@@ -150,7 +159,7 @@ try {
     const newReads = after.slice(readsBefore);
     check("(5) another sūrah: one Qur'an read per student, and no hadith read again", newReads.length === 3 && newReads.every((r) => r.startsWith("ayahKeyMarks/") && r.endsWith("__36")) && after.filter((r) => r.startsWith("hadithKeyMarks")).length === hadithBefore, JSON.stringify(newReads));
     const y36 = await chipText(page, "p3", "ayah"), yh = await chipText(page, "p3", "hadith");
-    check("(5) on sūrah 36 Yusuf has Difficult 2 āyāt, and his hadith still count (Need practice 1)", y36[0] === "Difficult 2" && yh[1] === "Need practice 1", JSON.stringify([y36, yh]));
+    check("(5) on sūrah 36 Yusuf has Difficult 2 āyāt, and his hadith still count (Need practice 1)", y36[2] === "Difficult 2" && yh[3] === "Need practice 1", JSON.stringify([y36, yh]));
     await ctx.close();
   }
 
