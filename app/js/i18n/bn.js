@@ -5124,7 +5124,7 @@ export const BN = {
   "The word list could not be opened. Check the connection and press Words again.": "শব্দের তালিকা খোলা যায়নি। সংযোগ দেখে আবার ‘শব্দ’ চাপুন।",
   // --- J03 K4: the teacher's view of Keys marks (monitor.html, app/js/keys-teacher-view.js) ---
   "Keys to Understanding — your students' marks": "বোঝার চাবি — আপনার শিক্ষার্থীদের চিহ্ন",
-  "Your students mark āyāt, words and hadith for themselves: Difficult, Need practice or Done. Here you see each student's marks for one sūrah, and their hadith marks.": "আপনার শিক্ষার্থীরা নিজেরাই আয়াত, শব্দ ও হাদীসে চিহ্ন দেয়: কঠিন, অনুশীলন দরকার বা সম্পন্ন। এখানে আপনি এক সূরায় প্রত্যেক শিক্ষার্থীর চিহ্ন ও তাদের হাদীসের চিহ্ন দেখেন।",
+  "Your students mark āyāt, words and hadith with their level of understanding. Here you see each student's marks for one sūrah, and their hadith marks.": "আপনার শিক্ষার্থীরা আয়াত, শব্দ ও হাদীসে নিজেদের বোঝার স্তর চিহ্নিত করে। এখানে আপনি এক সূরায় প্রত্যেক শিক্ষার্থীর চিহ্ন ও তাদের হাদীসের চিহ্ন দেখেন।", // ? J183 step 3b: reworded for the levels, for the Owner's check
   "Sūrah": "সূরা",
   "Your students' marks can be read once the Owner publishes the Keys Rules step.": "মালিক চাবির Rules ধাপটি প্রকাশ করলে আপনার শিক্ষার্থীদের চিহ্ন পড়া যাবে।",
   "This student's marks cannot be read yet.": "এই শিক্ষার্থীর চিহ্ন এখনো পড়া যাচ্ছে না।",
@@ -5133,7 +5133,7 @@ export const BN = {
   "Hadith words": "হাদীসের শব্দ",
   "Show on wheel": "চাকায় দেখান",
   "Marked by most students": "সবচেয়ে বেশি শিক্ষার্থী যা চিহ্নিত করেছে",
-  "What your students marked Difficult or Need practice, most students first. Done is counted beside it.": "আপনার শিক্ষার্থীরা যা কঠিন বা অনুশীলন দরকার চিহ্নিত করেছে, বেশি শিক্ষার্থী আগে। সম্পন্ন তার পাশে গোনা হয়।",
+  "What your students marked at any level but Easy, most students first. Easy is counted beside it.": "আপনার শিক্ষার্থীরা সহজ ছাড়া যে কোনো স্তরে যা চিহ্নিত করেছে, বেশি শিক্ষার্থী আগে। সহজ তার পাশে গোনা হয়।", // ? J183 step 3b: reworded for the levels, for the Owner's check
   "Nothing in this sūrah or the hadith is marked Difficult or Need practice yet.": "এই সূরা বা হাদীসে এখনো কিছু কঠিন বা অনুশীলন দরকার চিহ্নিত হয়নি।",
   "1 student": "১ জন শিক্ষার্থী",
   "{n} students": "{n} জন শিক্ষার্থী",
