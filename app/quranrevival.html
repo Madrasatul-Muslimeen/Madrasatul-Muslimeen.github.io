@@ -8997,7 +8997,7 @@
     import { isBanglaWordsPersistenceReady } from "./js/bangla-words-readiness.js";
     import { banglaBlockHtml, wireBanglaBlock, banglaMarkRowHtml, knownMarksRowHtml, wireBanglaMarkRow, banglaWheelSwitchesHtml, wireBanglaWheelSwitches, BANGLA_CSS } from "./js/bangla-words-ui.js";
     import { TITLE_LINE_CSS } from "./js/title-line.js";
-    import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
+    import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, countKnew, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
     import { loadAyahHadithHits, describeHit, pickHits, hadithHitHref } from "./js/ayah-hadith.js";
     import { renderReadNext } from "./js/read-next-ui.js"; // J03 K3 "Study Next" (was "Read next") on the Āyah card and the Word card
     import { renderPageApproachCardHtml, attachPageApproachCardHandlers } from "./js/page-approach-card.js";
@@ -12705,13 +12705,42 @@
       const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
       const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
-      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine, marksWheelView === "ayat"), marksWheelView === "ayat"); // J183 step 3: the eight counts are in the legend (āyāt only; a word view keeps the three marks, the Owner 26 Dec 2026)
-      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, levels: marksWheelView === "ayat", title: marksWheelView === "ayat" ? t("My Level of Understanding") : "" })}</div>`;
+      const knownMap = marksWheelView === "ayat" ? null : wheelKnownMap(pieces); // the Owner, 26 Dec 2026: How You Already Knew this Word on the word views
+      wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine, marksWheelView === "ayat"), marksWheelView === "ayat", knownMap ? countKnew(pieces, knownMap) : null); // J183 step 3: the eight counts are in the legend (āyāt only; a word view keeps the three marks, the Owner 26 Dec 2026)
+      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, levels: marksWheelView === "ayat", title: marksWheelView === "ayat" ? t("My Level of Understanding") : "", known: knownMap })}</div>`;
       wireMarksWheel(wheelContainer, pieces, (p) => {
         if (p.go.kind === "ayah") openAyahActionSheet(`${surah}:${p.go.ayah}`);
         else openWordCardForOccurrenceId(`quran-word-occurrence:v1:${surah}:${p.go.ayah}:${p.go.position}`);
       });
       wheelContainer.querySelectorAll("[data-mk-view]").forEach((b) => b.addEventListener("click", () => { marksWheelView = b.dataset.mkView; renderWheel(); }));
+    }
+    /** The Owner, 26 Dec 2026 ("'How You already Knew this Word' should show in wheel under the 'Know Your Status'"): for the word views of the
+        reader's OWN wheel, each word's key -> the titles of the groups it is known through, read exactly as the Word card's "How You Already Knew
+        this Word" reads them (knownGroupMarks, the same groups and the reader's own Bangla marks). null until the groups' data file has loaded:
+        the first time it is asked for, and the wheel is drawn again when it lands. Nothing is stored or written. */
+    function wheelKnownMap(pieces) {
+      try {
+        if (!knownGroupsData) {
+          if (!knownGroupsLoading) knownGroupsLoading = loadKnownGroups().then((d) => { knownGroupsData = d; renderWheel(); }).catch((error) => console.warn("Already-known groups unavailable", error)).finally(() => { knownGroupsLoading = null; });
+          return null;
+        }
+        const base = knownGroupsBase();
+        if (!base) return null;
+        // A group's list can hold thousands of lemmas, and a sūrah's word view thousands of words: each list is asked through a Set (the same
+        // answers as Array.includes, which knownGroupMarks calls), and each lemma is worked out once.
+        const groups = base.lists.map((g) => { const set = new Set(g.lemmas); return { k: g.k, lemmas: Object.assign([...g.lemmas], { includes: (x) => set.has(x) }) }; });
+        const ayahs = new Map((currentSurahData?.ayahs ?? []).map((a) => [a.ayah, a]));
+        const byLemma = new Map(), out = {};
+        for (const p of pieces) {
+          if (p.go?.kind !== "word") continue;
+          const lemma = ayahs.get(p.go.ayah)?.words?.find((w) => w.position === p.go.position)?.morphology?.lemma;
+          if (!lemma) continue;
+          if (!byLemma.has(lemma)) byLemma.set(lemma, knownGroupMarks({ groups, state: banglaState, lemma }).filter((m) => m.on).map((m) => knownGroupTitle(m.k).main));
+          const titles = byLemma.get(lemma);
+          if (titles.length) out[p.key] = titles;
+        }
+        return out;
+      } catch (error) { console.warn("How You Already Knew this Word: not shown on the wheel", error); return null; }
     }
     /** A student's marks on the wheel, read-only: a plain line names whose they are; a tap on a piece does nothing (no marks of anyone's
         are written or opened from here); "Show my own marks" returns to the reader's own wheel. */

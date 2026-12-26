@@ -144,3 +144,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.39** (2026-12-26): Hadith draft English names: the honorific.
 - **v17.40** (2026-12-26): ONE Ayah row at the bottom.
 - **v17.41** (2026-12-26): draft English chapter names follow the wording rules.
+- **v17.42** (2026-12-26): How You Already Knew this Word on the Marks wheel.
