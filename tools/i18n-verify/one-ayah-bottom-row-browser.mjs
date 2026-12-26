@@ -4,6 +4,7 @@
 //   nomirror  the row is not kept up to date         -> "the bottom title follows the āyah" fails
 //   noclick   the bottom ‹ › do nothing              -> "the bottom › goes to the next āyah" fails
 //   readon    the row is shown outside ONE Ayah view -> "Read on: no bottom row" fails
+//   nodisable the bottom ‹ › are never greyed         -> "the first āyah: the bottom ‹ is greyed like the top one" fails
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 let pass = 0, fail = 0;
@@ -17,6 +18,7 @@ const MUT = {
   norow: ['<div class="row" id="singleAyahBottomRow">', '<div class="row" id="singleAyahBottomRow" style="display:none!important">'],
   nomirror: ["    mirrorOavRow();\n    // A step", "    // A step"],
   noclick: ["const stepFromBottom = (btn) => { btn.click();", "const stepFromBottom = (btn) => { void btn;"],
+  nodisable: ["      oavPrevBottom.disabled = oavPrevBtn.disabled; oavNextBottom.disabled = oavNextBtn.disabled;\n", ""],
   readon: [".oav-label, .oav-nav, #oneAyahFoot, #singleAyahBottomRow { display: none; }", ".oav-label, .oav-nav, #oneAyahFoot { display: none; }"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -62,6 +64,14 @@ for (const [w, h] of [[412, 860], [1280, 800]]) {
   await page.evaluate(() => document.getElementById("oavPrevBtnBottom").click()); await page.waitForTimeout(800);
   s = await state();
   check("the bottom ‹ goes back", /6/.test(s.top) && s.title === s.top, JSON.stringify(s));
+  const ends = () => page.evaluate(() => Object.fromEntries(["oavPrevBtn", "oavNextBtn", "oavPrevBtnBottom", "oavNextBtnBottom"].map((i) => [i, document.getElementById(i).disabled])));
+  await set("ayahSelect", "1"); await page.waitForTimeout(800);
+  let e = await ends();
+  check("the first āyah: the bottom ‹ is greyed like the top one, › is not", e.oavPrevBtn && e.oavPrevBtnBottom && !e.oavNextBtn && !e.oavNextBtnBottom, JSON.stringify(e));
+  await set("ayahSelect", "165"); await page.waitForTimeout(800);
+  e = await ends();
+  check("the last āyah: the bottom › is greyed like the top one, ‹ is not", e.oavNextBtn && e.oavNextBtnBottom && !e.oavPrevBtn && !e.oavPrevBtnBottom, JSON.stringify(e));
+  await set("ayahSelect", "6"); await page.waitForTimeout(800);
   await page.evaluate(() => document.getElementById("readOnCheck").click()); await page.waitForTimeout(1500);
   s = await state();
   check("Read on: no bottom row", !s.shown, JSON.stringify(s));

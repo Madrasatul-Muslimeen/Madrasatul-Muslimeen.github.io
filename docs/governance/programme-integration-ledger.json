@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.44",
+    "version": "17.45",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9707,8 +9707,20 @@
     {
       "version": "17.44",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J192: opening chips and the unnumbered Bismillah's blank circle (#2185).",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.45",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Stumble lists on a phone (#2188).",
       "integration": {
         "authorizedOn": "2026-12-26",
         "integratedOn": "2026-12-26",
@@ -9717,8 +9729,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.45",
+  "nextUnallocated": "17.46",
   "nextUnallocatedNote": [
+    "v17.45 was allocated to Stumble lists: an open entry stays on a phone screen, 2026-12-26.",
     "v17.44 was allocated to Aʿūdhu and Bismillah as two closed chips (J192), 2026-12-26.",
     "v17.43 was allocated to Surah list Page tab and bookmark; card sections under switches, 2026-12-26.",
     "v17.42 was allocated to How You Already Knew this Word on the Marks wheel, 2026-12-26.",

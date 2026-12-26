@@ -25550,3 +25550,9 @@ The Owner (26 Dec 2026, three phone pictures, MSA and QR; "Make sure the change 
 The Owner: every sūrah but At-Tawbah shows Aʿūdhu and Bismillah as two closed chips, a tap opens one; At-Tawbah keeps the Aʿūdhu chip alone; Al-Fātiḥah's Bismillah stays open with its number hidden (the verses after it start at 1, saved records unchanged) (J192).
 
 Checks: opening-chips 83/0, fatiha-opening-band 148/0, opening-block-card 10/0, opening-block-wordcard 9/0, apps-build-check 63/0, QR build OK, offline list current. Headless browsers only, not a real phone.
+
+## v17.45 — 26 Dec 2026 (Sydney) — Stumble lists fit a phone (#2188)
+
+An open entry's hint and its Word Card and Grammar buttons stay inside the part of the wide table that is on screen (they ran off the side at 320 and 390 wide).
+
+Checks: stumble-lists-page 56/0, apps-build-check 63/0, QR build OK, offline list current. Also merged: #2187 (two missing test checks, no app change). Headless browsers only, not a real phone.
