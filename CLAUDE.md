@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.43 on `main`** (26 Dec 2026 Sydney, shown as "v17.43 - 26.Dec.2026"). The Surah list's Page tab sits after Surah and a 🔖 opens Bookmarks from it; on the Āyah card Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card How You Already Knew this Word, are titled sections with a switch, closed at first (the Owner's 26 Dec ask, MSA and QR).
+**Current milestone: v17.44 on `main`** (26 Dec 2026 Sydney, shown as "v17.44 - 26.Dec.2026"). Aʿūdhu and Bismillah are two closed chips at the start of a sūrah; Al-Fātiḥah's Bismillah has an empty circle (J192).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
