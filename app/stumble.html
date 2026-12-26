@@ -112,7 +112,7 @@ svg text { fill: var(--fg); font-family: inherit; }
 .chip:focus-visible, .entry:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .plist h2 .pn { color: var(--pc); font-weight: 700; margin-inline-end: 4px; }
 .plist { border-left: 5px solid var(--pc); }
-.tbl { overflow-x: auto; margin: 8px 0; }
+.tbl { overflow-x: auto; margin: 8px 0; container-type: inline-size; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; min-width: 7rem; }
 thead th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -120,6 +120,8 @@ tbody th { font-weight: 600; min-width: 9rem; }
 .entry { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-weight: 700; color: inherit; text-align: start; cursor: pointer; }
 tr.open > * { background: color-mix(in srgb, var(--pc) 8%, var(--card)); }
 tr.more td { background: var(--soft); }
+/* An open entry's hint and buttons stay inside the part of a wide table that is on screen. */
+tr.more td > * { position: sticky; inset-inline-start: 8px; max-width: calc(100cqw - 16px); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
