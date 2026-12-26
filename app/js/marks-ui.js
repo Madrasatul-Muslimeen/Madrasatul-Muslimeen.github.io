@@ -111,7 +111,7 @@ export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", c
     // Learned Easy is the `done` key and keeps the green it always had. `effort` is the reader's map of unit key -> word.
     const eff = effort?.[p.key] === "known" || effort?.[p.key] === "little" || effort?.[p.key] === "very" ? effort[p.key] : null;
     const paths = bands.map(([id, r0, r1]) => pathsFor(a0, a1, r0, r1).map((d) => `<path d="${d}" class="mk-band mk-band-${id}${have.includes(id) || (id === innerId && eff) ? " on" : ""}${id === innerId && eff ? ` mk-eff-${eff}` : ""}"/>`).join("")).join("");
-    const knewRing = known && !levels ? pathsFor(a0, a1, 94, 100).map((d) => `<path d="${d}" class="mk-band mk-band-knew${knew ? " on" : ""}"/>`).join("") : "";
+    const knewRing = known && !levels ? pathsFor(a0, a1, 94, 100).map((d) => `<path d="${d}" class="mk-knew${knew ? " on" : ""}"/>`).join("") : "";
     const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, inR, outR, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
     lastGroup = p.group;
     return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"${knew ? " data-mk-knew" : ""}><title>${esc(label)}</title>${paths}${knewRing}${tick}</g>`;
@@ -189,7 +189,7 @@ export const MARKS_CSS = `
 .mk-wheel-title { text-align:center; font-weight:700; margin:.2rem 0 .3rem; }
 .mk-band.mk-eff-known.on { fill:#2f6fb3; } .mk-band.mk-eff-little.on { fill:#8a8a1c; } .mk-band.mk-eff-very.on { fill:#6b3aa6; }
 .mk-tick { fill:#0e1630; }
-.mk-band-knew.on { fill:#c9a24b; } .mk-swatch-knew { background:#c9a24b; } /* the Owner, 26 Dec 2026: How You Already Knew this Word, the card's gold */
+.mk-knew { fill:rgba(143,160,194,.22); } .mk-knew.on { fill:#c9a24b; } .mk-piece:focus-visible .mk-knew { stroke:#fff; stroke-width:1.5; } .mk-swatch-knew { background:#c9a24b; } /* the Owner, 26 Dec 2026: How You Already Knew this Word, the card's gold; its own class, not .mk-band (ABR: the three bands stay three) */
 .mk-centre-top { fill:#e8ecf7; font-family:"Amiri Quran","Amiri",serif; } .mk-centre-sub, .mk-count-total { fill:#8fa0c2; }
 .mk-count-hard { fill:#e0806b; } .mk-count-practice { fill:#e3b04b; } .mk-count-done { fill:#5cc58a; }
 .wheel-stage-wrap.wheel-veiled.wheel-marks #wheelContainer svg { filter:none; }
