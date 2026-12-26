@@ -25500,3 +25500,9 @@ Checks: poster-larger-text-browser 52/0 (3 mutations caught), word-facts-fit-bro
 The Owner's order of 26 Dec: 15 chapter and 1,389 sub-chapter names of Musnad Ahmad in Bangla, shown only to a Bangla reader, marked "draft, to be checked", and never over a name the madrasah typed. Headings only; no hadith translation text. Not re-read or scholar-checked. QR hides Hadith, so MSA only.
 
 Checks: hadith-chapter-bn-draft 21/0 (4 of 4 mutations, plus a reviewer hand mutation caught), hadith-chapter-en-draft 73/0, apps-build-check 63/0.
+
+## v17.36 — 26 Dec 2026 (Sydney) — Learn next at larger text (#2158)
+
+Learn next on a narrow phone with large text: step tabs and switches wrap instead of splitting words, the close button stays in the title row, and each meaning has room (J189). CSS only.
+
+Checks: learn-next-larger-text-browser 54/0 (4 of 4 mutations caught), learn-next 204/0, blocks 108/0, words-left 12/0, known-steps 24/0, known-groups 53/0, apps-build-check 63/0.
