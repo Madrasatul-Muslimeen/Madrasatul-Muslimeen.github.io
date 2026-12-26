@@ -143,7 +143,7 @@ body.ayah-win-dragging { user-select: none; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-nav { width: 36px; min-width: 36px; height: 36px; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools .ayah-sheet-more { flex: 0 0 36px; width: 36px; height: 36px; }
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homeback, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-homebtn, .ayah-sheet[data-tools-up] .ayah-sheet-pane-tools > .ayah-sheet-close { min-width: 36px; min-height: 36px; padding: 0 0.2rem; }
-    .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-pane-max { width: 36px; height: 36px; }
+    .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-pane-max { box-sizing: border-box; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-size: min(1.15rem, 20px); } /* ABR, 26 Dec 2026: with 24px text the glyph grew past its 36px box */
   }
   @container ftrow (max-width: 29.49rem) {
     .ayah-sheet[data-tools-up] .ayah-sheet-pane-head > .ayah-sheet-section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

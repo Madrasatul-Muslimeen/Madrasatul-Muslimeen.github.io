@@ -431,6 +431,23 @@ function stumbleLinkHtml(unitKey, intro) {
 }
 
 /** PCF MSA J70 -- the left pane of the card as a window: the āyah's full text (Arabic, English, Bangla). */
+// The stored āyah text with each word a tap (data-word-occurrence), or null where its pieces do not line up with the words.
+export function tapWordsHtml(arabic, words) {
+  if (!words.length || words.some((w) => !w.occurrenceId)) return null;
+  const toks = String(arabic).replace(/\uFEFF/g, "").trim().split(/\s+/).filter(Boolean);
+  const need = words.reduce((n, w) => n + String(w.arabic).trim().split(/\s+/).length, 0);
+  let i = toks.length - need;
+  // Only a Bismillah stored in front of the āyah's first word (2:1, 95:1 ...) may stand before the words.
+  if (i !== 0 && !(i === 4 && /^\u0628\u0651?\u0650?\u0651?\u0633/.test(toks[0]))) return null;
+  const parts = i ? [escapeHtml(toks.slice(0, i).join(" "))] : [];
+  for (const w of words) {
+    const k = String(w.arabic).trim().split(/\s+/).length;
+    const seg = toks.slice(i, i + k).join(" "); i += k;
+    parts.push(`<span class="ayah-ft-word" role="button" tabindex="0" data-word-occurrence="${escapeHtml(w.occurrenceId)}" aria-label="${escapeHtml(w.en ? `${seg} — ${w.en}` : seg)}">${escapeHtml(seg)}</span>`);
+  }
+  return parts.join(" ");
+}
+
 function fullTextPaneHtml(fullText) {
   if (!fullText) return `<p class="ayah-status-empty">${escapeHtml(t("Open the āyah's sūrah to see its full text here."))}</p>`;
   const tr = (text, lang, label) => text ? `<div class="ayah-ft-tr"><span class="ayah-ft-label">${escapeHtml(label)}</span><p lang="${lang}">${escapeHtml(text)}</p></div>` : "";
@@ -445,10 +462,10 @@ function fullTextPaneHtml(fullText) {
   // The Owner, 26 Dec 2026 ("connect the words of the Ayah Card to the Word Card"): with the āyah's words to hand, the Full text is
   // drawn word by word, each word a tap that opens its Word Card (the same data-word-occurrence the reader's words carry). The āyah's
   // own text stays for a screen reader's single reading and when the words are missing.
-  const tapWords = words.filter((w) => w.occurrenceId);
-  const arHtml = tapWords.length === words.length && tapWords.length
-    ? tapWords.map((w) => `<span class="ayah-ft-word" role="button" tabindex="0" data-word-occurrence="${escapeHtml(w.occurrenceId)}" aria-label="${escapeHtml(w.en ? `${w.arabic} — ${w.en}` : w.arabic)}">${escapeHtml(w.arabic)}</span>`).join(" ")
-    : escapeHtml(fullText.arabic ?? "");
+  // What shows is ALWAYS the stored āyah text (ABR, 26 Dec 2026: drawn from the word list, 2:1 lost the Bismillah stored in front of it,
+  // and 3,500 āyāt differ in spelling, e.g. the word list's tatweel). So the stored text is cut at its spaces and each word takes its
+  // own pieces of it: a Bismillah stored in front stays plain, and where the pieces do not line up the āyah is drawn plain, without taps.
+  const arHtml = tapWordsHtml(fullText.arabic ?? "", words) ?? escapeHtml(fullText.arabic ?? "");
   return `<p class="ayah-ft-ar" dir="rtl" lang="ar" data-i18n-skip>${arHtml}</p>` +
     (trs ? `<details class="ayah-ft-sec" data-ayah-ft-sec="tr" open><summary>${escapeHtml(t("Translations"))}</summary>${trs}</details>` : "") + wbw;
 }

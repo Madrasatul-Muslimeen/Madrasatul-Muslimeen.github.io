@@ -21,6 +21,24 @@ const ft = h.slice(h.indexOf("data-ayah-sheet-ft"), h.indexOf("data-ayah-sheet-s
 check("1 the words sit inside the Full text pane, in the Arabic line", /<p class="ayah-ft-ar"[^>]*>\s*<span class="ayah-ft-word"/.test(ft));
 const plain = M.renderAyahActionSheetHtml({ unitKey: "ayah:5:1", ref: "5:1", fullText: { arabic: "يا أيها", words: words.map(({ occurrenceId, ...w }) => w) } });
 check("1 without occurrence ids the Full text stays the plain Arabic (no dead taps)", !plain.includes("ayah-ft-word") && plain.includes(">يا أيها</p>"));
+// ABR, 26 Dec 2026: what shows must be the STORED āyah text (2:1 had lost the Bismillah stored in front, and the word list spells
+// ~3,500 āyāt differently). Checked on every āyah of the real data: the words' taps never change a letter of what is shown.
+const strip = (x) => x.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const sdir = "tools/quran-data-pull/output/surahs";
+const s2 = JSON.parse(fs.readFileSync(`${sdir}/surah_002.json`, "utf8")).ayahs[0];
+const w21 = s2.words.map((w) => ({ arabic: w.arabic, en: "x", occurrenceId: `o${w.position}` }));
+const h21 = M.tapWordsHtml(s2.uthmaniText, w21);
+check("4 2:1 shows its stored Bismillah, plain, before its one tappable word", !!h21 && strip(h21) === s2.uthmaniText.replace(/\uFEFF/g, "").trim().replace(/\s+/g, " ") && /^[^<]+<span class="ayah-ft-word"/.test(h21) && (h21.match(/ayah-ft-word/g) || []).length === w21.length, h21 && h21.slice(0, 120));
+let tot = 0, tapped = 0, changed = 0;
+for (const f of fs.readdirSync(sdir)) for (const a of JSON.parse(fs.readFileSync(`${sdir}/${f}`, "utf8")).ayahs) {
+  const ws = (a.words ?? []).filter((w) => w.arabic).map((w) => ({ arabic: w.arabic, en: "x", occurrenceId: `o${w.position}` }));
+  if (!ws.length) continue; tot++;
+  const out = M.tapWordsHtml(a.uthmaniText, ws);
+  if (out) { tapped++; if (strip(out) !== a.uthmaniText.replace(/\uFEFF/g, "").trim().replace(/\s+/g, " ")) changed++; }
+}
+check("4 across the whole Qur'an the Full text is exactly the stored text, and nearly every āyah's words are taps", tot > 6000 && changed === 0 && tapped >= tot - 10, JSON.stringify({ tot, tapped, changed }));
+check("4 where the pieces do not line up, the stored text is drawn plain (no tap on the wrong word)", M.tapWordsHtml("أ ب ج", [{ arabic: "أ", occurrenceId: "a" }]) === null);
+check("5 ⤢ keeps its glyph inside its 36px box at larger text (a capped glyph, centred, no padding)", /\.ayah-sheet-pane-max \{ box-sizing: border-box; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-size: min\(1\.15rem, 20px\); \}/.test(fs.readFileSync("app/js/ayah-card-window.js", "utf8")));
 const tiles = (h.match(/<button type="button" class="ayah-sheet-act/g) || []).length;
 check("2 the ⋮ keeps main's nine tiles, nothing added", tiles === 9 && !h.includes("data-ayah-sheet-tool"), String(tiles));
 const W = fs.readFileSync("app/js/ayah-card-window.js", "utf8");
