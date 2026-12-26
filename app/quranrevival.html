@@ -5046,8 +5046,8 @@
     /* the type is capped by the ROW's own width (the row is its own container), so a narrow side column on a computer
        (308px at 1280) fits as well as a narrow window (ABR, 26 Dec 2026) */
     .quran-word-card .we-row[data-word-marks-row] { container-type: inline-size; }
-    .quran-word-card [data-word-marks-row] .we-btn { font-size: min(0.85rem, 2.7cqi); }
-    .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: min(0.68rem, 2.15cqi); }
+    .quran-word-card [data-word-marks-row] .we-btn { font-size: clamp(10.4px, 2.7cqi, 0.85rem); } /* floors measured by ABR: what fits a 47px button */
+    .quran-word-card [data-word-marks-row] .we-btn .we-sub { font-size: clamp(7.7px, 2.15cqi, 0.68rem); }
   }
   .quran-word-card .we-details summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; list-style: none; cursor: pointer; }
   .quran-word-card .we-details summary::before { content: none; }
