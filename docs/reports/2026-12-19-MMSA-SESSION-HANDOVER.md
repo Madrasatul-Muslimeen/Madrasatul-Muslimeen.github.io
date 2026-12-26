@@ -14,29 +14,28 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (26 Dec 2026, Sydney)
+## Where things stand (26 Dec 2026, 6:20 pm Sydney)
 
-- **Live:** v17.33 on `main`. **Next free version: v17.34** (re-read `main`). Session `session_01PL2xbMV8EJzx7bPof5eoDg`
-  released v17.29 (J184, #2128), v17.30 to v17.32 (J183 steps 2a, 3a, 3b) and v17.33 (J182, #2126). J183 and J184 are
-  done in the PCF; J182 waits for the Owner's phone check. Checked in headless browsers only, not on a real phone.
-- **Release helper:** version bump by `allocate-version.py` (set `APP_VERSION_DATE` to the Sydney date), then
-  `release-card.py`, offline files, commit, PR, merge pinned to the PR's head after CI (only brief-integrity,
-  programme-ledger and programme-ledger-mutations fail). The QR bot adds a pictures commit to the release PR.
+- **Live:** v17.36 on `main`. **Next free version: v17.37** (re-read `main`). Session `session_01PL2xbJY4zLL2EE1krxm4U9`
+  released v17.34 (J187, J188), v17.35 (#2146, Musnad Bangla draft chapter names) and v17.36 (J189).
+  Checked in headless browsers only, not on a real phone.
+- **Release helper:** `allocate-version.py` then `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
+  after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures commit.
   In merge conflicts take `--theirs` for `app/offline-files.json` and regenerate; keep main's side for the QR `.jpg`s;
-  keep both `RELEASES` lines (new one first) and add the same line to `app/js/version-history-data.js`.
-- **Leads:** QR Lead 21 `session_01PL2xbNYh4kW4rX31swphmf`; Hadith Lead 19L `session_01PL2xbLCekStcRBXJnmnSLH`.
-  Message them with `mcp__claude-code-remote__send_message` (SendMessage is refused from the cloud).
+  give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
+- **Leads:** QR Lead is now "23" (it closes its own PCF jobs after a release; message the session that opens the PR).
+  Hadith Leads rotate often (25L wrote #2166; the newest one messages the Architect). Both need your new session id when they write.
+- The PCF status line `p/mmsa.monitor` was written 26 Dec 2026 07:19Z (document version 1096).
 
 ## Open pull requests and the queue, in order
 
-1. **#2153 (J187, Poster page at larger text)** and **#2155 (J188, Word card WbW never splits a word):** not yet
-   reviewed. Review by measurement and release.
-2. **#2146 (Bangla draft chapter names for Musnad Ahmad):** needs a review and a version. Hadith Lead 19L was asked
-   whether it goes now or after two re-reads; no answer yet.
-3. **Small follow-ups sent to QR Lead 21:** no suite covers the student's read-only Marks wheel showing eight bands;
+1. **#2167 (J190, Learn/Practise window at larger text):** not yet reviewed. Review by measurement and release as v17.37.
+2. **Small follow-ups sent to QR Lead 21:** no suite covers the student's read-only Marks wheel showing eight bands;
    the teacher view's empty text still says "Difficult or Need practice".
-4. **HOLD #2110, #2117, #2138** (work files served by URL; the Owner's "where do the work files live" tick). Never run
-   the pipeline's publish. Leave #1454. #2111 and #2116 look like stale PRs of released work (v17.20, v17.21): check, then close.
+3. **HOLD #2110, #2117, #2138** (closed or parked work files served by URL; the Owner's "where do the work files live" tick).
+   Never run the pipeline's publish. Leave #1454.
+4. **Hadith (Leads' own work):** two re-reads of the Bangla headings (if one changes, the data file of #2146 changes with it);
+   English draft names "(peace be upon him)" only on the Owner's Yes.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
