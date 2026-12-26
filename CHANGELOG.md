@@ -25506,3 +25506,9 @@ Checks: hadith-chapter-bn-draft 21/0 (4 of 4 mutations, plus a reviewer hand mut
 Learn next on a narrow phone with large text: step tabs and switches wrap instead of splitting words, the close button stays in the title row, and each meaning has room (J189). CSS only.
 
 Checks: learn-next-larger-text-browser 54/0 (4 of 4 mutations caught), learn-next 204/0, blocks 108/0, words-left 12/0, known-steps 24/0, known-groups 53/0, apps-build-check 63/0.
+
+## v17.37 — 26 Dec 2026 (Sydney) — Learn and Practise window at larger text (#2167)
+
+With larger text on a narrow phone, the Learn / Practise window pushed ✕ off the screen. Back now folds to its arrow (it keeps its name for screen readers) and the title takes its own line (J190). At normal text nothing changes. CSS and the window's title row only.
+
+Checks: vocab-larger-text-browser 112/0 (4 of 4 mutations caught, plus a hand mutation), apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.

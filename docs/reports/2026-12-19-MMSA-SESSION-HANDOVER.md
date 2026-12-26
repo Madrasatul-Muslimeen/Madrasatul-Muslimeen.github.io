@@ -140,3 +140,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.34** (2026-12-26): Larger text: Poster page and Word card WbW facts.
 - **v17.35** (2026-12-26): Musnad Ahmad Bangla draft chapter names.
 - **v17.36** (2026-12-26): Learn next at larger text.
+- **v17.37** (2026-12-26): Learn and Practise window at larger text.
