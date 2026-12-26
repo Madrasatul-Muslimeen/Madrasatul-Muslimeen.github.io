@@ -25531,6 +25531,12 @@ The Owner: the "ONE AYAH View" row with ‹ › also shows after the foot note, 
 
 Checks: one-ayah-bottom-row-browser 14/0 (4 of 4 mutations caught), one-ayah-direction 622/0, stripe 48/0, one-ayah-home same known 3 as main, apps-build-check 63/0, QR build OK. Not covered by the suite: the bottom ‹ › being greyed at the first and last āyah. Headless browsers only, not a real phone.
 
+## v17.41 — 26 Dec 2026 (Sydney) — draft English chapter names follow the wording rules (#2181)
+
+The Owner: "Fix the remaining names with my wording rule". 256 draft English chapter names in 9 books were run through hadith-terms.js's rules: "the Prophet" / "the Messenger of Allah" become Rasulullah Sallallahu A'laihi Wa Sallam, "Lord" (Allah) becomes Rabb, "God" becomes Allah. Left as they were: a human master, the Qur'an quotation of 66:1, the ring's engraving, "His Messenger", other prophets.
+
+Checks: hadith-chapter-en-draft-browser 73/0 (Lead), offline list current, the diff compared key by key (same keys, only wording changed). Headless browsers only, not a real phone.
+
 ## v17.42 — 26 Dec 2026 (Sydney) — How You Already Knew this Word on the Marks wheel
 
 The Owner (26 Dec 2026): "'How You already Knew this Word' should show in wheel under the 'Know Your Status'". MSA and QR. On the reader's own Marks wheel, in the two word views (Words of this āyah, Words of every āyah), `marksWheelHtml` takes a `known` map (word key -> group titles) and draws a gold ring (r 94–100, `#c9a24b`) just inside the three bands for each word known through a group; the piece's name adds "How You Already Knew this Word: <groups>", and `marksLegendHtml` adds the item with its count (`countKnew`). The map is built in `app/quranrevival.html` (`wheelKnownMap`) exactly as the Word card's group reads it (`knownGroupMarks`, the same visible groups and the reader's own Bangla marks), each lemma worked out once and each list asked through a Set; the groups' data file loads the first time and the wheel redraws. The āyāt view (eight levels) and a student's view-only wheel are unchanged. Nothing stored or written. New pure suite `tools/i18n-verify/marks-wheel-knew.mjs` (10 checks). Browser suites not run here (no Chromium).

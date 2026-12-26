@@ -9669,6 +9669,18 @@
       }
     },
     {
+      "version": "17.41",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Hadith: 256 draft English chapter names in 9 books follow the Owner's wording rules (#2181).",
+      "integration": {
+        "authorizedOn": "2026-12-26",
+        "integratedOn": "2026-12-26",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
       "version": "17.42",
       "owner": "quran",
       "status": "LIVE",
@@ -9684,6 +9696,7 @@
   "nextUnallocated": "17.43",
   "nextUnallocatedNote": [
     "v17.42 was allocated to How You Already Knew this Word on the Marks wheel, 2026-12-26.",
+    "v17.41 was allocated to draft English chapter names follow the wording rules, 2026-12-26.",
     "v17.40 was allocated to ONE Ayah row at the bottom, 2026-12-26.",
     "v17.39 was allocated to Hadith draft English names: the honorific, 2026-12-26.",
     "v17.38 was allocated to Know Your Status at larger text, 2026-12-26.",
