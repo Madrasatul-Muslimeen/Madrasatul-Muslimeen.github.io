@@ -117,7 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
-  { v: "17.39", date: "26 Dec 2026", lines: ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."] },
+  { v: "17.40", date: "26 Dec 2026", lines: ["ONE Ayah view: the \"ONE AYAH View\" row with ‹ › now also shows at the end, after the note, so you can go to the next āyah from the bottom (J193)."] },
   { v: "17.38", date: "26 Dec 2026", lines: ["Know Your Status with large text on a phone: the title no longer breaks into letters or pushes ✕ off the screen, the list no longer slides sideways, and the Approach pull-down is readable (J191)."] },
   { v: "17.37", date: "26 Dec 2026", lines: ["With larger text on a narrow phone, the Learn and Practise window keeps ✕ on the screen (J190)."] },
   { v: "17.36", date: "26 Dec 2026", lines: ["Learn next with large text on a narrow phone: the step tabs and switches no longer split words, ✕ stays beside the title, and the word list gives each meaning room (J189)."] },

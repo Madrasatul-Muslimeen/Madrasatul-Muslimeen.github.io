@@ -25518,3 +25518,9 @@ Checks: vocab-larger-text-browser 112/0 (4 of 4 mutations caught, plus a hand mu
 With large text on a phone the Know Your Status title broke into single letters and pushed ✕ off the screen, the list slid sideways and the detail card's Approach pull-down showed only a few letters (J191). On a card that is narrow for its text the title and the pull-down now take their own line. At normal text nothing changes. CSS only.
 
 Checks: kys-large-text-browser 32/0 (4 of 4 mutations caught, plus a hand mutation), one-approach-wheel 152/0, opening-line 47/0, approach-pick 66/0, apps-build-check 63/0, QR build OK. Headless browsers only, not a real phone.
+
+## v17.39 — 26 Dec 2026 (Sydney) — Hadith draft English chapter names: the honorific (#2174)
+
+The Owner: change "(peace be upon him)" to "Rasulullah Sallallahu A'laihi Wa Sallam". 303 draft names in 12 books; other prophets get "alaihis salam". Same files and keys; the names stay marked draft.
+
+Checks: every changed name compared word by word (only honorific wording differs), hadith-chapter-en-draft and bn-draft browser suites pass, offline files rebuilt.
