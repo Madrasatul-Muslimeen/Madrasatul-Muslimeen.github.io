@@ -14,28 +14,27 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (26 Dec 2026, 6:20 pm Sydney)
+## Where things stand (26 Dec 2026, 7:00 pm Sydney)
 
-- **Live:** v17.36 on `main`. **Next free version: v17.37** (re-read `main`). Session `session_01PL2xbJY4zLL2EE1krxm4U9`
-  released v17.34 (J187, J188), v17.35 (#2146, Musnad Bangla draft chapter names) and v17.36 (J189).
-  Checked in headless browsers only, not on a real phone.
+- **Live:** v17.37 on `main` (J190, #2169). **Next free version: v17.38** (re-read `main`).
+  Architect: `session_01PL2xbN1Yp4pKzzSdbKjc3w`. Checked in headless browsers only, not on a real phone.
 - **Release helper:** `allocate-version.py` then `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
   after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures commit.
   In merge conflicts take `--theirs` for `app/offline-files.json` and regenerate; keep main's side for the QR `.jpg`s;
   give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
-- **Leads:** QR Lead is now "23" (it closes its own PCF jobs after a release; message the session that opens the PR).
-  Hadith Leads rotate often (25L wrote #2166; the newest one messages the Architect). Both need your new session id when they write.
-- The PCF status line `p/mmsa.monitor` was written 26 Dec 2026 07:19Z (document version 1096).
+- **Leads:** QR Lead 24 (`session_01PL2xbKrpe7NYfXBDEjVa3M`, closes its own PCF jobs after a release). Hadith Lead 26L
+  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`). Both have the Architect's id.
+- **One PCF write still pending:** `p/mmsa.monitor` to say v17.37, and remove its "where do the work files live" tick
+  (stale: the Owner already chose private storage).
 
 ## Open pull requests and the queue, in order
 
-1. **#2167 (J190, Learn/Practise window at larger text):** not yet reviewed. Review by measurement and release as v17.37.
-2. **Small follow-ups sent to QR Lead 21:** no suite covers the student's read-only Marks wheel showing eight bands;
+1. Nothing is waiting for release.
+2. **Small follow-ups sent to the QR Lead:** no suite covers the student's read-only Marks wheel showing eight bands;
    the teacher view's empty text still says "Difficult or Need practice".
-3. **HOLD #2110, #2117, #2138** (closed or parked work files served by URL; the Owner's "where do the work files live" tick).
-   Never run the pipeline's publish. Leave #1454.
+3. #2110, #2117, #2138 are closed (no hold left). Never run the pipeline's publish. Leave #1454.
 4. **Hadith (Leads' own work):** two re-reads of the Bangla headings (if one changes, the data file of #2146 changes with it);
-   English draft names "(peace be upon him)" only on the Owner's Yes.
+   English draft names "(peace be upon him)" only on the Owner's Yes (tick in PCF J106).
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
