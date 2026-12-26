@@ -5,6 +5,7 @@
 //   wrongstudy     'Study this list' opens pillar 1 whatever the term    -> "'Study this list' opens the term's own pillar list at its entry"
 //   noback         the way back is not offered                           -> "the way back returns to the exact lesson place"
 //   quizalways     the quiz calls every answer right                     -> "a wrong quiz answer is marked wrong and the right one shown"
+//   nosticky       an open entry's detail runs with the wide table     -> "the open entry's hint and buttons stay on screen"
 //   nostudy        no 'Study this list' on term cards                    -> "an unlocked term offers 'Study this list'"
 import { chromium, newContext, BASE } from "./harness.mjs";
 import fs from "node:fs";
@@ -18,6 +19,7 @@ const MUT = {
   quizalways: [VIEW, "quiz.picked === q.answer ? t(\"Right: that is it.\")", "true ? t(\"Right: that is it.\")"],
   formscopy: [JS, "formNames: FORM_NAMES,", "formNames: Object.fromEntries(Object.entries(FORM_NAMES).slice(0, 9)),"],
   nodeeplink: [JS, 'if (qs.get("back") === "1") S.back = { kind: "page" };', ''],
+  nosticky: ["app/stumble.html", "tr.more td > * { position: sticky; inset-inline-start: 8px; max-width: calc(100cqw - 16px); }", ""],
   nostudy: [JS, "return l ? `<button class=\"btn small\" data-study-list", "return false ? `<button class=\"btn small\" data-study-list"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -32,7 +34,7 @@ const mk = async (lang, width, roles, { draftedLists = false } = {}) => {
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: 900 } });
   if (draftedLists) await ctx.route("**/data/stumble/pillar-lists.json*", (r) => r.fulfill({ status: 200, contentType: "application/json", body: listsDrafted }));
   await ctx.addInitScript((r) => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: r })); } catch { /* none */ } }, roles);
-  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: src.split(a).join(b) })); }
+  if (MUTATE) { const [file, a, b] = MUT[MUTATE]; const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); await ctx.route(`**/${file}*`, (r) => r.fulfill({ status: 200, contentType: file.endsWith(".html") ? "text/html; charset=utf-8" : "text/javascript", body: src.split(a).join(b) })); }
   const P = await ctx.newPage(); const errors = []; P.on("pageerror", (e) => errors.push(String(e)));
   await P.goto(`${BASE}/app/stumble.html`, { waitUntil: "networkidle" }); await P.waitForSelector(".ayah .word", { timeout: 10000 });
   return { ctx, P, errors };
@@ -55,6 +57,15 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 768], ["en", 1280]
   await P.waitForTimeout(150);
   const formAyat = await ev(() => document.querySelectorAll('#pl-9 .more [data-goto-ayah], #pl-9 .more .note').length);
   check(`${tag} tapping a form that has a lesson term shows where it was met`, tapForm && formAyat > 0, String(formAyat));
+  // A wide table scrolls sideways on a phone: what an open entry shows must still be wholly on screen, at normal and 150% text.
+  for (const px of [16, 24]) {
+    await ev((p) => { document.documentElement.style.fontSize = `${p}px`; document.querySelector('#pl-1 .entry[aria-expanded="false"]')?.click(); }, px);
+    await P.waitForTimeout(150);
+    const cut = await ev(() => { const more = document.querySelector("#pl-1 tr.more"); if (!more) return ["no open entry"]; const box = more.closest(".tbl").getBoundingClientRect(); return [...more.querySelectorAll("p, a, button")].filter((e) => { const r = e.getBoundingClientRect(); return r.right > box.right + 1 || r.left < box.left - 1; }).map((e) => e.textContent.trim().slice(0, 30)); });
+    check(`${tag} text ${px}px: the open entry's hint and buttons stay on screen`, cut.length === 0, JSON.stringify(cut));
+    await ev(() => document.querySelector('#pl-1 .entry[aria-expanded="true"]')?.click()); await P.waitForTimeout(100);
+  }
+  await ev(() => { document.documentElement.style.fontSize = ""; });
   if (lang === "bn") check(`${tag} the labels are in Bangla`, (await ev(() => document.querySelector('[data-tab="lists"]').textContent)) === "তালিকা");
   if (lang === "en" && width === 390) {
     // switches: off, then it stays off after a reload
