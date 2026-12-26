@@ -1,4 +1,4 @@
-// Keys to Understanding K1 Part B (PCF MSA J03): the marks Difficult / Need practice / Done on a HadeethEnc hadith card
+// Keys to Understanding K1 Part B (PCF MSA J03): the marks (since J183 step 2, the eight levels of understanding; first Difficult / Need practice / Done) on a HadeethEnc hadith card
 // (hadith:hadeethenc:<id>) and on one word in the Hadith Word Card (hadithword:hadeethenc:<id>:<position>), on K0's saving layer.
 //   - the three marks show, named in the reader's language; nothing is read until the row first shows, then ONCE (I9);
 //   - pressing a mark writes hadithKeyMarks/{tenant}__{person}__hadeethenc with that unit's list; pressing it again writes the
@@ -17,8 +17,15 @@ const MUT = {
   wrongpos: ["js/hadith-key-marks.js", "setHadithWordKey(db, session, { ...args, position })", "setHadithWordKey(db, session, { ...args, position: position + 1 })"],
   nofailmsg: ["js/hadith-key-marks.js", "else say(t(\"That mark was not saved. Check the connection and try again.\"));", "else say(null);"],
   eagerread: ["js/hadith-key-marks.js", "export const MARKS_COLLECTION = \"hadeethenc\";", "export const MARKS_COLLECTION = \"hadeethenc\";\nsetTimeout(() => { const s = { tenantId: \"t1\", personId: \"p1\", uid: \"test-uid\" }; loadHadithKeys(db, s, \"hadeethenc\").catch(() => {}); }, 0);"],
-  noreadonce: ["js/hadith-key-marks.js", "  if (readPromise && readFor === who) return readPromise;", ""],
-  keepon: ["js/hadith-key-marks.js", "const on = !marksIn(current).includes(id);", "const on = true;"],
+  // RE-ANCHORED IN PLACE (Lead 20): the cache became a Map (`reads`), so the old anchor was no longer in the file and the mutation never ran ("MISSED").
+  noreadonce: ["js/hadith-key-marks.js", "  if (reads.has(who)) return reads.get(who);", ""],
+  keepon: ["js/hadith-key-marks.js", "const on = !readIn(current).includes(id);", "const on = true;"],
+  // J183 step 2 (26 Dec 2026): the row is the eight levels, an old `done` reads as Easy, and turning Easy off clears that old `done`.
+  // REWORKED (the Owner, 26 Dec 2026: the eight levels are for the Ayah card and the whole hadith ONLY; a hadith WORD keeps the three old marks).
+  threemarks: ["js/hadith-key-marks.js", "const ids = position ? MARK_IDS : LEVEL_IDS,", "const ids = MARK_IDS,"],
+  wordeight: ["js/hadith-key-marks.js", "const ids = position ? MARK_IDS : LEVEL_IDS,", "const ids = LEVEL_IDS,"],
+  donenoteasy: ["js/hadith-key-marks.js", "const have = readIn(keys);", "const have = readIn(keys.filter((k) => k !== \"done\"));"],
+  donestays: ["js/hadith-key-marks.js", "if (!position && res?.ok && id === \"easy\" && !on && res.keys.includes(\"done\"))", "if (false)"],
   // Two edits: the shared admin-touch.css keeps every button 40px by itself, so a break of this round's own rule alone goes uncaught.
   smallbtn: [["css/hadith.css", ".hkm-btn { min-height: 40px;", ".hkm-btn { min-height: 20px; height: 20px; padding: 0;"],
     ["css/admin-touch.css", "box-sizing: border-box; min-height: 40px; } /* audit3 buttons */", "box-sizing: border-box; } /* audit3 buttons */"]],
@@ -90,8 +97,9 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   console.log(`\n===== hadith key marks ${tag} =====`);
   const { ctx, page: P, errors } = await open(lang, width, zoom);
   const names = await P.$$eval('[data-hkm-row="65070"] [data-hkm-mark]', (bs) => bs.map((b) => b.textContent.trim()));
-  check(`${tag} the card shows the three marks`, names.length === 3, JSON.stringify(names));
-  check(`${tag} named in the reader's language`, lang === "en" ? names.join("|") === "Difficult|Need practice|Done" : names.join("|") === "কঠিন|অনুশীলন দরকার|সম্পন্ন", names.join("|"));
+  // UPDATED IN PLACE (J183 step 2, the Owner 26 Dec 2026): the row is the EIGHT LEVELS of understanding, not the three marks (Done is read as Easy).
+  check(`${tag} the card shows the eight levels`, names.length === 8, JSON.stringify(names));
+  check(`${tag} named in the reader's language`, lang === "en" ? names.join("|") === "Easy|A little hard|Difficult|Need practice|Didn't understand|Need Reconciliation|Need Clarification|Have questions" : names.join("|") === "সহজ|একটু কঠিন|কঠিন|অনুশীলন দরকার|বুঝিনি|সমন্বয় দরকার|ব্যাখ্যা দরকার|প্রশ্ন আছে", names.join("|"));
   await P.waitForTimeout(400);
   check(`${tag} the marks were read once (two documents: the madrasah's and mine, I9)`, (await reads(P)) === 2, String(await reads(P)));
   check(`${tag} nothing is marked at first`, (await pressed(P, "65070", "hard")) === "false");
@@ -105,7 +113,7 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   await P.waitForFunction(() => document.querySelector('[data-hkm-row="65070"] [data-hkm-mark="hard"]')?.getAttribute("aria-pressed") === "false", null, { timeout: 8000 }).catch(() => {});
   w = lastEntry(await writes(P), "hadith:hadeethenc:65070");
   check(`${tag} pressing it again saves the SHORTER list, [] (nothing deleted, I4)`, JSON.stringify(w?.e) === "[]" && (await pressed(P, "65070", "hard")) === "false", JSON.stringify(w));
-  check(`${tag} the three controls are at least 40px tall`, (await P.$$eval('[data-hkm-row="65070"] .hkm-btn', (ns) => Math.min(...ns.map((n) => n.getBoundingClientRect().height)))) >= 39.5);
+  check(`${tag} the eight controls are at least 40px tall`, (await P.$$eval('[data-hkm-row="65070"] .hkm-btn', (ns) => Math.min(...ns.map((n) => n.getBoundingClientRect().height)))) >= 39.5);
   check(`${tag} the row fits the screen`, await P.$eval('[data-hkm-row="65070"]', (n) => { const r = n.getBoundingClientRect(); return r.left >= -0.5 && r.right <= document.documentElement.clientWidth + 0.5; }));
   // one word, in the Hadith Word Card
   await P.click(".hwc-switch"); await P.waitForSelector("[data-hwc-kind]", { timeout: 15000 });
@@ -114,7 +122,7 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   await P.waitForTimeout(300);
   check(`${tag} opening a word's marks does not read the document again (once per page, I9)`, (await reads(P)) === readsBefore, `${readsBefore} -> ${await reads(P)}`);
   const wordRow = `65070:${POS}`;
-  check(`${tag} the Word Card has its own three marks, numbered by the shared tokeniser (word ${POS})`, (await P.$$(`[data-hkm-row="${wordRow}"] [data-hkm-mark]`)).length === 3);
+  check(`${tag} the Word Card has its own THREE marks (Difficult, Need practice, Done: the Owner, 26 Dec 2026, a word is a Word card), numbered by the shared tokeniser (word ${POS})`, JSON.stringify(await P.$$eval(`[data-hkm-row="${wordRow}"] [data-hkm-mark]`, (bs) => bs.map((b) => b.dataset.hkmMark))) === '["hard","practice","done"]');
   await P.click(`[data-hkm-row="${wordRow}"] [data-hkm-mark="practice"]`);
   await P.waitForFunction((r) => document.querySelector(`[data-hkm-row="${r}"] [data-hkm-mark="practice"]`)?.getAttribute("aria-pressed") === "true", wordRow, { timeout: 8000 }).catch(() => {});
   const wk = lastEntry(await writes(P), `hadithword:hadeethenc:65070:${POS}`);
@@ -128,6 +136,26 @@ for (const [lang, width, zoom] of [["en", 1280, 1], ["bn", 390, 1], ["en", 360, 
   const note = await P.$eval(`[data-hkm-row="${wordRow}"] .hkm-note`, (n) => ({ hidden: n.hidden, text: n.textContent })).catch(() => null);
   check(`${tag} a refused save is said in words and the mark is not shown as set (I15)`, !!note && !note.hidden && note.text.length > 15 && (await pressed(P, wordRow, "done")) === "false", JSON.stringify(note));
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource|\[write failure\]/i.test(e)).length === 0, errors.slice(0, 2).join(" | ")); // the refused write's own console line (I15) is the deliberate one
+  await ctx.close();
+}
+// J183 step 2: a hadith already marked with the OLD `done` reads as Easy; turning Easy off clears that `done` (and only it).
+{
+  const extraSeedJs = `DATA.hadithKeyMarks = [{ _id: "t1__p1__hadeethenc", tenantId: "t1", scope: "p1", collection: "hadeethenc", schemaVersion: 1, createdBy: "test-uid", entries: { "hadith:hadeethenc:65070": ["done", "hard"] } }];`;
+  const ctx = await newContext(browser, { appLang: "en", viewport: { width: 390, height: 800 }, extraSeedJs });
+  if (MUTATE) {
+    const edits = Array.isArray(MUT[MUTATE][0]) ? MUT[MUTATE] : [MUT[MUTATE]];
+    for (const [file, a, b] of edits) await ctx.route(`**/app/${file}*`, async (r) => { const src = fs.readFileSync(`app/${file}`, "utf8"); if (!src.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".css") ? "text/css; charset=utf-8" : "text/javascript; charset=utf-8", body: src.split(a).join(b) }); });
+  }
+  const { page: P, errors } = await openPage(ctx, "/app/hadith-study.html?resume=hadith:hadeethenc:65070");
+  await P.waitForSelector('[data-hkm-row="65070"]', { timeout: 25000 }).catch(() => {});
+  await P.waitForFunction(() => document.querySelector('[data-hkm-row="65070"] [data-hkm-mark="hard"]')?.getAttribute("aria-pressed") === "true", null, { timeout: 8000 }).catch(() => {});
+  check("[old done] a hadith saved with the old `done` shows Easy pressed (read as Easy, nothing rewritten)", (await pressed(P, "65070", "easy")) === "true" && (await pressed(P, "65070", "hard")) === "true", `${await pressed(P, "65070", "easy")} ${await pressed(P, "65070", "hard")}`);
+  check("[old done] merely opening it wrote nothing", (await writes(P)).length === 0, String((await writes(P)).length));
+  await P.click('[data-hkm-row="65070"] [data-hkm-mark="easy"]');
+  await P.waitForFunction(() => document.querySelector('[data-hkm-row="65070"] [data-hkm-mark="easy"]')?.getAttribute("aria-pressed") === "false", null, { timeout: 8000 }).catch(() => {});
+  const w = lastEntry(await writes(P), "hadith:hadeethenc:65070");
+  check("[old done] turning Easy off clears the old `done` and keeps Difficult: saved [\"hard\"]", JSON.stringify(w?.e) === '["hard"]' && (await pressed(P, "65070", "easy")) === "false", JSON.stringify(w));
+  check("[old done] no page errors", errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource|\[write failure\]/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
   await ctx.close();
 }
 await browser.close();
