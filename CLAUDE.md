@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.40 on `main`** (26 Dec 2026 Sydney, shown as "v17.40 - 26.Dec.2026"). The ONE Ayah view repeats its row with ‹ › at the end, after the note (J193).
+**Current milestone: v17.41 on `main`** (26 Dec 2026 Sydney, shown as "v17.41 - 26.Dec.2026"). The remaining draft English Hadith chapter names follow the Owner's wording rules (Rasulullah, Rabb, Allah).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

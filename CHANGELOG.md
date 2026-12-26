@@ -25530,3 +25530,9 @@ Checks: every changed name compared word by word (only honorific wording differs
 The Owner: the "ONE AYAH View" row with ‹ › also shows after the foot note, where the scroll used to end in empty space; its ‹ › show the new āyah from its top (J193). The āyah area is not smaller.
 
 Checks: one-ayah-bottom-row-browser 14/0 (4 of 4 mutations caught), one-ayah-direction 622/0, stripe 48/0, one-ayah-home same known 3 as main, apps-build-check 63/0, QR build OK. Not covered by the suite: the bottom ‹ › being greyed at the first and last āyah. Headless browsers only, not a real phone.
+
+## v17.41 — 26 Dec 2026 (Sydney) — draft English chapter names follow the wording rules (#2181)
+
+The Owner: "Fix the remaining names with my wording rule". 256 draft English chapter names in 9 books were run through hadith-terms.js's rules: "the Prophet" / "the Messenger of Allah" become Rasulullah Sallallahu A'laihi Wa Sallam, "Lord" (Allah) becomes Rabb, "God" becomes Allah. Left as they were: a human master, the Qur'an quotation of 66:1, the ring's engraving, "His Messenger", other prophets.
+
+Checks: hadith-chapter-en-draft-browser 73/0 (Lead), offline list current, the diff compared key by key (same keys, only wording changed). Headless browsers only, not a real phone.
