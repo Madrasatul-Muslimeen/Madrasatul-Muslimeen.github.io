@@ -15,13 +15,14 @@
   @font-face { font-family: 'QR Noto Naskh'; src: url('fonts/notonaskh.woff2') format('woff2'); font-display: swap; }
   :root { --ap-navy: #1F3A6E; --ap-gold: #B8862F; --ap-ar: 'QR Scheherazade', 'QR Noto Naskh', 'Noto Naskh Arabic', serif; --ap-en: Georgia, 'Times New Roman', serif; --ap-bn: 'Noto Sans Bengali', 'Hind Siliguri', Vrinda, 'Shonar Bangla', sans-serif; --ap-ui: system-ui, -apple-system, 'Segoe UI', sans-serif; --ap-paper-ratio: 1.4142857; }
   body { margin: 0; background: #eef0f3; color: #1c2433; font-family: var(--ap-ui); padding-bottom: 60px; }
-  .ap-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: var(--ap-navy); color: #fff; }
+  .ap-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem; background: var(--ap-navy); color: #fff; }
   .ap-back { min-height: 44px; padding: 0 0.9rem; border-radius: 999px; border: 2px solid var(--ap-gold); background: #fff; color: var(--ap-navy); font: inherit; font-weight: 700; cursor: pointer; flex: 0 0 auto; }
   .ap-title { margin: 0; font-size: 1.1rem; min-width: 0; overflow-wrap: anywhere; }
   /* QR Lead (the Owner, 29 Oct 2026: "This Study/ Dawah poster, should have a NAV buttons for next/previous Ayah"):
      ‹ › at the bar's end, two 44px tiles; the title takes the room left. */
-  .ap-title { flex: 1 1 auto; }
+  .ap-title { flex: 1 1 5rem; } /* J187: under 5rem of room the title takes its own line (never one letter a line) */
   .ap-title-ref { white-space: nowrap; }
+  .ap-navs { display: flex; gap: 0.6rem; flex: 0 0 auto; margin-left: auto; } /* J187: ‹ › wrap together */
   .ap-nav { flex: 0 0 auto; width: 44px; height: 44px; padding: 0; border-radius: 0.6rem; border: 2px solid var(--ap-gold); background: #fff; color: var(--ap-navy); font: inherit; font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer; }
   .ap-nav:disabled { opacity: 0.4; cursor: default; }
   .ap-nav[hidden] { display: none; }
@@ -30,7 +31,7 @@
   .ap-choose { display: grid; gap: 0.7rem; max-width: 640px; margin: 1.2rem auto; }
   .ap-choose[hidden], #apEditor[hidden] { display: none; } /* a class rule's display beats [hidden] (the brief's trap) */
   .ap-choose h2 { margin: 0; font-size: 1.2rem; text-align: center; }
-  .ap-choose-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.7rem; }
+  .ap-choose-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 0.7rem; }
   .ap-big { min-height: 88px; padding: 0.7rem 1rem; border-radius: 0.8rem; border: 2px solid var(--ap-navy); background: #fff; color: var(--ap-navy); font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: grid; gap: 0.25rem; text-align: center; }
   .ap-big small { font-weight: 400; font-size: 0.85rem; color: #4a5568; }
   /* PCF MSA J58 (the Owner's 2B, "One line"): the choices fold into ONE summary button that opens them as tidy rows --
@@ -114,7 +115,7 @@
 <style id="apPageSize">@page { size: A4 portrait; margin: 0; }</style>
 </head>
 <body>
-  <div class="ap-bar"><button type="button" class="ap-back" id="apBack">← Back</button><h1 class="ap-title" id="apTitle">Āyah poster</h1><button type="button" class="ap-nav" id="apPrev" hidden>‹</button><button type="button" class="ap-nav" id="apNext" hidden>›</button></div>
+  <div class="ap-bar"><button type="button" class="ap-back" id="apBack">← Back</button><h1 class="ap-title" id="apTitle">Āyah poster</h1><span class="ap-navs"><button type="button" class="ap-nav" id="apPrev" hidden>‹</button><button type="button" class="ap-nav" id="apNext" hidden>›</button></span></div>
   <main class="ap-wrap">
     <section class="ap-choose" id="apChoose" hidden>
       <h2 id="apChooseTitle">Which poster?</h2>
