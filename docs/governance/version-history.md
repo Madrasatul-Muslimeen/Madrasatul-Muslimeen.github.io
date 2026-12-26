@@ -1353,3 +1353,4 @@ total). Allocated by the MMSA Architect.
 17.40: ONE Ayah row at the bottom. Allocated by the MMSA Architect.
 17.41: draft English chapter names follow the wording rules. Allocated by the MMSA Architect.
 17.42: How You Already Knew this Word on the Marks wheel. Allocated by the MMSA Architect.
+17.43: Surah list Page tab and bookmark; card sections under switches. Allocated by the MMSA Architect.

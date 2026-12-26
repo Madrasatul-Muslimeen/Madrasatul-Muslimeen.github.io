@@ -35,8 +35,14 @@ async function goToAyah(page, surah, ayah) {
 const hadithRows = (page) => page.evaluate(() => [...document.querySelectorAll("[data-ayah-hadith-open]")].map((b) => ({
   text: b.textContent.replace(/\s+/g, " ").trim(), h: b.getBoundingClientRect().height,
 })));
-const waitForHadith = (page) => page.waitForFunction(
-  () => document.querySelector("[data-ayah-hadith-open]") || document.querySelector("[data-ayah-hadith-none]"), null, { timeout: 10000 }).catch(() => {});
+// UPDATED v17.43 (the Owner, 26 Dec 2026: the Āyah card's sections start closed under their switch): once the card is up, the
+// Related hadith section is tapped open (only if it is closed), so the rows below are on screen to measure and tap.
+const waitForHadith = async (page) => {
+  await page.waitForFunction(
+    () => document.querySelector("[data-ayah-hadith-open]") || document.querySelector("[data-ayah-hadith-none]"), null, { timeout: 10000 }).catch(() => {});
+  await page.evaluate(() => { const b = document.querySelector('[data-ayah-sheet] [data-ayah-sec-toggle="hadith"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); });
+  await page.waitForTimeout(250);
+};
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
@@ -60,7 +66,7 @@ for (const viewport of [{ width: 320, height: 640 }, { width: 390, height: 844 }
     check(`${label} a real tap on the 36:38 number badge reaches it (nothing sits on top)`, tapped, "Playwright's click was intercepted");
     await waitForHadith(page);
     check(`${label} positive control: the surah's index file is fetched once the card opens`, fetched.some((u) => /\/36\.json/.test(u)), fetched.join(" "));
-    const heading = await page.evaluate(() => document.querySelector("[data-ayah-sheet-hadith] .ayah-status-heading")?.textContent);
+    const heading = await page.evaluate(() => document.querySelector("[data-ayah-sheet-hadith] .ayah-sec-title")?.textContent /* UPDATED IN PLACE v17.43: the title is the section toggle now */);
     check(`${label} the section is headed "${lang === "bn" ? "সম্পর্কিত হাদিস" : "Related hadith"}"`, heading === (lang === "bn" ? "সম্পর্কিত হাদিস" : "Related hadith"), heading);
     const rows = await hadithRows(page);
     if (lang === "en") {

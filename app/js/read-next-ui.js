@@ -152,6 +152,7 @@ const note = (text) => el("p", "read-next-note", text);
 async function resolve(v) { return typeof v === "function" ? v() : v; }
 
 /** Draws the box into `host` (appended) and returns it. Safe to call on any card; draws nothing if ctx fills no tab. */
+let sectionSeq = 0;
 export function renderReadNext(host, ctx = {}) {
   ensureStyle(host.ownerDocument ?? document);
   const tabs = tabsFor(ctx);
@@ -193,7 +194,30 @@ export function renderReadNext(host, ctx = {}) {
     });
     bar.appendChild(b);
   });
-  box.append(head, bar, body);
+  if (ctx.sectionToggle) {
+    // The Owner, 26 Dec 2026 (the Āyah card): "Hide all these sections under the title with toggle switch n open closed by default like
+    // others". The box becomes one of the card's titled sections: the title row with the card's own switch (the .ayah-sec classes, so the
+    // card's CSS draws it), closed at first; a tap opens or closes it. Its own handler: the card's one-open-at-a-time sections do not move it.
+    const id = `readNextSec${++sectionSeq}`;
+    box.classList.add("ayah-sec");
+    const headRow = el("div", "ayah-sec-head");
+    const toggle = el("button", "ayah-sec-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", id);
+    toggle.dataset.readNextToggle = "";
+    const icon = el("span", "ayah-sec-icon", ctx.sectionIcon ?? "📚"); icon.setAttribute("aria-hidden", "true");
+    toggle.append(icon, el("span", "ayah-sec-title", t("Study Next")));
+    const sw = el("span", "ayah-sec-switch"); sw.setAttribute("aria-hidden", "true"); sw.appendChild(el("span"));
+    headRow.append(toggle, sw);
+    const secBody = el("div", "ayah-sec-body"); secBody.id = id; secBody.hidden = true;
+    secBody.append(bar, body);
+    headRow.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open)); box.classList.toggle("is-open", open); secBody.hidden = !open;
+    });
+    box.append(headRow, secBody);
+  } else box.append(head, bar, body);
   host.appendChild(box);
   return box;
 }
