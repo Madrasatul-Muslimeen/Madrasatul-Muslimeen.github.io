@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.25", "date": "26 Dec 2026", "lines": ["On the Word card, the Forms pop-up (\"Forms of …\", from Forms ▸) now has ⛶ beside ✕ on a phone, tablet and computer: tap it to read the forms full screen, and tap it again to go back to the normal size."]},
   {"v": "17.24", "date": "26 Dec 2026", "lines": ["Home ▸ 🆕 Version History lists what is new in each version, newest first, from v16.25 on."]},
   {"v": "17.23", "date": "25 Dec 2026", "lines": ["In the pop-out writing paper, on a phone the buttons along the top (A+, size, Close) are no longer pushed off the right edge: when they do not fit, they take a second line (J180)."]},
   {"v": "17.22", "date": "25 Dec 2026", "lines": ["The Writing sheet's two tool rows now fit a small phone: the ✕ no longer covers 🗑, and with larger text the second row steps down instead of running off the screen (J173)."]},

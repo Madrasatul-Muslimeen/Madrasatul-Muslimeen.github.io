@@ -1647,7 +1647,10 @@ function formsCardHtml(word, layers, context, formatNumber) {
   const head = `<div class="word-card-dpop-head word-card-forms-head">` +
     `<button type="button" class="word-card-forms-back" data-word-card-forms>${escapeHtml(ft.back)}</button>` +
     `<span class="word-card-dpop-title">${escapeHtml(ft.title).replace("{root}", rootAr)}</span>` +
-    `<button type="button" class="word-card-dpop-close" data-word-card-forms aria-label="${escapeHtml(ft.close)}">✕</button></div>`;
+    // The Owner, 26 Dec 2026 ("Enable the form card to open to full screen"): the ✕ sits in its own group, so the ⛶ that
+    // minimise.js puts beside it (full screen / back to normal size, the shared pattern of every pop-up) stays with it
+    // when the row wraps on a narrow phone.
+    `<span class="word-card-forms-tools"><button type="button" class="word-card-dpop-close" data-word-card-forms aria-label="${escapeHtml(ft.close)}">✕</button></span></div>`;
   const forms = context.rootForms?.forms, lf = context.lemmaForms, vf = context.verbForms;
   let body;
   if (context.verbFormsFailed) body = `<p role="status">${escapeHtml(ft.failed)}</p>`;

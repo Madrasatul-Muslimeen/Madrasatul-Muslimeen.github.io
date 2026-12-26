@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.24 on `main`** (26 Dec 2026 Sydney, shown as "v17.24 - 26.Dec.2026"). Home ▸ 🆕 Version History, in MSA and QR: every version since v16.25 titled "What's NEW in vX.YY", newest first; QR's Knowledge "What's new" is now "Version History" with the same titles (the Owner's 25 Dec rule, replacing the PMS What's New lines).
+**Current milestone: v17.25 on `main`** (26 Dec 2026 Sydney, shown as "v17.25 - 26.Dec.2026"). The Word card's Forms pop-up ("Forms of <root>", from "Forms ▸") has the ⛶ full screen / back to normal size on phone, tablet and computer, in MSA and QR (the Owner's 26 Dec ask).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

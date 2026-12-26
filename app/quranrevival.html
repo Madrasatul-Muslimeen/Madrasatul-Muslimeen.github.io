@@ -3761,6 +3761,14 @@
   /* PCF MSA J101: the Forms card (the same pop-up as a derived form's places). Each verb is one line of three tiles
      (past, present, command); the nouns are tiles two across; the tile this very word is has a green ring. */
   .word-card-forms-head { flex-wrap: wrap; } .word-card-forms-head .word-card-dpop-close { margin-left: auto; } /* when the row wraps on a narrow phone the ✕ stays at the right, not at the left of its own line (3 Dec 2026) */
+  /* The Owner, 26 Dec 2026 ("Enable the form card to open to full screen"): the Forms pop-up's ⛶ (added by minimise.js, the
+     same full screen / back to normal size as every other pop-up) shows on phone and tablet too, beside the ✕ and styled
+     like it; full screen fills the whole screen above the page, also when the Word card is a window on a computer. */
+  .word-card-forms-tools { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.35rem; margin-left: auto; }
+  #quranWordCardMount .word-card-forms-tools .mm-full-btn { display: inline-flex; align-items: center; justify-content: center; margin: 0; width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 0.5rem; background: #f1f4f2; color: #13241f; border: 1px solid #d6ddd9; font-size: 1.15rem; }
+  #quranWordCardMount .word-card-forms-tools .mm-full-btn[aria-pressed="true"] { background: #f3e6c4; border-color: #c9a24b; }
+  .word-card-forms-pop .word-card-dpop-box[data-mm-full] { border-radius: 0; height: 100dvh !important; }
+  #quranWordCardMount:has(.word-card-forms-pop .word-card-dpop-box[data-mm-full]) { z-index: 1300; }
   .word-card-forms-back { flex: 0 0 auto; min-height: 40px; padding: 0 0.6rem; border-radius: 0.5rem; border: 1px solid #c9a24a; background: #fff7e6; color: #6b4e12; font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
   .qcr-pop-grouprow { display: flex; align-items: center; gap: 0.3rem; }
   .qcr-pop-grouprow .note-collection-row { flex: 1 1 auto; min-width: 0; }
