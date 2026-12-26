@@ -126,3 +126,4 @@ node_modules/playwright; (setsid nohup node serve.js >/tmp/s8080.log 2>&1 &) fro
 - **v17.23** (2026-12-25): Pop-out writing paper top bar wraps.
 - **v17.24** (2026-12-25): Home Version History in MSA and QR.
 - **v17.25** (2026-12-26): Word card Forms pop-up full screen.
+- **v17.26** (2026-12-26): Study Options reordered.

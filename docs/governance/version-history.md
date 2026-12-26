@@ -1336,3 +1336,4 @@ total). Allocated by the MMSA Architect.
 17.23: Pop-out writing paper top bar wraps. Allocated by the MMSA Architect.
 17.24: Home Version History in MSA and QR. Allocated by the MMSA Architect.
 17.25: Word card Forms pop-up full screen. Allocated by the MMSA Architect.
+17.26: Study Options reordered. Allocated by the MMSA Architect.
