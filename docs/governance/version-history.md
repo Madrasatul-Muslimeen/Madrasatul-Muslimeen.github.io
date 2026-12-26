@@ -1350,3 +1350,4 @@ total). Allocated by the MMSA Architect.
 17.37: Learn and Practise window at larger text. Allocated by the MMSA Architect.
 17.38: Know Your Status at larger text. Allocated by the MMSA Architect.
 17.39: Hadith draft English names: the honorific. Allocated by the MMSA Architect.
+17.40: ONE Ayah row at the bottom. Allocated by the MMSA Architect.

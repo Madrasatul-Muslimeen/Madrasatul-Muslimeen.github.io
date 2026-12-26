@@ -25524,3 +25524,9 @@ Checks: kys-large-text-browser 32/0 (4 of 4 mutations caught, plus a hand mutati
 The Owner: change "(peace be upon him)" to "Rasulullah Sallallahu A'laihi Wa Sallam". 303 draft names in 12 books; other prophets get "alaihis salam". Same files and keys; the names stay marked draft.
 
 Checks: every changed name compared word by word (only honorific wording differs), hadith-chapter-en-draft and bn-draft browser suites pass, offline files rebuilt.
+
+## v17.40 — 26 Dec 2026 (Sydney) — the ONE Ayah row at the bottom too (#2177)
+
+The Owner: the "ONE AYAH View" row with ‹ › also shows after the foot note, where the scroll used to end in empty space; its ‹ › show the new āyah from its top (J193). The āyah area is not smaller.
+
+Checks: one-ayah-bottom-row-browser 14/0 (4 of 4 mutations caught), one-ayah-direction 622/0, stripe 48/0, one-ayah-home same known 3 as main, apps-build-check 63/0, QR build OK. Not covered by the suite: the bottom ‹ › being greyed at the first and last āyah. Headless browsers only, not a real phone.
