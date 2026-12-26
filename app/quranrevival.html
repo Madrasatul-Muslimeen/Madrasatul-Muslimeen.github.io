@@ -4313,12 +4313,13 @@
   /* Round 2 -- WbW facts row, meaning bar and word-part boxes (the demo's
      .facts / .meaning / .parts). direction: rtl on the grids puts the first
      item on the right; the boxes themselves read left to right again. */
-  .word-card-facts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.5rem; direction: rtl; margin: 0.4rem 0; }
+  /* J188: a box takes its own line only when its word does not fit (never a word split in two) */
+  .word-card-facts { display: flex; flex-wrap: wrap; gap: 0.5rem; direction: rtl; margin: 0.4rem 0; }
   /* Architect review of #507: the demo's facts and part boxes are LIGHT cards
      (#f3f5f4, dark ink) on the dark card, with strong part colours. The first
      build used the dark inset colour and the pale segment palette, which
      measured fine and did not look like the demo the Owner approved. */
-  .word-card-fact { direction: ltr; background: #f3f5f4; color: #13241f; border-radius: 0.6rem; padding: 0.45rem 0.6rem; min-width: 0; overflow-wrap: anywhere; }
+  .word-card-fact { flex: 1 1 0; direction: ltr; background: #f3f5f4; color: #13241f; border-radius: 0.6rem; padding: 0.45rem 0.6rem; overflow-wrap: break-word; }
   .word-card-fact small { display: block; font-size: 0.74rem; font-weight: 600; color: #4f6159; }
   .word-card-fact b { display: block; font-size: 1rem; font-weight: 800; }
   .word-card-fact b.word-card-fact-ar { font-family: var(--quran-font); font-size: 1.3rem; text-align: left; }
