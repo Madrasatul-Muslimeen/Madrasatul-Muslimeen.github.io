@@ -76,6 +76,7 @@ console.log(`INFO ${added.length} key(s) added since ${baseRev().slice(0, 8)}:`,
 // UPDATED IN PLACE (3 Dec 2026): a value may be changed on the Owner's own word, and only when it is named HERE with who said so. The list is checked both ways: a changed key
 // not on it fails, and (below) the mutation proves an unlisted change is still caught. Add a key with its reason; remove it once the change is in the base.
 const INTENDED_CHANGES = {
+  "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah.": "the Owner, 26 Dec 2026 (J184): \"Write Ayah as AYAH\" -- the sentence now reads 'ONE AYAH' (new key), and its Bangla names the button's own word, পড়তে থাকুন",
   "Taking an Approach on: {unit}": "the Owner, 3 Dec 2026: \"Yes, make it পদ্ধতি\" (the app's own word for an Approach)",
 };
 check("no EXISTING value changed (new keys allowed; a change the Owner asked for is named in INTENDED_CHANGES)", () => {

@@ -221,7 +221,7 @@ check("MSA and QR both turn on the ONE Ayah view, and quranrevival.html locks it
   const msaHid = read(SRC, "app/js/hidden-modules.js"), qrHid = read(qrPre, "app/js/hidden-modules.js"), page = read(qrPre, "app/quranrevival.html");
   if (!msaHid.includes("export const ONE_AYAH_VIEW = true;")) throw new Error("MSA's hidden-modules.js does not turn the ONE Ayah view on");
   if (!qrHid.includes("export const ONE_AYAH_VIEW = true;")) throw new Error("QR's hidden-modules.js does not turn the ONE Ayah view on");
-  const gates = ['id="readInfoBtn"', "if (oneAyahLocked()) return false;", "if (oneAyahLocked()) return null;", "i.hidden = !(ONE_AYAH_VIEW && view === \"plain\")", "(ONE_AYAH_VIEW ? openReadSearchDialog() : openHeadSearch())", "This is 'ONE Ayah' View for enabling you to study and contemplate on ONE Ayah. Click 'READ ON' to scroll to the next Ayah."];
+  const gates = ['id="readInfoBtn"', "if (oneAyahLocked()) return false;", "if (oneAyahLocked()) return null;", "i.hidden = !(ONE_AYAH_VIEW && view === \"plain\")", "(ONE_AYAH_VIEW ? openReadSearchDialog() : openHeadSearch())", "This is 'ONE AYAH' View for enabling you to study and contemplate on ONE AYAH. Click 'READ ON' to scroll to the next Ayah."];
   const missing = gates.filter((g) => !page.includes(g));
   if (missing.length) throw new Error(`missing: ${missing.map((g) => g.slice(0, 60)).join(" | ")}`);
   return true;

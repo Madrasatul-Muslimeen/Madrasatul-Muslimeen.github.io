@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.28 on `main`** (26 Dec 2026 Sydney, shown as "v17.28 - 26.Dec.2026"). The Āyah card marks eight levels of understanding under "Mark Your Level of Understanding"; a saved Done reads as Easy, and nothing saved is rewritten (J183 step 1, #2127).
+**Current milestone: v17.30 on `main`** (26 Dec 2026 Sydney, shown as "v17.30 - 26.Dec.2026"). A whole hadith is marked with the same eight levels as the Āyah card; a hadith word keeps its three marks (J183 step 2a, #2131).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
