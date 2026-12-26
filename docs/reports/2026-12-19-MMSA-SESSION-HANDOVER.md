@@ -14,27 +14,27 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (26 Dec 2026, 7:00 pm Sydney)
+## Where things stand (26 Dec 2026, 7:43 pm Sydney)
 
-- **Live:** v17.37 on `main` (J190, #2169). **Next free version: v17.38** (re-read `main`).
-  Architect: `session_01PL2xbN1Yp4pKzzSdbKjc3w`. Checked in headless browsers only, not on a real phone.
+- **Live:** v17.40 on `main`. **Next free version: v17.41** (re-read `main`). Released by `session_01PL2xbN1...`: v17.37
+  (J190), v17.38 (J191), v17.39 (#2174 honorific), v17.40 (J193). Headless browsers only, not a real phone.
+- **Architect now:** `session_01PL2xbLW4kG6cwQa9V9B5qj`.
 - **Release helper:** `allocate-version.py` then `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
-  after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures commit.
-  In merge conflicts take `--theirs` for `app/offline-files.json` and regenerate; keep main's side for the QR `.jpg`s;
-  give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
+  after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot then adds a pictures
+  commit that runs no CI: pin the merge to it. In merge conflicts take `--theirs` for `app/offline-files.json` and
+  regenerate; give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
 - **Leads:** QR Lead 24 (`session_01PL2xbKrpe7NYfXBDEjVa3M`, closes its own PCF jobs after a release). Hadith Lead 26L
-  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`). Both have the Architect's id.
-- **One PCF write still pending:** `p/mmsa.monitor` to say v17.37, and remove its "where do the work files live" tick
-  (stale: the Owner already chose private storage).
+  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`). Tell them the Architect's id.
+- `p/mmsa.monitor` written 26 Dec 2026 08:43Z (stale work-files tick removed).
 
 ## Open pull requests and the queue, in order
 
 1. Nothing is waiting for release.
 2. **Small follow-ups sent to the QR Lead:** no suite covers the student's read-only Marks wheel showing eight bands;
-   the teacher view's empty text still says "Difficult or Need practice".
-3. #2110, #2117, #2138 are closed (no hold left). Never run the pipeline's publish. Leave #1454.
-4. **Hadith (Leads' own work):** two re-reads of the Bangla headings (if one changes, the data file of #2146 changes with it);
-   English draft names "(peace be upon him)" only on the Owner's Yes (tick in PCF J106).
+   the teacher view's empty text still says "Difficult or Need practice"; `one-ayah-bottom-row-browser` does not catch the
+   bottom ‹ › losing their greyed state.
+3. Never run the pipeline's publish. Leave #1454.
+4. **Hadith (Leads' own work):** the Lead may close the J106 honorific tick (answered and released in v17.39).
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
