@@ -25442,3 +25442,11 @@ With the phone's text set larger, "Folders", "Timeline" and "Path" were cut ("Fo
 ## v17.22 — 25 Dec 2026 (Sydney) — Writing sheet: the two tool rows fit at larger text (J173, #2118)
 
 On a 320px phone row 1 needed more room than it had, and with larger text row 2 ran off the screen on 600-700px screens. Row 1 gains a third step (the Tools switch keeps its switch and drops its word; its name stays in aria-label). Row 2 is now measured the same way: its words go first, then the letter style gives way, and the unit keeps at least 4em. QR-own `app/js/writing-sheet.js`. New suite `writing-sheet-rows-larger-text-browser` 688/0; `writing-sheet-unit-toolbar` 54/0; `writing-sheet-popout` 330/12 and `writing-sheet` 212/2 identical to clean main by name; my mutation (drop the third step) fails 16.
+
+## v17.23 — 25 Dec 2026 (Sydney) — Pop-out writing paper top bar wraps (J180, #2120)
+
+The pop-out writing paper's top bar (`.wp-row` in `app/js/writing-popout.js`) no longer forces one line: `flex-wrap:nowrap` became `wrap`, so on a phone the A+, size and Close buttons take a second line instead of being pushed off the right edge. One CSS line in a shared file; two stale row-count checks in `writing-sheet-popout-browser.mjs` updated in place; new suite `writing-popout-larger-text-browser.mjs` (60/0, mutation-proven).
+
+## v17.24 — 26 Dec 2026 (Sydney) — Home ▸ Version History in MSA and QR
+
+The Owner (25 Dec 2026): every app files its updates under Home ▸ Version History, each titled "What's NEW in v…". New page `app/version-history.html` + `app/js/version-history.js` (no sign-in, Night/Light, ← Back to the page it came from) lists `app/js/version-history-data.js` (95 entries, v16.25 to v17.24, plain lines from QR's RELEASES where they exist, else the ledger's short names, reworded). `nav.js` renderHomeExtras puts "🆕 Version History" first in Home (Bangla label in `bn.js`). QR: the overlay `apps/qr/site/app/js/version-history-data.js` re-exports RELEASES, so QR's page shows QR's own list; `version-history.html` added to `app/apps/qr.json` pages; `knowledge.js` titles each release "What's NEW in v…" and its tab reads "Version History". Checked at 320/390/1280 px in MSA and QR: no sideways scroll, no console errors; apps-build-check 63/0.

@@ -14,6 +14,10 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.23 on `main`** (25 Dec 2026 Sydney, shown as "v17.23 - 25.Dec.2026"). The pop-out writing paper's top bar wraps onto a second line on a phone instead of running off the edge (J180).
+
+**Previous milestone: v17.22 on `main`** (25 Dec 2026 Sydney, shown as "v17.22 - 25.Dec.2026"). The Writing sheet's two tool rows now fit a phone with larger text (J173).
+
 **Previous milestone: v17.21 on `main`** (25 Dec 2026 Sydney, shown as "v17.21 - 25.Dec.2026"). Mapping My Journey: with the phone's text set larger, Folders, Timeline and Path are no longer cut; they take a line of their own under ← and ⋯ (J172).
 
 **Previous milestone: v17.20 on `main`** (25 Dec 2026 Sydney, shown as "v17.20 - 25.Dec.2026"). The ONE Ayah View says what it is: a "ONE Ayah View" label, previous/next buttons beside the title and the note under the āyah (J174).
