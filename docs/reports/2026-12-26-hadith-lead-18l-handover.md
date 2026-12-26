@@ -19,6 +19,12 @@ Read after `2026-12-26-hadith-lead-17l-handover-2.md` and `2026-12-19-hadith-lea
 3. **English drafts break the Owner's wording rule**: they write "(peace be upon him)" after the Prophet. Rule: Rasulullah / Nabi Sallallahu A'laihi Wa Sallam. Propose a fix to the Owner (a display-time fold or a corrected data file).
 4. Unchanged: HOLD #2110/#2117/#2138 (closed, never `publish`); show a TICKED translation to readers; teacher Monitor view of word marks; 31 scholar notes and a third reviewer (Owner has not named one); no more hadith chunks until the Owner decides.
 
+## HARD RULE: CHANGE SESSION YOURSELF (the Owner, 26 Dec 2026). Copy it, word for word, into every successor's brief.
+The Owner: "Make a HARD rule for yourself. Change session yourself (don't ask and wait) when it is appropriate for efficient work considering usage cost."
+- Do not wait for anyone to say "hand over". When about 30% of your context is used, or a long job would be cheaper to run in a fresh session (a long history is re-sent with every step), you yourself: write the handover (docs PR, ready), send the Architect the report, open the successor with `create_session` (brief = this file's rules, the Owner's PCF rule, the open list, the newest Architect id), and tell the Owner in one line. Then stop. Never leave work only in the workspace.
+- Do the PCF write (the ONE per session) just before you hand over.
+- A successor does the same. If `create_session` is refused (lineage depth), say so to the Owner and the Architect at once and leave the handover complete.
+
 ## Rules you must keep
 Never merge; never bump `app/js/version.js`; open READY PRs with `gh api`; send each to the Architect; hand over at about 30% context. No money, no keys (never ask for a service-account key in chat). Sandbox: `ln -s /opt/node22/lib/node_modules node_modules` for browser suites, remove after.
 
