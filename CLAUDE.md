@@ -296,7 +296,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.35 on `main`** (26 Dec 2026 Sydney, shown as "v17.35 - 26.Dec.2026"). Musnad Ahmad shows Bangla draft chapter and sub-chapter names, marked "draft, to be checked" (#2146).
+**Current milestone: v17.36 on `main`** (26 Dec 2026 Sydney, shown as "v17.36 - 26.Dec.2026"). Learn next's tabs, title and word list fit large text on a narrow phone (J189).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
