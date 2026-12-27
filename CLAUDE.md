@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR"; after the demo "Make it same size of a full-screen-mobile-size everywhere" and, from the pictures, "Go with 2,3,4". On a phone the Home menu opens full screen; on a tablet or computer it opens as a phone-width (420px) panel from Home down to just above the bottom tab bar, measured on each open, on resize and on rotation; a 40px ⛶ switches between the two (full screen on a wide screen keeps a centred 420px column).
+**Current milestone: v17.59 on `main`** (28 Dec 2026 Sydney, shown as "v17.59 - 28.Dec.2026"). The Owner (27 Dec 2026): "When 'Read on' is unselected, the screen moves to the beginning of the page, it should stay and show on the same Ayah/ screen. Fix." `setReadOn(false)` kept the āyah in view only for a Single Ayah unit, so a page, range, sūrah or juz went back to its first āyah; it now keeps the āyah in view for every unit (into the next sūrah when Read on ran on), and `meaningTopKey()` measures from the screen's top when the page itself has scrolled.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -1367,3 +1367,4 @@ total). Allocated by the MMSA Architect.
 17.54: J195 stage 2: 15 more renameable headings. Allocated by the MMSA Architect.
 17.55: Range bookmarks open with Read on. Allocated by the MMSA Architect.
 17.56: the bigger Home menu. Allocated by the MMSA Architect.
+17.59: Read on off keeps the reader on the same āyah. Allocated by the MMSA Architect.
