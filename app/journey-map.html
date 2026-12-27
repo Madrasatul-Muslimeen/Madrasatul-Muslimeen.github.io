@@ -1231,8 +1231,10 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       if (newMode && !newStarted) startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
       // Cleared, not left stale: a person/tenant switch must never show the
       // PREVIOUS person's Note counts under the new person's folder names
-      // while the new load is still in flight.
-      allNotes = []; allPlacements = []; folderCounts = {};
+      // while the new load is still in flight. Kept: what this page itself just made for this person (the opener's new Note and
+      // its filing, a Note made in the unit pane), so an open Note is never dropped, and its editor closed, mid-reload (ABR on #2216).
+      const madeHereNow = (x) => x.tenantId === activeTenantId && x.ownerPersonId === selectedPersonId;
+      allNotes = unitMadeHere.filter(madeHereNow); allPlacements = placementsMadeHere.filter(madeHereNow); folderCounts = {};
       notesTruncated = false; placementsTruncated = false;
       // Decision 95's Notes pane reads only this unit's Notes (notesForStudyUnit); it never waited on the tree
       // below, which for a large Journey is the slow part. Its ✚ New note stays disabled until the folders arrive.
@@ -1854,6 +1856,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       winKey: "mmsa-journey-note-window",
       notes: () => allNotes,
       ready: () => notesAndPlacementsLoaded,
+      // ABR on #2216: the opener's new Note opens ready to type and saves while the other Notes still load (a 1,100-Note Journey).
+      editableEarly: (n) => newMode && !!newNoteId && n.noteId === newNoteId,
       canEdit: () => isSelfSelected(),
       isRetired: (n) => n.status === NOTE_STATUS.RETIRED,
       when, dateLocale,

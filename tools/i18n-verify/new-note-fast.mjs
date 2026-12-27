@@ -9,10 +9,17 @@
 //   --mutate=lose     the full load drops the new Note's filing           -> "its filing survives the full load" FAILS
 //   --mutate=close    closing no longer waits for the filing              -> "closing waits for the filing" FAILS
 //   --mutate=notree   a search result's name no longer shows its tree     -> "a search result's name shows its whole tree" FAILS
+//   --mutate=readonly the new Note may not be edited before the full load -> "the new Note opens ready to type" FAILS
+//   --mutate=nosave   its typing is not saved before the full load        -> "the new Note opens ready to type" FAILS
+//   --mutate=drop     a reload drops the open new Note (editor closed)     -> "a reload keeps the open new Note" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const FILE = "app/journey-map.html";
+const WIN = "app/js/note-window.js";
 const MUT = {
+  readonly: ["      editableEarly: (n) => newMode && !!newNoteId && n.noteId === newNoteId,", "      editableEarly: () => false,"],
+  nosave: ["    if (!mayEdit(getNote(e.noteId) ?? { noteId: e.noteId })) return;", "    if (!host.ready()) return;", WIN],
+  drop: ["      allNotes = unitMadeHere.filter(madeHereNow); allPlacements = placementsMadeHere.filter(madeHereNow); folderCounts = {};", "      allNotes = []; allPlacements = []; folderCounts = {};"],
   late: ["      if (newMode && !newStarted) startNewNote()", "      if (false) startNewNote()"],
   filed: ["      const fileNow = offlineNow();", "      const fileNow = true;"],
   lose: ["      for (const p of placementsMadeHere) if (", "      for (const p of []) if ("],
@@ -20,8 +27,13 @@ const MUT = {
   notree: ["          if (mode !== \"move\" && !treeOf && searchEl.value.trim() && !e.target.closest(\".fp-tickwrap\")) {", "          if (false) {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
-let src = fs.readFileSync(FILE, "utf8");
-if (MUTATE) { const [a, b] = MUT[MUTATE]; if (src.split(a).length !== 2) throw new Error(`anchor for ${MUTATE} found ${src.split(a).length - 1} times`); src = src.replace(a, b); }
+let src = fs.readFileSync(FILE, "utf8"), win = fs.readFileSync(WIN, "utf8");
+if (MUTATE) {
+  const [a, b, f] = MUT[MUTATE];
+  const t = f === WIN ? win : src;
+  if (t.split(a).length !== 2) throw new Error(`anchor for ${MUTATE} found ${t.split(a).length - 1} times`);
+  if (f === WIN) win = win.replace(a, b); else src = src.replace(a, b);
+}
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => { if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); } };
 const body = (name) => { const i = src.indexOf(`async function ${name}(`); if (i < 0) return ""; let d = 0, j = src.indexOf("{", i); for (let k = j; k < src.length; k++) { if (src[k] === "{") d++; else if (src[k] === "}" && --d === 0) return src.slice(i, k + 1); } return ""; };
@@ -37,6 +49,15 @@ check("closing waits for the filing (the opener waits 6s at most)", /if \(newFil
 check("a search result's name shows its whole tree (parents up to the top, the folder, every folder inside); the tick box still files",
   /if \(mode !== "move" && !treeOf && searchEl\.value\.trim\(\) && !e\.target\.closest\("\.fp-tickwrap"\)\) \{\s*treeOf = row\.dataset\.pick;/.test(src)
   && /if \(all\[k\]\.depth < want\) \{ keep\.add\(k\); want = all\[k\]\.depth; \}/.test(src) && /all\[k\]\.depth > d; k\+\+\) keep\.add\(k\)/.test(src) && /data-fp-treeof-back/.test(src));
+// ABR on #2216 (a 1,100-Note Journey): the new Note opened read only, and ✏️ did nothing, until every Note had loaded (~5 s).
+check("the new Note opens ready to type and saves before the full load (only that Note; other pages as before)",
+  /const mayEdit = \(note\) => host\.ready\(\) \|\| !!\(note && host\.editableEarly\?\.\(note\)\);/.test(win)
+  && /function startEdit\(v, note, draft = null\) \{\s*if \(v\.ed \|\| !mayEdit\(note\)\) return;/.test(win)
+  && /if \(!mayEdit\(getNote\(e\.noteId\) \?\? \{ noteId: e\.noteId \}\)\) return;/.test(win) && (win.match(/!host\.ready\(\)\) return; \/\/ §5\.1/g) || []).length === 0
+  && /editableEarly: \(n\) => newMode && !!newNoteId && n\.noteId === newNoteId,/.test(src));
+check("a reload keeps the open new Note (and its filing) for this person, so its editor never closes",
+  /allNotes = unitMadeHere\.filter\(madeHereNow\); allPlacements = placementsMadeHere\.filter\(madeHereNow\);/.test(refresh)
+  && /const madeHereNow = \(x\) => x\.tenantId === activeTenantId && x\.ownerPersonId === selectedPersonId;/.test(refresh));
 check("positive control: startNewNote still runs once (newStarted guard) and after the opener's refs", /if \(newStarted\) return;\s*newStarted = true;/.test(start) && /await newRefsArrived\(\);/.test(start));
 console.log(`\n==== New Note opens at once${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
 process.exit(fail ? 1 : 0);
