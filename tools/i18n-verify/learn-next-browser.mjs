@@ -49,7 +49,7 @@ const MUT = {
   no95: ["app/js/learn-next.js", "[10, 25, 50, 100, 300, 500, 1000, 1500, 2020]", "[10, 25, 50, 100, 300, 500, 1000]"],
   sharefix1: ["app/js/learn-next.js", "return v.toFixed(v >= 1 ? 1 : v >= 0.1 ? 2 : 3);", "return v.toFixed(1);"],
   arright: ["app/quranrevival.html", "line-height: 1.6; text-align: left; direction: rtl; overflow-wrap: anywhere; }", "line-height: 1.6; text-align: right; direction: rtl; overflow-wrap: anywhere; }"],
-  noback: ["app/quranrevival.html", 'setAppReturn(t("Back to Learn next"), "", () =>', 'false && setAppReturn(t("Back to Learn next"), "", () =>'],
+  noback: ["app/quranrevival.html", 'setAppReturn(t("Back to {page}", { page: titleT("learn.list", t("Learn next")) }), "", () =>', 'false && setAppReturn(t("Back to {page}", { page: titleT("learn.list", t("Learn next")) }), "", () =>'],
   scrollreset: ["app/quranrevival.html", "if (scroller) scroller.scrollTop = learnNextScroll;", "if (scroller) scroller.scrollTop = 0;"],
   bnleak: ["app/js/i18n/bn.js", '"Show 100 more": "আরও ১০০টি দেখান",', ""],
   lowpurple: ["app/quranrevival.html", '[data-card-look="light"] .quran-word-card { --wc-purple-bg: #f1e9fb; --wc-purple-ink: #4b2a85;', '[data-card-look="light"] .quran-word-card { --wc-purple-bg: #f1e9fb; --wc-purple-ink: #c9b8ee;'],
