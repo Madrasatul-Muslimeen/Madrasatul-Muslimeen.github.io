@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.51",
+    "version": "17.52",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9791,8 +9791,20 @@
     {
       "version": "17.51",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Mark as read and QuranRevival Knowledge in MSA (#2200).",
+      "integration": {
+        "authorizedOn": "2026-12-27",
+        "integratedOn": "2026-12-27",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.52",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Word card: Know Your Progress of Words moves above Learn the Next Word.",
       "integration": {
         "authorizedOn": "2026-12-27",
         "integratedOn": "2026-12-27",
@@ -9801,8 +9813,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.52",
+  "nextUnallocated": "17.53",
   "nextUnallocatedNote": [
+    "v17.52 was allocated to the Word card's section order, 2026-12-27.",
     "v17.51 was allocated to Mark as read; Knowledge page, 2026-12-27.",
     "v17.50 was allocated to the Mushaf opening line on split pages, 2026-12-27.",
     "v17.49 was allocated to Edit titles for Prime too, 2026-12-27.",

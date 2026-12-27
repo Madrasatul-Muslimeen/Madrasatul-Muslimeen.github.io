@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.51 on `main`** (27 Dec 2026 Sydney, shown as "v17.51 - 27.Dec.2026"). The ✓ button is now "Mark as read", and MSA has Home ▸ 📘 QuranRevival Knowledge (`app/knowledge.html`) with a "Feature n Functions" section, shared with QR through `app/js/features-data.js`.
+
 **Previous milestone: v17.50 on `main`** (27 Dec 2026 Sydney, shown as "v17.50 - 27.Dec.2026"). The Owner (27 Dec 2026): "All Surah must have both Auju n Bism in the beginning, except Surah Tawbah, as it is in ONE AYAH view." Page view (the Mushaf): in the 18 sūrahs whose banner is the last line of one page, the next page's Basmalah is now the same ONE opening line as every other sūrah (Aʿūdhu and the Basmalah), and the banner page gets no 16th line. At-Tawbah keeps Aʿūdhu alone (the Owner confirmed) and Al-Fātiḥah is unchanged, as One Ayah view.
 
 **Previous milestone: v17.49 on `main`** (27 Dec 2026 Sydney, shown as "v17.49 - 27.Dec.2026"). ✎ Edit titles (J195) now shows in the Word card's ☰ menu for the Prime role too, not only Owner; saving still needs the older app's Admin account.

@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.51 on `main`** (27 Dec 2026 Sydney, shown as "v17.51 - 27.Dec.2026"). The ✓ button is now "Mark as read", and MSA has Home ▸ 📘 QuranRevival Knowledge (`app/knowledge.html`) with a "Feature n Functions" section, shared with QR through `app/js/features-data.js`.
+**Current milestone: v17.52 on `main`** (27 Dec 2026 Sydney, shown as "v17.52 - 27.Dec.2026"). The Owner (27 Dec 2026): "Move the mark section above the 'next' block in both MSA, QR n all devices." On the Word card the Know Your Progress of Words section now comes straight after "How hard was it, in this sūrah?" and above Learn the Next Word; on a wide card the Learn the Next Word bar sits under the Know Your Status box.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
