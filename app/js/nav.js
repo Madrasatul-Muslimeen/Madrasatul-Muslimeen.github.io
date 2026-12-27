@@ -52,8 +52,8 @@
 // The one import below is a constant list of languages, not state -- see
 // renderSettings() for why that keeps this file's purity intact.
 
-import { APP_LANGS, mountAppLangControl, mountCardLookControl } from "./prefs.js";
-import { t } from "./i18n.js";
+import { APP_LANGS, mountAppLangControl, mountCardLookControl, onAppLangChange } from "./prefs.js";
+import { t, ensureCatalogueReady } from "./i18n.js";
 import { roleLabel } from "./labels.js";
 import { isHiddenFromQr } from "./hidden-modules.js";
 
@@ -473,10 +473,16 @@ function homeFullTools(cat) {
   const bar = document.createElement("div");
   bar.className = "nav-home-tools";
   bar.innerHTML = `<button type="button" class="nav-home-full-btn" data-nav-home-full aria-pressed="false">⛶</button><button type="button" class="nav-bm-close nav-home-close" data-nav-bm-close>✕ <span>${t("Close")}</span></button>`;
-  const full = bar.querySelector("[data-nav-home-full]");
-  full.setAttribute("aria-label", t("Full screen")); full.title = t("Full screen");
+  labelHomeTools(bar);
   links.prepend(bar);
 }
+// The page that switches language in place (quranrevival.html) keeps this bar, so its words are written again on a switch.
+function labelHomeTools(bar) {
+  const full = bar.querySelector("[data-nav-home-full]");
+  full.setAttribute("aria-label", t("Full screen")); full.title = t("Full screen");
+  bar.querySelector(".nav-home-close span").textContent = t("Close");
+}
+onAppLangChange(async () => { await ensureCatalogueReady(); document.querySelectorAll(".nav-home-tools").forEach(labelHomeTools); });
 function setHomeFull(cat, on) {
   cat.classList.toggle("nav-home-full", on);
   cat.querySelector("[data-nav-home-full]")?.setAttribute("aria-pressed", String(on));
