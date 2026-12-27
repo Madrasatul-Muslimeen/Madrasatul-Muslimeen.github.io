@@ -25591,3 +25591,10 @@ The Owner (27 Dec 2026, a phone screenshot of page 453, Surah Sad, with only the
 ## v17.51 — 27 Dec 2026 (Sydney) — Mark as read; QuranRevival Knowledge in MSA (#2200)
 
 The Owner, 27 Dec 2026 (QR Lead chat). "Mark complete" is now **Mark as read** (same behaviour). MSA gains Home ▸ 📘 QuranRevival Knowledge (`app/knowledge.html`) with **Feature n Functions** explaining it; the text is one shared file, `app/js/features-data.js`, which QR shows as a third tab. One static line added to every page's Home menu. Checks: knowledge-features-browser 20/0 with mutations, QR knowledge-browser 22/0, apps-build-check 63/0; ayah-menu-sheet-browser has the same 13 failures on clean main. Headless browsers only.
+
+## v17.52 — 27 Dec 2026 (Sydney) — Word card: Know Your Progress of Words above Learn the Next Word
+
+The Owner (27 Dec 2026, a phone screenshot of the Word card for 59:2:28): "Move the mark section above the 'next' block in both MSA, QR n all devices."
+
+- `app/js/quran-word-card.js` progressBlock: the Learn the Next Word bar (learnNextBarHtml) moves out of the Record box to the end of the progress block, after the Know Your Status box. Order now: Mark the Word > Bangla marking > How hard was it, in this sūrah? > Know Your Progress of Words > Learn the Next Word. On a wide card (from 62rem) the bar is last in the right-hand column, under the Know Your Status box; one CSS line drops its top margin there so the column gap spaces it. Nothing else changes.
+- `tools/i18n-verify/word-card-compact-marks-browser.mjs`: the order check now includes Know Your Progress of Words; new mutation `nextup` (the bar back above it).

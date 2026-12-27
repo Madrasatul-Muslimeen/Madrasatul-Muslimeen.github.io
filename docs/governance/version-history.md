@@ -1362,3 +1362,4 @@ total). Allocated by the MMSA Architect.
 17.49: Edit titles for Prime too. Allocated by the MMSA Architect.
 17.50: the Mushaf opening line on split pages. Allocated by the MMSA Architect.
 17.51: Mark as read; Knowledge page. Allocated by the MMSA Architect.
+17.52: the Word card's section order. Allocated by the MMSA Architect.

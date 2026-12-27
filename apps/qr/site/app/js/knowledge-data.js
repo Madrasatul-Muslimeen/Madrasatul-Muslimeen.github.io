@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.52", date: "27 Dec 2026", lines: ["On the Word card, Know Your Progress of Words now comes right after \"How hard was it, in this sūrah?\", above Learn the Next Word. On a computer, Learn the Next Word sits under the Know Your Status box."] },
   { v: "17.51", date: "27 Dec 2026", lines: ["The ✓ button in the ⋮ menu is now called Mark as read. A new Home ▸ 📘 QuranRevival Knowledge page explains it under Feature n Functions."] },
   { v: "17.50", date: "27 Dec 2026", lines: ["In Page view, every sūrah now starts with Aʿūdhu and Bismillah together, also the 18 sūrahs whose title sits at the bottom of the page before (Surah Sad on page 453, for one). At-Tawbah keeps Aʿūdhu alone and Al-Fātiḥah stays as it was, the same as One Ayah view."] },
   { v: "17.49", date: "27 Dec 2026", lines: ["Title editing: ✎ Edit titles now shows in the Word card's ☰ menu for the Prime role too, not only the Owner role."] },

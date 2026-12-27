@@ -638,6 +638,9 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
   const ring = wholeQuranRingHtml(wbw, text, formatNumber);
   // The Owner, 4 Dec 2026 ("Enable changing of Word progress"): what a press says (the question, Saving, the review, the held line) sits RIGHT UNDER the stage buttons. It used to sit below the Mark row, the
   // Already-known chips and the Learn-next bar, off the screen, so a press seemed to do nothing.
+  // The Owner, 27 Dec 2026 ("Move the mark section above the 'next' block in both MSA, QR n all devices"): the Learn the Next Word bar comes AFTER the
+  // Know Your Progress of Words section: ... How hard was it, in this sūrah? > Know Your Progress of Words > Learn the Next Word. On a wide card it sits under
+  // the Know Your Status box, last in the right-hand column.
   return `<div class="word-card-progress" data-word-progress>
     <div class="word-progress-rec" data-word-progress-rec>
     <h3 class="word-progress-heading word-progress-heading-phone">${escapeHtml(text.progressHeading)}</h3>
@@ -653,7 +656,6 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
     ${markLearnRowHtml}
     ${banglaMarkHtml}
     ${effortDetailsHtml}
-    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}
     ${decisions}
     </div>
     <div class="word-progress-status" data-word-progress-status>
@@ -664,6 +666,7 @@ function progressBlock(progress, authority, coverage, text, formatNumber, wbw = 
     ${wbw.thisWordShareHtml ?? ""}
     ${learnDeltaLine(wbw.learnDelta, text, formatNumber)}` : ""}
     </div>
+    ${learnNextBarHtml(wbw.learnNext, text, formatNumber)}
   </div>`;
 }
 
