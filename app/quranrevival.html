@@ -26956,7 +26956,7 @@
       const figures = banglaData ? banglaFigures(banglaData.rows, banglaData.total, set) : null;
       // The Owner, 13 Nov 2026: the "Also in Bangla" button and its "Also in Bangla: word" tag are gone from this menu; the three kind chips on the card mark the word now.
       // J195: admins reach the titles editor from the Word card's ☰ menu.
-      const editTitles = canEditTitles() ? `<button type="button" class="wc-edit-titles" data-edit-titles>✎ ${escapeHtml(t("Edit titles"))}</button>` : "";
+      const editTitles = canAdminCatalogueClientSide() ? `<button type="button" class="wc-edit-titles" data-edit-titles>✎ ${escapeHtml(t("Edit titles"))}</button>` : "";
       return editTitles + banglaBlockHtml({
         state: { ...banglaState, on: banglaCardOn }, lemma, canAdmin: canAdminCatalogueClientSide(), figures, rows, open: banglaListOpen, listOn: banglaState.on, // J134: the heading switch is this card's own; listOn is the SAVED whole-list setting
         text: {
@@ -31655,10 +31655,6 @@
     // Sign-in / context bootstrap (same pattern as records.html)
     // ---------------------------------------------------------------------
 
-    /** J195: the Owner only (his "admin/ owner"-level request is for him to change them; a View-as preview hides it). */
-    function canEditTitles() {
-      return !!myMemberships.find((m) => m.tenantId === activeTenantId) && currentPreview().effRoles.includes("owner");
-    }
     /** The saving rule is the legacy users-doc role "admin" (firestore.rules isAdmin(), appSettings); read before offering Save. */
     async function titleSaveBlocked() {
       try {
