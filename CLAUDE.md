@@ -64,6 +64,13 @@ Read this first, every session. It is the standing brief.
 > starts with "📌 "**; a session that hands over removes the mark from its own title; every successor's brief
 > carries this rule.
 
+> ## ⇢ SESSION LINK IN THE PMS (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
+>
+> The PMS "Architects" bar reads one list, `meta/sessions` (field `rows`). **Every MMSA session puts its own link in
+> it as part of its ONE PMS update**, never as an extra write: read the document, change only your own row's `url`
+> (`mmsa`, `mmsa-hadith`, `mmsa-dua`, `mmsa-health` or `qr`), keep every other row as it is, and pin `ifVersion`.
+> Every successor's brief carries this rule.
+
 > ## ⇢ WHO GIVES INSTRUCTIONS, AND WHO MERGES — READ THIS BEFORE ANYTHING ELSE
 >
 > **From 21 Sep 2026 this project runs an Architect/Builder loop.** The Owner
