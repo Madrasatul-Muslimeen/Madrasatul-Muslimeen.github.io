@@ -19,12 +19,13 @@
 <style>
   .kn { max-width: 46rem; margin: 0 auto; padding: 12px 16px 32px; }
   .kn h1 { margin: 4px 0 10px; font-size: 1.35rem; color: var(--heading); }
-  .kn-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+  .kn-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
   .kn-tabs button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
   .kn-tabs button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
   .kn-group { margin: 18px 0 8px; font-size: 1.1rem; color: var(--heading); }
   .kn-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; }
   .kn-item h3 { margin: 0 0 8px; font-size: 1rem; color: var(--heading); }
+  .kn-item h4 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--heading); }
   .kn-purpose { margin: 0 0 10px; line-height: 1.55; }
   .kn-item img { display: block; width: min(100%, 280px); height: auto; margin: 0 auto 10px; border-radius: 10px; border: 1px solid var(--line); }
   .kn-item ol, .kn-item ul { margin: 4px 0; padding-left: 1.3rem; }
@@ -52,9 +53,11 @@
   <div class="kn-tabs" role="group" aria-label="QuranRevival Knowledge">
     <button type="button" data-k-tab="howto" aria-pressed="true" data-k-t="howto">How to use</button>
     <button type="button" data-k-tab="whatsnew" aria-pressed="false" data-k-t="whatsnew">What's new</button>
+    <button type="button" data-k-tab="features" aria-pressed="false" data-k-t="features">Feature n Functions</button>
   </div>
   <div data-k-part="howto" lang="en"></div>
   <div data-k-part="whatsnew" lang="en" id="whats-new" hidden></div>
+  <div data-k-part="features" lang="en" id="features" hidden></div>
 </main>
 
 <noscript><p class="qa-noscript">This page needs JavaScript switched on.</p></noscript>
