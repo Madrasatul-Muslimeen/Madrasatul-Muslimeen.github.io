@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.50", date: "27 Dec 2026", lines: ["In Page view, every sūrah now starts with Aʿūdhu and Bismillah together, also the 18 sūrahs whose title sits at the bottom of the page before (Surah Sad on page 453, for one). At-Tawbah keeps Aʿūdhu alone and Al-Fātiḥah stays as it was, the same as One Ayah view."] },
   { v: "17.49", date: "27 Dec 2026", lines: ["Title editing: ✎ Edit titles now shows in the Word card's ☰ menu for the Prime role too, not only the Owner role."] },
   { v: "17.48", date: "27 Dec 2026", lines: ["Title editing, stage 1: admins can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Also fixed: a ticked Allah's Names chip on the Word card was almost invisible."] },
   { v: "17.47", date: "27 Dec 2026", lines: ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "On a computer, the Āyah card's buttons (Back, Home, ×, Location, Ayah, ‹ ▶ › and ⋮) now sit in the Full text row, right above the āyah."] },

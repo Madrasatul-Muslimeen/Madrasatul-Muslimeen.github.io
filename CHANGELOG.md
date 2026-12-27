@@ -25579,3 +25579,11 @@ PCF MSA J195 stage 1 only (the Owner, 27 Dec 2026: "Yes, follow the plan"). The 
 ## v17.49 — 27 Dec 2026 (Sydney) — Edit titles shows for Prime too (#2197)
 
 The Owner saw no ✎ Edit titles button on v17.48. It now shows for the Owner or Prime role, the same test as other admin tools; saving still needs the older app's Admin account (no Rules change). Checks: titles-editor-browser 64/0, mutations prime and everyone fail by name; headless browsers only.
+
+## v17.50 — 27 Dec 2026 (Sydney) — Page view: Aʿūdhu and the Basmalah at the start of every sūrah, also where the banner ends the page before (#2198)
+
+The Owner (27 Dec 2026, a phone screenshot of page 453, Surah Sad, with only the Bismillah above āyah 1): "All Surah must have both Auju n Bism in the beginning, except Surah Tawbah, as it is in ONE AYAH view. Make sure it is done across the devices."
+
+- **Cause** (`app/js/opening-blocks.js` withOpeningMushafLines): the opening line was made only from a banner FOLLOWED by a Basmalah on the same page. In 18 sūrahs (4, 10, 22, 23, 24, 26, 27, 32, 33, 37, 38, 45, 47, 53, 60, 64, 65, 80) the banner is the last line of one page and the Basmalah the first line of the next, so the next page drew a bare Basmalah and the banner page got a 16th line holding Aʿūdhu alone.
+- **Fix**: a Basmalah that starts a page with no banner before it becomes the same opening line (Aʿūdhu and the Basmalah, the existing gold band), for the sūrah of the āyah after it; a banner that ends a page adds no line. At-Tawbah keeps Aʿūdhu alone (the Owner confirmed) and Al-Fātiḥah is unchanged, as in One Ayah view. The other views (One Ayah, Read on) already had both; printed-page pictures stay as printed.
+- Pure suite `tools/i18n-verify/opening-blocks.mjs` 17/0 (new: split-page checks and a whole-Mushaf check that all 114 sūrahs open correctly; mutations `split` and `sixteen` fail by name). ABR cleared it at a1d72e3 with browser checks on all 36 changed pages in MSA and QR. Renumbered from v17.49 after #2199 took that number.

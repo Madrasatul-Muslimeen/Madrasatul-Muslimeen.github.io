@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.49 on `main`** (27 Dec 2026 Sydney, shown as "v17.49 - 27.Dec.2026"). ✎ Edit titles (J195) now shows in the Word card's ☰ menu for the Prime role too, not only Owner; saving still needs the older app's Admin account.
+**Current milestone: v17.50 on `main`** (27 Dec 2026 Sydney, shown as "v17.50 - 27.Dec.2026"). The Owner (27 Dec 2026): "All Surah must have both Auju n Bism in the beginning, except Surah Tawbah, as it is in ONE AYAH view." Page view (the Mushaf): in the 18 sūrahs whose banner is the last line of one page, the next page's Basmalah is now the same ONE opening line as every other sūrah (Aʿūdhu and the Basmalah), and the banner page gets no 16th line. At-Tawbah keeps Aʿūdhu alone (the Owner confirmed) and Al-Fātiḥah is unchanged, as One Ayah view.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
