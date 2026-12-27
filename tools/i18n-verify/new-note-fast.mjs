@@ -23,7 +23,7 @@ const MUT = {
   late: ["      if (newMode && !newStarted) startNewNote()", "      if (false) startNewNote()"],
   filed: ["      const fileNow = offlineNow();", "      const fileNow = true;"],
   lose: ["      for (const p of placementsMadeHere) if (", "      for (const p of []) if ("],
-  close: ["          if (newFilingP) await Promise.race(", "          if (false) await Promise.race("],
+  close: ["      if (newFilingP) await Promise.race([newFilingP, new Promise((r) => setTimeout(r, 4000))]);\n      let ok = true;", "      let ok = true;"],
   notree: ["          if (mode !== \"move\" && !treeOf && searchEl.value.trim() && !e.target.closest(\".fp-tickwrap\")) {", "          if (false) {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -45,7 +45,11 @@ check("made unfiled online, filed once the tree is in", /const fileNow = offline
 check("the filing's order comes from that folder's own filings while the full load is not in", /folderContents\(db, \{ tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId \}\)/.test(file) && /const order = nextOrder\(siblings\);/.test(file));
 const iRows = refresh.indexOf("allPlacements = placementsPage.rows;"), iKeep = refresh.indexOf("for (const p of placementsMadeHere) if (");
 check("its filing survives the full load", iRows > 0 && iKeep > iRows && /placementsMadeHere\.push\(p\)/.test(src));
-check("closing waits for the filing (the opener waits 6s at most)", /if \(newFilingP\) await Promise\.race\(\[newFilingP, new Promise\(\(r\) => setTimeout\(r, 4000\)\)\]\);[^\n]*\s*const ok = await closeNewNote\(\);/.test(src));
+check("closing waits for the filing, by ✕ and by the Note's own ← Back (the opener waits 6s at most)", (() => {
+  const i = src.indexOf("async function closeNewNote() {"), body = i < 0 ? "" : src.slice(i, src.indexOf("\n    }\n", i));
+  return /^\s*if \(newFilingP\) await Promise\.race\(\[newFilingP, new Promise\(\(r\) => setTimeout\(r, 4000\)\)\]\);\s*let ok = true;/m.test(body)
+    && /if \(key === "back"\) \{ await closeNewNote\(\);/.test(src) && /m\.type === "mmsa-new-note-close"\) \{\s*const ok = await closeNewNote\(\);/.test(src);
+})());
 check("a search result's name shows its whole tree (parents up to the top, the folder, every folder inside); the tick box still files",
   /if \(mode !== "move" && !treeOf && searchEl\.value\.trim\(\) && !e\.target\.closest\("\.fp-tickwrap"\)\) \{\s*treeOf = row\.dataset\.pick;/.test(src)
   && /if \(all\[k\]\.depth < want\) \{ keep\.add\(k\); want = all\[k\]\.depth; \}/.test(src) && /all\[k\]\.depth > d; k\+\+\) keep\.add\(k\)/.test(src) && /data-fp-treeof-back/.test(src));
