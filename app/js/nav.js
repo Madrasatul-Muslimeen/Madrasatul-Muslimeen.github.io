@@ -438,3 +438,55 @@ export function offerSettingsWhileSignedOut() {
   return true;
 }
 if (typeof document !== "undefined") setTimeout(offerSettingsWhileSignedOut, SIGNED_OUT_SETTINGS_MS);
+
+// The Owner, 27 Dec 2026 (a phone screenshot of the home screen: "Enlarge the Home menu to open as shown with a mobile-size full screen
+// button for all devices n both MSA n QR"). Open, the Home menu reaches from Home's left edge to Operation's right edge (on a page
+// without Operation: three quarters of the menu row) and down to just above the bottom Approach / Study / Explore / The Map bar
+// where the page has one (else the screen's foot). A ⛶ at its top right (40px, the Forms ⛶ size) opens it full screen like the
+// Bookmark sheet, ⛶ again (or ✕ Close, or Escape) puts it back. Sizes are measured on each open and on resize, so every width fits.
+const HOME_GAP = 8;
+function homeMenuBottom(topPx) {
+  const tabs = document.getElementById("tabApproachBtn")?.parentElement;
+  const r = tabs && tabs.getClientRects().length ? tabs.getBoundingClientRect() : null;
+  return r && r.top > topPx + 120 ? r.top : window.innerHeight;
+}
+function sizeHomeMenu(cat) {
+  const links = cat?.querySelector(":scope > .nav-cat-links");
+  if (!links || !cat.open) return;
+  const home = cat.getBoundingClientRect();
+  const op = [...document.querySelectorAll(".nav-cat.nav-cat-end:not(.nav-cat-bookmark)")].find((e) => e.getClientRects().length);
+  const row = cat.parentElement?.getBoundingClientRect();
+  const right = op ? op.getBoundingClientRect().right : row ? row.left + row.width * 0.75 : home.right;
+  links.style.setProperty("--nav-home-w", `${Math.max(home.width, Math.round(right - home.left))}px`);
+  links.style.setProperty("--nav-home-h", `${Math.max(224, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
+}
+function homeFullTools(cat) {
+  const links = cat.querySelector(":scope > .nav-cat-links");
+  if (!links || links.querySelector(":scope > .nav-home-tools")) return;
+  const bar = document.createElement("div");
+  bar.className = "nav-home-tools";
+  bar.innerHTML = `<button type="button" class="nav-home-full-btn" data-nav-home-full aria-pressed="false">⛶</button><button type="button" class="nav-bm-close nav-home-close" data-nav-bm-close>✕ <span>${t("Close")}</span></button>`;
+  const full = bar.querySelector("[data-nav-home-full]");
+  full.setAttribute("aria-label", t("Full screen")); full.title = t("Full screen");
+  links.prepend(bar);
+}
+function setHomeFull(cat, on) {
+  cat.classList.toggle("nav-home-full", on);
+  cat.querySelector("[data-nav-home-full]")?.setAttribute("aria-pressed", String(on));
+}
+if (typeof document !== "undefined") {
+  document.addEventListener("toggle", (e) => {
+    const cat = e.target;
+    if (!(cat instanceof Element) || !cat.matches(".nav-cat-home")) return;
+    if (!cat.open) { setHomeFull(cat, false); return; }
+    homeFullTools(cat);
+    sizeHomeMenu(cat);
+  }, true);
+  document.addEventListener("click", (e) => {
+    const btn = e.target instanceof Element ? e.target.closest("[data-nav-home-full]") : null;
+    if (!btn) return;
+    const cat = btn.closest(".nav-cat-home");
+    if (cat) { setHomeFull(cat, !cat.classList.contains("nav-home-full")); sizeHomeMenu(cat); }
+  });
+  window.addEventListener("resize", () => document.querySelectorAll(".nav-cat-home[open]").forEach(sizeHomeMenu));
+}

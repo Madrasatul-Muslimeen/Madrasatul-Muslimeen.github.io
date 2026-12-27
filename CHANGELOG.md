@@ -25598,3 +25598,11 @@ The Owner (27 Dec 2026, a phone screenshot of the Word card for 59:2:28): "Move 
 
 - `app/js/quran-word-card.js` progressBlock: the Learn the Next Word bar (learnNextBarHtml) moves out of the Record box to the end of the progress block, after the Know Your Status box. Order now: Mark the Word > Bangla marking > How hard was it, in this sūrah? > Know Your Progress of Words > Learn the Next Word. On a wide card (from 62rem) the bar is last in the right-hand column, under the Know Your Status box; one CSS line drops its top margin there so the column gap spaces it. Nothing else changes.
 - `tools/i18n-verify/word-card-compact-marks-browser.mjs`: the order check now includes Know Your Progress of Words; new mutation `nextup` (the bar back above it).
+
+## v17.53 — 27 Dec 2026 (Sydney) — The Home menu opens larger, with a ⛶ full screen button
+
+The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu open): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR".
+
+- `app/js/nav.js`: when the Home menu opens (and on resize) it measures Home's left edge to Operation's right edge (three quarters of the menu row where a page has no Operation) and the room down to just above the bottom Approach / Study / Explore / The Map bar (the screen's foot where the page has none), into `--nav-home-w` / `--nav-home-h`. It adds a tools row at the menu's top: a 40px ⛶ (the Forms ⛶ size) and ✕ Close. ⛶ toggles full screen; ✕ Close, Escape or closing the menu ends it.
+- `app/css/shell.css`: the open Home menu takes those sizes (its list scrolls inside); full screen is a fixed sheet like the Bookmark menu, the list centred at most 40rem wide; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
+- New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; mutations nowidth / noheight / nofull).

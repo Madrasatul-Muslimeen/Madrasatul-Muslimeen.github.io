@@ -450,3 +450,30 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
 .nav-bm-menu > button:hover { background: #eef1f7; }
 .nav-bm-menu > .nav-bm-del { color: #9b2c2c; border-top: 1px solid #eef0f4; border-radius: 0 0 0.4rem 0.4rem; }
 .nav-bm-menu > .nav-bm-pin[aria-pressed="true"] { background: #fbf3df; color: #8a6212; }
+
+/* The Owner, 27 Dec 2026 ("Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR").
+   Open, the Home menu is as wide as Home to Operation and as tall as the room above the bottom tab bar (nav.js measures both on each
+   open and on resize: --nav-home-w / --nav-home-h); its list scrolls inside it. A 40px ⛶ (the Forms ⛶ size) at its top right opens it
+   full screen, like the Bookmark sheet; ✕ Close shows only there. */
+.nav-cat.nav-cat-home[open] > .nav-cat-links {
+  width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: none; max-width: calc(100vw - 2rem);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.nav-home-tools {
+  order: -2; position: sticky; top: -0.3rem; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 0.4rem;
+  margin: 0 -0.5rem 0.1rem; padding: 0.3rem 0.5rem 0.2rem; background: white;
+}
+.nav-cat-home .nav-home-tools .nav-home-full-btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; flex: none;
+  width: 40px; height: 40px; min-width: 40px; min-height: 40px; margin: 0; padding: 0; line-height: 1;
+  border-radius: 0.5rem; background: #f1f4f2; color: #13241f; border: 1px solid #d6ddd9; font-size: 1.15rem; cursor: pointer;
+}
+.nav-cat-home .nav-home-tools .nav-home-full-btn[aria-pressed="true"] { background: #f3e6c4; border-color: #c9a24b; }
+.nav-cat-home .nav-home-tools .nav-home-close { display: none; font-size: 0.9rem; padding: 0.3rem 0.8rem; }
+.nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links {
+  position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; min-width: 0;
+  border: none; border-radius: 0; box-shadow: none; padding: 0.6rem max(1rem, calc((100vw - 40rem) / 2)) 1.5rem;
+}
+.nav-cat-home.nav-home-full .nav-home-tools { margin: 0 0 0.2rem; padding: 0.4rem 0; border-bottom: 1px solid #e5e5e5; top: -0.6rem; }
+.nav-cat-home.nav-home-full .nav-home-tools .nav-home-close { display: inline-flex; align-items: center; }
+body:has(.nav-cat-home.nav-home-full[open]) { overflow: hidden; }

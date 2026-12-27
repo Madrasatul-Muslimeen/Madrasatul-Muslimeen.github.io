@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.52 on `main`** (27 Dec 2026 Sydney, shown as "v17.52 - 27.Dec.2026"). The Owner (27 Dec 2026): "Move the mark section above the 'next' block in both MSA, QR n all devices." On the Word card the Know Your Progress of Words section now comes straight after "How hard was it, in this sūrah?" and above Learn the Next Word; on a wide card the Learn the Next Word bar sits under the Know Your Status box.
+**Current milestone: v17.53 on `main`** (27 Dec 2026 Sydney, shown as "v17.53 - 27.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR". Open, the Home menu runs from Home's left edge to Operation's right edge and down to just above the bottom tab bar (the screen's foot where a page has none), measured on each open and on resize; a 40px ⛶ at its top right opens it full screen like the Bookmark sheet.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
