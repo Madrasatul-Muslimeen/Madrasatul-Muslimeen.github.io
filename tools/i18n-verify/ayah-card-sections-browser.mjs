@@ -4,7 +4,7 @@
 // (See on the wheel is the button inside Status of Approach, so it opens and closes with that section.)
 // Real card at 2:255, at 320 and 390 (phones), 800 (tablet) and 1280 (computer), in English and Bangla. Run from the repository root
 // with serve.js on :8080 (or QR_BASE=...). Every mutation (--mutate=NAME) must make the suite exit 1, failing by name:
-//   startopen   the card opens with Take an Approach already open      -> "all four start closed" fails
+//   startopen   the card opens with Take an Approach already open      -> "all sections start closed" fails
 //   noaccord    opening a section leaves the one before it open        -> "opening one closes the others" fails
 //   nostyle     Word by Word's title keeps the old small capitals      -> "one title style" fails
 //   smallrow    the section titles are 30px rows                       -> "a 44px row" fails
@@ -40,7 +40,10 @@ const browser = await chromium.launch();
 // Updated in place for PCF MSA J177 (the Owner, 25 Dec 2026: "Move 'Status...' above the 'Take...'"): Status of Approach
 // is now the first section, above Take an Approach. Was ["approach", "record", "status", "wbw"]. Related āyāt became a fifth
 // section after this suite was written, so the old list already failed on main (9 checks, stale); it is listed here too.
-const ORDER = ["status", "approach", "record", "wbw", "related"];
+// Updated again (QR Lead 29, 27 Dec 2026): J183 (v17.28) added Mark Your Level of Understanding after Record, and v17.43
+// (the Owner, 26 Dec: "Hide all these sections under the title with toggle switch ... closed by default like others") made
+// Related hadith and Connected āyāt titled sections too. The card now has eight; the old five-section list failed on main.
+const ORDER = ["status", "approach", "record", "understanding", "wbw", "related", "hadith", "connected"];
 
 async function open(lang, width, height) {
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height } });
@@ -95,8 +98,8 @@ for (const [width, height] of [[320, 640], [390, 844], [800, 1000], [1280, 900]]
       const o = await open(lang, width, height); ctx = o.ctx; const { P, errors } = o;
       await openCard(P);
       let s = await secs(P);
-      check(`${tag}: the card has its five sections in order (Status of Approach, Take an Approach, Record Your Progress, Word by Word, Related āyāt)`, s.map((x) => x.id).join(",") === ORDER.join(","), s.map((x) => x.id).join(","));
-      check(`${tag}: all four start closed`, openIds(s) === "" && s.every((x) => x.expanded === "false"), openIds(s));
+      check(`${tag}: the card has its eight sections in order (Status, Take, Record, Level of Understanding, Word by Word, Related āyāt, Related hadith, Connected āyāt)`, s.map((x) => x.id).join(",") === ORDER.join(","), s.map((x) => x.id).join(","));
+      check(`${tag}: all sections start closed`, openIds(s) === "" && s.every((x) => x.expanded === "false"), openIds(s));
       const faces = new Set(s.map((x) => x.face));
       check(`${tag}: one title style for every section, in sentence case, not small capitals`, faces.size === 1 && !s[0].face.includes("uppercase"), [...faces].join(" / "));
       check(`${tag}: each title is a 44px row a finger can press, its switch area at least 40px`, s.every((x) => x.toggleH >= 44 && x.headH >= 44 && x.swW >= 40 && x.swH >= 40), s.map((x) => `${x.id} ${x.toggleH}/${x.swW}x${x.swH}`).join(" "));
@@ -177,7 +180,7 @@ try {
     const ayah = m.renderAyahActionSheetHtml({ unitKey: "ayah:1:2", approachOptionsHtml: '<option value="a1">A</option>' });
     return { plain: /ayah-sec/.test(plain) || !/class="ayah-sheet-select-label gac-record-title"/.test(plain), ayah: (ayah.match(/data-ayah-sec="/g) || []).length };
   });
-  check("the Page/Unit cards' picker keeps its open layout (no sections), and the Āyah card has five (J177: Related āyāt is the fifth; was 4, stale on main)", r.plain === false && r.ayah === 5, JSON.stringify(r));
+  check("the Page/Unit cards' picker keeps its open layout (no sections), and the Āyah card has seven without its understanding marks (v17.43 added Related hadith and Connected āyāt; was 5, stale on main)", r.plain === false && r.ayah === 7, JSON.stringify(r));
   await ctx.close();
 } catch (e) { check("the Page/Unit picker check ran", false, e.message.split("\n")[0]); }
 

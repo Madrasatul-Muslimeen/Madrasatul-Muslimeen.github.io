@@ -52,6 +52,11 @@ const NOISE = /ERR_CERT_AUTHORITY_INVALID|archive\.org|api\.quran\.com|Failed to
 const STUDENT_SEED = `
 DATA.tenantMemberUids[0].roles = ["student"];
 DATA.tenantPeople[0].roles = ["student"];
+// UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): QR opens only Arabic Writing (the Owner, 13 Dec 2026: "hide/ block all
+// approaches except 'Writing'", edits.json OPEN_APPROACHES = approach_05). The stub's own trackables are all locked in QR,
+// so the student's flow needs the Writing one, shaped as the app seeds it from the catalogue.
+DATA.trackables.push({ _id: TENANT_ID + "__approach_05", tenantId: TENANT_ID, subjectId: "quran", order: -1, status: "active",
+  name: lang("Arabic Writing", "আরবি লিখন অনুশীলন"), groupName: lang("Quran", "কুরআন"), panels: ["writing"], sourceTemplateId: "approach_05" });
 `;
 
 /** A context signed in as a student, or signed out (the stub's auth calls answer "nobody"). */
@@ -115,11 +120,12 @@ window.__sd = {
 // wheelListCollapseBtn left the list (v12.32, the QR Lead's PR #1053): it has a 40px ::after tap area now.
 const FOR_QR_LEAD = { "quran-study": [] };
 const seenKnown = new Set();
+// UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): LDOG is off QR (the Owner, 13 Dec 2026), so it is no longer an area a
+// student visits; its redirect to the front page is checked once, below. Positive controls use Mapping My Journey.
 const AREAS = [
   { name: "front", path: "/", ready: "a" },
   { name: "quran-study", path: "/app/quranrevival.html", ready: "#readSurahSelect, #surahSelect" },
   { name: "asma", path: "/app/asma.html", ready: "body" },
-  { name: "ldog", path: "/app/ldog-study.html", ready: "body" },
   { name: "journey-map", path: "/app/journey-map.html", ready: "body" },
 ];
 const WIDTHS = [[360, 740], [390, 844], [768, 1024], [1280, 720]];
@@ -199,14 +205,19 @@ async function flows(auth, lang, [w, h]) {
   check(`${tag}: ✕ takes the student back to the Read view`, await page.evaluate(() => document.getElementById("myStatusMount").hidden && !document.getElementById("readView").hidden));
   // Record Your Progress: the write is the student's own claim
   await pressStudy("#readBarRecordBtn", "record"); await settle(page, 900);
-  const picked = await waitFor(`${tag}: Record Your Progress card`, () => page.selectOption("#ayahSheetApproachSelect", "recite").then(() => true));
+  // UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): since QR A3 (12 Dec) every section of the Āyah card starts closed, so the
+  // student first opens Take an Approach (its picker is inside), as they would; choosing then opens Record Your Progress.
+  const picked = await waitFor(`${tag}: Record Your Progress card`, async () => {
+    await page.click('[data-ayah-sheet] [data-ayah-sec-head="approach"] [data-ayah-sec-toggle]');
+    return page.selectOption("#ayahSheetApproachSelect", "approach_05").then(() => true);
+  });
   if (picked) {
     await settle(page, 400);
     const n = (await writes()).length;
     await page.evaluate(() => document.querySelector('[data-ayah-sheet] [data-approach-stage-btn="practising"]').click());
     await settle(page, 1500);
     const w2 = await writes(n);
-    const rec = w2.find((x) => x.col === "records" && Object.entries(x.data || {}).some(([k, v]) => /^entries\.ayah:1:\d+::recite$/.test(k) && v?.claimedStatus === "practising"));
+    const rec = w2.find((x) => x.col === "records" && Object.entries(x.data || {}).some(([k, v]) => /^entries\.ayah:1:\d+::approach_05$/.test(k) && v?.claimedStatus === "practising"));
     check(`${tag}: Practising is written as the student's own claim (records ${w2.map((x) => x.col).join(",")})`, !!rec, JSON.stringify(w2).slice(0, 400));
     check(`${tag}: the claim names the student as the one who made it`, !!rec && Object.values(rec.data).some((v) => v?.claimedByPersonId === "p1"), JSON.stringify(rec?.data ?? null).slice(0, 300));
     const pressed = await page.evaluate(() => document.querySelector('[data-ayah-sheet] [data-approach-stage-btn="practising"]')?.getAttribute("aria-pressed"));
@@ -240,7 +251,7 @@ try {
   {
     const ctx = await ctxFor(browser, { auth: "student", lang: "bn", width: 390, height: 844, theme: "night" });
     const page = await ctx.newPage();
-    await page.goto(`${base}/app/ldog-study.html`, { waitUntil: "load" });
+    await page.goto(`${base}/app/journey-map.html`, { waitUntil: "load" });
     await page.evaluate(DETECTORS);
     await page.waitForTimeout(500);
     const pc = await page.evaluate(() => {
@@ -264,10 +275,13 @@ try {
     const errCtx = await ctxFor(browser, { auth: "student", lang: "en", width: 390, height: 844, theme: "night" });
     const ep = await errCtx.newPage(); const errs = [];
     ep.on("pageerror", (e) => errs.push(e.message));
-    await ep.goto(`${base}/app/ldog-study.html`, { waitUntil: "load" });
+    await ep.goto(`${base}/app/journey-map.html`, { waitUntil: "load" });
     await ep.evaluate(() => setTimeout(() => { throw new Error("injected"); }, 0));
     await ep.waitForTimeout(300);
     check("POSITIVE CONTROL errors: an injected page error is seen", errs.some((m) => /injected/.test(m)));
+    await ep.goto(`${base}/app/ldog-study.html`, { waitUntil: "load" });
+    await ep.waitForURL(/\/app\/(index\.html)?$/, { timeout: 15000 }).catch(() => {});
+    check("ldog-study.html (off QR, the Owner, 13 Dec 2026) sends the reader to the front page", /\/app\/(index\.html)?$/.test(new URL(ep.url()).pathname), ep.url());
     await errCtx.close();
   }
 
