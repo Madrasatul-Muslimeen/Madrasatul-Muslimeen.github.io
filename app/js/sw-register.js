@@ -30,6 +30,7 @@
 // a stale worker serving a stale cache forever.
 import { t } from "./i18n.js";
 import { isZabReady } from "./zab-readiness.js";
+import { wireUserGuideLinks } from "./user-guide-window.js";
 
 const KILL_SWITCH_KEY = "mm_disable_service_worker";
 
@@ -141,6 +142,9 @@ function announceUpdate() {
  * person actually asked for is already usable.
  */
 export function registerServiceWorker() {
+  // User Guide (the Owner, 27 Dec 2026): Home ▸ 📖 User Guide opens as a side window on a computer. One listener, no imports;
+  // the window's own code loads only when it is opened (user-guide-window.js).
+  wireUserGuideLinks();
   // Zab round Z2 (PCF J25): this is the one function every page already calls, so it carries the Zab bar's
   // mount -- ONE place, not pasted into each page. zab-readiness.js is pure and tiny; the bar's own code is
   // fetched ONLY when the gate is open, so a shut gate costs a page nothing and shows nothing (I9).
