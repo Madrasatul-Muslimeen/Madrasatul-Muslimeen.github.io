@@ -316,7 +316,7 @@ function actionRowDefs({ isBookmarked, isSelf, noteWhy, hasPosterNote = null }) 
       ? { attr: "data-ayah-sheet-note data-ayah-sheet-note-new", icon: "📝", short: t("Note"), label: t("Take Note"), title: t("You don't have a Note on this āyah yet."), disabled: !isSelf, hint: isSelf ? "" : noteWhy }
       : { attr: "data-ayah-sheet-note", icon: "📝", short: t("Note"), label: t("Note & more…"), disabled: !isSelf, hint: isSelf ? "" : noteWhy },
     // MSA · QR phone layout part 2 (the Owner, 11 Nov 2026): the Writing sheet for this āyah, beside Note.
-    { attr: "data-ayah-sheet-writing", icon: "✍", short: t("Writing sheet"), label: t("Writing sheet") },
+    { attr: "data-ayah-sheet-writing", icon: "✍", short: titleText("menu.writing", t("Writing sheet"), getAppLang()), label: titleText("menu.writing", t("Writing sheet"), getAppLang()) },
     { attr: "data-ayah-sheet-qcr", icon: "📚", short: t("QCR"), label: t("QCR collection(s)…") },
     { attr: "data-ayah-sheet-bookmark", icon: isBookmarked ? "★" : "🔖", short: isBookmarked ? t("Bookmarked") : t("Bookmark"), label: isBookmarked ? t("Remove bookmark") : t("Bookmark this āyah") },
     { attr: "data-ayah-sheet-poster", icon: "🖨", short: t("Poster"), label: t("Make a poster") },

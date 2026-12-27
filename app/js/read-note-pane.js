@@ -170,7 +170,7 @@ function syncHostedTabs() {
   const sent = `${on}|${track}`; // the words change with the unit too, so the page inside is told again when they do
   if (sent === hostedSent) return;
   hostedSent = sent;
-  toFrame({ type: "mmsa-pane-tabs", on, notes: t("Notes"), track });
+  toFrame({ type: "mmsa-pane-tabs", on, notes: titleText("menu.notes", t("Notes"), getAppLang()), track });
 }
 /** J71: a wide bar carries the search box itself; a narrow one a 🔍 that opens it in the title's place. */
 function paintFindPlace() {
@@ -273,14 +273,14 @@ function build() {
     for (const m of w) frame.contentWindow?.postMessage(m, location.origin);
     hostedSent = null; syncHostedTabs(); // J71: a (re)loaded page is told again where its tabs go
   });
-  frame.title = t("Notes");
+  frame.title = titleText("menu.notes", t("Notes"), getAppLang());
   // Decision 95: "Track this āyah becomes a tab of the pane". The tab offers the Read view's own three Approach
   // actions for this āyah (the same cards and the same records, 👥 included); each closes the pane and leaves a
   // "Back to Notes on …" way back to it (decision 86). Nothing here records anything itself.
   tabs = document.createElement("div");
   tabs.className = "rnp-tabs";
   tabs.setAttribute("role", "tablist");
-  for (const [key, label] of [["notes", `📝 ${t("Notes")}`], ["track", `✅ ${trackLabel()}`]]) {
+  for (const [key, label] of [["notes", `📝 ${titleText("menu.notes", t("Notes"), getAppLang())}`], ["track", `✅ ${trackLabel()}`]]) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "rnp-tab";
@@ -433,8 +433,8 @@ async function relabel() {
   await new Promise((r) => setTimeout(r, 0)); // ...and the page has handed over its relabelled unit (relabelReadNotePane)
   for (const [el, key] of [[pane.querySelector(".rnp-close"), "Close"], [pane.querySelector("[data-rnp-journey]"), "Open in Mapping My Journey"], [findBtn, "Find a note in Mapping My Journey to attach"]]) { el.setAttribute("aria-label", t(key)); el.title = t(key); }
   findInput.setAttribute("aria-label", t("Find a note in Mapping My Journey to attach"));
-  frame.title = t("Notes");
-  tabs.querySelector('[data-rnp-tab="notes"]').textContent = `📝 ${t("Notes")}`;
+  frame.title = titleText("menu.notes", t("Notes"), getAppLang());
+  tabs.querySelector('[data-rnp-tab="notes"]').textContent = `📝 ${titleText("menu.notes", t("Notes"), getAppLang())}`;
   tabs.querySelector('[data-rnp-tab="track"]').textContent = `✅ ${trackLabel()}`;
   results.hidden = true;
   if (unit) paint();

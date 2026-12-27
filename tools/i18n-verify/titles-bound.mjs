@@ -6,7 +6,8 @@ import { TITLES } from "../../app/js/titles.js";
 
 const FILES = ["app/quranrevival.html", "app/js/unit-card.js", "app/js/ayah-action-sheet.js", "app/js/read-note-pane.js", "app/js/marks-ui.js", "app/js/quran-word-card.js", "app/js/bangla-words-ui.js"];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const names = Object.values(TITLES).flatMap((d) => [d.en, ...(d.alsoEn ?? [])]);
+// A name that is also an ordinary word (alsoWord: "Approach", "Root"…) is not scanned; its menu or tab must carry it.
+const names = Object.values(TITLES).filter((d) => !d.alsoWord).flatMap((d) => [d.en, ...(d.alsoEn ?? [])]);
 let bad = [], seen = 0;
 for (const f of FILES) {
   let src = fs.readFileSync(f, "utf8");
@@ -24,6 +25,10 @@ for (const f of FILES) {
       }
     }
   });
+}
+const all = FILES.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+for (const [id, d] of Object.entries(TITLES)) {
+  if (d.alsoWord && !all.includes(`data-title-id="${id}"`) && !all.includes(`titleT("${id}"`)) bad.push(`${id} is on no tab or menu`);
 }
 // The positive control: the scan must really be finding titles.
 if (seen < 8) bad.push(`only ${seen} mentions found: the scan is broken`);

@@ -7177,7 +7177,7 @@
         <div id="wheelBar" class="wheel-bar" role="toolbar" aria-label="Wheel actions">
           <div class="wheel-bar-groups">
             <div class="wheel-bar-group wheel-bar-g1">
-              <button type="button" id="wbRead" class="wheel-bar-btn" data-wb="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wheel-bar-word">Read</span></button>
+              <button type="button" id="wbRead" class="wheel-bar-btn" data-wb="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wheel-bar-word" data-title-id="menu.read">Read</span></button>
               <button type="button" id="wbUnit" class="wheel-bar-btn" data-wb="unit" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelUnit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="currentColor"/></svg><span class="wheel-bar-word">Choose a Unit</span></button>
               <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word" data-title-id="approach.take">Take an Approach</span></button>
             </div>
@@ -7235,7 +7235,7 @@
           <div class="wheel-kind-row" id="wheelKindRow">
             <div id="wheelKindSwitch" class="wheel-look-switch" role="group" aria-label="Which Wheel">
               <button type="button" class="wheel-look-btn" data-wheel-kind="approaches" aria-pressed="true">Approaches</button>
-              <button type="button" class="wheel-look-btn" data-wheel-kind="vocab" aria-pressed="false">Vocabulary</button>
+              <button type="button" class="wheel-look-btn" data-wheel-kind="vocab" aria-pressed="false" data-title-id="menu.vocabulary">Vocabulary</button>
               <button type="button" class="wheel-look-btn" data-wheel-kind="marks" aria-pressed="false">Difficulty Level</button><!-- PCF MSA J03 K2; the Owner, 13 Nov 2026: "Mark (which is actually the Difficulty Level, write it so)" -->
             </div>
             <div class="wheel-look-switch" data-vocab-fill-switch role="group" aria-label="How a segment fills" hidden>
@@ -7392,7 +7392,7 @@
                Choose a Unit | Know Your Status. -->
           <div id="wheelIntroSettled" class="wheel-intro-settled" hidden>
             <button type="button" id="readContentsBtn" class="wheel-intro-capsule wheel-unit-capsule" aria-haspopup="dialog">
-              <span class="wheel-unit-capsule-word">Read</span>
+              <span class="wheel-unit-capsule-word" data-title-id="menu.read">Read</span>
             </button>
             <span class="bar-palette-wrap wheel-unit-wrap" data-bar-palette-wrap="wheelUnit">
               <button type="button" id="wheelUnitBtn" class="wheel-intro-capsule wheel-unit-capsule bar-palette-toggle"
@@ -7440,7 +7440,7 @@
                      Study options' own Read/Play handlers (drillReadBtn,
                      drillPlayBtn); see the listeners beside the mirrors. -->
                 <div class="wheel-unit-go">
-                  <button type="button" id="wheelUnitReadBtn" class="wheel-unit-go-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8zm-.75 1.9v8.1c-1.3-.6-2.9-.9-4.75-1V6.4c1.85.1 3.45.5 4.75 1.3z"/></svg><span>Read</span></button>
+                  <button type="button" id="wheelUnitReadBtn" class="wheel-unit-go-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8zm-.75 1.9v8.1c-1.3-.6-2.9-.9-4.75-1V6.4c1.85.1 3.45.5 4.75 1.3z"/></svg><span data-title-id="menu.read">Read</span></button>
                   <button type="button" id="wheelUnitPlayBtn" class="wheel-unit-go-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play</span></button>
                 </div>
               </div>
@@ -7684,7 +7684,7 @@
           <div id="readQuickRow" data-zab-lift>
             <button type="button" class="rq-menu-btn" data-rq-menu aria-haspopup="true" aria-expanded="false">Study<span aria-hidden="true">▾</span></button>
             <div class="rq-items" data-rq-items>
-              <button type="button" class="rq-btn" id="readQuickNoteBtn">Notes</button>
+              <button type="button" class="rq-btn" id="readQuickNoteBtn" data-title-id="menu.notes">Notes</button>
               <button type="button" class="rq-btn" id="readQuickTrackBtn">Record</button>
               <button type="button" class="rq-btn" id="readQuickApproachBtn">Approach</button>
             </div>
@@ -7880,7 +7880,7 @@
            900px (see the CSS) so nothing here changes for phone/tablet. -->
       <div id="exploreView" hidden>
         <div id="exploreBar">
-          <span class="popup-title-label">Explore</span>
+          <span class="popup-title-label" data-title-id="tab.explore">Explore</span>
           <div class="explore-palette-row">
             <button type="button" class="explore-palette-btn on" id="explorePaletteQuranBtn" data-explore-mode="quran" aria-pressed="true">Quran</button>
             <button type="button" class="explore-palette-btn" id="explorePaletteQcrBtn" data-explore-mode="qcr" aria-pressed="false">QCR</button>
@@ -8658,19 +8658,19 @@
              from what already renders as the landing screen -- clicking a
              slice or a list row still hands off to Note, exactly as today
              (jumpToApproach() -> openNoteView()). -->
-        <button type="button" class="qr-tab qr-tab-view" id="tabApproachBtn" aria-controls="wheelSection" aria-pressed="true">Approach</button>
+        <button type="button" class="qr-tab qr-tab-view" id="tabApproachBtn" aria-controls="wheelSection" aria-pressed="true" data-title-id="tab.approach">Approach</button>
         <div id="studyPillarWrap">
-          <button type="button" class="qr-tab" id="tabStudyBtn" aria-haspopup="menu" aria-controls="studyPillarMenu" aria-expanded="false" aria-pressed="false">Study</button>
+          <button type="button" class="qr-tab" id="tabStudyBtn" aria-haspopup="menu" aria-controls="studyPillarMenu" aria-expanded="false" aria-pressed="false" data-title-id="tab.study">Study</button>
           <div id="studyPillarMenu" role="menu" aria-labelledby="tabStudyBtn" hidden>
-            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span>Read</button>
-            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18"/><path d="M13 8l2 0"/><path d="M13 12l2 0"/></svg></span>Notes</button>
+            <button type="button" class="study-pillar-action" id="tabReadBtn" data-study-action="read" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span data-title-id="menu.read">Read</span></button>
+            <button type="button" class="study-pillar-action" id="tabNoteBtn" data-study-action="note" role="menuitem" aria-controls="readView"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18"/><path d="M13 8l2 0"/><path d="M13 12l2 0"/></svg></span><span data-title-id="menu.notes">Notes</span></button>
             <!-- Issue #421, Owner's answer 30 Sep 2026 ("Both"): the Writing sheet
                  lives here for every reader at every width, and ALSO on the Read
                  and Note bars wherever the bar can hold it without a new line
                  (fitBarButton() below). -->
-            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span class="spa-ico spa-ico-emoji" aria-hidden="true">✍ </span>Writing sheet</button>
-            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span>Vocabulary</button>
-            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span>Options</button>
+            <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span class="spa-ico spa-ico-emoji" aria-hidden="true">✍ </span><span data-title-id="menu.writing">Writing sheet</span></button>
+            <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span><span data-title-id="menu.vocabulary">Vocabulary</span></button>
+            <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span><span data-title-id="menu.options">Options</span></button>
           </div>
         </div>
         <!-- Ayah Collections round 2 -- Explore stops being a small drawer
@@ -8678,7 +8678,7 @@
              entire screen") and becomes a fourth full-#stage view, exactly
              the same "tap the open tab to close it" idiom Read/Note/Approach
              already use. -->
-        <button type="button" class="qr-tab qr-tab-view" id="tabExploreBtn" aria-controls="exploreView" aria-pressed="false">Explore</button>
+        <button type="button" class="qr-tab qr-tab-view" id="tabExploreBtn" aria-controls="exploreView" aria-pressed="false" data-title-id="tab.explore">Explore</button>
         <!-- Issue #257 (24 Sep 2026) -- the Owner's own instruction: "Folder
              should be built/accessible from the Mapping tab." The real
              screen (app/journey-map.html) has existed since v08.37; this
@@ -8691,7 +8691,7 @@
              view switch -- no aria-pressed, and nothing here loads until
              pressed, so nothing joins the Quran Study startup path (I9). -->
         <!-- v16.75 (the Owner, for a Bangla reader): the tab reads "The Map" ("মানচিত্র"); its title keeps the page's full name. -->
-        <button type="button" class="qr-tab qr-tab-view" id="tabJourneyBtn" title="Mapping My Journey">The Map</button>
+        <button type="button" class="qr-tab qr-tab-view" id="tabJourneyBtn" title="Mapping My Journey" data-title-id="tab.map">The Map</button>
       </div>
       <div id="unitLabel"></div>
     </div><!-- /#dock -->
@@ -8828,7 +8828,7 @@
         <button type="button" id="readContentsBookmarkBtn" class="rc-home-btn rc-bm-btn"><span aria-hidden="true">🔖</span></button>
         <!-- The Owner, 13 Dec 2026 (a phone photo): the plain "Read" here did nothing and sat among the buttons as if it were
              one. It stays only for screen readers, as the name of this list (aria-labelledby above). -->
-        <h2 id="readContentsTitle" class="sr-only">Read</h2>
+        <h2 id="readContentsTitle" class="sr-only" data-title-id="menu.read">Read</h2>
         <!-- Owner, 2 Oct 2026 (a phone photo of this list): "Enable a way to
              move to home (page landing) from here." -->
         <span class="rc-header-actions">
@@ -14194,7 +14194,7 @@
     /** QR A2 (the Owner, 5 Dec 2026): on a walk over ONE āyah, three buttons beside its "Ayah N" pill: its Āyah card, the ONE Ayah View, its Mushaf page. */
     function walkGoButtonsHtml() {
       const b = (go, icon, word, label) => `<button type="button" data-aw-go="${go}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><span aria-hidden="true">${icon}</span>${escapeHtml(word)}</button>`;
-      return `<span class="aw-go">${b("card", "🎴", t("Ayah Card"), t("Open this āyah's card"))}${b("read", "📖", t("Read"), t("ONE Ayah View"))}${b("mushaf", "📜", t("Mushaf"), t("Mushaf view"))}</span>`;
+      return `<span class="aw-go">${b("card", "🎴", t("Ayah Card"), t("Open this āyah's card"))}${b("read", "📖", titleT("menu.read", t("Read")), t("ONE Ayah View"))}${b("mushaf", "📜", t("Mushaf"), t("Mushaf view"))}</span>`;
     }
     /** Leaves the walk for the āyah's card, the ONE Ayah View or its Mushaf page, with "Back to the walk" (the way-back law): back restores the view the
         reader was on (stage, Mushaf tick, Read on) and reopens the walk at the same screen. */
@@ -15919,7 +15919,7 @@
     }
 
     function renderReadContents() {
-      document.getElementById("readContentsTitle").textContent = t("Read");
+      document.getElementById("readContentsTitle").textContent = titleT("menu.read", t("Read"));
       setRecentOpen(false); readContentsLastBtn.querySelector(".rc-home-word").textContent = t("Last read"); readContentsLastBtn.setAttribute("aria-label", t("Last read"));
       document.getElementById("readContentsCloseBtn").setAttribute("aria-label", t("Close"));
       document.getElementById("readContentsHomeBtn").setAttribute("aria-label", t("Home"));
@@ -20526,14 +20526,14 @@
         close: t("Close word card"),
         ayahActionsButton: t("This āyah ⋯"),
         wbw: t("WbW"),
-        basic: t("Family"),
-        intermediate: rootTabName(),
-        tasrif: t("Taṣrīf"),
-        depth: t("Depth"),
+        basic: titleT("level.family", t("Family")),
+        intermediate: titleT("level.root", rootTabName()),
+        tasrif: titleT("level.tasrif", t("Taṣrīf")),
+        depth: titleT("level.depth", t("Depth")),
         wbwFull: t("Word by word"),
-        basicFull: t("Family"),
-        intermediateFull: rootTabName(),
-        tasrifFull: t("Taṣrīf"),
+        basicFull: titleT("level.family", t("Family")),
+        intermediateFull: titleT("level.root", rootTabName()),
+        tasrifFull: titleT("level.tasrif", t("Taṣrīf")),
         depthFull: t("Arabic in Depth"),
         tabSubWbw: t("the word here"),
         tabSubIntermediate: t("where it comes from"),
@@ -20567,7 +20567,7 @@
         doesDone: t("the one it is done to"),
         tasrifGated: t("Saving Taṣrīf marks waits for one settings step by the Owner."),
         tasrifNotApplicable: t("Not applicable"),
-        levelNameTasrif: t("Taṣrīf"),
+        levelNameTasrif: titleT("level.tasrif", t("Taṣrīf")),
         stepByStep: t("Step-by-Step Learning"),
         meaningsOfWord: t("Meanings of this word, {word}"),
         meaningsOfWordNote: t("How the Qur'an's word-by-word translation renders it, grouped by its main English word."),
@@ -20978,9 +20978,9 @@
         familyGroupReach: t("→ Words known +{n}"),
         percentCircleLabel: t("{percent}%"),
         levelNameWbw: t("WbW"),
-        levelNameBasic: t("Family"),
-        levelNameIntermediate: rootTabName(),
-        levelNameDepth: t("Depth"),
+        levelNameBasic: titleT("level.family", t("Family")),
+        levelNameIntermediate: titleT("level.root", rootTabName()),
+        levelNameDepth: titleT("level.depth", t("Depth")),
         knownThroughBasicGroup: t("Known through its meaning group (Family: same meaning)"),
         knownThroughDepthRoot: t("Known through the root {root} (Depth: same root)"),
         knownThroughIntermediateRoot: t("Known through the root {root} (Root: every meaning of the root)"),
@@ -22912,7 +22912,7 @@
       const knownTotal = rows.reduce((n, r) => n + (lnIsKnown(r) ? 1 : 0), 0);
       const range = learnNextStep ? stepRange(learnNextStep, learnNextOnlyNew) : null;
       const view = visibleRows(rows, lnIsKnown, { hideKnown: learnNextHide, shown: learnNextShown, range });
-      const levelNames = { wbw: t("WbW"), intermediate: rootTabName(), basic: t("Family"), tasrif: t("Taṣrīf"), depth: t("Depth") };
+      const levelNames = { wbw: t("WbW"), intermediate: titleT("level.root", rootTabName()), basic: titleT("level.family", t("Family")), tasrif: titleT("level.tasrif", t("Taṣrīf")), depth: t("Depth") };
       const levelSwitch = learnNextLevelsAvailable().length > 1
         ? `<div class="ln-levels" role="group" aria-label="${escapeHtml(t("Arabic learning level"))}" data-ln-levels>${learnNextLevelsAvailable().map((l) => `<button type="button" class="ln-level" data-ln-level="${l}" aria-pressed="${l === level}">${escapeHtml(levelNames[l])}</button>`).join("")}</div>`
         : "";
@@ -22935,7 +22935,7 @@
         showing = `<div class="ln-showing" data-ln-showing><span>${escapeHtml(t("Showing {what} · together {p}% of the Qur'an", { what, p: num(step.p.toFixed(1)) }))}</span>` +
           `<span class="ln-seg" role="group" aria-label="${escapeHtml(t("Which words"))}"><button type="button" data-ln-new="0" aria-pressed="${!learnNextOnlyNew}">${escapeHtml(t("All {n}", { n: grouped(learnNextStep) }))}</button>` +
           `<button type="button" data-ln-new="1" aria-pressed="${learnNextOnlyNew}"${newCount === learnNextStep ? " disabled" : ""}>${escapeHtml(t("Only the new {n}", { n: grouped(newCount) }))}</button></span></div>` +
-          (isWbw ? `<div class="ln-vocab" role="group" aria-label="${escapeHtml(t("Vocabulary"))}"><button type="button" class="ln-vbtn" data-ln-vocab="learn">${escapeHtml(t("Learn"))}</button><button type="button" class="ln-vbtn" data-ln-vocab="practise">${escapeHtml(t("Practise"))}</button><button type="button" class="ln-vbtn" data-ln-vocab="test">${escapeHtml(t("Step test"))}</button></div>` : "");
+          (isWbw ? `<div class="ln-vocab" role="group" aria-label="${escapeHtml(titleT("menu.vocabulary", t("Vocabulary")))}"><button type="button" class="ln-vbtn" data-ln-vocab="learn">${escapeHtml(t("Learn"))}</button><button type="button" class="ln-vbtn" data-ln-vocab="practise">${escapeHtml(t("Practise"))}</button><button type="button" class="ln-vbtn" data-ln-vocab="test">${escapeHtml(t("Step test"))}</button></div>` : "");
       }
       const list = view.rows.map((r) => {
         const known = lnIsKnown(r);
@@ -22960,7 +22960,7 @@
             // (3) the coverage grid (closed). The other tabs keep their open layout.
             ? lnBlocksHtml([
                 ["intro", t("About"), `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>`],
-                ["badge", t("Vocabulary"), vocabBadgeHtml()],
+                ["badge", titleT("menu.vocabulary", t("Vocabulary")), vocabBadgeHtml()],
                 ["grid", t("Coverage"), `<div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`],
                 ["groups", t("Word groups"), wordGroupsBodyHtml()]])
             : `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
@@ -23480,7 +23480,7 @@
       const stepName = v.step ? (v.onlyNew ? t("words {a}–{b}", { a: g(stepRange(v.step, true).from), b: g(v.step) }) : t("the first {n} words", { n: g(v.step) })) : "";
       let body = "";
       if ((v.mode === "play" || v.mode === "word") && !v.questions[v.i]) {
-        el.innerHTML = head(t("Vocabulary")) + `<div class="vo-body"><p class="vo-note">${escapeHtml(t("Saving…"))}</p></div>`;
+        el.innerHTML = head(titleT("menu.vocabulary", t("Vocabulary"))) + `<div class="vo-body"><p class="vo-note">${escapeHtml(t("Saving…"))}</p></div>`;
       } else if (v.mode === "menu") {
         const kinds = PRACTICE_KINDS.map((k) => `<button type="button" class="vo-kind" data-vo="start" data-kind="${k}">${escapeHtml(t(VOCAB_KIND_NAME[k]))}</button>`).join("");
         body = `<p class="vo-note">${escapeHtml(t("Practise {what}", { what: stepName }))}</p><div class="vo-kinds">${kinds}</div>
@@ -23547,7 +23547,7 @@
         body = `${line}${more}${again}<button type="button" class="vo-next vo-done" data-vo="${done}">${escapeHtml(t("Done"))}</button>`;
         el.innerHTML = head(v.review ? t("Review") : v.test ? t("Step test") : t("Score"), done) + `<div class="vo-body">${body}</div>`;
       }
-      el.setAttribute("aria-label", t("Vocabulary"));
+      el.setAttribute("aria-label", titleT("menu.vocabulary", t("Vocabulary")));
     }
 
     async function openWordOccurrenceAt(surah, ayah, position, view, restore = null) {
@@ -25844,8 +25844,8 @@
     }
     function studyGroupHtml() {
       const tileHtml = (act, glyph, label, full) => `<button type="button" class="qm-item qm-tile" data-qm-act="${act}" title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"><span class="qm-glyph" aria-hidden="true">${glyph}</span><span class="qm-label">${escapeHtml(label)}</span></button>`;
-      return `<div class="qm-group qm-study" role="group" aria-label="${escapeHtml(t("Study"))}">
-        <div class="qm-group-title">${escapeHtml(t("Study"))}</div>
+      return `<div class="qm-group qm-study" role="group" aria-label="${escapeHtml(titleT("tab.study", t("Study")))}">
+        <div class="qm-group-title">${escapeHtml(titleT("tab.study", t("Study")))}</div>
         <div class="qm-places">${STUDY_PLACE_IDS.map((id) => `<select class="qm-place" data-qm-place="${id}" hidden></select>`).join("")}</div>
         <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), titleT("approach.take", t("Take an Approach")))}${tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress")))}${tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")))}</div>
       </div>${showGroupHtml()}`;
@@ -30394,7 +30394,7 @@
       // 10 Oct 2026: 📝 sits inside ⋯ below 900px, so its count rides on ⋯ too.
       const toolsBadge = readToolsBtn?.querySelector(".read-tools-count");
       if (toolsBadge) { toolsBadge.hidden = !n; toolsBadge.textContent = n ? num(n) : ""; }
-      const name = u ? t("Notes on {unit}", { unit: u.label }) : t("Notes");
+      const name = u ? t("Notes on {unit}", { unit: u.label }) : titleT("menu.notes", t("Notes"));
       readNotesBtn.setAttribute("aria-label", n ? `${name} (${num(n)})` : name);
       readNotesBtn.setAttribute("title", name);
       readNotesBtn.setAttribute("aria-expanded", String(!!readNotePaneMod?.isReadNotePaneOpen()));
@@ -30585,7 +30585,7 @@
       if (!has) return;
       tile.removeAttribute("data-qm-note-new");
       const lab = tile.querySelector(".qm-label");
-      if (lab) lab.textContent = t("Notes"); else tile.textContent = `📝 ${t("Note & more…")}`;
+      if (lab) lab.textContent = titleT("menu.notes", t("Notes")); else tile.textContent = `📝 ${t("Note & more…")}`;
       const tiles = wrap.querySelector(".qm-tiles");
       if (tiles && !tiles.querySelector("[data-qm-note-add]")) {
         const add = document.createElement("button");
@@ -30957,7 +30957,7 @@
         <div class="opt-bar opt-bar-listen">
           <div class="opt-cell opt-cell-num"><label for="drillRepeatSelect">${t("Repeat")}</label><select id="drillRepeatSelect">${[1, 2, 3, 5, 10].map((n) => `<option value="${n}">${num(n)}×</option>`).join("")}</select></div>
           <div class="opt-cell opt-cell-mode"><label for="drillModeSelect">${t("Mode")}</label><select id="drillModeSelect"><option value="each">${t("Each Ayah")}</option><option value="whole">${t("Whole Unit")}</option></select></div>
-          <div class="opt-cell opt-cell-actions"><label class="opt-actions-spacer">&nbsp;</label><div class="opt-actions"><label class="loop-inline"><input type="checkbox" id="loopToggle" /> ${t("Loop")}</label><button type="button" class="opt-btn-inline opt-act-btn" id="drillReadBtn">📖 ${t("Read")}</button><button type="button" class="opt-btn-inline opt-act-btn" id="drillPlayBtn">▶ ${t("Play")}</button></div></div>
+          <div class="opt-cell opt-cell-actions"><label class="opt-actions-spacer">&nbsp;</label><div class="opt-actions"><label class="loop-inline"><input type="checkbox" id="loopToggle" /> ${t("Loop")}</label><button type="button" class="opt-btn-inline opt-act-btn" id="drillReadBtn">📖 ${titleT("menu.read", t("Read"))}</button><button type="button" class="opt-btn-inline opt-act-btn" id="drillPlayBtn">▶ ${t("Play")}</button></div></div>
         </div>`;
 
       const drillReciterChecks = document.getElementById("drillReciterChecks");
@@ -31397,7 +31397,7 @@
       const info = currentUnitInfo();
       if (info.unitType !== "ayah") return;
       // The way back: the pop-up closes onto the Read view at this same āyah (the tools card closed on the tap).
-      openQcrPopup(info.unitKey, { backLabel: t("Read") });
+      openQcrPopup(info.unitKey, { backLabel: titleT("menu.read", t("Read")) });
     });
     readAttachAsmaBtn.addEventListener("click", () => {
       openAsmaXAttachPopover({ prefillRef: asmaRefTextFor(currentSurahNum, currentAyahNum) });
