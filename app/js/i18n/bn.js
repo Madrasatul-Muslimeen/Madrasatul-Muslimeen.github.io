@@ -3203,6 +3203,8 @@ export const BN = {
   "New folders go here": "নতুন ফোল্ডার এখানে যাবে",
   "Rename this folder": "এই ফোল্ডারের নাম পরিবর্তন করুন",
   "Search folders and Notes…": "ফোল্ডার ও নোট খুঁজুন…",
+  "The folders around “{name}”": "“{name}”-এর চারপাশের ফোল্ডার",
+  "Back to results": "ফলাফলে ফিরে যান",
   "Show numbers": "নম্বর দেখান",
   "Smaller text": "ছোট লেখা",
   "Larger text": "বড় লেখা",
@@ -5548,6 +5550,8 @@ export const BN = {
   "📊 Study time": "📊 পড়াশোনার সময়",
   // Version History (the Owner, 25 Dec 2026): Home menu ▸ 🆕 Version History.
   "🆕 Version History": "🆕 সংস্করণের ইতিহাস",
+  // User Guide (the Owner, 27 Dec 2026): Home menu ▸ 📖 User Guide.
+  "📖 User Guide": "📖 ব্যবহারের নির্দেশিকা",
   "💬 Feedback": "💬 মতামত",
   "MMSA — Study time": "MMSA — পড়াশোনার সময়",
   "MMSA — Privacy": "MMSA — গোপনীয়তা",

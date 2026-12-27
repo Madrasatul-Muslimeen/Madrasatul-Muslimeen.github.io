@@ -337,7 +337,7 @@ export function createNoteViews(host) {
     e.lastContent = cur;
     if (cur.title === e.baseTitle && cur.bodyHtml === e.baseBody) { clearDraft(e.noteId); return; }
     writeEditDraft(e, cur); // the device copy first, always
-    if (!host.ready()) return; // §5.1: never before the data has loaded
+    if (!mayEdit(getNote(e.noteId) ?? { noteId: e.noteId })) return; // §5.1: never before the data has loaded (the new Note excepted)
     if (e.conflict) return;
     if (e.saving) { e.again = true; return; }
     e.saving = true;
@@ -1077,8 +1077,11 @@ export function createNoteViews(host) {
     if (el.scrollHeight) el.style.height = `${el.scrollHeight + (el.offsetHeight - el.clientHeight)}px`;
   }
   /** Begin editing `note`; `draft` (a restored local draft) replaces the stored text in the editor but never the baseline it is compared with. */
+  /** Editing waits for the page's full load, except a Note the page says may be written at once (journey-map's new Note from the
+      opener: the Owner, 27 Dec 2026, "do not even let it wait for folder list to open"). A page that says nothing is as before. */
+  const mayEdit = (note) => host.ready() || !!(note && host.editableEarly?.(note));
   function startEdit(v, note, draft = null) {
-    if (v.ed || !host.ready()) return;
+    if (v.ed || !mayEdit(note)) return;
     v.ed = { view: v, noteId: note.noteId, baseRevisionId: note.currentRevisionId, baseTitle: (note.title ?? "").trim(), baseBody: normBody(note.bodyHtml) };
     v.editTitleEl.value = draft ? draft.title : (note.title ?? "");
     v.editTitleEl.hidden = false;
