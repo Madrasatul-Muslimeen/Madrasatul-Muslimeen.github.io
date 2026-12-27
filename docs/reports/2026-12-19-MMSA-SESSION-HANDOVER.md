@@ -14,26 +14,22 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, 3:50 pm Sydney)
+## Where things stand (27 Dec 2026, 5:57 pm Sydney)
 
-- **Live:** v17.47 on `main` (#2184, released directly by another session). **Next free version: v17.48** (re-read `main`).
-  Released by `session_01PL2xbLW4...`: v17.41 (Hadith chapter names), v17.44 (J192 opening chips), v17.45 (Stumble lists
-  on a phone), v17.46 (teacher empty marked line); #2187 tests and #2192 (📌 title rule) merged. Headless browsers only.
-- **Architect:** the session this handover started (📌 in its title).
+- **Live:** v17.48 on `main` (#2195; J195 stage 1, #2193). **Next free version: v17.49** (re-read `main`).
+- **Architect:** `session_01PL2xbKeUjSgokZ215r9JZr` (📌 in its title).
 - **Release helper:** `allocate-version.py`, `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
   after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures
   commit that runs no CI: pin the merge to it. In merge conflicts take `--theirs` for `app/offline-files.json` and
   regenerate; give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
-- **Leads:** 📌 QR Lead 27 (`session_01PL2xbJMVFZiuDHGPettypz`, J195 stage 1). 📌 Hadith Lead 26L
-  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`). Tell both the new Architect's id.
+- **QR verify on clean main** fails the same way in qr-offline, qr-root-offline, links, explore-asma-wheel,
+  range-bookmark, language, student and lang-switch (measured 27 Dec); upgrade-browser needs a QR clone.
+- **Leads:** 📌 QR Lead 27 (`session_01PL2xbJMVFZiuDHGPettypz`, J195). 📌 Hadith Lead 26L
+  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 
 ## Open pull requests and the queue, in order
 
-1. **#2193, J195 stage 1 (titles the Owner can edit, Word card panel): review by measurement and release as v17.48.**
-   QR Lead 27: new suite 56/56, mutations fail by name, other failures match clean main; its QR verify was still running.
-   CI state was "unstable" at handover. My conditions to the Lead: the titles read is after first paint and never blocks
-   (I9: the Owner has been told); a refused save reaches the reader (I15; `isAdmin()` is the legacy users-doc role, the
-   Owner may lack it); titles escaped; reset keeps the record (I4, I17); only the Owner sees the editor; no Rules change.
+1. **J195 stage 1 is released (v17.48); waiting for the Owner's phone check, then stages 2 to 4** (QR Lead 27 builds).
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
    job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Do not close J195.
 3. Never run the pipeline's publish. Leave #1454.
