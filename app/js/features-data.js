@@ -25,6 +25,29 @@ export const FEATURES = Object.freeze([
       ] },
     ],
   },
+  {
+    id: "attempts-background",
+    title: "Background of thought of the feature: counting attempts",
+    blocks: [
+      { p: "Planned, not built yet. This is the thinking behind it, so it can be discussed first." },
+      { h: "The thought" },
+      { p: "The small squares on the Āyah card show where each Approach stands, but not which Approach is which, or how many times you have tried it. Learning and Practising are attempts too, yet the app keeps only the latest one. Study is repetition, and the repetition is worth seeing." },
+      { h: "The idea" },
+      { ul: [
+        "Count every attempt at an Approach, on a word and on an āyah, and keep its date.",
+        "Show the number on the Approach, Word and Āyah cards.",
+        "Add it up by date in the weekly and monthly reports.",
+      ] },
+      { h: "Suggested rules" },
+      { ul: [
+        "One attempt is one press of Learning, Practising, Achieved or Mastered, one Mark as read, or one finished listening.",
+        "The same thing pressed again within 10 minutes counts once.",
+        "Clearing a status is not an attempt, and nothing is deleted.",
+        "A count never changes a status by itself: many attempts do not make something Achieved.",
+        "Counting would start from the day it is built.",
+      ] },
+    ],
+  },
 ]);
 
 /** The section, built with DOM nodes (text only, never markup). `el(tag, props, kids)` is the page's own maker. */
