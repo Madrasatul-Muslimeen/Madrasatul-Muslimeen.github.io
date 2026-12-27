@@ -5,7 +5,7 @@
 //   - visiting the address registers both workers, each active (/app/ and /);
 //   - an /app/ page is still controlled by /app/sw.js (the browser picks the longest scope), so QR's worker is unchanged;
 //   - offline (browser offline AND this suite's server stopped): the address and /index.html show the real front page
-//     (its title, its three cards, its styles applied, controlled by /root-sw.js), and tapping Quran Study opens it offline;
+//     (its title, its two cards since LDOG left QR on 13 Dec 2026, its styles applied, controlled by /root-sw.js), and tapping Quran Study opens it offline;
 //   - online, a NEW front page on the server reaches "/" on the next load (network first: a new version is never hidden);
 //   - /root-sw.js opens and writes no cache of its own (its source names no cache call; the site's caches are only
 //     /app/sw.js's qr-… ones);
@@ -148,8 +148,8 @@ async function run(width) {
     for (const at of ["/", "/index.html"]) {
       let f = null, why = "";
       try { await page.goto(`${base}${at}`, { waitUntil: "load", timeout: 15000 }); f = await page.evaluate(front); } catch (e) { why = String(e.message).split("\n")[0]; }
-      check(!!f && f.title === "QuranRevival" && f.cards.length === 3 && f.styled && f.text > 200,
-        `${tag} offline, ${at} shows the front page: title, 3 cards, styles applied`, why || JSON.stringify(f));
+      check(!!f && f.title === "QuranRevival" && f.cards.join(",") === "quranrevival.html,asma.html" && f.styled && f.text > 200,
+        `${tag} offline, ${at} shows the front page: title, 2 cards (Quran Study, Asma), styles applied`, why || JSON.stringify(f));
       check(f?.controller === `${base}/root-sw.js`, `${tag} offline, ${at} is answered by /root-sw.js (${(f?.controller || "none").replace(base, "")})`);
     }
     let opened = false, why = "";
