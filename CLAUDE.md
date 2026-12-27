@@ -64,6 +64,24 @@ Read this first, every session. It is the standing brief.
 > starts with "📌 "**; a session that hands over removes the mark from its own title; every successor's brief
 > carries this rule.
 
+> ## ⇢ NO JOB IS FORGOTTEN: THE JOB REGISTER (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
+>
+> The Owner: "Make sure everybody is working on the planned job. No jobs gets forgotten. All pending jobs must carry
+> forward to the next session and all new session should show what jobs they have."
+> - **One register:** the "Job register" table in the handover named in "READ THIS SECOND". Every open job is a row
+>   there, with its owner (Architect or a Lead), its state and its next step.
+> - **A new session's FIRST message to the Owner lists its jobs** from that register, in plain words, then starts work.
+> - **Before handing over or stopping**, a session updates its rows (a Lead sends its rows to the Architect) and puts
+>   them in its successor's brief. A row leaves only when the job is released or the Owner drops it.
+> - Nobody sits idle with a job that does not wait on the Owner. Every successor's brief carries this rule.
+
+> ## ⇢ SESSION LINK IN THE PMS (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
+>
+> The PMS "Architects" bar reads one list, `meta/sessions` (field `rows`). **Every MMSA session puts its own link in
+> it as part of its ONE PMS update**, never as an extra write: read the document, change only your own row's `url`
+> (`mmsa`, `mmsa-hadith`, `mmsa-dua`, `mmsa-health` or `qr`), keep every other row as it is, and pin `ifVersion`.
+> Every successor's brief carries this rule.
+
 > ## ⇢ WHO GIVES INSTRUCTIONS, AND WHO MERGES — READ THIS BEFORE ANYTHING ELSE
 >
 > **From 21 Sep 2026 this project runs an Architect/Builder loop.** The Owner

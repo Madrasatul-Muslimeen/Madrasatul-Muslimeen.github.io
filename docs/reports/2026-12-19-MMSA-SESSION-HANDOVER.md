@@ -14,23 +14,39 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, 17:09 UTC; 28 Dec, about 4:09 am Sydney)
+## Where things stand (27 Dec 2026, about 21:30 UTC; 28 Dec, Sydney)
 
-- **Live:** v17.55 on `main`, and QR serves v17.55 too. **Next free version: 17.56** (re-read `main`).
-- **Architect:** `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title).
-- **Leads:** 📌 QR Lead 30 (`session_01PL2xbJWNYtv45L7pkaMyD7`, holds J195 stage 3 and J196). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **QR rebuilds itself hourly** (its own workflow); GitHub can run it hours late. Check `quranrevival.github.io/app/js/qr-version.js` after a release.
-- **Known red on clean main** (as QR Lead 29 reported, not re-measured here): lang-switch 4 (Knowledge link not in Bangla),
-  read-bar-bookmark-layers 11, bookmark-open 8.
+- **Live:** v17.61 on `main`. **Next free version: 17.62** (re-read `main`: another session, from the Owner's account, also releases).
+- **Architect:** the successor of `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title); it cannot open further sessions.
+- **Leads:** 📌 QR Lead 31 (`session_01PL2xbNLGwhekG8Ju5LsMQw`): J196 stage 2b, J195 stage 3, J179 (Owner: b and Both).
+  📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Session links (the Owner, 28 Dec):** each session adds its own `meta/sessions` row in its one PMS update (CLAUDE.md).
+- **Session depth:** the current Architect and QR Lead 31 cannot open further sessions; the Owner starts the next by hand.
+- **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
+
+## Job register (every open job; updated 27 Dec 2026, about 22:05 UTC)
+
+| Job | Held by | State | Next step |
+|---|---|---|---|
+| J196 attempt counting | QR Lead 31 | stage 2b being built | then Page/Rukūʿ/Ḥizb/Sūrah cards, then weekly/monthly reports |
+| J195 editable titles | QR Lead 31 | stage 3 not started | menus and tabs; Owner checks on phone before stage 4; never close early |
+| J179 Asma study time | QR Lead 31 | queued | Owner answered: b and Both |
+| J152 People: Name column, edit and remove | Architect | not verified | the invites table already has a Name column: measure what is missing; "delete" means archive or revoke (Owner gate) |
+| J153 QR installable as an app | Architect | probably done (PCA J117 install, J163 card) | verify on the built QR, then close in the PMS with a Done line |
+| J106 Hadith Study page | Hadith Lead | 26L idle; its last work is released | open a fresh Lead only when there is work |
+| Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
+| Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
+| Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
+| Red on main: lang-switch 4, read-bar-bookmark-layers 11, bookmark-open 8 and others (see QR Lead brief) | Architect | not started | fix or re-baseline with reasons |
+| #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. **#2205** (bigger Home menu, another session, draft, numbers itself v17.53): when marked ready, review and release as the next free version.
-2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
-   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stages 1 (v17.48) and
-   2 (v17.54) released and confirmed by the Owner. Stage 3 (menus and tabs): QR Lead 30. Stage 4 after. Do not close J195.
-3. **J196** (attempt counting): approved by the Owner (27 Dec, as QR Lead 29 reported); QR Lead 30 builds it. A Rules need is reported first.
-4. The reading message "an āyah, a range or a whole surah" in `quranrevival.html` is stale (rukū' and page record too).
+1. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
+   job in its one PCF write. Stages 1 and 2 released and confirmed; stage 3 with QR Lead 31; stage 4 after. Do not close J195.
+2. **J196:** stage 1 (v17.56) and stage 2a (v17.61) released; QR Lead 31 continues. A Rules need is reported first.
+3. **J179:** answered; QR Lead 31 builds it.
+4. PMS page: v03.26 (pop-outs below the Architects bar), edited by this session on the Owner's word.
 5. Never run the pipeline's publish. Leave #1454.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
