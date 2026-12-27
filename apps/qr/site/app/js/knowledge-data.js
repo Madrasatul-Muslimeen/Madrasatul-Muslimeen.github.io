@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.48", date: "27 Dec 2026", lines: ["Title editing, stage 1: admins can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Also fixed: a ticked Allah's Names chip on the Word card was almost invisible."] },
   { v: "17.47", date: "27 Dec 2026", lines: ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "On a computer, the Āyah card's buttons (Back, Home, ×, Location, Ayah, ‹ ▶ › and ⋮) now sit in the Full text row, right above the āyah."] },
   { v: "17.44", date: "26 Dec 2026", lines: ["Aʿūdhu and Bismillah are now two closed chips at the start of a sūrah (At-Tawbah: Aʿūdhu alone); tap a chip to open it. In Al-Fātiḥah the Bismillah stays open, with an empty circle where its number was. (J192)."] },
   { v: "17.43", date: "26 Dec 2026", lines: ["In the Surah list, Page now comes right after Surah, and a 🔖 beside ← Back opens your Bookmarks. On the Āyah card, Mark Your Level of Understanding, Related hadith, Connected āyāt and Study Next, and on the Word card, How You Already Knew this Word, now sit under their titles with a switch, closed until you open them."] },

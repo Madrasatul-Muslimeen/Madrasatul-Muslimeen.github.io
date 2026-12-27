@@ -4853,6 +4853,7 @@
   /* The Owner, 18 Nov 2026: the Word card's "Already Known" group has the Vocab List's categories, which are long ("Words used in the Names in My Language"), so its chips wrap at their own width, not six in a row. */
   .quran-word-card .kg-row .we-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; grid-template-columns: none; }
   .quran-word-card .kg-row .we-btn { flex: 0 1 auto; width: auto; min-width: 0; min-height: 40px; padding: 0.25rem 0.65rem; font-size: 0.78rem; line-height: 1.2; overflow-wrap: normal; text-align: center; }
+  .wc-edit-titles { min-height: 44px; padding: 0 0.8rem; border-radius: 9px; border: 1px solid #c9a24a; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; margin-bottom: 0.4rem; align-self: flex-start; }
   .quran-word-card .kg-row .kg-show { border-style: dashed; cursor: default; }
   .quran-word-card .kg-row .kg-tick { border-style: dashed; cursor: pointer; min-height: 40px; }
   .quran-word-card .kg-row .kg-tick[aria-pressed="true"] { border-style: solid; }
@@ -7152,7 +7153,7 @@
               <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word">Take an Approach</span></button>
             </div>
             <div class="wheel-bar-group wheel-bar-g2">
-              <button type="button" id="wbStatus" class="wheel-bar-btn" data-wb="status" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="wheel-bar-word">Know Your Status</span></button>
+              <button type="button" id="wbStatus" class="wheel-bar-btn" data-wb="status" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="wheel-bar-word" data-title-id="status">Know Your Status</span></button>
               <button type="button" id="wbLegend" class="wheel-bar-btn wheel-bar-icon" data-wb="legend" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelLegend" aria-label="Legend" title="Legend"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
             </div>
           </div>
@@ -7426,7 +7427,7 @@
                  Page / Ruku') that opens the EXISTING Read view. Nothing is
                  fetched until it is pressed (I9). -->
             <button type="button" id="myStatusWideBtn" class="wheel-intro-capsule wheel-unit-capsule">
-              <span class="wheel-unit-capsule-word">Know Your Status</span>
+              <span class="wheel-unit-capsule-word" data-title-id="status">Know Your Status</span>
             </button>
           </div>
           <!-- Owner decision 51 -- three drawers under the Read bar: Wheel |
@@ -7614,8 +7615,8 @@
                reference beside it. -->
           <div id="readApproachBar" class="approach-bar" role="group" aria-label="Approach, progress and status">
             <button type="button" id="readBarTakeBtn" class="approach-bar-btn">Take an Approach</button>
-            <button type="button" id="readBarRecordBtn" class="approach-bar-btn">Record Your Progress</button>
-            <button type="button" id="readBarStatusBtn" class="approach-bar-btn">Know Your Status</button>
+            <button type="button" id="readBarRecordBtn" class="approach-bar-btn" data-title-id="record">Record Your Progress</button>
+            <button type="button" id="readBarStatusBtn" class="approach-bar-btn" data-title-id="status">Know Your Status</button>
           </div>
           <!-- Issue #348, Owner decision 18 -- a gold chip naming the chosen
                Study Unit ("Ruku' 3", "Juz 1", "Al-Mulk"), opening its Unit
@@ -8763,7 +8764,7 @@
     <div id="myStatusCard" class="my-status-card">
       <header>
         <button type="button" id="myStatusBackBtn" class="my-status-back-btn" data-home-back>← Back</button><!-- PCF MSA J72 -->
-        <h2 id="myStatusTitle">Know Your Status</h2>
+        <h2 id="myStatusTitle" data-title-id="status">Know Your Status</h2>
         <!-- PCF MSA J100: the unit switch folds under this one button (paintMyStatusUnitBtn()). -->
         <button type="button" id="myStatusUnitBtn" class="my-status-unit-btn" aria-haspopup="true" aria-expanded="false" aria-controls="myStatusWheelSwitch" hidden><span data-ms-unit-word>All units</span><span aria-hidden="true">▾</span></button>
         <button type="button" id="myStatusCloseBtn" class="my-status-close-btn">&times;</button>
@@ -8866,7 +8867,7 @@
       GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { TENANT } from "./js/collections.js";
+    import { TENANT, LEGACY } from "./js/collections.js";
     import { getTenantRosterSnap } from "./js/roster-access.js";
     import { langText, setLangText } from "./js/lang.js";
     import { roleListLabel, roleLabel } from "./js/labels.js";
@@ -9026,6 +9027,9 @@
     import { isBanglaWordsPersistenceReady } from "./js/bangla-words-readiness.js";
     import { banglaBlockHtml, wireBanglaBlock, banglaMarkRowHtml, knownMarksRowHtml, wireBanglaMarkRow, banglaWheelSwitchesHtml, wireBanglaWheelSwitches, BANGLA_CSS } from "./js/bangla-words-ui.js";
     import { TITLE_LINE_CSS } from "./js/title-line.js";
+    import { TITLES, titleText, titleOverride, applyTitles } from "./js/titles.js";
+    import { loadCachedTitles, refreshTitles, saveTitles } from "./js/titles-store.js";
+    import { openTitlesEditor } from "./js/titles-editor.js";
     import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, countKnew, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
     import { loadAyahHadithHits, describeHit, pickHits, hadithHitHref } from "./js/ayah-hadith.js";
     import { renderReadNext } from "./js/read-next-ui.js"; // J03 K3 "Study Next" (was "Read next") on the Āyah card and the Word card
@@ -9122,6 +9126,9 @@
     // (headings, labels, buttons) into the chosen language before anything
     // else runs, so a Bangla reader never sees an English frame first.
     translateStatic();
+    // J195: the titles the Owner can edit, from the copy on this device (the live copy is read after first paint).
+    loadCachedTitles();
+    applyTitles(document.body, getAppLang());
     if (!isZabReady()) document.documentElement.classList.remove("zab-reserve"); // no bar is coming: no room held for it
     registerServiceWorker();
     armScreensaver();
@@ -9373,6 +9380,7 @@
       // words they were drawn with (a Bangla "পরবর্তী অধ্যয়ন" under an English card). Dropped here; the redraws below draw them again.
       wordReadNext = null; ayahReadNext = null;
       translateStatic();
+      applyTitles(document.body, getAppLang());
       renderNav(lastRenderedRoles, lastRenderedViewAsRole);
       renderPersonSelectOptions();
       renderTrackableSelectOptions();
@@ -15291,7 +15299,7 @@
      *  (words known, by Juz: it is counted in words, not in units). Every slice opens the Approach's card. */
     function myStatusOneApproachWheelHtml(trackableId, mode, cache) {
       const trackable = quranTrackables.find((x) => x.id === trackableId);
-      const centerLabel = trackable ? wheelShortLabel(trackable) : t("Know Your Status");
+      const centerLabel = trackable ? wheelShortLabel(trackable) : titleT("status", t("Know Your Status"));
       const done = STATUS_COLORS.mastered, none = STATUS_COLORS.not_started;
       if (trackableId === WBW_TRACKABLE_ID) {
         const items = (juzWordTotalsData?.byJuz ?? []).map((row) => {
@@ -15331,7 +15339,7 @@
       const anglePer = 360 / n;
       const gap = Math.min(1.2, anglePer * 0.08);
       const centerSub = mode === "all" ? t("All units") : t("by {unit}", { unit: t(RING_TYPE_NAMES[mode]) });
-      const centerLabel = t("Know Your Status");
+      const centerLabel = titleT("status", t("Know Your Status"));
       let wheelHtml;
       if (myStatusPick && quranTrackables.some((x) => x.id === myStatusPick)) {
         wheelHtml = myStatusOneApproachWheelHtml(myStatusPick, mode, cache);
@@ -15719,7 +15727,7 @@
     /** A jump out of Know Your Status (to Explore) leaves "← Back to Know Your Status", which reopens it on the
      *  same Approach card. Leaving Explore any other way drops the chip (setStageView). */
     function offerBackToMyStatus(trackableId) {
-      mountBackRow(`← ${t("Back to {page}", { page: t("Know Your Status") })}`, {
+      mountBackRow(`← ${t("Back to {page}", { page: titleT("status", t("Know Your Status")) })}`, {
         id: "kysBackRow",
         // Back means where the reader was: Explore closes (the same idiom as tapping its tab again), then the
         // card reopens on the Approach it was left on. (Reopened over an open Explore, it sat BEHIND it.)
@@ -15761,7 +15769,7 @@
       myStatusOpenTrackableId = null;
     }
 
-    if (myStatusCloseBtn) myStatusCloseBtn.setAttribute("aria-label", t("Close Know Your Status"));
+    if (myStatusCloseBtn) myStatusCloseBtn.setAttribute("aria-label", titleOverride("status", getAppLang()) ? `${t("Close")} ${titleOverride("status", getAppLang())}` : t("Close Know Your Status"));
     if (myStatusDetailCloseBtn) myStatusDetailCloseBtn.setAttribute("aria-label", t("Close"));
     document.getElementById("myStatusWideBtn")?.addEventListener("click", openMyStatus);
     // Owner decision 46 -- the action row lives under the wheel at every
@@ -20862,15 +20870,17 @@
       return required;
     }
 
+    /** J195: the Owner's own words for a title when he has written some, else exactly what was passed (titles.js). */
+    function titleT(id, original) { return titleText(id, original, getAppLang()); }
     function wordProgressLabels() {
       return {
-        progressHeading: t("Word progress"),
+        progressHeading: titleT("word.progress", t("Word progress")),
         saving: t("Saving…"),
-        recordHeading: t("Record your Progress"),
-        statusHeading: t("Know Your Status"),
+        recordHeading: titleT("record", t("Record your Progress")),
+        statusHeading: titleT("status", t("Know Your Status")),
         progressDataHide: t("Hide progress data"),
         progressDataShow: t("Show progress data"),
-        progressDataTitle: getAppLang() === "bn" ? "শব্দে আপনার অগ্রগতি জানুন" : "Know Your Progress of Words", // the Owner, 26 Dec 2026 (Bangla wording awaits the Owner)
+        progressDataTitle: titleT("status.data", getAppLang() === "bn" ? "শব্দে আপনার অগ্রগতি জানুন" : "Know Your Progress of Words"), // the Owner, 26 Dec 2026 (Bangla wording awaits the Owner)
         wordNumberLabel: t("word {n}"),
         ringLabel: t("{percent} of the words of the Qur'an known"),
         ringUnknown: t("Share of the words of the Qur'an known: not loaded yet"),
@@ -20926,7 +20936,7 @@
           wholeQuranPercentLevelShort: t("You know ({level}) {percent}% of the words"),
         }),
         wholeQuranLevelSentence: t("{level}: Achieved {known} and {percent} of {total} words"),
-        learnNextTitle: t("Learn the Next Word"), // the Owner, 13 Nov 2026
+        learnNextTitle: titleT("learn.next", t("Learn the Next Word")), // the Owner, 13 Nov 2026
         learnNextKnown: t("You already know {n} words"),
         practiseThisWord: t("Practise this word"),
         menuLabel: t("Menu"),
@@ -22150,7 +22160,7 @@
       // Round 6 -- what was typed in the Search row stays, however often the card is redrawn.
       const typed = content.querySelector("[data-word-card-search-input]");
       if (typed) wordCardSearch.value = typed.value;
-      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, t("Mark the Word")), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
+      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, titleT("mark.word", t("Mark the Word"))), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
       wireMarksRow(content, onMarkToggle); // PCF MSA J03 K2
       wireWordMarksRow(content, onWordMarkTap); // MSA · QR J136
       wireBanglaFor(content); // PCF MSA J119
@@ -24139,7 +24149,7 @@
       const textSize = renderTextSizeButtonHtml(`ayahts-${surahNum}-${ayahNum}`, { btnClass: "qm-item qm-tile" })
         .replace(/>A±<\/button>/, ` aria-label="${escapeHtml(t("Text size"))}"><span class="qm-glyph" aria-hidden="true">A±</span><span class="qm-label">${escapeHtml(t("Text size"))}</span></button>`);
       return textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete")) +
-        tileHtml("approach", "🎯", t("Approach"), t("Take an Approach")) + tileHtml("record", "✅", t("Record"), t("Record Your Progress")) + tileHtml("status", "📊", t("Status"), t("Know Your Status"));
+        tileHtml("approach", "🎯", t("Approach"), t("Take an Approach")) + tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress"))) + tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")));
     }
 
     async function meaningPageHtml(pageNum) {
@@ -24806,7 +24816,7 @@
       // Your Progress button (Mushaf view only).
       if (!readBarRecordBtn) return;
       const pageNum = Number(mushafPageRef?.dataset.page);
-      const label = t("Record Your Progress");
+      const label = titleT("record", t("Record Your Progress"));
       if (mushafPageRef?.hidden || !Number.isFinite(pageNum)) { readBarRecordBtn.title = label; readBarRecordBtn.setAttribute("aria-label", label); return; }
       const trackable = quranTrackables.find((tr) => tr.id === mushafRingApproachId) ?? null;
       // The chosen unit when it is not a page (the Owner, 9 Oct 2026); otherwise the page on screen, as before.
@@ -25714,7 +25724,7 @@
       return `<div class="qm-group qm-study" role="group" aria-label="${escapeHtml(t("Study"))}">
         <div class="qm-group-title">${escapeHtml(t("Study"))}</div>
         <div class="qm-places">${STUDY_PLACE_IDS.map((id) => `<select class="qm-place" data-qm-place="${id}" hidden></select>`).join("")}</div>
-        <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), t("Take an Approach"))}${tileHtml("record", "✅", t("Record"), t("Record Your Progress"))}${tileHtml("status", "📊", t("Status"), t("Know Your Status"))}</div>
+        <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), t("Take an Approach"))}${tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress")))}${tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")))}</div>
       </div>${showGroupHtml()}`;
     }
     /** The Owner, 14 Dec 2026 (the phone ⋮ menu, five across): on a phone, Approach, Record and Status leave the Study group's own row
@@ -26945,7 +26955,9 @@
       const set = activeBanglaSet(banglaState), rows = banglaData ? [...set].map((l) => banglaByLemma.get(l) && { ...banglaByLemma.get(l), k: banglaState.kinds?.[banglaState.list]?.[l] }).filter(Boolean).sort((x, y) => y.n - x.n) : []; // k: the kinds this word carries, for the Category list
       const figures = banglaData ? banglaFigures(banglaData.rows, banglaData.total, set) : null;
       // The Owner, 13 Nov 2026: the "Also in Bangla" button and its "Also in Bangla: word" tag are gone from this menu; the three kind chips on the card mark the word now.
-      return banglaBlockHtml({
+      // J195: admins reach the titles editor from the Word card's ☰ menu.
+      const editTitles = canEditTitles() ? `<button type="button" class="wc-edit-titles" data-edit-titles>✎ ${escapeHtml(t("Edit titles"))}</button>` : "";
+      return editTitles + banglaBlockHtml({
         state: { ...banglaState, on: banglaCardOn }, lemma, canAdmin: canAdminCatalogueClientSide(), figures, rows, open: banglaListOpen, listOn: banglaState.on, // J134: the heading switch is this card's own; listOn is the SAVED whole-list setting
         text: {
           language: t("Bangla"), kindNames: { names: t("In {language} Names", { language: t("Bangla") }), rituals: t("In Rituals"), bangla: t("In Daily Use") },
@@ -26974,7 +26986,7 @@
       // the reader's own record holds; a word known through another route (Family, the language list) stays known. The chip shows ticked when the word is known.
       const lnc = learnNextCtx, wordKnown = !!lnc && learnNextIsKnown({ l: lemma });
       const marks = knownGroupMarks({ groups: base.lists, state: banglaState, lemma }).map((m) => ({ ...m, title: knownGroupTitle(m.k).main, ...(!m.kind && m.k !== KNOWN_LANGUAGE_GROUP && m.member && lnc ? { tap: true, known: wordKnown, busy: !!knownBusy } : {}) }));
-      const knownHeading = getAppLang() === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word";
+      const knownHeading = titleT("known.how", getAppLang() === "bn" ? "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" : "How You Already Knew this Word");
       const row = knownMarksRowHtml({ lemma, heading: knownHeading, marks, state: banglaState, canAdmin: canAdminCatalogueClientSide(), readOnly: t("These marks go in the Admin's list, which only an admin can change. Choose Mine in the ☰ menu to mark for yourself.") });
       // The Owner, 26 Dec 2026 ("Hide this under toggle switch as well"): the group sits under its title with a switch, closed at first,
       // the same look as "How hard was it, in this sūrah". The open state is kept across the card's redraws (a chip tap redraws it).
@@ -27079,7 +27091,7 @@
     function wordEffortDetailsFor(surah) {
       if (!marksCtx() || !marksReadyFor(surah)) return "";
       const lang = marksLang();
-      const detailsHtml = `<details class="we-details" data-word-effort-details><summary><span class="we-details-title">${escapeHtml(t("How hard was it, in this sūrah"))}</span><span class="wc-sw" aria-hidden="true"><span></span></span></summary>${effortTableHtml(wordEffortTally(surah), { lang, scopeLabel: "", countLabel: t("Count"), degreeLabel: t("Degree"), ofWords: t("of {n} words") })}</details>`;
+      const detailsHtml = `<details class="we-details" data-word-effort-details><summary><span class="we-details-title">${escapeHtml(titleT("effort.surah", t("How hard was it, in this sūrah")))}</span><span class="wc-sw" aria-hidden="true"><span></span></span></summary>${effortTableHtml(wordEffortTally(surah), { lang, scopeLabel: "", countLabel: t("Count"), degreeLabel: t("Degree"), ofWords: t("of {n} words") })}</details>`;
       return detailsHtml;
     }
     async function onWordMarkTap(unitKey, markId) {
@@ -31643,6 +31655,39 @@
     // Sign-in / context bootstrap (same pattern as records.html)
     // ---------------------------------------------------------------------
 
+    /** J195: the Owner only (his "admin/ owner"-level request is for him to change them; a View-as preview hides it). */
+    function canEditTitles() {
+      return !!myMemberships.find((m) => m.tenantId === activeTenantId) && currentPreview().effRoles.includes("owner");
+    }
+    /** The saving rule is the legacy users-doc role "admin" (firestore.rules isAdmin(), appSettings); read before offering Save. */
+    async function titleSaveBlocked() {
+      try {
+        const snap = await getDoc(doc(db, LEGACY.USERS, auth.currentUser?.uid));
+        if (snap.exists() && snap.data().role === "admin") return "";
+        return t("This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.");
+      } catch (error) { console.warn("Titles: the account's role was not read", error); return ""; }
+    }
+    /** J195: the Owner's editing tool. A dialog over the page, so closing it leaves the reader where they were. */
+    function redrawTitles() {
+      applyTitles(document.body, getAppLang());
+      if (quranWordCardState?.open) renderPersistentWordCard();
+    }
+    async function openTitleEditing() {
+      const [bn, blocked] = await Promise.all([import("./js/i18n/bn.js").then((m) => m.BN), titleSaveBlocked()]);
+      openTitlesEditor({
+        blocked,
+        appWording: (id, lang) => {
+          const d = TITLES[id];
+          if (lang !== "bn") return d.en;
+          return d.bn ?? bn[d.en] ?? d.en;
+        },
+        save: (next) => saveTitles(db, next, auth.currentUser?.uid),
+        onChanged: redrawTitles,
+        returnFocus: document.activeElement,
+      });
+    }
+    document.addEventListener("click", (e) => { if (e.target instanceof Element && e.target.closest("[data-edit-titles]")) { void openTitleEditing(); } });
+
     onAuthStateChanged(auth, async (user) => {
       if (!user || wheelPaintCopyUid() !== user.uid) dropWheelPaintCopy(); // another account's copy is never shown
       if (!user) {
@@ -31658,6 +31703,8 @@
       whoState = { email: user.email, noAccount: false }; paintWho();
       signInBtn.style.display = "none";
       signOutBtn.style.display = "inline-block";
+      // J195: one read of the Owner's titles, after first paint and never awaited (I9).
+      setTimeout(() => { refreshTitles(db).then((changed) => { if (changed) redrawTitles(); }).catch((error) => console.warn("Titles not read; the app's own words stay", error)); }, 1500);
 
       async function step(name, fn) {
         try { return await fn(); } catch (err) { err.stepName = err.stepName ?? name; throw err; }

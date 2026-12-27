@@ -29,6 +29,8 @@
 // below; nothing about the two existing entry points changes.
 
 import { t, num } from "./i18n.js";
+import { getAppLang } from "./prefs.js";
+import { titleText } from "./titles.js";
 import { statusLabel } from "./unit-keys.js";
 import { wireUnitLadder } from "./unit-ladder.js";
 import { sectionTitleHtml, iconHeadingHtml } from "./title-line.js";
@@ -166,7 +168,7 @@ export function renderApproachStagePickerHtml({
   // chosen the stages are disabled and a line says what to do first. Nothing
   // is written until an Approach is chosen and a stage is pressed (the click
   // handler below still refuses an empty select).
-  const recordTitleHtml = `<p class="ayah-sheet-select-label gac-record-title" data-gac-record-title>✅ ${escapeHtml(t("Record Your Progress"))}</p>`;
+  const recordTitleHtml = `<p class="ayah-sheet-select-label gac-record-title" data-gac-record-title>✅ ${escapeHtml(titleText("record", t("Record Your Progress"), getAppLang()))}</p>`;
   const stageRowHtml = selectedApproachId
     ? recordTitleHtml
       + approachStageButtonsHtml(selectedApproachStatusId, false, canConfirm)
@@ -197,7 +199,7 @@ export function renderApproachStagePickerHtml({
     return `
         <div class="ayah-sheet-item ayah-sheet-select-item ayah-sec-group">
           ${ayahSectionHtml({ id: "approach", icon: "🎯", title: t("Take an Approach"), open: sections.open === "approach", sub: approachSummary?.name ?? "", body: summaryHtml + selectHtml })}
-          ${ayahSectionHtml({ id: "record", icon: "✅", title: t("Record Your Progress"), open: sections.open === "record", recordAnchor: true, body: stagesHtml })}
+          ${ayahSectionHtml({ id: "record", icon: "✅", title: titleText("record", t("Record Your Progress"), getAppLang()), open: sections.open === "record", recordAnchor: true, body: stagesHtml })}
         </div>`;
   }
   return `
