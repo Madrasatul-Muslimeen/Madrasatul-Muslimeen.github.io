@@ -464,7 +464,8 @@ function sizeHomeMenu(cat) {
   const row = cat.parentElement?.getBoundingClientRect();
   const right = op ? op.getBoundingClientRect().right : row ? row.left + row.width * 0.75 : home.right;
   links.style.setProperty("--nav-home-w", `${Math.min(HOME_PHONE_W, Math.max(home.width, Math.round(right - home.left)))}px`);
-  links.style.setProperty("--nav-home-h", `${Math.max(80, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
+  // No minimum: where the room above the bar is small (a phone held sideways with large text) the menu stays above the bar and scrolls (ABR).
+  links.style.setProperty("--nav-home-h", `${Math.max(0, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
 }
 function homeFullTools(cat) {
   const links = cat.querySelector(":scope > .nav-cat-links");

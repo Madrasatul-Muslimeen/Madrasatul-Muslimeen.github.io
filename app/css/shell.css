@@ -477,7 +477,7 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
 /* The Owner, 27 Dec 2026, after the demo ("same size of a full-screen-mobile-size everywhere"): full screen keeps a phone-width column
    (420px, centred) on a tablet or computer; a faint edge on each side shows the column where the screen is wider. */
 @media (min-width: 480px) {
-  .nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links { background: linear-gradient(to right, #f4f5f7 calc(50% - 210px), white calc(50% - 210px), white calc(50% + 210px), #f4f5f7 calc(50% + 210px)); }
+  .nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links { background: linear-gradient(to right, #f4f5f7 calc(50% - 210px - 1rem), white calc(50% - 210px - 1rem), white calc(50% + 210px + 1rem), #f4f5f7 calc(50% + 210px + 1rem)); } /* 1rem of white each side of the 420px column (ABR) */
 }
 .nav-cat-home.nav-home-full .nav-home-tools { margin: 0 0 0.2rem; padding: 0.4rem 0; border-bottom: 1px solid #e5e5e5; top: -0.6rem; }
 .nav-cat-home.nav-home-full .nav-home-tools .nav-home-close { display: inline-flex; align-items: center; }

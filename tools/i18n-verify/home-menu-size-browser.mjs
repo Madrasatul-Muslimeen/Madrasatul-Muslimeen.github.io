@@ -13,7 +13,7 @@
 // Also (ABR, 27 Dec 2026): a phone held sideways (844 x 390) keeps the menu above the bottom bar, the size is right in the first
 // frame after the tap, and a resize while open re-measures it.
 // Run from the repository root with serve.js up:  node tools/i18n-verify/home-menu-size-browser.mjs [--mutate=NAME]
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, BASE } from "./harness.mjs";
 import fs from "node:fs";
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => { if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); } };
@@ -26,7 +26,7 @@ const MUT = {
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const CASES = [[360, "en", 16, "/app/quranrevival.html"], [390, "en", 16, "/app/quranrevival.html"], [390, "en", 24, "/app/quranrevival.html"], [390, "bn", 16, "/app/quranrevival.html"],
-  [844, "en", 16, "/app/quranrevival.html", 390], [768, "en", 16, "/app/quranrevival.html"], [1280, "en", 16, "/app/quranrevival.html"], [1280, "en", 24, "/app/quranrevival.html"], [390, "en", 16, "/app/about.html"], [1280, "en", 16, "/app/about.html"]];
+  [844, "en", 16, "/app/quranrevival.html", 390], [844, "en", 24, "/app/quranrevival.html", 390], [768, "en", 16, "/app/quranrevival.html"], [1280, "en", 16, "/app/quranrevival.html"], [1280, "en", 24, "/app/quranrevival.html"], [390, "en", 16, "/app/about.html"], [1280, "en", 16, "/app/about.html"]];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
   for (const [width, lang, px, path, height = 844] of CASES) {
@@ -39,6 +39,8 @@ try {
       const ct = file.endsWith(".css") ? "text/css" : "text/javascript";
       await ctx.route(`**/${file.replace(/^app\//, "")}*`, (r) => r.fulfill({ status: 200, contentType: `${ct}; charset=utf-8`, body: src.replace(a, b) }));
     }
+    // QR has no About page (ABR): a page this build does not serve is skipped, not failed.
+    if (!(await ctx.request.get(`${BASE}${path}`).then((r) => r.ok()).catch(() => false))) { console.log(`  SKIP  ${tag} (not served by this build)`); await ctx.close(); continue; }
     const { page, errors } = await openPage(ctx, path);
     try {
       if (px !== 16) await page.addStyleTag({ content: `html { font-size: ${px}px !important; }` });
