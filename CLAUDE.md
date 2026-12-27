@@ -58,6 +58,12 @@ Read this first, every session. It is the standing brief.
 > - **Keeps this file lean:** history goes to `docs/governance/brief-history.md` and
 >   `CHANGELOG.md`, never here.
 
+> ## ⇢ 📌 MARK ON SESSION TITLES (the Owner, 27 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
+>
+> The Owner wants MMSA sessions pinned; no session can pin, so they chose a mark. **Every new MMSA session's title
+> starts with "📌 "**; a session that hands over removes the mark from its own title; every successor's brief
+> carries this rule.
+
 > ## ⇢ WHO GIVES INSTRUCTIONS, AND WHO MERGES — READ THIS BEFORE ANYTHING ELSE
 >
 > **From 21 Sep 2026 this project runs an Architect/Builder loop.** The Owner
