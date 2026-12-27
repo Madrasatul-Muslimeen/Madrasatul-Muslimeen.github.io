@@ -351,6 +351,12 @@ function actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookm
  */
 let squaresUi = { key: null, all: false, pick: null };
 const UNTRIED = ["not_started", "not_applicable"];
+/** One square's words: "3. Reading — Achieved · Attempts: 4 · last 27 Dec". */
+function squareLine(number, a) {
+  const count = Number(a.attempts) > 0 ? Number(a.attempts) : 0;
+  const last = count && a.lastAt ? new Date(a.lastAt).toLocaleDateString(getAppLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short" }) : "";
+  return `${number}. ${a.name} — ${a.label}${count ? ` · ${t("Attempts: {n}", { n: num(count) })}` : ""}${last ? ` · ${t("last {date}", { date: last })}` : ""}`;
+}
 export function approachStatusRowHtml(approachStatuses, unitKey = "") {
   if (!approachStatuses?.length) return `<p class="ayah-status-empty">${escapeHtml(t("No Approaches yet."))}</p>`;
   if (squaresUi.key !== unitKey) squaresUi = { key: unitKey, all: false, pick: null };
@@ -361,11 +367,11 @@ export function approachStatusRowHtml(approachStatuses, unitKey = "") {
     const count = Number(a.attempts) > 0 ? Number(a.attempts) : 0;
     const isTried = tried(a);
     anyTried ||= isTried; anyUntried ||= !isTried;
-    const line = `${number}. ${a.name} — ${a.label}${count ? ` · ${t("Attempts: {n}", { n: num(count) })}` : ""}`;
+    const line = squareLine(number, a);
     return `<button type="button" class="ayah-approach-sq" data-approach-sq="${escapeHtml(a.id)}" data-status="${escapeHtml(a.statusId ?? "not_started")}" data-line="${escapeHtml(line)}"${isTried ? "" : ' data-untried'}${isTried || squaresUi.all ? "" : " hidden"} style="--sq:${a.color}" aria-pressed="${squaresUi.pick === a.id}" aria-label="${escapeHtml(line)}" title="${escapeHtml(line)}">${number}${count ? `<span class="ayah-approach-count" aria-hidden="true">${num(count)}</span>` : ""}</button>`;
   }).join("");
   const picked = approachStatuses.findIndex((a) => a.id === squaresUi.pick);
-  const pickedLine = picked < 0 ? "" : `${num(approachStatuses[picked].number || picked + 1)}. ${approachStatuses[picked].name} — ${approachStatuses[picked].label}`;
+  const pickedLine = picked < 0 ? "" : squareLine(num(approachStatuses[picked].number || picked + 1), approachStatuses[picked]);
   const showAll = anyUntried
     ? `<button type="button" class="ayah-approach-all" data-approach-sq-all data-all-text="${escapeHtml(t("Show all {n}", { n: num(approachStatuses.length) }))}" data-tried-text="${escapeHtml(t("Show tried only"))}" aria-expanded="${squaresUi.all}">${escapeHtml(squaresUi.all ? t("Show tried only") : t("Show all {n}", { n: num(approachStatuses.length) }))}</button>`
     : "";
@@ -375,20 +381,29 @@ export function approachStatusRowHtml(approachStatuses, unitKey = "") {
     ${anyTried ? "" : `<p class="ayah-status-empty" data-approach-none${squaresUi.all ? " hidden" : ""}>${escapeHtml(t("No Approach tried yet."))}</p>`}
     <div class="ayah-approach-row">${squares}</div>
     <p class="ayah-approach-line" data-approach-sq-line aria-live="polite"${pickedLine ? "" : " hidden"}>${escapeHtml(pickedLine)}</p>
+    <button type="button" class="ayah-approach-again" data-approach-again="${escapeHtml(picked < 0 ? "" : squaresUi.pick)}"${picked < 0 ? " hidden" : ""}>＋1 ${escapeHtml(t("I did it again"))}</button>
     ${showAll}
     <p class="ayah-approach-legend">${legend}</p>
   </div>`;
 }
 
 /** The squares' two buttons: a square names its Approach underneath, "Show all" shows the untried ones too. Painted in place. */
-export function wireApproachSquares(rootEl) {
+export function wireApproachSquares(rootEl, { onAgain } = {}) {
   rootEl.querySelectorAll(".ayah-approach-squares").forEach((box) => {
     const line = box.querySelector("[data-approach-sq-line]");
     box.querySelectorAll("[data-approach-sq]").forEach((sq) => sq.addEventListener("click", () => {
       squaresUi.pick = sq.dataset.approachSq;
       box.querySelectorAll("[data-approach-sq]").forEach((o) => o.setAttribute("aria-pressed", String(o === sq)));
       if (line) { line.textContent = sq.dataset.line; line.hidden = false; }
+      const again = box.querySelector("[data-approach-again]");
+      if (again) { again.dataset.approachAgain = sq.dataset.approachSq; again.hidden = false; }
     }));
+    const again = box.querySelector("[data-approach-again]");
+    again?.addEventListener("click", async () => {
+      again.disabled = true; // one press at a time; the card is redrawn when the write is back
+      await onAgain?.(again.dataset.approachAgain);
+      again.disabled = false;
+    });
     const all = box.querySelector("[data-approach-sq-all]");
     all?.addEventListener("click", () => {
       squaresUi.all = !squaresUi.all;
@@ -799,7 +814,7 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   watchAyahActionRow(sheet.querySelector("[data-ayah-sheet-actions]"));
   watchAyahSheetHeader(sheet.querySelector(".ayah-sheet-header"));
   const unitKey = sheet.dataset.unitKey;
-  wireApproachSquares(sheet);
+  wireApproachSquares(sheet, { onAgain: (approachId) => callbacks.onAgain?.(unitKey, approachId) });
   const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; };
   const fire = (fn) => { putAway(); callbacks.onClose?.(); fn?.(unitKey); };
   const fireUnlessDisabled = (btn, fn) => {

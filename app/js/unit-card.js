@@ -226,7 +226,7 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
   // button (← Back), so the corner × never closed the Unit card. Every close button is wired.
   card.querySelectorAll("[data-unit-card-close]").forEach((b) => b.addEventListener("click", () => callbacks.onClose?.()));
   card.querySelectorAll("[data-unit-card-step]").forEach((b) => b.addEventListener("click", () => callbacks.onStep?.(Number(b.dataset.unitCardStep))));
-  wireApproachSquares(card);
+  wireApproachSquares(card, { onAgain: (approachId) => callbacks.onAgain?.(unitKey, approachId) });
   wireUnitLadder(card, (rungUnitKey) => callbacks.onRung?.(rungUnitKey));
   wireApproachStagePicker(card, {
     onApproachPicked: (approachId) => callbacks.onApproachPicked?.(approachId),
