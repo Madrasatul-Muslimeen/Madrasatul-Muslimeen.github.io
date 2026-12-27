@@ -1364,3 +1364,4 @@ total). Allocated by the MMSA Architect.
 17.51: Mark as read; Knowledge page. Allocated by the MMSA Architect.
 17.52: the Word card's section order. Allocated by the MMSA Architect.
 17.53: Knowledge: background of thought for counting attempts. Allocated by the MMSA Architect.
+17.54: J195 stage 2: 15 more renameable headings. Allocated by the MMSA Architect.

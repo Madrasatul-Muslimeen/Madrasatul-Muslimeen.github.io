@@ -158,3 +158,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.51** (2026-12-27): Mark as read; Knowledge page.
 - **v17.52** (2026-12-27): the Word card's section order.
 - **v17.53** (2026-12-27): Knowledge: background of thought for counting attempts.
+- **v17.54** (2026-12-27): J195 stage 2: 15 more renameable headings.

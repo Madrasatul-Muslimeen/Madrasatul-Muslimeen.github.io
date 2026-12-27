@@ -7152,7 +7152,7 @@
             <div class="wheel-bar-group wheel-bar-g1">
               <button type="button" id="wbRead" class="wheel-bar-btn" data-wb="read"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.7 5 4.7v12.6c3.2 0 5.4.6 7 1.8 1.6-1.2 3.8-1.8 7-1.8V4.7c-3.2 0-5.4.6-7 1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="wheel-bar-word">Read</span></button>
               <button type="button" id="wbUnit" class="wheel-bar-btn" data-wb="unit" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelUnit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="currentColor"/></svg><span class="wheel-bar-word">Choose a Unit</span></button>
-              <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word">Take an Approach</span></button>
+              <button type="button" id="wbApproach" class="wheel-bar-btn" data-wb="approach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span class="wheel-bar-word" data-title-id="approach.take">Take an Approach</span></button>
             </div>
             <div class="wheel-bar-group wheel-bar-g2">
               <button type="button" id="wbStatus" class="wheel-bar-btn" data-wb="status" data-wb-panel-btn aria-expanded="false" aria-controls="wbPanelStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10M10 19V5M16 19v-7M21 19H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="wheel-bar-word" data-title-id="status">Know Your Status</span></button>
@@ -7303,7 +7303,7 @@
                    unit label goes (placed from the measured hub by layoutWheelHub()
                    and CSS percentages); its second line names the unit. -->
               <button type="button" id="wheelCtaBtn" class="wheel-cta-btn" hidden>
-                <span class="wheel-cta-line1">Take an Approach</span>
+                <span class="wheel-cta-line1" data-title-id="approach.take">Take an Approach</span>
                 <span class="wheel-cta-line2" id="wheelCtaLine2">ONE Ayah a Day</span>
               </button>
               <p id="wheelHubUnitLabel" class="wheel-hub-unit" hidden>
@@ -7616,7 +7616,7 @@
                and opens the page's card. Mushaf view only, like the
                reference beside it. -->
           <div id="readApproachBar" class="approach-bar" role="group" aria-label="Approach, progress and status">
-            <button type="button" id="readBarTakeBtn" class="approach-bar-btn">Take an Approach</button>
+            <button type="button" id="readBarTakeBtn" class="approach-bar-btn" data-title-id="approach.take">Take an Approach</button>
             <button type="button" id="readBarRecordBtn" class="approach-bar-btn" data-title-id="record">Record Your Progress</button>
             <button type="button" id="readBarStatusBtn" class="approach-bar-btn" data-title-id="status">Know Your Status</button>
           </div>
@@ -8310,7 +8310,7 @@
         <!-- Search results. Same card idiom as Reading view and Listening
              settings, and it obeys the same one-open-at-a-time rule. -->
         <div class="opt-card" id="searchCard" hidden>
-          <h4>Search the Qur'an</h4>
+          <h4 data-title-id="search.quran">Search the Qur'an</h4>
           <p class="opt-note" id="searchStatus"></p>
           <div class="search-results" id="searchResults"></div>
         </div>
@@ -9338,7 +9338,7 @@
       // with the rest of the static markup; below 360px only the icon shows).
       const searchBtnEl = document.getElementById("headSearchBtn");
       searchBtnEl?.setAttribute("aria-label", t("Search"));
-      searchBtnEl?.setAttribute("title", t("Search the Qur'an"));
+      searchBtnEl?.setAttribute("title", titleT("search.quran", t("Search the Qur'an")));
       navHomeExtra.innerHTML = renderHomeExtras(roles);
       // Shell round 13 -- Home -> Settings -> Language. Every other page
       // takes prefs.js's default handler, which simply reloads; this page
@@ -11860,7 +11860,7 @@
       const dlg = document.createElement("div");
       dlg.id = "readSearchDlg"; dlg.className = "ayah-copy-dlg read-search-dlg";
       dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="readSearchTitle">
-        <div class="ayah-copy-head"><h3 id="readSearchTitle">🔍 ${escapeHtml(t("Search the Qur'an"))}</h3><button type="button" class="ayah-copy-x" data-rs-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
+        <div class="ayah-copy-head"><h3 id="readSearchTitle">🔍 ${escapeHtml(titleT("search.quran", t("Search the Qur'an")))}</h3><button type="button" class="ayah-copy-x" data-rs-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
         <div class="ayah-copy-body">
           <form class="read-search-row" data-rs-form><input type="search" data-rs-input placeholder="${escapeHtml(t("2:255 or a word"))}" aria-label="${escapeHtml(t("Search"))}" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit" class="ayah-copy-go">${escapeHtml(t("Search"))}</button></form>
           <p class="ayah-copy-status" role="status" aria-live="polite" data-rs-status></p>
@@ -11871,7 +11871,7 @@
       const paintBack = (on) => {
         const b = searchBtn(); if (!b) return;
         b.classList.toggle("rs-back", on);
-        const tip = on ? t("Back to your search results") : t("Search the Qur'an");
+        const tip = on ? t("Back to your search results") : titleT("search.quran", t("Search the Qur'an"));
         b.setAttribute("aria-label", tip); b.title = tip;
       };
       const close = () => { dlg.remove(); window.removeEventListener("keydown", onKey, true); paintBack(false); searchBtn()?.focus({ preventScroll: true }); };
@@ -14102,7 +14102,7 @@
       // "Back to the walk"; from then on the walk goes on over the page itself (w.pageStudy holds the page's unit key) and records for the page.
       const pageStudy = info.unitType === "page" && w.pageStudy === info.unitKey;
       if (info.unitType === "page" && !pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {
-        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">${headHtml}
+        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">${headHtml}
           ${unitPickersHtml}
           <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("This page"))}</div>
           <p class="aw-q">${escapeHtml(t("Word by Word on the whole page: every āyah, with its words under it."))}</p>
@@ -14113,7 +14113,7 @@
         // Word by Word studies ONE āyah's words at a time: choose which āyah of the unit, then walk it.
         const [from, to] = currentUnitAyahBounds();
         const opts = (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => `<option value="${a.ayah}"${a.ayah === currentAyahNum ? " selected" : ""}>${escapeHtml(num(a.ayah))}</option>`).join("");
-        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">${headHtml}
+        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">${headHtml}
           ${unitPickersHtml}
           <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("Choose an āyah"))}</div>
           <p class="aw-q">${escapeHtml(t("Word by Word studies one āyah at a time. Which āyah of this unit?"))}</p>
@@ -14142,7 +14142,7 @@
       if (screen.kind === "record") nav = w.saved === null ? `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button></div>` : "";
       else if (screen.kind === "check") nav = `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button><button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Yes"))}</button></div><div class="aw-nav"><button type="button" class="aw-link" data-aw="notyet">${escapeHtml(t("Not yet"))}</button><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
       else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
-      approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}">
+      approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">
         ${headHtml}
         ${unitPickersHtml}${ay ? `<div class="aw-unitrow">${walkGoButtonsHtml()}</div>` : ""}${pageStudy ? `<div class="aw-unitrow"><span class="aw-go"><button type="button" data-aw-go="page" aria-label="${escapeHtml(t("Study this page"))}" title="${escapeHtml(t("Study this page"))}"><span aria-hidden="true">📖</span>${escapeHtml(t("Study this page"))}</button></span></div>` : ""}
         <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
@@ -16011,8 +16011,8 @@
     function setRecentOpen(open) { readContentsRecentEl.hidden = !open; readContentsLastBtn.setAttribute("aria-expanded", String(open)); }
     function renderRecentReads() {
       const list = recentReads();
-      readContentsRecentEl.setAttribute("aria-label", t("Your last reads"));
-      readContentsRecentEl.innerHTML = `<h3>${rcEsc(t("Your last reads"))}</h3>` + (list.length ? list.map((p, i) =>
+      readContentsRecentEl.setAttribute("aria-label", titleT("reads.last", t("Your last reads")));
+      readContentsRecentEl.innerHTML = `<h3>${rcEsc(titleT("reads.last", t("Your last reads")))}</h3>` + (list.length ? list.map((p, i) =>
         `<button type="button" data-recent-read="${i}"><b>${rcEsc(rcSurahName(p.surahNum))}</b><span>${rcEsc(t("Ayah {n}", { n: num(p.ayahNum) }))}</span></button>`).join("") : `<p class="rc-recent-empty">${rcEsc(t("No reads yet."))}</p>`);
     }
     readContentsLastBtn?.addEventListener("click", () => { if (!readContentsRecentEl.hidden) { setRecentOpen(false); return; } renderRecentReads(); setRecentOpen(true); });
@@ -17079,7 +17079,7 @@
       // waiting on a teacher, and the note instead for a student. Colours from the same table as the wheel legend.
       const canConfirm = viewerCanConfirmProgress();
       const stages = approachStageIdsFor(canConfirm);
-      exploreTakeHost.innerHTML = `<div class="aa-veil" data-aa-veil><div class="aa-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("Take an Approach"))}" data-aa-sheet>
+      exploreTakeHost.innerHTML = `<div class="aa-veil" data-aa-veil><div class="aa-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}" data-aa-sheet>
         <div class="aa-head"><h4>${escapeHtml(exploreApproachName(tr))}</h4><button type="button" class="aa-x" data-aa-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
         <p class="aa-sub" data-aa-now="${cur}">${escapeHtml(where)} · ${escapeHtml(t("now {status}", { status: labels[cur] ?? cur }))}</p>
         <div class="aa-acts">
@@ -20525,9 +20525,9 @@
         rootGrowsChip: t("{meaning} · {count}×"),
         reachRoot: t("Achieved here adds Roots studied +1. It does not add to Words known."),
         reachStudyMark: t("Achieved here is a study mark on the root. It does not add to Words known."),
-        familyCombinedHeading: t("The root's words, by meaning"),
+        familyCombinedHeading: titleT("root.family", t("The root's words, by meaning")),
         familyCombinedNote: t("Each row: the meaning group's words and your mark; in purple, how the Qur'an's word-by-word translation renders each word, at every place."),
-        familyRenderHeading: t("How the translation renders each word"),
+        familyRenderHeading: titleT("root.render", t("How the translation renders each word")),
         familyRenderPlaces: t("{n} places"),
         familyRenderOnePlace: t("1 place"),
         familyRenderOther: t("other renderings"),
@@ -20601,7 +20601,7 @@
         clearEarlierMark: t("Clear the earlier mark"),
         loadingOccurrences: t("Loading occurrences…"),
         occurrencesUnavailable: t("Occurrence list unavailable: {error}"),
-        dictionaryHeading: t("Dictionary"),
+        dictionaryHeading: titleT("word.dictionary", t("Dictionary")),
         dictionaryMeaning: t("Dictionary meaning"),
         inThisAyah: t("In this āyah (word by word)"),
         likelyMatch: t("likely match"),
@@ -22717,7 +22717,7 @@
     }
     function knownPanelHtml() {
       const kl = knownLists();
-      if (!kl) return `<p class="ln-note">${escapeHtml(t("These groups could not be loaded. Close Learn next and open it again."))}</p>`;
+      if (!kl) return `<p class="ln-note">${escapeHtml(t("These groups could not be loaded. Close {page} and open it again.", { page: titleT("learn.list", t("Learn next")) }))}</p>`;
       const f = kl.figures, pct = (x) => num(x.toFixed(1)) + "%";
       const head = `<div class="lnk-head" data-lnk-head>${escapeHtml(t("You know {k} of these {n} words, together {p} of the Qur'an's words.", { k: num(f.knownWords), n: num(f.groups.reduce((a, g) => a + g.total, 0)), p: pct(f.percent) }))}</div>` +
         `<p class="lnk-note">${escapeHtml(t("Tick the words you already know before learning anything. Each tick is your real status: it is the same mark as on the Word card."))}</p>` +
@@ -22922,8 +22922,8 @@
         </button>`;
       }).join("");
       const more = view.total > view.rows.length ? `<button type="button" class="ln-more" data-ln-more>${escapeHtml(t("Show 100 more"))}</button>` : "";
-      el.setAttribute("aria-label", t("Learn next"));
-      el.innerHTML = `<div class="ln-head"><button type="button" class="ln-back" data-ln-back>←<span class="ln-back-w"> ${escapeHtml(t("Back"))}</span></button><h2 class="ln-title">${escapeHtml(t("Learn next"))}</h2>${isWbw ? `<div class="ln-review" data-ln-review>${learnNextReviewHtml()}</div>` : ""}<button type="button" class="ln-close" data-ln-back aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>
+      el.setAttribute("aria-label", titleT("learn.list", t("Learn next")));
+      el.innerHTML = `<div class="ln-head"><button type="button" class="ln-back" data-ln-back>←<span class="ln-back-w"> ${escapeHtml(t("Back"))}</span></button><h2 class="ln-title">${escapeHtml(titleT("learn.list", t("Learn next")))}</h2>${isWbw ? `<div class="ln-review" data-ln-review>${learnNextReviewHtml()}</div>` : ""}<button type="button" class="ln-close" data-ln-back aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>
         <div class="ln-body" data-ln-scroll>
           ${levelSwitch}
           ${isWbw
@@ -22961,7 +22961,7 @@
             <div class="ln-blk-body" id="lnBlk-${id}" data-ln-blk-body="${id}"${open ? "" : " hidden"}>${body}</div>
           </section>`;
       }).join("");
-      return `<div class="ln-blk-row" role="group" aria-label="${escapeHtml(t("Learn next"))}">${row}</div>${bodies}`;
+      return `<div class="ln-blk-row" role="group" aria-label="${escapeHtml(titleT("learn.list", t("Learn next")))}">${row}</div>${bodies}`;
     }
     // ---- Word groups in Learn next (the Owner, 14 Dec 2026): prepositions, with three study paths ----------------------
     // The group file loads the first time its block is opened (I9). ONE mark: a word's mark is its Word card's own lemma
@@ -23030,9 +23030,9 @@
       const figs = [[Number(it.n).toLocaleString("en-US"), it.kind === "near" ? t("times") : t("places")]];
       if (it.kind !== "near" && g.total) figs.push([`${((100 * it.n) / g.total).toFixed(1)}%`, wgL(g.unit)]);
       if (it.j30 != null) figs.push([String(it.j30), t("in Juz ʿAmma")]);
-      if (it.rank) figs.push([`#${it.rank}`, t("Learn next")]);
+      if (it.rank) figs.push([`#${it.rank}`, titleT("learn.list", t("Learn next"))]);
       const markNote = it.kind === "prefix"
-        ? t("A joined letter has no dictionary word of its own, so it keeps its own mark, here in Learn next.")
+        ? t("A joined letter has no dictionary word of its own, so it keeps its own mark, here in {page}.", { page: titleT("learn.list", t("Learn next")) })
         : t("The same mark as this word's Word card (WbW). Marking it here marks the Word card, and the other way round.");
       let body = "";
       if (it.uses) {
@@ -23088,7 +23088,7 @@
         closeLearnNextSheet();
         await openWordOccurrenceAt(surah, ayah, position, "read");
         const undo = landVocabWord(surah, ayah, position);
-        setAppReturn(t("Back to Learn next"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
+        setAppReturn(t("Back to {page}", { page: titleT("learn.list", t("Learn next")) }), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
       }
     }
     async function openLearnNextSheet() {
@@ -23158,7 +23158,7 @@
       await openWordOccurrenceAt(surah, ayah, position, "read");
       const undo = landVocabWord(surah, ayah, position); // J54
       // The way-back law (decision 86): the list again, at the same place.
-      setAppReturn(t("Back to Learn next"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
+      setAppReturn(t("Back to {page}", { page: titleT("learn.list", t("Learn next")) }), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); renderLearnNextSheet(); showLearnNextSheet(); }, { inWordCard: true, onClear: undo });
     }
 
     /**
@@ -23292,7 +23292,7 @@
       const r = vocabReview, c = learnNextCtx;
       // J73: while the schedule is being read, say so (an empty line here was the only sign of a read that hung)
       if (!r || !c || r.tenantId !== c.tenantId || r.personId !== c.personId) return c ? `<p class="ln-review-msg" data-ln-review-loading>${escapeHtml(t("Loading your review schedule…"))}</p>` : "";
-      if (r.failed) return `<p class="ln-review-msg ln-review-err">${escapeHtml(t("Your review schedule could not be loaded. Check the connection and open Learn next again."))}</p>`;
+      if (r.failed) return `<p class="ln-review-msg ln-review-err">${escapeHtml(t("Your review schedule could not be loaded. Check the connection and open {page} again.", { page: titleT("learn.list", t("Learn next")) }))}</p>`;
       const today = dayOf(new Date()), s = vocabReviewSummary(r.words, today);
       const due = reviewDeck(c.data.rows, r.words, today, Infinity).length;
       if (due) return `<p class="ln-review-msg ln-due"><b>${escapeHtml(t("Due today: {n} words", { n: num(due.toLocaleString("en-US")) }))}</b></p><button type="button" class="ln-vbtn ln-review-go" data-ln-review-go data-short="${escapeHtml(t("Review"))}">${escapeHtml(t("Review now"))}</button>`;
@@ -24151,7 +24151,7 @@
       const textSize = renderTextSizeButtonHtml(`ayahts-${surahNum}-${ayahNum}`, { btnClass: "qm-item qm-tile" })
         .replace(/>A±<\/button>/, ` aria-label="${escapeHtml(t("Text size"))}"><span class="qm-glyph" aria-hidden="true">A±</span><span class="qm-label">${escapeHtml(t("Text size"))}</span></button>`);
       return textSize + tileHtml("complete", "✓", t("Mark as read"), t("Mark as read")) +
-        tileHtml("approach", "🎯", t("Approach"), t("Take an Approach")) + tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress"))) + tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")));
+        tileHtml("approach", "🎯", t("Approach"), titleT("approach.take", t("Take an Approach"))) + tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress"))) + tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")));
     }
 
     async function meaningPageHtml(pageNum) {
@@ -25292,7 +25292,7 @@
         const pressed = (on) => `aria-pressed="${on ? "true" : "false"}"`;
         // J140 part 5: the box and its top bar are written once (so a moved / resized window keeps its place); only the body repaints.
         if (!dlg.firstElementChild) dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="ayahCopyTitle">
-          <div class="ayah-copy-head"><h3 id="ayahCopyTitle">📋 ${escapeHtml(t("Copy āyāt"))}</h3><button type="button" class="ayah-copy-x" data-copy-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
+          <div class="ayah-copy-head"><h3 id="ayahCopyTitle">📋 ${escapeHtml(titleT("copy.ayat", t("Copy āyāt")))}</h3><button type="button" class="ayah-copy-x" data-copy-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
           <div class="ayah-copy-body"></div></div>`;
         dlg.querySelector(".ayah-copy-body").innerHTML = `<div class="ayah-copy-row" role="group" aria-label="${escapeHtml(t("Āyāt"))}"><span class="ayah-copy-lab">${escapeHtml(t("Āyāt"))}</span><div class="ayah-copy-seg">
             <button type="button" data-copy-mode="one" ${pressed(st.mode === "one")}>${escapeHtml(t("This āyah"))} ${num(surah)}:${num(ayah)}</button>
@@ -25366,7 +25366,7 @@
         const reciterIds = reciterChoices(mode);
         const ticked = new Set(drillSelectedReciterIds ?? []);
         dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="ayahPlayTitle">
-          <div class="ayah-copy-head"><h3 id="ayahPlayTitle">▶ ${escapeHtml(t("Play options"))}</h3><button type="button" class="ayah-copy-x" data-play-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
+          <div class="ayah-copy-head"><h3 id="ayahPlayTitle">▶ ${escapeHtml(titleT("play.options", t("Play options")))}</h3><button type="button" class="ayah-copy-x" data-play-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
           <div class="ayah-copy-body">
             <div class="ayah-copy-row ayah-play-reciters" role="group" aria-label="${escapeHtml(t("Listening"))}"><span class="ayah-copy-lab">${escapeHtml(t("Listening"))}</span>
               <div class="ayah-play-list">${reciterIds.map((id) => `<div class="reciter-row"><label><input type="checkbox" data-play-reciter="${escapeHtml(id)}"${ticked.has(id) ? " checked" : ""}> ${escapeHtml(t(RECITERS[id].label))}</label>${reciterOrderHtml(id, "data-play-move", reciterIds)}</div>`).join("")}${(drillSelectedReciterIds ?? []).filter((x) => reciterIds.includes(x)).length > 1 ? `<p class="opt-note reciter-order-note">${escapeHtml(t("Plays in this order for each āyah. Use ▲ ▼ to change it."))}</p>` : ""}</div></div>
@@ -25697,7 +25697,7 @@
       // The Owner's Architect (110L, 15 Nov 2026): below 400px the 📍 leaves the bar for this menu, so a way-back label keeps sharing the bar's line.
       const where = tileHtml("location", "📍", t("Where"), t("Where this āyah is"), " qm-loc-tile");
       // J148 (the Owner, 19 Dec 2026): on a tablet in the ONE Ayah view the 🔍 leaves the bar for this menu too (CSS .qm-search-tile).
-      const search = tileHtml("search", "🔍", t("Search"), t("Search the Qur'an"), " qm-search-tile");
+      const search = tileHtml("search", "🔍", t("Search"), titleT("search.quran", t("Search the Qur'an")), " qm-search-tile");
       return steps + where + search + textSize + tileHtml("complete", "✓", t("Mark as read"), t("Mark as read"));
     }
     /** PCF MSA J132 (the Owner, 10 Nov 2026: "Study moves to dot. Place it elegantly."): the Study ▾ pill, the three pickers and the
@@ -25726,7 +25726,7 @@
       return `<div class="qm-group qm-study" role="group" aria-label="${escapeHtml(t("Study"))}">
         <div class="qm-group-title">${escapeHtml(t("Study"))}</div>
         <div class="qm-places">${STUDY_PLACE_IDS.map((id) => `<select class="qm-place" data-qm-place="${id}" hidden></select>`).join("")}</div>
-        <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), t("Take an Approach"))}${tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress")))}${tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")))}</div>
+        <div class="qm-tiles qm-study-tiles">${tileHtml("approach", "🎯", t("Approach"), titleT("approach.take", t("Take an Approach")))}${tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress")))}${tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")))}</div>
       </div>${showGroupHtml()}`;
     }
     /** The Owner, 14 Dec 2026 (the phone ⋮ menu, five across): on a phone, Approach, Record and Status leave the Study group's own row
@@ -27200,7 +27200,7 @@
         connected: ayahSheetConnected,
         hadith: ayahSheetHadith,
         ladderHtml,
-        marksHtml: isOpeningSheet ? "" : (() => { const r = parseAyahUnitKey(ayahSheetUnitKey).record ?? ayahNum; return marksRowFor(`ayah:${surah}:${r}`, surah, "", null, t("Mark Your Level of Understanding"), true); })(),
+        marksHtml: isOpeningSheet ? "" : (() => { const r = parseAyahUnitKey(ayahSheetUnitKey).record ?? ayahNum; return marksRowFor(`ayah:${surah}:${r}`, surah, "", null, titleT("understanding.mark", t("Mark Your Level of Understanding")), true); })(),
         canPrev: !!ayahCardNeighbour(ayahSheetUnitKey, -1),
         canNext: !!ayahCardNeighbour(ayahSheetUnitKey, 1),
         // PCF MSA J70 -- the left pane of the card as a window: the āyah's own text, from the sūrah already on screen.
@@ -31146,8 +31146,8 @@
         weekStartsOn: tenantWeekStartsOn,
       });
       if (!args) {
-        // A Juz, Ruku', Hizb or Page reading is real study, but ADR-008 v1 has
-        // no evidence shape for it. Say so plainly rather than failing silently
+        // A Juz or Hizb reading is real study, but ADR-008 v1 has no evidence
+        // shape for it (ruku' and page have had one since 29 Sep 2026). Say so plainly rather than failing silently
         // or INVENTING a unit key the contract would refuse. PROVISIONAL BUILD
         // DEFAULT, held for Owner review after the build.
         announceReadingResult(t("Reading is recorded for an āyah, a range or a whole surah."), false);
@@ -31677,7 +31677,7 @@
         appWording: (id, lang) => {
           const d = TITLES[id];
           if (lang !== "bn") return d.en;
-          return d.bn ?? bn[d.en] ?? d.en;
+          return d.bn ?? bn[d.key ?? d.en]?.replace(/\s*[:：]\s*$/, "") ?? d.en;
         },
         save: (next) => saveTitles(db, next, auth.currentUser?.uid),
         onChanged: redrawTitles,

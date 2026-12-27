@@ -413,7 +413,7 @@ function paintTrack() {
     b.type = "button";
     b.className = "rnp-track-btn";
     b.dataset.rnpTrack = key;
-    b.textContent = `${icon} ${key === "take" ? t(label) : titleText(key, t(label), getAppLang())}`;
+    b.textContent = `${icon} ${titleText(key === "take" ? "approach.take" : key, t(label), getAppLang())}`;
     b.addEventListener("click", () => { const u = unit; closeReadNotePane({ quiet: true }); host[key]?.(u); });
     track.appendChild(b);
   }

@@ -182,7 +182,7 @@ export function renderApproachStagePickerHtml({
     : "";
   const selectHtml = `
           <div class="gac-approach-pick">
-          <select class="ayah-sheet-approach-select" id="${selectId}" data-approach-stage-select aria-label="${escapeHtml(t("Take an Approach"))}">
+          <select class="ayah-sheet-approach-select" id="${selectId}" data-approach-stage-select aria-label="${escapeHtml(titleText("approach.take", t("Take an Approach"), getAppLang()))}">
             <option value="" ${selectedApproachId ? "" : "selected"} disabled hidden>${escapeHtml(t("Choose an Approach…"))}</option>
             ${withSelectedOption(approachOptionsHtml, selectedApproachId)}
           </select>
@@ -198,16 +198,16 @@ export function renderApproachStagePickerHtml({
         + `<button type="button" class="gac-mastered-note ayah-sec-goto" data-gac-record-needs-approach data-ayah-sec-goto="approach">${escapeHtml(t("Choose an Approach above first, then tap your stage."))}</button>`;
     return `
         <div class="ayah-sheet-item ayah-sheet-select-item ayah-sec-group">
-          ${ayahSectionHtml({ id: "approach", icon: "🎯", title: t("Take an Approach"), open: sections.open === "approach", sub: approachSummary?.name ?? "", body: summaryHtml + selectHtml })}
+          ${ayahSectionHtml({ id: "approach", icon: "🎯", title: titleText("approach.take", t("Take an Approach"), getAppLang()), open: sections.open === "approach", sub: approachSummary?.name ?? "", body: summaryHtml + selectHtml })}
           ${ayahSectionHtml({ id: "record", icon: "✅", title: titleText("record", t("Record Your Progress"), getAppLang()), open: sections.open === "record", recordAnchor: true, body: stagesHtml })}
         </div>`;
   }
   return `
         <div class="ayah-sheet-item ayah-sheet-select-item">
-          <label class="ayah-sheet-select-label" for="${selectId}">🎯 ${escapeHtml(t("Take an Approach"))}</label>
+          <label class="ayah-sheet-select-label" for="${selectId}">🎯 ${escapeHtml(titleText("approach.take", t("Take an Approach"), getAppLang()))}</label>
           ${summaryHtml}
           <div class="gac-approach-pick">
-          <select class="ayah-sheet-approach-select" id="${selectId}" data-approach-stage-select aria-label="${escapeHtml(t("Take an Approach"))}">
+          <select class="ayah-sheet-approach-select" id="${selectId}" data-approach-stage-select aria-label="${escapeHtml(titleText("approach.take", t("Take an Approach"), getAppLang()))}">
             <option value="" ${selectedApproachId ? "" : "selected"} disabled hidden>${escapeHtml(t("Choose an Approach…"))}</option>
             ${withSelectedOption(approachOptionsHtml, selectedApproachId)}
           </select>
@@ -279,8 +279,8 @@ export function openApproachList(select) {
   // The card's colour tokens live under its [data-card-look]; the list sits on
   // <body>, so it takes the look of the card it was opened from.
   wrap.dataset.cardLook = select.closest("[data-card-look]")?.dataset.cardLook || "light";
-  wrap.innerHTML = `<div class="gac-list" role="radiogroup" aria-label="${escapeHtml(t("Take an Approach"))}">` +
-    `<div class="gac-list-head"><p>${escapeHtml(t("Take an Approach"))}</p><button type="button" class="gac-list-close" data-approach-list-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>` +
+  wrap.innerHTML = `<div class="gac-list" role="radiogroup" aria-label="${escapeHtml(titleText("approach.take", t("Take an Approach"), getAppLang()))}">` +
+    `<div class="gac-list-head"><p>${escapeHtml(titleText("approach.take", t("Take an Approach"), getAppLang()))}</p><button type="button" class="gac-list-close" data-approach-list-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>` +
     `<div class="gac-list-body">${parts}</div><div class="gac-list-legend">${legend}</div></div>`;
   const close = () => { wrap.remove(); document.removeEventListener("keydown", onKey, true); select.focus({ preventScroll: true }); };
   const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
@@ -599,7 +599,7 @@ export function renderAyahActionSheetHtml({
   // wrapper; the opening intro card (Status heading, no wheel button) keeps it where it was.
   const approachStatusBlockHtml = `
         <div class="ayah-status-block ayah-sec-group">
-          ${ayahSectionHtml({ id: "status", icon: "📊", title: t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
+          ${ayahSectionHtml({ id: "status", icon: "📊", title: titleText("approach.status", t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), getAppLang()), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
             + (intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel><span aria-hidden="true">🎡</span> ${escapeHtml(t("See on the wheel"))}</button>`) })}
         </div>`;
   const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm, sections: { open: uiOpen.sec } });
@@ -627,8 +627,8 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-tilebar"${intro?.opening ? "" : ` id="ayahSheetMenu" data-ayah-sheet-menu${uiOpen.menu ? "" : " hidden"}`}>${actionRow}</div>
       <div class="ayah-sheet-panes" data-ayah-sheet-panes>
       <section class="ayah-sheet-pane-text" data-ayah-sheet-text${intro?.opening ? " hidden" : ""}>
-        <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="text"><span aria-hidden="true">📖</span> ${escapeHtml(t("Full text"))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
-        <div class="ayah-sheet-pane-head"><h3 class="ayah-sheet-section-title">${escapeHtml(t("Full text"))}</h3>
+        <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="text"><span aria-hidden="true">📖</span> ${escapeHtml(titleText("full.text", t("Full text"), getAppLang()))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
+        <div class="ayah-sheet-pane-head"><h3 class="ayah-sheet-section-title">${escapeHtml(titleText("full.text", t("Full text"), getAppLang()))}</h3>
           <button type="button" class="ayah-sheet-pane-max" data-ayah-sheet-textfull aria-label="${escapeHtml(t("Full text across the whole card"))}" title="${escapeHtml(t("Full text across the whole card"))}">⤢</button></div>
         <div class="ayah-sheet-ft" data-ayah-sheet-ft>${fullTextPaneHtml(fullText)}</div>
       </section>
@@ -641,7 +641,7 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-status" data-ayah-sheet-status>
         ${intro?.opening ? `<h3 class="ayah-sheet-section-title">${escapeHtml(t("Status"))}</h3>` : ""}
         ${marksHtml && !intro?.opening ? `<div class="ayah-status-block ayah-sec-group" data-ayah-sheet-marks>
-          ${ayahSectionHtml({ id: "understanding", icon: "🧠", title: t("Mark Your Level of Understanding"), subHtml: `<span class="st-tr">Mustawa al-Fahm</span> <span class="st-ar" lang="ar" dir="rtl">مستوى الفهم</span>`, /* J183's markup kept (ABR): the transliteration is never translated, the Arabic is marked Arabic */ open: uiOpen.sec === "understanding", body: marksHtml })}
+          ${ayahSectionHtml({ id: "understanding", icon: "🧠", title: titleText("understanding.mark", t("Mark Your Level of Understanding"), getAppLang()), subHtml: `<span class="st-tr">Mustawa al-Fahm</span> <span class="st-ar" lang="ar" dir="rtl">مستوى الفهم</span>`, /* J183's markup kept (ABR): the transliteration is never translated, the Arabic is marked Arabic */ open: uiOpen.sec === "understanding", body: marksHtml })}
         </div>` : ""}<!-- The Owner, 26 Dec 2026: "Hide all these sections under the title with toggle switch n open closed by default like others" --
              Mark Your Level of Understanding, Related hadith and Connected āyāt are titled sections with the card's own switch, closed at first
              (J183's transliteration and Arabic now ride on the closed row, beside the title). Study Next does the same (read-next-ui.js). -->
@@ -649,13 +649,13 @@ export function renderAyahActionSheetHtml({
       </div>
       <div class="ayah-sheet-status ayah-sheet-info" data-ayah-sheet-info${intro?.opening ? " hidden" : ""}>
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-related>
-          ${ayahSectionHtml({ id: "related", icon: "🔗", title: t("Related āyāt"), sub: relatedCount(related), open: uiOpen.sec === "related", body: relatedInfoHtml(related) })}
+          ${ayahSectionHtml({ id: "related", icon: "🔗", title: titleText("related.ayat", t("Related āyāt"), getAppLang()), sub: relatedCount(related), open: uiOpen.sec === "related", body: relatedInfoHtml(related) })}
         </div>
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-hadith>
-          ${ayahSectionHtml({ id: "hadith", icon: "📜", title: t("Related hadith"), open: uiOpen.sec === "hadith", body: hadithInfoHtml(hadith) })}
+          ${ayahSectionHtml({ id: "hadith", icon: "📜", title: titleText("related.hadith", t("Related hadith"), getAppLang()), open: uiOpen.sec === "hadith", body: hadithInfoHtml(hadith) })}
         </div>
         <div class="ayah-status-block ayah-sec-group" data-ayah-sheet-connected>
-          ${ayahSectionHtml({ id: "connected", icon: "🧵", title: t("Connected āyāt"), open: uiOpen.sec === "connected", body: connectedInfoHtml(connected) })}
+          ${ayahSectionHtml({ id: "connected", icon: "🧵", title: titleText("connected.ayat", t("Connected āyāt"), getAppLang()), open: uiOpen.sec === "connected", body: connectedInfoHtml(connected) })}
         </div>${stumbleLinkHtml(unitKey, intro)}
       </div>
       </div>

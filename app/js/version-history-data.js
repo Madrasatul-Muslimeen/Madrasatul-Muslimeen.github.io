@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.54", "date": "27 Dec 2026", "lines": ["Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰)."]},
   {"v": "17.53", "date": "27 Dec 2026", "lines": ["QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned feature: counting study attempts."]},
   {"v": "17.52", "date": "27 Dec 2026", "lines": ["On the Word card, Know Your Progress of Words now comes right after \"How hard was it, in this sūrah?\", above Learn the Next Word. On a computer, Learn the Next Word sits under the Know Your Status box."]},
   {"v": "17.51", "date": "27 Dec 2026", "lines": ["The ✓ button in the ⋮ menu is now called Mark as read. A new Home ▸ 📘 QuranRevival Knowledge page explains it under Feature n Functions."]},
