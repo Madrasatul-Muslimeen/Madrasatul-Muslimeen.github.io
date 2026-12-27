@@ -31146,8 +31146,8 @@
         weekStartsOn: tenantWeekStartsOn,
       });
       if (!args) {
-        // A Juz, Ruku', Hizb or Page reading is real study, but ADR-008 v1 has
-        // no evidence shape for it. Say so plainly rather than failing silently
+        // A Juz or Hizb reading is real study, but ADR-008 v1 has no evidence
+        // shape for it (ruku' and page have had one since 29 Sep 2026). Say so plainly rather than failing silently
         // or INVENTING a unit key the contract would refuse. PROVISIONAL BUILD
         // DEFAULT, held for Owner review after the build.
         announceReadingResult(t("Reading is recorded for an āyah, a range or a whole surah."), false);
