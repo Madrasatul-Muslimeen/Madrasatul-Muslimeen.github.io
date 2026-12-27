@@ -5,11 +5,12 @@
 import { getAppLang, setAppLang } from "./prefs.js";
 import { APP_VERSION } from "./qr-version.js";
 import { HOWTO, SOON, RELEASES } from "./knowledge-data.js";
+import { featuresNodes } from "./features-data.js";
 
 const TEXT = {
-  en: { back: "← Back", howto: "How to use", whatsnew: "Version History", soon: "Coming soon, En Shaa Allah", current: "You have v{v}.",
+  en: { back: "← Back", howto: "How to use", whatsnew: "Version History", features: "Feature n Functions", soon: "Coming soon, En Shaa Allah", current: "You have v{v}.",
     only: "" },
-  bn: { back: "← ফিরুন", howto: "ব্যবহারের নিয়ম", whatsnew: "সংস্করণের ইতিহাস", soon: "শীঘ্রই আসছে, ইন শা আল্লাহ", current: "আপনার সংস্করণ v{v}।",
+  bn: { back: "← ফিরুন", howto: "ব্যবহারের নিয়ম", whatsnew: "সংস্করণের ইতিহাস", features: "Feature n Functions", soon: "শীঘ্রই আসছে, ইন শা আল্লাহ", current: "আপনার সংস্করণ v{v}।",
     only: "এই পাতার লেখা এখন শুধু ইংরেজিতে।" },
 };
 
@@ -53,7 +54,7 @@ function drawReleases(root) {
 }
 
 function show() {
-  const part = location.hash === "#whats-new" ? "whatsnew" : "howto";
+  const part = location.hash === "#whats-new" ? "whatsnew" : location.hash === "#features" ? "features" : "howto";
   document.querySelectorAll("[data-k-part]").forEach((p) => { p.hidden = p.dataset.kPart !== part; });
   document.querySelectorAll("[data-k-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kTab === part)));
 }
@@ -70,9 +71,10 @@ function paint() {
 
 drawHowto(document.querySelector('[data-k-part="howto"]'));
 drawReleases(document.querySelector('[data-k-part="whatsnew"]'));
+document.querySelector('[data-k-part="features"]').append(...featuresNodes(el));
 document.querySelectorAll("[data-k-set]").forEach((b) => b.addEventListener("click", () => { setAppLang(b.dataset.kSet); paint(); }));
 document.querySelectorAll("[data-k-tab]").forEach((b) => b.addEventListener("click", () => {
-  history.replaceState(null, "", b.dataset.kTab === "whatsnew" ? "#whats-new" : location.pathname + location.search);
+  history.replaceState(null, "", b.dataset.kTab === "whatsnew" ? "#whats-new" : b.dataset.kTab === "features" ? "#features" : location.pathname + location.search);
   show();
   scrollTo(0, 0);
 }));
