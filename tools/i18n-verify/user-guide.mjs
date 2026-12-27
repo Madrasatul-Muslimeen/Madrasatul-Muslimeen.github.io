@@ -47,8 +47,12 @@ const D = await import(new URL("../../app/js/user-guide-data.js", import.meta.ur
 
 // The starting guide: the Owner's document, every section, nothing marked for QR, only allowed tags.
 const start = M.cleanGuide({ title: D.GUIDE_TITLE, sections: D.GUIDE_SECTIONS });
-check("starting guide has its 17 sections, About the app to Not confirmed", start && start.sections.length === 17
-  && start.sections[1].title === "About the app" && start.sections[16].title === "Not confirmed or unfinished");
+check("starting guide has its 18 sections, About the app to Not confirmed", start && start.sections.length === 18
+  && start.sections[1].title === "About the app" && start.sections[17].title === "Not confirmed or unfinished");
+const arrows = D.GUIDE_SECTIONS.map((x) => x.html).join("");
+check("every feature keeps ➤ What is it? / What it does? / How to do it?, each on its own line (79 features, as the Owner's v02 file has them)",
+  (arrows.match(/<p>➤ <strong>What is it\?<\/strong>/g) || []).length === 79 && (arrows.match(/<p>➤ <strong>What it does\?<\/strong>/g) || []).length === 79
+  && (arrows.match(/<p>➤ <strong>How to do it\?<\/strong>/g) || []).length === 79 && (arrows.match(/➤/g) || []).length === 240);
 check("starting guide marks no section for QR", start && start.sections.every((s) => s.qr === false));
 const tags = new Set([...D.GUIDE_SECTIONS.map((s) => s.html).join("").matchAll(/<([a-z0-9]+)/g)].map((m) => m[1]));
 check("starting guide uses only allowed tags", [...tags].every((t) => M.GUIDE_ALLOWED_TAGS.includes(t)));
