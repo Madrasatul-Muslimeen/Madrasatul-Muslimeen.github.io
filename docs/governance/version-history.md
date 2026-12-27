@@ -1360,3 +1360,4 @@ total). Allocated by the MMSA Architect.
 17.47: Āyah card Full text words to the Word card; the card's controls above the āyah on a PC. Allocated by the MMSA Architect.
 17.48: J195 stage 1: editable titles. Allocated by the MMSA Architect.
 17.49: Edit titles for Prime too. Allocated by the MMSA Architect.
+17.50: Mark as read; Knowledge page. Allocated by the MMSA Architect.

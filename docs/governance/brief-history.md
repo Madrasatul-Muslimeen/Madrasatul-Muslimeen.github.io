@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.49 on `main`** (27 Dec 2026 Sydney, shown as "v17.49 - 27.Dec.2026"). ✎ Edit titles (J195) now shows in the Word card's ☰ menu for the Prime role too, not only Owner; saving still needs the older app's Admin account.
+
 **Previous milestone: v17.48 on `main`** (27 Dec 2026 Sydney, shown as "v17.48 - 27.Dec.2026"). PCF MSA J195 stage 1: the Owner can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Saving needs the older app's Admin account (the current `appSettings` rule); no Rules change.
 
 **Previous milestone: v17.47 on `main`** (27 Dec 2026 Sydney, shown as "v17.47 - 27.Dec.2026"). On the Āyah card each word of the Full text opens its Word card, with "Back to Āyah card", and on a computer, where the card is two columns, its controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah, with the unit buttons and ⋮ tiles opening under it (the Owner, 26 Dec 2026, approved after a demo).

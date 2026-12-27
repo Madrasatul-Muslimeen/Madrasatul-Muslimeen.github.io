@@ -25579,3 +25579,7 @@ PCF MSA J195 stage 1 only (the Owner, 27 Dec 2026: "Yes, follow the plan"). The 
 ## v17.49 — 27 Dec 2026 (Sydney) — Edit titles shows for Prime too (#2197)
 
 The Owner saw no ✎ Edit titles button on v17.48. It now shows for the Owner or Prime role, the same test as other admin tools; saving still needs the older app's Admin account (no Rules change). Checks: titles-editor-browser 64/0, mutations prime and everyone fail by name; headless browsers only.
+
+## v17.50 — 27 Dec 2026 (Sydney) — Mark as read; QuranRevival Knowledge in MSA (#2200)
+
+The Owner, 27 Dec 2026 (QR Lead chat). "Mark complete" is now **Mark as read** (same behaviour). MSA gains Home ▸ 📘 QuranRevival Knowledge (`app/knowledge.html`) with **Feature n Functions** explaining it; the text is one shared file, `app/js/features-data.js`, which QR shows as a third tab. One static line added to every page's Home menu. Checks: knowledge-features-browser 20/0 with mutations, QR knowledge-browser 22/0, apps-build-check 63/0; ayah-menu-sheet-browser has the same 13 failures on clean main. Headless browsers only.
