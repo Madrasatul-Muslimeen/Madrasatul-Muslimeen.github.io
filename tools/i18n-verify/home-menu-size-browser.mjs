@@ -8,6 +8,8 @@
 //   --mutate=nowidth  the width rule is removed       -> the "Home to Operation" check FAILS by name
 //   --mutate=noheight the height rule is removed      -> the "down to the tab bar" check FAILS by name
 //   --mutate=nofull   the full-screen rule is removed -> the "fills the screen" check FAILS by name
+// Also (ABR, 27 Dec 2026): a phone held sideways (844 x 390) keeps the menu above the bottom bar, the size is right in the first
+// frame after the tap, and a resize while open re-measures it.
 // Run from the repository root with serve.js up:  node tools/i18n-verify/home-menu-size-browser.mjs [--mutate=NAME]
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -16,29 +18,36 @@ const check = (name, ok, detail = "") => { if (ok) { pass++; console.log(`  PASS
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const CSS = "app/css/shell.css";
 const MUT = {
-  nowidth: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto);", "height: var(--nav-home-h, auto);"],
-  noheight: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto);", "width: var(--nav-home-w, auto);"],
-  nofull: ["position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; min-width: 0;", "z-index: 3000;"],
+  nowidth: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));", "height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));"],
+  noheight: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));", "width: var(--nav-home-w, auto);"],
+  nofull: ["position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; max-height: none; min-width: 0;", "z-index: 3000;"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const CASES = [[360, "en", 16, "/app/quranrevival.html"], [390, "en", 16, "/app/quranrevival.html"], [390, "en", 24, "/app/quranrevival.html"], [390, "bn", 16, "/app/quranrevival.html"],
-  [768, "en", 16, "/app/quranrevival.html"], [1280, "en", 16, "/app/quranrevival.html"], [1280, "en", 24, "/app/quranrevival.html"], [390, "en", 16, "/app/about.html"], [1280, "en", 16, "/app/about.html"]];
+  [844, "en", 16, "/app/quranrevival.html", 390], [768, "en", 16, "/app/quranrevival.html"], [1280, "en", 16, "/app/quranrevival.html"], [1280, "en", 24, "/app/quranrevival.html"], [390, "en", 16, "/app/about.html"], [1280, "en", 16, "/app/about.html"]];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 try {
-  for (const [width, lang, px, path] of CASES) {
-    const tag = `[${path.split("/").pop()} ${lang} ${width} ${px}px]`;
-    const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: 844 } });
+  for (const [width, lang, px, path, height = 844] of CASES) {
+    const tag = `[${path.split("/").pop()} ${lang} ${width}x${height} ${px}px]`;
+    const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height } });
     await ctx.route("**/archive.org/**", (r) => r.abort());
     if (MUTATE) {
-      const [a, b] = MUT[MUTATE], src = fs.readFileSync(CSS, "utf8");
+      const [a, b, file = CSS] = MUT[MUTATE], src = fs.readFileSync(file, "utf8");
       if (src.split(a).length !== 2) throw new Error(`mutation ${MUTATE}: anchor found ${src.split(a).length - 1} times, not 1`);
-      await ctx.route("**/css/shell.css*", (r) => r.fulfill({ status: 200, contentType: "text/css; charset=utf-8", body: src.replace(a, b) }));
+      const ct = file.endsWith(".css") ? "text/css" : "text/javascript";
+      await ctx.route(`**/${file.replace(/^app\//, "")}*`, (r) => r.fulfill({ status: 200, contentType: `${ct}; charset=utf-8`, body: src.replace(a, b) }));
     }
     const { page, errors } = await openPage(ctx, path);
     try {
       if (px !== 16) await page.addStyleTag({ content: `html { font-size: ${px}px !important; }` });
       await page.waitForFunction(() => !!document.querySelector(".nav-cat.nav-cat-end:not(.nav-cat-bookmark)"), null, { timeout: 15000 }).catch(() => {});
-      await page.click("details.nav-cat-home > summary");
+      // the first frame after the tap already has the measured height (no full-length flash)
+      const first = await page.evaluate(() => new Promise((res) => {
+        const d = document.querySelector("details.nav-cat-home");
+        d.querySelector(":scope > summary").click();
+        requestAnimationFrame(() => { const l = d.querySelector(":scope > .nav-cat-links"); res({ b: l.getBoundingClientRect().bottom, set: !!l.style.getPropertyValue("--nav-home-h"), vh: window.innerHeight }); });
+      }));
+      check(`${tag} sized before the first paint (bottom ${first.b.toFixed(0)} of ${first.vh})`, first.set && first.b <= first.vh, JSON.stringify(first));
       await page.waitForTimeout(300);
       const m = await page.evaluate(() => {
         const R = (el) => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
@@ -52,7 +61,7 @@ try {
       const wantR = m.op ? Math.min(m.op.r, m.home.l + m.vw - 2 * m.rem) : m.links.r; // the menu never runs past calc(100vw - 2rem)
       check(`${tag} MUTATION TARGET (nowidth): Home to Operation (left ${m.links.l.toFixed(0)} = ${m.home.l.toFixed(0)}, right ${m.links.r.toFixed(0)} ~ ${wantR.toFixed(0)})`,
         Math.abs(m.links.l - m.home.l) <= 2 && (!m.op || Math.abs(m.links.r - wantR) <= 2) && m.links.r <= m.vw, JSON.stringify({ links: m.links, op: m.op }));
-      const floor = m.tabs && m.tabs.t > m.home.b + 120 ? m.tabs.t : m.vh;
+      const floor = m.tabs && m.tabs.t > m.home.b ? Math.min(m.tabs.t, m.vh) : m.vh;
       check(`${tag} MUTATION TARGET (noheight): down to just above the tab bar (bottom ${m.links.b.toFixed(0)}, floor ${floor.toFixed(0)})`, m.links.b <= floor && floor - m.links.b <= 12, JSON.stringify({ links: m.links, tabs: m.tabs }));
       check(`${tag} ⛶ is 40 x 40 at the menu's top right, no sideways scroll`, Math.round(m.full.w) === 40 && Math.round(m.full.h) === 40 && m.links.r - m.full.r < 24 && m.full.t - m.links.t < 24 && m.sideways <= 0, JSON.stringify({ full: m.full, sideways: m.sideways }));
       await page.click("details.nav-cat-home [data-nav-home-full]");
@@ -64,6 +73,15 @@ try {
       await page.waitForTimeout(200);
       const back = await page.evaluate(() => document.querySelector("details.nav-cat-home > .nav-cat-links").getBoundingClientRect().width);
       check(`${tag} ⛶ again restores the measured size`, Math.abs(back - m.links.w) <= 1, `${back} vs ${m.links.w}`);
+      // a resize while open re-measures it
+      await page.setViewportSize({ width: height, height: width });
+      await page.waitForTimeout(500);
+      const rs = await page.evaluate(() => { const home = document.querySelector("details.nav-cat-home"), l = home.querySelector(":scope > .nav-cat-links").getBoundingClientRect();
+        const tabs = document.getElementById("tabApproachBtn")?.parentElement; const t = tabs && tabs.getClientRects().length ? tabs.getBoundingClientRect() : null;
+        const hb = home.getBoundingClientRect().bottom; return { b: l.bottom, floor: t && t.top > hb ? Math.min(t.top, innerHeight) : innerHeight }; });
+      check(`${tag} after a resize while open it fits again (bottom ${rs.b.toFixed(0)}, floor ${rs.floor.toFixed(0)})`, rs.b <= rs.floor && rs.floor - rs.b <= 12, JSON.stringify(rs));
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(500);
       await page.click("details.nav-cat-home [data-nav-home-full]");
       await page.keyboard.press("Escape");
       await page.waitForTimeout(150);

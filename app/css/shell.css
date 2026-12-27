@@ -456,7 +456,7 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
    open and on resize: --nav-home-w / --nav-home-h); its list scrolls inside it. A 40px ⛶ (the Forms ⛶ size) at its top right opens it
    full screen, like the Bookmark sheet; ✕ Close shows only there. */
 .nav-cat.nav-cat-home[open] > .nav-cat-links {
-  width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: none; max-width: calc(100vw - 2rem);
+  width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem)); max-width: calc(100vw - 2rem);
   overflow-y: auto; overscroll-behavior: contain;
 }
 .nav-home-tools {
@@ -471,7 +471,7 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
 .nav-cat-home .nav-home-tools .nav-home-full-btn[aria-pressed="true"] { background: #f3e6c4; border-color: #c9a24b; }
 .nav-cat-home .nav-home-tools .nav-home-close { display: none; font-size: 0.9rem; padding: 0.3rem 0.8rem; }
 .nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links {
-  position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; min-width: 0;
+  position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; max-height: none; min-width: 0;
   border: none; border-radius: 0; box-shadow: none; padding: 0.6rem max(1rem, calc((100vw - 40rem) / 2)) 1.5rem;
 }
 .nav-cat-home.nav-home-full .nav-home-tools { margin: 0 0 0.2rem; padding: 0.4rem 0; border-bottom: 1px solid #e5e5e5; top: -0.6rem; }

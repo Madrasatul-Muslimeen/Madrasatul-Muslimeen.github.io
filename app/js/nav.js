@@ -445,10 +445,13 @@ if (typeof document !== "undefined") setTimeout(offerSettingsWhileSignedOut, SIG
 // where the page has one (else the screen's foot). A ⛶ at its top right (40px, the Forms ⛶ size) opens it full screen like the
 // Bookmark sheet, ⛶ again (or ✕ Close, or Escape) puts it back. Sizes are measured on each open and on resize, so every width fits.
 const HOME_GAP = 8;
+// ABR (27 Dec 2026): on a phone held sideways the bar sits close under the menu row, so ANY bar below the menu's top is the floor;
+// a bar further down the page than the screen's foot is not (the screen's foot is).
 function homeMenuBottom(topPx) {
   const tabs = document.getElementById("tabApproachBtn")?.parentElement;
   const r = tabs && tabs.getClientRects().length ? tabs.getBoundingClientRect() : null;
-  return r && r.top > topPx + 120 ? r.top : window.innerHeight;
+  const foot = window.visualViewport?.height ?? window.innerHeight;
+  return r && r.top > topPx ? Math.min(r.top, foot) : foot;
 }
 function sizeHomeMenu(cat) {
   const links = cat?.querySelector(":scope > .nav-cat-links");
@@ -458,7 +461,7 @@ function sizeHomeMenu(cat) {
   const row = cat.parentElement?.getBoundingClientRect();
   const right = op ? op.getBoundingClientRect().right : row ? row.left + row.width * 0.75 : home.right;
   links.style.setProperty("--nav-home-w", `${Math.max(home.width, Math.round(right - home.left))}px`);
-  links.style.setProperty("--nav-home-h", `${Math.max(224, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
+  links.style.setProperty("--nav-home-h", `${Math.max(80, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
 }
 function homeFullTools(cat) {
   const links = cat.querySelector(":scope > .nav-cat-links");
@@ -475,18 +478,25 @@ function setHomeFull(cat, on) {
   cat.querySelector("[data-nav-home-full]")?.setAttribute("aria-pressed", String(on));
 }
 if (typeof document !== "undefined") {
-  document.addEventListener("toggle", (e) => {
-    const cat = e.target;
-    if (!(cat instanceof Element) || !cat.matches(".nav-cat-home")) return;
+  // ABR (27 Dec 2026): the size is set BEFORE the first paint of the open menu. `toggle` fires a task later (after a paint, so the
+  // menu showed full length, then shrank); a MutationObserver on `open` runs as a microtask, before the browser paints.
+  const onHomeOpenChange = (cat) => {
     if (!cat.open) { setHomeFull(cat, false); return; }
     homeFullTools(cat);
     sizeHomeMenu(cat);
-  }, true);
+  };
+  new MutationObserver((records) => {
+    for (const r of records) if (r.target instanceof Element && r.target.matches(".nav-cat-home")) onHomeOpenChange(r.target);
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
   document.addEventListener("click", (e) => {
     const btn = e.target instanceof Element ? e.target.closest("[data-nav-home-full]") : null;
     if (!btn) return;
     const cat = btn.closest(".nav-cat-home");
     if (cat) { setHomeFull(cat, !cat.classList.contains("nav-home-full")); sizeHomeMenu(cat); }
   });
-  window.addEventListener("resize", () => document.querySelectorAll(".nav-cat-home[open]").forEach(sizeHomeMenu));
+  // ABR (27 Dec 2026): a turn of the phone or a resize while it is open re-measures it (once the new layout has settled).
+  const resizeOpenHome = () => requestAnimationFrame(() => document.querySelectorAll(".nav-cat-home[open]").forEach(sizeHomeMenu));
+  window.addEventListener("resize", resizeOpenHome);
+  window.addEventListener("orientationchange", () => { resizeOpenHome(); setTimeout(resizeOpenHome, 300); });
+  window.visualViewport?.addEventListener("resize", resizeOpenHome);
 }
