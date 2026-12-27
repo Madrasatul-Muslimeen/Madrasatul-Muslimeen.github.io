@@ -211,21 +211,38 @@ check("Make a poster is never gated on isSelf either", () => {
 
 // --- 1c. ISSUE #295 -- STATUS PART B -----------------------------------------
 
-check("Status B.1 Approach: one coloured dot per Approach status, and a See on the wheel button", () => {
+// UPDATED IN PLACE (PCF MSA J196 stage 1, the Owner, 27 Dec 2026): the small dots are now numbered squares.
+check("Status B.1 Approach: one numbered, coloured square per Approach, tried ones shown, and a See on the wheel button", () => {
   const approachStatuses = [
-    { id: "approach_01", name: "Reading", statusId: "achieved", color: "#5b84c4", label: "Achieved" },
-    { id: "approach_02", name: "Hifz / Memorising", statusId: "not_started", color: "#333f5c", label: "Not started" },
+    { id: "approach_01", number: 1, name: "Reading", statusId: "achieved", color: "#5b84c4", label: "Achieved" },
+    { id: "approach_02", number: 2, name: "Hifz / Memorising", statusId: "not_started", color: "#333f5c", label: "Not started" },
   ];
   const html = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", approachStatuses });
-  assert.equal((html.match(/class="ayah-approach-dot"/g) ?? []).length, 2, "expected one dot per Approach");
-  assert.ok(html.includes("background:#5b84c4") && html.includes("background:#333f5c"), "dots must carry the caller's own colour");
+  const squares = [...html.matchAll(/<button[^>]*class="ayah-approach-sq"[^>]*>([^<]*)/g)];
+  assert.equal(squares.length, 2, "expected one square per Approach");
+  assert.deepEqual(squares.map((m) => m[1]), ["1", "2"], "the Approach's number is inside its square");
+  assert.ok(html.includes("--sq:#5b84c4") && html.includes("--sq:#333f5c"), "squares must carry the caller's own colour");
+  assert.ok(!/approach_01"[^>]*hidden/.test(html), "the tried Approach shows at first");
+  assert.ok(/approach_02"[^>]*hidden/.test(html), "the untried Approach waits for Show all");
+  assert.ok(html.includes("Show all 2"), "the Show all button is missing");
+  assert.ok(!html.includes("ayah-approach-count"), "no attempt count is printed before attempts exist");
   assert.ok(html.includes("data-ayah-sheet-see-wheel"), "the See on the wheel button is missing");
+});
+
+check("Status B.1 Approach: an attempt count sits above its square only when it is above zero", () => {
+  const html = renderAyahActionSheetHtml({ unitKey: "ayah:1:2", approachStatuses: [
+    { id: "approach_01", number: 1, name: "Reading", statusId: "not_started", color: "#333f5c", label: "Not started", attempts: 3 },
+    { id: "approach_02", number: 2, name: "Hifz", statusId: "learning", color: "#8a6a35", label: "Learning", attempts: 0 },
+  ] });
+  assert.equal((html.match(/class="ayah-approach-count"/g) ?? []).length, 1);
+  assert.ok(/class="ayah-approach-count" aria-hidden="true">3</.test(html));
+  assert.ok(!/approach_01"[^>]*hidden/.test(html), "an Approach with attempts counts as tried");
 });
 
 check("Status B.1 Approach: an empty list says so in words rather than drawing nothing", () => {
   const html = renderAyahActionSheetHtml({ unitKey: "ayah:1:1", approachStatuses: [] });
   assert.ok(html.includes("No Approaches yet."));
-  assert.equal((html.match(/class="ayah-approach-dot"/g) ?? []).length, 0);
+  assert.equal((html.match(/class="ayah-approach-sq"/g) ?? []).length, 0);
 });
 
 check("Status B.2 Word by Word: known/total count line and one tappable chip per word, known words marked", () => {

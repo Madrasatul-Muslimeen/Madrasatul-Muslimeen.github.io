@@ -29,7 +29,7 @@ import { getAppLang } from "./prefs.js";
 import { t, num } from "./i18n.js";
 import {
   renderApproachStagePickerHtml, wireApproachStagePicker,
-  approachStatusRowHtml, actionItemHtml,
+  approachStatusRowHtml, wireApproachSquares, actionItemHtml,
 } from "./ayah-action-sheet.js";
 import { renderUnitLadderHtml, wireUnitLadder } from "./unit-ladder.js";
 
@@ -166,7 +166,7 @@ export function renderUnitCardHtml({
         <h3 class="ayah-sheet-section-title">${escapeHtml(t("Status of this unit"))}</h3>
         <div class="ayah-status-block">
           <h4 class="ayah-status-heading">${escapeHtml(t("Approach"))}</h4>
-          ${approachStatusRowHtml(approachStatuses)}
+          ${approachStatusRowHtml(approachStatuses, unitKey)}
         </div>
         <div class="ayah-status-block">
           <p class="unit-card-count-line" data-unit-card-achieved-line>${escapeHtml(achievedLine)}</p>
@@ -226,6 +226,7 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
   // button (← Back), so the corner × never closed the Unit card. Every close button is wired.
   card.querySelectorAll("[data-unit-card-close]").forEach((b) => b.addEventListener("click", () => callbacks.onClose?.()));
   card.querySelectorAll("[data-unit-card-step]").forEach((b) => b.addEventListener("click", () => callbacks.onStep?.(Number(b.dataset.unitCardStep))));
+  wireApproachSquares(card);
   wireUnitLadder(card, (rungUnitKey) => callbacks.onRung?.(rungUnitKey));
   wireApproachStagePicker(card, {
     onApproachPicked: (approachId) => callbacks.onApproachPicked?.(approachId),
