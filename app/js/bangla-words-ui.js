@@ -132,7 +132,8 @@ export const BANGLA_CSS = `
 .bnw-saved .bnw-lab{white-space:normal;min-width:0}
 .we-row.bnk-row{--bnk:#5fd0c4}
 [data-card-look="light"] .we-row.bnk-row{--bnk:#0d6b63}
-.we-row .bnk-btn{--we-c:var(--bnk)}
+.we-row .bnk-btn,.we-row .kg-chip{--we-c:var(--bnk)}
+/* J195 (the Owner, 27 Dec 2026): a ticked chip with no kind (Allah's Names, left of Prophet's Names) had dark text on the dark card. */
 /* three chips, always ONE line (the Mark-the-Word grid's auto-fit wrapped them in the Word Card's narrow computer column) */
 .we-row.bnk-row .we-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bnw-cat{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:#12263f;font-weight:700;font-size:.82rem;border-bottom:1px solid #1b2e47}
