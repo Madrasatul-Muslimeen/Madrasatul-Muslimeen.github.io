@@ -25602,3 +25602,7 @@ The Owner (27 Dec 2026, a phone screenshot of the Word card for 59:2:28): "Move 
 ## v17.53 — 27 Dec 2026 (Sydney) — QuranRevival Knowledge: Background of thought for counting attempts (#2206)
 
 The Owner (27 Dec 2026, in the QR Lead's chat) asked for the thinking behind counting study attempts to be written under "Background of thought of the feature". One entry in `app/js/features-data.js`, marked planned and not built. Text only: no behaviour, data or Rules change.
+
+## v17.54 — 27 Dec 2026 (Sydney) — J195 stage 2: 15 more renameable headings (#2207)
+
+J195 stage 2 (the Owner's renameable titles). Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰). Āyah card: Take an Approach, Status of Approach, Mark Your Level of Understanding, Related āyāt, Related hadith, Connected āyāt, Full text. Word card: Dictionary, The root's words by meaning, How the translation renders each word. Quran Study: Learn next, Your last reads, Search the Qur'an, Copy āyāt, Play options. Menus and tabs are stage 3. Also corrects a stale comment above Mark as read.

@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.53 on `main`** (27 Dec 2026 Sydney, shown as "v17.53 - 27.Dec.2026"). QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned, not yet built, feature: counting study attempts. Text only.
+**Current milestone: v17.54 on `main`** (27 Dec 2026 Sydney, shown as "v17.54 - 27.Dec.2026"). J195 stage 2: Prime and Admin can rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
