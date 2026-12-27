@@ -438,3 +438,74 @@ export function offerSettingsWhileSignedOut() {
   return true;
 }
 if (typeof document !== "undefined") setTimeout(offerSettingsWhileSignedOut, SIGNED_OUT_SETTINGS_MS);
+
+// The Owner, 27 Dec 2026 (a phone screenshot of the home screen: "Enlarge the Home menu to open as shown with a mobile-size full screen
+// button for all devices n both MSA n QR"). Open, the Home menu reaches from Home's left edge to Operation's right edge (on a page
+// without Operation: three quarters of the menu row; at most a phone's 420px on a tablet or computer) and down to just above the bottom Approach / Study / Explore / The Map bar
+// where the page has one (else the screen's foot). A ⛶ at its top right (40px, the Forms ⛶ size) opens it full screen like the
+// Bookmark sheet, ⛶ again (or ✕ Close, or Escape) puts it back. Sizes are measured on each open and on resize, so every width fits.
+const HOME_GAP = 8;
+// The Owner, 27 Dec 2026, after the demo: "Make it same size of a full-screen-mobile-size everywhere." So the menu is never wider than a
+// phone (420px): on a phone it still runs Home to Operation; on a tablet or computer it is a phone-width panel, full height.
+const HOME_PHONE_W = 420;
+// ABR (27 Dec 2026): on a phone held sideways the bar sits close under the menu row, so ANY bar below the menu's top is the floor;
+// a bar further down the page than the screen's foot is not (the screen's foot is).
+function homeMenuBottom(topPx) {
+  const tabs = document.getElementById("tabApproachBtn")?.parentElement;
+  const r = tabs && tabs.getClientRects().length ? tabs.getBoundingClientRect() : null;
+  const foot = window.visualViewport?.height ?? window.innerHeight;
+  return r && r.top > topPx ? Math.min(r.top, foot) : foot;
+}
+function sizeHomeMenu(cat) {
+  const links = cat?.querySelector(":scope > .nav-cat-links");
+  if (!links || !cat.open) return;
+  const home = cat.getBoundingClientRect();
+  const op = [...document.querySelectorAll(".nav-cat.nav-cat-end:not(.nav-cat-bookmark)")].find((e) => e.getClientRects().length);
+  const row = cat.parentElement?.getBoundingClientRect();
+  const right = op ? op.getBoundingClientRect().right : row ? row.left + row.width * 0.75 : home.right;
+  links.style.setProperty("--nav-home-w", `${Math.min(HOME_PHONE_W, Math.max(home.width, Math.round(right - home.left)))}px`);
+  // No minimum: where the room above the bar is small (a phone held sideways with large text) the menu stays above the bar and scrolls (ABR).
+  links.style.setProperty("--nav-home-h", `${Math.max(0, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
+}
+function homeFullTools(cat) {
+  const links = cat.querySelector(":scope > .nav-cat-links");
+  if (!links || links.querySelector(":scope > .nav-home-tools")) return;
+  const bar = document.createElement("div");
+  bar.className = "nav-home-tools";
+  bar.innerHTML = `<button type="button" class="nav-home-full-btn" data-nav-home-full aria-pressed="false">⛶</button><button type="button" class="nav-bm-close nav-home-close" data-nav-bm-close>✕ <span>${t("Close")}</span></button>`;
+  const full = bar.querySelector("[data-nav-home-full]");
+  full.setAttribute("aria-label", t("Full screen")); full.title = t("Full screen");
+  links.prepend(bar);
+}
+function setHomeFull(cat, on) {
+  cat.classList.toggle("nav-home-full", on);
+  cat.querySelector("[data-nav-home-full]")?.setAttribute("aria-pressed", String(on));
+}
+if (typeof document !== "undefined") {
+  // ABR (27 Dec 2026): the size is set BEFORE the first paint of the open menu. `toggle` fires a task later (after a paint, so the
+  // menu showed full length, then shrank); a MutationObserver on `open` runs as a microtask, before the browser paints.
+  // The Owner, 27 Dec 2026, choosing from the demo pictures ("Go with 2,3,4"): on a phone (narrower than 600px, or a phone held
+  // sideways, under 500px tall) the Home menu opens straight in full screen; on a tablet or computer it opens as the phone-width menu.
+  // ⛶ still switches between the two.
+  const PHONE_MQ = "(max-width: 599.98px), (max-height: 499.98px)";
+  const onHomeOpenChange = (cat) => {
+    if (!cat.open) { setHomeFull(cat, false); return; }
+    homeFullTools(cat);
+    if (window.matchMedia?.(PHONE_MQ).matches) setHomeFull(cat, true);
+    sizeHomeMenu(cat);
+  };
+  new MutationObserver((records) => {
+    for (const r of records) if (r.target instanceof Element && r.target.matches(".nav-cat-home")) onHomeOpenChange(r.target);
+  }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["open"] });
+  document.addEventListener("click", (e) => {
+    const btn = e.target instanceof Element ? e.target.closest("[data-nav-home-full]") : null;
+    if (!btn) return;
+    const cat = btn.closest(".nav-cat-home");
+    if (cat) { setHomeFull(cat, !cat.classList.contains("nav-home-full")); sizeHomeMenu(cat); }
+  });
+  // ABR (27 Dec 2026): a turn of the phone or a resize while it is open re-measures it (once the new layout has settled).
+  const resizeOpenHome = () => requestAnimationFrame(() => document.querySelectorAll(".nav-cat-home[open]").forEach(sizeHomeMenu));
+  window.addEventListener("resize", resizeOpenHome);
+  window.addEventListener("orientationchange", () => { resizeOpenHome(); setTimeout(resizeOpenHome, 300); });
+  window.visualViewport?.addEventListener("resize", resizeOpenHome);
+}

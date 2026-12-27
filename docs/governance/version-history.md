@@ -1366,3 +1366,4 @@ total). Allocated by the MMSA Architect.
 17.53: Knowledge: background of thought for counting attempts. Allocated by the MMSA Architect.
 17.54: J195 stage 2: 15 more renameable headings. Allocated by the MMSA Architect.
 17.55: Range bookmarks open with Read on. Allocated by the MMSA Architect.
+17.56: the bigger Home menu. Allocated by the MMSA Architect.
