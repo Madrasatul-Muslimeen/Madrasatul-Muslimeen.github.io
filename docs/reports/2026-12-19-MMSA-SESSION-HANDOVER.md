@@ -14,29 +14,26 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, about 8:35 am UTC)
+## Where things stand (27 Dec 2026, about 12:07 pm UTC)
 
-- **Live:** v17.51 on `main` (#2202). **Next free version: re-read `main`** (#2203 numbers itself v17.52).
-  Released 27 Dec by `session_01PL2xbKe...`: v17.48 (#2193, J195 stage 1), v17.49 (#2197), v17.51 (#2200).
-  v17.50 (#2198) came from another session, merged under the Owner's account.
-- **Architect:** successor `session_01PL2xbKTFZDFgB7PBaShyU4` (📌 in its title).
-- **Leads:** 📌 QR Lead 28 (`session_01PL2xbLzkv6M7m3RK2NiUrq`, J195 stage 2). 📌 Hadith Lead 26L
-  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **Release helper:** `allocate-version.py`, `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
-  after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures
-  commit that runs no CI: pin the merge to it. In merge conflicts take `--theirs` for `app/offline-files.json` and
-  regenerate; give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
-- **Known red on clean main** (measured 27 Dec): QR verify qr-offline, qr-root-offline, links, explore-asma-wheel,
-  range-bookmark, language, student, lang-switch (upgrade-browser needs a QR clone); ayah-menu-sheet-browser 13 fails.
+- **Live:** v17.54 on `main`. **Next free version: 17.55** (re-read `main`). Released 27 Dec by `session_01PL2xbKTFZ...`:
+  v17.52 (#2203, Word card order), v17.53 (#2206, Knowledge background of thought), v17.54 (#2207, J195 stage 2).
+- **Architect:** the successor of `session_01PL2xbKTFZDFgB7PBaShyU4` (📌 in its title).
+- **Leads:** 📌 QR Lead 29 (`session_01PL2xbKqxoCX6BMZ4562uUe`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Known red on clean main** (27 Dec): QR verify qr-offline, qr-root-offline, links, explore-asma-wheel, range-bookmark,
+  language, student, lang-switch; ayah-card-sections-browser 9 fails; ayah-menu-sheet-browser 13 fails. QR Lead 29 has
+  taken the QR checks and ayah-card-sections.
 
 ## Open pull requests and the queue, in order
 
-1. **#2203** (Word card order, another session, numbered v17.52): check whether already merged, else review and release.
+1. **#2205** (bigger Home menu, another session, draft, numbers itself v17.53): when marked ready, review and release as 17.55+.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
-   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stage 1 is
-   released and the Owner confirmed it; stage 2 is with QR Lead 28. Do not close J195.
-3. Stale comment above the Mark-as-read handler in `quranrevival.html` says rukū'/page are not recorded (they are).
-4. Never run the pipeline's publish. Leave #1454.
+   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stage 1 (v17.48) and
+   stage 2 (v17.54) are released and the Owner confirmed both (stage 2 as relayed by QR Lead 28). Left: stage 3 (menus and
+   tabs, QR Lead 29, after the test fixes) and stage 4. Do not close J195.
+3. J196 (attempt counting) is filed in the PCF; planned, not built.
+4. The reading message "an āyah, a range or a whole surah" in `quranrevival.html` is stale (rukū' and page record too).
+5. Never run the pipeline's publish. Leave #1454.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
