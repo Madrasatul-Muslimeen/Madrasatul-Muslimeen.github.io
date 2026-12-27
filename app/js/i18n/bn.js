@@ -308,6 +308,8 @@ export const BN = {
   "Study": "অধ্যয়ন",
     "Loading this surah…": "এই সূরা লোড হচ্ছে…",
   "No Approaches yet.": "এখনো কোনো পদ্ধতি নেই।",
+  "Unit Card": "ইউনিট কার্ড",
+  "Open the card of {unit}": "{unit}-এর কার্ড খুলুন",
   // PCF MSA J196 stage 1: the numbered Approach squares.
   "No Approach tried yet.": "এখনো কোনো পদ্ধতি শুরু হয়নি।",
   "Show all {n}": "সব {n}টি দেখান",

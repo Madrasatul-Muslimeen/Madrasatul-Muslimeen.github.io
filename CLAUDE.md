@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.59 on `main`** (28 Dec 2026 Sydney, shown as "v17.59 - 28.Dec.2026"). The Owner (27 Dec 2026): "When 'Read on' is unselected, the screen moves to the beginning of the page, it should stay and show on the same Ayah/ screen. Fix." `setReadOn(false)` kept the āyah in view only for a Single Ayah unit, so a page, range, sūrah or juz went back to its first āyah; it now keeps the āyah in view for every unit (into the next sūrah when Read on ran on), and `meaningTopKey()` measures from the screen's top when the page itself has scrolled.
+**Current milestone: v17.60 on `main`** (28 Dec 2026 Sydney, shown with that date). In Read on the ⋮ menu has the same buttons as the ONE Ayah view; on a phone the ← × way back shares the Read bar's line.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

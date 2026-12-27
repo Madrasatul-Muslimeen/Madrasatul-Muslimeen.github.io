@@ -140,7 +140,7 @@ export function renderQuickMenu(unitKey, {
   hasNote = false, isBookmarked = false, showBookmark = true,
   showTextTools = false, isWbwOn = false, isRootsOn = false, isDerivativesOn = false,
   sheet = false, showWriting = false, showAsma = false, unitBookmark = null, extraTiles = "",
-  studyBlock = "", studyOnly = false, trTools = null, wbwTile = null, ayahCardTile = false,
+  studyBlock = "", studyOnly = false, trTools = null, wbwTile = null, ayahCardTile = false, cardLabel = null,
 } = {}) {
   // PCF MSA J114 (the Owner, 6 Nov 2026, option B): Quran Study's ONE ⋮ beside the āyah. Four round tiles for what is done most
   // (Play, Notes, Bookmark, QCR), then a tidy list (Copy, Share, Writing sheet, Attach to Asma), then the reading chips. Every
@@ -167,7 +167,7 @@ export function renderQuickMenu(unitKey, {
           ${hasNote ? tile("data-qm-note-add", "＋", t("New Note")) : ""}
           ${showBookmark ? tile("data-qm-bookmark", isBookmarked ? "★" : "🔖", isBookmarked ? t("Remove bookmark") : t("Bookmark"), { on: isBookmarked }) : ""}
           ${unitBookmark ? tile("data-qm-unit-bookmark", unitBookmark.on ? "★" : "🔖", `${unitBookmark.on ? t("Remove bookmark") : t("Bookmark")} · ${escapeHtml(unitBookmark.label)}`, { on: !!unitBookmark.on }) : ""}
-          ${ayahCardTile ? tile("data-qm-ayahcard", "🎴", t("Ayah Card"), { title: t("Open this āyah's card") }) : ""}
+          ${ayahCardTile ? tile("data-qm-ayahcard", "🎴", cardLabel?.label ?? t("Ayah Card"), { title: cardLabel?.title ?? t("Open this āyah's card") }) : ""}
           ${tile("data-qm-qcr", "📚", t("QCR"))}
           ${tile('data-qm-sub-toggle="copy" aria-expanded="false"', "📋", t("Copy"))}
           ${tile('data-qm-sub-toggle="share" aria-expanded="false"', "📤", t("Share"))}
@@ -238,7 +238,7 @@ function closeAllQuickMenus(container) {
  * listeners below are cheap to re-attach to fresh nodes; only the outside-
  * click listener is guarded against being bound twice on the same container.
  */
-export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra, onSubToggle, onCopied }) {
+export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra, onSubToggle, onCopied, onCollapse }) {
   container.querySelectorAll(".ayah-quick-wrap").forEach((wrap) => {
     const unitKey = wrap.dataset.unitKey;
     const btn = wrap.querySelector("[data-qm-toggle]");
@@ -357,6 +357,7 @@ export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNo
     // toggle uses, and like it, a full re-render resets it to expanded.
     const collapseBtn = wrap.querySelector("[data-qm-collapse]");
     collapseBtn?.addEventListener("click", () => {
+      if (onCollapse) { onCollapse(collapseBtn); closeAllQuickMenus(container); return; } // Read on: the page folds every āyah at once
       // Prefer a target that is actually on screen: a hidden container can
       // legitimately still carry the same key (the single-āyah #ayahPanels
       // while a flow shows the same āyah), and folding away something

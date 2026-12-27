@@ -2567,7 +2567,7 @@
   #readBar .qr-ico { box-sizing: border-box; min-width: 40px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
   /* 11 Nov 2026: on the narrowest phones, while the way-back chip holds the bar's line, the quick 🔍 steps aside (search stays in Study options) so the bar gains no line. */
   /* 17 Nov 2026 (the Owner: Back and ✕ on the bar's line, Show moved into ⋮): with a way back docked, 🔍 steps aside below 380px (it was 360px) so ← ✕ share the second line with Read on ⤢ ⋮. */
-  @media (max-width: 379.98px) { #readBar:has(#readBackSlot > *) #readSearchBtn { display: none; } }
+  @media (max-width: 383.98px) { #readBar:has(#readBackSlot > *) #readSearchBtn { display: none; } } /* 28 Dec 2026: was 380, which still ran a third line at exactly 380 */
   #readBar .qr-ico[hidden] { display: none; }
   /* The Owner, 11 Nov 2026: ☰ alone (no word) when the word would cost a row of the bar (fitReadListWord()). */
   #readBar #readListBtn.word-off .read-list-word { display: none; }
@@ -5775,8 +5775,22 @@
     #readBar:has(#readBackSlot:not(:empty)) #readMeaningBtn .read-meaning-word { display: none; }
     #readBar:has(#readBackSlot:not(:empty)) #readBarEnd { gap: 0.3rem; }
   }
+  /* The Owner, 28 Dec 2026 (a phone screenshot after Āyah card → 📖 Ayah: ← × alone on a line, then Read on 🔍 📜 ⤢ ⓘ ⋮ on a third):
+     "a little bit of tightening of the gaps in between the buttons can place them properly". The line was about 15px short, so while
+     a way back is docked the chip is slimmer (40px arrow and ×) and the gaps are 4px. Measured 3 rows before, 2 after, at 390 and 412. */
+  @media (max-width: 599.98px) {
+    #readBar:has(#readBackSlot:not(:empty)) { column-gap: 4px; }
+    #readBar:has(#readBackSlot:not(:empty)) #readBarEnd { gap: 4px; }
+    #readBar:has(#readBackSlot:not(:empty)) .ayah-card-back-pill.back-docked { padding: 0.1rem; gap: 0; }
+    #readBar:has(#readBackSlot:not(:empty)) .ayah-card-back-pill.back-docked .ayah-card-back-btn { min-width: 40px; padding: 0 0.4rem; }
+    #readBar:has(#readBackSlot:not(:empty)) .ayah-card-back-pill.back-docked .ayah-card-back-x { width: 40px; height: 44px; }
+  }
   /* Measured 25 Oct 2026: at 360px the line is 328px; ← ✕ take 85 and six 40px tools 264, so the tools step down to 36px
      tiles with tighter gaps (the bare full-screen bar's own narrow size), and the line holds ← ✕ 🔖 📜 📖 ⤢ ⋯ ⋮ again. */
+  @media (min-width: 380px) and (max-width: 409.98px) {
+    #readBar:has(#readBackSlot:not(:empty)) #readBarEnd { gap: 3px; } /* at 390 (en) 4px was 1px too wide */
+    #readBar:has(#readBackSlot:not(:empty)) #readBarEnd > button { width: 36px; min-width: 36px; padding-left: 0; padding-right: 0; }
+  }
   @media (max-width: 379.98px) {
     #readBar:has(#readBackSlot:not(:empty)) #readBarEnd { gap: 0.15rem; }
     #readBar:has(#readBackSlot:not(:empty)) #readBarEnd > button { width: 36px; min-width: 36px; padding-left: 0; padding-right: 0; }
@@ -25377,7 +25391,7 @@
      *  ⋮ menu's ▶ Play opens this small card with the SAME choices as Study options > Listening -- reciters, Repeat, Mode -- each one
      *  the real control (a change here is a change there, so the two never disagree), then ▶ Play. Each Ayah plays THIS āyah (Repeat
      *  times); Whole Unit plays the current unit as Study options' own Play does (and Loop, which only a unit has, shows then). */
-    function openAyahPlayDialog(unitKey) {
+    function openAyahPlayDialog(unitKey, { startWhole = false } = {}) {
       const { surah, ayah } = parseAyahUnitKey(unitKey);
       document.getElementById("ayahPlayDlg")?.remove();
       const real = (sel) => document.querySelector(sel);
@@ -25388,8 +25402,9 @@
       const reciterChoices = (mode) => Object.keys(RECITERS).filter((id) => (mode === "whole"
         ? reciterOffersSurah(id, currentSurahNum) && (reciterSupportsSingleAyah(id) || !!RECITERS[id].surahUrl)
         : reciterSupportsSingleAyah(id) && reciterOffersSurah(id, surah)));
+      let forcedMode = startWhole ? "whole" : null; // Read on: Play starts on the whole unit until the reader picks another mode
       const paint = () => {
-        const repeat = real("#drillRepeatSelect")?.value ?? "1", mode = real("#drillModeSelect")?.value ?? "each", loop = !!real("#loopToggle")?.checked;
+        const repeat = real("#drillRepeatSelect")?.value ?? "1", mode = forcedMode ?? real("#drillModeSelect")?.value ?? "each", loop = !!real("#loopToggle")?.checked;
         const reciterIds = reciterChoices(mode);
         const ticked = new Set(drillSelectedReciterIds ?? []);
         dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="ayahPlayTitle">
@@ -25422,7 +25437,7 @@
         const mv = e.target.closest("[data-play-move]");
         if (mv) { if (!mv.disabled) { const moved = mv.dataset.playMove, dir = mv.dataset.dir; drillSelectedReciterIds = moveReciter(drillSelectedReciterIds, moved, Number(dir)); refreshReciterOrderIn(dlg, ".reciter-row", "data-play-move"); (dlg.querySelector(`[data-play-move="${CSS.escape(moved)}"][data-dir="${dir}"]:not(:disabled)`) ?? dlg.querySelector(`[data-play-move="${CSS.escape(moved)}"]:not(:disabled)`))?.focus(); } return; } // the Owner, 2 Dec 2026: the order of play
         if (!e.target.closest("[data-play-go]")) return;
-        const repeat = Math.max(1, Number(real("#drillRepeatSelect")?.value) || 1), mode = real("#drillModeSelect")?.value ?? "each";
+        const repeat = Math.max(1, Number(real("#drillRepeatSelect")?.value) || 1), mode = forcedMode ?? real("#drillModeSelect")?.value ?? "each";
         close();
         if (mode === "whole") { playCurrentSelection({ fresh: true }).catch(reportPlayFailure); return; }
         // Each Ayah: the SAME drill Study options plays (every ticked reciter, Repeat times, and the reading bar's Stop ends it).
@@ -25450,6 +25465,7 @@
         }
         if (e.target.matches("[data-play-repeat]")) { setReal("#drillRepeatSelect", "value", e.target.value); return; }
         if (e.target.matches("[data-play-mode]")) {
+          forcedMode = null;
           setReal("#drillModeSelect", "value", e.target.value);
           // Loop belongs to Whole Unit only: leaving it ON behind a hidden checkbox would repeat a single āyah for ever (Codex review, 17 Nov 2026).
           if (e.target.value === "each" && real("#loopToggle")?.checked) setReal("#loopToggle", "checked", false);
@@ -25460,7 +25476,7 @@
       window.addEventListener("keydown", onKey, true);
       // Loop belongs to Whole Unit only: a Loop left ON from Study options while Mode is Each Ayah would repeat this one āyah for ever
       // behind a checkbox this card hides, so it is cleared on opening as well as on a change of mode (Codex review, 17 Nov 2026).
-      if ((real("#drillModeSelect")?.value ?? "each") === "each" && real("#loopToggle")?.checked) setReal("#loopToggle", "checked", false);
+      if ((forcedMode ?? real("#drillModeSelect")?.value ?? "each") === "each" && real("#loopToggle")?.checked) setReal("#loopToggle", "checked", false);
       paint();
       document.body.appendChild(dlg);
       dlg.querySelector("[data-play-go]")?.focus();
@@ -25478,7 +25494,7 @@
     }
 
     /** Wires every ⋮ badge currently in `el` (there may be several -- the flow view renders one per āyah). Re-call after every re-render; attachQuickMenuHandlers itself guards its own outside-click listener against being bound twice. */
-    function attachAyahQuickMenus(el) {
+    function attachAyahQuickMenus(el, overrides = {}) {
       attachQuickMenuHandlers(el, {
         // #758: "My note" can be lit by the Notes pane's count before its text was read; read it once, on the tap that
         // opens Copy / Share, and wait for that same read at Copy if it has not landed.
@@ -25550,6 +25566,79 @@
         // PCF MSA J114 (option B): the two bar buttons that moved into the ⋮. Writing sheet is the open unit's; Asma is this āyah's.
         onWriting: () => { openWritingSheetForCurrentUnit(); },
         onAsma: (unitKey) => { const p = parseAyahUnitKey(unitKey); openAsmaXAttachPopover({ prefillRef: asmaRefTextFor(p.surah, p.ayah) }); },
+        ...overrides,
+      });
+    }
+
+    /** The Owner, 28 Dec 2026 (two screenshots, the ⋮ sheet in Read on and in the ONE Ayah view: "See, the differences ... Why?
+        What is missing? Enable the same in both with appropriate functions related to each"): the bar's ⋮ in Read on now carries the
+        same buttons. Read on shows a whole unit (a page, a sūrah, a range), so Card, Play, Writing sheet, Note, Bookmark, Copy,
+        Share and Collapse act on THAT unit; QCR and Asma ul Husna are about one āyah, so they act on the āyah at the top of the screen.
+        With the Single Ayah unit, "that unit" is the chosen āyah. */
+    function readOnMenuHtml() {
+      const info = currentUnitInfo();
+      const single = !info || info.unitType === "ayah";
+      const key = single ? ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf()) : info.unitKey;
+      const marked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: key });
+      return renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true,
+        showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), ayahCardTile: true,
+        cardLabel: single ? null : { label: t("Unit Card"), title: t("Open the card of {unit}", { unit: info.label }) },
+        extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(), showTextTools: true, trTools: trGlobal(),
+        isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked });
+    }
+    /** The āyah at the top of the Read on screen, as a record key (the reader's place when nothing is drawn yet). */
+    function readOnTopAyahKey() {
+      const [s, a] = String(meaningTopKey() ?? `${currentSurahNum}:${currentAyahNum}`).split(":").map(Number);
+      return ayahRecordKey(s, a);
+    }
+    /** Every āyah of the unit Read on is showing (the greyed ones belong to the page, not to the unit), as "surah:ayah". */
+    const readOnUnitAyahs = () => [...pageViewContainer.querySelectorAll(".meaning-ayah[data-meaning-key]:not(.out)")].map((el) => el.dataset.meaningKey);
+    async function readOnUnitText(langs) {
+      const bySurah = new Map();
+      const parts = [];
+      for (const key of readOnUnitAyahs()) {
+        const [s, a] = key.split(":").map(Number);
+        if (!bySurah.has(s)) bySurah.set(s, s === currentSurahNum ? currentSurahData : await getSurah(s));
+        parts.push(buildAyahText(ayahRecordKey(s, a), langs, s === currentSurahNum ? null : bySurah.get(s)));
+      }
+      return parts.filter(Boolean).join("\n\n");
+    }
+    let readOnCollapsed = false;
+    function readOnCollapseAll(btn) {
+      readOnCollapsed = !readOnCollapsed;
+      for (const body of pageViewContainer.querySelectorAll(".meaning-ayah-body")) body.classList.toggle("collapsed", readOnCollapsed);
+      const word = readOnCollapsed ? t("Expand āyah text") : t("Collapse āyah text");
+      btn.querySelector(".qm-label").textContent = readOnCollapsed ? t("Expand") : t("Collapse");
+      btn.title = word; btn.setAttribute("aria-label", word);
+    }
+    function attachReadOnBarMenu() {
+      const info = () => currentUnitInfo();
+      const oneAyahKey = () => ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf());
+      const askedAyah = () => (info().unitType === "ayah" ? oneAyahKey() : readOnTopAyahKey()); // QCR, Asma, Play
+      const openCard = () => {
+        const { surah: s, ayah: a, half } = parseAyahUnitKey(askedAyah());
+        if (info().unitType === "ayah") { openAyahActionSheet(`${s}:${a}`, half); return; }
+        openUnitCard(info().unitKey, { surah: s, ayah: a });
+      };
+      const unitNote = async (unitKey) => {
+        if (info().unitType === "ayah") { openNewNoteFromAyahCard(unitKey, { fromQuickMenu: true }); return; }
+        await openNewNoteHere({ unitKey, unitLabel: readNotesLabelFor(unitKey), title: `${readNotesLabelFor(unitKey)}:`, backLabel: t("Back"),
+          onOpenExisting: () => openNotesPaneForKey(unitKey, { backLabel: t("Back") }, () => paintReadNotesBtn()) });
+      };
+      attachAyahQuickMenus(readQuickMenuSlot, {
+        buildText: async (unitKey, langs) => {
+          if (info().unitType === "ayah") { const { surah } = parseAyahUnitKey(unitKey); return buildAyahText(unitKey, langs, surah === currentSurahNum ? null : await getSurah(surah)); }
+          return readOnUnitText(langs);
+        },
+        onTextMenuOpen: () => {},
+        onAyahCard: openCard,
+        onPlay: () => openAyahPlayDialog(askedAyah(), { startWhole: info().unitType !== "ayah" }),
+        onOpenNote: (unitKey) => (info().unitType === "ayah" ? openLatestNoteFromMenu(unitKey) : openNotesPaneForKey(unitKey, { backLabel: t("Back") }, () => paintReadNotesBtn())),
+        onTakeNote: unitNote,
+        onQcr: () => openQcrPopup(askedAyah(), { backLabel: t("Back") }),
+        onAsma: () => { const p = parseAyahUnitKey(askedAyah()); openAsmaXAttachPopover({ prefillRef: asmaRefTextFor(p.surah, p.ayah) }); },
+        onToggleBookmark: async (unitKey) => { await toggleAyahBookmark(unitKey, undefined, undefined, { unitChoices: await quickMenuBookmarkChoices(unitKey) }); },
+        onCollapse: readOnCollapseAll,
       });
     }
 
@@ -30122,15 +30211,12 @@
         // means the whole Range/Whole Surah/etc., which a flow view is
         // exactly suited to.
         readQuickMenuSlot.innerHTML = "";
-        // PCF MSA J132: the bar's ⋮ is where Study lives now, so a flow (Read on) keeps a ⋮ with ONLY the Study group, Text size and Mark
-        // complete: nothing in it is about one āyah, which is why the per-āyah items stay on each āyah's own badge.
+        // PCF MSA J132: the bar's ⋮ is where Study lives now. The Owner, 28 Dec 2026: in Read on it carries the same buttons as in
+        // the ONE Ayah view (readOnMenuHtml); each āyah still has its own ⋮ for that āyah.
         if (!isMushaf) {
-          readQuickMenuSlot.innerHTML = renderQuickMenu(ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf()), { sheet: true, studyOnly: true, studyBlock: studyGroupHtml(), extraTiles: barUnitTilesHtml(),
-            // The Owner, 11 Nov 2026 ("This is global dot card. Add WbW, Root, Derivatives choices here"): the same three choices the one-āyah
-            // menu has. In Read on, Word by Word is the flow's own layer (the same state as the Show ▾ switch); Root and Derivatives are the
-            // shared reading ticks, which the flow now draws too (meaningPageHtml).
-            showTextTools: true, trTools: trGlobal(), isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked });
-          attachAyahQuickMenus(readQuickMenuSlot);
+          readOnCollapsed = false;
+          readQuickMenuSlot.innerHTML = readOnMenuHtml();
+          attachReadOnBarMenu();
           reopenStudySheet();
         }
         // PCF MSA J114: the Mushaf prints the āyāt as one page of text and has no ⋮ beside an āyah, so the bar carries it, for
