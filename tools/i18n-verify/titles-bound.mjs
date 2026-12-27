@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { TITLES } from "../../app/js/titles.js";
 
-const FILES = ["app/quranrevival.html", "app/js/ayah-action-sheet.js", "app/js/read-note-pane.js", "app/js/marks-ui.js", "app/js/quran-word-card.js", "app/js/bangla-words-ui.js"];
+const FILES = ["app/quranrevival.html", "app/js/unit-card.js", "app/js/ayah-action-sheet.js", "app/js/read-note-pane.js", "app/js/marks-ui.js", "app/js/quran-word-card.js", "app/js/bangla-words-ui.js"];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const names = Object.values(TITLES).flatMap((d) => [d.en, ...(d.alsoEn ?? [])]);
 let bad = [], seen = 0;

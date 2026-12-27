@@ -15,6 +15,7 @@ export const TITLE_MAX = 80;
 export const TITLE_LANGS = Object.freeze(["en", "bn"]);
 
 const CARD = "Word card (tap a word in the Qur'an)";
+const AYAH = "Āyah card (tap an āyah number)";
 
 /** id -> the app's own English words (the bn words are bn.js's, or `bn` when the page writes them itself) and where it shows. */
 export const TITLES = Object.freeze({
@@ -26,6 +27,22 @@ export const TITLES = Object.freeze({
   "known.how": { en: "How You Already Knew this Word", bn: "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন", where: [`${CARD}: the Already Known switch`, "Know Your Status: the Marks wheel's gold ring"] },
   "learn.next": { en: "Learn the Next Word", where: [`${CARD}: the purple bar`] },
   "effort.surah": { en: "How hard was it, in this sūrah", where: [`${CARD}: the table switch under the marks`] },
+  // Stage 2: the other Study and card headings. `key` is the bn.js key when the page's words differ from it.
+  "approach.take": { en: "Take an Approach", where: [`${AYAH}: section title and its list`, "Quran Study: the wheel's centre, the Read bar, the ☰ menu and Explore's list", "Beside the Read view: the Note pane's buttons"] },
+  "approach.status": { en: "Status of Approach", key: "Status of Approach:", where: [`${AYAH}: section title`] },
+  "understanding.mark": { en: "Mark Your Level of Understanding", where: [`${AYAH}: section title`] },
+  "related.ayat": { en: "Related āyāt", where: [`${AYAH}: section title`] },
+  "related.hadith": { en: "Related hadith", where: [`${AYAH}: section title`] },
+  "connected.ayat": { en: "Connected āyāt", where: [`${AYAH}: section title`] },
+  "full.text": { en: "Full text", where: [`${AYAH} and unit cards: heading of the text side`] },
+  "word.dictionary": { en: "Dictionary", where: [`${CARD}: the Dictionary heading`] },
+  "root.family": { en: "The root's words, by meaning", where: [`${CARD}: Root and Family headings`] },
+  "root.render": { en: "How the translation renders each word", where: [`${CARD}: Family table heading`] },
+  "learn.list": { en: "Learn next", where: ["Quran Study: the Learn next page, its heading and the way back to it"] },
+  "reads.last": { en: "Your last reads", where: ["Quran Study: the Read contents list"] },
+  "search.quran": { en: "Search the Qur'an", where: ["Quran Study: the search window, its button and the Options heading"] },
+  "copy.ayat": { en: "Copy āyāt", where: ["Quran Study: the Copy window's heading"] },
+  "play.options": { en: "Play options", where: ["Quran Study: the Play window's heading"] },
 });
 
 export const TITLE_IDS = Object.freeze(Object.keys(TITLES));

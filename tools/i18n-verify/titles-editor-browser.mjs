@@ -7,6 +7,8 @@
 //   faint     the chips lose their colour again             -> (g)
 //   cansave   Save is offered to a sign-in the rules refuse -> (h)
 //   prime     a Prime is not offered the tool               -> (i)
+//   card      an Āyah card section keeps the app's words     -> (j)
+import { TITLE_IDS } from "../../app/js/titles.js";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -22,6 +24,7 @@ const MUT = {
   everyone: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = true ?"],
   cansave: ["app/quranrevival.html", "return t(\"This sign-in cannot save", "return \"\" && t(\"This sign-in cannot save"],
   prime: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = currentPreview().effRoles.includes(\"owner\") ?"],
+  card: ["app/js/ayah-action-sheet.js", `title: titleText("related.ayat", t("Related āyāt"), getAppLang())`, `title: t("Related āyāt")`],
   faint: ["app/js/bangla-words-ui.js", ".we-row .bnk-btn,.we-row .kg-chip{--we-c:var(--bnk)}", ".we-row .bnk-btn{--we-c:var(--bnk)}"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -82,7 +85,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     await openTool(page);
     const n = await ev(page, () => document.querySelectorAll("dialog.titles-editor [data-ted-card]").length);
     const wheres = await ev(page, () => [...document.querySelectorAll("dialog.titles-editor [data-ted-card]")].every((c) => c.querySelectorAll(".ted-where li").length >= 1));
-    check(`${tag} (a) the ☰ menu opens the tool: 8 titles, each saying where it shows`, n === 8 && wheres, `${n}`);
+    check(`${tag} (a) the ☰ menu opens the tool: every title, each saying where it shows`, n === TITLE_IDS.length && wheres, `${n}`);
     await save(page, `record:${lang}`, "My record words");
     await save(page, `mark.word:${lang}`, "My mark words");
     const w = (await writes(page)).at(-1);
@@ -160,6 +163,23 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     const offered = await ev(o4.page, () => ({ btn: !!document.querySelector("[data-edit-titles]"), card: !!document.querySelector(".quran-word-card [data-word-progress-rec]") }));
     check(`${tag} (e) a student sees the card but no Edit titles button`, offered.card && !offered.btn, JSON.stringify(offered));
     check(`${tag} no page errors`, o.errors.filter((e) => !/CERT/.test(e)).length === 0, o.errors.join("; "));
+    await ctx.close(); ctx = null;
+
+    // (j) stage 2: the other Study and card headings take the Owner's words, wherever the Study screen and the Āyah card show them.
+    const two = ["approach.take", "approach.status", "understanding.mark", "related.ayat", "related.hadith", "connected.ayat", "full.text", "search.quran"];
+    const titles = Object.fromEntries(two.map((id) => [id, { [lang]: { text: `Mine ${id}`, was: "w", off: false } }]));
+    const o7 = await openApp(lang, width, `\nDATA.appSettings = [{ _id: "wording", titles: ${JSON.stringify(titles)} }];\n` + ADMIN); ctx = o7.ctx;
+    await o7.page.waitForTimeout(2000);
+    const study = await ev(o7.page, () => ({ take: document.querySelector("#readBarTakeBtn")?.textContent, hub: document.querySelector(".wheel-cta-line1")?.textContent, opt: document.querySelector('h4[data-title-id="search.quran"]')?.textContent }));
+    check(`${tag} (j) the Study screen's headings take the words`, study.take === "Mine approach.take" && study.hub === "Mine approach.take" && study.opt === "Mine search.quran", JSON.stringify(study));
+    await openWord(o7.page);
+    await ev(o7.page, () => document.querySelector("[data-word-card-close]")?.click()); await o7.page.waitForTimeout(600);
+    await ev(o7.page, () => document.querySelector('[data-ayah-num-badge="1:1"]')?.click());
+    await o7.page.waitForSelector("[data-ayah-sheet] .ayah-sheet-ref", { timeout: 8000 });
+    await o7.page.waitForTimeout(1200);
+    const card = await ev(o7.page, () => document.querySelector("[data-ayah-sheet]").textContent);
+    const missing = ["approach.take", "approach.status", "understanding.mark", "related.ayat", "related.hadith", "connected.ayat", "full.text"].filter((id) => !card.includes(`Mine ${id}`));
+    check(`${tag} (j) the Āyah card's section titles take the words`, missing.length === 0, missing.join(", "));
   } catch (error) {
     check(`${tag} run`, false, error.stack || error.message);
   } finally { await ctx?.close(); }

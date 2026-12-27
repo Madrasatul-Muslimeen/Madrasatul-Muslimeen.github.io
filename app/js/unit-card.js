@@ -24,6 +24,8 @@
 // approachStatusesForAyah()/currentUnitInfo() already keep from the render
 // functions that consume them.
 
+import { titleText } from "./titles.js";
+import { getAppLang } from "./prefs.js";
 import { t, num } from "./i18n.js";
 import {
   renderApproachStagePickerHtml, wireApproachStagePicker,
@@ -147,8 +149,8 @@ export function renderUnitCardHtml({
       </div>
       <div class="ayah-sheet-panes" data-ayah-sheet-panes>
       <section class="ayah-sheet-pane-text" data-ayah-sheet-text>
-        <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="text"><span aria-hidden="true">📖</span> ${escapeHtml(t("Full text"))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
-        <div class="ayah-sheet-pane-head"><h3 class="ayah-sheet-section-title">${escapeHtml(t("Full text"))}</h3>
+        <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="text"><span aria-hidden="true">📖</span> ${escapeHtml(titleText("full.text", t("Full text"), getAppLang()))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
+        <div class="ayah-sheet-pane-head"><h3 class="ayah-sheet-section-title">${escapeHtml(titleText("full.text", t("Full text"), getAppLang()))}</h3>
           <button type="button" class="ayah-sheet-pane-max" data-ayah-sheet-textfull aria-label="${escapeHtml(t("Full text across the whole card"))}" title="${escapeHtml(t("Full text across the whole card"))}">⤢</button></div>
         <div class="ayah-sheet-ft" data-unit-card-ft>${fullTextHtml || `<p class="ayah-status-empty">${escapeHtml(t("Loading…"))}</p>`}</div>
       </section>
