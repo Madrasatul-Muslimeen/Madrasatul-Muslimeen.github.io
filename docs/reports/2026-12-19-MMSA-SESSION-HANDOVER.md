@@ -151,3 +151,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.48** (2026-12-27): J195 stage 1: editable titles.
 - **v17.49** (2026-12-27): Edit titles for Prime too.
 - **v17.50** (2026-12-27): the Mushaf opening line on split pages.
+- **v17.51** (2026-12-27): Mark as read; Knowledge page.
