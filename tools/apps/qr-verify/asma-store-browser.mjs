@@ -198,6 +198,21 @@ async function aboutPage(width, lang) {
   await page.goto(`${base}/app/asma.html#v=name&n=7`, { waitUntil: "load" });
   await page.waitForSelector('[data-qa-detail="7"]');
   await page.evaluate(() => { localStorage.setItem("qr_asma_studied_v1", "[1,7]"); localStorage.setItem("mm_screensaver", '{"eachSec":5}'); });
+  // J179: the app counts its own time on this phone (its own context and a controlled clock), and the About page shows it.
+  {
+    const timedCtx = await browser.newContext({ viewport: { width, height: 844 } });
+    await timedCtx.addInitScript(() => { localStorage.setItem("mm_disable_service_worker", "1"); localStorage.setItem("mm_disable_screensaver", "1"); });
+    const timed = await timedCtx.newPage();
+    await timed.clock.install();
+    await timed.goto(`${base}/app/asma.html`, { waitUntil: "load" });
+    await timed.waitForSelector("main");
+    await timed.mouse.click(5, 5);
+    await timed.clock.runFor(65000);
+    const sec = await timed.evaluate(() => Object.values(JSON.parse(localStorage.getItem("mm_asma_time") || "{}").days || {}).reduce((n, d) => n + (d.sec.asma || 0), 0));
+    check(sec >= 45 && sec <= 75, `${tag} the app counts the time spent in it (${sec} s of 65)`);
+    await timedCtx.close();
+    await page.evaluate(() => { const d = new Date(), p = (n) => String(n).padStart(2, "0"); localStorage.setItem("mm_asma_time", JSON.stringify({ days: { [`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`]: { sec: { asma: 4200 }, hours: {} } }, sent: {}, older: 0 })); });
+  }
   const link = page.locator('a[href="./asma-about.html"]');
   check(await link.isVisible() && /About|পরিচিতি/.test(await link.innerText()), `${tag} the app's footer links "About and privacy"`);
   await link.scrollIntoViewIfNeeded(); // the reader scrolls down to the footer to tap it
@@ -225,6 +240,8 @@ async function aboutPage(width, lang) {
     await page.screenshot({ path: path.join(SHOTS, `about-${width}-${lang}.png`), fullPage: width === 390 });
   }
 
+  const figures = await page.locator(`[data-ab-lang="${lang}"] [data-ab-time]`).allInnerTexts();
+  check(figures.length === 3 && figures.every((f) => (lang === "en" ? /^1 h 1[012] min$/ : /^১ ঘণ্টা ১[০১২] মিনিট$/).test(f)), `${tag} About shows today, last 7 days and all time: ${figures.join(" | ")}`);
   // Clearing asks twice, then removes the ticks and the screensaver settings only.
   const box = page.locator(`[data-ab-lang="${lang}"] [data-ab-privacy]`);
   await box.locator("[data-ab-clear]").click();
@@ -232,6 +249,8 @@ async function aboutPage(width, lang) {
   await box.locator("[data-ab-clear-yes]").click();
   const left = await page.evaluate(() => ({ s: localStorage.getItem("qr_asma_studied_v1"), ss: localStorage.getItem("mm_screensaver"), lang: localStorage.getItem("mm_app_lang") }));
   check(left.s === null && left.ss === null && left.lang === lang, `${tag} "Yes" clears the ticks and screensaver settings, and keeps the language`);
+  const cleared = await page.locator(`[data-ab-lang="${lang}"] [data-ab-time="all"]`).innerText();
+  check(await page.evaluate(() => localStorage.getItem("mm_asma_time")) === null && cleared === (lang === "en" ? "0 min" : "০ মিনিট"), `${tag} "Yes" clears the time too: ${cleared}`);
 
   // The other language, then back.
   const other = lang === "en" ? "bn" : "en";
