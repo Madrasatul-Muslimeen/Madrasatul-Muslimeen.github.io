@@ -14,24 +14,22 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, about 12:07 pm UTC)
+## Where things stand (27 Dec 2026, 17:09 UTC; 28 Dec, about 4:09 am Sydney)
 
-- **Live:** v17.54 on `main`. **Next free version: 17.55** (re-read `main`). Released 27 Dec by `session_01PL2xbKTFZ...`:
-  v17.52 (#2203, Word card order), v17.53 (#2206, Knowledge background of thought), v17.54 (#2207, J195 stage 2).
-- **Architect:** the successor of `session_01PL2xbKTFZDFgB7PBaShyU4` (📌 in its title).
-- **Leads:** 📌 QR Lead 29 (`session_01PL2xbKqxoCX6BMZ4562uUe`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **Known red on clean main** (27 Dec): QR verify qr-offline, qr-root-offline, links, explore-asma-wheel, range-bookmark,
-  language, student, lang-switch; ayah-card-sections-browser 9 fails; ayah-menu-sheet-browser 13 fails. QR Lead 29 has
-  taken the QR checks and ayah-card-sections.
+- **Live:** v17.55 on `main`, and QR serves v17.55 too. **Next free version: 17.56** (re-read `main`).
+- **Architect:** `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title).
+- **Leads:** 📌 QR Lead 30 (`session_01PL2xbJWNYtv45L7pkaMyD7`, holds J195 stage 3 and J196). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **QR rebuilds itself hourly** (its own workflow); GitHub can run it hours late. Check `quranrevival.github.io/app/js/qr-version.js` after a release.
+- **Known red on clean main** (as QR Lead 29 reported, not re-measured here): lang-switch 4 (Knowledge link not in Bangla),
+  read-bar-bookmark-layers 11, bookmark-open 8.
 
 ## Open pull requests and the queue, in order
 
-1. **#2205** (bigger Home menu, another session, draft, numbers itself v17.53): when marked ready, review and release as 17.55+.
+1. **#2205** (bigger Home menu, another session, draft, numbers itself v17.53): when marked ready, review and release as the next free version.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
-   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stage 1 (v17.48) and
-   stage 2 (v17.54) are released and the Owner confirmed both (stage 2 as relayed by QR Lead 28). Left: stage 3 (menus and
-   tabs, QR Lead 29, after the test fixes) and stage 4. Do not close J195.
-3. J196 (attempt counting) is filed in the PCF; planned, not built.
+   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stages 1 (v17.48) and
+   2 (v17.54) released and confirmed by the Owner. Stage 3 (menus and tabs): QR Lead 30. Stage 4 after. Do not close J195.
+3. **J196** (attempt counting): approved by the Owner (27 Dec, as QR Lead 29 reported); QR Lead 30 builds it. A Rules need is reported first.
 4. The reading message "an āyah, a range or a whole surah" in `quranrevival.html` is stale (rukū' and page record too).
 5. Never run the pipeline's publish. Leave #1454.
 
@@ -157,3 +155,5 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.53** (2026-12-27): Knowledge: background of thought for counting attempts.
 - **v17.54** (2026-12-27): J195 stage 2: 15 more renameable headings.
 - **v17.55** (2026-12-27): Range bookmarks open with Read on.
+- **v17.56** (2026-12-28): the bigger Home menu.
+- **v17.56** (2026-12-27): Numbered Approach squares.

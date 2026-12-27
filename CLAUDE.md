@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.55 on `main`** (28 Dec 2026 Sydney, shown as "v17.55 - 28.Dec.2026"). A saved range bookmark opens the whole range with Read on (PCF MSA J197); QR keeps Version History, Study time and Privacy on its own site.
+**Current milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). J196 stage 1: Status of Approach shows numbered squares, tried ones first, with Show all.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

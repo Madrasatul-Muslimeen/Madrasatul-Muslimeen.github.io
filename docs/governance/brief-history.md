@@ -14,6 +14,10 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR"; after the demo "Make it same size of a full-screen-mobile-size everywhere" and, from the pictures, "Go with 2,3,4". On a phone the Home menu opens full screen; on a tablet or computer it opens as a phone-width (420px) panel from Home down to just above the bottom tab bar, measured on each open, on resize and on rotation; a 40px ⛶ switches between the two (full screen on a wide screen keeps a centred 420px column).
+
+**Previous milestone: v17.55 on `main`** (28 Dec 2026 Sydney, shown as "v17.55 - 28.Dec.2026"). A saved range bookmark opens the whole range with Read on (PCF MSA J197); QR keeps Version History, Study time and Privacy on its own site.
+
 **Previous milestone: v17.54 on `main`** (27 Dec 2026 Sydney, shown as "v17.54 - 27.Dec.2026"). J195 stage 2: Prime and Admin can rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles.
 
 **Previous milestone: v17.53 on `main`** (27 Dec 2026 Sydney, shown as "v17.53 - 27.Dec.2026"). QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned, not yet built, feature: counting study attempts. Text only.

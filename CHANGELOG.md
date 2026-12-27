@@ -25610,3 +25610,15 @@ J195 stage 2 (the Owner's renameable titles). Prime and Admin can now rename 15 
 ## v17.55 — 28 Dec 2026 (Sydney) — range bookmarks open with Read on; QR keeps its own pages (#2211, #2212)
 
 A saved range bookmark now opens the whole range, with Read on (PCF MSA J197, the Owner: "Yes, open the whole range on read on"); the ONE Ayah View stays locked to one āyah, and Read on is not saved as the reader's own choice (#2212). QR: links to Version History, Study time and Privacy stay on QR's own site; stale checks updated (#2211, merged without a version).
+
+## v17.56 — 28 Dec 2026 (Sydney) — The Home menu opens larger: full screen on a phone, a phone-width panel elsewhere, with ⛶ (#2205)
+
+The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu open): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR". After the demo: "Make it same size of a full-screen-mobile-size everywhere." Choosing from ABR's pictures: "Go with 2,3,4" (phone full screen, tablet and computer the phone-width menu).
+
+- `app/js/nav.js`: a MutationObserver on the Home menu's `open` (a microtask, so the size is set before the first paint) measures Home's left edge to Operation's right edge (three quarters of the menu row without Operation), capped at 420px, and the room down to just above the bottom Approach / Study / Explore / The Map bar (the screen's foot without it; no minimum), into `--nav-home-w` / `--nav-home-h`; it re-measures on resize, rotation and visual-viewport resize. It adds a tools row: a 40px ⛶ (the Forms ⛶ size) and ✕ Close. On a phone (under 600px wide or under 500px tall) the menu opens full screen; ⛶ switches between full screen and the panel; ✕ Close, Escape or closing the menu ends it.
+- `app/css/shell.css`: the open Home panel takes those sizes and scrolls inside (the old 38rem cap is the fallback before the first measure). Full screen is a fixed sheet like the Bookmark menu with a centred 420px column and 1rem of white either side on a wide screen; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
+- New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 844x390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; pages a build does not serve are skipped; mutations nowidth / noheight / nofull / nophone). ABR cleared the panel and full screen at 21d52b8; renumbered from v17.53 (main moved to v17.55).
+
+## v17.56 — 28 Dec 2026 (Sydney) — J196 stage 1: numbered Approach squares (#2215)
+
+On the Āyah card and unit cards, Status of Approach now shows numbered squares (the Approach's number, coloured as the wheel colours it), tried ones first, with Show all; a tap names the Approach. Attempt counts appear only once stage 2 supplies them. No Rules change.
