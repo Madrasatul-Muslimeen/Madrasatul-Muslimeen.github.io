@@ -1370,3 +1370,4 @@ total). Allocated by the MMSA Architect.
 17.56 (second use): Numbered Approach squares (#2218) shipped under the same number as the bigger Home menu (#2205); the app's Version History and QR RELEASES show them as one v17.56 entry. Next number stays 17.57.
 17.57: the fast new Note. Allocated by the MMSA Architect.
 17.58: User Guide in Home (MSA edits, QR shows marked sections). Allocated by the MMSA Architect.
+17.59: Read on off keeps the reader on the same āyah. Allocated by the MMSA Architect.
