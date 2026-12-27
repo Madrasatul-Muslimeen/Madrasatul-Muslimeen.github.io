@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.58", date: "28 Dec 2026", lines: ["Home ▸ 📖 User Guide: the guide's QuranRevival sections, shown as they are added, with a search box that finds every match and steps through them. On a phone or tablet it opens full screen; on a computer it opens beside the page, one third of the screen wide, and you can resize it from any side or corner or make it full screen with ⛶."] },
   { v: "17.57", date: "28 Dec 2026", lines: ["Taking a Note from an Āyah now opens a new blank Note with the Āyah in it straight away, before your folders load; it is filed in your folder a moment later, and your other Notes load in the background. In 🗂 Folders, when you search, tap a folder's name to see its whole tree (its parent folders and the folders inside it); the tick box still files the Note."] },
   { v: "17.56", date: "28 Dec 2026", lines: ["The Home menu now opens larger: on a phone it opens full screen, and on a tablet or computer as a phone-wide panel down to just above the bottom bar. The ⛶ button at its top right switches between the two (on a tablet or computer, full screen keeps the same phone-wide column); ✕ Close closes it.", "Status of Approach now shows numbered squares (the number of each Approach, coloured by your progress), tried ones first, with Show all."] },
   { v: "17.55", date: "28 Dec 2026", lines: ["Version History, Study time, Feedback and Privacy now open inside QuranRevival.", "A saved range bookmark now opens the whole range, with Read on."] },

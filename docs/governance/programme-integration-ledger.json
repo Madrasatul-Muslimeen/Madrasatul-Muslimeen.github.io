@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.57",
+    "version": "17.58",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9875,8 +9875,20 @@
     {
       "version": "17.57",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "A new Note (from an Āyah, a Unit card or a Hadith card) opens as soon as the folders are in, not after every Note loads.",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.58",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Home ▸ 📖 User Guide in MSA and QR: the Owner edits in MSA, marks sections for QR, search, computer side window.",
       "integration": {
         "authorizedOn": "2026-12-28",
         "integratedOn": "2026-12-28",
@@ -9885,8 +9897,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.58",
+  "nextUnallocated": "17.59",
   "nextUnallocatedNote": [
+    "v17.58 was allocated to User Guide in Home (MSA edits, QR shows marked sections), 2026-12-28.",
     "v17.57 was allocated to the fast new Note, 2026-12-28.",
     "v17.56 was allocated to Numbered Approach squares, 2026-12-27.",
     "v17.56 was allocated to the bigger Home menu, 2026-12-28.",

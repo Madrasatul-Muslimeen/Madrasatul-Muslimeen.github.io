@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.57 on `main`** (28 Dec 2026 Sydney, shown as "v17.57 - 28.Dec.2026"). The Owner (27 Dec 2026): "Fix speed. From an Ayah, it takes ages to open the note." and "do not even let it wait for folder list to open". The page inside the Note opener (`journey-map.html?embed=1&new=1`) made the new Note only after reading every Note and filing of the person (1,083 Notes, 2,319 filings); now it makes it unfiled and opens it before anything is read, files it once the folder tree is in, and the rest loads in the background. In 🗂 Folders, a search result's name shows that folder's whole tree.
+
 **Previous milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). J196 stage 1: Status of Approach shows numbered squares, tried ones first, with Show all.
 
 **Previous milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR"; after the demo "Make it same size of a full-screen-mobile-size everywhere" and, from the pictures, "Go with 2,3,4". On a phone the Home menu opens full screen; on a tablet or computer it opens as a phone-width (420px) panel from Home down to just above the bottom tab bar, measured on each open, on resize and on rotation; a 40px ⛶ switches between the two (full screen on a wide screen keeps a centred 420px column).

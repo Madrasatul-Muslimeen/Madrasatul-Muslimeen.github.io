@@ -5548,6 +5548,8 @@ export const BN = {
   "📊 Study time": "📊 পড়াশোনার সময়",
   // Version History (the Owner, 25 Dec 2026): Home menu ▸ 🆕 Version History.
   "🆕 Version History": "🆕 সংস্করণের ইতিহাস",
+  // User Guide (the Owner, 27 Dec 2026): Home menu ▸ 📖 User Guide.
+  "📖 User Guide": "📖 ব্যবহারের নির্দেশিকা",
   "💬 Feedback": "💬 মতামত",
   "MMSA — Study time": "MMSA — পড়াশোনার সময়",
   "MMSA — Privacy": "MMSA — গোপনীয়তা",
