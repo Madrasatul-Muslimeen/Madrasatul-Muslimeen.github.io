@@ -3201,6 +3201,8 @@ export const BN = {
   "New folders go here": "নতুন ফোল্ডার এখানে যাবে",
   "Rename this folder": "এই ফোল্ডারের নাম পরিবর্তন করুন",
   "Search folders and Notes…": "ফোল্ডার ও নোট খুঁজুন…",
+  "The folders around “{name}”": "“{name}”-এর চারপাশের ফোল্ডার",
+  "Back to results": "ফলাফলে ফিরে যান",
   "Show numbers": "নম্বর দেখান",
   "Smaller text": "ছোট লেখা",
   "Larger text": "বড় লেখা",

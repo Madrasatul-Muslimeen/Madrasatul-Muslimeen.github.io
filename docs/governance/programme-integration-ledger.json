@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.56",
+    "version": "17.57",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9863,7 +9863,7 @@
     {
       "version": "17.56",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J196 stage 1: numbered Approach squares (#2215).",
       "integration": {
         "authorizedOn": "2026-12-27",
@@ -9871,10 +9871,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.57",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "A new Note (from an Āyah, a Unit card or a Hadith card) opens as soon as the folders are in, not after every Note loads.",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.57",
+  "nextUnallocated": "17.58",
   "nextUnallocatedNote": [
+    "v17.57 was allocated to the fast new Note, 2026-12-28.",
     "v17.56 was allocated to Numbered Approach squares, 2026-12-27.",
     "v17.56 was allocated to the bigger Home menu, 2026-12-28.",
     "v17.55 was allocated to Range bookmarks open with Read on, 2026-12-27.",
