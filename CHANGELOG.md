@@ -25619,6 +25619,10 @@ The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu
 - `app/css/shell.css`: the open Home panel takes those sizes and scrolls inside (the old 38rem cap is the fallback before the first measure). Full screen is a fixed sheet like the Bookmark menu with a centred 420px column and 1rem of white either side on a wide screen; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
 - New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 844x390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; pages a build does not serve are skipped; mutations nowidth / noheight / nofull / nophone). ABR cleared the panel and full screen at 21d52b8; renumbered from v17.53 (main moved to v17.55).
 
+## v17.56 — 28 Dec 2026 (Sydney) — J196 stage 1: numbered Approach squares (#2215)
+
+On the Āyah card and unit cards, Status of Approach now shows numbered squares (the Approach's number, coloured as the wheel colours it), tried ones first, with Show all; a tap names the Approach. Attempt counts appear only once stage 2 supplies them. No Rules change.
+
 ## v17.57 — 28 Dec 2026 (Sydney) — A new Note from an Āyah opens at once; a search result's folder tree in 🗂 Folders
 
 The Owner (27 Dec 2026): "Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a time. Enable just to open a blank note with the Ayah selected." Then: "To open the blank note, do not even let it wait for folder list to open, enable it to open after note is openned." and "Enable opening the full tree (its mother n child folders) of a folder here on click on the body when attaching a note to a folder which appears on search."
