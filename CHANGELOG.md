@@ -25575,3 +25575,7 @@ The Owner (26 Dec 2026, a desktop screenshot of the 5:1 Āyah card with its Full
 ## v17.48 — 27 Dec 2026 (Sydney) — J195 stage 1: titles the Owner can edit (#2193)
 
 PCF MSA J195 stage 1 only (the Owner, 27 Dec 2026: "Yes, follow the plan"). The Owner gets **✎ Edit titles** in the Word card's ☰ menu: eight titles (Word progress, Record Your Progress, Know Your Status, Know Your Progress of Words, Mark the Word, How You Already Knew this Word, Learn the Next Word, How hard was it), English and Bangla, with **Put the original back**. Each title has a permanent id (`app/js/titles.js`) and every mention in Quran Study takes it from the id. New document `appSettings/wording`; no `firestore.rules` change (signed-in read, older-app Admin write; the editor says so when the sign-in cannot save). One extra read after first paint, never awaited. Also fixes the faint ticked chip left of Prophet's Names. Checks: `titles-editor-browser.mjs` 64/0 with mutations, `titles-bound.mjs`; headless browsers only.
+
+## v17.49 — 27 Dec 2026 (Sydney) — Edit titles shows for Prime too (#2197)
+
+The Owner saw no ✎ Edit titles button on v17.48. It now shows for the Owner or Prime role, the same test as other admin tools; saving still needs the older app's Admin account (no Rules change). Checks: titles-editor-browser 64/0, mutations prime and everyone fail by name; headless browsers only.

@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.48 on `main`** (27 Dec 2026 Sydney, shown as "v17.48 - 27.Dec.2026"). PCF MSA J195 stage 1: the Owner can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Saving needs the older app's Admin account (the current `appSettings` rule); no Rules change.
+**Current milestone: v17.49 on `main`** (27 Dec 2026 Sydney, shown as "v17.49 - 27.Dec.2026"). ✎ Edit titles (J195) now shows in the Word card's ☰ menu for the Prime role too, not only Owner; saving still needs the older app's Admin account.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
