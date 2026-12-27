@@ -25656,3 +25656,7 @@ The Owner (27 Dec 2026, a phone screenshot of MSA v17.56 at Al-Isrāʾ 17:70): "
 ## v17.60 — 28 Dec 2026 (Sydney) — Read on's ⋮ matches the ONE Ayah view (#2222)
 
 The Owner's two phone notes of 28 Dec: in Read on the ⋮ menu now has the same buttons as the ONE Ayah view (card, Play, Note, Bookmark, Copy, Share and more), acting on the unit being read; and on a phone the ← × way back no longer takes a line of its own.
+
+## v17.61 — 28 Dec 2026 (Sydney) — J196 stage 2a: attempts counted (#2220)
+
+Each attempt is saved with its date in the person's records document (attempts.<unit>::<Approach>, append-only; no Rules change). Counted now: ＋1 I did it again and pressing Learning, Practising, Achieved or Mastered; the same act within 10 minutes counts once. The number shows above each square.
