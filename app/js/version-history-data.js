@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.49", "date": "27 Dec 2026", "lines": ["In Page view, every sūrah now starts with Aʿūdhu and Bismillah together, also the 18 sūrahs whose title sits at the bottom of the page before (Surah Sad on page 453, for one). At-Tawbah keeps Aʿūdhu alone and Al-Fātiḥah stays as it was, the same as One Ayah view."]},
   {"v": "17.48", "date": "27 Dec 2026", "lines": ["Title editing, stage 1: admins can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Also fixed: a ticked Allah's Names chip on the Word card was almost invisible."]},
   {"v": "17.47", "date": "27 Dec 2026", "lines": ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "On a computer, the Āyah card's buttons (Back, Home, ×, Location, Ayah, ‹ ▶ › and ⋮) now sit in the Full text row, right above the āyah."]},
   {"v": "17.46", "date": "27 Dec 2026", "lines": ["Monitor, Keys to Understanding: when your students have marked nothing but Easy, the empty \"Marked by most students\" line now says that no level but Easy is marked (J183)."]},
