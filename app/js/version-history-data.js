@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.57", "date": "28 Dec 2026", "lines": ["Taking a Note from an Āyah now opens a new blank Note with the Āyah in it straight away; your other Notes keep loading in the background, for 🗂 Folders and 🔍 Search."]},
   {"v": "17.56", "date": "28 Dec 2026", "lines": ["The Home menu now opens larger: on a phone it opens full screen, and on a tablet or computer as a phone-wide panel down to just above the bottom bar. The ⛶ button at its top right switches between the two (on a tablet or computer, full screen keeps the same phone-wide column); ✕ Close closes it."]},
   {"v": "17.55", "date": "28 Dec 2026", "lines": ["In QuranRevival, Version History, Study time, Feedback and Privacy now open inside QuranRevival.", "A saved range bookmark now opens the whole range, with Read on."]},
   {"v": "17.54", "date": "27 Dec 2026", "lines": ["Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰)."]},

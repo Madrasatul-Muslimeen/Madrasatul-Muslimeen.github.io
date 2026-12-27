@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR"; after the demo "Make it same size of a full-screen-mobile-size everywhere" and, from the pictures, "Go with 2,3,4". On a phone the Home menu opens full screen; on a tablet or computer it opens as a phone-width (420px) panel from Home down to just above the bottom tab bar, measured on each open, on resize and on rotation; a 40px ⛶ switches between the two (full screen on a wide screen keeps a centred 420px column).
+**Current milestone: v17.57 on `main`** (28 Dec 2026 Sydney, shown as "v17.57 - 28.Dec.2026"). The Owner (27 Dec 2026): "Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a time. Enable just to open a blank note with the Ayah selected." The page inside the Note opener (`journey-map.html?embed=1&new=1`) made the new Note only after reading every Note and filing of the person (the Owner's Journey: 1,083 Notes, 2,319 filings); it now makes and opens it as soon as the folder tree is in, and the rest loads in the background.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
