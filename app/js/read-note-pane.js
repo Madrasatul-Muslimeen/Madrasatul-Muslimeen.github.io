@@ -12,7 +12,8 @@
 // Owns no data. Its only messages: "mmsa-unit" (the āyah changed) and "mmsa-journey-flush" (save a Note being edited)
 // to the page inside; "mmsa-open-journey" and "mmsa-unit-count" from it.
 import { t, ensureCatalogueReady } from "./i18n.js";
-import { onAppLangChange } from "./prefs.js";
+import { onAppLangChange, getAppLang } from "./prefs.js";
+import { titleText } from "./titles.js";
 import { HANDLES, handleCss, startDrag } from "./float-window.js";
 import { homeRect, setHomeRect, SHARED as HOME_SHARED } from "./home-window.js";
 import { restoreWindow } from "./minimise.js";
@@ -412,7 +413,7 @@ function paintTrack() {
     b.type = "button";
     b.className = "rnp-track-btn";
     b.dataset.rnpTrack = key;
-    b.textContent = `${icon} ${t(label)}`;
+    b.textContent = `${icon} ${key === "take" ? t(label) : titleText(key, t(label), getAppLang())}`;
     b.addEventListener("click", () => { const u = unit; closeReadNotePane({ quiet: true }); host[key]?.(u); });
     track.appendChild(b);
   }

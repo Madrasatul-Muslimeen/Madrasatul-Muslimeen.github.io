@@ -5720,4 +5720,15 @@ export const BN = {
   "Hide from readers": "পাঠকদের থেকে লুকান", // ?
   "Tick: let readers see it": "টিক দিন: পাঠকেরা দেখতে পাক", // ?
   "This translation could not be read right now.": "এই অনুবাদ এখন পড়া যাচ্ছে না।", // ?
+  // J195: the titles editor
+  "Edit titles": "শিরোনাম সম্পাদনা", // J195
+  "Headings and section titles only. Everyone who is signed in sees your words.": "শুধু শিরোনাম ও অংশের নাম। যারা সাইন ইন করেছেন, সবাই আপনার শব্দ দেখবেন।", // J195
+  "Put the original back": "আগের শব্দ ফিরিয়ে আনুন", // J195
+  "Yours. Original: {original}": "আপনার। আসল: {original}", // J195
+  "Your changes ({n})": "আপনার পরিবর্তন ({n})", // J195
+  "Nothing changed yet.": "এখনো কিছু বদলানো হয়নি।", // J195
+  "The app's own words are now “{now}” (they were “{was}” when you wrote yours). Yours stay until you change them.": "অ্যাপের নিজের শব্দ এখন “{now}” (আপনি লেখার সময় ছিল “{was}”)। আপনি না বদলালে আপনারটিই থাকবে।", // J195
+  "No change.": "কোনো পরিবর্তন নেই।", // J195
+  "Not saved: this account is not allowed to save titles for everyone.": "সংরক্ষণ হয়নি: এই অ্যাকাউন্টের সবার জন্য শিরোনাম সংরক্ষণের অনুমতি নেই।", // J195
+  "This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.": "এই সাইন-ইন সবার জন্য শিরোনাম সংরক্ষণ করতে পারবে না: সংরক্ষণের নিয়মে পুরনো অ্যাপের Admin অ্যাকাউন্ট লাগে। সেই অ্যাকাউন্টে সাইন ইন করুন, অথবা Architect-কে জানান।", // J195
 };

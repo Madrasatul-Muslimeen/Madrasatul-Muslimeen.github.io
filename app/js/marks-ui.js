@@ -15,6 +15,7 @@
 import { MARK_IDS, LEVEL_IDS, marksIn, levelsIn, keyName } from "./ayah-keys.js";
 import { buildUnitKey } from "./unit-keys.js";
 import { t, num } from "./i18n.js";
+import { titleText } from "./titles.js";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -105,7 +106,7 @@ export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", c
     // word key -> the titles of the groups the word is known through (the Word card's How You Already Knew this Word). A word in one lights a gold
     // ring just inside the three bands, and its name says which groups.
     const knew = !levels && Array.isArray(known?.[p.key]) && known[p.key].length ? known[p.key] : null;
-    const knewName = knew ? `${KNEW_TITLE[lang === "bn" ? "bn" : "en"]}: ${knew.join(", ")}` : "";
+    const knewName = knew ? `${knewTitle(lang)}: ${knew.join(", ")}` : "";
     const label = `${p.label}${names || effName || knewName ? ` · ${[names, effName, knewName].filter(Boolean).join(", ")}` : ""}`;
     // MSA · QR J136: a word whose stored effort is "known" or "very" lights the INNER band in its own colour (blue / purple);
     // Learned Easy is the `done` key and keeps the green it always had. `effort` is the reader's map of unit key -> word.
@@ -144,6 +145,8 @@ export function wireMarksWheel(root, pieces, onGo) {
 
 /** The Owner's title for the Word card's group (26 Dec 2026); Bangla drafted, the Owner: "Go ahead with your translation for now". */
 const KNEW_TITLE = Object.freeze({ en: "How You Already Knew this Word", bn: "এই শব্দটি আপনি কীভাবে আগে থেকেই জানতেন" });
+// J195: the Owner's own words for this title when he has written some (titles.js).
+const knewTitle = (lang) => titleText("known.how", KNEW_TITLE[lang === "bn" ? "bn" : "en"], lang);
 /** How many pieces of a word view are known through a group (the gold ring). */
 export function countKnew(pieces, known) { return known ? pieces.filter((p) => Array.isArray(known[p.key]) && known[p.key].length).length : 0; }
 
@@ -152,7 +155,7 @@ export function marksLegendHtml(lang = "en", counts = null, levels = true, knewC
   // MSA · QR J136: the word views also show Already Known (blue) and Very Hard (purple) on the inner band.
   const extra = [["known", lang === "bn" ? "আগে থেকেই জানা" : "Already Known"], ["little", lang === "bn" ? "একটু কঠিন" : "Little Hard"], ["very", lang === "bn" ? "খুব কঠিন" : "Very Hard"]]
     .map(([id, name]) => `<span class="mk-legend-item mk-legend-eff"><i class="mk-swatch mk-swatch-eff-${id}"></i>${esc(name)}</span>`).join("")
-    + (knewCount != null && !levels ? `<span class="mk-legend-item mk-legend-knew" data-mk-legend-knew><i class="mk-swatch mk-swatch-knew"></i>${esc(KNEW_TITLE[lang === "bn" ? "bn" : "en"])} ${esc(num(knewCount))}</span>` : "");
+    + (knewCount != null && !levels ? `<span class="mk-legend-item mk-legend-knew" data-mk-legend-knew><i class="mk-swatch mk-swatch-knew"></i>${esc(knewTitle(lang))} ${esc(num(knewCount))}</span>` : "");
   return `<p class="mk-legend" data-mk-legend>${(levels ? LEVEL_IDS : MARK_IDS).map((id) => `<span class="mk-legend-item mk-count-${id}" data-mk-level="${id}"><i class="mk-swatch mk-swatch-${id}"></i>${esc(keyName(id, lang))}${counts ? ` ${esc(num(counts[id] ?? 0))}` : ""}</span>`).join("")}${extra}</p>`;
 }
 
