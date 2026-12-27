@@ -6,7 +6,7 @@
 //   everyone  the button is offered to a student            -> (e)
 //   faint     the chips lose their colour again             -> (g)
 //   cansave   Save is offered to a sign-in the rules refuse -> (h)
-//   prime     a Prime is offered the tool                   -> (i)
+//   prime     a Prime is not offered the tool               -> (i)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -19,9 +19,9 @@ const MUT = {
   noowner: ["app/js/titles.js", "return titleOverride(id, lang, settings) ?? original;", "return original;"],
   noreset: ["app/js/titles.js", "else if (prev) titles[id] = { ...titles[id], [l]: { ...prev, off: true } };", "else if (prev) titles[id] = titles[id];"],
   noread: ["app/js/titles-store.js", "const next = setTitleSettings(snap.exists() ? snap.data() : null);", "const next = setTitleSettings(null);"],
-  everyone: ["app/quranrevival.html", "const editTitles = canEditTitles() ?", "const editTitles = true ?"],
+  everyone: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = true ?"],
   cansave: ["app/quranrevival.html", "return t(\"This sign-in cannot save", "return \"\" && t(\"This sign-in cannot save"],
-  prime: ["app/quranrevival.html", "currentPreview().effRoles.includes(\"owner\");", "currentPreview().effRoles.some((r) => r === \"owner\" || r === \"prime\");"],
+  prime: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = currentPreview().effRoles.includes(\"owner\") ?"],
   faint: ["app/js/bangla-words-ui.js", ".we-row .bnk-btn,.we-row .kg-chip{--we-c:var(--bnk)}", ".we-row .bnk-btn{--we-c:var(--bnk)}"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -145,11 +145,12 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     check(`${tag} (h) a sign-in the rules would refuse says why, and Save is off`, h.why.length > 20 && h.disabled, JSON.stringify(h));
     await ctx.close(); ctx = null;
 
-    // (i) a Prime (not the Owner) is not offered the tool.
+    // (i) a Prime is offered it too (the Owner's own account may hold only Prime); without the older app's Admin, Save is off.
     const o6 = await openApp(lang, width, `\nfor (const r of DATA.tenantMemberUids) r.roles = ["prime"];\nfor (const r of DATA.tenantPeople) if (r.personId === "p1") r.roles = ["prime"];\n`); ctx = o6.ctx;
     await openWord(o6.page);
-    await ev(o6.page, () => document.querySelector("[data-word-card-menu-toggle]")?.click()); await o6.page.waitForTimeout(400);
-    check(`${tag} (i) a Prime is not offered it (the Owner only)`, await ev(o6.page, () => !document.querySelector("[data-edit-titles]") && !!document.querySelector(".quran-word-card [data-word-progress-rec]")));
+    await openTool(o6.page).catch(() => {});
+    const i = await ev(o6.page, () => ({ open: !!document.querySelector("dialog.titles-editor[open]"), off: [...document.querySelectorAll("[data-ted-save]")].every((b) => b.disabled) }));
+    check(`${tag} (i) a Prime is offered the tool, and without the older app's Admin it cannot save`, i.open && i.off, JSON.stringify(i));
     await ctx.close(); ctx = null;
 
     // (e) a student is not offered the tool.
