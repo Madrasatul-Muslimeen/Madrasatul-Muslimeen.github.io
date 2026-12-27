@@ -37,9 +37,12 @@ for (const [lang, W] of [["en", 400], ["bn", 400], ["en", 390], ["en", 1280]]) {
   if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
   await page.click("#tabReadBtn"); await page.waitForTimeout(500);
   await setSel("surahSelect", "14"); await page.waitForTimeout(1500);
+  // UPDATED IN PLACE (28 Dec 2026; the Owner's "LOCK for one Ayah only" of 14 Dec): the ONE Ayah View turns a multi-āyah unit back into one āyah,
+  // so the Mushaf is chosen FIRST and the range second. Choosing the range in the ONE Ayah View left the unit "ayah" (11 checks red on main).
+  await page.evaluate(() => { const t = document.getElementById("mushafToggle"); if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); } });
+  await page.waitForTimeout(600);
   await setSel("unitTypeSelect", "range"); await page.waitForTimeout(800);
   await setSel("rangeFromSelect", "25"); await page.waitForTimeout(300); await setSel("rangeToSelect", "33"); await page.waitForTimeout(800);
-  await page.evaluate(() => { const t = document.getElementById("mushafToggle"); if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForFunction(() => document.querySelector(".hifz-page[data-mushaf-page]"), null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(600);
   const shownBm0 = await page.evaluate(() => [...document.querySelectorAll("#readBar button")].filter((b) => /🔖|★/.test(b.textContent) && b.getBoundingClientRect().width > 0).map((b) => b.id));
@@ -100,10 +103,12 @@ for (const [lang, W] of [["en", 400], ["bn", 400], ["en", 390], ["en", 1280]]) {
   // PCF MSA J75 (the Owner, 22 Oct 2026: "For English, write only Eng"): below 480px the English switch reads "Eng".
   const want = lang === "bn" ? ["ইংরেজি", "বাংলা", "শব্দে শব্দে"] : [W < 480 ? "Eng" : "English", "Bangla", "WbW"];
   if (phoneSheet) {
-    const sheetState = () => page.evaluate(() => { const g = document.querySelector("#readQuickMenuSlot .qm-show"), r = g?.getBoundingClientRect(); return { shown: !!r && r.height > 0, boxes: [...(g?.querySelectorAll("[data-qm-layer]") ?? [])].map((b) => { const x = (b.closest("label") ?? b).getBoundingClientRect(); return { k: b.dataset.qmLayer, h: Math.round(x.height), w: Math.round(x.width) }; }) }; });
+    // UPDATED IN PLACE (28 Dec 2026; the Owner, 2 Dec, "remove duplicate Translation n WbW buttons"): the ⋮ sheet's own English / Bangla / Word by Word
+    // tiles hold these choices, so the "Show" group is no longer drawn. The checks read the tiles.
+    const sheetState = () => page.evaluate(() => ({ show: (document.querySelector("#readQuickMenuSlot .qm-show")?.getBoundingClientRect().height ?? 0) > 0, boxes: [["en", '[data-qm-tr="en"]'], ["bn", '[data-qm-tr="bn"]'], ["wbw", "[data-qm-wbw]"]].map(([k, q]) => { const x = document.querySelector("#readQuickMenuSlot .quick-menu " + q)?.getBoundingClientRect(); return { k, h: Math.round(x?.height ?? 0), w: Math.round(x?.width ?? 0) }; }) }));
     await page.click("#readQuickMenuSlot .ayah-quick-btn", { timeout: 4000 }).catch(() => {}); await page.waitForTimeout(400);
     const SS = await sheetState();
-    check(`${tag} the three switches are NOT on the Read bar and none is left in the flow; they are the Show group of the ⋮ sheet (English, Bangla, Word by Word), each ≥ 40px`, L.inFlow === 0 && showTop === null && L.labels.every((l) => l.h === 0) && SS.shown && SS.boxes.map((b) => b.k).join() === "en,bn,wbw" && SS.boxes.every((b) => b.h >= 40 && b.w > 0), JSON.stringify({ L, SS }));
+    check(`${tag} the three switches are NOT on the Read bar and none is left in the flow; the ⋮ sheet holds their tiles (English, Bangla, Word by Word), each ≥ 40px, and no second copy of them`, L.inFlow === 0 && showTop === null && L.labels.every((l) => l.h === 0) && !SS.show && SS.boxes.map((b) => b.k).join() === "en,bn,wbw" && SS.boxes.every((b) => b.h >= 40 && b.w > 0), JSON.stringify({ L, SS }));
     check(`${tag} ...so the bar alone takes at most 106px (two lines)`, L.cover <= 106, JSON.stringify({ cover: L.cover }));
   } else {
     check(`${tag} the three switches are on the Read bar, none left in the flow, each whole and 36px tall: ${want.join(" / ")}`, L.inFlow === 0 && JSON.stringify(L.labels.map((l) => l.t)) === JSON.stringify(want) && L.labels.every((l) => l.whole && l.inBar && l.h >= 36), JSON.stringify(L));
@@ -111,7 +116,7 @@ for (const [lang, W] of [["en", 400], ["bn", 400], ["en", 390], ["en", 1280]]) {
   }
   check(`${tag} no sideways scroll`, L.over <= 0, String(L.over));
   // Switching Bangla off still works from the bar, and the bar keeps the switches.
-  if (phoneSheet) await page.evaluate(() => document.querySelector('#readQuickMenuSlot [data-qm-layer="bn"]')?.click()); // the sheet's own switch, which presses the real one
+  if (phoneSheet) await page.evaluate(() => document.querySelector('#readQuickMenuSlot [data-qm-tr="bn"]')?.click()); // the sheet's own Bangla tile
   else await page.click('#readMeaningLayersSlot [data-meaning-layer="bn"]', { timeout: 4000 }).catch(() => {}); // bounded: a mutant with no switches must end in counted FAILs, not a crash
   await page.waitForFunction(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length > 0 && !document.querySelector("#pageViewContainer .ayah-translation-bn"), null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(500);

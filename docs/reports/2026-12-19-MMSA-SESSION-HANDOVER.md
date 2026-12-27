@@ -179,3 +179,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.59** (2026-12-28): Read on off keeps the reader on the same āyah.
 - **v17.60** (2026-12-27): Read on menu buttons.
 - **v17.61** (2026-12-27): Attempts counted.
+- **v17.62** (2026-12-27): Home menu follows a language switch.

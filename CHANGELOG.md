@@ -25660,3 +25660,7 @@ The Owner's two phone notes of 28 Dec: in Read on the ⋮ menu now has the same 
 ## v17.61 — 28 Dec 2026 (Sydney) — J196 stage 2a: attempts counted (#2220)
 
 Each attempt is saved with its date in the person's records document (attempts.<unit>::<Approach>, append-only; no Rules change). Counted now: ＋1 I did it again and pressing Learning, Practising, Achieved or Mastered; the same act within 10 minutes counts once. The number shows above each square.
+
+## v17.62 — 28 Dec 2026 (Sydney) — the Home menu follows a language switch (#2229)
+
+Switching language on Quran Study left the Home menu's full-screen and Close buttons, and the QuranRevival Knowledge link, in the old language. nav.js now rewrites them on a switch; the link has Bangla (new wording, for the Owner to read). QR lang-switch-browser 297/0 (285/8 before). read-bar-bookmark-layers-browser and the QR suite updated in place with reasons.

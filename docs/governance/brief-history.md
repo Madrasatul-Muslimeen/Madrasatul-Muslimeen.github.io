@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.61 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 2a: attempts at Approaches are counted, each with its date.
+
 **Previous milestone: v17.60 on `main`** (28 Dec 2026 Sydney, shown with that date). In Read on the ⋮ menu has the same buttons as the ONE Ayah view; on a phone the ← × way back shares the Read bar's line.
 
 **Previous milestone: v17.59 on `main`** (28 Dec 2026 Sydney, shown as "v17.59 - 28.Dec.2026"). The Owner (27 Dec 2026): "When 'Read on' is unselected, the screen moves to the beginning of the page, it should stay and show on the same Ayah/ screen. Fix." `setReadOn(false)` kept the āyah in view only for a Single Ayah unit, so a page, range, sūrah or juz went back to its first āyah; it now keeps the āyah in view for every unit (into the next sūrah when Read on ran on), and `meaningTopKey()` measures from the screen's top when the page itself has scrolled.

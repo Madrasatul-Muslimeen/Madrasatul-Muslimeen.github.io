@@ -229,6 +229,8 @@ async function menus(t, p, errors, lang) {
   check(`${t}: POSITIVE CONTROL the switch ${signedOut ? "changed the words" : "happened IN PLACE (no reload)"}`, r.changed && (signedOut || r.kept), JSON.stringify(r));
   if (signedOut && !(await visible(p, "details.nav-cat-home[open]"))) await homeOpen(p); // the page reloaded: Home starts folded
   await judge(t, p, "Home menu (Settings, Language, Card look)", to, "details.nav-cat-home[open]", "details.nav-cat-home");
+  // UPDATED IN PLACE (28 Dec 2026; the Owner, 27 Dec, the Home menu opens full screen on a phone): it now covers Bookmark, so it is closed first.
+  await p.evaluate(() => { const d = document.querySelector("details.nav-cat-home"); if (d) d.open = false; }); await settle(p, 300);
   if (await visible(p, "details.nav-cat-bookmark > summary")) {
     await p.click("details.nav-cat-bookmark > summary"); await settle(p, 500);
     await judge(t, p, "Bookmark menu", to, "details.nav-cat-bookmark[open]", "details.nav-cat-bookmark");
