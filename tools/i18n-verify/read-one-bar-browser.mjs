@@ -26,7 +26,7 @@ const MUT = {
   nostudy: ["extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(),\n          // Text-tools round", "extraTiles: barUnitTilesHtml(),\n          // Text-tools round"],
   nofwd: ["src.value = m.value; src.dispatchEvent(new Event(\"change\", { bubbles: true }));\n    });", "void 0;\n    });"],
   noreopen: ["if (Date.now() - studySheetKeepOpenAt > 4000) return;", "return;"],
-  noflow: ["{ sheet: true, studyOnly: true, studyBlock: studyGroupHtml(), extraTiles: barUnitTilesHtml() }", "{ sheet: true, studyOnly: true, studyBlock: \"\", extraTiles: \"\" }"],
+  noflow: ["extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(), showTextTools: true, trTools: trGlobal(),", "showTextTools: true, trTools: trGlobal(),"],
   nomushaf: ["extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml() });\n      attachAyahQuickMenus(readQuickMenuSlot);", "extraTiles: barUnitTilesHtml() });\n      attachAyahQuickMenus(readQuickMenuSlot);"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -154,7 +154,10 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   if (dots2) await openSheet(page);
   const sr = dots2 ? await sheet(page) : null;
   check(`${tag} Read on: POSITIVE CONTROL the flow is on`, flowOn);
-  check(`${tag} Read on: the bar has a ⋮ whose sheet has the Study group (and no per-āyah Play tile: that is each āyah's own)`, dots2 && !!sr?.group && sr.tileLabels.length === 3 && !sr.play, JSON.stringify(sr));
+  // UPDATED IN PLACE (the Owner, 28 Dec 2026: "Enable the same in both with appropriate functions related to each"): Read on's ⋮ was
+  // deliberately Study-only, with no Play tile; it now carries the ONE Ayah view's buttons (read-on-menu-browser.mjs has the rest).
+  // Below 600px the three study tiles move into the one grid, so the Study row is counted only from 600px.
+  check(`${tag} Read on: the bar has a ⋮ whose sheet has the Study group and the Play tile`, dots2 && !!sr?.group && !!sr.play && (width < 600 || sr.tileLabels.length === 3), JSON.stringify(sr));
   const real = errors.filter((e) => !/Failed to load resource|net::ERR_/.test(e));
   check(`${tag} no page errors`, real.length === 0, real.join("; "));
   await ctx.close();
