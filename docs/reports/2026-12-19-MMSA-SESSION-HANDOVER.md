@@ -17,12 +17,28 @@ Update this file at the end of each job and before you stop.
 ## Where things stand (27 Dec 2026, about 21:30 UTC; 28 Dec, Sydney)
 
 - **Live:** v17.61 on `main`. **Next free version: 17.62** (re-read `main`: another session, from the Owner's account, also releases).
-- **Architect:** `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title).
+- **Architect:** the successor of `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title); it cannot open further sessions.
 - **Leads:** 📌 QR Lead 31 (`session_01PL2xbNLGwhekG8Ju5LsMQw`): J196 stage 2b, J195 stage 3, J179 (Owner: b and Both).
   📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session links (the Owner, 28 Dec):** each session adds its own `meta/sessions` row in its one PMS update (CLAUDE.md).
-- **Session depth:** this Architect's successor and QR Lead 31 cannot open further sessions; the Owner starts the next by hand.
+- **Session depth:** the current Architect and QR Lead 31 cannot open further sessions; the Owner starts the next by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
+
+## Job register (every open job; updated 27 Dec 2026, about 22:05 UTC)
+
+| Job | Held by | State | Next step |
+|---|---|---|---|
+| J196 attempt counting | QR Lead 31 | stage 2b being built | then Page/Rukūʿ/Ḥizb/Sūrah cards, then weekly/monthly reports |
+| J195 editable titles | QR Lead 31 | stage 3 not started | menus and tabs; Owner checks on phone before stage 4; never close early |
+| J179 Asma study time | QR Lead 31 | queued | Owner answered: b and Both |
+| J152 People: Name column, edit and remove | Architect | not verified | the invites table already has a Name column: measure what is missing; "delete" means archive or revoke (Owner gate) |
+| J153 QR installable as an app | Architect | probably done (PCA J117 install, J163 card) | verify on the built QR, then close in the PMS with a Done line |
+| J106 Hadith Study page | Hadith Lead | 26L idle; its last work is released | open a fresh Lead only when there is work |
+| Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
+| Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
+| Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
+| Red on main: lang-switch 4, read-bar-bookmark-layers 11, bookmark-open 8 and others (see QR Lead brief) | Architect | not started | fix or re-baseline with reasons |
+| #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
