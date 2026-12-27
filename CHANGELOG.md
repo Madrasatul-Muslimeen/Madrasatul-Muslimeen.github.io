@@ -25606,3 +25606,7 @@ The Owner (27 Dec 2026, in the QR Lead's chat) asked for the thinking behind cou
 ## v17.54 — 27 Dec 2026 (Sydney) — J195 stage 2: 15 more renameable headings (#2207)
 
 J195 stage 2 (the Owner's renameable titles). Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰). Āyah card: Take an Approach, Status of Approach, Mark Your Level of Understanding, Related āyāt, Related hadith, Connected āyāt, Full text. Word card: Dictionary, The root's words by meaning, How the translation renders each word. Quran Study: Learn next, Your last reads, Search the Qur'an, Copy āyāt, Play options. Menus and tabs are stage 3. Also corrects a stale comment above Mark as read.
+
+## v17.55 — 28 Dec 2026 (Sydney) — range bookmarks open with Read on; QR keeps its own pages (#2211, #2212)
+
+A saved range bookmark now opens the whole range, with Read on (PCF MSA J197, the Owner: "Yes, open the whole range on read on"); the ONE Ayah View stays locked to one āyah, and Read on is not saved as the reader's own choice (#2212). QR: links to Version History, Study time and Privacy stay on QR's own site; stale checks updated (#2211, merged without a version).

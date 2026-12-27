@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.54 on `main`** (27 Dec 2026 Sydney, shown as "v17.54 - 27.Dec.2026"). J195 stage 2: Prime and Admin can rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles.
+
 **Previous milestone: v17.53 on `main`** (27 Dec 2026 Sydney, shown as "v17.53 - 27.Dec.2026"). QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned, not yet built, feature: counting study attempts. Text only.
 
 **Previous milestone: v17.52 on `main`** (27 Dec 2026 Sydney, shown as "v17.52 - 27.Dec.2026"). The Owner (27 Dec 2026): "Move the mark section above the 'next' block in both MSA, QR n all devices." On the Word card the Know Your Progress of Words section now comes straight after "How hard was it, in this sūrah?" and above Learn the Next Word; on a wide card the Learn the Next Word bar sits under the Know Your Status box.
