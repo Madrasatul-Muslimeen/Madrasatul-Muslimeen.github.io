@@ -1372,3 +1372,4 @@ total). Allocated by the MMSA Architect.
 17.58: User Guide in Home (MSA edits, QR shows marked sections). Allocated by the MMSA Architect.
 17.59: Read on off keeps the reader on the same āyah. Allocated by the MMSA Architect.
 17.60: Read on menu buttons. Allocated by the MMSA Architect.
+17.61: Attempts counted. Allocated by the MMSA Architect.

@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.61", "date": "28 Dec 2026", "lines": ["Attempts are now counted: press ＋1 I did it again, or a stage, and the number shows above the Approach's square."]},
   {"v": "17.60", "date": "28 Dec 2026", "lines": ["In Read on, the ⋮ menu now has the same buttons as the ONE Ayah view (card, Play, Note, Bookmark, Copy, Share and more), for what you are reading.", "On a phone, the ← × back button no longer takes a line of its own on the Read bar."]},
   {"v": "17.59", "date": "28 Dec 2026", "lines": ["Turning Read on off now keeps you on the āyah you were reading, on any Study Unit (a page, range, sūrah or juz) and when Read on had carried you into the next sūrah; it used to go back to the first āyah of the page."]},
   {"v": "17.58", "date": "28 Dec 2026", "lines": ["Home ▸ 📖 User Guide: the whole guide to the app, with a search box that finds every match and steps through them. On a phone or tablet it opens full screen; on a computer it opens beside the page, one third of the screen wide, and you can resize it from any side or corner or make it full screen with ⛶. The Owner can edit it here and mark which sections QuranRevival shows."]},
