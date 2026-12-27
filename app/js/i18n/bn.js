@@ -5730,4 +5730,5 @@ export const BN = {
   "The app's own words are now “{now}” (they were “{was}” when you wrote yours). Yours stay until you change them.": "অ্যাপের নিজের শব্দ এখন “{now}” (আপনি লেখার সময় ছিল “{was}”)। আপনি না বদলালে আপনারটিই থাকবে।", // J195
   "No change.": "কোনো পরিবর্তন নেই।", // J195
   "Not saved: this account is not allowed to save titles for everyone.": "সংরক্ষণ হয়নি: এই অ্যাকাউন্টের সবার জন্য শিরোনাম সংরক্ষণের অনুমতি নেই।", // J195
+  "This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.": "এই সাইন-ইন সবার জন্য শিরোনাম সংরক্ষণ করতে পারবে না: সংরক্ষণের নিয়মে পুরনো অ্যাপের Admin অ্যাকাউন্ট লাগে। সেই অ্যাকাউন্টে সাইন ইন করুন, অথবা Architect-কে জানান।", // J195
 };

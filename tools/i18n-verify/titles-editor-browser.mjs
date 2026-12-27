@@ -5,6 +5,8 @@
 //   noread    the saved words are not read                  -> (d)
 //   everyone  the button is offered to a student            -> (e)
 //   faint     the chips lose their colour again             -> (g)
+//   cansave   Save is offered to a sign-in the rules refuse -> (h)
+//   prime     a Prime is offered the tool                   -> (i)
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -17,12 +19,15 @@ const MUT = {
   noowner: ["app/js/titles.js", "return titleOverride(id, lang, settings) ?? original;", "return original;"],
   noreset: ["app/js/titles.js", "else if (prev) titles[id] = { ...titles[id], [l]: { ...prev, off: true } };", "else if (prev) titles[id] = titles[id];"],
   noread: ["app/js/titles-store.js", "const next = setTitleSettings(snap.exists() ? snap.data() : null);", "const next = setTitleSettings(null);"],
-  everyone: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = true ?"],
+  everyone: ["app/quranrevival.html", "const editTitles = canEditTitles() ?", "const editTitles = true ?"],
+  cansave: ["app/quranrevival.html", "return t(\"This sign-in cannot save", "return \"\" && t(\"This sign-in cannot save"],
+  prime: ["app/quranrevival.html", "currentPreview().effRoles.includes(\"owner\");", "currentPreview().effRoles.some((r) => r === \"owner\" || r === \"prime\");"],
   faint: ["app/js/bangla-words-ui.js", ".we-row .bnk-btn,.we-row .kg-chip{--we-c:var(--bnk)}", ".we-row .bnk-btn{--we-c:var(--bnk)}"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const ev = (p, f, a) => p.evaluate(f, a);
+const ADMIN = `\nDATA.users = [{ _id: "test-uid", role: "admin" }];\n`; // the older app's Admin: the only account the rules let save
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function openApp(lang, width, seed = "") {
@@ -71,7 +76,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
   const tag = `[${lang} ${width}px]`;
   let ctx;
   try {
-    const o = await openApp(lang, width); ctx = o.ctx; const page = o.page;
+    const o = await openApp(lang, width, ADMIN); ctx = o.ctx; const page = o.page;
     await openWord(page);
     const before = await headings(page);
     await openTool(page);
@@ -102,7 +107,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
 
     // (d) another reader, signed in: the doc is read after first paint. A changed app wording is flagged.
     const seed = `\nDATA.appSettings = [{ _id: "wording", titles: { status: { ${lang}: { text: "Seeded status", was: "Old app words", off: false } } } }];\n`;
-    const o2 = await openApp(lang, width, seed); ctx = o2.ctx;
+    const o2 = await openApp(lang, width, seed + ADMIN); ctx = o2.ctx;
     await o2.page.waitForTimeout(2500);
     const bar = await ev(o2.page, () => ({ bar: document.querySelector("#readBarStatusBtn")?.textContent, win: document.querySelector("#myStatusTitle")?.textContent, cache: localStorage.getItem("mmsa.wording") }));
     check(`${tag} (d) the saved words reach a signed-in reader: Read bar, window title, device copy`, bar.bar === "Seeded status" && bar.win === "Seeded status" && /Seeded status/.test(bar.cache || ""), JSON.stringify(bar));
@@ -130,6 +135,21 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
       return { ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), color: getComputedStyle(chip).color, bg };
     });
     check(`${tag} (g) the ticked chip reads against its own background (>= 4.5:1)`, c.ratio >= 4.5, JSON.stringify(c));
+    await ctx.close(); ctx = null;
+
+    // (h) an owner whose sign-in is not the older app's Admin is told why, and cannot press Save.
+    const o5 = await openApp(lang, width); ctx = o5.ctx;
+    await openWord(o5.page);
+    await openTool(o5.page);
+    const h = await ev(o5.page, () => ({ why: document.querySelector("[data-ted-blocked]")?.textContent ?? "", disabled: [...document.querySelectorAll("[data-ted-save]")].every((b) => b.disabled) }));
+    check(`${tag} (h) a sign-in the rules would refuse says why, and Save is off`, h.why.length > 20 && h.disabled, JSON.stringify(h));
+    await ctx.close(); ctx = null;
+
+    // (i) a Prime (not the Owner) is not offered the tool.
+    const o6 = await openApp(lang, width, `\nfor (const r of DATA.tenantMemberUids) r.roles = ["prime"];\nfor (const r of DATA.tenantPeople) if (r.personId === "p1") r.roles = ["prime"];\n`); ctx = o6.ctx;
+    await openWord(o6.page);
+    await ev(o6.page, () => document.querySelector("[data-word-card-menu-toggle]")?.click()); await o6.page.waitForTimeout(400);
+    check(`${tag} (i) a Prime is not offered it (the Owner only)`, await ev(o6.page, () => !document.querySelector("[data-edit-titles]") && !!document.querySelector(".quran-word-card [data-word-progress-rec]")));
     await ctx.close(); ctx = null;
 
     // (e) a student is not offered the tool.

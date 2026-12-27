@@ -32,8 +32,10 @@ export const TITLE_IDS = Object.freeze(Object.keys(TITLES));
 
 const langOf = (lang) => (lang === "bn" ? "bn" : "en");
 
+/** Titles are plain text. Markup characters are taken out and a straight quote becomes a curly one, because a title also
+ *  lands inside attributes and the wheel's SVG centre, not only in escaped text. */
 export function cleanTitle(text) {
-  return typeof text === "string" ? text.replace(/\s+/g, " ").trim().slice(0, TITLE_MAX) : "";
+  return typeof text === "string" ? text.replace(/[<>]/g, "").replace(/"/g, "\u201d").replace(/\s+/g, " ").trim().slice(0, TITLE_MAX) : "";
 }
 
 /** Anything read back (the doc or the cache) is checked: only known ids, known languages and real text survive. Never throws. */
