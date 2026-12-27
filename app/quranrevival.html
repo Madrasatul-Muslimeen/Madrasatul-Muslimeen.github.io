@@ -24194,14 +24194,16 @@
     function meaningScroller() { return pageViewContainer.querySelector(".meaning-flow")?.parentElement === pageViewContainer && document.body.classList.contains("read-sideways") ? pageViewContainer.querySelector(".meaning-flow") : flowScrollRoot(); }
 
     /** The āyah at the top of what the reader sees in the Meaning flow. */
-    function meaningTopKey() {
+    function meaningTopKey({ strict = false } = {}) {
       const root = meaningScroller();
       // The Owner, 27 Dec 2026 ("When 'Read on' is unselected, the screen moves to the beginning of the page"): where the page
       // itself scrolls and the flow's box has moved up off the screen, its top is above the screen; the āyah at the top of what
       // the reader sees is measured from the screen's top then, not from the box's.
       const top = Math.max(root ? root.getBoundingClientRect().top : 0, 0);
       const items = [...pageViewContainer.querySelectorAll("[data-meaning-key]")];
-      return (items.find((el) => el.getBoundingClientRect().bottom > top + 60) ?? items[0])?.dataset.meaningKey ?? null;
+      // strict (Read on off, ABR on #2219): only an āyah actually on the screen, never the flow's first āyah as a guess.
+      const hit = items.find((el) => { const r = el.getBoundingClientRect(); return r.bottom > top + 60 && (!strict || r.top < innerHeight); });
+      return (hit ?? (strict ? null : items[0]))?.dataset.meaningKey ?? null;
     }
 
     function meaningScrollTo(key) {
@@ -24417,7 +24419,9 @@
         if (currentSurahNum) keepKey = `${currentSurahNum}:${currentAyahNum}`;
         meaningFocusKey = keepKey;
       } else {
-        keepKey = meaningTopKey();
+        // The āyah on the screen; failing that, the place the app itself follows while Read on runs (ABR on #2219: run on into
+        // Al-Kahf, off must stay there, as main did, not go back to the sūrah's first āyah).
+        keepKey = meaningTopKey({ strict: true }) ?? (currentSurahNum && currentAyahNum ? `${currentSurahNum}:${currentAyahNum}` : null);
         // Back on the āyah the reader reached, whatever the Study Unit (the Owner, 27 Dec 2026: "When 'Read on' is unselected, the
         // screen moves to the beginning of the page, it should stay and show on the same Ayah/ screen."). It was kept only for a
         // Single Ayah unit, so a page, range, sūrah or juz went back to the unit's first āyah (the ONE Ayah view then makes the

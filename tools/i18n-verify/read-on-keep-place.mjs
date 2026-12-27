@@ -10,6 +10,7 @@ const MUT = {
   ayahonly: ["if (ks >= 1 && ks <= 114 && ka >= 1) {", "if (ks === currentSurahNum && ka >= 1 && currentUnitType === \"ayah\") {"],
   boxtop: ["const top = Math.max(root ? root.getBoundingClientRect().top : 0, 0);", "const top = root ? root.getBoundingClientRect().top : 0;"],
   nosurah: ["if (ks !== currentSurahNum) { currentSurahNum = ks; surahSelect.value = String(ks); await loadSurah(); }", ""],
+  guess: ["keepKey = meaningTopKey({ strict: true }) ?? (currentSurahNum && currentAyahNum ? `${currentSurahNum}:${currentAyahNum}` : null);", "keepKey = meaningTopKey();"],
   onlost: ["if (currentSurahNum) keepKey = `${currentSurahNum}:${currentAyahNum}`;", "keepKey = null;"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -27,16 +28,16 @@ function cut(head) {
   const i = src.indexOf(head);
   if (i < 0) throw new Error(`not found: ${head}`);
   let depth = 0;
-  for (let j = src.indexOf("{", i); j < src.length; j++) {
+  for (let j = src.indexOf(") {", i) + 2; j < src.length; j++) {
     if (src[j] === "{") depth++;
     else if (src[j] === "}" && --depth === 0) return src.slice(i, j + 1);
   }
   throw new Error(`unclosed: ${head}`);
 }
-const code = `${cut("function meaningTopKey() {")}\n${cut("async function setReadOn(goingOn) {")}\nreturn { meaningTopKey, setReadOn, get: () => ({ currentSurahNum, currentAyahNum, currentUnitType, readMeaningOn, meaningFocusKey, loads }) };`;
+const code = `${cut("function meaningTopKey(")}\n${cut("async function setReadOn(goingOn) {")}\nreturn { meaningTopKey, setReadOn, get: () => ({ currentSurahNum, currentAyahNum, currentUnitType, readMeaningOn, meaningFocusKey, loads }) };`;
 
 function page({ surah = 17, ayah = 1, unit = "page", rootTop = 120, rows, on = true }) {
-  const items = rows.map(([key, bottom]) => ({ dataset: { meaningKey: key }, getBoundingClientRect: () => ({ bottom }) }));
+  const items = rows.map(([key, bottom, top = bottom - 100]) => ({ dataset: { meaningKey: key }, getBoundingClientRect: () => ({ bottom, top }) }));
   const env = {
     currentSurahNum: surah, currentAyahNum: ayah, currentUnitType: unit, readMeaningOn: on, meaningFocusKey: null, loads: [],
     currentSurahData: { ayahs: Array.from({ length: 286 }, (_, k) => ({ ayah: k + 1 })) },
@@ -50,7 +51,7 @@ function page({ surah = 17, ayah = 1, unit = "page", rootTop = 120, rows, on = t
     const loadSurah = async () => { loads.push(currentSurahNum); currentAyahNum = 1; };
     const setAyahNum = (n) => { currentAyahNum = n; };
     const syncAyahSelect = () => {}, updateUnitControlsVisibility = () => {}, paintReadOnSwitch = () => {}, paintReadMeaningBtn = () => {}, renderStudyScreen = () => {};
-    const READ_MEANING_KEY = "k";
+    const READ_MEANING_KEY = "k"; const innerHeight = 800;
     const localStorage = { setItem() {} };
     ${code}`);
   env.items = items;
@@ -75,6 +76,17 @@ check("a Single Ayah unit too (as before)", p.get().currentAyahNum === 70);
 p = page({ surah: 17, rows: [["18:2", 140], ["18:3", 400]] });
 await p.setReadOn(false);
 check("Read on run on into the next sūrah: off stays there (18:3)", p.get().currentSurahNum === 18 && p.get().currentAyahNum === 3 && p.get().loads.join() === "18");
+
+// ABR on #2219: Read on run on into Al-Kahf, and the flow's āyāt are not where the measure looks (none on the screen):
+// never the flow's first āyah (17:1) as a guess; the place the app follows (here 18:4) stands, as on main.
+p = page({ surah: 18, ayah: 4, unit: "surah", rows: [["17:1", -9000], ["17:2", -8800], ["18:3", 30]] });
+await p.setReadOn(false);
+check("run on into the next sūrah, nothing measured on screen: stays on the app's own place (18:4), never 17:1", p.get().currentSurahNum === 18 && p.get().currentAyahNum === 4 && p.get().loads.length === 0);
+p = page({ surah: 17, ayah: 1, unit: "surah", rows: [["17:110", 50], ["18:3", 300, 120], ["18:4", 900, 700]] });
+await p.setReadOn(false);
+check("run on into the next sūrah with 18:3 on screen: off stays on 18:3", p.get().currentSurahNum === 18 && p.get().currentAyahNum === 3);
+p = page({ rootTop: 0, rows: [["17:1", 4000, 3900], ["17:2", 4300, 4100]] });
+check("an āyah below the screen is not taken as the one in view", p.meaningTopKey({ strict: true }) === null);
 
 // The page itself scrolled (a phone), so the flow's box starts far above the screen: measure from the screen's top.
 p = page({ rootTop: -4200, rows: [["17:61", -3900], ["17:69", 40], ["17:70", 300], ["17:71", 700]] });
