@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.56", date: "28 Dec 2026", lines: ["Status of Approach now shows numbered squares (the number of each Approach, coloured by your progress), tried ones first, with Show all."] },
   { v: "17.56", date: "28 Dec 2026", lines: ["The Home menu now opens larger: on a phone it opens full screen, and on a tablet or computer as a phone-wide panel down to just above the bottom bar. The ⛶ button at its top right switches between the two (on a tablet or computer, full screen keeps the same phone-wide column); ✕ Close closes it."] },
   { v: "17.55", date: "28 Dec 2026", lines: ["Version History, Study time, Feedback and Privacy now open inside QuranRevival.", "A saved range bookmark now opens the whole range, with Read on."] },
   { v: "17.54", date: "27 Dec 2026", lines: ["Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰)."] },
