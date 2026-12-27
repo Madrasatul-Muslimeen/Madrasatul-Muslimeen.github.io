@@ -161,3 +161,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.58** (2026-12-28): User Guide in Home (MSA edits, QR shows marked sections).
 - **Note (v17.58, User Guide):** `appSettings/userGuide` is the one appSettings document anyone may read (firestore.rules, once the Owner publishes `docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules`). It deliberately carries **no `createdBy` and no `createdAt`** (no account id in a public document, ABR on #2217): `js/user-guide-store.js` saves it with one whole-document `setDoc` of title, sections, `schemaVersion` and `updatedAt` only, not the envelope's `createDocument`. Do not add them back; `tools/i18n-verify/user-guide.mjs` fails if anyone does.
 - **v17.59** (2026-12-28): Read on off keeps the reader on the same āyah.
+- **v17.60** (2026-12-27): Read on menu buttons.
