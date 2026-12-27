@@ -196,6 +196,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
   .fp-note-hit { border: 1px dashed #bbb; border-radius: 0.4rem; padding: 0.4rem 0.6rem; margin: 0 0 0.25rem; overflow-wrap: anywhere; font-size: 0.9rem; }
   .fp-sub { display: block; font-size: 0.78rem; color: #555; font-weight: 400; overflow-wrap: anywhere; }
   .fp-head { margin: 0.2rem 0; font-size: 0.85rem; color: #555; }
+  .fp-treeof { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; } /* the Owner, 27 Dec 2026: a search result's whole tree */
+  .fp-treeof button { min-height: 40px; }
   .fp-tags { flex: 0 0 auto; max-height: 34vh; overflow-y: auto; border-top: 1px solid #ddd; padding-top: 0.3rem; }
   @media (max-width: 600px) {
     .folder-picker-overlay.fp-sheet .folder-picker { height: auto; max-height: 88vh; border-radius: 0.8rem 0.8rem 0 0; }
@@ -1225,6 +1227,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         return;
       }
       notesAndPlacementsLoaded = false;
+      // The Owner, 27 Dec 2026: the opener's new Note opens before anything is read (startNewNote files it once the tree is in).
+      if (newMode && !newStarted) startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
       // Cleared, not left stale: a person/tenant switch must never show the
       // PREVIOUS person's Note counts under the new person's folder names
       // while the new load is still in flight.
@@ -1272,6 +1276,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       const loadedTags = await tagsPromise;
       if (myRefresh !== refreshToken) return; // superseded by a later refresh already
       folderTree = tree;
+      folderTreeIn?.();
       showKeptFolders(); // J120 O3b: a system folder made offline, before the Notes filed in it arrive
       sections = loadedSections.slice().sort(byOrder);
       tags = loadedTags.tags; tagLinks = loadedTags.links;
@@ -1282,12 +1287,6 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       // read notesAndPlacementsLoaded and say so in words rather than
       // showing a zero that would look like a final, counted answer.
       renderCurrentView();
-      // The Owner, 27 Dec 2026 ("Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a
-      // time. Enable just to open a blank note with the Ayah selected."): the opener's new Note (newMode) needs only the folder tree
-      // (which folder it is filed in) and that one folder's filings (its order), so it is made and opened HERE, the moment the tree
-      // is in. It used to wait below for every Note and every filing of the person (the Owner's Journey: 1,083 Notes, 2,319
-      // filings, bodies included), which still load in the background for 🗂 Folders and 🔍 Search.
-      if (newMode && !newStarted) startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
 
       const [notesPage, placementsPage] = await notesAndPlacementsPromise;
       if (myRefresh !== refreshToken) return; // superseded while notes/placements were still loading
@@ -3446,6 +3445,10 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         const formEl = overlay.querySelector("[data-fp-form]");
         const inputEl = overlay.querySelector("[data-fp-input]");
         let hlKey = null, formKind = null, busy = false;
+        // The Owner, 27 Dec 2026 ("Enable opening the full tree (its mother n child folders) of a folder here on click on the body when
+        // attaching a note to a folder which appears on search"): in the search results, a tap on a folder's NAME shows that folder's
+        // whole tree (every parent up to the top, the folder, and every folder inside it); the tick box still files the Note.
+        let treeOf = null;
         const say = (m) => { msgEl.textContent = m; msgEl.style.display = m ? "block" : "none"; };
         const onKey = (e) => { if (e.key === "Escape") finish(null); };
         const releaseFocus = trapModal(overlay);
@@ -3477,8 +3480,20 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
             place();
             return;
           }
-          const rows = pickerRows().filter(({ folder }) => !q || folderDisplayName(folder).toLowerCase().includes(q));
-          html = rows.map(({ folder, depth, numberPath }) => {
+          const all = pickerRows();
+          let rows = null;
+          if (treeOf && q && mode !== "move") {
+            const i = all.findIndex(({ folder }) => expandKeyFor(folder) === treeOf);
+            if (i >= 0) {
+              const d = all[i].depth, keep = new Set([i]);
+              for (let k = i - 1, want = d; k >= 0 && want > 0; k--) if (all[k].depth < want) { keep.add(k); want = all[k].depth; } // its parents, up to the top
+              for (let k = i + 1; k < all.length && all[k].depth > d; k++) keep.add(k); // every folder inside it
+              rows = all.filter((_, k) => keep.has(k));
+              html += `<li class="fp-head fp-treeof">${escapeHtml(t("The folders around “{name}”", { name: folderDisplayName(all[i].folder) }))} <button type="button" class="secondary tiny" data-fp-treeof-back>← ${escapeHtml(t("Back to results"))}</button></li>`;
+            } else treeOf = null;
+          }
+          if (!rows) rows = all.filter(({ folder }) => !q || folderDisplayName(folder).toLowerCase().includes(q));
+          html += rows.map(({ folder, depth, numberPath }) => {
             const key = expandKeyFor(folder), pad = `style="padding-left:${(0.6 + depth * 1.1).toFixed(2)}rem"`;
             const count = folder.folderId ? (folderCounts[folder.folderId] ?? 0) : 0;
             const body = `<span class="folder-row-name">${escapeHtml(numberedLabel(folder, numberPath))}</span>${count > 0 ? `<span class="folder-row-count">${count}</span>` : ""}`;
@@ -3489,7 +3504,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
             // The tick box is its own 44px target; tapping the NAME only highlights the folder (for New folder, Rename, Move to Trash).
             return `<li><div class="folder-picker-row fp-row" data-pick="${escapeHtml(key)}" ${pad}><label class="fp-tickwrap"><input type="checkbox" class="fp-tick" data-fp-tick="${escapeHtml(key)}" aria-label="${escapeHtml(folderDisplayName(folder))}" ${isTicked(folder) ? "checked" : ""} /></label>${body}</div></li>`;
           }).join("");
-          const hits = q ? allNotes.filter((n) => n.status !== NOTE_STATUS.RETIRED && noteTitleOf(n).toLowerCase().includes(q)).slice(0, 20) : [];
+          const hits = q && !treeOf ? allNotes.filter((n) => n.status !== NOTE_STATUS.RETIRED && noteTitleOf(n).toLowerCase().includes(q)).slice(0, 20) : [];
           if (hits.length) html += `<li class="fp-head">${escapeHtml(t("Notes"))}</li>` + hits.map((n) => `<li class="fp-note-hit" data-fp-notehit>${escapeHtml(noteTitleOf(n))}<span class="fp-sub">${escapeHtml(t("In: {folders}", { folders: filedNames(n).join(", ") || "—" }))}</span></li>`).join("");
           if (!html) html = `<li class="note">${escapeHtml(t('No folders or Notes match "{query}".', { query: searchEl.value.trim() }))}</li>`;
           listEl.innerHTML = html;
@@ -3499,11 +3514,17 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         renderList();
         const tagsHost = overlay.querySelector("[data-fp-tags]");
         if (tagsHost && note) noteViews.mountTags(tagsHost, note.noteId); // S11: the Note's tags, in the same sheet
-        searchEl.addEventListener("input", () => { say(""); renderList(); });
+        searchEl.addEventListener("input", () => { say(""); treeOf = null; renderList(); });
         listEl.addEventListener("click", (e) => {
+          if (e.target.closest("[data-fp-treeof-back]")) { treeOf = null; renderList(); searchEl.focus(); return; }
           const row = e.target.closest("[data-pick]");
           if (!row) return;
           if (mode === "notes") return;
+          if (mode !== "move" && !treeOf && searchEl.value.trim() && !e.target.closest(".fp-tickwrap")) {
+            treeOf = row.dataset.pick; hlKey = row.dataset.pick; renderList(); // a search result's name: its whole tree
+            listEl.querySelector(".fp-hl-row")?.scrollIntoView({ block: "nearest" });
+            return;
+          }
           hlKey = row.dataset.pick; updateTools();
           if (mode !== "move") return;
           const chosen = findNodeByExpandKey(mergedRoots(), hlKey);
@@ -4489,6 +4510,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     let unitRenderToken = 0, unitRowsCache = null;
     const unitMadeHere = []; // Notes made in this pane, kept until a full load carries them (the page patches its own copy)
     const placementsMadeHere = []; // ...and the opener's new Note's filing, made before the full load lands (startNewNote)
+    let folderTreeIn = null;
+    const folderTreeReady = new Promise((resolve) => { folderTreeIn = resolve; }); // the first folder tree read (startNewNote files the Note after it)
     const unitAttachedHere = []; // J71: { noteId, unitKey } attached from the pane's search, until a fresh read carries them
     let unitNoteIds = new Set(); // the Notes the list shows now (search marks them "already here")
     const unitLabel = () => unitLabelParam || unitKeyParam;
@@ -4734,6 +4757,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     let newStarted = false, newNoteId = null, newRefs = null, newRefsWaiters = [], newBackLabel = "";
     const toOpener = (m) => { try { window.parent?.postMessage(m, location.origin); } catch { /* not embedded */ } };
     function newRefsArrived() { return new Promise((resolve) => { if (newRefs !== null || !newWaitRefs) { resolve(); return; } newRefsWaiters.push(resolve); setTimeout(resolve, 8000); }); }
+    // The Owner, 27 Dec 2026 (follow-up): "To open the blank note, do not even let it wait for folder list to open, enable it to open
+    // after note is openned." Online, the new Note is made UNFILED and opened at once, before the folder tree is read; it is filed in
+    // the chosen folder (the selected one, else the first) once the tree is in (fileNewNoteWhenTreeIn). Offline it is made and filed
+    // together, after the tree, as before, so the device keeps both (keepCreate).
+    let newFilingP = null;
     async function startNewNote() {
       if (newStarted) return;
       newStarted = true;
@@ -4741,28 +4769,27 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       await newRefsArrived();
       await questionGuidesReady;
       if (newNoteId && allNotes.some((n) => n.noteId === newNoteId)) { openNewNoteForWriting(newNoteId); return; } // the page reloaded once: the same Note
-      const node = selectedFolderNode() ?? mergedRoots()[0];
-      const wasVirtual = !!node && !node.folderId;
-      const folderId = node ? await ensureRealFolder(node) : null;
-      if (!folderId) { toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
+      const fileNow = offlineNow();
+      let node = null, wasVirtual = false, folderId = null, order = 0;
+      if (fileNow) {
+        await folderTreeReady;
+        node = selectedFolderNode() ?? mergedRoots()[0];
+        wasVirtual = !!node && !node.folderId;
+        folderId = node ? await ensureRealFolder(node) : null;
+        if (!folderId) { toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
+        order = nextOrder(notesInFolder(node).map((r) => r.placement));
+      }
       const ownerArgs = { tenantId: activeTenantId, ownerPersonId: selectedPersonId, ownerUid: auth.currentUser.uid, actorUid: auth.currentUser.uid };
       const bodyHtml = (newRefs || []).map((r) => refBlockHtml(r)).filter(Boolean).join("");
       const body = bodyHtml ? sanitizeNoteHtml(`${bodyHtml}<p><br></p>`) : "";
       const title = newTitleParam;
-      // Every filing is not read yet (the Note is made as soon as the tree is in): read just this folder's, as fileNoteInFolder does.
-      let siblings = notesInFolder(node).map((r) => r.placement);
-      if (!notesAndPlacementsLoaded && !wasVirtual) {
-        try { siblings = (await folderContents(db, { tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId })).rows.map((r) => r.placement); }
-        catch (error) { console.error("[new note: folder order]", error); siblings = []; }
-      }
-      const order = nextOrder(siblings);
       // J05: the binding takes approach_NN only (studyNoteSource); any other shape is left off, never a failed Note.
       const approachOk = /^approach_\d{2}$/.test(newApproachId ?? "") ? newApproachId : null;
       // J120 O3/O3b: createStudyNote() (or createPermanentNote()) then createNotePlacement(); offline, or refused for want
       // of the server, kept on the device under the same ids and saved when online.
       const outcome = await safeWrite(async () => {
-        const made = await createNoteKeepingOffline({ ownerArgs, unitKey: newUnitKey || null, approachId: approachOk, title, bodyHtml: body, filings: [{ folderId, order }], filedFail: "The Note was saved, but filing it in this folder failed" });
-        return { created: made.created, placementId: made.placementIds[0] };
+        const made = await createNoteKeepingOffline({ ownerArgs, unitKey: newUnitKey || null, approachId: approachOk, title, bodyHtml: body, filings: folderId ? [{ folderId, order }] : [], filedFail: "The Note was saved, but filing it in this folder failed" });
+        return { created: made.created, placementId: made.placementIds[0] ?? null };
       }, { collection: TENANT.NOTE_PLACEMENTS, action: newUnitKey ? "createStudyNote+createNotePlacement" : "createPermanentNote+createNotePlacement" });
       if (!outcome.ok) { toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
       const { created, placementId } = outcome.result;
@@ -4772,17 +4799,41 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         createdAt: { toDate: () => new Date(), toMillis: () => Date.now() }, updatedAt: { toDate: () => new Date(), toMillis: () => Date.now() } };
       allNotes.push(made);
       unitMadeHere.push(made); // a full load in this page keeps it (refreshAll)
-      const madePlacement = { placementId, noteId: made.noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId };
-      allPlacements.push(madePlacement);
-      placementsMadeHere.push(madePlacement);
       newNoteId = made.noteId;
-      // A system folder made real just now is still the page's virtual one: read the tree again first, so 🗂 Folders and
-      // the chips show the Note ticked in it (the Note itself is kept by unitMadeHere through the reload).
-      if (wasVirtual) { try { await refreshAll(); } catch { /* the Note is made; the tick shows on the next load */ } }
-      if (!allPlacements.some((p) => p.noteId === made.noteId)) allPlacements.push({ placementId, noteId: made.noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId });
+      if (placementId) keepNewPlacement({ placementId, noteId: made.noteId, folderId, order });
+      // A system folder made real just now is still the page's virtual one: read the tree again, so 🗂 Folders shows the Note in it.
+      if (wasVirtual) refreshAll().catch(() => { /* the Note is made; the tick shows on the next load */ });
       openNewNoteForWriting(made.noteId);
-      toOpener({ type: "mmsa-new-note-ready", ok: true, noteId: made.noteId, folder: folderDisplayName(node) });
+      toOpener({ type: "mmsa-new-note-ready", ok: true, noteId: made.noteId, folder: node ? folderDisplayName(node) : "" });
+      if (!placementId) newFilingP = fileNewNoteWhenTreeIn(made, ownerArgs).catch((error) => { console.error("[new note: filing]", error); return false; });
       if (newUnitKey) countEarlierNotes();
+    }
+    function keepNewPlacement({ placementId, noteId, folderId, order }) {
+      const p = { placementId, noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId };
+      if (!allPlacements.some((x) => x.placementId === placementId)) allPlacements.push(p);
+      placementsMadeHere.push(p); // kept through the full load that lands later (refreshAll)
+    }
+    /** The new Note, already open, is filed once the folder tree is in: the chosen folder, after that folder's own filings. */
+    async function fileNewNoteWhenTreeIn(made, ownerArgs) {
+      await folderTreeReady;
+      const node = selectedFolderNode() ?? mergedRoots()[0];
+      const wasVirtual = !!node && !node.folderId;
+      const folderId = node ? await ensureRealFolder(node) : null;
+      if (!folderId) return false;
+      let siblings = notesAndPlacementsLoaded ? notesInFolder(node).map((r) => r.placement) : null;
+      if (!siblings) {
+        try { siblings = (await folderContents(db, { tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId })).rows.map((r) => r.placement); }
+        catch (error) { console.error("[new note: folder order]", error); siblings = []; }
+      }
+      const order = nextOrder(siblings);
+      const placementId = newNoteEntityId();
+      const outcome = await safeWrite(() => createNotePlacement(db, { ...ownerArgs, noteId: made.noteId, folderId, order, placementId }),
+        { collection: TENANT.NOTE_PLACEMENTS, action: "createNotePlacement" });
+      if (!outcome.ok) return false;
+      keepNewPlacement({ placementId, noteId: made.noteId, folderId, order });
+      if (wasVirtual) refreshAll().catch(() => { /* the filing is made; the tick shows on the next load */ });
+      try { paintNewTools(); noteViews.sync(); } catch { /* the chips catch up on the next render */ }
+      return true;
     }
     function openNewNoteForWriting(noteId) {
       openNotePaneHere(noteId, null);
@@ -4870,6 +4921,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           // audit 143 D4: the opener's 📎 sheet closed -- the focus comes back to the tool that opened it
           notePaneEl.querySelector(`[data-nn-tool="${CSS.escape(m.tool)}"]`)?.focus();
         } else if (m.type === "mmsa-new-note-close") {
+          if (newFilingP) await Promise.race([newFilingP, new Promise((r) => setTimeout(r, 4000))]); // the Note's filing first (the opener waits 6s at most)
           const ok = await closeNewNote();
           if (!ok) { showPageStatus(t("Not saved yet — will try again")); if (paneView.noteId && !paneView.ed) notePaneEl.querySelector("[data-pane-edit-toggle]")?.click(); }
           toOpener({ type: "mmsa-new-note-closed", ok });

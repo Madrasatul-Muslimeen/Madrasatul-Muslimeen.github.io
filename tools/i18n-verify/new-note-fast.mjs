@@ -1,18 +1,23 @@
 // The Owner, 27 Dec 2026 ("Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a time.
-// Enable just to open a blank note with the Ayah selected."). A source check of app/journey-map.html (the page inside the Note
-// opener): the opener's new Note is made as soon as the folder tree is in, NOT after every Note and filing has loaded; its filing
-// survives the full load that lands later; its order comes from that one folder's filings. Run from the repository root.
+// Enable just to open a blank note with the Ayah selected." Then: "To open the blank note, do not even let it wait for folder list to
+// open, enable it to open after note is openned." and "Enable opening the full tree (its mother n child folders) of a folder here on
+// click on the body when attaching a note to a folder which appears on search."). A source check of app/journey-map.html (the page
+// inside the Note opener). Run from the repository root.
 //   node tools/i18n-verify/new-note-fast.mjs [--mutate=NAME]
-//   --mutate=late     the new Note waits for the full load again   -> "made before the full load" FAILS
-//   --mutate=lose     the full load drops the new Note's filing     -> "its filing survives the full load" FAILS
-//   --mutate=order    the order no longer reads the folder          -> "order from that folder's own filings" FAILS
+//   --mutate=late     the new Note waits for the folder tree again       -> "made before anything is read" FAILS
+//   --mutate=filed    online, the Note is made already filed (tree first) -> "made unfiled online, filed once the tree is in" FAILS
+//   --mutate=lose     the full load drops the new Note's filing           -> "its filing survives the full load" FAILS
+//   --mutate=close    closing no longer waits for the filing              -> "closing waits for the filing" FAILS
+//   --mutate=notree   a search result's name no longer shows its tree     -> "a search result's name shows its whole tree" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const FILE = "app/journey-map.html";
 const MUT = {
   late: ["      if (newMode && !newStarted) startNewNote()", "      if (false) startNewNote()"],
+  filed: ["      const fileNow = offlineNow();", "      const fileNow = true;"],
   lose: ["      for (const p of placementsMadeHere) if (", "      for (const p of []) if ("],
-  order: ["      if (!notesAndPlacementsLoaded && !wasVirtual) {", "      if (false) {"],
+  close: ["          if (newFilingP) await Promise.race(", "          if (false) await Promise.race("],
+  notree: ["          if (mode !== \"move\" && !treeOf && searchEl.value.trim() && !e.target.closest(\".fp-tickwrap\")) {", "          if (false) {"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 let src = fs.readFileSync(FILE, "utf8");
@@ -20,12 +25,18 @@ if (MUTATE) { const [a, b] = MUT[MUTATE]; if (src.split(a).length !== 2) throw n
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => { if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); } };
 const body = (name) => { const i = src.indexOf(`async function ${name}(`); if (i < 0) return ""; let d = 0, j = src.indexOf("{", i); for (let k = j; k < src.length; k++) { if (src[k] === "{") d++; else if (src[k] === "}" && --d === 0) return src.slice(i, k + 1); } return ""; };
-const refresh = body("refreshAll"), start = body("startNewNote");
-const iStart = refresh.search(/if \(newMode && !newStarted\) startNewNote\(\)/), iTree = refresh.indexOf("folderTree = tree;"), iAll = refresh.indexOf("await notesAndPlacementsPromise");
-check("the new Note is made before the full load (after the tree, before every Note and filing is awaited)", iStart > iTree && iTree > 0 && iStart < iAll, JSON.stringify({ iTree, iStart, iAll }));
+const refresh = body("refreshAll"), start = body("startNewNote"), file = body("fileNewNoteWhenTreeIn");
+const iStart = refresh.search(/if \(newMode && !newStarted\) startNewNote\(\)/), iTree = refresh.indexOf("ownerFolderTreePagedSharded("), iAll = refresh.indexOf("await notesAndPlacementsPromise");
+check("the new Note is made before anything is read (before the folder tree and every Note and filing)", iStart > 0 && iStart < iTree && iTree < iAll, JSON.stringify({ iStart, iTree, iAll }));
+check("made unfiled online, filed once the tree is in", /const fileNow = offlineNow\(\);/.test(start) && /filings: folderId \? \[\{ folderId, order \}\] : \[\]/.test(start)
+  && /if \(!placementId\) newFilingP = fileNewNoteWhenTreeIn\(made, ownerArgs\)/.test(start) && /await folderTreeReady;/.test(file) && /createNotePlacement\(db, /.test(file) && /folderTreeIn\?\.\(\);/.test(refresh));
+check("the filing's order comes from that folder's own filings while the full load is not in", /folderContents\(db, \{ tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId \}\)/.test(file) && /const order = nextOrder\(siblings\);/.test(file));
 const iRows = refresh.indexOf("allPlacements = placementsPage.rows;"), iKeep = refresh.indexOf("for (const p of placementsMadeHere) if (");
-check("its filing survives the full load", iRows > 0 && iKeep > iRows && /placementsMadeHere\.push\(madePlacement\)/.test(start));
-check("its order comes from that folder's own filings while the full load is not in", /if \(!notesAndPlacementsLoaded && !wasVirtual\) \{\s*try \{ siblings = \(await folderContents\(/.test(start) && /const order = nextOrder\(siblings\)/.test(start));
+check("its filing survives the full load", iRows > 0 && iKeep > iRows && /placementsMadeHere\.push\(p\)/.test(src));
+check("closing waits for the filing (the opener waits 6s at most)", /if \(newFilingP\) await Promise\.race\(\[newFilingP, new Promise\(\(r\) => setTimeout\(r, 4000\)\)\]\);[^\n]*\s*const ok = await closeNewNote\(\);/.test(src));
+check("a search result's name shows its whole tree (parents up to the top, the folder, every folder inside); the tick box still files",
+  /if \(mode !== "move" && !treeOf && searchEl\.value\.trim\(\) && !e\.target\.closest\("\.fp-tickwrap"\)\) \{\s*treeOf = row\.dataset\.pick;/.test(src)
+  && /if \(all\[k\]\.depth < want\) \{ keep\.add\(k\); want = all\[k\]\.depth; \}/.test(src) && /all\[k\]\.depth > d; k\+\+\) keep\.add\(k\)/.test(src) && /data-fp-treeof-back/.test(src));
 check("positive control: startNewNote still runs once (newStarted guard) and after the opener's refs", /if \(newStarted\) return;\s*newStarted = true;/.test(start) && /await newRefsArrived\(\);/.test(start));
-console.log(`\n==== New Note opens fast${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
+console.log(`\n==== New Note opens at once${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
 process.exit(fail ? 1 : 0);

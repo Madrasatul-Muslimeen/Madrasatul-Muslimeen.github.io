@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.57 on `main`** (28 Dec 2026 Sydney, shown as "v17.57 - 28.Dec.2026"). The Owner (27 Dec 2026): "Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a time. Enable just to open a blank note with the Ayah selected." The page inside the Note opener (`journey-map.html?embed=1&new=1`) made the new Note only after reading every Note and filing of the person (the Owner's Journey: 1,083 Notes, 2,319 filings); it now makes and opens it as soon as the folder tree is in, and the rest loads in the background.
+**Current milestone: v17.57 on `main`** (28 Dec 2026 Sydney, shown as "v17.57 - 28.Dec.2026"). The Owner (27 Dec 2026): "Fix speed. From an Ayah, it takes ages to open the note." and "do not even let it wait for folder list to open". The page inside the Note opener (`journey-map.html?embed=1&new=1`) made the new Note only after reading every Note and filing of the person (1,083 Notes, 2,319 filings); now it makes it unfiled and opens it before anything is read, files it once the folder tree is in, and the rest loads in the background. In 🗂 Folders, a search result's name shows that folder's whole tree.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
