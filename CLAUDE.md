@@ -93,6 +93,7 @@ Read this first, every session. It is the standing brief.
 > **🪶 LEAN PMS READS AND WRITES (the Owner, 27 Dec 2026: "so, each new session knows it and act accordingly"). Binding on every session; where any older line here says to read the PCF/PMS first, this wins.**
 > 1. **At the start, do not read the whole PMS.** No project page (`p/<pid>`), no `meta/global`, no whole `jobs` collection. Read only your own open jobs, one job each (`p/<pid>/jobs/<Jnn>`), by the job numbers in the owner's message or the handover. Read a general rule only when the job needs it.
 > 2. **To report on a job, read only that one job and change only its one-line status** (`act`: `{at, by, text, what}`), with the smallest write your tool allows, pinned with `if_version`. Never rewrite the whole job. Keep every list field a list (`needs`, `plan`, `done`, `comments`…), never plain text: text there stopped the PMS from opening jobs (PMS v03.26, 27 Dec 2026).
+> 3. **The small page fields stay** (the owner, 27 Dec 2026: "Yes, keep them"): the monitor/status line, `claudeSeenAt`, replies under the owner's notes, About and User Manual lines, Notify flags, `sessionUrl` and MyDatabase cards are still written, but each one alone: one field, the smallest write, pinned with `if_version`, never reading the whole page to do it.
 > Why: one job is about 2-3 KB (about 700 tokens); MMSA's project page alone is about 222 KB (about 55,000 tokens), and the owner is on Pro.
 >
 > - Data (`ArtifactData`): `meta/global` (General rules; **read only**, never `layout`), `p/mmsa` (write only
