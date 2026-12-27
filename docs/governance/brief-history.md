@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.47 on `main`** (27 Dec 2026 Sydney, shown as "v17.47 - 27.Dec.2026"). On the Āyah card each word of the Full text opens its Word card, with "Back to Āyah card", and on a computer, where the card is two columns, its controls (← 🏠 ×, Location, Ayah, ‹ ▶ ›, ⋮) sit in the Full text row right above the āyah, with the unit buttons and ⋮ tiles opening under it (the Owner, 26 Dec 2026, approved after a demo).
+
 **Previous milestone: v17.46 on `main`** (27 Dec 2026 Sydney, shown as "v17.46 - 27.Dec.2026"). Monitor, Keys to Understanding: the empty "Marked by most students" line covers every level but Easy.
 
 **Previous milestone: v17.45 on `main`** (26 Dec 2026 Sydney, shown as "v17.45 - 26.Dec.2026"). Stumble to Unlock, Lists: an open entry's hint and buttons stay on a phone screen.
