@@ -332,9 +332,9 @@ console.log(`\n=== Ayah Card -- number badge, Take an Approach, Status B (issue 
     check("tapping the Read view's number badge opens the card for ayah:1:1", opened);
   }
 
-  // --- Status B.1 Approach: the two seeded statuses show as coloured dots ---
-  const dots = await page.evaluate(() => [...document.querySelectorAll(".ayah-approach-dot")].map((d) => d.getAttribute("style")));
-  check("Status B.1 renders one dot per active Approach (10 default + the seeded Hifz)", dots.length === 11, String(dots.length));
+  // --- Status B.1 Approach: the two seeded statuses show as coloured squares ---
+  const dots = await page.evaluate(() => [...document.querySelectorAll(".ayah-approach-sq")].map((d) => d.getAttribute("style")));
+  check("Status B.1 renders one square per active Approach (10 default + the seeded Hifz)", dots.length === 11, String(dots.length));
   check("Status B.1's seeded 'achieved' status (memorise) is coloured with STATUS_COLORS.achieved", dots.some((s) => s?.includes("#5b84c4")), JSON.stringify(dots));
 
   // --- Status B.3 Hifz. UPDATED IN PLACE (PCF J151, the Owner, 20 Dec 2026: "Remove 'Status of Hifz', it's already in the approaches"):
