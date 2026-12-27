@@ -8,6 +8,7 @@
 //   node tools/apps/qr-verify/range-bookmark-browser.mjs     (serves itself on PORT, default 8105)
 //   --mutate=norange   Quran Study passes no range unit: the suite must FAIL
 //   --mutate=noposonly a position-only range bookmark is not read: the suite must FAIL
+//   --mutate=noreadon  a range bookmark opens without Read on (PCF MSA J197): the suite must FAIL
 import "./_root.mjs"; // ported: runs against the built QR app (see _root.mjs)
 import fs from "node:fs";
 // UPDATED IN PLACE (v15.07, the Owner via the QR Lead 47L, #1752; Architect 112L): a new range bookmark is captioned "<Surah> - 2:1-7 - 15.Nov.26"
@@ -18,6 +19,7 @@ import { spawn } from "node:child_process";
 const MUTATE = process.argv.find((a) => a.startsWith("--mutate="))?.split("=")[1] ?? null;
 const PAGE = "app/quranrevival.html";
 const MUTATIONS = {
+  noreadon: ["          readMeaningOn = true;\n          paintReadMeaningBtn();\n        }\n        updateUnitControlsVisibility();", "        }\n        updateUnitControlsVisibility();"],
   norange: ['      choices.push({\n        id: "range", label: t("Range"), kind: "range",', '      if (false) choices.push({\n        id: "range", label: t("Range"), kind: "range",'],
   noposonly: ['      if (rangeKey && typeof settings?.surahNum !== "number") {', "      if (false) {"],
 };
@@ -149,8 +151,11 @@ async function opening(width) {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(`${base}/app/quranrevival.html?bookmark=bmR`, { waitUntil: "networkidle" });
     await page.waitForTimeout(2000);
-    const end = await page.evaluate(() => ({ surah: document.getElementById("surahSelect")?.value, ayah: document.getElementById("ayahSelect")?.value, unit: document.getElementById("unitTypeSelect")?.value }));
-    check(end.surah === "2" && end.ayah === "255" && end.unit === "range", `${tag} opens at Al-Baqarah 255, as the Range unit`, JSON.stringify(end));
+    // UPDATED IN PLACE (27 Dec 2026, PCF MSA J197, the Owner: "Yes, open the whole range on read on"): a range bookmark opens
+    // with Read on (the ONE Ayah View is locked to one āyah), so the whole range stays the unit.
+    const end = await page.evaluate(() => ({ surah: document.getElementById("surahSelect")?.value, ayah: document.getElementById("ayahSelect")?.value, unit: document.getElementById("unitTypeSelect")?.value, readOn: !!document.getElementById("readOnCheck")?.checked, saved: localStorage.getItem("qr.readMeaning") }));
+    check(end.surah === "2" && end.ayah === "255" && end.unit === "range" && end.readOn, `${tag} opens at Al-Baqarah 255, as the Range unit with Read on`, JSON.stringify(end));
+    check(end.saved !== "1", `${tag}: Read on is not saved as the reader's own choice`, JSON.stringify(end));
     check(errors.length === 0, `${tag}: no page errors${errors.length ? ": " + errors.join(" | ") : ""}`);
     await ctx.close();
   }

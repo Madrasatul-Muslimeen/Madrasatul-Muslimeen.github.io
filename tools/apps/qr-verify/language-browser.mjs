@@ -24,12 +24,15 @@ function check(name, ok, detail = "") {
   if (ok && typeof ok.then === "function") throw new Error(`check "${name}" was handed a promise`);
   if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name}${detail ? `\n        ${detail}` : ""}`); }
 }
+// UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): the Owner, 13 Dec 2026, took LDOG off QR; ldog-study.html now sends every
+// visit to the front page (edits.json app/ldog-study.html#redirect), so it has no Home menu to hold the box. The second
+// page is Mapping My Journey, and the redirect itself is checked below.
 const RULE = ".nav-cat-home .nav-cat-group:has(#navAppLangSelect) { order: -1;";
 check("(setup) shell.css carries the Settings-first rule", fs.readFileSync("app/css/shell.css", "utf8").includes(RULE));
 
 const browser = await chromium.launch();
 try {
-  for (const [w, h] of [[1280, 720], [390, 844]]) for (const lang of ["en", "bn"]) for (const pg of ["quranrevival.html", "ldog-study.html"]) {
+  for (const [w, h] of [[1280, 720], [390, 844]]) for (const lang of ["en", "bn"]) for (const pg of ["quranrevival.html", "journey-map.html"]) {
     const tag = `${pg} ${w}x${h} ${lang}`;
     const ctx = await newContext(browser, { appLang: lang, viewport: { width: w, height: h } });
     if (MUTATE === "order") await ctx.route("**/app/css/shell.css*", async (r) => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(RULE, ".nav-cat-home .nav-cat-group:has(#navAppLangSelect) { order: 0;") }); });
@@ -51,6 +54,13 @@ try {
     await page.waitForFunction((b) => { const s = document.querySelector("details.nav-cat-home > summary"); return s && s.textContent !== b; }, before, { timeout: 15000 }).catch(() => {});
     const after = await page.textContent("details.nav-cat-home > summary").catch(() => "");
     check(`${tag}: choosing ${other} changes the page's words (Home: "${before.trim()}" -> "${String(after).trim()}")`, after && after !== before && (other === "bn" ? /[ঀ-৿]/.test(after) : /[A-Za-z]/.test(after)));
+    await ctx.close();
+  }
+  {
+    const ctx = await newContext(browser, { viewport: { width: 390, height: 844 } });
+    const { page } = await openPage(ctx, "/app/ldog-study.html");
+    await page.waitForURL(/\/app\/(index\.html)?$/, { timeout: 15000 }).catch(() => {});
+    check("ldog-study.html (off QR, the Owner, 13 Dec 2026) sends the reader to the front page", /\/app\/(index\.html)?$/.test(new URL(page.url()).pathname), page.url());
     await ctx.close();
   }
 } finally {

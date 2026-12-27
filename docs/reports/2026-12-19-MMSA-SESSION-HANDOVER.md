@@ -14,29 +14,24 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, about 8:35 am UTC)
+## Where things stand (27 Dec 2026, 17:09 UTC; 28 Dec, about 4:09 am Sydney)
 
-- **Live:** v17.51 on `main` (#2202). **Next free version: re-read `main`** (#2203 numbers itself v17.52).
-  Released 27 Dec by `session_01PL2xbKe...`: v17.48 (#2193, J195 stage 1), v17.49 (#2197), v17.51 (#2200).
-  v17.50 (#2198) came from another session, merged under the Owner's account.
-- **Architect:** successor `session_01PL2xbKTFZDFgB7PBaShyU4` (📌 in its title).
-- **Leads:** 📌 QR Lead 28 (`session_01PL2xbLzkv6M7m3RK2NiUrq`, J195 stage 2). 📌 Hadith Lead 26L
-  (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **Release helper:** `allocate-version.py`, `release-card.py`, offline files, commit, PR, merge pinned to the PR's head
-  after CI (only brief-integrity, programme-ledger and programme-ledger-mutations fail). The QR bot may add a pictures
-  commit that runs no CI: pin the merge to it. In merge conflicts take `--theirs` for `app/offline-files.json` and
-  regenerate; give the new line in both `RELEASES` and `app/js/version-history-data.js` the real version.
-- **Known red on clean main** (measured 27 Dec): QR verify qr-offline, qr-root-offline, links, explore-asma-wheel,
-  range-bookmark, language, student, lang-switch (upgrade-browser needs a QR clone); ayah-menu-sheet-browser 13 fails.
+- **Live:** v17.55 on `main`, and QR serves v17.55 too. **Next free version: 17.56** (re-read `main`).
+- **Architect:** `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title).
+- **Leads:** 📌 QR Lead 30 (`session_01PL2xbJWNYtv45L7pkaMyD7`, holds J195 stage 3 and J196). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **QR rebuilds itself hourly** (its own workflow); GitHub can run it hours late. Check `quranrevival.github.io/app/js/qr-version.js` after a release.
+- **Known red on clean main** (as QR Lead 29 reported, not re-measured here): lang-switch 4 (Knowledge link not in Bangla),
+  read-bar-bookmark-layers 11, bookmark-open 8.
 
 ## Open pull requests and the queue, in order
 
-1. **#2203** (Word card order, another session, numbered v17.52): check whether already merged, else review and release.
+1. **#2205** (bigger Home menu, another session, draft, numbers itself v17.53): when marked ready, review and release as the next free version.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
-   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stage 1 is
-   released and the Owner confirmed it; stage 2 is with QR Lead 28. Do not close J195.
-3. Stale comment above the Mark-as-read handler in `quranrevival.html` says rukū'/page are not recorded (they are).
-4. Never run the pipeline's publish. Leave #1454.
+   job (stage, what is released with version and PR, what is left, who has it) in its one PCF write. Stages 1 (v17.48) and
+   2 (v17.54) released and confirmed by the Owner. Stage 3 (menus and tabs): QR Lead 30. Stage 4 after. Do not close J195.
+3. **J196** (attempt counting): approved by the Owner (27 Dec, as QR Lead 29 reported); QR Lead 30 builds it. A Rules need is reported first.
+4. The reading message "an āyah, a range or a whole surah" in `quranrevival.html` is stale (rukū' and page record too).
+5. Never run the pipeline's publish. Leave #1454.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
@@ -157,4 +152,7 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.50** (2026-12-27): the Mushaf opening line on split pages.
 - **v17.51** (2026-12-27): Mark as read; Knowledge page.
 - **v17.52** (2026-12-27): the Word card's section order.
-- **v17.53** (2026-12-27): the bigger Home menu.
+- **v17.53** (2026-12-27): Knowledge: background of thought for counting attempts.
+- **v17.54** (2026-12-27): J195 stage 2: 15 more renameable headings.
+- **v17.55** (2026-12-27): Range bookmarks open with Read on.
+- **v17.56** (2026-12-28): the bigger Home menu.

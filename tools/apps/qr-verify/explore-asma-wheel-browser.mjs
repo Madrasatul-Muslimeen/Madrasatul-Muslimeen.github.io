@@ -23,6 +23,14 @@ const ROOT = process.cwd();
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".webmanifest": "application/manifest+json", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
 const MUTATIONS = { fit: ["/app/js/qr-copied-page.js", (t) => t.replace('if (document.getElementById("asmaXWheelContainer")) {', "if (false) {")] };
 const overrides = new Map();
+// UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): the Owner, 13 Dec 2026, locked Explore for everyone in QR
+// (hidden-modules.js EXPLORE_LOCKED = true, edits.json app/js/hidden-modules.js#explore-locked), so the Asma wheel cannot be
+// reached there today. This check still guards the wheel's fit for the day Explore is opened again: the test server serves
+// the same build with the lock off. That the built app IS locked is checked first, below.
+const HIDDEN_JS = "/app/js/hidden-modules.js";
+const LOCKED = "export const EXPLORE_LOCKED = true;";
+const hiddenBuilt = fs.readFileSync(path.join(ROOT, HIDDEN_JS), "utf8");
+overrides.set(HIDDEN_JS, (t) => t.replace(LOCKED, "export const EXPLORE_LOCKED = false;"));
 if (MUTATE) {
   const [p, edit] = MUTATIONS[MUTATE] ?? [];
   if (!p) throw new Error(`Unknown mutation "${MUTATE}"`);
@@ -55,6 +63,7 @@ const check = (ok, what) => {
 
 const browser = await chromium.launch();
 try {
+  check(hiddenBuilt.includes(LOCKED), "the built QR keeps Explore locked (the Owner, 13 Dec 2026)");
   for (const width of WIDTHS) for (const lang of LANGS) {
     try { await run(width, lang); } catch (err) { check(false, `@${width} ${lang} stopped early: ${String(err.message).split("\n")[0]}`); }
   }

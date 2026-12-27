@@ -123,9 +123,11 @@ async function ayahCard(page) {
     rows: [...document.querySelectorAll("[data-ayah-hadith-open]")].map((b) => b.textContent.replace(/\s+/g, " ").trim()),
   }));
 }
-async function ldogList(page) {
-  await page.waitForFunction(() => (document.getElementById("listContainer")?.textContent.trim().length ?? 0) > 20, null, { timeout: 15000 }).catch(() => {});
-  return page.evaluate(() => document.getElementById("listContainer")?.textContent.trim() ?? "");
+// UPDATED IN PLACE (QR Lead 29, 27 Dec 2026): the Owner, 13 Dec 2026, took LDOG off QR: ldog-study.html sends every visit
+// to the front page (edits.json app/ldog-study.html#redirect). So it is that redirect, online and offline, that is checked.
+async function ldogSendsHome(page) {
+  await page.waitForFunction(() => !!document.querySelector(".qf-card") && !/ldog-study/.test(location.pathname), null, { timeout: 15000 }).catch(() => {});
+  return page.evaluate(() => !!document.querySelector(".qf-card") && !/ldog-study/.test(location.pathname));
 }
 function cacheReport(page) {
   return page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
@@ -168,7 +170,7 @@ async function run(width) {
   const a1 = await ayahCard(page);
   check(a1.open && a1.rows.some((t) => /Bukhari|Muslim/.test(t)), `${tag} online: the Āyah card 36:38 with its related hadith`);
   await page.goto(`${base}/app/ldog-study.html`, { waitUntil: "load" });
-  check(/Daily Deen/.test(await ldogList(page)), `${tag} online: LDOG's list`);
+  check(await ldogSendsHome(page), `${tag} online: ldog-study.html sends the reader to the front page`);
   await page.waitForTimeout(800); // the worker's background saves finish
   // J02 S1d: the hadith files come from MMSA's address; the ones the card opened are kept in qr-hadith-v1.
   const hadithKept = (await cacheReport(page))["qr-hadith-v1"] ?? 0;
@@ -191,7 +193,7 @@ async function run(width) {
   check(a2.open && a2.unit === "ayah:36:38", `${tag} offline: the Āyah card opened online opens again`);
   check(a2.rows.length >= 3 && /Muslim 159\b/.test(a2.rows.join("|")) && /Bukhari 3199/.test(a2.rows.join("|")), `${tag} offline: its related hadith name their books (${a2.rows.length} rows)`);
   await page.goto(`${base}/app/ldog-study.html`, { waitUntil: "load" }).catch(() => {});
-  check(/Daily Deen/.test(await ldogList(page)), `${tag} offline: LDOG's list`);
+  check(await ldogSendsHome(page), `${tag} offline: ldog-study.html sends the reader to the front page`);
   check(errors.length === 0, `${tag} no page errors${errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""}`);
   await ctx.setOffline(false);
   await startServer();

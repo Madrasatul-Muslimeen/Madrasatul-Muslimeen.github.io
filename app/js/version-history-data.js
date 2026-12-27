@@ -4,7 +4,10 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
-  {"v": "17.53", "date": "27 Dec 2026", "lines": ["The Home menu now opens larger: on a phone it opens full screen, and on a tablet or computer as a phone-wide panel down to just above the bottom bar. The ⛶ button at its top right switches between the two (on a tablet or computer, full screen keeps the same phone-wide column); ✕ Close closes it."]},
+  {"v": "17.56", "date": "28 Dec 2026", "lines": ["The Home menu now opens larger: on a phone it opens full screen, and on a tablet or computer as a phone-wide panel down to just above the bottom bar. The ⛶ button at its top right switches between the two (on a tablet or computer, full screen keeps the same phone-wide column); ✕ Close closes it."]},
+  {"v": "17.55", "date": "28 Dec 2026", "lines": ["In QuranRevival, Version History, Study time, Feedback and Privacy now open inside QuranRevival.", "A saved range bookmark now opens the whole range, with Read on."]},
+  {"v": "17.54", "date": "27 Dec 2026", "lines": ["Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰)."]},
+  {"v": "17.53", "date": "27 Dec 2026", "lines": ["QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned feature: counting study attempts."]},
   {"v": "17.52", "date": "27 Dec 2026", "lines": ["On the Word card, Know Your Progress of Words now comes right after \"How hard was it, in this sūrah?\", above Learn the Next Word. On a computer, Learn the Next Word sits under the Know Your Status box."]},
   {"v": "17.51", "date": "27 Dec 2026", "lines": ["The ✓ button in the ⋮ menu is now called Mark as read. A new Home ▸ 📘 QuranRevival Knowledge page explains it under Feature n Functions."]},
   {"v": "17.50", "date": "27 Dec 2026", "lines": ["In Page view, every sūrah now starts with Aʿūdhu and Bismillah together, also the 18 sūrahs whose title sits at the bottom of the page before (Surah Sad on page 453, for one). At-Tawbah keeps Aʿūdhu alone and Al-Fātiḥah stays as it was, the same as One Ayah view."]},

@@ -302,7 +302,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.53 on `main`** (27 Dec 2026 Sydney, shown as "v17.53 - 27.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR". Open, the Home menu runs from Home's left edge to Operation's right edge and down to just above the bottom tab bar (the screen's foot where a page has none), measured on each open and on resize, never wider than a phone (420px: the Owner, after the demo, "same size of a full-screen-mobile-size everywhere"); a 40px ⛶ at its top right opens it full screen like the Bookmark sheet.
+**Current milestone: v17.56 on `main`** (28 Dec 2026 Sydney, shown as "v17.56 - 28.Dec.2026"). The Owner (27 Dec 2026): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR"; after the demo "Make it same size of a full-screen-mobile-size everywhere" and, from the pictures, "Go with 2,3,4". On a phone the Home menu opens full screen; on a tablet or computer it opens as a phone-width (420px) panel from Home down to just above the bottom tab bar, measured on each open, on resize and on rotation; a 40px ⛶ switches between the two (full screen on a wide screen keeps a centred 420px column).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

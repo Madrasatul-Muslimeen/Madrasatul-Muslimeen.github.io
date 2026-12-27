@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.53",
+    "version": "17.56",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9815,19 +9815,58 @@
     {
       "version": "17.53",
       "owner": "quran",
-      "status": "LIVE",
-      "note": "Home menu: opens from Home to Operation and down to the bottom bar, with a ⛶ full screen button.",
+      "status": "RELEASED",
+      "note": "#2206, text only",
       "integration": {
         "authorizedOn": "2026-12-27",
         "integratedOn": "2026-12-27",
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.54",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "#2207",
+      "integration": {
+        "authorizedOn": "2026-12-27",
+        "integratedOn": "2026-12-27",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.55",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "Range bookmarks open with Read on (J197); QR keeps its own pages (#2211, #2212).",
+      "integration": {
+        "authorizedOn": "2026-12-27",
+        "integratedOn": "2026-12-27",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.56",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Home menu: phones open it full screen; tablets and computers a phone-width panel to the bottom bar; ⛶ switches.",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.54",
+  "nextUnallocated": "17.57",
   "nextUnallocatedNote": [
-    "v17.53 was allocated to the bigger Home menu, 2026-12-27.",
+    "v17.56 was allocated to the bigger Home menu, 2026-12-28.",
+    "v17.55 was allocated to Range bookmarks open with Read on, 2026-12-27.",
+    "v17.54 was allocated to J195 stage 2: 15 more renameable headings, 2026-12-27.",
+    "v17.53 was allocated to Knowledge: background of thought for counting attempts, 2026-12-27.",
     "v17.52 was allocated to the Word card's section order, 2026-12-27.",
     "v17.51 was allocated to Mark as read; Knowledge page, 2026-12-27.",
     "v17.50 was allocated to the Mushaf opening line on split pages, 2026-12-27.",

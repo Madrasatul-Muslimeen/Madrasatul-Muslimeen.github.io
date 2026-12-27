@@ -25599,11 +25599,22 @@ The Owner (27 Dec 2026, a phone screenshot of the Word card for 59:2:28): "Move 
 - `app/js/quran-word-card.js` progressBlock: the Learn the Next Word bar (learnNextBarHtml) moves out of the Record box to the end of the progress block, after the Know Your Status box. Order now: Mark the Word > Bangla marking > How hard was it, in this sūrah? > Know Your Progress of Words > Learn the Next Word. On a wide card (from 62rem) the bar is last in the right-hand column, under the Know Your Status box; one CSS line drops its top margin there so the column gap spaces it. Nothing else changes.
 - `tools/i18n-verify/word-card-compact-marks-browser.mjs`: the order check now includes Know Your Progress of Words; new mutation `nextup` (the bar back above it).
 
-## v17.53 — 27 Dec 2026 (Sydney) — The Home menu opens larger, with a ⛶ full screen button
+## v17.53 — 27 Dec 2026 (Sydney) — QuranRevival Knowledge: Background of thought for counting attempts (#2206)
 
-The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu open): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR".
+The Owner (27 Dec 2026, in the QR Lead's chat) asked for the thinking behind counting study attempts to be written under "Background of thought of the feature". One entry in `app/js/features-data.js`, marked planned and not built. Text only: no behaviour, data or Rules change.
 
-- The Owner, after the demo: "Make it same size of a full-screen-mobile-size everywhere." The width is capped at a phone's 420px, so a tablet or computer shows a phone-wide panel; full screen keeps a centred 420px column.
-- `app/js/nav.js`: when the Home menu opens (and on resize) it measures Home's left edge to Operation's right edge (three quarters of the menu row where a page has no Operation; at most 420px) and the room down to just above the bottom Approach / Study / Explore / The Map bar (the screen's foot where the page has none), into `--nav-home-w` / `--nav-home-h`. It adds a tools row at the menu's top: a 40px ⛶ (the Forms ⛶ size) and ✕ Close. ⛶ toggles full screen; ✕ Close, Escape or closing the menu ends it.
-- `app/css/shell.css`: the open Home menu takes those sizes (its list scrolls inside); full screen is a fixed sheet like the Bookmark menu, the list centred at most 40rem wide; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
-- New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; mutations nowidth / noheight / nofull).
+## v17.54 — 27 Dec 2026 (Sydney) — J195 stage 2: 15 more renameable headings (#2207)
+
+J195 stage 2 (the Owner's renameable titles). Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰). Āyah card: Take an Approach, Status of Approach, Mark Your Level of Understanding, Related āyāt, Related hadith, Connected āyāt, Full text. Word card: Dictionary, The root's words by meaning, How the translation renders each word. Quran Study: Learn next, Your last reads, Search the Qur'an, Copy āyāt, Play options. Menus and tabs are stage 3. Also corrects a stale comment above Mark as read.
+
+## v17.55 — 28 Dec 2026 (Sydney) — range bookmarks open with Read on; QR keeps its own pages (#2211, #2212)
+
+A saved range bookmark now opens the whole range, with Read on (PCF MSA J197, the Owner: "Yes, open the whole range on read on"); the ONE Ayah View stays locked to one āyah, and Read on is not saved as the reader's own choice (#2212). QR: links to Version History, Study time and Privacy stay on QR's own site; stale checks updated (#2211, merged without a version).
+
+## v17.56 — 28 Dec 2026 (Sydney) — The Home menu opens larger: full screen on a phone, a phone-width panel elsewhere, with ⛶ (#2205)
+
+The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu open): "Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR". After the demo: "Make it same size of a full-screen-mobile-size everywhere." Choosing from ABR's pictures: "Go with 2,3,4" (phone full screen, tablet and computer the phone-width menu).
+
+- `app/js/nav.js`: a MutationObserver on the Home menu's `open` (a microtask, so the size is set before the first paint) measures Home's left edge to Operation's right edge (three quarters of the menu row without Operation), capped at 420px, and the room down to just above the bottom Approach / Study / Explore / The Map bar (the screen's foot without it; no minimum), into `--nav-home-w` / `--nav-home-h`; it re-measures on resize, rotation and visual-viewport resize. It adds a tools row: a 40px ⛶ (the Forms ⛶ size) and ✕ Close. On a phone (under 600px wide or under 500px tall) the menu opens full screen; ⛶ switches between full screen and the panel; ✕ Close, Escape or closing the menu ends it.
+- `app/css/shell.css`: the open Home panel takes those sizes and scrolls inside (the old 38rem cap is the fallback before the first measure). Full screen is a fixed sheet like the Bookmark menu with a centred 420px column and 1rem of white either side on a wide screen; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
+- New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 844x390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; pages a build does not serve are skipped; mutations nowidth / noheight / nofull / nophone). ABR cleared the panel and full screen at 21d52b8; renumbered from v17.53 (main moved to v17.55).
