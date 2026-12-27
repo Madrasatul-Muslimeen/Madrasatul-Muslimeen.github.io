@@ -26,9 +26,11 @@ import {
   query,
   where,
   getDocs,
+  arrayUnion,
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { TENANT } from "./collections.js";
 import { createDocument, updateDocument } from "./envelope.js";
+import { countsAsNew } from "./attempts.js";
 import { parseUnitKey, isValidStatus } from "./unit-keys.js";
 import { t } from "./i18n.js";
 import { listEnrollmentsForOffer } from "./course-offers.js";
@@ -191,6 +193,7 @@ export async function computeConfirmationRequired(db, tenantId, personId, subjec
 export async function claimStatus(db, {
   tenantId, personId, subjectId, unitKey, trackableId,
   statusId, notes, domainIds, claimedByPersonId, claimedByUid,
+  countAttempt = false, // PCF MSA J196: a stage pressed on the Āyah, Page or Unit card is an attempt too
 }) {
   if (!isValidStatus(statusId)) {
     throw new Error(`claimStatus: "${statusId}" is not one of the six recognised statuses.`);
@@ -224,14 +227,35 @@ export async function claimStatus(db, {
     updatedAt: nowIso,
   };
 
+  // Clearing a status is not an attempt; the same stage pressed again within 10 minutes counts once.
+  const attempt = countAttempt && !["not_started", "not_applicable"].includes(statusId)
+    && countsAsNew(existingSnap.data?.()?.attempts?.[entryKey], statusId)
+    ? { at: nowIso, how: statusId, by: claimedByPersonId ?? null } : null;
+
   if (existingSnap.exists()) {
     // Dot-path update: touches only this one entry, never the rest of the map.
-    await updateDocument(db, TENANT.RECORDS, docId, { [`entries.${entryKey}`]: entry, tenantId, personId });
+    await updateDocument(db, TENANT.RECORDS, docId, { [`entries.${entryKey}`]: entry, ...(attempt ? { [`attempts.${entryKey}`]: arrayUnion(attempt) } : {}), tenantId, personId });
   } else {
-    await createDocument(db, TENANT.RECORDS, docId, { tenantId, personId, entries: { [entryKey]: entry } }, claimedByUid);
+    await createDocument(db, TENANT.RECORDS, docId, { tenantId, personId, entries: { [entryKey]: entry }, ...(attempt ? { attempts: { [entryKey]: [attempt] } } : {}) }, claimedByUid);
   }
 
-  return { chunkKey, entryKey, needsConfirmation };
+  return { chunkKey, entryKey, needsConfirmation, attempt };
+}
+
+/**
+ * PCF MSA J196 -- one attempt at an Approach with no change of status ("+1 I did it again"). `how` names the act. Append-only:
+ * the list only grows (I4). Resolves { entryKey, attempt: null } when the same act was already counted in the last 10 minutes.
+ */
+export async function recordAttempt(db, { tenantId, personId, subjectId, unitKey, trackableId, how, byPersonId, uid }) {
+  const docId = recordsDocId(tenantId, personId, chunkKeyFor(unitKey, subjectId));
+  const entryKey = `${unitKey}::${trackableId}`;
+  const snap = await getDoc(doc(db, TENANT.RECORDS, docId));
+  const nowIso = new Date().toISOString();
+  if (snap.exists() && !countsAsNew(snap.data().attempts?.[entryKey], how)) return { entryKey, attempt: null };
+  const attempt = { at: nowIso, how, by: byPersonId ?? null };
+  if (snap.exists()) await updateDocument(db, TENANT.RECORDS, docId, { [`attempts.${entryKey}`]: arrayUnion(attempt), tenantId, personId });
+  else await createDocument(db, TENANT.RECORDS, docId, { tenantId, personId, attempts: { [entryKey]: [attempt] } }, uid);
+  return { entryKey, attempt };
 }
 
 /** Explicit confirm by a teacher/guardian/prime/owner (or self). Freezes confirmedStatus at whatever claimedStatus is right now (I6). */

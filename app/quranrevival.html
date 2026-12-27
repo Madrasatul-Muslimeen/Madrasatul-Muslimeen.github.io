@@ -6005,6 +6005,8 @@
   .ayah-approach-sq[aria-pressed="true"] { border-color: var(--card-text); box-shadow: 0 0 0 1px var(--card-bg-inset); }
   .ayah-approach-count { position: absolute; top: -10px; inset-inline-end: -5px; min-width: 1.3em; padding: 0 4px; border: 1px solid var(--card-line); border-radius: 9px; background: #f4f6fb; color: #10233a; font-size: 0.72rem; line-height: 1.5; }
   .ayah-approach-line { margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--card-text); overflow-wrap: anywhere; }
+  .ayah-approach-again { width: auto; min-height: 40px; margin: 0 0.5rem 0.4rem 0; padding: 0.3rem 0.8rem; border: 1px solid var(--card-button-border); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 700; cursor: pointer; }
+  .ayah-approach-again[hidden] { display: none; }
   .ayah-approach-all { width: auto; min-height: 40px; margin: 0; padding: 0.3rem 0.8rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 600; cursor: pointer; }
   .ayah-approach-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0.3rem 0 0.4rem; font-size: 0.78rem; color: var(--card-text-muted); }
   .ayah-approach-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 0.3rem; border-radius: 3px; background: var(--sq); }
@@ -8905,7 +8907,8 @@
     import { getTrackables, syncUnneditedTrackableNames, tenantOwnsSections, sectionsFromTenantDoc, approachListTitleFromTenantDoc } from "./js/catalogue.js";
     import { groupApproachesBySection } from "./js/approach-sections.js";
     import { buildUnitKey, parseUnitKey, unitKeyLabel, STATUSES, rukuIndexInSurah, localRukuIndexFromTable, statusLabelsById, statusLabel } from "./js/unit-keys.js";
-    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson } from "./js/records.js";
+    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt } from "./js/records.js";
+    import { attemptSummary, addAttempt } from "./js/attempts.js";
     import { weekKeyFor, logActivity } from "./js/activity.js";
     // MAP Phase 4 (P4-D) -- Study interactions to ADR-008 Activity evidence.
     // Evidence goes to its own subcollection; nothing here touches the legacy
@@ -25697,6 +25700,7 @@
           statusId,
           color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started,
           label: statusLabel(statusId),
+          ...attemptSummary(currentChunk, unitKey, trackable.id),
         };
       });
     }
@@ -26112,6 +26116,7 @@
           domainIds: [],
           claimedByPersonId: currentActingPersonId(),
           claimedByUid: auth.currentUser.uid,
+          countAttempt: true,
         }),
         { collection: "records", action: "claimStatus" }
       );
@@ -26123,6 +26128,28 @@
         viaProgramId: programBySubjectId.get("quran") ?? null,
       });
       return outcome;
+    }
+
+    /** PCF MSA J196 -- "+1 I did it again" on a numbered square: one more attempt, no change of status, for whoever the
+        card records for (👥). The card is then redrawn from memory, without reading again. */
+    async function recordAgain(unitKey, approachId, redraw) {
+      if (!auth.currentUser || !selectedPersonId) return;
+      let counted = null;
+      for (const personId of claimTargetIds()) {
+        const o = await safeWrite(() => recordAttempt(db, {
+          tenantId: activeTenantId, personId, subjectId: "quran", unitKey, trackableId: approachId, how: "again",
+          byPersonId: currentActingPersonId(), uid: auth.currentUser.uid,
+        }), { collection: "records", action: "recordAttempt" });
+        if (!o.ok) return;
+        if (personId === selectedPersonId) counted = o.result;
+      }
+      if (counted && !counted.attempt) { showStudyNotice(t("Already counted in the last 10 minutes.")); return; }
+      if (counted) {
+        const sn = unitKey.startsWith("opening:") ? 1 : Number(unitKey.split(":")[1]);
+        if (chunkKeyFor(unitKey, "quran") === "subject_quran") { if (!quranSubjectChunk) await ensureQuranSubjectChunk(); addAttempt(quranSubjectChunk, counted.entryKey, counted.attempt); }
+        else if (sn === currentSurahNum) { currentChunk = currentChunk ?? { entries: {} }; addAttempt(currentChunk, counted.entryKey, counted.attempt); }
+        redraw();
+      } else showStudyNotice(t("Recorded."));
     }
 
     /** Ayah Card stage press (issue #325, formerly the one-shot
@@ -26166,6 +26193,7 @@
       if ((unitKey.startsWith("opening:") ? 1 : Number(unitKey.split(":")[1])) === currentSurahNum) { // PCF J26: opening:* lives in surah_1
         if (!currentChunk) currentChunk = { entries: {} };
         patchClaimedEntry(currentChunk, unitKey, approachId, statusId);
+        addAttempt(currentChunk, outcome.result?.entryKey, outcome.result?.attempt);
         renderWheel();
       }
       paintOpeningBandDots(); // the band's dots follow the stage
@@ -26189,6 +26217,7 @@
       await ensureQuranSubjectChunk({ force: true });
       if (!quranSubjectChunk) quranSubjectChunk = { entries: {} };
       patchClaimedEntry(quranSubjectChunk, unitKey, approachId, statusId); // same reason as takeApproachForAyah()
+      addAttempt(quranSubjectChunk, outcome.result?.entryKey, outcome.result?.attempt);
       renderWheel();
       if (pageApproachCardPageNum != null) renderPageApproachCardNow();
       applyMushafMarkerRings();
@@ -26686,10 +26715,12 @@
         await ensureQuranSubjectChunk({ force: true });
         if (!quranSubjectChunk) quranSubjectChunk = { entries: {} };
         patchClaimedEntry(quranSubjectChunk, unitKey, approachId, statusId);
+        addAttempt(quranSubjectChunk, outcome.result?.entryKey, outcome.result?.attempt);
       } else if (info.fromSurah === currentSurahNum) {
         await refreshChunkAndWheel();
         if (!currentChunk) currentChunk = { entries: {} };
         patchClaimedEntry(currentChunk, unitKey, approachId, statusId);
+        addAttempt(currentChunk, outcome.result?.entryKey, outcome.result?.attempt);
       }
       renderWheel();
       if (unitCardUnitKey === unitKey) renderUnitCardNow();
@@ -26715,7 +26746,7 @@
       // a person with no records for this surah yet is not "No Approaches".
       const approachStatuses = quranTrackables.map((tr) => {
         const statusId = claimedStatusForKey(chunk?.entries, info.unitKey, tr.id) ?? "not_started";
-        return { id: tr.id, number: approachNo(tr), name: langText(tr.name, getAppLang(), tr.id), statusId, color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started, label: statusLabel(statusId) };
+        return { id: tr.id, number: approachNo(tr), name: langText(tr.name, getAppLang(), tr.id), statusId, color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started, label: statusLabel(statusId), ...attemptSummary(chunk, info.unitKey, tr.id) };
       });
       const ladderRungs = unitCardOpenedFromAyah
         ? ladderRungsForAyah(unitCardOpenedFromAyah.surah, unitCardOpenedFromAyah.ayah, tables, info.unitType)
@@ -26757,6 +26788,7 @@
         },
         onApproachPicked: (approachId) => { unitCardSelectedApproachId = approachId; mushafRingApproachId = approachId; renderUnitCardNow(); applyMushafMarkerRings(); },
         onStageChoice: (approachId, statusId) => takeApproachForUnit(info.unitKey, approachId, statusId),
+        onAgain: (unitKey, approachId) => recordAgain(unitKey, approachId, () => { if (unitCardUnitKey === unitKey) renderUnitCardNow(); }),
         onNote: (unitKey) => unitCardOpenNote(unitKey),
         onBookmark: (unitKey) => unitCardToggleBookmark(unitKey, info.label),
         onPlay: () => playUnitCard(info),
@@ -27410,6 +27442,7 @@
           applyMushafMarkerRings();
         },
         onStageChoice: (unitKey, approachId, statusId) => takeApproachForAyah(unitKey, approachId, statusId),
+        onAgain: (unitKey, approachId) => recordAgain(unitKey, approachId, () => { if (ayahSheetUnitKey === unitKey) renderAyahActionSheetNow(); }),
         onPoster: (unitKey) => openAyahPoster(unitKey, hasPosterNoteAtRenderTime),
         onLeave: (unitKey) => rememberQuranPlace(unitKey), // Stumble link: ← Back (history.back()) reopens this card via qpCard
         onSeeOnWheel: () => focusWheelOnAyah(ayahNum),
