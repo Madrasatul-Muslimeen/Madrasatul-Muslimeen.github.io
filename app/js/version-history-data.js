@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "17.49", "date": "27 Dec 2026", "lines": ["Title editing: ✎ Edit titles now shows in the Word card's ☰ menu for the Prime role too, not only the Owner role."]},
   {"v": "17.48", "date": "27 Dec 2026", "lines": ["Title editing, stage 1: admins can rename the Word card's headings (and Record Your Progress and Know Your Status wherever Quran Study shows them) from the card's ☰ menu, ✎ Edit titles, and put the original back. Also fixed: a ticked Allah's Names chip on the Word card was almost invisible."]},
   {"v": "17.47", "date": "27 Dec 2026", "lines": ["On the Āyah card, tap any word of the Full text to open its Word card; \"Back to Āyah card\" brings you back.", "On a computer, the Āyah card's buttons (Back, Home, ×, Location, Ayah, ‹ ▶ › and ⋮) now sit in the Full text row, right above the āyah."]},
   {"v": "17.46", "date": "27 Dec 2026", "lines": ["Monitor, Keys to Understanding: when your students have marked nothing but Easy, the empty \"Marked by most students\" line now says that no level but Easy is marked (J183)."]},
