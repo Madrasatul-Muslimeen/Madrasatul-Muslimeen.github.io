@@ -172,8 +172,10 @@ for (const w of [390, 1440]) {
   {
     const { ctx, page } = await open({ w, seed: SEED, path: "/app/quranrevival.html?bookmark=bmR" });
     await page.waitForTimeout(1800);
-    const end = await page.evaluate(() => ({ surah: document.getElementById("surahSelect")?.value, ayah: document.getElementById("ayahSelect")?.value, unit: document.getElementById("unitTypeSelect")?.value }));
-    check(`${tag}: opening it lands on Al-Baqarah, āyah 255, as the Range unit`, end.surah === "2" && end.ayah === "255" && end.unit === "range", JSON.stringify(end));
+    // UPDATED IN PLACE (27 Dec 2026, PCF MSA J197, the Owner: "Yes, open the whole range on read on"): a range bookmark opens
+    // with Read on (the ONE Ayah View is locked to one āyah), so the whole range stays the unit.
+    const end = await page.evaluate(() => ({ surah: document.getElementById("surahSelect")?.value, ayah: document.getElementById("ayahSelect")?.value, unit: document.getElementById("unitTypeSelect")?.value, readOn: !!document.getElementById("readOnCheck")?.checked }));
+    check(`${tag}: opening it lands on Al-Baqarah, āyah 255, as the Range unit with Read on`, end.surah === "2" && end.ayah === "255" && end.unit === "range" && end.readOn, JSON.stringify(end));
     await ctx.close();
   }
 }

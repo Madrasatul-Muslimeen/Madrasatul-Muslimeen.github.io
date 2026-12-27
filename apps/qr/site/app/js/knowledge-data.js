@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "NEXT", date: "27 Dec 2026", lines: ["Version History, Study time, Feedback and Privacy now open inside QuranRevival.", "A saved range bookmark now opens the whole range, with Read on."] },
   { v: "17.54", date: "27 Dec 2026", lines: ["Prime and Admin can now rename 15 more headings on the Āyah card, Word card and Quran Study from ✎ Edit titles (in the Word card's ☰)."] },
   { v: "17.53", date: "27 Dec 2026", lines: ["QuranRevival Knowledge ▸ Feature n Functions now has the Background of thought for a planned feature: counting study attempts."] },
   { v: "17.52", date: "27 Dec 2026", lines: ["On the Word card, Know Your Progress of Words now comes right after \"How hard was it, in this sūrah?\", above Learn the Next Word. On a computer, Learn the Next Word sits under the Know Your Status box."] },
