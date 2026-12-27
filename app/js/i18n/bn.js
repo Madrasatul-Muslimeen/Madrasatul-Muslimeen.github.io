@@ -308,6 +308,11 @@ export const BN = {
   "Study": "অধ্যয়ন",
     "Loading this surah…": "এই সূরা লোড হচ্ছে…",
   "No Approaches yet.": "এখনো কোনো পদ্ধতি নেই।",
+  // PCF MSA J196 stage 1: the numbered Approach squares.
+  "No Approach tried yet.": "এখনো কোনো পদ্ধতি শুরু হয়নি।",
+  "Show all {n}": "সব {n}টি দেখান",
+  "Show tried only": "শুধু চেষ্টা করাগুলো দেখান",
+  "Attempts: {n}": "চেষ্টা: {n} বার",
   "Pick an Approach first.": "প্রথমে একটি পদ্ধতি বেছে নিন।",
   "Click a segment to drill in — Quran → Juz → Surah → Ruku' → an ayah in Study. Colours pool this Approach's real ayah-by-ayah progress across whatever's inside each segment — it only turns fully green once every ayah inside it is Mastered.":
     "ভেতরে যেতে যেকোনো অংশে চাপ দিন — কুরআন → জুয → সূরা → রুকু' → অধ্যয়নে একটি আয়াত। রঙগুলো এই পদ্ধতিতে আয়াতভিত্তিক প্রকৃত অগ্রগতি একত্র করে দেখায় — ভেতরের প্রতিটি আয়াতে পূর্ণ দক্ষতা অর্জিত হলেই কেবল এটি সম্পূর্ণ সবুজ হয়।",

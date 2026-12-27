@@ -25619,6 +25619,10 @@ The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu
 - `app/css/shell.css`: the open Home panel takes those sizes and scrolls inside (the old 38rem cap is the fallback before the first measure). Full screen is a fixed sheet like the Bookmark menu with a centred 420px column and 1rem of white either side on a wide screen; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
 - New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 844x390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; pages a build does not serve are skipped; mutations nowidth / noheight / nofull / nophone). ABR cleared the panel and full screen at 21d52b8; renumbered from v17.53 (main moved to v17.55).
 
+## v17.56 — 28 Dec 2026 (Sydney) — J196 stage 1: numbered Approach squares (#2215)
+
+On the Āyah card and unit cards, Status of Approach now shows numbered squares (the Approach's number, coloured as the wheel colours it), tried ones first, with Show all; a tap names the Approach. Attempt counts appear only once stage 2 supplies them. No Rules change.
+
 ## v17.59 — 28 Dec 2026 (Sydney) — Read on off keeps the reader on the same āyah
 
 The Owner (27 Dec 2026, a phone screenshot of MSA v17.56 at Al-Isrāʾ 17:70): "When 'Read on' is unselected, the screen moves to the beginning of the page, it should stay and show on the same Ayah/ screen. Fix."

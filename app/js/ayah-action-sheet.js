@@ -343,20 +343,61 @@ function actionRowHtml({ isBookmarked, isSelf, noteWhy, hasPosterNote, onlyBookm
 }
 
 /**
- * Status part B.1, "Approach" (issue #295) -- one small dot per Approach,
- * coloured exactly as the wheel would colour it (the caller passes the
- * same STATUS_COLORS values, read from the surah chunk already in memory
- * -- no new read). Decorative (aria-hidden): a screen reader gets the same
- * information from the visually-hidden summary line instead of 30
- * individually-announced dots.
+ * Status part B.1, "Approach" (issue #295), as numbered squares (PCF MSA J196 stage 1, the Owner's own sketch): one square per
+ * Approach, its number (the one the Approach list shows) inside, its attempts above, coloured exactly as the wheel colours it (the
+ * caller passes the same STATUS_COLORS values, read from the surah chunk already in memory -- no new read). Only the tried ones
+ * show at first, with "Show all"; a tap on a square names the Approach underneath. `attempts` is printed only when above 0.
+ * Which unit is open, "Show all" and the picked square are remembered so the card's redraws keep them.
  */
-export function approachStatusRowHtml(approachStatuses) {
+let squaresUi = { key: null, all: false, pick: null };
+const UNTRIED = ["not_started", "not_applicable"];
+export function approachStatusRowHtml(approachStatuses, unitKey = "") {
   if (!approachStatuses?.length) return `<p class="ayah-status-empty">${escapeHtml(t("No Approaches yet."))}</p>`;
-  const dots = approachStatuses
-    .map((a) => `<span class="ayah-approach-dot" style="background:${a.color}" title="${escapeHtml(`${a.name} — ${a.label}`)}" aria-hidden="true"></span>`)
-    .join("");
-  const summary = approachStatuses.map((a) => `${a.name}: ${a.label}`).join(", ");
-  return `<div class="ayah-approach-row">${dots}</div><span class="sr-only">${escapeHtml(summary)}</span>`;
+  if (squaresUi.key !== unitKey) squaresUi = { key: unitKey, all: false, pick: null };
+  const tried = (a) => Number(a.attempts) > 0 || !UNTRIED.includes(a.statusId);
+  let anyTried = false; let anyUntried = false;
+  const squares = approachStatuses.map((a, i) => {
+    const number = a.number ? num(a.number) : num(i + 1);
+    const count = Number(a.attempts) > 0 ? Number(a.attempts) : 0;
+    const isTried = tried(a);
+    anyTried ||= isTried; anyUntried ||= !isTried;
+    const line = `${number}. ${a.name} — ${a.label}${count ? ` · ${t("Attempts: {n}", { n: num(count) })}` : ""}`;
+    return `<button type="button" class="ayah-approach-sq" data-approach-sq="${escapeHtml(a.id)}" data-status="${escapeHtml(a.statusId ?? "not_started")}" data-line="${escapeHtml(line)}"${isTried ? "" : ' data-untried'}${isTried || squaresUi.all ? "" : " hidden"} style="--sq:${a.color}" aria-pressed="${squaresUi.pick === a.id}" aria-label="${escapeHtml(line)}" title="${escapeHtml(line)}">${number}${count ? `<span class="ayah-approach-count" aria-hidden="true">${num(count)}</span>` : ""}</button>`;
+  }).join("");
+  const picked = approachStatuses.findIndex((a) => a.id === squaresUi.pick);
+  const pickedLine = picked < 0 ? "" : `${num(approachStatuses[picked].number || picked + 1)}. ${approachStatuses[picked].name} — ${approachStatuses[picked].label}`;
+  const showAll = anyUntried
+    ? `<button type="button" class="ayah-approach-all" data-approach-sq-all data-all-text="${escapeHtml(t("Show all {n}", { n: num(approachStatuses.length) }))}" data-tried-text="${escapeHtml(t("Show tried only"))}" aria-expanded="${squaresUi.all}">${escapeHtml(squaresUi.all ? t("Show tried only") : t("Show all {n}", { n: num(approachStatuses.length) }))}</button>`
+    : "";
+  const legend = ["learning", "practising", "achieved", "mastered"]
+    .map((id) => `<span><i style="--sq:${STATUS_COLORS[id]}"></i>${escapeHtml(statusLabel(id))}</span>`).join("");
+  return `<div class="ayah-approach-squares">
+    ${anyTried ? "" : `<p class="ayah-status-empty" data-approach-none${squaresUi.all ? " hidden" : ""}>${escapeHtml(t("No Approach tried yet."))}</p>`}
+    <div class="ayah-approach-row">${squares}</div>
+    <p class="ayah-approach-line" data-approach-sq-line aria-live="polite"${pickedLine ? "" : " hidden"}>${escapeHtml(pickedLine)}</p>
+    ${showAll}
+    <p class="ayah-approach-legend">${legend}</p>
+  </div>`;
+}
+
+/** The squares' two buttons: a square names its Approach underneath, "Show all" shows the untried ones too. Painted in place. */
+export function wireApproachSquares(rootEl) {
+  rootEl.querySelectorAll(".ayah-approach-squares").forEach((box) => {
+    const line = box.querySelector("[data-approach-sq-line]");
+    box.querySelectorAll("[data-approach-sq]").forEach((sq) => sq.addEventListener("click", () => {
+      squaresUi.pick = sq.dataset.approachSq;
+      box.querySelectorAll("[data-approach-sq]").forEach((o) => o.setAttribute("aria-pressed", String(o === sq)));
+      if (line) { line.textContent = sq.dataset.line; line.hidden = false; }
+    }));
+    const all = box.querySelector("[data-approach-sq-all]");
+    all?.addEventListener("click", () => {
+      squaresUi.all = !squaresUi.all;
+      box.querySelectorAll("[data-approach-sq][data-untried]").forEach((sq) => { sq.hidden = !squaresUi.all; });
+      const none = box.querySelector("[data-approach-none]"); if (none) none.hidden = squaresUi.all;
+      all.textContent = squaresUi.all ? all.dataset.triedText : all.dataset.allText;
+      all.setAttribute("aria-expanded", String(squaresUi.all));
+    });
+  });
 }
 
 /**
@@ -599,7 +640,7 @@ export function renderAyahActionSheetHtml({
   // wrapper; the opening intro card (Status heading, no wheel button) keeps it where it was.
   const approachStatusBlockHtml = `
         <div class="ayah-status-block ayah-sec-group">
-          ${ayahSectionHtml({ id: "status", icon: "📊", title: titleText("approach.status", t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), getAppLang()), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses)
+          ${ayahSectionHtml({ id: "status", icon: "📊", title: titleText("approach.status", t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), getAppLang()), open: uiOpen.sec === "status", body: approachStatusRowHtml(approachStatuses, unitKey)
             + (intro?.opening ? "" : `<button type="button" class="qm-item ayah-sheet-wheel-btn" data-ayah-sheet-see-wheel><span aria-hidden="true">🎡</span> ${escapeHtml(t("See on the wheel"))}</button>`) })}
         </div>`;
   const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, approachSummary, canConfirm, sections: { open: uiOpen.sec } });
@@ -758,6 +799,7 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   watchAyahActionRow(sheet.querySelector("[data-ayah-sheet-actions]"));
   watchAyahSheetHeader(sheet.querySelector(".ayah-sheet-header"));
   const unitKey = sheet.dataset.unitKey;
+  wireApproachSquares(sheet);
   const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; };
   const fire = (fn) => { putAway(); callbacks.onClose?.(); fn?.(unitKey); };
   const fireUnlessDisabled = (btn, fn) => {
