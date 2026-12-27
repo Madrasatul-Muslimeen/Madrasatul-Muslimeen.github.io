@@ -1,6 +1,7 @@
 // Reads and writes the User Guide's one saved copy, appSettings/userGuide (same pattern as titles-store.js).
-// The current firestore.rules: signed-in users read appSettings, the older app's Admin writes it. So a signed-in reader gets
-// the Owner's latest copy; a signed-out reader keeps the copy kept on this device, or the starting guide (user-guide-data.js).
+// firestore.rules: anyone, signed in or not, reads appSettings/userGuide (the Owner, 27 Dec 2026: "Yes, anyone can read"); only the
+// older app's Admin writes it. Every reader gets the Owner's latest copy; with no connection, the copy kept on this device, or the
+// starting guide (user-guide-data.js).
 import { getDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { createDocument, updateDocument } from "./envelope.js";
 import { LEGACY } from "./collections.js";

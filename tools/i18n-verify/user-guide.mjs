@@ -25,10 +25,14 @@ const MUT = {
   nowire: [SW, "  wireUserGuideLinks();\n", ""],
   nosearchqr: [PAGE, "const shown = sectionsFor(guide, GUIDE_APP);", "const shown = guide.sections;"],
   accents: [MODEL, '.replace(/[\\u0300-\\u036f]/g, "").replace(/[ʿʾ‘’\'`]/g, "")', ""],
+  rulesall: ["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", "allow read: if signedIn() || docId == 'userGuide';", "allow read: if true;"],
+  rulesshut: ["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", "allow read: if signedIn() || docId == 'userGuide';", "allow read: if signedIn();"],
+  rulesw: ["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", "allow read: if signedIn() || docId == 'userGuide';\n      allow write: if isAdmin();", "allow read: if signedIn() || docId == 'userGuide';\n      allow write: if signedIn() || isAdmin();"],
+  signedoutread: [PAGE, "      if (!user) { if (canEdit) { canEdit = false; if (!editing) render(); } return; }\n      if (GUIDE_APP", "      if (GUIDE_APP"],
   qrsays: [QR_APP, 'export const GUIDE_APP = "qr";', 'export const GUIDE_APP = "msa";'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
-const files = [WIN, SW, MODEL, PAGE, HTML, QR_APP, MSA_APP, QRJSON, "app/js/user-guide-data.js", "app/js/user-guide-store.js", "app/js/i18n/bn.js"];
+const files = ["firestore.rules", "docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", WIN, SW, MODEL, PAGE, HTML, QR_APP, MSA_APP, QRJSON, "app/js/user-guide-data.js", "app/js/user-guide-store.js", "app/js/i18n/bn.js"];
 const src = Object.fromEntries(files.map((f) => [f, fs.readFileSync(f, "utf8")]));
 if (MUTATE) {
   const [f, a, b] = MUT[MUTATE];
@@ -95,6 +99,18 @@ check("✎ Edit only in MSA (QR is read only, even for the Owner)", /if \(GUIDE_
 check("MSA's file says msa, QR's overlay says qr", /GUIDE_APP = "msa";/.test(src[MSA_APP]) && /GUIDE_APP = "qr";/.test(src[QR_APP]));
 check("saving is the older app's Admin role, the rule for appSettings", /snap\.data\(\)\.role === "admin"/.test(src["app/js/user-guide-store.js"]) && /LEGACY\.APP_SETTINGS, GUIDE_DOC_ID/.test(src["app/js/user-guide-store.js"]));
 check("the page loads the app's own DOMPurify before its script", src[HTML].indexOf('src="vendor/purify.min.js" defer') > 0 && src[HTML].indexOf('src="vendor/purify.min.js"') < src[HTML].indexOf('src="./js/user-guide.js"'));
+// The Owner, 27 Dec 2026 ("Yes, anyone can read"): anyone reads appSettings/userGuide, nothing else of appSettings opens, Admin writes.
+const block = (src["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules"].match(/match \/appSettings\/\{docId\} \{([\s\S]*?)\n    \}/) || [])[1] || "";
+// firestore.rules stays what production carries until the Owner publishes; the change waits in the candidate file, which is
+// firestore.rules with exactly this one rule (and its comment) changed.
+const OLD = "      allow read: if signedIn();\n      allow write: if isAdmin();\n    }\n\n    // userPrefs/{uid}";
+const cand = src["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules"];
+check("the candidate is firestore.rules with only the appSettings read line (and its comment) changed",
+  cand.replace(/\n    \/\/ userGuide \(the Owner, 27 Dec 2026[^\n]*\n[^\n]*\n[^\n]*\n/, "\n").replace("allow read: if signedIn() || docId == 'userGuide';", "allow read: if signedIn();") === src["firestore.rules"] && src["firestore.rules"].includes(OLD));
+check("rules: anyone reads appSettings/userGuide, the rest stays signed-in only", /^\s*allow read: if signedIn\(\) \|\| docId == 'userGuide';$/m.test(block) && (block.match(/allow read/g) || []).length === 1);
+check("rules: only Admin writes appSettings (the guide included)", /^\s*allow write: if isAdmin\(\);$/m.test(block) && (block.match(/allow (write|create|update|delete)/g) || []).length === 1);
+const authBlock = (src[PAGE].match(/onAuthStateChanged\(init\.auth, async \(user\) => \{([\s\S]*?)\n    \}\);/) || [])[1] || "";
+check("signed-out readers load the saved copy too (the read comes before the signed-in check)", authBlock.indexOf("store.readGuide(init.db)") >= 0 && authBlock.indexOf("store.readGuide(init.db)") < authBlock.indexOf("if (!user)"));
 check("QR builds the page", JSON.parse(src[QRJSON]).pages.includes("user-guide.html"));
 check("Bangla has the menu link", src["app/js/i18n/bn.js"].includes('"📖 User Guide": "📖 ব্যবহারের নির্দেশিকা"'));
 

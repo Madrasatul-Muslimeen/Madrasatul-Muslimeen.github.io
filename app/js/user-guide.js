@@ -1,5 +1,5 @@
 // app/user-guide.html (the Owner, 27 Dec 2026 Sydney): Home ▸ 📖 User Guide. First paint uses the copy kept on this device, or
-// the starting guide (user-guide-data.js); once signed in, one read of appSettings/userGuide brings the Owner's latest copy.
+// the starting guide (user-guide-data.js); then one read of appSettings/userGuide brings the Owner's latest copy, signed in or not.
 // MSA: every section; the Owner (the older app's Admin account, the one the rules let save appSettings) gets ✎ Edit, with the
 // standard tools, add, delete and move sections, and a "Show in QR" mark per section. QR: only the marked sections, read only,
 // no edit tools for anyone ("I edit only in MSA, QR gets that auto updated"). Every body is cleaned (user-guide-model.js)
@@ -290,18 +290,19 @@ new ResizeObserver(setTop).observe(top);
 
 render();
 
-// The Owner's latest copy, once signed in (signed-out readers keep the copy on this device). Loaded after first paint.
+// The Owner's latest copy, for every reader (anyone may read appSettings/userGuide). Loaded after first paint.
 (async () => {
   try {
     const [init, authMod, storeMod] = await Promise.all([
       import("./firebase-init.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"), import("./user-guide-store.js")]);
     fb = init; store = storeMod;
     authMod.onAuthStateChanged(init.auth, async (user) => {
-      if (!user) { if (canEdit) { canEdit = false; if (!editing) render(); } return; }
+      // Anyone reads the guide, signed in or not (the Owner, 27 Dec 2026: "Yes, anyone can read"; firestore.rules).
       try {
         const fresh = await store.readGuide(init.db);
         if (fresh && !editing && JSON.stringify(fresh) !== JSON.stringify(guide)) { guide = fresh; render(); }
       } catch (e) { console.warn("User Guide: the saved copy was not read; showing the copy on this device", e); }
+      if (!user) { if (canEdit) { canEdit = false; if (!editing) render(); } return; }
       if (GUIDE_APP === "msa" && await store.canSaveGuide(init.db, user.uid)) { canEdit = true; if (!editing) render(); }
     });
   } catch (e) { console.warn("User Guide: no connection; showing the copy on this device", e); }
