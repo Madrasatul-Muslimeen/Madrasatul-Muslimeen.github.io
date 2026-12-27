@@ -7055,6 +7055,7 @@
     <details class="nav-cat nav-cat-home">
       <summary>Home</summary>
       <div class="nav-cat-links">
+        <a href="./knowledge.html" class="nav-legacy-link nav-knowledge-link" data-qr-knowledge>📘 QuranRevival Knowledge</a>
         <a href="version-history.html?navBack=1" class="nav-legacy-link nav-version-link" data-version-history>🆕 Version History</a>
         <button type="button" class="nav-legacy-link nav-screensaver-link" data-screensaver-settings>🌙 Screensaver</button>
         <details class="nav-legacy-group">
@@ -7736,7 +7737,7 @@
               <!-- The Owner, 8 Oct 2026: "May be beside the tick button." The way back (a bookmark's "← Back to …", or
                    "Back to Āyah card" / a Name) sits here while this bar is on screen, instead of floating over the
                    Study menu; js/back-dock.js. -->
-              <button type="button" class="secondary qr-ico" id="readCompleteBtn" aria-label="Mark this reading complete" title="Mark this reading complete">✓</button>
+              <button type="button" class="secondary qr-ico" id="readCompleteBtn" aria-label="Mark as read" title="Mark as read">✓</button>
               <!-- Issue #421 -- the Writing sheet: this unit's Mushaf pages as an A4
                    tracing sheet. Every reader, every unit type. Nothing is loaded
                    until it is pressed (the module is imported on the press). -->
@@ -24148,7 +24149,7 @@
       const tileHtml = (act, glyph, label, full) => `<button type="button" class="qm-item qm-tile" data-qm-act="${act}" title="${escapeHtml(full)}" aria-label="${escapeHtml(full)}"><span class="qm-glyph" aria-hidden="true">${glyph}</span><span class="qm-label">${escapeHtml(label)}</span></button>`;
       const textSize = renderTextSizeButtonHtml(`ayahts-${surahNum}-${ayahNum}`, { btnClass: "qm-item qm-tile" })
         .replace(/>A±<\/button>/, ` aria-label="${escapeHtml(t("Text size"))}"><span class="qm-glyph" aria-hidden="true">A±</span><span class="qm-label">${escapeHtml(t("Text size"))}</span></button>`);
-      return textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete")) +
+      return textSize + tileHtml("complete", "✓", t("Mark as read"), t("Mark as read")) +
         tileHtml("approach", "🎯", t("Approach"), t("Take an Approach")) + tileHtml("record", "✅", t("Record"), titleT("record", t("Record Your Progress"))) + tileHtml("status", "📊", t("Status"), titleT("status", t("Know Your Status")));
     }
 
@@ -25696,7 +25697,7 @@
       const where = tileHtml("location", "📍", t("Where"), t("Where this āyah is"), " qm-loc-tile");
       // J148 (the Owner, 19 Dec 2026): on a tablet in the ONE Ayah view the 🔍 leaves the bar for this menu too (CSS .qm-search-tile).
       const search = tileHtml("search", "🔍", t("Search"), t("Search the Qur'an"), " qm-search-tile");
-      return steps + where + search + textSize + tileHtml("complete", "✓", t("Mark complete"), t("Mark this reading complete"));
+      return steps + where + search + textSize + tileHtml("complete", "✓", t("Mark as read"), t("Mark as read"));
     }
     /** PCF MSA J132 (the Owner, 10 Nov 2026: "Study moves to dot. Place it elegantly."): the Study ▾ pill, the three pickers and the
         Take an Approach | Record Your Progress | Know Your Status pill leave the Read bar and become ONE labelled group at the top of the
@@ -31106,7 +31107,7 @@
       // reader would find a dimmed icon with no way to learn why. The tap
       // target is identical in both states; nothing shrinks.
       btn.setAttribute("aria-disabled", ready ? "false" : "true");
-      btn.title = ready ? t("Mark this reading complete") : studyEvidenceUnavailableText(false);
+      btn.title = ready ? t("Mark as read") : studyEvidenceUnavailableText(false);
       if (msg) msg.textContent = "";
       const notice = document.getElementById("qrStudyNotice");
       if (notice) notice.hidden = true;
@@ -31121,7 +31122,7 @@
       // must not keep offering the action in its own tooltip.
       readCompleteBtn.title = done
         ? message
-        : (studyEvidencePersistenceReady() ? t("Mark this reading complete") : studyEvidenceUnavailableText(false));
+        : (studyEvidencePersistenceReady() ? t("Mark as read") : studyEvidenceUnavailableText(false));
     }
     readCompleteBtn.addEventListener("click", async () => {
       // v08.31 -- the gate, and it returns BEFORE any argument is built. No
