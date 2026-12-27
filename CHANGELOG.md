@@ -25598,3 +25598,7 @@ The Owner (27 Dec 2026, a phone screenshot of the Word card for 59:2:28): "Move 
 
 - `app/js/quran-word-card.js` progressBlock: the Learn the Next Word bar (learnNextBarHtml) moves out of the Record box to the end of the progress block, after the Know Your Status box. Order now: Mark the Word > Bangla marking > How hard was it, in this sūrah? > Know Your Progress of Words > Learn the Next Word. On a wide card (from 62rem) the bar is last in the right-hand column, under the Know Your Status box; one CSS line drops its top margin there so the column gap spaces it. Nothing else changes.
 - `tools/i18n-verify/word-card-compact-marks-browser.mjs`: the order check now includes Know Your Progress of Words; new mutation `nextup` (the bar back above it).
+
+## v17.53 — 27 Dec 2026 (Sydney) — QuranRevival Knowledge: Background of thought for counting attempts (#2206)
+
+The Owner (27 Dec 2026, in the QR Lead's chat) asked for the thinking behind counting study attempts to be written under "Background of thought of the feature". One entry in `app/js/features-data.js`, marked planned and not built. Text only: no behaviour, data or Rules change.
