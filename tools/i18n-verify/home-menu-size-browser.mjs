@@ -10,6 +10,9 @@
 //   --mutate=nowidth  the width rule is removed       -> the "Home to Operation" check FAILS by name
 //   --mutate=noheight the height rule is removed      -> the "down to the tab bar" check FAILS by name
 //   --mutate=nofull   the full-screen rule is removed -> the "fills the screen" check FAILS by name
+// The Owner's pick from the demo ("Go with 2,3,4", 27 Dec 2026): on a phone (under 600px wide, or under 500px tall) it OPENS full screen;
+// the panel checks below run after ⛶ switches it to the panel. On a tablet or computer it opens as the panel.
+//   --mutate=nophone  phones open as the panel        -> the "phone opens full screen" check FAILS by name
 // Also (ABR, 27 Dec 2026): a phone held sideways (844 x 390) keeps the menu above the bottom bar, the size is right in the first
 // frame after the tap, and a resize while open re-measures it.
 // Run from the repository root with serve.js up:  node tools/i18n-verify/home-menu-size-browser.mjs [--mutate=NAME]
@@ -22,6 +25,7 @@ const CSS = "app/css/shell.css";
 const MUT = {
   nowidth: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));", "height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));"],
   noheight: ["width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem));", "width: var(--nav-home-w, auto);"],
+  nophone: ["    if (window.matchMedia?.(PHONE_MQ).matches) setHomeFull(cat, true);", "    void PHONE_MQ;", "app/js/nav.js"],
   nofull: ["position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; max-height: none; min-width: 0;", "z-index: 3000;"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -53,6 +57,10 @@ try {
       }));
       check(`${tag} sized before the first paint (bottom ${first.b.toFixed(0)} of ${first.vh})`, first.set && first.b <= first.vh, JSON.stringify(first));
       await page.waitForTimeout(300);
+      const phone = width < 600 || height < 500;
+      const opened = await page.evaluate(() => document.querySelector("details.nav-cat-home").classList.contains("nav-home-full"));
+      check(`${tag} MUTATION TARGET (nophone): a ${phone ? "phone opens full screen" : "tablet or computer opens the phone-width panel"}`, opened === phone, `full=${opened}`);
+      if (opened) { await page.click("details.nav-cat-home [data-nav-home-full]"); await page.waitForTimeout(250); } // to the panel, for the size checks
       const m = await page.evaluate(() => {
         const R = (el) => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
         const home = document.querySelector("details.nav-cat-home"), links = home.querySelector(":scope > .nav-cat-links");
@@ -94,7 +102,7 @@ try {
       await page.click("details.nav-cat-home > summary");
       await page.waitForTimeout(250);
       const again = await page.evaluate(() => ({ full: document.querySelector("details.nav-cat-home").classList.contains("nav-home-full"), w: document.querySelector("details.nav-cat-home > .nav-cat-links").getBoundingClientRect().width }));
-      check(`${tag} Escape closes it; it reopens at the measured size, not full screen`, !again.full && Math.abs(again.w - m.links.w) <= 2, JSON.stringify(again));
+      check(`${tag} Escape closes it; it reopens ${phone ? "full screen again" : "at the measured size, not full screen"}`, phone ? again.full : !again.full && Math.abs(again.w - m.links.w) <= 2, JSON.stringify(again));
       check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|net::|api\.quran/.test(e)).length === 0, errors.slice(0, 2).join(" | "));
     } finally { await ctx.close(); }
   }

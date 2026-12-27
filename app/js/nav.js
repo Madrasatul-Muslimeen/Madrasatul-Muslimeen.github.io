@@ -484,9 +484,14 @@ function setHomeFull(cat, on) {
 if (typeof document !== "undefined") {
   // ABR (27 Dec 2026): the size is set BEFORE the first paint of the open menu. `toggle` fires a task later (after a paint, so the
   // menu showed full length, then shrank); a MutationObserver on `open` runs as a microtask, before the browser paints.
+  // The Owner, 27 Dec 2026, choosing from the demo pictures ("Go with 2,3,4"): on a phone (narrower than 600px, or a phone held
+  // sideways, under 500px tall) the Home menu opens straight in full screen; on a tablet or computer it opens as the phone-width menu.
+  // ⛶ still switches between the two.
+  const PHONE_MQ = "(max-width: 599.98px), (max-height: 499.98px)";
   const onHomeOpenChange = (cat) => {
     if (!cat.open) { setHomeFull(cat, false); return; }
     homeFullTools(cat);
+    if (window.matchMedia?.(PHONE_MQ).matches) setHomeFull(cat, true);
     sizeHomeMenu(cat);
   };
   new MutationObserver((records) => {
