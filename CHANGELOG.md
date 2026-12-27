@@ -25619,6 +25619,10 @@ The Owner (27 Dec 2026, a phone screenshot of the home screen with the Home menu
 - `app/css/shell.css`: the open Home panel takes those sizes and scrolls inside (the old 38rem cap is the fallback before the first measure). Full screen is a fixed sheet like the Bookmark menu with a centred 420px column and 1rem of white either side on a wide screen; ✕ Close shows only there. Shared by every page with the top menu, in MSA and QR.
 - New browser suite `tools/i18n-verify/home-menu-size-browser.mjs` (360 / 390 / 844x390 / 768 / 1280, English and Bangla, normal and 24px text, Quran Study and About; pages a build does not serve are skipped; mutations nowidth / noheight / nofull / nophone). ABR cleared the panel and full screen at 21d52b8; renumbered from v17.53 (main moved to v17.55).
 
+## v17.56 — 28 Dec 2026 (Sydney) — J196 stage 1: numbered Approach squares (#2215)
+
+On the Āyah card and unit cards, Status of Approach now shows numbered squares (the Approach's number, coloured as the wheel colours it), tried ones first, with Show all; a tap names the Approach. Attempt counts appear only once stage 2 supplies them. No Rules change.
+
 ## v17.58 — 28 Dec 2026 (Sydney) — Home ▸ 📖 User Guide: the Owner edits in MSA, QR shows the marked sections
 
 The Owner (27 Dec 2026): "Place the user guide in the Home menu of MSA and make it editable by me with all standard editable functions. Enable a marking what goes to QR, so that only that part goes n updates in the QR at the same time." Then: "I edit only in MSA, QR gets that auto updated.", "Enable a search option in the user guide, enable it opens full screen in Tab n Mob. In PC, 1/3 of the screen, while enable it to resize from all sides n corners with having a full screen button." and "Enable QR also does the same, searching."
@@ -25629,4 +25633,4 @@ The Owner (27 Dec 2026): "Place the user guide in the Home menu of MSA and make 
 - **Safety**: every body is cleaned with the app's own DOMPurify and the guide's allow-list (`js/user-guide-model.js`) before it is shown and before it is saved; links only http(s) or mail.
 - **Search** in both apps: accents and case aside, every match marked, ‹ › steps through them, sections with no match fold away.
 - **Computer window** `js/user-guide-window.js` (wired in `registerServiceWorker()`, which every page calls): with a mouse and at least 1024px, one third of the screen wide, full height, at the right edge; resized from all sides and corners, moved by its bar, ⛶ / ⧉, ↗ full page, ✕ and Esc. Phones and tablets keep the full-screen page.
-- Suite `tools/i18n-verify/user-guide.mjs` (47 checks; 17 mutations fail by name). apps-build-check 63/0. Not run in a browser here (no Chromium in this sandbox).
+- Suite `tools/i18n-verify/user-guide.mjs` (52 checks; 22 mutations fail by name). apps-build-check 63/0. Not run in a browser here (no Chromium in this sandbox).

@@ -29,6 +29,7 @@ const MUT = {
   rulesshut: ["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", "allow read: if signedIn() || docId == 'userGuide';", "allow read: if signedIn();"],
   rulesw: ["docs/proposals/user-guide-read.DEPLOYMENT-candidate.rules", "allow read: if signedIn() || docId == 'userGuide';\n      allow write: if isAdmin();", "allow read: if signedIn() || docId == 'userGuide';\n      allow write: if signedIn() || isAdmin();"],
   signedoutread: [PAGE, "      if (!user) { if (canEdit) { canEdit = false; if (!editing) render(); } return; }\n      if (GUIDE_APP", "      if (GUIDE_APP"],
+  uid: ["app/js/user-guide-store.js", "schemaVersion: CURRENT_SCHEMA_VERSION, updatedAt: serverTimestamp(),", "schemaVersion: CURRENT_SCHEMA_VERSION, updatedAt: serverTimestamp(), createdBy: uid,"],
   qrsays: [QR_APP, 'export const GUIDE_APP = "qr";', 'export const GUIDE_APP = "msa";'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -111,6 +112,10 @@ check("rules: anyone reads appSettings/userGuide, the rest stays signed-in only"
 check("rules: only Admin writes appSettings (the guide included)", /^\s*allow write: if isAdmin\(\);$/m.test(block) && (block.match(/allow (write|create|update|delete)/g) || []).length === 1);
 const authBlock = (src[PAGE].match(/onAuthStateChanged\(init\.auth, async \(user\) => \{([\s\S]*?)\n    \}\);/) || [])[1] || "";
 check("signed-out readers load the saved copy too (the read comes before the signed-in check)", authBlock.indexOf("store.readGuide(init.db)") >= 0 && authBlock.indexOf("store.readGuide(init.db)") < authBlock.indexOf("if (!user)"));
+const save = (src["app/js/user-guide-store.js"].match(/export async function saveGuide\(([^)]*)\) \{([\s\S]*?)\n\}/) || []).slice(1).join("|");
+check("the public guide carries no account id (no uid, createdBy or envelope create; one whole-document write)",
+  !/\buid\b|createdBy|createDocument|updateDocument/i.test(save) && /await setDoc\(doc\(db, LEGACY\.APP_SETTINGS, GUIDE_DOC_ID\), \{/.test(save) && !/merge:/.test(save)
+  && /store\.saveGuide\(fb\.db, next\);/.test(src[PAGE]));
 check("QR builds the page", JSON.parse(src[QRJSON]).pages.includes("user-guide.html"));
 check("Bangla has the menu link", src["app/js/i18n/bn.js"].includes('"📖 User Guide": "📖 ব্যবহারের নির্দেশিকা"'));
 

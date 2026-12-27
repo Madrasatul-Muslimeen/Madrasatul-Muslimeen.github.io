@@ -9861,6 +9861,18 @@
       }
     },
     {
+      "version": "17.56",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "J196 stage 1: numbered Approach squares (#2215).",
+      "integration": {
+        "authorizedOn": "2026-12-27",
+        "integratedOn": "2026-12-27",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
       "version": "17.58",
       "owner": "quran",
       "status": "LIVE",
@@ -9876,6 +9888,7 @@
   "nextUnallocated": "17.59",
   "nextUnallocatedNote": [
     "v17.58 was allocated to User Guide in Home (MSA edits, QR shows marked sections), 2026-12-28.",
+    "v17.56 was allocated to Numbered Approach squares, 2026-12-27.",
     "v17.56 was allocated to the bigger Home menu, 2026-12-28.",
     "v17.55 was allocated to Range bookmarks open with Read on, 2026-12-27.",
     "v17.54 was allocated to J195 stage 2: 15 more renameable headings, 2026-12-27.",

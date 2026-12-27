@@ -156,4 +156,5 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.54** (2026-12-27): J195 stage 2: 15 more renameable headings.
 - **v17.55** (2026-12-27): Range bookmarks open with Read on.
 - **v17.56** (2026-12-28): the bigger Home menu.
+- **v17.56** (2026-12-27): Numbered Approach squares.
 - **v17.58** (2026-12-28): User Guide in Home (MSA edits, QR shows marked sections).

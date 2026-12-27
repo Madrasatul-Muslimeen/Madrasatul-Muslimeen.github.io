@@ -268,7 +268,7 @@ async function save() {
   btn.disabled = true;
   status(tx("saving"));
   try {
-    guide = await store.saveGuide(fb.db, next, fb.auth.currentUser?.uid);
+    guide = await store.saveGuide(fb.db, next);
     editing = false; draft = null; dirty = false;
     render();
     status(tx("saved"));

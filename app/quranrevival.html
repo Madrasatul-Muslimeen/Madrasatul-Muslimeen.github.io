@@ -5982,8 +5982,18 @@
   .ayah-status-block { margin: 0 0.2rem 0.9rem; }
   .ayah-status-heading { font-size: 0.76rem; color: var(--card-text-muted); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 0.3rem; }
   .ayah-status-empty { font-size: 0.8rem; color: var(--card-text-muted); margin: 0; }
-  .ayah-approach-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.4rem; }
-  .ayah-approach-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  /* PCF MSA J196 stage 1: numbered Approach squares, the number inside, the attempts above, the colour the wheel's. */
+  .ayah-approach-row { display: flex; flex-wrap: wrap; gap: 14px 6px; padding-top: 10px; margin-bottom: 0.4rem; }
+  .ayah-approach-sq { position: relative; flex: 0 0 auto; width: 40px; height: 40px; min-width: 40px; margin: 0; padding: 0; border: 2px solid transparent; border-radius: 0.5rem; background: var(--sq); color: #fff; font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+  .ayah-approach-sq[hidden] { display: none; }
+  .ayah-approach-sq[data-status="practising"], .ayah-approach-sq[data-status="achieved"], .ayah-approach-sq[data-status="mastered"] { color: #0b1626; }
+  .ayah-approach-sq[data-status="not_applicable"] { background: repeating-linear-gradient(45deg, #333f5c 0 4px, #5a6685 4px 8px); }
+  .ayah-approach-sq[aria-pressed="true"] { border-color: var(--card-text); box-shadow: 0 0 0 1px var(--card-bg-inset); }
+  .ayah-approach-count { position: absolute; top: -10px; inset-inline-end: -5px; min-width: 1.3em; padding: 0 4px; border: 1px solid var(--card-line); border-radius: 9px; background: #f4f6fb; color: #10233a; font-size: 0.72rem; line-height: 1.5; }
+  .ayah-approach-line { margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--card-text); overflow-wrap: anywhere; }
+  .ayah-approach-all { width: auto; min-height: 40px; margin: 0; padding: 0.3rem 0.8rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 600; cursor: pointer; }
+  .ayah-approach-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0.3rem 0 0.4rem; font-size: 0.78rem; color: var(--card-text-muted); }
+  .ayah-approach-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 0.3rem; border-radius: 3px; background: var(--sq); }
   .ayah-sheet-wheel-btn { width: auto; }
   .ayah-wbw-count { font-size: 0.82rem; color: var(--card-text); margin: 0 0 0.4rem; }
   .ayah-wbw-row { display: flex; flex-wrap: wrap; gap: 0.4rem; direction: rtl; }
@@ -25577,6 +25587,7 @@
         const statusId = claimedStatusForKey(entries, unitKey, trackable.id) ?? "not_started";
         return {
           id: trackable.id,
+          number: approachNo(trackable),
           name: langText(trackable.name, getAppLang(), trackable.id),
           statusId,
           color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started,
@@ -26599,7 +26610,7 @@
       // a person with no records for this surah yet is not "No Approaches".
       const approachStatuses = quranTrackables.map((tr) => {
         const statusId = claimedStatusForKey(chunk?.entries, info.unitKey, tr.id) ?? "not_started";
-        return { id: tr.id, name: langText(tr.name, getAppLang(), tr.id), statusId, color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started, label: statusLabel(statusId) };
+        return { id: tr.id, number: approachNo(tr), name: langText(tr.name, getAppLang(), tr.id), statusId, color: STATUS_COLORS[statusId] ?? STATUS_COLORS.not_started, label: statusLabel(statusId) };
       });
       const ladderRungs = unitCardOpenedFromAyah
         ? ladderRungsForAyah(unitCardOpenedFromAyah.surah, unitCardOpenedFromAyah.ayah, tables, info.unitType)
