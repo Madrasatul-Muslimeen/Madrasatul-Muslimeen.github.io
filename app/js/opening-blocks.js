@@ -192,16 +192,27 @@ export function openingBlockAyah(id) {
 /**
  * The Mushaf's lines with the opening drawn: after each sūrah banner, the page's own Basmalah line becomes ONE `opening` line holding Aʿūdhu and the
  * Basmalah (side by side where the page is wide, one above the other where it is narrow: CSS decides); where the sūrah has no Basmalah line (Al-Fātiḥah,
- * At-Tawbah) an `opening` line with Aʿūdhu alone is added after the banner. Pure: returns a new array, never touches `lines`.
+ * At-Tawbah) an `opening` line with Aʿūdhu alone is added after the banner. Where the banner ends a page, the next page's first line (its Basmalah)
+ * becomes that opening line instead. Pure: returns a new array, never touches `lines`.
  */
 export function withOpeningMushafLines(lines) {
   const out = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    // The Owner, 27 Dec 2026 (page 453, Surah Sad: "All Surah must have both Auju n Bism in the beginning, except Surah Tawbah, as it is in ONE AYAH view"):
+    // in 18 sūrahs (4, 10, 22, 23, 24, 26, 27, 32, 33, 37, 38, 45, 47, 53, 60, 64, 65, 80) the banner is the LAST line of one page and the Basmalah
+    // the FIRST line of the next, so the next page drew a bare Basmalah and the Aʿūdhu went to a 16th line under the banner. Now that Basmalah, a page
+    // start with no banner before it, becomes the same ONE opening line (Aʿūdhu and the Basmalah), for the sūrah of the āyah that follows it.
+    if (line?.type === "basmallah" && lines[i - 1]?.type !== "surah_name") {
+      const loc = lines.slice(i + 1).find((l) => l?.words?.length)?.words[0]?.loc;
+      const surah = loc ? String(loc).split(":")[0] : undefined;
+      if (surah) { out.push({ type: "opening", audhu: true, basmalah: true, surah }); continue; }
+    }
     if (line?.type !== "surah_name") { out.push(line); continue; }
     out.push(line);
     const next = lines[i + 1];
     if (next?.type === "basmallah") { out.push({ type: "opening", audhu: true, basmalah: true, surah: line.surah }); i++; }
+    else if (!next && Number(line.surah) !== 1 && Number(line.surah) !== 9) continue; // the banner ends the page: its opening line starts the next page (above)
     else out.push({ type: "opening", audhu: true, basmalah: false, surah: line.surah });
   }
   return out;

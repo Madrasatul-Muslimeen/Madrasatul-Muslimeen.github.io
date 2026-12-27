@@ -7,6 +7,8 @@
 //   --mutate=count      an Aʿūdhu root count drifts from the corpus                       -> "the Aʿūdhu root counts are the corpus' own" FAILS
 //   --mutate=endmarker  the Basmalah block's Tajweed text gets 1:1's āyah-end marker back  -> "the Basmalah block ... no āyah-end marker" FAILS
 //   --mutate=lines      the Mushaf transform leaves the lines as they were                -> "a banner + Basmalah line becomes ONE opening line" FAILS
+//   --mutate=split      a page that starts with a Basmalah (banner on the page before) keeps a bare Basmalah -> "a page that starts with the Basmalah ..." FAILS
+//   --mutate=sixteen    a banner that ends a page still gets an Aʿūdhu line under it   -> "a banner that ends a page gets no 16th line" FAILS
 //   --mutate=solo       a sūrah with no Basmalah line gets no Aʿūdhu line                  -> "a sūrah with no Basmalah line gets an Aʿūdhu-only line" FAILS
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -17,6 +19,8 @@ const MUT = {
   copy: ["\"en\": \"In the name of Allah, the Entirely Merciful, the Especially Merciful.\"", "\"en\": \"In the name of Allah, the Entirely Merciful, the Especially Merciful!\""],
   count: ["\"rootCount\": 88", "\"rootCount\": 89"],
   endmarker: ["مِ\",\n \"translations\"", "مِ <span class=end>١</span>\",\n \"translations\""],
+  split: ["    if (line?.type === \"basmallah\" && lines[i - 1]?.type !== \"surah_name\") {", "    if (false) {"],
+  sixteen: ["    else if (!next && Number(line.surah) !== 1 && Number(line.surah) !== 9) continue;", "    else if (false) continue;"],
   lines: ["    if (next?.type === \"basmallah\") { out.push({ type: \"opening\", audhu: true, basmalah: true, surah: line.surah }); i++; }", "    if (false) { i++; }"],
   solo: ["    else out.push({ type: \"opening\", audhu: true, basmalah: false, surah: line.surah });", "    else {}"],
 };
@@ -64,6 +68,19 @@ const out = M.withOpeningMushafLines(L);
 check("a banner + Basmalah line becomes ONE opening line holding both", same(out.map((l) => l.type), ["text", "surah_name", "opening", "text", "surah_name", "opening", "text"]) && out[2].audhu === true && out[2].basmalah === true && !out.some((l) => l.type === "basmallah"), JSON.stringify(out.map((l) => l.type)));
 check("a sūrah with no Basmalah line gets an Aʿūdhu-only line after its banner", out[5].type === "opening" && out[5].audhu === true && out[5].basmalah === false && out[5].surah === 9, JSON.stringify(out[5]));
 check("lines without a banner are untouched and the input is not changed", JSON.stringify(L) === frozen && same(M.withOpeningMushafLines([{ type: "text" }]), [{ type: "text" }]));
+// The Owner, 27 Dec 2026 (page 453, Surah Sad): the banner ends one page and the Basmalah starts the next (18 sūrahs in this Mushaf).
+const endPage = M.withOpeningMushafLines([{ type: "text", words: [{ loc: "37:182:1" }] }, banner(38)]);
+check("a banner that ends a page gets no 16th line (its opening starts the next page)", same(endPage.map((l) => l.type), ["text", "surah_name"]), JSON.stringify(endPage.map((l) => l.type)));
+const nextPage = M.withOpeningMushafLines([{ type: "basmallah" }, { type: "text", words: [{ loc: "38:1:1" }] }]);
+check("a page that starts with the Basmalah (banner on the page before) gets ONE opening line holding both, for the sūrah that follows", same(nextPage.map((l) => l.type), ["opening", "text"]) && nextPage[0].audhu === true && nextPage[0].basmalah === true && nextPage[0].surah === "38", JSON.stringify(nextPage[0]));
+const tawbahEnd = M.withOpeningMushafLines([{ type: "text" }, banner(9)]);
+check("At-Tawbah and Al-Fātiḥah keep their Aʿūdhu-only line after the banner", tawbahEnd[2]?.type === "opening" && tawbahEnd[2].basmalah === false && M.withOpeningMushafLines([banner(1)])[1]?.basmalah === false);
+// The whole Mushaf: every sūrah opens with ONE line holding Aʿūdhu and the Basmalah (Al-Fātiḥah and At-Tawbah: Aʿūdhu alone), as One Ayah view does.
+const pages = JSON.parse(fs.readFileSync("mushaf/mushaf-madani-v2.json", "utf8"));
+const opens = {}; let bareBasm = 0;
+for (const p of Object.keys(pages)) for (const l of M.withOpeningMushafLines(pages[p])) { if (l.type === "basmallah") bareBasm++; if (l.type === "opening") (opens[l.surah] ||= []).push(l.basmalah ? "both" : "solo"); }
+const wrongStart = []; for (let n = 1; n <= 114; n++) if ((opens[n] || []).join() !== (n === 1 || n === 9 ? "solo" : "both")) wrongStart.push(`${n}:${(opens[n] || []).join("/")}`);
+check("the whole Mushaf: all 114 sūrahs open with Aʿūdhu and the Basmalah (Al-Fātiḥah, At-Tawbah: Aʿūdhu alone), no bare Basmalah line", !wrongStart.length && bareBasm === 0, JSON.stringify({ wrongStart, bareBasm }));
 check("positive control: the transform returns a new array", out !== L && out.length === 7);
 console.log(`\n==== Aʿūdhu and Basmalah blocks (pure)${MUTATE ? ` [MUTATE=${MUTATE}]` : ""}: ${pass} passed, ${fail} failed ====`);
 fs.unlinkSync(tmp);

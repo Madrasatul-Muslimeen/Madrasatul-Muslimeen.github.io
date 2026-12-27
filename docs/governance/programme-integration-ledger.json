@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.49",
+    "version": "17.50",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9767,8 +9767,20 @@
     {
       "version": "17.49",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Edit titles shows for Prime too (#2197).",
+      "integration": {
+        "authorizedOn": "2026-12-27",
+        "integratedOn": "2026-12-27",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.50",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Page view: the 18 sūrahs whose banner ends the page before now open with Aʿūdhu and the Basmalah on their first page.",
       "integration": {
         "authorizedOn": "2026-12-27",
         "integratedOn": "2026-12-27",
@@ -9777,8 +9789,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.50",
+  "nextUnallocated": "17.51",
   "nextUnallocatedNote": [
+    "v17.50 was allocated to the Mushaf opening line on split pages, 2026-12-27.",
     "v17.49 was allocated to Edit titles for Prime too, 2026-12-27.",
     "v17.48 was allocated to J195 stage 1: editable titles, 2026-12-27.",
     "v17.47 was allocated to Āyah card Full text words to the Word card; the card's controls above the āyah on a PC, 2026-12-26.",
