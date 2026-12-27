@@ -441,10 +441,13 @@ if (typeof document !== "undefined") setTimeout(offerSettingsWhileSignedOut, SIG
 
 // The Owner, 27 Dec 2026 (a phone screenshot of the home screen: "Enlarge the Home menu to open as shown with a mobile-size full screen
 // button for all devices n both MSA n QR"). Open, the Home menu reaches from Home's left edge to Operation's right edge (on a page
-// without Operation: three quarters of the menu row) and down to just above the bottom Approach / Study / Explore / The Map bar
+// without Operation: three quarters of the menu row; at most a phone's 420px on a tablet or computer) and down to just above the bottom Approach / Study / Explore / The Map bar
 // where the page has one (else the screen's foot). A ⛶ at its top right (40px, the Forms ⛶ size) opens it full screen like the
 // Bookmark sheet, ⛶ again (or ✕ Close, or Escape) puts it back. Sizes are measured on each open and on resize, so every width fits.
 const HOME_GAP = 8;
+// The Owner, 27 Dec 2026, after the demo: "Make it same size of a full-screen-mobile-size everywhere." So the menu is never wider than a
+// phone (420px): on a phone it still runs Home to Operation; on a tablet or computer it is a phone-width panel, full height.
+const HOME_PHONE_W = 420;
 // ABR (27 Dec 2026): on a phone held sideways the bar sits close under the menu row, so ANY bar below the menu's top is the floor;
 // a bar further down the page than the screen's foot is not (the screen's foot is).
 function homeMenuBottom(topPx) {
@@ -460,7 +463,7 @@ function sizeHomeMenu(cat) {
   const op = [...document.querySelectorAll(".nav-cat.nav-cat-end:not(.nav-cat-bookmark)")].find((e) => e.getClientRects().length);
   const row = cat.parentElement?.getBoundingClientRect();
   const right = op ? op.getBoundingClientRect().right : row ? row.left + row.width * 0.75 : home.right;
-  links.style.setProperty("--nav-home-w", `${Math.max(home.width, Math.round(right - home.left))}px`);
+  links.style.setProperty("--nav-home-w", `${Math.min(HOME_PHONE_W, Math.max(home.width, Math.round(right - home.left)))}px`);
   links.style.setProperty("--nav-home-h", `${Math.max(80, Math.round(homeMenuBottom(home.bottom) - home.bottom - HOME_GAP))}px`);
 }
 function homeFullTools(cat) {

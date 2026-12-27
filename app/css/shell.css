@@ -453,7 +453,7 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
 
 /* The Owner, 27 Dec 2026 ("Enlarge the Home menu to open as shown with a mobile-size full screen button for all devices n both MSA n QR").
    Open, the Home menu is as wide as Home to Operation and as tall as the room above the bottom tab bar (nav.js measures both on each
-   open and on resize: --nav-home-w / --nav-home-h); its list scrolls inside it. A 40px ⛶ (the Forms ⛶ size) at its top right opens it
+   open and on resize: --nav-home-w / --nav-home-h), never wider than a phone (420px); its list scrolls inside it. A 40px ⛶ (the Forms ⛶ size) at its top right opens it
    full screen, like the Bookmark sheet; ✕ Close shows only there. */
 .nav-cat.nav-cat-home[open] > .nav-cat-links {
   width: var(--nav-home-w, auto); height: var(--nav-home-h, auto); max-height: var(--nav-home-h, min(max(calc(100vh - 22rem), 14rem), 38rem)); max-width: calc(100vw - 2rem);
@@ -472,7 +472,12 @@ button[data-sec-fold] { font-size: 0; display: inline-flex; align-items: center;
 .nav-cat-home .nav-home-tools .nav-home-close { display: none; font-size: 0.9rem; padding: 0.3rem 0.8rem; }
 .nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links {
   position: fixed; inset: 0; z-index: 3000; width: auto; height: auto; max-width: none; max-height: none; min-width: 0;
-  border: none; border-radius: 0; box-shadow: none; padding: 0.6rem max(1rem, calc((100vw - 40rem) / 2)) 1.5rem;
+  border: none; border-radius: 0; box-shadow: none; padding: 0.6rem max(1rem, calc((100vw - 420px) / 2)) 1.5rem;
+}
+/* The Owner, 27 Dec 2026, after the demo ("same size of a full-screen-mobile-size everywhere"): full screen keeps a phone-width column
+   (420px, centred) on a tablet or computer; a faint edge on each side shows the column where the screen is wider. */
+@media (min-width: 480px) {
+  .nav-cat.nav-cat-home.nav-home-full[open] > .nav-cat-links { background: linear-gradient(to right, #f4f5f7 calc(50% - 210px), white calc(50% - 210px), white calc(50% + 210px), #f4f5f7 calc(50% + 210px)); }
 }
 .nav-cat-home.nav-home-full .nav-home-tools { margin: 0 0 0.2rem; padding: 0.4rem 0; border-bottom: 1px solid #e5e5e5; top: -0.6rem; }
 .nav-cat-home.nav-home-full .nav-home-tools .nav-home-close { display: inline-flex; align-items: center; }

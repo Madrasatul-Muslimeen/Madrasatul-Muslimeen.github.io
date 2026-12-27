@@ -1,9 +1,11 @@
 // The Owner, 27 Dec 2026 (a phone screenshot of the home screen: "Enlarge the Home menu to open as shown with a mobile-size full screen
 // button for all devices n both MSA n QR"). Proves, on the Quran Study home at 360 / 390 (normal and 24px text) / 768 / 1280, English and
 // Bangla, and on one other page (about.html):
-//   * open, the Home menu runs from Home's left edge to Operation's right edge (±2px) and down to just above the bottom tab bar
+//   * open, the Home menu runs from Home's left edge to Operation's right edge (±2px), never wider than a phone (420px: the Owner,
+//     "same size of a full-screen-mobile-size everywhere"), and down to just above the bottom tab bar
 //     (or the screen's foot where the page has none), never off the screen;
-//   * a 40 x 40 ⛶ sits at its top right; a tap makes the menu fill the screen, ✕ Close shows, ⛶ again restores the size;
+//   * a 40 x 40 ⛶ sits at its top right; a tap makes the menu fill the screen with a centred column at most 420px wide, ✕ Close
+//     shows, ⛶ again restores the size;
 //   * Escape closes it, and it reopens at the measured size (not full screen).
 //   --mutate=nowidth  the width rule is removed       -> the "Home to Operation" check FAILS by name
 //   --mutate=noheight the height rule is removed      -> the "down to the tab bar" check FAILS by name
@@ -58,17 +60,19 @@ try {
           sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
       });
       if (!m.links || !m.full) { check(`${tag} the Home menu opens with its ⛶`, false, JSON.stringify(m)); continue; }
-      const wantR = m.op ? Math.min(m.op.r, m.home.l + m.vw - 2 * m.rem) : m.links.r; // the menu never runs past calc(100vw - 2rem)
+      const wantR = m.op ? Math.min(m.op.r, m.home.l + 420, m.home.l + m.vw - 2 * m.rem) : m.links.r; // at most a phone's 420px, never past calc(100vw - 2rem)
       check(`${tag} MUTATION TARGET (nowidth): Home to Operation (left ${m.links.l.toFixed(0)} = ${m.home.l.toFixed(0)}, right ${m.links.r.toFixed(0)} ~ ${wantR.toFixed(0)})`,
-        Math.abs(m.links.l - m.home.l) <= 2 && (!m.op || Math.abs(m.links.r - wantR) <= 2) && m.links.r <= m.vw, JSON.stringify({ links: m.links, op: m.op }));
+        Math.abs(m.links.l - m.home.l) <= 2 && (!m.op || Math.abs(m.links.r - wantR) <= 2) && m.links.w <= 421 && m.links.r <= m.vw, JSON.stringify({ links: m.links, op: m.op }));
       const floor = m.tabs && m.tabs.t > m.home.b ? Math.min(m.tabs.t, m.vh) : m.vh;
       check(`${tag} MUTATION TARGET (noheight): down to just above the tab bar (bottom ${m.links.b.toFixed(0)}, floor ${floor.toFixed(0)})`, m.links.b <= floor && floor - m.links.b <= 12, JSON.stringify({ links: m.links, tabs: m.tabs }));
       check(`${tag} ⛶ is 40 x 40 at the menu's top right, no sideways scroll`, Math.round(m.full.w) === 40 && Math.round(m.full.h) === 40 && m.links.r - m.full.r < 24 && m.full.t - m.links.t < 24 && m.sideways <= 0, JSON.stringify({ full: m.full, sideways: m.sideways }));
       await page.click("details.nav-cat-home [data-nav-home-full]");
       await page.waitForTimeout(200);
       const f = await page.evaluate(() => { const l = document.querySelector("details.nav-cat-home > .nav-cat-links").getBoundingClientRect(); const c = document.querySelector("details.nav-cat-home .nav-home-close");
-        return { l: l.left, t: l.top, w: l.width, h: l.height, close: !!c && c.getClientRects().length > 0, pressed: document.querySelector("[data-nav-home-full]").getAttribute("aria-pressed") }; });
+        const tb = document.querySelector("details.nav-cat-home .nav-home-tools").getBoundingClientRect();
+        return { l: l.left, t: l.top, w: l.width, h: l.height, col: tb.width, colMid: tb.left + tb.width / 2, close: !!c && c.getClientRects().length > 0, pressed: document.querySelector("[data-nav-home-full]").getAttribute("aria-pressed") }; });
       check(`${tag} MUTATION TARGET (nofull): ⛶ makes it fill the screen, ✕ Close shows`, f.l <= 0.5 && f.t <= 0.5 && Math.abs(f.w - m.vw) <= 1 && Math.abs(f.h - m.vh) <= 1 && f.close && f.pressed === "true", JSON.stringify(f));
+      check(`${tag} full screen keeps a phone-width column (${f.col.toFixed(0)}px), centred`, f.col <= 421 && Math.abs(f.colMid - m.vw / 2) <= 2, JSON.stringify(f));
       await page.click("details.nav-cat-home [data-nav-home-full]");
       await page.waitForTimeout(200);
       const back = await page.evaluate(() => document.querySelector("details.nav-cat-home > .nav-cat-links").getBoundingClientRect().width);
