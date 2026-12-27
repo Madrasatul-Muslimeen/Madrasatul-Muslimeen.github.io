@@ -1,5 +1,5 @@
-// PCF MSA J196 stage 2b -- the other acts that count as an attempt, in a real browser: Mark as read, an āyah listened to
-// the end, a saved writing sheet, a mark put on a word. A silent sound file stands in for the recitation. Needs `node serve.js`.
+// PCF MSA J196 stage 2b -- the other acts that count as an attempt, in a real browser: Mark as read, a saved writing sheet,
+// a mark put on a word. Listening writes nothing. A silent sound file stands in for the recitation. Needs `node serve.js`.
 import { chromium, newContext, openPage } from "./harness.mjs";
 
 let pass = 0, fail = 0;
@@ -43,14 +43,11 @@ for (const [w, h] of [[360, 740], [1280, 800]]) {
   const read = await waitAttempt(page, "ayah:1:1::approach_0");
   check(`${w}: Mark as read counts one attempt at Reading`, read.length === 1 && /::approach_0[13]$/.test(read[0][0]) && /"how":"read"/.test(read[0][1]), JSON.stringify(read));
 
+  // Listening is deliberately not counted yet (a dated entry per āyah per day would outgrow the records document).
   await page.evaluate(() => { window.__stubWriteData = []; });
   await click(page, "#readPlayBtn");
-  const heard = await waitAttempt(page, "ayah:1:1::approach_0");
-  check(`${w}: an āyah played to the end counts one attempt at Listening`, heard.length === 1 && /::approach_0[78]$/.test(heard[0][0]) && /"how":"listened"/.test(heard[0][1]), JSON.stringify(heard));
-  await page.evaluate(() => { window.__stubWriteData = []; });
-  await click(page, "#readPlayBtn");
-  await page.waitForTimeout(1500);
-  check(`${w}: the same āyah heard again the same day is not counted`, (await attempts(page, "ayah:1:1::approach_0")).length === 0);
+  await page.waitForTimeout(2500);
+  check(`${w}: playing an āyah writes no attempt`, (await attempts(page, "ayah:1:1::")).length === 0);
 
   await click(page, '#readQuickMenuSlot [data-qm-writing], #readView [data-qm-writing]');
   await page.waitForSelector('[data-ws="save"]', { state: "attached", timeout: 10000 }).catch(() => {});

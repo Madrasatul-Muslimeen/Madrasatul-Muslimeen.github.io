@@ -299,8 +299,6 @@ let onPlaybackError = null;
 let onTimingNote = null; // J95 E -- see setTimingNoteHandler()
 let onAyahChange = null;
 let onOpeningStep = null; // the Owner, 30 Nov 2026 -- see setOpeningStepHandler()
-let onAyahPlayed = null; // PCF MSA J196 -- see setAyahPlayedHandler()
-let playSeq = 0; // every new play or Stop moves it on, so a step that was cut off is never reported as played
 let onPlaybackState = null; // shell round 21 -- see setPlaybackStateHandler()
 let oneShotActive = false; // true only while playOneAndWait() owns the shared <audio> element -- see handleEnded() below
 let atEndOfRun = false; // shell round 26 -- see isPaused()
@@ -322,14 +320,6 @@ let pendingFailure = null; // shell round 27 -- a failure held back long enough 
  */
 export function setAyahChangeHandler(fn) {
   onAyahChange = fn;
-}
-
-/**
- * PCF MSA J196 -- told (surahNum, fromAyah, toAyah) each time playOneAndWait() (every Play on the page) has played an
- * āyah, or a stretch of āyāt, right to its end. A stopped, skipped or failed play tells nothing.
- */
-export function setAyahPlayedHandler(fn) {
-  onAyahPlayed = fn;
 }
 
 /**
@@ -691,7 +681,6 @@ export function setLoop(enabled) {
 
 /** Play a single ayah (direct reciters with a perAyahUrl -- Arabic, English Ibraheem Walk). Standalone -- not part of a range, just finishes and stops. */
 export function playAyah(surahNum, ayahNum, reciterId) {
-  playSeq++;
   const reciter = RECITERS[reciterId];
   if (!reciter || reciter.kind !== "direct" || !reciter.perAyahUrl) {
     throw new Error(`"${reciterId}" has no per-ayah audio configured yet.`);
@@ -1049,7 +1038,6 @@ export function playSegmentedAyah(surahNum, ayahNum, reciterId) {
 }
 
 export function stop() {
-  playSeq++;
   dropContinuation();
   segToken++;
   timingNote(null);
@@ -1194,8 +1182,7 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce 
 
   // Resolves with the last āyah this play covered: ayahNum, or a Bangla stretch's last āyah (J95 E), so a drill can
   // carry on after it instead of playing the same stretch again for each āyah inside it.
-  const seq = ++playSeq;
-  const played = new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
     let settled = false;
     oneShotActive = true;
     const finish = (fn, arg) => { if (settled) return; settled = true; cleanup(); fn(arg); };
@@ -1254,11 +1241,6 @@ export function playOneAndWait(surahNum, ayahNum, reciterId, { signal, announce 
     el.addEventListener("ended", onEnded);
     playUrl(el, reciter.perAyahUrl(surahNum, ayahNum)).catch((err) => finish(reject, err));
   });
-  return played.then((to) => {
-    // `announce: false` is the opening's Basmalah, not an āyah of the sūrah being read.
-    if (announce && seq === playSeq && onAyahPlayed) onAyahPlayed(surahNum, ayahNum, to ?? ayahNum);
-    return to;
-  });
 }
 
 /**
@@ -1274,7 +1256,6 @@ export function openingStepsFor(surahNum, fromAyah, toAyah) {
 
 /** Plays one whole file and resolves when it ends. The same one-shot contract as playOneAndWait(): no auto-advance, AbortError if `signal` fires. */
 function playClipAndWait(url, signal) {
-  playSeq++;
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
   currentPlaylist = null;
   currentRange = null;
@@ -1301,7 +1282,6 @@ function playClipAndWait(url, signal) {
  * reaches it, and resolves at the end of the last one. With keepPlaying the recording is left playing at that end for the next step to carry on from (leaveRecordingPlaying).
  */
 function playSpansAndWait(url, spans, signal, { keepPlaying = false } = {}) {
-  playSeq++;
   if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
   dropContinuation();
   currentPlaylist = null;

@@ -8916,7 +8916,7 @@
     // activity.entries[] array, and nothing here can reach Mastery.
     import {
       readingCompletionArgs, recordStudyEvidence,
-      createListeningSession, listeningCompletionArgs, listeningApproachId,
+      createListeningSession, listeningCompletionArgs,
       wbwEngagementArgs,
       studyEvidencePersistenceReady, studyEvidencePersistenceReason,
       unitTypeRecordsEvidence, unitTypeNeedsReadingUnitsGate,
@@ -9143,7 +9143,7 @@
     } from "./js/way-modal.js";
     import {
       RECITERS, insertReciterByDefault, moveReciter, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
-      setLoop, setPlaybackErrorHandler, setAyahChangeHandler, setAyahPlayedHandler, stop as stopAudio, playDrill, stopDrill,
+      setLoop, setPlaybackErrorHandler, setAyahChangeHandler, stop as stopAudio, playDrill, stopDrill,
       warmSegmentedTimestamps, pause as pauseAudio, resume as resumeAudio, isPlaying, isPaused, isRunContinuing, unlockAudio,
       setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler,
     } from "./js/audio-player.js";
@@ -26136,8 +26136,8 @@
     /** The person's own id for an Approach named by its catalogue id (a tenant's copy keeps it in sourceTemplateId). */
     const approachIdFor = (templateId) => quranTrackables.find((x) => x.id === templateId || x.sourceTemplateId === templateId)?.id ?? templateId;
 
-    /** PCF MSA J196 stage 2b -- an act that counts as an attempt (Mark as read, a saved writing sheet, a word marked,
-        an āyah listened to the end). Silent: the act has its own message, and a failed save is told by safeWrite (I15).
+    /** PCF MSA J196 stage 2b -- an act that counts as an attempt (Mark as read, a saved writing sheet, a word marked).
+        Listening is NOT counted yet: a dated entry per āyah per day would outgrow the sūrah's records document (1 MB). Silent: the act has its own message, and a failed save is told by safeWrite (I15).
         One at a time, so two acts on a records document that does not exist yet cannot overwrite each other. */
     let attemptQueue = Promise.resolve();
     function countActAttempt({ unitKey, templateId, how, personId = currentActingPersonId() }) {
@@ -26159,22 +26159,6 @@
       }).catch((error) => console.warn("Attempt not counted", error));
       return attemptQueue;
     }
-
-    /** Listening: once per āyah per day (countsAsNew decides), remembered here so a repeated or looped āyah reads nothing. */
-    const listenedToday = new Set();
-    function countListened(surahNum, fromAyah, toAyah) {
-      if (!auth.currentUser) return; // not remembered as counted: a listen after signing in still counts
-      const personId = currentActingPersonId();
-      const day = new Date().toDateString();
-      for (let a = fromAyah; a <= toAyah; a++) {
-        const unitKey = buildUnitKey.ayah(surahNum, a);
-        const seen = `${activeTenantId}|${personId}|${unitKey}|${day}`;
-        if (listenedToday.has(seen)) continue;
-        listenedToday.add(seen);
-        countActAttempt({ unitKey, templateId: listeningApproachId(getQuranTranslationLangs()), how: "listened", personId });
-      }
-    }
-    setAyahPlayedHandler(countListened);
 
     /** PCF MSA J196 -- "+1 I did it again" on a numbered square: one more attempt, no change of status, for whoever the
         card records for (👥). The card is then redrawn from memory, without reading again. */

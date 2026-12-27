@@ -29,10 +29,6 @@ check("adding the same attempt twice (a chunk read again) counts it once", () =>
   assert.equal(chunk.attempts["ayah:1:1::a"].length, 1);
 });
 
-const noon = new Date(2026, 11, 27, 12, 0, 0).getTime(); // local time: the rule is the device's calendar day
-const local = (msAgo) => new Date(noon - msAgo).toISOString();
-check("listened: once a day, however long ago today", () => assert.equal(countsAsNew([{ at: local(3 * 3600e3), how: "listened" }], "listened", noon), false));
-check("listened: counts again the next day", () => assert.equal(countsAsNew([{ at: local(13 * 3600e3), how: "listened" }], "listened", noon), true));
 check("a word's attempts are kept with its sūrah's records, not the whole-subject document", () => {
   const src = readFileSync(new URL("../../app/js/records.js", import.meta.url), "utf8"); // records.js imports Firebase, so it is read, not imported
   assert.match(src, /unitType === "qword" && Number\.isFinite\(Number\(parts\[0\]\)\)\) return `surah_/);

@@ -7,14 +7,9 @@
 /** The same act within this time counts once (the Owner's order: "the same act within 10 minutes counts once"). */
 export const SAME_ACT_MS = 10 * 60 * 1000;
 
-/** Acts counted once per calendar day (the device's day), not once per 10 minutes: an āyah listened to the end. */
-const ONCE_A_DAY = new Set(["listened"]);
-const dayOf = (ms) => new Date(ms).toDateString();
-
-/** Is this act a new attempt? False when the same `how` was already recorded less than 10 minutes ago (or today). */
+/** Is this act a new attempt? False when the same `how` was already recorded less than 10 minutes ago. */
 export function countsAsNew(list, how, nowMs = Date.now()) {
-  return !(Array.isArray(list) ? list : []).some((a) => a?.how === how
-    && (ONCE_A_DAY.has(how) ? dayOf(Date.parse(a.at)) === dayOf(nowMs) : nowMs - Date.parse(a.at) < SAME_ACT_MS));
+  return !(Array.isArray(list) ? list : []).some((a) => a?.how === how && nowMs - Date.parse(a.at) < SAME_ACT_MS);
 }
 
 /** { attempts: how many, lastAt: the latest ISO date or null } for one Approach on one unit. */

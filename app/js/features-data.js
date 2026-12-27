@@ -40,8 +40,8 @@ export const FEATURES = Object.freeze([
       ] },
       { h: "The rules" },
       { ul: [
-        "One attempt is one press of Learning, Practising, Achieved or Mastered, \"+1 I did it again\", one Mark as read, one saved writing sheet, one mark put on a word, or one āyah listened to the end.",
-        "Listening counts once for each āyah in a day; a stopped or skipped āyah does not count.",
+        "One attempt is one press of Learning, Practising, Achieved or Mastered, \"+1 I did it again\", one Mark as read, one saved writing sheet, or one mark put on a word.",
+        "Listening is not counted yet; it is planned.",
         "The same thing pressed again within 10 minutes counts once.",
         "Clearing a status is not an attempt, and nothing is deleted.",
         "A count never changes a status by itself: many attempts do not make something Achieved.",
