@@ -1282,6 +1282,12 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       // read notesAndPlacementsLoaded and say so in words rather than
       // showing a zero that would look like a final, counted answer.
       renderCurrentView();
+      // The Owner, 27 Dec 2026 ("Fix speed. From an Ayah, it takes ages to open the note. Probably it tries to load all notes at a
+      // time. Enable just to open a blank note with the Ayah selected."): the opener's new Note (newMode) needs only the folder tree
+      // (which folder it is filed in) and that one folder's filings (its order), so it is made and opened HERE, the moment the tree
+      // is in. It used to wait below for every Note and every filing of the person (the Owner's Journey: 1,083 Notes, 2,319
+      // filings, bodies included), which still load in the background for 🗂 Folders and 🔍 Search.
+      if (newMode && !newStarted) startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
 
       const [notesPage, placementsPage] = await notesAndPlacementsPromise;
       if (myRefresh !== refreshToken) return; // superseded while notes/placements were still loading
@@ -1289,6 +1295,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       for (const n of unitMadeHere) if (!allNotes.some((x) => x.noteId === n.noteId)) allNotes.push(n); // decision 95: a Note just made in the unit pane
       notesTruncated = notesPage.truncated;
       allPlacements = placementsPage.rows;
+      for (const p of placementsMadeHere) if (!allPlacements.some((x) => x.placementId === p.placementId)) allPlacements.push(p); // the opener's new Note, made before this load landed
       placementsTruncated = placementsPage.truncated;
       overlayPending(allNotes, allPlacements, { tenantId: activeTenantId, ownerPersonId: selectedPersonId }); // J120 O3: what this device still holds
       folderCounts = folderNoteCounts(rawFolderList(folderTree), allPlacements, allNotes);
@@ -4481,6 +4488,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // read-only below: nothing is copied and nothing is deleted (the Owner: "no old notes copy needed").
     let unitRenderToken = 0, unitRowsCache = null;
     const unitMadeHere = []; // Notes made in this pane, kept until a full load carries them (the page patches its own copy)
+    const placementsMadeHere = []; // ...and the opener's new Note's filing, made before the full load lands (startNewNote)
     const unitAttachedHere = []; // J71: { noteId, unitKey } attached from the pane's search, until a fresh read carries them
     let unitNoteIds = new Set(); // the Notes the list shows now (search marks them "already here")
     const unitLabel = () => unitLabelParam || unitKeyParam;
@@ -4741,7 +4749,13 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       const bodyHtml = (newRefs || []).map((r) => refBlockHtml(r)).filter(Boolean).join("");
       const body = bodyHtml ? sanitizeNoteHtml(`${bodyHtml}<p><br></p>`) : "";
       const title = newTitleParam;
-      const order = nextOrder(notesInFolder(node).map((r) => r.placement));
+      // Every filing is not read yet (the Note is made as soon as the tree is in): read just this folder's, as fileNoteInFolder does.
+      let siblings = notesInFolder(node).map((r) => r.placement);
+      if (!notesAndPlacementsLoaded && !wasVirtual) {
+        try { siblings = (await folderContents(db, { tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId })).rows.map((r) => r.placement); }
+        catch (error) { console.error("[new note: folder order]", error); siblings = []; }
+      }
+      const order = nextOrder(siblings);
       // J05: the binding takes approach_NN only (studyNoteSource); any other shape is left off, never a failed Note.
       const approachOk = /^approach_\d{2}$/.test(newApproachId ?? "") ? newApproachId : null;
       // J120 O3/O3b: createStudyNote() (or createPermanentNote()) then createNotePlacement(); offline, or refused for want
@@ -4758,7 +4772,9 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         createdAt: { toDate: () => new Date(), toMillis: () => Date.now() }, updatedAt: { toDate: () => new Date(), toMillis: () => Date.now() } };
       allNotes.push(made);
       unitMadeHere.push(made); // a full load in this page keeps it (refreshAll)
-      allPlacements.push({ placementId, noteId: made.noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId });
+      const madePlacement = { placementId, noteId: made.noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId };
+      allPlacements.push(madePlacement);
+      placementsMadeHere.push(madePlacement);
       newNoteId = made.noteId;
       // A system folder made real just now is still the page's virtual one: read the tree again first, so 🗂 Folders and
       // the chips show the Note ticked in it (the Note itself is kept by unitMadeHere through the reload).
