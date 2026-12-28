@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.05",
+    "version": "18.06",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10043,8 +10043,20 @@
     {
       "version": "18.05",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J199 stage 2d: on a PC The Map opens as the folder tree in block 2 and a blank note in block 3 (#2253).",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.06",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J198 stage 1b: the Approach Card's Listening, Word by Word and Hifz tools (#2254, built in #2245).",
       "integration": {
         "authorizedOn": "2026-12-28",
         "integratedOn": "2026-12-28",
@@ -10053,8 +10065,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.06",
+  "nextUnallocated": "18.07",
   "nextUnallocatedNote": [
+    "v18.06 was allocated to J198 stage 1b: Listening, Word by Word and Hifz tools, 2026-12-28.",
     "v18.05 was allocated to J199 stage 2d: The Map in the blocks, 2026-12-28.",
     "v18.04 was allocated to J199 stage 2c: actions open in block 3, 2026-12-28.",
     "v18.03 was allocated to J197: whole-unit bookmarks, 2026-12-28.",

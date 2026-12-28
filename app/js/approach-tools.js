@@ -27,8 +27,8 @@ export const FAMILIES = Object.freeze({
   // perAyah: the Owner, 5 Dec 2026 -- on a Range, Surah, Ruku' ... first choose WHICH āyah, then go word by word on that one.
   wbw: fam(L("Words of this āyah", "এই আয়াতের শব্দ"),
     L("Do I know what each word of this āyah means?", "আমি কি এই আয়াতের প্রতিটি শব্দের অর্থ জানি?"),
-    [L("Open word by word.", "শব্দে শব্দে অর্থ খুলুন।"), L("Learn each word's meaning.", "প্রতিটি শব্দের অর্থ শিখুন।"), L("Hide the panel and try again.", "প্যানেল লুকিয়ে আবার চেষ্টা করুন।")],
-    L("Could you give the meanings without the panel?", "প্যানেল ছাড়া শব্দগুলোর অর্থ বলতে পেরেছেন?"), { perAyah: true, wordCard: true }),
+    [L("Open word by word.", "শব্দে শব্দে অর্থ খুলুন।"), L("Learn each word's meaning.", "প্রতিটি শব্দের অর্থ শিখুন।"), L("Hide the meanings and try again.", "অর্থ লুকিয়ে আবার চেষ্টা করুন।")],
+    L("Could you give the meanings without looking?", "না দেখে শব্দগুলোর অর্থ বলতে পেরেছেন?"), { perAyah: true, wordCard: true }),
   write: fam(L("Writing paper", "লেখার কাগজ"),
     L("Can I write this āyah correctly by hand?", "আমি কি এই আয়াত হাতে শুদ্ধভাবে লিখতে পারি?"),
     [L("Look at the text.", "লেখাটি দেখুন।"), L("Copy it, letter by letter.", "অক্ষরে অক্ষরে নকল করুন।"), L("Compare with the original.", "মূলের সাথে মিলিয়ে নিন।")],
