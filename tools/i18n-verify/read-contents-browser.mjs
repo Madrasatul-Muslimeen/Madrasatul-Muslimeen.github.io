@@ -212,7 +212,8 @@ for (const lang of ["en", "bn"]) {
   // line (the Owner: "Mention the numbers count in each unit"), so the name is
   // read from .rc-tab-name rather than the whole button's text.
   const tabs = await page.$$eval("#readContentsTabs .rc-tab .rc-tab-name", (els) => els.map((e) => e.textContent.trim()));
-  check("five tabs in order", tabs.join("|") === "Surah|Juz|Hizb|Page|Ruku'", tabs.join("|"));
+  // Updated in place 28 Dec 2026: v17.43 moved Page to right after Surah, on the Owner's word.
+  check("five tabs in order", tabs.join("|") === "Surah|Page|Juz|Hizb|Ruku'", tabs.join("|"));
   const counts = {};
   for (const [k, expected] of [["surah", 114], ["juz", 30], ["hizb", 60], ["page", 604], ["ruku", 556]]) {
     await page.click(`[data-rc-tab="${k}"]`);

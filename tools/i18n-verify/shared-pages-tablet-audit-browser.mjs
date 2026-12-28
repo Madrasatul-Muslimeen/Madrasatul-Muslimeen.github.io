@@ -200,7 +200,7 @@ const rows = [];
 const slug = (path) => path.replace(/\?.*$/, "").replace(/\.html$/, "");
 
 async function openAt(path, w, h) {
-  const ctx = await newContext(browser, { appLang: LANG === "bn" ? "bn" : null, banner: false, viewport: { width: w, height: h }, extraSeedJs: REAL_SEED + (path.startsWith("journey-map") ? NOTE_SEED : "") });
+  const ctx = await newContext(browser, { pcBlocks: false, /* tablets keep the single-window landing */ appLang: LANG === "bn" ? "bn" : null, banner: false, viewport: { width: w, height: h }, extraSeedJs: REAL_SEED + (path.startsWith("journey-map") ? NOTE_SEED : "") });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const sep = path.includes("?") ? "&" : "?";
   const { page: P } = await openPage(ctx, "/app/" + path + sep + (path.startsWith("hadith-collections") ? "back=1" : "navBack=1"));
