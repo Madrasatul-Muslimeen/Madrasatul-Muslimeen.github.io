@@ -22,7 +22,7 @@ const LABEL = { en: "Surah list", bn: "সূরার তালিকা" };
 const SHORT = { en: "Surah", bn: "সূরা" };
 
 async function start(lang, width) {
-  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
   await ctx.route("**/gtaf_bangla_timestamps.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const { page } = await openPage(ctx, "/app/quranrevival.html");

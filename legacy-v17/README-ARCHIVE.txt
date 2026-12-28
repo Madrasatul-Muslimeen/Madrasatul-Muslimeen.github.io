@@ -3,8 +3,8 @@ MMSA v17 — ARCHIVED BUILD
 
 What this folder is
 -------------------
-A frozen copy of `app/` exactly as it was RELEASED at **v17.65**, the last
-v17 release (28 December 2026, merge commit b023d202, "Release v17.65"). It
+A frozen copy of `app/` exactly as it was RELEASED at **v17.66**, the last
+v17 release (28 December 2026, merge commit c2c55f43, "Release v17.66"). It
 was taken on 28 December 2026, when the Owner opened the v18 line ("Start
 this feature modification as a new version.": the ONE Approach Card, and the
 PC in three blocks). It is the last build of the v17 line, before v18.01.
@@ -27,7 +27,7 @@ The version history in one line
   /legacy-v14/         — v14.42, the last v14 build
   /legacy-v15/         — v15.69, the last v15 build
   /legacy-v16/         — v16.99, the last v16 build
-  /legacy-v17/         — v17.65, the last v17 build (this folder)
+  /legacy-v17/         — v17.66, the last v17 build (this folder)
   /app/                — v18.01 onward, the live app
 
 DO NOT EDIT ANYTHING IN THIS FOLDER
@@ -38,7 +38,7 @@ Reference only, the same rule as the other archives. A fix belongs in
 The ONE deliberate change, and why
 ----------------------------------
 `js/sw-register.js`: `registerServiceWorker()` returns at once. Nothing else
-differs from commit b023d202.
+differs from commit c2c55f43.
 
 The same reason as legacy-v08 to legacy-v16: this code finds the
 service worker by ABSOLUTE path. It registers "/app/sw.js" (the LIVE app's
@@ -55,7 +55,7 @@ What it still shares with the live app — know these before using it
    project and reads and WRITES the same real records, notes, bookmarks and
    word marks. A mark made here is a real mark. Its Notes are the same Mapping
    My Journey Notes the live app opens. The version badge next to the app
-   name reads `v17.65` here; that is how you tell the two apart.
+   name reads `v17.66` here; that is how you tell the two apart.
 
 2. **The same Approaches and collections.** They are DATA (the tenant's own),
    not code, so this archive shows whatever the tenant has today.
@@ -65,7 +65,7 @@ What it still shares with the live app — know these before using it
    from `../tools/hadith-data-pull/output` (from this folder, the same
    `/tools/...` the live app reads), and the Mushaf from `/mushaf/`. Those are
    only ever ADDED to. A future round that RESHAPES them (renames or removes a
-   file or field) would break this archive: copy the v17.65-era files in here
+   file or field) would break this archive: copy the v17.66-era files in here
    first.
 
 4. **The same browser storage.** Both apps live on one site, so they share
@@ -77,4 +77,4 @@ What it still shares with the live app — know these before using it
 
 Everything else is self-contained: every page, script, stylesheet and font in
 here is referenced relatively and resolves inside this folder, including its
-own `js/version.js`, which keeps the badge at v17.65 while `app/` moves on.
+own `js/version.js`, which keeps the badge at v17.66 while `app/` moves on.

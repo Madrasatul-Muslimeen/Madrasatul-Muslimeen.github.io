@@ -37,7 +37,7 @@ const MUT = {
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 async function ctxFor(lang, width, height) {
-  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width, height } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, banner: false, viewport: { width, height } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {
     const [file, a, b] = MUT[MUTATE];

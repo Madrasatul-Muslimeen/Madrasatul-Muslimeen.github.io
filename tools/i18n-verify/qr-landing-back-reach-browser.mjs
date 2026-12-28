@@ -29,7 +29,7 @@ const VIEWS = [[320, 640, "en"], [360, 780, "en"], [390, 844, "en"], [390, 844, 
   [820, 1180, "en"], [1024, 768, "en"], [1180, 820, "en"], [1440, 900, "en"]];
 for (const [w, h, lang] of VIEWS) {
   const tag = `[${lang} ${w}]`;
-  const ctx = await newContext(browser, { appLang: lang, viewport: { width: w, height: h } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, viewport: { width: w, height: h } });
   if (MUTATE) {
     const [from, to] = MUT[MUTATE];
     await ctx.route("**/app/quranrevival.html*", async (r) => {
@@ -118,7 +118,7 @@ for (const [w, h, lang] of VIEWS) {
 // slot is not a dock; the "Back to Bookmarks" chip must then float above the pane, not dock in the landing row beneath it.
 for (const lang of ["en", "bn"]) {
   const tag = `[${lang} 1440 Bookmarks -> Open]`;
-  const ctx = await newContext(browser, { appLang: lang, viewport: { width: 1440, height: 900 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, viewport: { width: 1440, height: 900 } });
   if (MUTATE) {
     const [from, to] = MUT[MUTATE];
     await ctx.route("**/app/quranrevival.html*", async (r) => {

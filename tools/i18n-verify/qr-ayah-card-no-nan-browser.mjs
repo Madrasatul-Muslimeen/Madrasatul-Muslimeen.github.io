@@ -22,7 +22,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 
 for (const [w, h, lang] of [[390, 844, "en"], [600, 960, "bn"], [1280, 900, "en"]]) {
   const tag = `[${lang} ${w}]`;
-  const ctx = await newContext(browser, { appLang: lang, viewport: { width: w, height: h } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, viewport: { width: w, height: h } });
   if (MUTATE) {
     const html = fs.readFileSync("app/quranrevival.html", "utf8");
     if (html.split(GUARD).length !== 2) throw new Error("mutation anchor not found exactly once");

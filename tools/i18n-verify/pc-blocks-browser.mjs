@@ -17,6 +17,9 @@ async function start({ w = 1366, h = 768, lang = "en", look = null, code = null,
   if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
   const requests = []; ctx.on("request", (r) => requests.push(r.url()));
   const { page } = await openPage(ctx, "/app/quranrevival.html");
+  // Wait for the landing itself (its bottom tabs), then let it settle; on a PC the blocks must follow, or the checks below say so.
+  await page.waitForFunction(() => document.getElementById("dock")?.getBoundingClientRect().height > 0, null, { timeout: 25000 });
+  if (!touch && w >= 1100) await page.waitForSelector('[data-pcb="surah"]', { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(700);
   return { ctx, page, requests };
 }
@@ -58,6 +61,14 @@ async function behaviour(code, check = record) {
   check("keyboard: Enter on the title collapses", (await look(page)).approaches.mode === "min");
   await page.keyboard.press("Enter"); await page.waitForTimeout(80);
   check("keyboard: Enter again brings it back", (await look(page)).approaches.mode === "dock");
+
+  // something above the blocks appears late (the madrasah's banner): the blocks move down, the strip stays pressable
+  const pressable = () => page.evaluate(() => [...document.querySelectorAll(".pcb-tool")].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
+  const before = await pressable();
+  await page.evaluate(() => { const host = document.getElementById("pcBlocks"); const d = document.createElement("div"); d.id = "lateBanner"; d.style.cssText = "height:48px;flex:0 0 auto"; host.parentElement.insertBefore(d, host); });
+  await page.waitForTimeout(200);
+  check("late banner: Full screen and Reset layout are not covered by the blocks", before && (await pressable()), before);
+  await page.evaluate(() => document.getElementById("lateBanner").remove()); await page.waitForTimeout(200);
 
   // drag
   s = await look(page);
@@ -199,6 +210,7 @@ if (process.argv.includes("--prove")) {
     ["elements are not moved back", "for (const id of IDS) homes[id].replaceWith(els[id]);", "", "a surah:"],
     ["the shared side pops the block out", "if (!other) {", "if (true) {", "side:"],
     ["nothing is remembered", "localStorage.setItem(KEY, JSON.stringify(state))", "void 0", "kept:"],
+    ["a late banner is not noticed", "seen.observe(strip); seen.observe(host);\n", "seen.observe(strip); return;\n", "late banner:"],
     ["reset leaves the modes", "function reset() { state = freshState();", "function reset() { state.cols = { ...DEFAULT_COLS };", "Reset layout"],
   ];
   let bad = 0;

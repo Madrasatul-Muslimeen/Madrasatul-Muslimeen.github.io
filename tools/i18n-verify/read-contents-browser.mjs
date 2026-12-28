@@ -13,7 +13,7 @@ const check = (n, ok, d = "") => ok ? (pass++, console.log(`  PASS  ${n}`)) : (f
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function start({ lang = "en", width = 390, height = 844 } = {}) {
-  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width, height } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, banner: false, viewport: { width, height } });
   await ctx.addInitScript(() => {
     window.__played = 0;
     const orig = HTMLMediaElement.prototype.play;

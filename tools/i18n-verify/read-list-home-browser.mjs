@@ -8,7 +8,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const WORD = { en: "Home", bn: "হোম" };
 for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
   const tag = `[${lang} ${width}]`;
-  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   // The landing page's Read button opens the list (as read-list-button-browser does).

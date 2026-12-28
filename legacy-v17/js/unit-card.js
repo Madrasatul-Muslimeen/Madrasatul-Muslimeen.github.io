@@ -29,12 +29,28 @@ import { getAppLang } from "./prefs.js";
 import { t, num } from "./i18n.js";
 import {
   renderApproachStagePickerHtml, wireApproachStagePicker,
-  approachStatusRowHtml, wireApproachSquares, actionItemHtml,
+  approachStatusRowHtml, wireApproachSquares, actionItemHtml, ayahSectionHtml, wireCardSections,
 } from "./ayah-action-sheet.js";
 import { renderUnitLadderHtml, wireUnitLadder } from "./unit-ladder.js";
+import { wireMarksRow as wireMarksClicks } from "./marks-ui.js";
 
 function escapeHtml(s) {
   return (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* PCF MSA J196 stage 3 (the Owner approved the mock-up, 27 Dec 2026): the Unit card is laid out like the Āyah card, each part a
+   titled section, all closed at first, one open at a time. Which one is open is remembered per unit, across the card's redraws. */
+let unitSec = { key: null, open: null };
+const unitTypeTitles = { ruku: "Inside this rukuʿ", page: "Inside this page", surah: "Inside this sūrah", juz: "Inside this juz", hizb: "Inside this ḥizb", range: "Inside this range" };
+const NEXT_LABELS = { ruku: "Study the next rukuʿ", page: "Study the next page", surah: "Study the next sūrah", juz: "Study the next juz", hizb: "Study the next ḥizb", range: "Study the next range" };
+
+function sectionHtml(id, icon, title, body, opts = {}) {
+  return `<div class="ayah-status-block ayah-sec-group">${ayahSectionHtml({ id, icon, title, open: unitSec.open === id, body, ...opts })}</div>`;
+}
+
+/** "Inside this page" and its chips. The page fills it in once the records behind the colours have loaded. */
+export function unitInsideBodyHtml(items) {
+  return `<div class="unit-card-inside" data-unit-card-inside-block><div class="unit-card-inside-row">${items.map(insideChipHtml).join("")}</div></div>`;
 }
 
 /**
@@ -45,15 +61,6 @@ function escapeHtml(s) {
  */
 function insideChipHtml(item) {
   return `<button type="button" class="unit-card-inside-chip" style="background:${item.color}" data-unit-card-inside="${escapeHtml(item.unitKey ?? "")}" data-unit-card-jump="${escapeHtml(item.jump ?? "")}">${escapeHtml(item.label)}</button>`;
-}
-
-function insideSectionHtml(title, items) {
-  if (!items?.length) return "";
-  return `
-        <div class="unit-card-inside" data-unit-card-inside-block>
-          <h4 class="ayah-status-heading">${escapeHtml(title)}</h4>
-          <div class="unit-card-inside-row">${items.map(insideChipHtml).join("")}</div>
-        </div>`;
 }
 
 /**
@@ -122,16 +129,30 @@ export function renderUnitCardHtml({
   markAsRead = { enabled: false, reason: "" },
   approachStatuses = [],
   achievedLine = "", wbwLine = "",
-  insideTitle = "", insideItems = [],
+  insideItems = [],
+  // J196 stage 3: the Level of Understanding marks row ("" while the marks are not loaded or for someone else's record).
+  marksHtml = "",
   fullTextHtml = "",
   canStep = false, // the Owner, 2 Dec 2026: ‹ › to the previous / next unit of the same kind, offered when the card IS the chosen Study Unit
 } = {}) {
+  if (unitSec.key !== unitKey) unitSec = { key: unitKey, open: null };
   const actionsHtml = [
     noteItemHtml(),
     bookmarkAvailable ? bookmarkItemHtml(isBookmarked) : "",
     playItemHtml(),
-    markAsReadItemHtml(markAsRead),
   ].join("");
+  const statusSec = sectionHtml("status", "📊", titleText("approach.status", t("Status of Approach:").replace(/\s*[:：]\s*$/, ""), getAppLang()),
+    `${approachStatusRowHtml(approachStatuses, unitKey)}<p class="unit-card-count-line" data-unit-card-achieved-line>${escapeHtml(achievedLine)}</p>`);
+  const pickerHtml = renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, selectId: "unitCardApproachSelect", approachSummary, canConfirm,
+    sections: { open: unitSec.open, recordExtra: countsForEachAyahLineHtml(countsForEachAyahYes) + markAsReadItemHtml(markAsRead) } });
+  const levelSec = marksHtml ? sectionHtml("understanding", "🧠", titleText("understanding.mark", t("Mark Your Level of Understanding"), getAppLang()), marksHtml,
+    { subHtml: `<span class="st-tr">Mustawa al-Fahm</span> <span class="st-ar" lang="ar" dir="rtl">مستوى الفهم</span>` }) : "";
+  const wbwSec = sectionHtml("wbw", "🔤", t("Word by Word"), `<p class="unit-card-count-line" data-unit-card-wbw-line>${escapeHtml(wbwLine)}</p>`);
+  const insideSec = sectionHtml("inside", "🧩", t(unitTypeTitles[unitType] ?? "Inside this unit"),
+    `<div data-unit-card-inside-body>${insideItems.length ? unitInsideBodyHtml(insideItems) : `<p class="ayah-status-empty" data-unit-card-inside-none>${escapeHtml(selectedApproachId ? t("Loading…") : t("Choose an Approach to see each part's colour."))}</p>`}</div>`);
+  // "Study the next page" only when the card is the chosen Study Unit -- the same rule the header's ‹ › follow.
+  const nextSec = canStep ? sectionHtml("next", "➡️", t("Study Next"),
+    `<button type="button" class="qm-item unit-card-next" data-unit-card-next>${escapeHtml(t(NEXT_LABELS[unitType] ?? "Study the next unit"))} ›</button>`) : "";
   // The Owner, 23 Oct 2026 ("all tabs should render same view as the Ayah in the Ayah Card view"): the same bars and
   // the same two panes as the Āyah card (ayah-action-sheet.js), so on a PC ayah-card-window.js opens it as the same
   // large window -- the unit's āyāt on the left (filled in by the page once the card is open: `fullTextHtml`), its
@@ -157,26 +178,12 @@ export function renderUnitCardHtml({
       <div class="ayah-sheet-splitter" data-ayah-sheet-splitter role="separator" aria-orientation="vertical" tabindex="0" aria-label="${escapeHtml(t("Drag to resize the two halves"))}" title="${escapeHtml(t("Drag to resize the two halves"))}"></div>
       <div class="ayah-sheet-pane-info" data-ayah-sheet-paneinfo>
       <button type="button" class="ayah-sheet-squeezed" data-ayah-sheet-showboth data-squeezed-for="info"><span aria-hidden="true">🎯</span> ${escapeHtml(t("Status, Approach and Info"))} <span class="ayah-sheet-squeezed-hint">${escapeHtml(t("Show both halves"))}</span></button>
+      <div class="ayah-sheet-status ayah-sheet-status-top" data-unit-card-status data-ayah-sheet-status-top>${statusSec}</div>
       <div class="ayah-sheet-body">
-        ${renderApproachStagePickerHtml({ approachOptionsHtml, selectedApproachId, selectedApproachStatusId, selectId: "unitCardApproachSelect", approachSummary, canConfirm })}
-        ${countsForEachAyahLineHtml(countsForEachAyahYes)}
+        ${pickerHtml}
         ${actionsHtml}
       </div>
-      <div class="ayah-sheet-status" data-unit-card-status data-ayah-sheet-status>
-        <h3 class="ayah-sheet-section-title">${escapeHtml(t("Status of this unit"))}</h3>
-        <div class="ayah-status-block">
-          <h4 class="ayah-status-heading">${escapeHtml(t("Approach"))}</h4>
-          ${approachStatusRowHtml(approachStatuses, unitKey)}
-        </div>
-        <div class="ayah-status-block">
-          <p class="unit-card-count-line" data-unit-card-achieved-line>${escapeHtml(achievedLine)}</p>
-        </div>
-        <div class="ayah-status-block">
-          <h4 class="ayah-status-heading">${escapeHtml(t("Word by Word"))}</h4>
-          <p class="unit-card-count-line" data-unit-card-wbw-line>${escapeHtml(wbwLine)}</p>
-        </div>
-      </div>
-      ${insideSectionHtml(insideTitle, insideItems)}
+      <div class="ayah-sheet-status ayah-sheet-info" data-unit-card-info>${levelSec}${wbwSec}${insideSec}${nextSec}</div>
       </div>
       </div>
     </div>`;
@@ -228,15 +235,24 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
   card.querySelectorAll("[data-unit-card-step]").forEach((b) => b.addEventListener("click", () => callbacks.onStep?.(Number(b.dataset.unitCardStep))));
   wireApproachSquares(card, { onAgain: (approachId) => callbacks.onAgain?.(unitKey, approachId) });
   wireUnitLadder(card, (rungUnitKey) => callbacks.onRung?.(rungUnitKey));
+  const openSection = wireCardSections(card, () => unitSec.open, (id) => { unitSec.open = id; });
+  wireMarksClicks(card, callbacks.onMark);
+  card.querySelector("[data-unit-card-next]")?.addEventListener("click", () => callbacks.onStep?.(1));
   wireApproachStagePicker(card, {
-    onApproachPicked: (approachId) => callbacks.onApproachPicked?.(approachId),
+    // Choosing an Approach is step one; Record Your Progress (step two) opens next, as on the Āyah card.
+    onApproachPicked: (approachId) => { openSection("record"); callbacks.onApproachPicked?.(approachId); },
     onStageChoice: (approachId, statusId) => callbacks.onStageChoice?.(approachId, statusId),
   });
   card.querySelector("[data-unit-card-note]")?.addEventListener("click", () => fire(callbacks.onNote));
   card.querySelector("[data-unit-card-bookmark]")?.addEventListener("click", () => fire(callbacks.onBookmark));
   card.querySelector("[data-unit-card-play]")?.addEventListener("click", () => fire(callbacks.onPlay));
   fireUnlessDisabled(card.querySelector("[data-unit-card-mark-read]"), callbacks.onMarkAsRead);
-  card.querySelectorAll("[data-unit-card-inside-block] .unit-card-inside-chip").forEach((chip) => {
+  wireUnitInsideChips(card, callbacks);
+}
+
+/** The "Inside" chips (they are filled in after the card is drawn, so this is also called then). */
+export function wireUnitInsideChips(root, callbacks) {
+  root.querySelectorAll("[data-unit-card-inside-block] .unit-card-inside-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       callbacks.onClose?.();
       callbacks.onInsideJump?.({ unitKey: chip.dataset.unitCardInside || null, jump: chip.dataset.unitCardJump || null });

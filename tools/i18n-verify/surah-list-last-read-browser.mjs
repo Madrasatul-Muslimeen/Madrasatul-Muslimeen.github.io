@@ -14,7 +14,7 @@ const openList = async (page) => {
 };
 for (const lang of ["en", "bn"]) for (const width of [320, 390, 768, 1280]) {
   const tag = `[${lang} ${width}]`;
-  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: 844 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: 844 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) await ctx.route("**/app/quranrevival.html*", async (r) => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace("const list = recentReads();", "const list = [];") }); });
   const { page } = await openPage(ctx, "/app/quranrevival.html");

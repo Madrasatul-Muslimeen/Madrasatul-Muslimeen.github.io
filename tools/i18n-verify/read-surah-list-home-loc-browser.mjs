@@ -24,7 +24,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 for (const width of (process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [320, 360, 390, 412, 768, 1280])) {
   console.log(`\n=== Surah list, Home, Location [${width}] ===`);
-  const ctx = await newContext(browser, { banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {
     const [file, a, b] = MUT[MUTATE];

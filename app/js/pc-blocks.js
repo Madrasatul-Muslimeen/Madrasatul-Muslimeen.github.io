@@ -160,7 +160,12 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     document.addEventListener("fullscreenchange", () => { if (on) label(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && on && full && !e.defaultPrevented && parts[full].el.contains(document.activeElement)) toggleFull(full); });
     stageEl.appendChild(host);
-    new ResizeObserver(() => { if (on) layout(); }).observe(strip);
+    // The strip moves without changing size when something above it appears late or grows (the madrasah's banner, a longer
+    // header), so everything above it is watched too, or the blocks would stay where they were and cover the strip.
+    const seen = new ResizeObserver(() => { if (on) layout(); });
+    seen.observe(strip); seen.observe(host);
+    const watch = () => { for (let n = host; n && n !== document.body; n = n.parentElement) for (const c of n.parentElement.children) if (c !== n && !c.contains(dockEl)) seen.observe(c); };
+    watch(); new MutationObserver(watch).observe(host.parentElement, { childList: true });
     new ResizeObserver(() => { if (on) layout(); }).observe(dockEl);
   }
 

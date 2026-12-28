@@ -34,7 +34,7 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`;
-  const ctx = await newContext(browser, { banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: width >= 768 ? 900 : 780 } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: width >= 768 ? 900 : 780 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   await routeGate(ctx, !GATE_OFF); // explicit state either way (stumble-gate-serve.mjs): never the real value
   // The fixture's Approach ids are not the live ones, so the walk module answers "memorise" as approach_06 (Grammar), as in stumble-grammar-walk-link-browser.
