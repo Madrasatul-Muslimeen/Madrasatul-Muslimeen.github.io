@@ -9416,6 +9416,7 @@
         if (row) body.scrollTop += row.getBoundingClientRect().top - top - off;
       }
       if (approachCardOverlay.isOpen() && !approachCardOverlay.isHidden()) approachCardOverlay.repaint();
+      relabelBlockActs();
       // Issue #328 -- "My Status" is JS-rendered too, so it needs the same
       // explicit redraw the tagline strip above already gets, but only
       // while it is actually open (I9 -- never read data on a language
@@ -14366,15 +14367,18 @@
         if (readNotePaneMod?.isReadNotePaneOpen()) readNotePaneMod.closeReadNotePane({ quiet: true });
         closeAllPanels(); tabReadBtn.click(); return;
       }
-      // J198 1c: the app's own note window and Notes pane; the card steps aside and comes back when they close.
+      if (name === "writing" && pcBlocks?.active()) { await openWritingSheetForCurrentUnit(); return; } // J199: it lies over the card in block 3
+      // J198 1c: the app's own note window and Notes pane. On the PC blocks they lie over the card in block 3 (J199); elsewhere the card steps aside.
       if (name === "notenew") {
-        card.hide();
-        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: () => card.show() });
+        const over = pcBlocks?.active();
+        if (!over) card.hide();
+        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: over ? () => {} : () => card.show() });
         return;
       }
       if (name === "noteold") {
-        card.hide();
-        await openReadNotesPane(readNotesUnit(), {}, () => card.show());
+        const over = pcBlocks?.active();
+        if (!over) card.hide();
+        await openReadNotesPane(readNotesUnit(), {}, over ? () => {} : () => card.show());
         return;
       }
       if (name === "writing") {
@@ -14609,6 +14613,7 @@
         requestAnimationFrame(() => { marking = false; markLockedApproaches(); });
       }).observe(document.body, { childList: true, subtree: true });
     }
+    let writingSheetUnit = ""; // the unit the open sheet is on (J199)
     async function openWritingSheetForCurrentUnit(opts = {}) {
       if (!currentSurahData) return;
       try {
@@ -14631,9 +14636,12 @@
           for (let a = from; a <= to; a++) keys.push(`${currentSurahNum}:${a}`);
           pages = getMushafPagesForKeys(keys);
         }
-        const { openWritingSheet } = await import("./js/writing-sheet.js");
+        const { openWritingSheet, holdUnsavedWriting } = await import("./js/writing-sheet.js");
+        const kept = holdUnsavedWriting(); // J199: the page stays live beside the sheet, so ✍ can be pressed again: unsaved writing is asked about, never dropped
+        if (kept) { pcBlocks?.front(kept); return; }
         const [uFrom, uTo] = info.unitType === "juz" || info.unitType === "hizb" ? [1, currentSurahData.ayahCount] : currentUnitAyahBounds();
         const sheetType = ["ayah", "range", "surah", "page"].includes(info.unitType) ? info.unitType : "surah";
+        writingSheetUnit = info.unitKey;
         await openWritingSheet({
           pages, range, fatihaCount: fatihaOn(),
           onClose: opts.onClose ?? null, // the Approach Card comes back when the sheet closes
@@ -17988,6 +17996,14 @@
       dockEl: document.getElementById("dock"),
       // J199 stage 2b: the reading page and the Ayah / Word cards open in block 2; the Read view's own full screen still takes the window.
       lent: { approaches: [readView, ayahActionSheetOverlayEl] },
+      // J199 stage 2c: "Clicking any other action opens the act in the 3rd Block. (Example, note, Writing, Poster etc.)"
+      acts: [
+        { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close" },
+        { sel: "#readNotePane", titleEl: ".rnp-title", title: (el) => el.querySelector(".rnp-title").textContent, close: ".rnp-close" },
+        { sel: "#journeyTray", title: () => t("Notes"), close: ".jt-close", when: (el) => /[?&]note=/.test(el.querySelector("iframe")?.getAttribute("src") ?? "") }, // one Note; the notebook itself is stage 2d
+        { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
+        { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
+      ],
       view: pcBlockView, back: pcBlockBack, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
@@ -26828,15 +26844,17 @@
     async function unitCardOpenNote(unitKey) {
       const from = unitCardOpenedFromAyah ? { surah: unitCardOpenedFromAyah.surah, ayah: unitCardOpenedFromAyah.ayah } : { surah: currentSurahNum, ayah: currentAyahNum };
       const label = readNotesLabelFor(unitKey);
-      closeUnitCard();
-      const reopen = () => { paintReadNotesBtn(); openUnitCard(unitKey, from); };
-      await openNewNoteHere({ unitKey, unitLabel: label, title: `${label}:`, backLabel: t("Back to the unit card"), onClosed: reopen,
+      const beside = !!pcBlocks?.active(); // J199: the Note is in block 3 and the card stays in block 2
+      if (!beside) closeUnitCard();
+      const reopen = () => { paintReadNotesBtn(); if (!beside) openUnitCard(unitKey, from); else if (unitCardUnitKey === unitKey) renderUnitCardNow(); };
+      await openNewNoteHere({ unitKey, unitLabel: label, title: `${label}:`, backLabel: beside ? t("Back") : t("Back to the unit card"), onClosed: reopen,
         onOpenExisting: () => unitCardOpenNotesPane(unitKey, from) });
     }
     function unitCardOpenNotesPane(unitKey, fromIn = null) {
       if (fromIn) unitCardOpenedFromAyah = fromIn;
       if (unitCardOpenedFromAyah && unitCardOpenedFromAyah.surah === currentSurahNum) currentAyahNum = unitCardOpenedFromAyah.ayah;
       const from = unitCardOpenedFromAyah ? { surah: unitCardOpenedFromAyah.surah, ayah: unitCardOpenedFromAyah.ayah } : { surah: currentSurahNum, ayah: currentAyahNum };
+      if (pcBlocks?.active()) { openNotesPaneForKey(unitKey, {}, () => { paintReadNotesBtn(); if (unitCardUnitKey === unitKey) renderUnitCardNow(); }); return; } // J199
       closeUnitCard();
       openNotesPaneForKey(unitKey, { backLabel: t("Back to the unit card") }, () => { paintReadNotesBtn(); openUnitCard(unitKey, from); });
     }
@@ -26970,6 +26988,7 @@
         onStageChoice: (approachId, statusId) => takeApproachForUnit(info.unitKey, approachId, statusId),
         onMark: (unitKey, keyId, on) => onUnitMarkToggle(unitKey, info.fromSurah, keyId, on),
         onAgain: (unitKey, approachId) => recordAgain(unitKey, approachId, () => { if (unitCardUnitKey === unitKey) renderUnitCardNow(); }),
+        staysOpen: () => !!pcBlocks?.active(), // J199
         onNote: (unitKey) => unitCardOpenNote(unitKey),
         onBookmark: (unitKey) => unitCardToggleBookmark(unitKey, info.label),
         onPlay: () => playUnitCard(info),
@@ -27109,9 +27128,37 @@
     // signature for the callers; ← Back returns here (rememberQuranPlace, the way-back law).
     function openAyahPoster(unitKey, hasPosterNote) {
       const { surah, ayah: ayahNum } = parseAyahUnitKey(unitKey);
+      if (pcBlocks?.active()) { openPosterInBlock(surah, ayahNum); return; } // J199: in block 3, the card stays in block 2
       rememberQuranPlace(unitKey);
       location.href = `ayah-poster.html?surah=${encodeURIComponent(surah)}&ayah=${encodeURIComponent(ayahNum)}&back=1`;
     }
+
+    /** J199: a language switch reaches what stands open in block 3. The Writing sheet is drawn again on its unit, unless something is written on it; the Poster
+        page keeps its choices in its address, so it is only loaded again. The Note and the Notes pane see to themselves. */
+    async function relabelBlockActs() {
+      const poster = document.getElementById("pcPoster");
+      if (poster && !poster.hidden) { poster.firstElementChild.title = t("Āyah poster"); poster.setAttribute("aria-label", t("Āyah poster")); try { poster.firstElementChild.contentWindow.location.reload(); } catch { /* still loading */ } }
+      if (!document.querySelector("#writingSheet.pcb-act") || writingSheetUnit !== currentUnitInfo().unitKey) return;
+      const { openWritingSheetRoot, writingSheetDirty } = await import("./js/writing-sheet.js");
+      if (openWritingSheetRoot() && !writingSheetDirty()) openWritingSheetForCurrentUnit();
+    }
+    /** J199 stage 2c -- the Poster page in block 3 (js/pc-blocks.js lays this window over it; ← there closes it). embed=1 hides the page's own ← Back. */
+    function openPosterInBlock(surah, ayah) {
+      let win = document.getElementById("pcPoster");
+      if (!win) {
+        win = document.createElement("div");
+        win.id = "pcPoster"; win.hidden = true; win.setAttribute("role", "dialog");
+        win.style.cssText = "position:fixed;inset:0;display:flex;background:#eef0f3";
+        win.innerHTML = `<iframe style="flex:1 1 auto;width:100%;height:100%;border:0"></iframe><button type="button" data-poster-close hidden></button>`;
+        win.querySelector("[data-poster-close]").addEventListener("click", closePosterInBlock);
+        document.body.appendChild(win);
+      }
+      win.setAttribute("aria-label", t("Āyah poster")); win.firstElementChild.title = t("Āyah poster");
+      win.firstElementChild.setAttribute("src", `ayah-poster.html?surah=${encodeURIComponent(surah)}&ayah=${encodeURIComponent(ayah)}&embed=1`);
+      win.hidden = false; win.style.display = "flex";
+      if (pcBlocks.isUnder(win)) pcBlocks.front(win);
+    }
+    function closePosterInBlock() { const win = document.getElementById("pcPoster"); if (!win) return; win.hidden = true; win.style.display = "none"; win.firstElementChild.removeAttribute("src"); }
 
     /** The way-back law (decision 86): before leaving for notes.html, write the place into THIS page's own address
         (the rememberDuaPlace() pattern), so ← Back (history.back()) reopens the same surah and āyah -- and the Note
@@ -27613,10 +27660,11 @@
         onStep: (unitKey, dir) => { const n = ayahCardNeighbour(unitKey, dir); if (n) openAyahActionSheet(n.key, n.half); },
         onNoteView: (unitKey) => (ONE_AYAH_VIEW ? openAyahInOneAyahView(unitKey) : openAyahNoteViewPopup(unitKey)),
         // MSA · QR phone layout part 2: the ⋮ menu's Writing sheet, for this āyah -- the same choice the sheet's own "Show" applies to the Study Unit.
-        onWriting: (unitKey) => { const p = parseAyahUnitKey(unitKey); if (p) { rememberAyahCardReturn(unitKey); applyWritingSheetChoice({ type: "ayah", surah: p.surah, from: p.ayah, to: p.ayah }); } }, // the way-back law: "Back to Āyah card" (100L/101L review)
+        onWriting: (unitKey) => { const p = parseAyahUnitKey(unitKey); if (p) { if (!pcBlocks?.active()) rememberAyahCardReturn(unitKey); applyWritingSheetChoice({ type: "ayah", surah: p.surah, from: p.ayah, to: p.ayah }); } }, // the way-back law: "Back to Āyah card" (100L/101L review)
         onRelatedJump: (s, a) => { rememberAyahCardReturn(sheetKeyAtRender); navigateToAyah(s, a, "read"); },
         onHadithOpen: (i) => openRelatedHadith(sheetKeyAtRender, i),
         onClose: closeAyahActionSheet,
+        staysOpen: () => !!pcBlocks?.active(), // J199: the Note, the Writing sheet and the Poster open in block 3
         onRung: (rungUnitKey) => {
           const { unitType: rungType } = parseUnitKey(rungUnitKey);
           if (rungType === "ayah") return; // already the Ayah Card, tapping its own rung does nothing
@@ -30527,7 +30575,7 @@
       return info.unitKey === unitKey ? info.label : unitKeyLabel(unitKey);
     }
     async function openNotesPaneForKey(unitKey, opts = {}, whenClosed = null) {
-      if (stageView !== "read") openReadingScreen();
+      if (stageView !== "read" && !pcBlocks?.active()) openReadingScreen();
       await openReadNotesPane({ unitKey, label: readNotesLabelFor(unitKey) }, opts, whenClosed);
     }
     readNotesBtn.addEventListener("click", async () => {
@@ -30539,7 +30587,7 @@
         reportWriteFailure(error, { what: "open the Notes pane", read: true }); // I15
         return;
       }
-      if (readNotePaneMod.isReadNotePaneOpen()) { readNotePaneMod.closeReadNotePane(); return; }
+      if (readNotePaneMod.isReadNotePaneOpen() && !pcBlocks?.isUnder(document.getElementById("readNotePane"))) { readNotePaneMod.closeReadNotePane(); return; }
       openReadNotesPane(u);
     });
     async function loadReadNotePane() {
@@ -30700,18 +30748,22 @@
         wrap.querySelectorAll('.qm-sub input[data-lang="notes"]').forEach((cb) => { cb.disabled = !has; const sp = cb.parentElement?.querySelector("span"); if (sp) sp.textContent = t("My note"); });
       });
     }
+    /** J199: the Āyah card stayed open beside its Note; when the Note closes, the card's own Note count is looked up again, the card where it was. */
+    function recountAyahCardNotes(unitKey) { if (ayahSheetUnitKey === unitKey && !unitKey.startsWith("opening:")) ensureAyahSheetPosterNoteLoaded(unitKey); }
     /** The Āyah card's 📝 Note: a new Note with the Āyah inside it, its first title "Quran 15:32 - Al-Hijr:", started on the
         āyah; "You have N Notes on this āyah — open" opens the Notes pane on it (openNotesPaneFromAyahCard). */
     async function openNewNoteFromAyahCard(unitKey, { half = null, intro = null, fromQuickMenu = false } = {}) {
       // fromQuickMenu: the ⋮ menu has no card to come back to, so ← Back just closes the Note and the page repaints as it was.
+      const beside = !fromQuickMenu && !!pcBlocks?.active(); // J199: the Note is in block 3 and the card stays in block 2
       const reopen = fromQuickMenu ? null : () => {
         paintReadNotesBtn();
+        if (beside) { recountAyahCardNotes(unitKey); return; }
         if (intro?.opening) openAyahActionSheet(unitKey, null, intro);
         else { const p = parseAyahUnitKey(unitKey); openAyahActionSheet(`${p.surah}:${p.ayah}`, half, intro); }
       };
-      if (!fromQuickMenu) closeAyahActionSheet();
+      if (!fromQuickMenu && !beside) closeAyahActionSheet();
       if (unitKey.startsWith("opening:")) { // PCF J26: Aʿūdhu billāh is no āyah: a new Note with its name as the first title
-        await openNewNoteHere({ title: `${t("Aʿūdhu billāh")}:`, backLabel: t("Back to Āyah card"), onClosed: reopen });
+        await openNewNoteHere({ title: `${t("Aʿūdhu billāh")}:`, backLabel: beside ? t("Back") : t("Back to Āyah card"), onClosed: reopen });
         return;
       }
       const { surah, ayah } = parseAyahUnitKey(unitKey);
@@ -30727,13 +30779,18 @@
       // From the ⋮ menu: its Note item turns to "Note & more…" the moment the new Note exists (see noteMadeFromQuickMenu).
       const onMade = (ev) => { if (ev.origin === location.origin && ev.data?.type === "mmsa-new-note-ready" && ev.data.ok) { window.removeEventListener("message", onMade); noteMadeFromQuickMenu(unitKey); } };
       if (fromQuickMenu) window.addEventListener("message", onMade);
-      await openNewNoteHere({ ref, unitKey, unitLabel: label, title: noteTitleFor(surah, label), backLabel: fromQuickMenu ? t("Back") : t("Back to Āyah card"),
+      await openNewNoteHere({ ref, unitKey, unitLabel: label, title: noteTitleFor(surah, label), backLabel: fromQuickMenu || beside ? t("Back") : t("Back to Āyah card"),
         ...(reopen ? { onClosed: reopen } : fromQuickMenu ? { onClosed: () => { window.removeEventListener("message", onMade); paintReadNotesBtn(); document.querySelector(`.ayah-quick-wrap[data-unit-key="${CSS.escape(unitKey)}"] .ayah-quick-btn`)?.focus?.({ preventScroll: true }); } } : {}),
         count: Number.isFinite(known) ? known : null, onOpenExisting: () => (fromQuickMenu ? openLatestNoteFromMenu(unitKey) : openNotesPaneFromAyahCard(unitKey)) });
     }
     /** The Āyah card's 📝 Note (decisions 94, 95): the Notes pane on that āyah, in the Read view, with "← Back to Āyah
         card". With no Note yet (`fresh`), ✚ New note is put in focus, ready to press. */
     async function openNotesPaneFromAyahCard(unitKey, { fresh = false } = {}) {
+      if (pcBlocks?.active()) { // J199: the pane is in block 3; the card, or the page, stays in block 2
+        const unit = { unitKey, label: unitKey.startsWith("opening:") ? t("Aʿūdhu billāh") : readNotesLabelFor(unitKey) };
+        await openReadNotesPane(unit, { focusNew: fresh }, () => { paintReadNotesBtn(); recountAyahCardNotes(unitKey); });
+        return;
+      }
       if (unitKey.startsWith("opening:")) {
         // PCF J26 -- Aʿūdhu billāh has no āyah to navigate to: the Notes pane opens on its own key, and Back reopens its card.
         closeAyahActionSheet();

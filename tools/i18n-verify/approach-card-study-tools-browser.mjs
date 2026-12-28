@@ -137,6 +137,15 @@ for (const [lang, width, pc] of RUNS) {
         await page.waitForTimeout(900);
         check(`${tag} closing the pane brings the card back`, await page.evaluate((c) => document.querySelector(c)?.style.display !== "none", card));
       }
+      // J199 2c: on the PC blocks a note window lies over the card in block 3, and the card is still there underneath.
+      if (pc && lang === "en" && width === 1366 && fam === "journal") {
+        await press(page, card, '[data-ac-act="notenew"]');
+        await page.waitForTimeout(1500);
+        const n = await page.evaluate((c) => ({ win: !!document.querySelector("#noteOpener:not([hidden])"), hidden: document.querySelector(c)?.style.display === "none" }), card);
+        check(`${tag} Write a note opens over the card, which stays`, n.win && !n.hidden, JSON.stringify(n));
+        await page.evaluate(async () => (await import("./js/note-opener.js")).closeNewNote({ quiet: false }));
+        await page.waitForTimeout(900);
+      }
       check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|createNotePlacement.*Note and Folder must exist/.test(e)) /* the stub never stores a new Note, so the note window cannot file it */.length === 0, errors.join(" | ").slice(0, 300));
       await ctx.close();
     } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
