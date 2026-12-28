@@ -75,6 +75,15 @@ Read this first, every session. It is the standing brief.
 >   them in its successor's brief. A row leaves only when the job is released or the Owner drops it.
 > - Nobody sits idle with a job that does not wait on the Owner. Every successor's brief carries this rule.
 
+> ## ⇢ MERGING NEEDS NO PERMISSION (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS
+>
+> The Owner, in the Architect's chat, asked whether #2249 (v18.03) could be merged: **"No permission required for merging. RULE"**.
+> - The session Architect merges a reviewed, measured-clean PR to `main` without asking, then checks the live app and reports.
+> - The care stays: the review by measurement, the pin to the head SHA, looking at anything a bot added, and only the three
+>   expected version checks red on a release PR. Anything else red is fixed first.
+> - It covers merging only. Rules, authentication, tenancy, permanent keys, deletion and spending are still the Owner's to decide.
+>   Leads and the Builder still never merge.
+
 > ## ⇢ SESSION LINK IN THE PMS (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
 >
 > The PMS "Architects" bar reads one list, `meta/sessions` (field `rows`). **Every MMSA session puts its own link in
