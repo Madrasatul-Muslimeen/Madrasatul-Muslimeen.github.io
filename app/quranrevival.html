@@ -14131,7 +14131,7 @@
         unitText: (info) => {
           const ay = ayahOf(info);
           if (!ay) return null;
-          return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
+          return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", translations: ay.translations ?? {}, tajweedHtml: ay.tajweedText ? tajweedRawToSafeHtml(ay.tajweedText) : "", words: ay.words ?? [] };
         },
         isUnitOnScreen: (info) => info.unitKey === currentUnitInfo().unitKey,
         // J196: how much of the unit on screen has been listened to, from the sūrah's records already in memory (no read).
@@ -14284,6 +14284,17 @@
         approachCardPane?.close();
         if (readNotePaneMod?.isReadNotePaneOpen()) readNotePaneMod.closeReadNotePane({ quiet: true });
         closeAllPanels(); tabReadBtn.click(); return;
+      }
+      // J198 1c: the app's own note window and Notes pane; the card steps aside and comes back when they close.
+      if (name === "notenew") {
+        card.hide();
+        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: () => card.show() });
+        return;
+      }
+      if (name === "noteold") {
+        card.hide();
+        await openReadNotesPane(readNotesUnit(), {}, () => card.show());
+        return;
       }
       if (name === "writing") {
         card.hide(); // the sheet closes back to the card
