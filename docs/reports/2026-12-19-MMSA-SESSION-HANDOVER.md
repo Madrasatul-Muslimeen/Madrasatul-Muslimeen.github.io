@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (28 Dec 2026, about 02:45 UTC)
 
-- **Live:** v17.65 on `main`. **Next free version: 17.66** (re-read `main`).
+- **Live:** v17.66 on `main`. **Next free version: 17.67** (re-read `main`).
 - **Architect:** `session_01PL2xbLjJUzzdoXjCs4FXhR` (📌); it cannot open further sessions.
 - **Leads:** 📌 QR Lead 33 (`session_01PL2xbJ95spLuPyG97Lfb84`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -186,3 +186,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.63** (2026-12-28): Menus and tabs take the Owner's titles.
 - **v17.64** (2026-12-28): More acts count as attempts.
 - **v17.65** (2026-12-28): Asma ul Husna counts study time.
+- **v17.66** (2026-12-28): the Unit card laid out like the Ayah card (#2241).

@@ -25676,3 +25676,7 @@ Mark as read, a saved writing sheet and a mark put on a word now count as attemp
 ## v17.65 — 28 Dec 2026 (Sydney) — J179: Asma ul Husna counts study time (#2238)
 
 The Asma app counts the time it is used (stops after 5 minutes idle), keeps it on the phone, shows today, 7 days and all time on its About page, and adds it to the Study time of whoever is signed in to the Study App on the same phone (#2235). New app/js/asma-time.js; study-time.js takes the time in. No Rules change. asma-time 5/0, study-time-rules 17/0, asma-store 97/0, asma-offline 58/0.
+
+## v17.66 — 28 Dec 2026 (Sydney) — the Unit card like the Āyah card (#2241)
+
+PCF MSA J196 stage 3. The Page, Rukuʿ, Ḥizb, Juz, Sūrah and Range cards use the Āyah card's titled sections, closed at first and one open at a time, with a new Mark Your Level of Understanding (eight levels) and Study Next. A unit's levels are saved under its own permanent key in the `ayahKeyMarks` document of its first sūrah: no Rules change, and the wheel and teacher totals count only āyah and word keys. Architect's review: new suite 48/0, unit-card-window 132/0, ayah-card-sections 157/0, rules-authorisation 142/0, apps-build-check 63/0, QR builds; saving under the wrong key fails the suite in both languages.
