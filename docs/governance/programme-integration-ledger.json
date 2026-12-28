@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.64",
+    "version": "17.65",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9959,8 +9959,20 @@
     {
       "version": "17.64",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Mark as read, a saved writing sheet and a word mark count as attempts (#2234).",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "17.65",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Asma ul Husna app counts study time (#2238).",
       "integration": {
         "authorizedOn": "2026-12-28",
         "integratedOn": "2026-12-28",
@@ -9969,8 +9981,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.65",
+  "nextUnallocated": "17.66",
   "nextUnallocatedNote": [
+    "v17.65 was allocated to Asma ul Husna counts study time, 2026-12-28.",
     "v17.64 was allocated to More acts count as attempts, 2026-12-28.",
     "v17.63 was allocated to Menus and tabs take the Owner's titles, 2026-12-28.",
     "v17.62 was allocated to Home menu follows a language switch, 2026-12-27.",

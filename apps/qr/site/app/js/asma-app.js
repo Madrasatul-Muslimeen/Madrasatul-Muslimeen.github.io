@@ -31,6 +31,7 @@ import { getAppLang, setAppLang, getCardLook, setCardLook } from "./prefs.js";
 import { tr } from "./asma-app-strings.js";
 import { armScreensaver, startScreensaver, openScreensaverSettings, setScreensaverData } from "./qr-screensaver.js";
 import { registerQrServiceWorker, applyUpdate, countSaved, saveForOffline } from "./qr-sw-register.js";
+import { startAsmaTime } from "./asma-time.js";
 
 /** Where a Name's poster sits. false (today's MMSA way): behind a "🖼 Poster" button. true: shown on the Name's
  *  page straight away (a tap still opens it full size). The owner chooses. */
@@ -629,4 +630,5 @@ setScreensaverData(() => ({
 document.querySelector("[data-qa-saver]").addEventListener("click", () => startScreensaver());
 document.querySelector("[data-qa-saver-settings]").addEventListener("click", () => openScreensaverSettings());
 armScreensaver();
+startAsmaTime(); // J179: counts the time spent here, on this phone
 startOffline();

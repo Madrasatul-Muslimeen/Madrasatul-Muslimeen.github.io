@@ -25672,3 +25672,7 @@ Switching language on Quran Study left the Home menu's full-screen and Close but
 ## v17.64 — 28 Dec 2026 (Sydney) — J196 stage 2b: more acts count as attempts (#2234)
 
 Mark as read, a saved writing sheet and a mark put on a word now count as attempts; a word shows its count and last date (#2232, replaces #2228). Listening is left out on purpose: a dated entry per āyah per day would fill the sūrah records document (about 40 days of daily Al-Baqarah reaches 1 MB); it comes back with its own storage. No Rules change. attempts suites 7/0, 14/0, 22/0.
+
+## v17.65 — 28 Dec 2026 (Sydney) — J179: Asma ul Husna counts study time (#2238)
+
+The Asma app counts the time it is used (stops after 5 minutes idle), keeps it on the phone, shows today, 7 days and all time on its About page, and adds it to the Study time of whoever is signed in to the Study App on the same phone (#2235). New app/js/asma-time.js; study-time.js takes the time in. No Rules change. asma-time 5/0, study-time-rules 17/0, asma-store 97/0, asma-offline 58/0.

@@ -2,9 +2,22 @@
 // page; this shows the reader's one (MMSA's prefs.js key, shared with the app), lets them switch, clears what the
 // app keeps on this device when asked twice, and takes them back to exactly where they were in the app.
 import { getAppLang, setAppLang } from "./prefs.js";
+import { ASMA_TIME_KEY, asmaTimeTotals } from "./asma-time.js";
 
-/** What "Clear" removes: the Studied ticks, the screensaver's settings and the description choice. */
-export const CLEARED_KEYS = Object.freeze(["qr_asma_studied_v1", "mm_screensaver", "mmsa.asmaDescriptionSource"]);
+/** What "Clear" removes: the Studied ticks, the screensaver's settings, the description choice and the time on this phone. */
+export const CLEARED_KEYS = Object.freeze(["qr_asma_studied_v1", "mm_screensaver", "mmsa.asmaDescriptionSource", ASMA_TIME_KEY]);
+
+/** J179: "Your time in this app", on this phone. */
+function paintTime() {
+  const totals = asmaTimeTotals();
+  for (const el of document.querySelectorAll("[data-ab-time]")) {
+    const bn = el.closest("[data-ab-lang]").dataset.abLang === "bn";
+    const n = (v) => v.toLocaleString(bn ? "bn-BD" : "en-AU");
+    const m = Math.round(totals[el.dataset.abTime] / 60);
+    el.textContent = m < 60 ? (bn ? `${n(m)} মিনিট` : `${n(m)} min`)
+      : (bn ? `${n(Math.floor(m / 60))} ঘণ্টা ${n(m % 60)} মিনিট` : `${n(Math.floor(m / 60))} h ${n(m % 60)} min`);
+  }
+}
 
 function paint() {
   const lang = getAppLang();
@@ -12,6 +25,7 @@ function paint() {
   document.title = lang === "bn" ? "পরিচিতি ও গোপনীয়তা · আসমাউল হুসনা" : "About and privacy · Asma ul Husna";
   document.querySelectorAll("[data-ab-lang]").forEach((el) => { el.hidden = el.dataset.abLang !== lang; });
   document.querySelectorAll("[data-ab-set]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.abSet === lang)));
+  paintTime();
 }
 document.querySelectorAll("[data-ab-set]").forEach((b) => b.addEventListener("click", () => { setAppLang(b.dataset.abSet); paint(); }));
 
@@ -33,6 +47,7 @@ for (const box of document.querySelectorAll("[data-ab-privacy]")) {
   yes.addEventListener("click", () => {
     for (const k of CLEARED_KEYS) { try { localStorage.removeItem(k); } catch { /* storage blocked */ } }
     yes.hidden = true;
+    paintTime();
     status.textContent = bn ? "মুছে দেওয়া হয়েছে।" : "Cleared.";
   });
 }

@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (28 Dec 2026, about 02:45 UTC)
 
-- **Live:** v17.64 on `main`. **Next free version: 17.65** (re-read `main`).
+- **Live:** v17.65 on `main`. **Next free version: 17.66** (re-read `main`).
 - **Architect:** `session_01PL2xbLjJUzzdoXjCs4FXhR` (📌); it cannot open further sessions.
 - **Leads:** 📌 QR Lead 33 (`session_01PL2xbJ95spLuPyG97Lfb84`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -33,7 +33,7 @@ Update this file at the end of each job and before you stop.
 | **BIG 2: new PC layout in blocks** | Owner | announced 28 Dec, description still to come | wait for the Owner's description; the AC is its third block |
 | J196 attempt counting | QR Lead 33 | 2b released v17.64 (#2232) without listening; #2228 closed | cards, then reports; listening needs its own bounded storage |
 | J195 editable titles | QR Lead 33 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
-| J179 Asma study time | QR Lead 33 | #2235 open, ready | Architect reviews and releases |
+| J179 Asma study time | Owner | released v17.65 | a look on the phone, then close in the PMS |
 | J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; tick asked | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
 | J152 People names | Architect | done (v17.04, 10/0 today) | close in the PCF write |
 | J153 QR installable | Architect | done (v15.15, v17.09; 0 install errors today) | close in the PCF write |
@@ -185,3 +185,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.62** (2026-12-27): Home menu follows a language switch.
 - **v17.63** (2026-12-28): Menus and tabs take the Owner's titles.
 - **v17.64** (2026-12-28): More acts count as attempts.
+- **v17.65** (2026-12-28): Asma ul Husna counts study time.
