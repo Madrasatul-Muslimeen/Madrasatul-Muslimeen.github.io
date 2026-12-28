@@ -14,8 +14,15 @@ export const BASE = process.env.QR_BASE || "http://localhost:8080"; // QR_BASE=h
 // appLang seeds THIS DEVICE (localStorage); accountLang seeds the ACCOUNT
 // (userIndex/{uid}.appLang) -- v07.37. Setting them differently is what
 // exercises the sync: the account's value should win and reload the page.
-export async function newContext(browser, { banner = true, appLang = null, accountLang = null, viewport, latencyMs = 0, emptyTenant = false, seedTemplates = null, taglines = null, extraSeedJs = null, allowServiceWorker = false, allowScreensaver = false, timezoneId = null, legacyTools = false } = {}) {
+export async function newContext(browser, { banner = true, appLang = null, accountLang = null, viewport, latencyMs = 0, emptyTenant = false, seedTemplates = null, taglines = null, extraSeedJs = null, allowServiceWorker = false, allowScreensaver = false, timezoneId = null, legacyTools = false, pcBlocks = true } = {}) {
   const ctx = await browser.newContext({ viewport, ...(timezoneId ? { timezoneId } : {}) }); // timezoneId: an IANA zone for the page's clock (default: the machine's)
+  // PCF MSA J199: a PC of 1100px or more shows the landing in three blocks (js/pc-blocks.js). `pcBlocks: false` answers that
+  // module's one media question as a touch screen of the same width does (a tablet on its side), where the landing keeps
+  // the single Mastery Wheel window -- for the suites that test that window. pc-blocks-browser.mjs tests the blocks.
+  if (!pcBlocks) await ctx.addInitScript(() => {
+    const real = window.matchMedia.bind(window);
+    window.matchMedia = (q) => real(q === "(min-width: 1100px) and (hover: hover) and (pointer: fine)" ? "not all" : q);
+  });
   const stub = stubFor({ banner, accountLang, latencyMs, emptyTenant, seedTemplates, taglines, extraSeedJs });
   await ctx.route("https://www.gstatic.com/firebasejs/**", (route) =>
     route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: stub })

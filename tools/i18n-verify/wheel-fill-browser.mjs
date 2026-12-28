@@ -34,7 +34,7 @@ function check(name, cond, detail = "") {
 
 const browser = await chromium.launch();
 async function open(width, height, { seedOld = false } = {}) {
-  const ctx = await newContext(browser, { viewport: { width, height } });
+  const ctx = await newContext(browser, { viewport: { width, height }, pcBlocks: false });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {
     const [file, ...rest] = MUTATIONS[MUTATE] || (() => { throw new Error(`no such mutation ${MUTATE}`); })();

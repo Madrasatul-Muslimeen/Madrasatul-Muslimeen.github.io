@@ -43,7 +43,7 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; align-items: center; gap: 0.1rem; padding: 0 0.5rem 0 0.65rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .pcb-bar:active { cursor: grabbing; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
-.pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: inherit; }
+.pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; line-height: 1.15; text-align: start; overflow-wrap: anywhere; cursor: inherit; }
 .pcb-btn { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0.45rem; background: transparent; color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; }
 .pcb-btn:hover { background: rgba(255,255,255,0.16); }
 .pcb-title:focus-visible, .pcb-btn:focus-visible { outline: 2px solid #ecd49a; outline-offset: -3px; }
@@ -66,6 +66,13 @@ ${handleCss("pcb-h")}
   .pcb-block .rc-surah .rc-main { grid-column: 2; grid-row: 1 / span 2; }
   .pcb-block .rc-surah .rc-ar { grid-column: 3; grid-row: 1; font-size: 1.05rem; }
   .pcb-block .rc-surah .rc-side { grid-column: 3; grid-row: 2; }
+}
+@container (max-width: 13rem) { /* larger text in a narrow block: the Arabic name and the count under the name */
+  .pcb-block .rc-row.rc-surah { grid-template-columns: 1.8rem minmax(0, 1fr); }
+  .pcb-block .rc-surah .rc-num { grid-row: 1 / span 3; }
+  .pcb-block .rc-surah .rc-main { grid-row: 1; }
+  .pcb-block .rc-surah .rc-ar { grid-column: 2; grid-row: 2; }
+  .pcb-block .rc-surah .rc-side { grid-column: 2; grid-row: 3; }
 }
 /* the Approaches list */
 .pcb-block .wheel-sidebar { display: flex !important; flex-direction: column; flex: 1 1 auto; width: auto !important; max-width: none; min-width: 0; min-height: 0; padding: 0.7rem; box-sizing: border-box; font-family: 'Inter', sans-serif; overflow-y: auto; }

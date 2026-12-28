@@ -177,6 +177,17 @@ async function sizes() {
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb-light.png` });
     await ctx.close();
   }
+  await Promise.all(["en", "bn"].map(async (lang) => { // the reader's larger text (150%) in the narrowest PC window
+    const { ctx, page } = await start({ w: 1100, h: 700, lang });
+    await page.addStyleTag({ content: "html{font-size:150% !important}" }); await page.waitForTimeout(500);
+    const bad = await page.evaluate(() => [...document.querySelectorAll(".pcb-title, .rc-row:nth-child(-n+6) .rc-name")].filter((e) => {
+      const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), b = e.closest(".pcb-block").getBoundingClientRect(), bar = e.closest(".pcb-bar")?.getBoundingClientRect();
+      return r.right > b.right || (bar ? r.bottom > bar.bottom + 1 || r.top < bar.top - 1 : r.width > 0 && r.height > 80);
+    }).map((e) => e.textContent));
+    check(`${lang} 1100, larger text: titles and surah names whole`, bad.length === 0, bad);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb-large-${lang}.png` });
+    await ctx.close();
+  }));
   await Promise.all([[360, 780, true], [390, 844, true], [768, 1024, true], [1000, 700, false], [1366, 1024, true]].map((a) => narrow(...a)));
 }
 
