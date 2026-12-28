@@ -1386,3 +1386,4 @@ total). Allocated by the MMSA Architect.
 18.06: J198 stage 1b: Listening, Word by Word and Hifz tools. Allocated by the MMSA Architect.
 18.07: J196: listening is counted. Allocated by the MMSA Architect.
 18.08: Approach Card tools 1c. Allocated by the MMSA Architect.
+18.09: Revise again. Allocated by the MMSA Architect.
