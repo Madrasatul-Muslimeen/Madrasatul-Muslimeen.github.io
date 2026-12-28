@@ -14,43 +14,42 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (28 Dec 2026, about 02:45 UTC)
+## Where things stand (28 Dec 2026, about 06:15 UTC)
 
 - **Live:** v18.01 on `main`. **Next free version: 18.02** (re-read `main`).
-- **Architect:** `session_01PL2xbLjJUzzdoXjCs4FXhR` (📌); it cannot open further sessions.
-- **Leads:** 📌 QR Lead 33 (`session_01PL2xbJ95spLuPyG97Lfb84`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Architect:** the successor of `session_01PL2xbJjeX9ZR4rN9XDj91d` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **Leads:** 📌 QR Lead 35 (`session_01PL2xbMghzKZx4yw9TBBF3q`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
-- **Waiting for the Owner's "Allow once" (not yet run):** (a) the PMS page change making both rules fields
-  notepad boxes, built and tested at `pms/index.html` in the Architect's scratchpad (base version 1798408329-1b1f);
-  (b) the one PCF write (J152 and J153 Done, J197 question, meta/sessions row, p/mmsa sessionUrl and monitor).
 
-## Job register (every open job; updated 28 Dec 2026, about 02:45 UTC)
+## Job register (every open job; updated 28 Dec 2026, about 06:15 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 33 builds, Architect reviews | APPROVED 28 Dec: "Make sure the JOB is built as you shown in DEMO." Brief: `docs/governance/v18-build-plan.md`; demo `docs/demos/approach-card-demo.html` | stage 1a, the shell in place of the two views |
-| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | described by the Owner 28 Dec, word for word in `docs/governance/v18-build-plan.md` | archive v17, then stage 2a (`app/js/pc-blocks.js`) |
-| J196 attempt counting | QR Lead 33 | 2b released v17.64 (#2232) without listening; #2228 closed | cards, then reports; listening needs its own bounded storage |
-| J195 editable titles | QR Lead 33 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 35 builds, Architect reviews | 1a released v18.01. 1b (Listening, Word by Word, Hifz) is PR #2245; asked on 28 Dec to merge main, show the cards in block 3, run qr-verify, and settle "Pause between" and "Revise again" (in the demo, not built) | review #2245 by measurement, release |
+| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01 (`app/js/pc-blocks.js`); the Approach Card opens in block 3 with `pcBlocks.cover("wheel")` | 2b: a sūrah opens the Mushaf in block 2, word and āyah cards in block 2 with ← Back, the wheel following; then 2c, 2d (Sūrah list, folder tree, blank note), 2e asked first |
+| J196 attempt counting | QR Lead 35 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | Related and Connected, listening count, reports |
+| J195 editable titles | QR Lead 35 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
 | J179 Asma study time | Owner | released v17.65 | a look on the phone, then close in the PMS |
-| J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; tick asked | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
-| J152 People names | Architect | done (v17.04, 10/0 today) | close in the PCF write |
-| J153 QR installable | Architect | done (v15.15, v17.09; 0 install errors today) | close in the PCF write |
+| J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; j197n3 not ticked on 28 Dec | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main: read-contents-browser 1 (tab order), read-note-pane-browser 12 (Unit card Note) | Architect | not started | fix or re-baseline with reasons |
+| Red on main, all older than v18 | Architect | pane-approach-card 3 (Juz), wheel-centre 5 (320px), wheel-fill 5, popup-home-size 2, wheel-unit-go, qr-landing-large-text, QR links-browser 1 ("QR_PAGES is exactly the pages in app/") | fix or re-baseline with reasons |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. #2235 (J179): review and release.
+1. #2245 (J198 1b): review and release after its author merges main. #2243 closes with it (its content is in v18.01).
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
-   one PCF write. Stages 1 to 3 released; stage 4 after the Owner's check.
+   one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
 4. Never run the pipeline's publish. Leave #1454.
+
+5. Testing notes: QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
+   run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
+   `applyAppLangChange()`. The PC blocks need a mouse and 1100px; `pcBlocks: false` in the harness gives the touch layout.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
@@ -66,6 +65,7 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 
 ## Waiting on the Owner (do not nag)
 
+- A look at v18.01: the three blocks on a PC, the Approach Card on a phone.
 - A look on a real phone at v16.54 to v16.81.
 - Bangla wording (now including v17.02's 171 Study time lines); archive.org uploads of 3 recitations.
 - The account-save Rules step for Stumble unlocks (Owner Control Gate).
