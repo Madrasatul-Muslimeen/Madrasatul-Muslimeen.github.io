@@ -1,0 +1,312 @@
+// The PC in three blocks (the Owner, 28 Dec 2026, PCF MSA J199; build brief: docs/governance/v18-build-plan.md, Job 2).
+// "Block 1: The Surah List. Block 2: The Approaches list. Block 3: The Wheel ... all individually pop-outable, resizable,
+// full screnable, through any corner and sides ... collapsible to its title and move to the top-left corner upon clicking
+// on the top bar."
+//
+// Stage 2a: the three blocks and their controls, on the landing (Approach) screen of Quran Study. It is shown only on a
+// computer: 1100px or wider with a mouse. A tablet turned sideways can be that wide too, and tablets keep their layout.
+//
+// The blocks hold the page's LIVE elements, moved in and moved back to their exact places on leaving; nothing is copied,
+// so no id ever exists twice and every listener stays. The caller owns what is inside them.
+//
+// A block is in its place ("dock"), popped out ("float") or collapsed ("min"); any one may also fill the window (`full`,
+// for this visit only). Blocks in their places share the room of those that are not. Sizes and places are kept per device.
+// No Firebase, no reads.
+import { t, num } from "./i18n.js";
+import { HANDLES, handleCss, startDrag, clampRect } from "./float-window.js";
+import { inPageWindow } from "./home-window.js";
+
+const KEY = "mmsa-pc-blocks-v1";
+export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
+const IDS = ["surah", "approaches", "wheel"];
+const DEFAULT_COLS = { surah: 0.25, approaches: 0.25, wheel: 0.5 };
+const MIN_W = { surah: 260, approaches: 240, wheel: 420 };
+const MIN_H = 180, BAR = 44, GAP = 8;
+const CLICK_SLOP = 5; // px: a press that moves less than this is a click (collapse), more is a drag (pop out and move)
+
+const CSS = `
+#pcBlocks { display: none; }
+body.pc-blocks { max-width: none; padding-inline: 0.75rem; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: auto; grid-template-rows: auto minmax(0, 1fr); column-gap: 1rem; }
+body.pc-blocks > * { grid-column: 1 / -1; }
+body.pc-blocks > h1 { grid-row: 1; grid-column: 1; align-self: center; margin: 0; font-size: 1.1rem; flex-wrap: nowrap; white-space: nowrap; }
+body.pc-blocks > h1 .app-name-full { display: none; }
+body.pc-blocks > h1 .app-name-short { display: inline; }
+body.pc-blocks > #topNav { grid-row: 1; grid-column: 2; min-width: 0; margin: 0; padding: 0; border: 0; }
+body.pc-blocks > #app { grid-row: 2; min-height: 0; }
+body.pc-blocks > #taglineStrip { display: none; }
+body.pc-blocks #pcBlocks { display: block; flex: 1 1 auto; min-height: 0; }
+body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !important; }
+.pcb-strip { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-height: 2.75rem; }
+.pcb-tool { min-height: 40px; padding: 0 0.9rem; border: 1px solid #C9A24B; border-radius: 0.55rem; background: #fff; color: #1F3A6E; font: 600 0.85rem 'Inter', system-ui, sans-serif; cursor: pointer; }
+.pcb-tool:hover { background: #fdf6e3; }
+.pcb-block { position: fixed; box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--card-bg); color: var(--card-text); border: 1px solid #C9A24B; border-radius: 0.6rem; box-shadow: var(--card-shadow); }
+.pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; align-items: center; gap: 0.1rem; padding: 0 0.5rem 0 0.65rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
+.pcb-bar:active { cursor: grabbing; }
+.pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
+.pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; text-align: start; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: inherit; }
+.pcb-btn { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0.45rem; background: transparent; color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.pcb-btn:hover { background: rgba(255,255,255,0.16); }
+.pcb-title:focus-visible, .pcb-btn:focus-visible { outline: 2px solid #ecd49a; outline-offset: -3px; }
+.pcb-tool:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
+.pcb-body { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.pcb-block[data-mode="min"] { width: auto; height: auto; max-width: 17rem; box-shadow: none; }
+.pcb-block[data-mode="min"] .pcb-bar { min-height: 40px; cursor: pointer; padding-right: 0.2rem; }
+.pcb-block[data-mode="min"] .pcb-body, .pcb-block[data-mode="min"] .pcb-h, .pcb-block[data-mode="min"] .pcb-btn { display: none; }
+.pcb-block[data-full] .pcb-h { display: none; }
+.pcb-block[data-full] { border-radius: 0; }
+${handleCss("pcb-h")}
+.pcb-block > .pcb-h { z-index: 60; } /* above everything inside the block (the wheel's own window is 55) */
+/* the Sūrah list: the same list, without the buttons of the pop-up it normally is */
+.pcb-block .rc-card { position: static !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; margin: 0 !important; flex: 1 1 auto; min-height: 0; border-radius: 0; box-shadow: none; }
+.pcb-block .rc-card #readContentsBackBtn, .pcb-block .rc-card #readContentsHomeBtn, .pcb-block .rc-card #readContentsCloseBtn { display: none; }
+.pcb-block[data-pcb="surah"] .pcb-body { container-type: inline-size; }
+@container (max-width: 27rem) { /* a narrow block sets a row as a phone does: the verse count under the Arabic name */
+  .pcb-block .rc-row.rc-surah { grid-template-columns: 1.8rem minmax(0, 1fr) auto; }
+  .pcb-block .rc-surah .rc-num { grid-column: 1; grid-row: 1 / span 2; }
+  .pcb-block .rc-surah .rc-main { grid-column: 2; grid-row: 1 / span 2; }
+  .pcb-block .rc-surah .rc-ar { grid-column: 3; grid-row: 1; font-size: 1.05rem; }
+  .pcb-block .rc-surah .rc-side { grid-column: 3; grid-row: 2; }
+}
+/* the Approaches list */
+.pcb-block .wheel-sidebar { display: flex !important; flex-direction: column; flex: 1 1 auto; width: auto !important; max-width: none; min-width: 0; min-height: 0; padding: 0.7rem; box-sizing: border-box; font-family: 'Inter', sans-serif; overflow-y: auto; }
+.pcb-block .wheel-sidebar .ways-list { flex: 1 1 auto; max-height: none; min-height: 0; }
+.pcb-empty { display: none; margin: 0; padding: 1rem; color: var(--card-text-muted); font: 0.9rem 'Inter', system-ui, sans-serif; }
+.pcb-block .wheel-sidebar:empty { display: none !important; }
+.pcb-block .wheel-sidebar:empty + .pcb-empty { display: block; }
+/* the wheel */
+.pcb-block #wheelPopupView { position: static !important; width: auto !important; height: auto !important; flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+.pcb-block #wheelPopupTitleBar, .pcb-block #wheelListSplitter { display: none; }
+`;
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const freshState = () => ({ cols: { ...DEFAULT_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
+
+/** The kept layout, checked field by field: anything missing or damaged falls back to the opening layout. */
+export function readLayout(raw) {
+  const s = freshState();
+  let k; try { k = JSON.parse(raw || "null"); } catch { return s; }
+  if (!k || typeof k !== "object") return s;
+  if (IDS.every((id) => Number.isFinite(k.cols?.[id]) && k.cols[id] > 0)) for (const id of IDS) s.cols[id] = k.cols[id];
+  for (const id of IDS) {
+    const b = k.blocks?.[id]; if (!b) continue;
+    const rect = b.rect && [b.rect.x, b.rect.y, b.rect.w, b.rect.h].every(Number.isFinite) ? { x: b.rect.x, y: b.rect.y, w: b.rect.w, h: b.rect.h } : null;
+    const ok = (m) => m === "dock" || (m === "float" && !!rect);
+    s.blocks[id] = { rect, back: ok(b.back) ? b.back : "dock", mode: b.mode === "min" || ok(b.mode) ? b.mode : "dock" };
+  }
+  return s;
+}
+
+/** Widths of the blocks in their places: `room` shared by their fractions, none below its minimum while there is room. */
+export function shareRoom(ids, cols, room, min = MIN_W) {
+  const out = {}; let left = [...ids], space = room;
+  if (ids.reduce((a, id) => a + min[id], 0) >= room) { const m = ids.reduce((a, id) => a + min[id], 0); for (const id of ids) out[id] = (room * min[id]) / m; return out; }
+  for (;;) {
+    const sum = left.reduce((a, id) => a + cols[id], 0);
+    const short = left.filter((id) => (space * cols[id]) / sum < min[id]);
+    if (!short.length) { for (const id of left) out[id] = (space * cols[id]) / sum; return out; }
+    for (const id of short) { out[id] = min[id]; space -= min[id]; }
+    left = left.filter((id) => !short.includes(id));
+    if (!left.length) return out;
+  }
+}
+
+/**
+ * els: { surah, approaches, wheel } the live elements; stageEl: where the blocks live; dockEl: the bottom tabs, which stay
+ * clear; onLanding(): is the landing screen showing; onEnter(): the caller fills what it must; titles: { id: () => text }.
+ * Returns { sync, active, show, relayout }.
+ */
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, titles }) {
+  const mq = window.matchMedia(PC_BLOCKS_QUERY);
+  let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
+  const parts = {}, homes = {}, scrolls = {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
+
+  function build() {
+    const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
+    host = document.createElement("div"); host.id = "pcBlocks";
+    strip = document.createElement("div"); strip.className = "pcb-strip";
+    strip.innerHTML = `<button type="button" class="pcb-tool" data-pcb-screen></button><button type="button" class="pcb-tool" data-pcb-reset></button>`;
+    host.appendChild(strip);
+    IDS.forEach((id, i) => {
+      const el = document.createElement("section");
+      el.className = "pcb-block"; el.dataset.pcb = id;
+      el.innerHTML = `<div class="pcb-bar"><span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
+        `<button type="button" class="pcb-btn" data-pcb-do="pop"></button><button type="button" class="pcb-btn" data-pcb-do="full"></button><button type="button" class="pcb-btn" data-pcb-do="min"></button></div>` +
+        `<div class="pcb-body"></div>` + HANDLES.map((h) => `<div class="pcb-h" data-h="${h}"></div>`).join("");
+      el.querySelector(".pcb-num").textContent = num(i + 1);
+      const bar = el.querySelector(".pcb-bar"), title = el.querySelector(".pcb-title");
+      parts[id] = { el, bar, title, body: el.querySelector(".pcb-body") };
+      if (id === "approaches") { const p = document.createElement("p"); p.className = "pcb-empty"; parts[id].body.appendChild(p); }
+      el.addEventListener("pointerdown", () => raise(id), true);
+      bar.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-pcb-do]")) pressBar(e, id); });
+      title.addEventListener("click", (e) => { if (e.detail === 0) toggleMin(id); }); // the keyboard; a mouse press is pressBar()'s
+      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin })[b.dataset.pcbDo](id)));
+      el.querySelectorAll(".pcb-h").forEach((h) => h.addEventListener("pointerdown", (e) => pressHandle(e, id, h.dataset.h)));
+      host.appendChild(el);
+    });
+    strip.querySelector("[data-pcb-reset]").addEventListener("click", reset);
+    strip.querySelector("[data-pcb-screen]").addEventListener("click", () => {
+      // A page may not fill the screen without a press, so this button does it (the blocks already fill the window).
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+      p?.catch?.(() => { /* the browser refused: the window stays as it is */ });
+    });
+    document.addEventListener("fullscreenchange", () => { if (on) label(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && on && full && !e.defaultPrevented && parts[full].el.contains(document.activeElement)) toggleFull(full); });
+    stageEl.appendChild(host);
+    new ResizeObserver(() => { if (on) layout(); }).observe(strip);
+    new ResizeObserver(() => { if (on) layout(); }).observe(dockEl);
+  }
+
+  // ---- the elements: in, out, and their scroll places (moving or hiding an element resets its scroll) ----
+  function holdScroll(id) {
+    const root = els[id];
+    const now = [root, ...root.querySelectorAll("*")].filter((n) => n.scrollTop > 0).map((n) => [n, n.scrollTop]);
+    // An element that is not on screen reads 0 everywhere: keep the place it was last seen at.
+    if (now.length || root.getClientRects().length) scrolls[id] = now;
+  }
+  function giveScroll(id) { (scrolls[id] || []).forEach(([n, y]) => { n.scrollTop = y; }); }
+
+  function enter() {
+    if (!host) build();
+    state ??= readLayout((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
+    on = true;
+    for (const id of IDS) {
+      homes[id] ??= document.createComment(`pc-blocks: ${id}`);
+      holdScroll(id);
+      els[id].before(homes[id]);
+      parts[id].body.prepend(els[id]);
+    }
+    // The list is a pop-up elsewhere (role=dialog, aria-modal); inside a block it is part of the page.
+    els.surah.setAttribute("role", "region"); els.surah.removeAttribute("aria-modal");
+    document.body.classList.add("pc-blocks");
+    label(); layout(); onEnter();
+    IDS.forEach(giveScroll);
+  }
+  function leave() {
+    on = false; full = null;
+    IDS.forEach(holdScroll);
+    for (const id of IDS) homes[id].replaceWith(els[id]);
+    els.surah.setAttribute("role", "dialog"); els.surah.setAttribute("aria-modal", "true");
+    document.body.classList.remove("pc-blocks");
+    IDS.forEach(giveScroll);
+  }
+  function sync() {
+    const want = mq.matches && !inPageWindow() && onLanding();
+    if (want && !on) enter(); else if (!want && on) leave(); else if (on) { label(); layout(); }
+  }
+
+  // ---- what the reader does ----
+  function raise(id) { if (order[order.length - 1] === id) return; order = [...order.filter((x) => x !== id), id]; if (on) stack(); }
+  function setMode(id, mode) {
+    const b = state.blocks[id];
+    if (b.mode === mode) return;
+    if (mode === "min") { holdScroll(id); b.back = b.mode; if (full === id) full = null; }
+    const wasMin = b.mode === "min";
+    b.mode = mode; label(); layout();
+    if (wasMin) giveScroll(id);
+  }
+  function toggleMin(id) { const b = state.blocks[id]; setMode(id, b.mode === "min" ? (b.back === "float" && b.rect ? "float" : "dock") : "min"); save(); parts[id].title.focus({ preventScroll: true }); }
+  function togglePop(id) {
+    if (full === id) full = null;
+    const b = state.blocks[id];
+    if (b.mode === "float") { setMode(id, "dock"); save(); return; }
+    // Popped out where it stands, stepped in a little so it is seen to be in front.
+    const r = parts[id].el.getBoundingClientRect(), area = room();
+    b.rect ??= { x: r.left + 24, y: area.top + 24, w: Math.max(MIN_W[id], Math.min(r.width, 640)), h: Math.max(MIN_H, area.bottom - area.top - 48) };
+    raise(id); setMode(id, "float"); save();
+  }
+  function toggleFull(id) { full = full === id ? null : id; label(); layout(); }
+  function reset() { state = freshState(); full = null; order = [...IDS]; label(); layout(); save(); }
+
+  /** A press on the title bar: moved = pop out and move; not moved = collapse, or back to where it was. */
+  function pressBar(e, id) {
+    if (e.button > 0) return;
+    if (state.blocks[id].mode === "min" || full === id) { // nothing to drag: a plain press
+      const bar = e.currentTarget; e.preventDefault();
+      bar.addEventListener("pointerup", () => { if (full === id) full = null; toggleMin(id); }, { once: true });
+      return;
+    }
+    const bar = e.currentTarget, sx = e.clientX, sy = e.clientY; let far = false, cancelled = false;
+    const watch = (ev) => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) >= CLICK_SLOP) far = true; };
+    const stop = () => { cancelled = true; };
+    bar.addEventListener("pointermove", watch); // before startDrag's own, so `far` is known when it sets a rect
+    bar.addEventListener("pointercancel", stop, { once: true });
+    startDrag(e, "move", ctxFor(id, { ready: () => far, onEnd: () => {
+      bar.removeEventListener("pointermove", watch); bar.removeEventListener("pointercancel", stop);
+      if (far) save(); else if (!cancelled) toggleMin(id);
+    } }));
+  }
+  function ctxFor(id, { ready = () => true, onEnd }) {
+    const r = parts[id].el.getBoundingClientRect(), start = { x: r.left, y: r.top, w: r.width, h: r.height };
+    return {
+      getRect: () => start, locked: () => !!full, limits: { minW: MIN_W[id], minH: MIN_H, bar: BAR }, dragClass: "pcb-dragging", onEnd,
+      setRect: (rect) => { if (!ready()) return; state.blocks[id].rect = rect; if (state.blocks[id].mode !== "float") setMode(id, "float"); else layout(); },
+    };
+  }
+  /** A side shared by two blocks in their places moves the line between them; any other side or corner pops the block out at its size. */
+  function pressHandle(e, id, h) {
+    const docked = IDS.filter((x) => state.blocks[x].mode === "dock"), i = docked.indexOf(id);
+    const other = i < 0 ? null : h === "e" ? docked[i + 1] : h === "w" ? docked[i - 1] : null;
+    if (!other) { startDrag(e, h, ctxFor(id, { onEnd: save })); return; }
+    if (e.button > 0) return;
+    e.preventDefault();
+    const [a, b] = h === "e" ? [id, other] : [other, id], el = e.currentTarget, sx = e.clientX;
+    const wa = parts[a].el.offsetWidth, wb = parts[b].el.offsetWidth, sum = docked.reduce((s, x) => s + parts[x].el.offsetWidth, 0), share = docked.reduce((s, x) => s + state.cols[x], 0);
+    const widths = Object.fromEntries(docked.map((x) => [x, parts[x].el.offsetWidth]));
+    try { el.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+    const move = (ev) => {
+      const na = Math.min(Math.max(wa + ev.clientX - sx, Math.min(MIN_W[a], wa)), wa + wb - Math.min(MIN_W[b], wb));
+      widths[a] = na; widths[b] = wa + wb - na;
+      for (const x of docked) state.cols[x] = (share * widths[x]) / sum;
+      layout();
+    };
+    const up = () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); save(); };
+    el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  }
+
+  // ---- drawing ----
+  function room() {
+    const s = strip.getBoundingClientRect(), d = dockEl.getBoundingClientRect();
+    return { left: s.left, right: s.right, top: s.bottom + 4, bottom: Math.max(s.bottom + 4 + MIN_H, (d.height ? d.top : innerHeight) - 4) };
+  }
+  /** The bottom edge a block may use: the top of the Zab bar where it is on, else the window's own. */
+  function floor() { const zab = document.getElementById("zabBar")?.getBoundingClientRect(); return zab?.height ? zab.top : innerHeight; }
+  function put(el, x, y, w, h) { Object.assign(el.style, { left: `${Math.round(x)}px`, top: `${Math.round(y)}px`, width: w == null ? "" : `${Math.round(w)}px`, height: h == null ? "" : `${Math.round(h)}px` }); }
+  function stack() { for (const id of IDS) parts[id].el.style.zIndex = full === id ? "880" : state.blocks[id].mode === "float" ? String(61 + order.indexOf(id)) /* above the bottom tabs (60): its lower edge must stay in reach */ : "55"; }
+  function layout() {
+    if (!on) return;
+    const area = room(), docked = IDS.filter((id) => state.blocks[id].mode === "dock");
+    const w = shareRoom(docked, state.cols, area.right - area.left - GAP * Math.max(0, docked.length - 1));
+    let x = area.left, park = area.left;
+    for (const id of IDS) {
+      const { el } = parts[id], b = state.blocks[id];
+      el.dataset.mode = b.mode; el.toggleAttribute("data-full", full === id);
+      if (full === id) { put(el, 0, 0, innerWidth, floor()); }
+      else if (b.mode === "float") { const r = clampRect(b.rect, { minW: MIN_W[id], minH: MIN_H, bar: BAR }); put(el, r.x, Math.min(r.y, floor() - BAR), r.w, r.h); }
+      else if (b.mode === "min") { el.style.width = el.style.height = ""; const s = strip.getBoundingClientRect(); put(el, park, s.top + (s.height - el.offsetHeight) / 2); park += el.offsetWidth + 6; }
+      if (b.mode === "dock") { if (full !== id) put(el, x, area.top, w[id], area.bottom - area.top); x += w[id] + GAP; }
+    }
+    stack();
+  }
+  function label() {
+    const set = (b, icon, text, pressed) => { b.textContent = icon; b.title = text; b.setAttribute("aria-label", text); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); };
+    for (const id of IDS) {
+      const { el, title } = parts[id], b = state.blocks[id], name = titles[id]();
+      title.textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
+      title.setAttribute("aria-expanded", String(b.mode !== "min")); el.setAttribute("aria-label", name);
+      set(el.querySelector('[data-pcb-do="pop"]'), b.mode === "float" ? "⊡" : "⧉", b.mode === "float" ? t("Put back in the page") : t("Pop out"), b.mode === "float");
+      set(el.querySelector('[data-pcb-do="full"]'), full === id ? "🗗" : "⛶", full === id ? t("Exit full screen") : t("Full screen"), full === id);
+      set(el.querySelector('[data-pcb-do="min"]'), "–", t("Collapse"));
+    }
+    parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
+    strip.querySelector("[data-pcb-reset]").textContent = `↺ ${t("Reset layout")}`;
+    strip.querySelector("[data-pcb-screen]").textContent = `⛶ ${document.fullscreenElement ? t("Exit full screen") : t("Full screen")}`;
+  }
+
+  /** Brings a block into sight (the wheel bar's Read shows the Sūrah list). */
+  function show(id) { if (!on) return false; if (full && full !== id) full = null; if (state.blocks[id].mode === "min") { toggleMin(id); } raise(id); label(); layout(); return true; }
+
+  mq.addEventListener("change", sync);
+  window.addEventListener("resize", () => { if (on) layout(); });
+  return { sync, active: () => on, show, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
+}
