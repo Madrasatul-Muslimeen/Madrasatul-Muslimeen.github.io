@@ -1375,3 +1375,4 @@ total). Allocated by the MMSA Architect.
 17.61: Attempts counted. Allocated by the MMSA Architect.
 17.62: Home menu follows a language switch. Allocated by the MMSA Architect.
 17.63: Menus and tabs take the Owner's titles. Allocated by the MMSA Architect.
+17.64: More acts count as attempts. Allocated by the MMSA Architect.
