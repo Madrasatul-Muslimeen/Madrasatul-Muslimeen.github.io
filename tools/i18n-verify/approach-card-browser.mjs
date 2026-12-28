@@ -39,7 +39,7 @@ const AR_BN = /[A-Za-z]{3,}/;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function open(lang, width) {
-  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED });
+  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: false }); // J199: the single-window landing on a PC (no effect before #2240)
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const mutated = MUTATE ? MUT[MUTATE] : null;
   const serve = (path, type) => ctx.route(`**/${path}*`, async (r) => {
