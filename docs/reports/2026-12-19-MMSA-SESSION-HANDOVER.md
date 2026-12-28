@@ -17,7 +17,7 @@ Update this file at the end of each job and before you stop.
 ## Where things stand (28 Dec 2026, about 06:30 UTC)
 
 - **Live:** v18.03 on `main`. **Next free version: 18.04** (re-read `main`).
-- **Architect:** `session_01PL2xbKJ8dRT7bvib1Vxy8k` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **Architect:** the successor of `session_01PL2xbKJ8dRT7bvib1Vxy8k` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 36 (`session_01PL2xbJZ5mWQhTuctcLWjGY`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
@@ -26,12 +26,10 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36 builds, Architect reviews | 1a released v18.01. 1b (Listening, Word by Word, Hifz) is PR #2245; asked on 28 Dec to merge main, show the cards in block 3, run qr-verify, and settle "Pause between" and "Revise again" (in the demo, not built) | review #2245 by measurement, release |
-| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01, 2b released v18.02: the page and the word / āyah cards live in block 2 (`lent`, `view`, `back` in `app/js/pc-blocks.js`; `followPcWheel` in the page) | 2c: Note, Writing, Poster and other actions in block 3 with ← back to the wheel; then 2d (Sūrah list, folder tree, blank note), 2e asked first |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36 builds, Architect reviews | 1a released v18.01, the Owner: "Works". 1b (Listening, Word by Word, Hifz) is PR #2245, reviewed at f12198213 on 28 Dec: all suites pass, NOT cleared | wait for its new head with three fixes: (1) on a PC with the Listening card in block 3, Study ▸ Options loses the reciter, repeat and offline controls; (2) `hide()` must not take the live controls out of a mounted card; (3) Play / Pause during a "Pause between" silence. Then release. "Revise again" needs no Rules change (records have no field list) |
+| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01, 2b released v18.02 (`lent`, `view`, `back` in `app/js/pc-blocks.js`; `followPcWheel` in the page). The Owner: "Good Job. Ma Shaa Allah!" | 2c, nothing coded yet: see "J199 stage 2c, the plan" below. Then 2d (Sūrah list, folder tree, blank note), 2e asked first |
 | J196 attempt counting | QR Lead 36 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | review PR #2248 (listening count, stacked on #2245) after #2245; then Related and Connected, reports |
 | J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
-| J179 Asma study time | Architect | the Owner: "Looks good!" (28 Dec) | close in the PMS with the session's one write |
-| J197 bookmarks | Architect | the Owner said yes on 28 Dec; the whole unit opens, still chosen (v18.03) | close in the PMS with the session's one write |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
@@ -51,6 +49,18 @@ Update this file at the end of each job and before you stop.
    run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
    `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
 
+## J199 stage 2c, the plan (28 Dec 2026)
+
+"Clicking any other action opens the act in the 3rd Block. (Example, note, Writing, Poster etc.)" Each with ← back to the wheel.
+- The Note opener (`app/js/note-opener.js`, `#noteOpener`) holds an iframe. **Moving an iframe in the page reloads it and can lose
+  what is being typed**, so never move it into the block: lay it over block 3 (`pcBlocks.cover("wheel")` gives the empty mount) and
+  make it follow that mount's place whenever the blocks are laid out. Hide its own bar and handles there; block 3's title bar
+  names it and carries the ← (today only block 2 has one).
+- Look at the Writing sheet (`openWritingSheetForCurrentUnit`), the Poster and the Notes pane (`openReadNotesPane`) the same way; what
+  has no iframe can be moved. An open Approach Card must come back when the action closes.
+- Tests: extend `pc-blocks-browser.mjs` (147 checks, `--look`, `--prove --pages`). `QR_PC_BLOCKS=1` runs any other suite in the blocks.
+- The clone in a fresh container is shallow: `programme-ledger` then reports "not an ancestor" falsely; trust GitHub's after-merge run.
+
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
 THE OWNER'S RULE (25 Dec 2026): ONE PCF UPDATE PER SESSION.
@@ -65,7 +75,7 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 
 ## Waiting on the Owner (do not nag)
 
-- A look at v18.01 and v18.02: the three blocks on a PC (tap a sūrah, a word, an āyah), the Approach Card on a phone.
+- A look at v18.02 on a PC (tap a sūrah, a word, an āyah) and at v18.03 (a saved page, sūrah or juz bookmark opens whole).
 - A look on a real phone at v16.54 to v16.81.
 - Bangla wording (now including v17.02's 171 Study time lines); archive.org uploads of 3 recitations.
 - The account-save Rules step for Stumble unlocks (Owner Control Gate).
@@ -74,10 +84,11 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 
 ## The Owner's rules to keep
 
+- **Merging needs no permission (28 Dec 2026):** "No permission required for merging. RULE". Details and limits in `CLAUDE.md`.
 - **Merge then check live (26 Dec 2026):** merge a measured-clean change as its own release, tell the Owner what to check on the
   live app, revert if wrong. A change already reported failing still needs its fix first. (Replaces the ABR-before-merge line.)
 
-- **ABR reviews every PR before merge.** Send the repo and PR number to ABR; merge only after
+- **ABR reviews every PR before merge** (replaced on 26 and 28 Dec by the two rules above; kept as history). Send the repo and PR number to ABR; merge only after
   it says CLEAR. The session that wrote a change never reviews it.
 - Building work (code, commits, pushes, merging cleared PRs) needs no permission. Design
   decisions are the Owner's: ask with tick boxes, in plain words.
