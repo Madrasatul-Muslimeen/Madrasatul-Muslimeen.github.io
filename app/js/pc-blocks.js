@@ -32,6 +32,7 @@ export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (poin
 const IDS = ["surah", "approaches", "wheel"];
 const DEFAULT_COLS = { surah: 0.25, approaches: 0.25, wheel: 0.5 };
 const PAGE_COLS = { surah: 0.2, approaches: 0.47, wheel: 0.33 }; // while block 2 holds a page or a card, which needs the room
+const MAP_COLS = { surah: 0.2, approaches: 0.35, wheel: 0.45 }; // stage 2d: the folder tree in block 2, and the Note being written in block 3
 const MIN_W = { surah: 260, approaches: 240, wheel: 420 };
 const MIN_H = 180, BAR = 44, GAP = 8;
 const CLICK_SLOP = 5; // px: a press that moves less than this is a click (collapse), more is a drag (pop out and move)
@@ -56,6 +57,7 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-bar:active { cursor: grabbing; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
 .pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; line-height: 1.15; text-align: start; overflow-wrap: anywhere; cursor: inherit; }
+.pcb-title.pcb-act-name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* a Note's long title: two lines; the Note shows it whole */
 .pcb-btn { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0.45rem; background: transparent; color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; }
 .pcb-btn:hover { background: rgba(255,255,255,0.16); }
 .pcb-title:focus-visible, .pcb-btn:focus-visible { outline: 2px solid #ecd49a; outline-offset: -3px; }
@@ -143,14 +145,14 @@ ${handleCss("pcb-h")}
 `;
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
+const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, mapCols: { ...MAP_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
 
 /** The kept layout, checked field by field: anything missing or damaged falls back to the opening layout. */
 export function readLayout(raw) {
   const s = freshState();
   let k; try { k = JSON.parse(raw || "null"); } catch { return s; }
   if (!k || typeof k !== "object") return s;
-  for (const c of ["cols", "pageCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
+  for (const c of ["cols", "pageCols", "mapCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
   for (const id of IDS) {
     const b = k.blocks?.[id]; if (!b) continue;
     const rect = b.rect && [b.rect.x, b.rect.y, b.rect.w, b.rect.h].every(Number.isFinite) ? { x: b.rect.x, y: b.rect.y, w: b.rect.w, h: b.rect.h } : null;
@@ -179,9 +181,9 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
  * clear; onLanding(): is a screen showing that belongs in the blocks; onEnter() / onLeave(): the caller fills what it must;
  * titles: { id: () => text }; lent: { id: [elements] }, more live elements of that block, first at the back; view(): "" while
  * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; onChange(): a
- * lent element was shown, hidden or redrawn; acts: [{ sel, title(el), titleEl, close, when(el), park }], the windows that open in
- * block 3: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
- * Returns { sync, active, show, cover, uncover, front, isUnder, relayout, state }.
+ * lent element was shown, hidden or redrawn; acts: [{ sel, title(el), titleEl, close, when(el), park, block, onPlace(el, on) }], the
+ * windows that open in block 3 (or in `block`); `onPlace` hears when one is laid over a block and when it is its own window again: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
+ * Returns { sync, active, show, cover, uncover, front, isUnder, holds, relayout, state }.
  */
 export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {}, acts = [] }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
@@ -189,7 +191,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
   let seenView = "", listAt = null; // where the reader left block 2's own list (its elements are redrawn, so kept by class)
   els.approaches.addEventListener("scroll", (e) => { if (on && !view() && !seenView && e.target.className) listAt = { cls: e.target.className, y: e.target.scrollTop }; }, true);
-  const colsKey = () => (view() ? "pageCols" : "cols");
+  const colsKey = () => (top("approaches") ? "mapCols" : view() ? "pageCols" : "cols");
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
 
   function build() {
@@ -211,7 +213,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       el.addEventListener("pointerdown", () => raise(id), true);
       bar.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-pcb-do]")) pressBar(e, id); });
       title.addEventListener("click", (e) => { if (e.detail === 0) toggleMin(id); }); // the keyboard; a mouse press is pressBar()'s
-      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin, back: () => (id === "wheel" ? closeAct() : back()?.go()) })[b.dataset.pcbDo](id)));
+      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin, back: () => (topAct(id) ? closeAct(id) : back()?.go()) })[b.dataset.pcbDo](id)));
       el.querySelectorAll(".pcb-h").forEach((h) => h.addEventListener("pointerdown", (e) => pressHandle(e, id, h.dataset.h)));
       host.appendChild(el);
     });
@@ -355,36 +357,42 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   }
 
-  // ---- the acts laid over block 3 (stage 2c) ----
-  const CARD = "card"; // the lent Approach Card's place in the pile
-  let pile = [], away = []; // what lies over the wheel, the newest last; acts put out of sight while another screen shows
+  // ---- the acts laid over block 3 (stage 2c), and the notebook's folder tree over block 2 (stage 2d) ----
+  const CARD = "card"; // the lent Approach Card's place in block 3's pile
+  const HOLD = ["approaches", "wheel"]; // the blocks an act may lie over
+  const piles = { surah: [], approaches: [], wheel: [] }; // what lies over each block's own content, the newest last
+  let away = [], pageOver = false; // acts put out of sight while another screen shows; block 2's page or card in front of its acts
   const seenActs = new WeakSet(), specOf = new Map();
-  const top = () => pile[pile.length - 1] ?? null;
-  const actEls = () => pile.filter((x) => x !== CARD);
+  const blockOf = (el) => specOf.get(el)?.block ?? "wheel";
+  const top = (id) => (id === "approaches" && pageOver && view() ? null : piles[id][piles[id].length - 1] ?? null);
+  const topAct = (id) => { const x = top(id); return x === CARD ? null : x; };
+  const actEls = () => [...piles.approaches, ...piles.wheel].filter((x) => x !== CARD);
   function watchActs() {
     if (!acts.length) return;
     new MutationObserver(scanActs).observe(document.body, { childList: true });
     // An open window that is opened again (its button pressed while something lies over it) comes to the front.
     document.addEventListener("mm-window-open", (e) => { if (isUnder(e.target)) front(e.target); });
+    // A surah chosen in block 1 opens its page in block 2, in front of a folder tree lying there; ← gives the tree back.
+    els.surah.addEventListener("click", (e) => { if (on && piles.approaches.length && e.target.closest(".rc-row")) { pageOver = true; label(); layout(); } });
     // A window's own bar no longer moves it: the block's does.
     document.addEventListener("pointerdown", (e) => {
       const el = e.target instanceof Element ? e.target.closest(".pcb-act") : null; if (!el) return;
-      raise("wheel");
+      raise(blockOf(el));
       if (e.target.closest(".rnp-bar") && !e.target.closest("button, input, .rnp-results")) e.stopPropagation();
     }, true);
-    window.addEventListener("blur", () => { if (on && document.activeElement?.closest?.(".pcb-act")) raise("wheel"); }); // a press inside its frame
-    // Esc closes the act only when the reader is in block 3; a card open in block 2 keeps its own Esc.
+    window.addEventListener("blur", () => { const el = on && document.activeElement?.closest?.(".pcb-act"); if (el) raise(blockOf(el)); }); // a press inside its frame
+    // Esc closes the act only when the reader is in its block; a card open in block 2 keeps its own Esc.
     document.addEventListener("keydown", (e) => {
-      const el = top();
-      if (e.key !== "Escape" || !on || !el || el === CARD || el.querySelector(":scope > .wp, .no-attach:not([hidden])") || e.target.closest?.(".rnp-find")) return;
-      const at = document.activeElement, here = el.contains(at) || parts.wheel.el.contains(at) || ((!at || at === document.body) && !view());
-      if (!here || (full && full !== "wheel")) return;
-      e.preventDefault(); e.stopImmediatePropagation(); closeAct();
+      if (e.key !== "Escape" || !on || e.target.closest?.(".rnp-find")) return;
+      const at = document.activeElement, idle = (!at || at === document.body) && !view();
+      const id = ["wheel", "approaches"].find((x) => { const el = topAct(x); return el && (el.contains(at) || parts[x].el.contains(at) || idle); });
+      if (!id || (full && full !== id) || topAct(id).querySelector(":scope > .wp, .no-attach:not([hidden])")) return;
+      e.preventDefault(); e.stopImmediatePropagation(); closeAct(id);
     }, true);
   }
-  /** Reads off the page which act windows are open; one that opened goes on top, one that closed leaves the pile. */
+  /** Reads off the page which act windows are open; one that opened goes on top, one that closed leaves its pile. */
   function scanActs() {
-    let changed = false, opened = null;
+    let opened = null; const gone = [];
     for (const spec of acts) {
       const el = document.querySelector(spec.sel); if (!el) continue;
       specOf.set(el, spec);
@@ -393,50 +401,58 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
         new MutationObserver(scanActs).observe(el, { attributes: true, attributeFilter: ["hidden", "data-mm-min"] });
         const name = spec.titleEl && el.querySelector(spec.titleEl); if (name) new MutationObserver(() => { if (on) label(); }).observe(name, { childList: true, characterData: true, subtree: true });
       }
-      if (on && !pile.includes(el) && !el.hidden && !el.hasAttribute("data-mm-min") && (spec.when?.(el) ?? true)) { pile.push(el); opened = el; changed = true; }
+      if (on && !actEls().includes(el) && !el.hidden && !el.hasAttribute("data-mm-min") && (spec.when?.(el) ?? true)) { piles[blockOf(el)].push(el); if (blockOf(el) === "approaches") pageOver = false; spec.onPlace?.(el, true); opened = el; }
     }
-    const gone = actEls().filter((el) => !el.isConnected || el.hidden || el.hasAttribute("data-mm-min"));
-    for (const el of gone) { release(el); changed = true; }
-    pile = pile.filter((x) => !gone.includes(x)); away = away.filter((el) => el.isConnected && !el.hidden);
-    if (!changed || !on) return;
-    if (opened) { opened.classList.add("pcb-act"); show("wheel"); } else { label(); layout(); }
-    if (opened) focusAct(opened);
-    else if (!top() && gone.length) giveScroll("wheel");
+    for (const el of actEls()) if (!el.isConnected || el.hidden || el.hasAttribute("data-mm-min")) { gone.push(el); release(el); }
+    for (const id of HOLD) piles[id] = piles[id].filter((x) => !gone.includes(x));
+    away = away.filter((el) => el.isConnected && !el.hidden);
+    if (!(opened || gone.length) || !on) return;
+    if (opened) { opened.classList.add("pcb-act"); show(blockOf(opened)); focusAct(opened); return; }
+    label(); layout();
+    for (const id of new Set(gone.map(blockOf))) if (!top(id)) giveScroll(id);
   }
   /** The window put the focus on its own ✕, which the block's ← stands for now. */
   function focusAct(el) {
-    requestAnimationFrame(() => { const at = document.activeElement; if (top() === el && (!at || at === document.body || (el.contains(at) && !at.getClientRects().length))) parts.wheel.el.querySelector('[data-pcb-do="back"]').focus({ preventScroll: true }); });
+    requestAnimationFrame(() => { const at = document.activeElement, id = blockOf(el); if (top(id) === el && (!at || at === document.body || (el.contains(at) && !at.getClientRects().length))) parts[id].el.querySelector('[data-pcb-do="back"]').focus({ preventScroll: true }); });
   }
-  function release(el) { el.classList.remove("pcb-act", "pcb-act-under"); for (const k of ["x", "y", "w", "h", "z"]) el.style.removeProperty(`--pcb-${k}`); }
+  function release(el) { el.classList.remove("pcb-act", "pcb-act-under"); for (const k of ["x", "y", "w", "h", "z"]) el.style.removeProperty(`--pcb-${k}`); specOf.get(el)?.onPlace?.(el, false); }
   /** Leaving the blocks: for a smaller window each act is its own window again; for another screen it steps aside, and comes back with the blocks. */
   function dropActs() {
     const aside = mq.matches && !onLanding();
-    const els = actEls(); pile = pile.filter((x) => x === CARD);
-    for (const el of els) {
+    const list = actEls(); piles.approaches = []; piles.wheel = piles.wheel.filter((x) => x === CARD); pageOver = false;
+    for (const el of list) {
       release(el);
       if (!aside) continue;
       away.push(el);
       if (specOf.get(el).park) el.classList.add("pcb-act-under"); else collapseWindow(el);
     }
   }
-  function closeAct() { const el = top(); if (el && el !== CARD) el.querySelector(specOf.get(el).close)?.click(); }
+  function closeAct(id) { const el = topAct(id); if (el) el.querySelector(specOf.get(el).close)?.click(); }
   /** Brings an act that lies under another one to the front. */
   function front(el) {
     if (away.includes(el)) { away = away.filter((x) => x !== el); el.classList.remove("pcb-act-under"); restoreWindow(el); return true; } // asked for on another screen
-    if (!on || !pile.includes(el)) return false; pile = [...pile.filter((x) => x !== el), el]; show("wheel"); return true;
+    const id = blockOf(el);
+    if (!on || !piles[id].includes(el)) return false;
+    piles[id] = [...piles[id].filter((x) => x !== el), el]; if (id === "approaches") pageOver = false;
+    show(id); return true;
   }
-  function isUnder(el) { return on && pile.includes(el) && top() !== el; }
+  function isUnder(el) { return on && actEls().includes(el) && top(blockOf(el)) !== el; }
+  /** Is anything of this kind lying over the block? */
+  function holds(id) { return on && piles[id].some((x) => x !== CARD); }
   const EDGE = 8; // px: the block's own sides stay in reach of the mouse beside the act
   function placeActs() {
-    const { body, el: block } = parts.wheel, head = top(), hidden = state.blocks.wheel.mode === "min" && full !== "wheel";
-    const act = head && head !== CARD; body.classList.toggle("pcb-acting", !!act); body.inert = !!act;
-    const r = body.getBoundingClientRect();
-    for (const el of actEls()) {
-      el.classList.add("pcb-act"); el.classList.toggle("pcb-act-under", el !== head || hidden);
-      if (hidden || !r.width) continue; // collapsed, or the page is being printed: it keeps its size, so nothing in it is laid out again
-      const px = { x: r.left + EDGE, y: r.top, w: r.width - 2 * EDGE, h: r.height - EDGE };
-      for (const k of Object.keys(px)) el.style.setProperty(`--pcb-${k}`, `${Math.round(px[k])}px`);
-      el.style.setProperty("--pcb-z", block.style.zIndex);
+    for (const id of HOLD) {
+      const { body, el: block } = parts[id], head = topAct(id), hidden = state.blocks[id].mode === "min" && full !== id;
+      body.classList.toggle("pcb-acting", !!head); body.inert = !!head;
+      const r = body.getBoundingClientRect();
+      for (const el of piles[id]) {
+        if (el === CARD) continue;
+        el.classList.add("pcb-act"); el.classList.toggle("pcb-act-under", el !== head || hidden);
+        if (hidden || !r.width) continue; // collapsed, or the page is being printed: it keeps its size, so nothing in it is laid out again
+        const px = { x: r.left + EDGE, y: r.top, w: r.width - 2 * EDGE, h: r.height - EDGE };
+        for (const k of Object.keys(px)) el.style.setProperty(`--pcb-${k}`, `${Math.round(px[k])}px`);
+        el.style.setProperty("--pcb-z", block.style.zIndex);
+      }
     }
   }
   const actTitle = (el) => specOf.get(el).title(el);
@@ -465,26 +481,31 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     }
     stack(); placeActs();
   }
+  function noteView() {
+    if (view() !== seenView) {
+      seenView = view(); pageOver = !!seenView; // a page or a card opened just now is in front of a folder tree in block 2
+      // Under a page the list is laid out wider and may not need to scroll at all, so its place is given back when it returns.
+      if (!seenView) requestAnimationFrame(() => { for (const n of els.approaches.querySelectorAll("*")) if (n.className === listAt?.cls) n.scrollTop = listAt.y; });
+    }
+  }
   function label() {
     const set = (b, icon, text, pressed) => { b.textContent = icon; b.title = text; b.setAttribute("aria-label", text); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); };
+    noteView();
     for (const id of IDS) {
-      const { el, title } = parts[id], b = state.blocks[id], name = id === "wheel" && top() && top() !== CARD ? actTitle(top()) : titles[id]();
-      title.textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
+      const { el, title } = parts[id], b = state.blocks[id], name = topAct(id) ? actTitle(topAct(id)) : titles[id]();
+      (title.firstElementChild ?? title.appendChild(document.createElement("span"))).textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
+      title.classList.toggle("pcb-act-name", !!topAct(id));
       title.setAttribute("aria-expanded", String(b.mode !== "min")); el.setAttribute("aria-label", name);
       set(el.querySelector('[data-pcb-do="pop"]'), b.mode === "float" ? "⊡" : "⧉", b.mode === "float" ? t("Put back in the page") : t("Pop out"), b.mode === "float");
       set(el.querySelector('[data-pcb-do="full"]'), full === id ? "🗗" : "⛶", full === id ? t("Exit full screen") : t("Full screen"), full === id);
       set(el.querySelector('[data-pcb-do="min"]'), "–", t("Collapse"));
     }
-    if (view() !== seenView) {
-      seenView = view();
-      // Under a page the list is laid out wider and may not need to scroll at all, so its place is given back when it returns.
-      if (!seenView) requestAnimationFrame(() => { for (const n of els.approaches.querySelectorAll("*")) if (n.className === listAt?.cls) n.scrollTop = listAt.y; });
-    }
     parts.approaches.el.dataset.view = seenView;
-    const way = back(), backBtn = parts.approaches.el.querySelector('[data-pcb-do="back"]');
-    backBtn.hidden = !way; if (way) set(backBtn, "←", way.label);
-    const under = pile[pile.length - 2], actBack = parts.wheel.el.querySelector('[data-pcb-do="back"]');
-    actBack.hidden = !top() || top() === CARD;
+    const tree = topAct("approaches"), under2 = !tree && piles.approaches[piles.approaches.length - 1];
+    const way = tree ? { label: view() ? t("Back") : `${t("Back")} · ${t("Approaches")}` } : back(), backBtn = parts.approaches.el.querySelector('[data-pcb-do="back"]');
+    backBtn.hidden = !way; if (way) set(backBtn, "←", under2 && view() === "page" ? t("Back to {unit}", { unit: actTitle(under2) }) : way.label);
+    const under = piles.wheel[piles.wheel.length - 2], actBack = parts.wheel.el.querySelector('[data-pcb-do="back"]');
+    actBack.hidden = !topAct("wheel");
     if (!actBack.hidden) set(actBack, "←", !under ? t("Back to the wheel") : under === CARD ? t("Back to the Approach Card") : t("Back to {unit}", { unit: actTitle(under) }));
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
     strip.querySelector("[data-pcb-reset]").textContent = `↺ ${t("Reset layout")}`;
@@ -497,7 +518,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   /** Lends a block: returns an empty element that fills it, over what it holds. null when the blocks are not on. */
   function cover(id) {
     if (!on) return null;
-    if (id === "wheel") pile = [...pile.filter((x) => x !== CARD), CARD]; // the card asked for is in front of an act already open
+    if (id === "wheel") piles.wheel = [...piles.wheel.filter((x) => x !== CARD), CARD]; // the card asked for is in front of an act already open
     show(id);
     let c = parts[id].body.querySelector(":scope > .pcb-cover");
     if (!c) { holdScroll(id); c = document.createElement("div"); c.className = "pcb-cover"; parts[id].body.appendChild(c); }
@@ -507,12 +528,12 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function uncover(id) {
     const c = parts[id]?.body.querySelector(":scope > .pcb-cover");
     if (!c) return false;
-    c.remove(); if (id === "wheel") pile = pile.filter((x) => x !== CARD);
+    c.remove(); if (id === "wheel") piles.wheel = piles.wheel.filter((x) => x !== CARD);
     if (on) { label(); layout(); giveScroll(id); }
     return true;
   }
 
   mq.addEventListener("change", sync);
   window.addEventListener("resize", () => { if (on) layout(); });
-  return { sync, active: () => on, show, cover, uncover, front, isUnder, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
+  return { sync, active: () => on, show, cover, uncover, front, isUnder, holds, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
 }

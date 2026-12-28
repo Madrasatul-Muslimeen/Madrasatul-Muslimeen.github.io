@@ -11,8 +11,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 let failed = [], passed = 0;
 const record = (n, ok, d = "") => { if (ok) { passed++; console.log(`  PASS  ${n}`); } else { failed.push(n); console.log(`  FAIL  ${n} ${typeof d === "string" ? d : JSON.stringify(d)}`); } };
 
-async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, file = null, touch = false } = {}) {
-  const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h }, pcBlocks: true });
+async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, file = null, seed = "", touch = false } = {}) {
+  const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h }, pcBlocks: true, extraSeedJs: seed });
   if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch { /* */ } }, look);
   if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
   if (pageHtml) await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }));
@@ -472,8 +472,143 @@ async function actions(edits = null, check = record) {
   }));
 }
 
+const MAP_SEED = `
+(function () {
+  window.__stubApplyBatches = true; window.__stubRecordTxData = true;
+  var own = { tenantId: "t1", ownerPersonId: "p1", ownerUid: "test-uid", schemaVersion: 1 };
+  function ts(d) { return { toDate: function () { return new Date(d || "2026-09-01T10:00:00Z"); }, toMillis: function () { return new Date(d || "2026-09-01T10:00:00Z").getTime(); } }; }
+  DATA.noteFolders = []; DATA.notes = []; DATA.notePlacements = []; DATA.noteRevisions = []; DATA.noteSections = []; DATA.noteTags = []; DATA.noteTagLinks = []; DATA.noteLinks = [];
+  function F(id, name, parent, order) { DATA.noteFolders.push(Object.assign({ _id: "t1__" + id, folderId: id, name: name, parentFolderId: parent, semanticRole: "user", order: order, status: "active", updatedAt: ts() }, own)); }
+  function N(id, title, day) { DATA.notes.push(Object.assign({ _id: "t1__" + id, noteId: id, title: title, bodyHtml: "<p>" + title + " body.</p>", currentRevisionId: "rev-" + id, status: "active", pinned: false, createdAt: ts("2026-08-0" + day + "T09:00:00Z"), updatedAt: ts("2026-09-0" + day + "T10:00:00Z") }, own)); }
+  function P(id, note, folder, order) { DATA.notePlacements.push(Object.assign({ _id: "t1__" + id, placementId: id, noteId: note, folderId: folder, order: order, status: "active" }, own)); }
+  // a real-length folder name, as the Owner's own tree has
+  F("fA", "(03) (000 - 000) :|: Mapping My Journey :|:", null, 0); F("fB", "(04) (001 - 010) Mindfulness (TAQWA) - :|: Being MINDFUL is the KEY :|:", null, 1);
+  N("n1", "Mapping My Journey - A bird's-eye view of WHERE you STAND, Where you LACK and Where you NEED to WORK on your Deen", 1); N("n2", "Not only acquiring knowledge but remaining FOCUSed is the KEY to Jannah", 2);
+  P("p1", "n1", "fA", 0); P("p2", "n2", "fA", 1);
+})();`
+
+// Stage 2d: "When the notebook is opened ... The Folder tree on the left and the Blank note block on the right", "1st block Surah list."
+async function map(edits = null, check = record) {
+  await Promise.all((edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"], [1920, 1080, "en"]]).map(async ([w, h, lang]) => {
+    const at = `map ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, seed: MAP_SEED, code: edits?.blocks ?? null, page: edits?.page ?? null, file: edits?.file ?? null });
+    if (edits?.map) await ctx.route("**/app/journey-map.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: edits.map }));
+    page.setDefaultTimeout(9000);
+    const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+    const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb4-${n}-${lang}-${w}.png` }); };
+    const see = () => page.evaluate(() => {
+      const one = (id, sel) => { const B = document.querySelector(`[data-pcb="${id}"]`), e = document.querySelector(sel), k = B.querySelector(".pcb-body").getBoundingClientRect(), r = e?.getBoundingClientRect(), hit = r && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2), b = B.querySelector('[data-pcb-do="back"]');
+        return { ok: !!hit && e.contains(hit) && r.left >= k.left && r.right <= k.right && k.width - r.width <= 20 && k.height - r.height <= 12, title: B.querySelector(".pcb-title").textContent, back: b.hidden ? "" : b.title }; };
+      const w = document.querySelector("#wheelContainer svg");
+      return { on: document.body.classList.contains("pc-blocks"), tree: one("approaches", "#journeyTray"), note: one("wheel", "#noteOpener"), surah: !!document.querySelector('[data-pcb="surah"] .rc-row')?.getClientRects().length, view: document.querySelector('[data-pcb="approaches"]').dataset.view, wheel: !!w && getComputedStyle(w).visibility !== "hidden" && w.getClientRects().length > 0, list: !!document.querySelector("#wheelSidebarContainer .ways-list")?.getClientRects().length && getComputedStyle(document.querySelector("#wheelSidebarContainer .ways-list")).visibility !== "hidden", side: document.documentElement.scrollWidth - innerWidth };
+    });
+    const fr = async (sel) => (await page.waitForSelector(`${sel} iframe`, { state: "attached" })).contentFrame();
+    const back = async (id) => { await page.click(act(id, "back")); await page.waitForTimeout(700); };
+    await page.evaluate(() => document.getElementById("tabJourneyBtn").click()); await page.waitForSelector("#noteOpener:not([hidden])");
+    let tree = await fr("#journeyTray"), note = await fr("#noteOpener");
+    await tree.waitForSelector('.folder-row[data-folder-id="fA"] [data-folder-name]', { timeout: 15000 }); await note.waitForSelector("#blankSheet, [data-edit-body]", { timeout: 15000 }); await page.waitForTimeout(500);
+    let s = await see(); await shot("open");
+    check(`${at}: The Map opens as the folder tree in block 2 and a blank sheet in block 3, the Surah list stays`, s.on && s.tree.ok && s.note.ok && s.surah && s.tree.title.length > 2 && s.tree.back && s.note.back && s.side <= 0, s);
+    const cut = await Promise.all([tree, note].map((f) => f.evaluate(() => [document.documentElement.scrollWidth - document.documentElement.clientWidth, document.documentElement.clientWidth]))); check(`${at}: neither runs off its block`, cut.every((c) => c[0] <= 0), cut);
+    const log = (f) => f.evaluate(() => JSON.stringify(window.__fsLog ?? [])), nl = await log(note), tl = await log(tree); // the tree's own log is the positive control
+    check(`${at}: the blank sheet has read no Notes and made nothing yet`, /notePlacements/.test(tl) && !/notePlacements/.test(nl) && await note.evaluate(() => document.getElementById("notePane").hidden), nl.slice(0, 300));
+    // a Note chosen in the tree opens in block 3
+    await tree.click('.folder-row[data-folder-id="fA"] [data-folder-name]'); await tree.waitForSelector('#folderNotes [data-note-id="n1"] [data-note-open]'); await tree.click('#folderNotes [data-note-id="n1"] [data-note-open]');
+    const body = (f) => f.evaluate(() => ({ open: !document.getElementById("notePane").hidden, text: document.getElementById("notePane").textContent.includes("WHERE you STAND"), text2: document.getElementById("notePane").textContent.includes("FOCUSed"), blank: !!document.getElementById("blankSheet"), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    await note.waitForFunction(() => !document.getElementById("notePane").hidden).catch(() => {}); await page.waitForTimeout(500);
+    let b = await body(note), t2 = await body(tree); s = await see(); await shot("note");
+    check(`${at}: a Note pressed in the tree opens in block 3, and the tree keeps its list`, b.open && b.text && !b.blank && b.over <= 0 && !t2.open && s.tree.ok && s.note.ok && s.note.title.length > 5, [b, t2, s]);
+    check(`${at}: the Note's block is the widest, and its long title keeps to the bar's own height`, await page.evaluate(() => { const r = (i, q = "") => document.querySelector(`[data-pcb="${i}"]${q}`).getBoundingClientRect(); return r("wheel").width > r("approaches").width && r("wheel", " .pcb-bar").height <= 46; }));
+    // written there, seen in the tree
+    await note.waitForFunction(() => { const e = document.querySelector("[data-pane-edit-toggle]"); return e && !e.disabled; }).catch(() => {}); await page.waitForTimeout(600);
+    await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-title], [data-edit-body]"); 
+    const titled = await note.evaluate(() => { const i = document.querySelector("#notePane input[data-edit-title], #notePane [data-edit-title]"); if (!i) return false; i.focus(); if ("value" in i) i.value = "Renamed beside the tree"; else i.textContent = "Renamed beside the tree"; i.dispatchEvent(new Event("input", { bubbles: true })); return true; });
+    await note.click('[data-nn-tool="edit"]'); await tree.waitForFunction(() => document.getElementById("folderNotes").textContent.includes("Renamed beside the tree"), null, { timeout: 6000 }).catch(() => {});
+    check(`${at}: a title changed in block 3 is in the tree's list at once, and in the block's title`, titled && await tree.evaluate(() => document.getElementById("folderNotes").textContent.includes("Renamed beside the tree")) && await page.waitForFunction(() => /Renamed/.test(document.querySelector('[data-pcb="wheel"] .pcb-title').textContent), null, { timeout: 3000 }).then(() => true, () => false), [titled, (await see()).note.title]);
+    // another Note while one is being written
+    await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-body]"); await note.evaluate(() => { const e = document.querySelector("[data-edit-body]"); e.focus(); document.execCommand("insertText", false, "Kept words "); });
+    await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await note.waitForFunction(() => document.getElementById("notePane").textContent.includes("FOCUSed")).catch(() => {}); await page.waitForTimeout(500);
+    b = await body(note); check(`${at}: another Note takes its place in the same window`, b.open && b.text2 && !b.text, b);
+    await tree.click('#folderNotes [data-note-id="n1"] [data-note-open]'); await page.waitForTimeout(900);
+    check(`${at}: and what was being written in the first one was saved`, await note.evaluate(() => document.getElementById("notePane").textContent.includes("Kept words")));
+    // a save that fails keeps the Note, its words and the editor where they are
+    await note.waitForFunction(() => { const e = document.querySelector("[data-pane-edit-toggle]"); return e && !e.disabled; }).catch(() => {}); await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-body]");
+    await note.evaluate(() => { window.__stubFailTx = true; const e = document.querySelector("[data-edit-body]"); e.focus(); document.execCommand("insertText", false, "Not saved words "); });
+    await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await page.waitForTimeout(1500);
+    const held = await note.evaluate(() => document.getElementById("notePane").textContent.includes("Not saved words")), told = await page.evaluate(() => { const m = document.querySelector("#noteOpener .no-msg"); return !m.hidden && m.textContent.length > 5; });
+    check(`${at}: if it cannot be saved it stays open, and the reader is told`, held && told && !(await body(note)).text2, [held, told]);
+    await note.evaluate(() => { window.__stubFailTx = false; }); await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await page.waitForTimeout(1200); await tree.click('#folderNotes [data-note-id="n1"] [data-note-open]'); await page.waitForTimeout(900);
+    // a surah: the page is in front of the tree, ← gives the tree back where it was
+    await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]'); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"] #readView:not([hidden]) [data-ayah-marker]')); await page.waitForTimeout(600); s = await see();
+    check(`${at}: a surah opens its page in block 2 in front of the tree, the Note stays`, !s.tree.ok && s.view === "page" && s.note.ok && s.tree.back.length > 2, s);
+    await back("approaches"); s = await see();
+    check(`${at}: ← gives the tree back, its list still open`, s.tree.ok && s.view === "" && await tree.evaluate(() => document.getElementById("noteLayout").classList.contains("list-open")), s);
+    // ← on the Note: the wheel; the tree stays; then a Note again
+    await back("wheel"); s = await see(); check(`${at}: ← on the Note gives the wheel, the tree stays`, s.wheel && s.tree.ok && !s.note.ok, s);
+    await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await page.waitForSelector("#noteOpener:not([hidden])"); note = await fr("#noteOpener"); await note.waitForFunction(() => document.getElementById("notePane") && !document.getElementById("notePane").hidden).catch(() => {});
+    check(`${at}: a Note pressed then opens block 3 again`, (await body(note)).text2 && (await see()).note.ok);
+    // Explore and back
+    await page.evaluate(() => document.getElementById("tabExploreBtn").click()); await page.waitForTimeout(600); const ex = await page.evaluate(() => ["journeyTray", "noteOpener"].map((i) => document.getElementById(i).getClientRects().length));
+    await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(900); s = await see();
+    check(`${at}: on another screen both step aside`, ex.every((x) => !x), ex);
+    check(`${at}: coming back gives the tree and the Note back`, s.tree.ok && s.note.ok && (await body(note)).text2, s);
+    await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(500); s = await see();
+    check(`${at}: Approach then shows the Approaches again, the Note is kept`, !s.tree.ok && s.list && s.note.ok, s);
+    await back("wheel");
+    // the blank sheet: typing starts the Note, nothing typed is lost, and the tree shows it
+    await page.evaluate(() => document.getElementById("tabJourneyBtn").click()); await page.waitForSelector("#noteOpener:not([hidden])"); tree = await fr("#journeyTray"); note = await fr("#noteOpener");
+    await tree.waitForSelector('.folder-row[data-folder-id="fA"]', { timeout: 15000 }); await note.waitForSelector("#blankSheet", { timeout: 15000 }); await page.waitForTimeout(500);
+    await note.focus("#blankSheet"); await page.keyboard.type("Salam", { delay: 25 }); await note.waitForSelector("[data-edit-body]", { timeout: 9000 }).catch(() => {}); await page.waitForTimeout(700);
+    check(`${at}: typing on the blank sheet makes the Note and keeps every letter`, await note.evaluate(() => /Salam/.test(document.querySelector("[data-edit-body]")?.textContent ?? "")), await note.evaluate(() => document.querySelector("[data-edit-body]")?.textContent ?? "no editor"));
+    await tree.click('.folder-row[data-folder-id="fA"] [data-folder-name]').catch(() => {}); await page.waitForTimeout(1500);
+    check(`${at}: the new Note is in the tree's folder`, await tree.evaluate(() => document.querySelectorAll("#folderNotes [data-note-leaf]").length) === 3, await tree.evaluate(() => document.querySelectorAll("#folderNotes [data-note-leaf]").length)); await shot("new");
+    // ← on the tree with a blank sheet beside it: both go
+    await back("wheel"); await back("approaches"); s = await see(); check(`${at}: ← on the tree gives the Approaches back`, !s.tree.ok && s.list && s.wheel, s);
+    await page.evaluate(() => document.getElementById("tabJourneyBtn").click()); await page.waitForTimeout(1500); await back("approaches"); s = await see();
+    check(`${at}: closing the tree closes an untouched blank sheet with it`, !s.tree.ok && !s.note.ok && s.wheel && s.list, s);
+    // narrower: the notebook is one window again, and a Note opens in it
+    await page.evaluate(() => document.getElementById("tabJourneyBtn").click()); tree = await fr("#journeyTray"); await tree.waitForSelector('.folder-row[data-folder-id="fA"] [data-folder-name]', { timeout: 15000 }); await page.waitForTimeout(500);
+    await page.setViewportSize({ width: 1060, height: h }); await page.waitForTimeout(600); await page.evaluate(() => { const c = document.querySelector("#noteOpener:not([hidden]) .no-close"); c?.click(); }); await page.waitForTimeout(500);
+    await tree.click('.folder-row[data-folder-id="fA"] [data-folder-name]'); await tree.click('#folderNotes [data-note-id="n1"] [data-note-open]'); await page.waitForTimeout(700);
+    check(`${at}: narrower than the blocks the notebook is one window and holds its own Note`, (await body(tree)).open && await page.evaluate(() => !/pcb/.test(document.getElementById("journeyTray").className) && document.querySelector("#journeyTray .jt-close").getClientRects().length > 0));
+    check(`${at}: no page errors`, errors.length === 0, errors);
+    await ctx.close();
+  }));
+}
+
+if (process.argv.includes("--map") && !process.argv.includes("--prove")) { await map(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--acts") && !process.argv.includes("--prove")) { await actions(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--look")) { await pages(); await browser.close(); process.exit(failed.length ? 1 : 0); }
+if (process.argv.includes("--prove") && process.argv.includes("--map")) { // one break at a time, in the served copy only
+  const F = (f) => fs.readFileSync(f, "utf8"), jm = F("app/journey-map.html"), html = F("app/quranrevival.html"), tray = F("app/js/journey-tray.js");
+  const M = [
+    ["blocks", "the tree goes to block 3", 'specOf.get(el)?.block ?? "wheel"', '"wheel"', "The Map opens as"],
+    ["blocks", "a surah's page stays behind the tree", "{ pageOver = true; label(); layout(); }", "{}", "in front of the tree", ["      seenView = view(); pageOver = !!seenView;", "      seenView = view();"]],
+    ["blocks", "a long title grows the bar", "-webkit-line-clamp: 2;", "-webkit-line-clamp: 9;", "long title"],
+    ["page", "no blank sheet", 'if (!pcBlocks.holds("wheel")) openNewNoteHere({ blank: true', 'if (false) openNewNoteHere({ blank: true', "The Map opens as|stopped"],
+    ["page", "the blank Note is made at once", "openNewNoteHere({ blank: true,", "openNewNoteHere({ blank: false,", "made nothing yet"],
+    ["page", "Approach leaves the tree", 'if (pcBlocks?.holds("approaches")) trayMod?.closeJourneyTray();', "", "Approach then shows"],
+    ["page", "an untouched blank sheet is left behind", "if (noteOpenerMod?.isBlankSheet()) noteOpenerMod.closeNewNote({ quiet: true });", "", "untouched blank"],
+    ["map", "a Note opens inside the tree", "if (sideMode) { openBeside(noteId); return; }", "", "opens in block 3, and the tree"],
+    ["map", "the tree is not told of a change", "function tellBeside(n) {", "function tellBeside(n) { return;", "in the tree's list at once"],
+    ["map", "what was being written is dropped", "if (paneView.noteId !== null && !(await closeNewNote()))", "if (false)", "if it cannot be saved"],
+    ["map", "typed letters are lost", 'document.execCommand("insertText", false, typedEarly);', "", "keeps every letter"],
+    ["page", "the tree keeps sending Notes away when narrow", "onPlace: (el, on) => trayMod?.setJourneySide(on)", "onPlace: () => {}", "one window and holds its own Note", null, ["journey-tray.js", tray.replace("else setJourneySide(false, ev.data.noteId);", "")]],
+  ];
+  let bad = 0;
+  const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7), L = only ? M.filter((m) => new RegExp(only).test(m[1])) : M;
+  const run = async ([where, name, from, to, want, also, file]) => {
+    let src = { blocks: SRC, page: html, map: jm }[where];
+    if (src.split(from).length !== 2) { console.log(`  UNPROVEN ${name}: anchor not found once`); bad++; return; }
+    src = src.replace(from, () => to); if (also && src.includes(also[0])) src = src.replace(also[0], () => also[1]);
+    const fails = []; let threw = "";
+    await map({ [where]: src, file }, (n, ok) => { if (!ok) fails.push(n); }).catch((x) => { threw = `stopped: ${String(x.message).split("\n")[0]}`; });
+    const hit = [...fails, threw].some((n) => new RegExp(want).test(n)); if (!hit) bad++;
+    console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"} ${name} -> ${fails.slice(0, 3).join(" | ") || "nothing failed"} ${threw.slice(0, 100)}`);
+  };
+  for (let i = 0; i < L.length; i += 4) await Promise.all(L.slice(i, i + 4).map(run));
+  await browser.close(); process.exit(bad ? 1 : 0);
+}
 if (process.argv.includes("--prove") && process.argv.includes("--acts")) { // one break at a time, in the served copy only
   const html = fs.readFileSync("app/quranrevival.html", "utf8"), ws = fs.readFileSync("app/js/writing-sheet.js", "utf8"), mm = fs.readFileSync("app/js/minimise.js", "utf8");
   const M = [

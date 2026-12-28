@@ -1525,6 +1525,9 @@ export const BN = {
   "Only you can ever see these — never shown to the student, guardian, or anyone else.":
     "এগুলো কেবল আপনিই দেখতে পাবেন — শিক্ষার্থী, অভিভাবক বা অন্য কাউকে কখনোই দেখানো হয় না।",
   "New note": "নতুন নোট",
+  "Press here, or just type, to start a new Note in the chosen folder.": "বেছে নেওয়া ফোল্ডারে নতুন নোট শুরু করতে এখানে চাপুন, অথবা সরাসরি লিখুন।",
+  "Making your Note…": "আপনার নোট তৈরি হচ্ছে…",
+  "That Note could not be opened just now. Please try again.": "নোটটি এই মুহূর্তে খোলা গেল না। অনুগ্রহ করে আবার চেষ্টা করুন।",
   // "About" alone is the nav's own About PAGE (পরিচিতি). Here it labels
   // "about WHICH student", so it carries a context suffix -- the first real
   // use of the mechanism i18n.js reserved for exactly this collision.

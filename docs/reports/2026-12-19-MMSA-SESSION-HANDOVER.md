@@ -14,20 +14,21 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (28 Dec 2026, about 08:10 UTC)
+## Where things stand (28 Dec 2026, about 09:20 UTC)
 
-- **Live:** v18.04 on `main`. **Next free version: 18.05** (re-read `main`).
+- **Live:** v18.05 on `main`. **Next free version: 18.06** (re-read `main`).
 - **Architect:** `session_01PL2xbLcTiaB3CnKWj4BUVt` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 36 (`session_01PL2xbJZ5mWQhTuctcLWjGY`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
-## Job register (every open job; updated 28 Dec 2026, about 08:10 UTC)
+## Job register (every open job; updated 28 Dec 2026, about 09:20 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36 builds, Architect reviews | 1a released v18.01, the Owner: "Works". 1b (Listening, Word by Word, Hifz) is PR #2245, reviewed at f12198213 on 28 Dec: all suites pass, NOT cleared | wait for its new head with three fixes: (1) on a PC with the Listening card in block 3, Study ▸ Options loses the reciter, repeat and offline controls; (2) `hide()` must not take the live controls out of a mounted card; (3) Play / Pause during a "Pause between" silence. Then release. "Revise again" needs no Rules change (records have no field list) |
-| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a v18.01, 2b v18.02, 2c v18.04 (#2251: Note, Notes pane, Writing sheet, Poster in block 3; `acts` in `app/js/pc-blocks.js`) | 2d: the notebook (block 1 Sūrah list, block 2 folder tree, block 3 blank note), see "J199 stage 2d" below. 2e asked first |
+| **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
+| **J198 stage 1c** (Reading, Meaning, Writing, Grammar, Journaling) | QR Lead 36 | PR #2252, stacked on #2248 on #2245 | review after #2248; on the PC blocks the card must not hide for its Writing and Note tools |
 | J196 attempt counting | QR Lead 36 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | review PR #2248 (listening count, stacked on #2245) after #2245; then Related and Connected, reports |
 | J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
@@ -49,17 +50,16 @@ Update this file at the end of each job and before you stop.
    run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
    `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
 
-## J199 stage 2d, what is known (28 Dec 2026)
+## J199, how the blocks hold windows (28 Dec 2026)
 
-The Owner: "When the notebook is opened, it opens with 2 blocks: The Folder tree on the left and the Blank note block on the right",
-corrected the same day: block 1 keeps the Sūrah list. So: folder tree in block 2, blank note in block 3.
-- The notebook is `journey-map.html` in the Journey tray (`journey-tray.js`). Its folder tree and its Note are one page in one frame. Today the
-  tray opens in block 3 only when it opens one Note (`when` in the `acts` list); The Map still opens the tray as a floating window.
-- **Never move an iframe in the page: it reloads and loses typing.** An act stays where it lives and is laid over its block (`.pcb-act`).
-- Tests: `pc-blocks-browser.mjs --acts` (114 checks, `--prove --acts [--only=NAME]`), plain (147), `--look`. `QR_PC_BLOCKS=1` runs any other suite in the blocks.
+- **Never move an iframe in the page: it reloads and loses typing.** A window stays where it lives and is laid over its block (`.pcb-act`; the
+  `acts` list in `quranrevival.html`, `block: "approaches"` for the tree). The Map is two pages: the tree (`side=1`) and the Note window (`new=1`,
+  `lazy=1` for the blank sheet); they keep in step on a BroadcastChannel (`pair`).
+- Tests: `pc-blocks-browser.mjs --acts` (114) and `--map` (66), each with `--prove [--only=NAME]`, plain (147), `--look`. `QR_PC_BLOCKS=1` runs any other suite in the blocks.
 - The clone in a fresh container is shallow: `programme-ledger` then reports "not an ancestor" falsely; trust GitHub's after-merge run.
 - A fresh container has no `node_modules`: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright` (git-ignored).
-- Red on `main` too, not from v18.04: `read-note-pane-units-browser`, `unit-card-browser`, `ayah-action-sheet-boundary` (1).
+- Red on `main` too, not from v18.04: `read-note-pane-units-browser`, `unit-card-browser`, `ayah-action-sheet-boundary` (1), `journey-note-pane-browser` (12: Move to… and the folder chips),
+  `journey-map-boundary`, `study-note-binding`, `study-note-boundary`, `note-view-decoupled`.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
@@ -75,7 +75,7 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 
 ## Waiting on the Owner (do not nag)
 
-- A look at v18.04 on a PC (Note, Writing sheet, Poster), at v18.02 (tap a sūrah, a word, an āyah) and at v18.03 (a saved page, sūrah or juz bookmark opens whole).
+- A look at v18.05 (The Map) and v18.04 (Note, Writing sheet, Poster) on a PC, at v18.02 (tap a sūrah, a word, an āyah) and at v18.03 (a saved page, sūrah or juz bookmark opens whole).
 - A look on a real phone at v16.54 to v16.81.
 - Bangla wording (now including v17.02's 171 Study time lines); archive.org uploads of 3 recitations.
 - The account-save Rules step for Stumble unlocks (Owner Control Gate).
@@ -202,3 +202,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.02** (2026-12-28): J199 stage 2b: block 2 holds the page and the cards.
 - **v18.03** (2026-12-28): J197: whole-unit bookmarks.
 - **v18.04** (2026-12-28): J199 stage 2c: actions open in block 3.
+- **v18.05** (2026-12-28): J199 stage 2d: The Map in the blocks.
