@@ -140,6 +140,8 @@ async function sizes() {
   const check = record;
   const wide = async (lang, w, h) => {
     const { ctx, page } = await start({ w, h, lang });
+    // The wheel is sized a frame or more after the page: wait for it (a wheel that never fits still fails below), not for a guessed time.
+    await page.waitForFunction(() => { const r = document.getElementById("wheelResizeWrap").getBoundingClientRect(), q = document.getElementById("wheelSection").getBoundingClientRect(); return r.width > 0 && r.bottom <= q.bottom + 1; }, null, { timeout: 6000 }).catch(() => {});
     const s = await look(page), at = `${lang} ${w}`;
     check(`${at}: on, no sideways scroll, blocks between the menu and the tabs`, s.on && s.sideways <= 0 && s.surah.y >= s.nav.b && s.wheel.b <= s.dock.y && s.surah.x >= 0 && s.wheel.r <= s.vw, s);
     check(`${at}: the menu and title take one row`, s.nav.h <= 60 && s.surah.y <= 165, [s.nav, s.surah.y]);
