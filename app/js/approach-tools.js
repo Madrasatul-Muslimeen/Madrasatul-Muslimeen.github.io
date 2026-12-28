@@ -65,6 +65,10 @@ export const FAMILIES = Object.freeze({
     L("What does this āyah require, and who explained it so?", "এই আয়াত কী দাবি করে, এবং কে তা এভাবে ব্যাখ্যা করেছেন?"),
     [L("Gather what you understood.", "যা বুঝলেন একত্র করুন।"), L("Read the scholars on it.", "এ বিষয়ে আলেমদের পড়ুন।"), L("Write the ruling with its source.", "উৎসসহ বিধানটি লিখুন।")],
     L("Is every point tied to a named source?", "প্রতিটি কথা কি কোনো নামযুক্ত উৎসের সাথে যুক্ত?"), { note: true }),
+  numbers: fam(L("Counts", "গণনা"),
+    L("What do the counts in this āyah show me?", "এই আয়াতের গণনাগুলো আমাকে কী দেখায়?"),
+    [L("Count the words.", "শব্দগুলো গুনুন।"), L("See how often a root comes in the Qur'an.", "একটি মূল শব্দ কুরআনে কতবার আসে দেখুন।"), L("Write what you noticed.", "যা লক্ষ করলেন লিখুন।")],
+    L("Did you check the count yourself?", "গণনাটি নিজে যাচাই করেছেন?"), { note: true }),
   scholar: fam(L("What the scholars said", "আলেমরা যা বলেছেন"),
     L("How did they explain this āyah?", "তাঁরা এই আয়াত কীভাবে ব্যাখ্যা করেছেন?"),
     [L("Choose a scholar or work.", "একজন আলেম বা গ্রন্থ বেছে নিন।"), L("Read what they said.", "তাঁরা যা বলেছেন পড়ুন।"), L("Write the main point with its source.", "উৎসসহ মূল কথাটি লিখুন।")],
@@ -93,9 +97,12 @@ const FAMILY_BY_TEMPLATE = Object.freeze({
   approach_27: "share", approach_28: "live", approach_29: "share", approach_30: "share",
 });
 
+/** "Numbers in the Quran" is the Owner's own Approach: no template id, so it is found by name. */
+const NUMBERS_NAME = /\bnumbers\b|সংখ্যা/i;
+
 /** The family id of an Approach: by its template id, else by its name (the era Approaches exist only in a tenant's catalogue), else "general". */
 export function familyIdFor(templateId, name = "") {
-  return FAMILY_BY_TEMPLATE[templateId] ?? (eraOfName(name) ? "scholar" : "general");
+  return FAMILY_BY_TEMPLATE[templateId] ?? (eraOfName(name) ? "scholar" : NUMBERS_NAME.test(name) ? "numbers" : "general");
 }
 
 export const familyFor = (templateId, name = "") => FAMILIES[familyIdFor(templateId, name)];

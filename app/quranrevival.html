@@ -9019,6 +9019,7 @@
     import { openTitlesEditor } from "./js/titles-editor.js";
     import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, countKnew, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
     import { loadAyahHadithHits, describeHit, pickHits, hadithHitHref } from "./js/ayah-hadith.js";
+    import { familyIdFor } from "./js/approach-tools.js";
     import { renderReadNext } from "./js/read-next-ui.js"; // J03 K3 "Study Next" (was "Read next") on the Āyah card and the Word card
     import { renderPageApproachCardHtml, attachPageApproachCardHandlers } from "./js/page-approach-card.js";
     // Issue #348 -- the Unit Card (Ruku'/Page/Hizb/Juz/Surah/Range) and the
@@ -14296,6 +14297,17 @@
         reviseOn: (info, chunk, id) => reviseOf(chunk, info.unitKey, id),
         setRevise: (info, id, on) => saveCardMark(info, "setReviseDate", { trackableId: id, on }, setReviseDate, addRevise),
         mountClaimFor: (root, selector) => mountClaimForPicker(root, selector),
+        // J198 1d: "Study Next" (scholars, Tafsīr, eras) for the āyah on screen, the Āyah card's own block, kept across redraws.
+        mountStudyNext: (slot, info) => {
+          const ay = ayahOf(info);
+          if (!ay) return;
+          if (approachStudyNext?.key !== info.unitKey) {
+            const host = document.createElement("div"), ref = `${currentSurahNum}:${currentAyahNum}`;
+            renderReadNext(host, { scholars: "tafsir", tafsir: { ayat: [ref] }, eras: () => ({ ref, rows: quranTrackables }), backTo: "ayah" });
+            approachStudyNext = { key: info.unitKey, box: host.firstElementChild };
+          }
+          if (approachStudyNext.box) slot.appendChild(approachStudyNext.box);
+        },
         guideHtml: (id) => { const tr = quranTrackables.find((x) => x.id === id); return tr ? renderGuideTab(tr, getAppLang()) : ""; },
         breakdownHtml: (info, chunk, id) => renderBreakdownTab(Object.values(chunk?.entries ?? {}).filter((e) => e.trackableId === id).map((e) => e.claimedStatus)),
         // Ayah-by-ayah coverage is drawn from the Surah on screen; any other unit says so in words.
@@ -14306,8 +14318,9 @@
           const tools = [];
           if (mounted) return tools; // in the Notes pane the reader is already on the text
           const ay = ayahOf(info);
+          const ruling = familyIdFor(quranTrackables.find((x) => x.id === id)?.sourceTemplateId || id) === "ruling";
           if (ay) tools.push(
-            { act: "go:card", icon: "🎴", label: t("Ayah Card"), title: t("Open this āyah's card") },
+            { act: "go:card", icon: "🎴", label: ruling ? t("Related āyāt and hadith") : t("Ayah Card"), title: t("Open this āyah's card") },
             { act: "go:read", icon: "📖", label: titleT("menu.read", t("Read")), title: t("ONE Ayah View") },
             { act: "go:mushaf", icon: "📜", label: t("Mushaf"), title: t("Mushaf view") });
           if (pageStudy) tools.push({ act: "studypage", icon: "📖", label: t("Study this page") });
@@ -14320,6 +14333,7 @@
         act: async (name, ctx) => approachCardAct(name, ctx),
       };
     }
+    let approachStudyNext = null; // the card's "Study Next" box, kept per āyah so an open tab stays open
     const CARD_LISTEN_IDS = ["audioControls", "drillControls", "recitationOfflineBox"]; // in their Study options order
     let cardStopAfter = 0, cardStopTimer = null, cardPauseBetween = "none"; // "Pause between" is read when a run starts
     /** ▶ on the Listening and Hifz tools: the reading screen's own Play for the unit on screen (pause and resume included), or a Ruqyah set. */
@@ -14378,7 +14392,7 @@
       if (name === "notenew") {
         const over = pcBlocks?.active();
         if (!over) card.hide();
-        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: over ? () => {} : () => card.show() });
+        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: value ? `${info.label}: ${value}` : `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: over ? () => {} : () => card.show() });
         return;
       }
       if (name === "noteold") {
