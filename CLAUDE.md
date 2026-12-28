@@ -75,6 +75,15 @@ Read this first, every session. It is the standing brief.
 >   them in its successor's brief. A row leaves only when the job is released or the Owner drops it.
 > - Nobody sits idle with a job that does not wait on the Owner. Every successor's brief carries this rule.
 
+> ## ⇢ MERGING NEEDS NO PERMISSION (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS
+>
+> The Owner, in the Architect's chat, asked whether #2249 (v18.03) could be merged: **"No permission required for merging. RULE"**.
+> - The session Architect merges a reviewed, measured-clean PR to `main` without asking, then checks the live app and reports.
+> - The care stays: the review by measurement, the pin to the head SHA, looking at anything a bot added, and only the three
+>   expected version checks red on a release PR. Anything else red is fixed first.
+> - It covers merging only. Rules, authentication, tenancy, permanent keys, deletion and spending are still the Owner's to decide.
+>   Leads and the Builder still never merge.
+
 > ## ⇢ SESSION LINK IN THE PMS (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS AND LEADS
 >
 > The PMS "Architects" bar reads one list, `meta/sessions` (field `rows`). **Every MMSA session puts its own link in
@@ -327,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.01 on `main`** (28 Dec 2026 Sydney, shown with that date). Opens the v18 line (v17 archived in `legacy-v17/`): J199 stage 2a, the PC in three blocks (#2240), and J198 stage 1a, the ONE Approach Card (#2243), which opens in the third block on a PC.
+**Current milestone: v18.03 on `main`** (28 Dec 2026 Sydney, shown with that date). J197 (#2249): a bookmark of a page, sūrah, rukūʿ, juz or ḥizb opens the whole unit, with that unit still chosen.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

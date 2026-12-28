@@ -85,7 +85,7 @@ export function countMarks(pieces, entries, levels = true) {
  * (a sūrah of one āyah, an āyah of one word) is drawn as two halves so the arc is never degenerate.
  * Each piece is `<g class="mk-piece" data-mk-go="<index>" role="button" tabindex="0" aria-label="…">`.
  */
-export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "", levels = true, known = null } = {}) {
+export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", centreSub = "", effort = null, title = "", levels = true, known = null, here = "" } = {}) {
   const S = 360, c = S / 2, n = pieces.length;
   if (!n) return `<p class="mk-wheel-empty" data-mk-wheel-empty>${esc(t("Nothing to show here yet."))}</p>`;
   const gap = n > 200 ? 0 : Math.min(0.012, 0.6 / n);
@@ -115,7 +115,7 @@ export function marksWheelHtml(pieces, entries, { lang = "en", centreTop = "", c
     const knewRing = known && !levels ? pathsFor(a0, a1, 94, 100).map((d) => `<path d="${d}" class="mk-knew${knew ? " on" : ""}"/>`).join("") : "";
     const tick = p.group !== lastGroup && lastGroup !== null && n > 1 ? `<path d="${arc(c, c, inR, outR, a0 - 0.003, a0 + 0.003)}" class="mk-tick"/>` : "";
     lastGroup = p.group;
-    return `<g class="mk-piece" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"${knew ? " data-mk-knew" : ""}><title>${esc(label)}</title>${paths}${knewRing}${tick}</g>`;
+    return `<g class="mk-piece${here && p.key === here ? " mk-here" : ""}" data-mk-go="${i}" data-mk-key="${esc(p.key)}" data-mk-marks="${esc(have.join(" "))}" role="button" tabindex="0" aria-label="${esc(label)}"${knew ? " data-mk-knew" : ""}><title>${esc(label)}</title>${paths}${knewRing}${tick}${here && p.key === here ? pathsFor(a0, a1, inR, outR).map((d) => `<path d="${d}" class="mk-here-edge"/>`).join("") : ""}</g>`;
   }).join("");
   const cnt = countMarks(pieces, entries, levels);
   // The names of the eight counts are in the legend (marksLegendHtml, which also prints the counts).
@@ -192,6 +192,7 @@ export const MARKS_CSS = `
 .mk-wheel-title { text-align:center; font-weight:700; margin:.2rem 0 .3rem; }
 .mk-band.mk-eff-known.on { fill:#2f6fb3; } .mk-band.mk-eff-little.on { fill:#8a8a1c; } .mk-band.mk-eff-very.on { fill:#6b3aa6; }
 .mk-tick { fill:#0e1630; }
+.mk-here-edge { fill:none; stroke:#ffffff; stroke-width:3.5; pointer-events:none; } /* J199: the word or āyah whose card is open beside the wheel */
 .mk-knew { fill:rgba(143,160,194,.22); } .mk-knew.on { fill:#c9a24b; } .mk-piece:focus-visible .mk-knew { stroke:#fff; stroke-width:1.5; } .mk-swatch-knew { background:#c9a24b; } /* the Owner, 26 Dec 2026: How You Already Knew this Word, the card's gold; its own class, not .mk-band (ABR: the three bands stay three) */
 .mk-centre-top { fill:#e8ecf7; font-family:"Amiri Quran","Amiri",serif; } .mk-centre-sub, .mk-count-total { fill:#8fa0c2; }
 .mk-count-hard { fill:#e0806b; } .mk-count-practice { fill:#e3b04b; } .mk-count-done { fill:#5cc58a; }
