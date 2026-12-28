@@ -12,7 +12,7 @@ let failed = [], passed = 0;
 const record = (n, ok, d = "") => { if (ok) { passed++; console.log(`  PASS  ${n}`); } else { failed.push(n); console.log(`  FAIL  ${n} ${typeof d === "string" ? d : JSON.stringify(d)}`); } };
 
 async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, touch = false } = {}) {
-  const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h } });
+  const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h }, pcBlocks: true });
   if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch { /* */ } }, look);
   if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
   if (pageHtml) await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }));
