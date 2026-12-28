@@ -1,14 +1,11 @@
-// Decision 95, R3a (#725): the Approach card (Track / Guide / Breakdown / Coverage, the Approach picker, Claim with 👥)
-// lives in the Notes pane's ✅ Track this āyah tab, for the pane's unit. The landing wheel's slice, the ring panel's Take
-// and Explore's 🧭 Guide open the Read view with the pane on that tab, and no longer open the Note view. Each leaves a
-// way back (decision 86). Run from the repository root, serve.js on :8080, at 390px Bangla and 1280px English.
-// Expected values are written by hand from the fixture: the first Approach slice is "memorise"; its Guide is the
-// fixture's guide ("What it is" / "How to do it" / "How to measure"); the people are p1 Ahsan and p2 Maryam.
-//   --mutate=routenote  the wheel slice opens the Read view without the pane -> the pane checks fail
-//   --mutate=noroot     the card is wired only by the field-scoped query    -> Claim in the pane writes nothing
-// (routenote / noroot re-anchored 10 Oct 2026, #742: they named openNoteView / noteView, deleted code; noroot's anchor
-//  was gone, so it threw "anchor missing" and the suite had lost that proof.)
-//   --mutate=noback     the route sets no way back                         -> the way-back checks fail
+// Decision 95, R3a (#725), updated in place for PCF MSA J198 (the one Approach Card): the landing wheel's slice and Explore's 🧭 Guide
+// now open the Approach Card over the page (no longer the Notes pane), and ← Back returns where the reader was. The Notes pane's
+// ✅ Track tab carries the same card, for the pane's unit (a Juz unit claims into subject_quran, D12). Run from the repository root,
+// serve.js on :8080, at 390px Bangla and 1280px English. Expected values are written by hand from the fixture: the first Approach
+// slice is "memorise"; its Guide is the fixture's guide ("What it is" / "How to do it" / "How to measure"); people p1 Ahsan, p2 Maryam.
+//   --mutate=noslice    the wheel slice opens nothing                      -> the card checks fail
+//   --mutate=ayahonly   the pane takes a Juz unit for an āyah              -> "the card then shows the claim" fails
+//   --mutate=noback     ← Back does not call the way back                  -> the way-back checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
@@ -19,12 +16,9 @@ const check = (name, ok, detail = "") => {
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
-  routenote: ["quranrevival.html", 'openApproachCardInPane(key, t("Back to the Approach wheel"), openApproachWheel);', 'setStageView("read");'],
-  noroot: ["quranrevival.html", 'const embedEl = fieldScoped ? root.querySelector(\'[data-note-field="approach"] .way-embed\') : root.querySelector(".way-embed");', "const embedEl = root.querySelector('[data-note-field=\"approach\"] .way-embed');"],
-  // The pane on a unit other than the Read view's (a Unit card's 📝 Note on a Juz) took its card for an āyah and read
-  // its status from a Surah's chunk. Architect's review of #728: the type comes from the key, chunked by D12.
+  noslice: ["quranrevival.html", '        openApproachCard(key, t("Back to the Approach wheel"), openApproachWheel);\n', "\n"],
   ayahonly: ["quranrevival.html", 'const { unitType, parts } = parseUnitKey(u.unitKey);\n      const bySurah = ["ayah", "range", "surah", "ruku"].includes(unitType);', 'const unitType = "ayah", parts = [String(parseAyahUnitKey(u.unitKey).surah)];\n      const bySurah = true;'],
-  noback: ["quranrevival.html", '{ tab: "track", backLabel }, () => { paintReadNotesBtn(); back(); });', '{ tab: "track" }, () => { paintReadNotesBtn(); });'],
+  noback: ["js/approach-card.js", "    back?.();\n  }\n\n  // ---------------------------------------------------------------- drawing", "  }\n\n  // ---------------------------------------------------------------- drawing"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 
@@ -46,13 +40,13 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await ctx.route("**/archive.org/**", (r) => r.abort());
     if (MUTATE) {
       const [file, a, b] = MUT[MUTATE];
-      await ctx.route(`**/app/${file}*`, async (r) => { const src = fs.readFileSync(`app/${file}`, "utf8"); if (!src.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: src.split(a).join(b) }); });
+      await ctx.route(`**/app/${file}*`, async (r) => { const src = fs.readFileSync(`app/${file}`, "utf8"); if (!src.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "application/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) }); });
     }
     const { page, errors } = await openPage(ctx, "/app/quranrevival.html");
     await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
     return { ctx, page, errors };
   };
-  const onTrack = (page) => page.waitForFunction(() => document.querySelector(".rnp-track:not([hidden]) [data-note-approach-select]"), null, { timeout: 8000 }).then(() => true, () => false);
+  const onCard = (page) => page.waitForSelector('[data-approach-card]:not(.ac-flow) .ac-q', { timeout: 8000 }).then(() => true, () => false);
   const ev = (page, f, a) => page.evaluate(f, a);
 
   // ---- from the landing wheel's slice ----
@@ -61,33 +55,26 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     const { ctx, page, errors } = await open();
     await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'));
     await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
-    const got = await onTrack(page);
+    const got = await onCard(page);
     await page.waitForTimeout(300);
-    const m = await ev(page, () => ({ noteHidden: (document.getElementById("noteView") === null), read: !document.getElementById("readView")?.hidden, chosen: document.querySelector(".rnp-track [data-note-approach-select]")?.value, card: !!document.querySelector(".rnp-track .way-embed"), tabSel: document.querySelector('[data-rnp-tab="track"]')?.getAttribute("aria-selected"), buttons: document.querySelectorAll(".rnp-track [data-rnp-track]").length }));
-    check(`${tag} the Notes pane opens on its Track tab with the card`, got && m.card && m.tabSel === "true", JSON.stringify(m));
-    check(`${tag} #noteView stays hidden, the Read view is the screen`, m.noteHidden === true && m.read === true, JSON.stringify(m));
-    check(`${tag} the tapped Approach (memorise) is chosen; the three buttons are kept`, m.chosen === "memorise" && m.buttons === 3, JSON.stringify(m));
-    // Guide tab
-    await page.click('.rnp-track .way-tab-btn[data-tab="Guide"]'); await page.waitForTimeout(150);
-    const guide = await ev(page, () => document.querySelector('.rnp-track .way-tab-panel[data-tab="Guide"]')?.textContent ?? "");
-    check(`${tag} the Guide tab shows the Approach's guide text`, W.guide.every((s) => guide.includes(s)), guide.slice(0, 200));
-    await page.click('.rnp-track .way-tab-btn[data-tab="Track"]');
-    // Claim Learning for p1 and p2
-    await page.selectOption(".rnp-track .way-status-select", "learning");
-    await page.click(".rnp-track [data-assign-trigger]"); await page.waitForTimeout(150);
-    await page.click('.rnp-track [data-assign-list] input[value="p2"]');
-    await page.click(".rnp-track [data-assign-trigger]"); await page.waitForTimeout(100);
+    const C = '[data-approach-card]:not(.ac-flow)';
+    const m = await ev(page, (C) => ({ noteHidden: (document.getElementById("noteView") === null), chosen: document.querySelector(`${C} [data-ac-select]`)?.value, pane: !!document.getElementById("readNotePane") && !document.getElementById("readNotePane").hidden }), C);
+    check(`${tag} the slice opens the Approach Card on memorise, over the page (no Notes pane, no Note view)`, got && m.chosen === "memorise" && m.pane === false && m.noteHidden === true, JSON.stringify(m));
+    await page.click(`${C} [data-ac-panel="status"]`); await page.click(`${C} [data-ac-sub="guide"]`); await page.waitForTimeout(200);
+    const guide = await ev(page, (C) => document.querySelector(`${C} .way-guide`)?.textContent ?? "", C);
+    check(`${tag} the Guide shows the Approach's guide text`, W.guide.every((s) => guide.includes(s)), guide.slice(0, 200));
+    await page.click(`${C} [data-assign-trigger]`); await page.waitForTimeout(150);
+    await page.click(`${C} [data-assign-list] input[value="p2"]`);
+    await page.click(`${C} [data-assign-trigger]`); await page.waitForTimeout(100);
     const n0 = await ev(page, () => (window.__stubWriteData || []).length);
-    await page.click(".rnp-track .way-claim-btn"); await page.waitForTimeout(1200);
+    await page.click(`${C} [data-ac-stage="learning"]`); await page.waitForTimeout(1200);
     const w = await ev(page, (k) => (window.__stubWriteData || []).slice(k).filter((x) => x.col === "records").map((x) => [x.id, Object.entries(x.data || {}).filter(([key]) => /::memorise/.test(key)).map(([, v]) => v?.claimedStatus ?? null)]), n0);
-    check(`${tag} Claim "Learning" with 👥 p1+p2 writes records for both`, w.some(([id, s]) => id === "t1__p1__surah_1" && s.includes("learning")) && w.some(([id, s]) => id === "t1__p2__surah_1" && s.includes("learning")), JSON.stringify(w));
-    check(`${tag} the card is redrawn in the pane afterwards, Note view still hidden`, await ev(page, () => !!document.querySelector(".rnp-track .way-embed") && (document.getElementById("noteView") === null)), "");
-    // way back
-    const back = await ev(page, () => document.querySelector("[data-rnp-back]")?.textContent ?? "");
-    check(`${tag} the pane's back says "${W.backWheel}"`, back === W.backWheel, back);
-    await page.click("[data-rnp-back]"); await page.waitForTimeout(500);
-    const after = await ev(page, () => ({ pane: !document.getElementById("readNotePane")?.hidden, wheel: (document.getElementById("wheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
-    check(`${tag} the way back returns to the landing wheel`, !after.pane && after.wheel, JSON.stringify(after));
+    check(`${tag} "Learning" with 👥 p1+p2 writes records for both`, w.some(([id, s]) => id === "t1__p1__surah_1" && s.includes("learning")) && w.some(([id, s]) => id === "t1__p2__surah_1" && s.includes("learning")), JSON.stringify(w));
+    const title = await ev(page, (C) => document.querySelector(`${C} [data-ac-act="leave"]`)?.title ?? "", C);
+    check(`${tag} ← Back says where it goes (${W.backWheel})`, `← ${title}` === W.backWheel, title);
+    await page.click(`${C} [data-ac-act="leave"]`); await page.waitForTimeout(500);
+    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow)'), wheel: (document.getElementById("wheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
+    check(`${tag} ← Back returns to the landing wheel`, !after.card && after.wheel, JSON.stringify(after));
     check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
     await ctx.close();
   }
@@ -106,17 +93,16 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.click('[data-aa-row="memorise"] .aa-take');
     await page.waitForSelector('.aa-sheet [data-aa-act="guide"]', { timeout: 8000 });
     await page.click('.aa-sheet [data-aa-act="guide"]');
-    const got = await onTrack(page);
+    const got = await onCard(page);
     await page.waitForTimeout(300);
-    const m = await ev(page, () => ({ noteHidden: (document.getElementById("noteView") === null), chosen: document.querySelector(".rnp-track [data-note-approach-select]")?.value, back: document.querySelector("[data-rnp-back]")?.textContent }));
-    check(`${tag} Guide opens the pane's Track tab on memorise; Note view hidden`, got && m.chosen === "memorise" && m.noteHidden === true, JSON.stringify(m));
-    await page.click('.rnp-track .way-tab-btn[data-tab="Guide"]'); await page.waitForTimeout(150);
-    const guide = await ev(page, () => document.querySelector('.rnp-track .way-tab-panel[data-tab="Guide"]')?.textContent ?? "");
-    check(`${tag} the Guide tab shows the guide text`, W.guide.every((s) => guide.includes(s)), guide.slice(0, 200));
-    check(`${tag} the pane's back says "${W.backExplore}"`, m.back === W.backExplore, JSON.stringify(m));
-    await page.click("[data-rnp-back]"); await page.waitForTimeout(700);
-    const after = await ev(page, () => ({ pane: !document.getElementById("readNotePane")?.hidden, explore: (document.getElementById("exploreWheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
-    check(`${tag} the way back returns to Explore`, !after.pane && after.explore, JSON.stringify(after));
+    const C = '[data-approach-card]:not(.ac-flow)';
+    const m = await ev(page, (C) => ({ noteHidden: (document.getElementById("noteView") === null), chosen: document.querySelector(`${C} [data-ac-select]`)?.value, guide: document.querySelector(`${C} .way-guide`)?.textContent ?? "" }), C);
+    check(`${tag} Guide opens the Approach Card on memorise, with its guide text already shown`, got && m.chosen === "memorise" && m.noteHidden === true && W.guide.every((s) => m.guide.includes(s)), JSON.stringify(m).slice(0, 300));
+    const title = await ev(page, (C) => document.querySelector(`${C} [data-ac-act="leave"]`)?.title ?? "", C);
+    check(`${tag} ← Back says where it goes (${W.backExplore})`, `← ${title}` === W.backExplore, title);
+    await page.click(`${C} [data-ac-act="leave"]`); await page.waitForTimeout(700);
+    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow)'), explore: (document.getElementById("exploreWheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
+    check(`${tag} ← Back returns to Explore`, !after.card && after.explore, JSON.stringify(after));
     await ctx.close();
   }
 }
@@ -127,7 +113,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {
     const [file, a, b] = MUT[MUTATE];
-    await ctx.route(`**/app/${file}*`, async (r) => { const src = fs.readFileSync(`app/${file}`, "utf8"); if (!src.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: src.split(a).join(b) }); });
+    await ctx.route(`**/app/${file}*`, async (r) => { const src = fs.readFileSync(`app/${file}`, "utf8"); if (!src.includes(a)) throw new Error(`mutation anchor missing: ${MUTATE}`); await r.fulfill({ status: 200, contentType: file.endsWith(".js") ? "application/javascript" : "text/html; charset=utf-8", body: src.split(a).join(b) }); });
   }
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   const ev = (f, a) => page.evaluate(f, a);
@@ -149,15 +135,14 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
   // The stub keeps its data still unless asked: apply writes, so the refreshed chunk carries the claim (harness lesson).
   await ev(() => { window.__stubApplyBatches = true; window.__stubRecordTxData = true; });
   const n0 = await ev(() => (window.__stubWriteData || []).length);
-  await page.selectOption(".rnp-track .way-status-select", "learning").catch(() => {});
-  await ev(() => document.querySelector(".rnp-track .way-claim-btn")?.click());
+  await ev(() => document.querySelector('.rnp-track [data-ac-stage="learning"]')?.click());
   await page.waitForTimeout(1500);
   const w = await ev((k) => (window.__stubWriteData || []).slice(k).filter((x) => x.col === "records").map((x) => x.id), n0);
-  check(`${tag} Claim writes to the Juz's own chunk (subject_quran, D12)`, w.length > 0 && w.every((id) => /__subject_quran$/.test(id)), JSON.stringify(w));
+  check(`${tag} Recording writes to the Juz's own chunk (subject_quran, D12)`, w.length > 0 && w.every((id) => /__subject_quran$/.test(id)), JSON.stringify(w));
   // The write path picks its chunk from the key (records.js); the CARD reads and refreshes the chunk it is handed, so a
   // card handed a Surah's chunk shows "Not claimed yet" after a Juz claim. This is the check the review's fix is for.
-  const state = await ev(() => document.querySelector(".rnp-track .way-embed .way-track-state")?.textContent.trim() ?? "");
-  check(`${tag} the card then shows the claim it just made, not "Not claimed yet"`, !!state && !/Not claimed yet/.test(state), state);
+  const state = await ev(() => document.querySelector(".rnp-track .ac-glance button")?.textContent.replace(/\s+/g, " ").trim() ?? "");
+  check(`${tag} the card then shows the stage it just saved, not "Not started"`, /Learning/.test(state), state);
   await ctx.close();
 }
 await browser.close();

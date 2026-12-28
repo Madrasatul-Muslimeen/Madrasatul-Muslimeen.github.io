@@ -214,12 +214,13 @@ for (const lang of ["en", "bn"]) {
   // UPDATED IN PLACE 10 Oct 2026 (#742): since decision 95 (R3a) "Take this Approach" opens the Notes pane's ✅ Track
   // tab (openApproachCardInPane), not the Note view, which is now deleted. Stale on main since v10.09; the pane is
   // then closed with its ← Back (the way back, decision 86) so the Explore step below starts from the wheel.
-  await page.waitForFunction(() => document.querySelector(".rnp-track:not([hidden]) [data-note-approach-select]"), null, { timeout: 8000 }).catch(() => {});
-  const noteOpen = await page.evaluate(() => ({ pane: !!document.querySelector(".rnp-track:not([hidden]) .way-embed"), noteView: !!document.getElementById("noteView"), approach: document.getElementById("trackableSelect").value }));
-  check(`[${lang}] "Take this Approach" opens the Notes pane's Track tab on that Approach`, noteOpen.pane && !noteOpen.noteView && noteOpen.approach === "recite", JSON.stringify(noteOpen));
-  if (noteOpen.pane) await page.click("#readNotePane .rnp-back");
+  // UPDATED IN PLACE for PCF MSA J198: "Take this Approach" opens the Approach Card over the page; its ← Back returns to the wheel.
+  await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
+  const noteOpen = await page.evaluate(() => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow) .ac'), noteView: !!document.getElementById("noteView"), approach: document.getElementById("trackableSelect").value }));
+  check(`[${lang}] "Take this Approach" opens the Approach Card on that Approach`, noteOpen.card && !noteOpen.noteView && noteOpen.approach === "recite", JSON.stringify(noteOpen));
+  if (noteOpen.card) await page.click('[data-approach-card]:not(.ac-flow) [data-ac-act="leave"]');
   await page.waitForTimeout(500);
-  const backOnWheel = await page.evaluate(() => document.getElementById("readNotePane")?.hidden !== false && document.querySelectorAll("#wheelContainer .wheel-seg").length > 0 && !document.getElementById("wheelPopupView")?.hidden);
+  const backOnWheel = await page.evaluate(() => !document.querySelector("[data-approach-card]") && document.querySelectorAll("#wheelContainer .wheel-seg").length > 0 && !document.getElementById("wheelPopupView")?.hidden);
   check(`[${lang}] ...and its ← Back returns to the Approach wheel`, backOnWheel, backOnWheel);
 
   // ---- Explore ----------------------------------------------------------

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="./manifest.webmanifest" /><link rel="apple-touch-icon" href="./img/icons/msa-192.png" /><meta name="theme-color" content="#1B2A41" />
+<link rel="stylesheet" href="./css/shell.css" />
+<link rel="stylesheet" href="./css/card-look.css" />
+  <script>(function(){try{document.documentElement.setAttribute('data-card-look',localStorage.getItem('mm_card_look')==='light'?'light':'night');}catch(e){document.documentElement.setAttribute('data-card-look','night');}})();</script>
+<title>MMSA — Privacy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem 4rem; color: #222; background: #fff; /* their own dark text: the night card look's cream --card-text is for dark cards, not this white page (ABR, 19 Dec 2026) */ line-height: 1.5; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.05rem; margin-top: 1.5rem; }
+  a, p, li { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+  <h1>Privacy</h1>
+  <h2>Study time</h2>
+  <p>When you're signed in, the app records when you study and how long you spend in each part of it (for example Read, Explore, Hadith, Dua, or the Asma screen saver), how many times you open the app, and whether you use a phone, a tablet or a computer. It never records what you read, write or type.</p>
+  <p>Time counts while the app is in front and you used it in the last 5 minutes, and while the Asma screen saver runs.</p>
+  <p>You see your own study time on the Study time page. Your teacher, your guardian, and your madrasah's owner and prime see the study time of the people they teach or look after. The app's administrator sees everyone's, to improve the app and to recognise the most steady learners.</p>
+  <p>You can switch recording off at any time: My account ▸ "Record my study time".</p>
+  <h2>User names</h2>
+  <p>You can choose a user name in My account. It is shown instead of your email. Your email is seen only by you and the app's administrator.</p>
+  <h2>The weekly leagues</h2>
+  <p>The leagues put learners in groups of up to 20 each week and rank them by points earned from study time. You are in them only if you choose a user name and switch on "Show me in the weekly leagues". Everyone signed in can see your user name, the country you chose (you can choose to show none), your points for each day of the week, your league and when you last studied and for how long, nothing else. Your email and your real name are never shown. Switching it off takes you out of this week's league straight away.</p>
+  <h2>The knowledge boards and your picture</h2>
+  <p>The same switch puts you on the knowledge boards: how many words you know at each Word card level, and how many Surahs and Ayat you have done in each Approach, as your own app counts them for the Word card and My Status, with what you added this week. Everyone signed in can see these counts beside your user name, your country and your picture. Pictures are chosen from a set of non-living things, such as flowers, the moon and stars; no photos can be added. Switching it off takes you off the boards straight away.</p>
+  <h2>Feedback</h2>
+  <p>What you send on the Feedback form (what kind, which part of the app, how satisfied you are and your words) is seen by you and the app's administrator, who may reply.</p>
+  <p><a href="study-time.html?navBack=1">📊 Study time</a></p>
+  <script type="module">
+    import { translateStatic } from "./js/i18n.js";
+    import { registerServiceWorker } from "./js/sw-register.js";
+    import { armScreensaver } from "./js/screensaver-idle.js";
+    import { mountNavBack } from "./js/bookmark-nav.js";
+    translateStatic();
+    registerServiceWorker();
+    armScreensaver();
+    mountNavBack();
+  </script>
+</body>
+</html>

@@ -6,6 +6,7 @@
 //
 // Run from the repository root, with serve.js on :8080. Expected values are
 // written by hand: "memorise" is the fixture's first Approach slice.
+// Updated in place for PCF MSA J198: a slice or list row opens the ONE Approach Card over the page (no Notes pane, no Track card).
 import { chromium, newContext, openPage } from "./harness.mjs";
 
 let pass = 0, fail = 0;
@@ -31,25 +32,25 @@ for (const lang of ["en", "bn"]) for (const unit of ["ayah", "surah"]) for (cons
     if (!ok) { check(`${lang} ${unit} ${width}px list: the Approach row exists`, false); await ctx.close(); continue; }
   }
   // UPDATED in place (decision 95, R3a): the card is the Notes pane's Track tab in the Read view; the Note view stays hidden.
-  await page.waitForFunction(() => document.querySelector('.rnp-track:not([hidden]) [data-note-approach-select]'), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(400);
   const m = await page.evaluate(() => {
-    const b = document.querySelector('.rnp-track:not([hidden]) .way-embed');
+    const b = document.querySelector('[data-approach-card]:not(.ac-flow) .ac');
     const r = b ? b.getBoundingClientRect() : null;
     return {
       note: !!document.getElementById("noteView"),
       pane: !!b,
       open: b ? getComputedStyle(b).display !== "none" && r.height > 0 : false,
       onScreen: r ? r.top < innerHeight && r.bottom > 0 : false,
-      chosen: document.querySelector(".rnp-track [data-note-approach-select]")?.value ?? null,
+      chosen: document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]')?.value ?? null,
       writes: (window.__stubWriteData || []).map((x) => ({ kind: x.kind, col: x.col, keys: Object.keys(x.data || {}).sort() })),
     };
   });
   const tag = `${lang} ${unit} ${width}px ${via}`;
   check(`${tag}: starts on the wheel, Note view closed`, before.noteHidden === true);
-  check(`${tag}: one tap opens the Notes pane's Track tab, not the Note view`, m.pane && !m.note, JSON.stringify(m));
-  check(`${tag}: its Track card is already unfolded`, m.open, JSON.stringify(m));
-  check(`${tag}: the Track card is on screen`, m.onScreen, JSON.stringify(m));
+  check(`${tag}: one tap opens the Approach Card, not the Note view`, m.pane && !m.note, JSON.stringify(m));
+  check(`${tag}: the card is drawn`, m.open, JSON.stringify(m));
+  check(`${tag}: the card is on screen`, m.onScreen, JSON.stringify(m));
   check(`${tag}: the tapped Approach is the one chosen`, m.chosen === "memorise", JSON.stringify(m));
   const added = m.writes.slice(before.writes).filter((w) => !(w.kind === "update" && w.col === "ayahNotes" && w.keys.join() === "updatedAt"));
   check(`${tag}: the tap writes nothing beyond the Note view's known writability probe`, added.length === 0, JSON.stringify(added));

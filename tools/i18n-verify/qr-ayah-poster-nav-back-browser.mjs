@@ -29,7 +29,7 @@ if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function ctxFor(lang, w, h) {
-  const ctx = await newContext(browser, { appLang: lang, viewport: { width: w, height: h } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, viewport: { width: w, height: h } });
   if (MUTATE) {
     const [file, from, to] = MUT[MUTATE];
     const src = fs.readFileSync(file, "utf8");

@@ -5,7 +5,7 @@
 //   noword     the Word Card link is never drawn                       -> "an entry met in the lessons offers the Word Card of the first word it was met at"
 //   alwaysword the Word Card link is drawn even when never met         -> "an entry the lessons never met has no Word Card link, but keeps the Grammar link"
 //   nogrammar  the Grammar link is never drawn                          -> "the Grammar approach link opens the Grammar walk's id"
-//   badid      the Grammar link names an Approach the walk does not know -> "the Grammar approach id is the one approach-walk.js knows"
+//   badid      the Grammar link names an Approach the walk does not know -> "the Grammar approach id is the one approach-tools.js knows"
 //   noback     the links carry no back=1                                -> "both links carry the way back (back=1)"
 //   noleave    the page does not write the entry into its address first -> "← Back from the Word Card reopens the same entry"
 import { chromium, newContext, BASE } from "./harness.mjs";
@@ -26,7 +26,8 @@ const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") thro
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]]) {
   const tag = `[${lang} ${width}]`;
-  const ctx = await newContext(browser, { banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 900 } });
+  // the fixture's Approach ids are not the catalogue's: its "recite" is a copy of approach_06 (Grammar) here, as a tenant's own copy would be
+  const ctx = await newContext(browser, { banner: false, appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 900 }, extraSeedJs: 'DATA.trackables.find((t) => t._id.endsWith("__recite")).sourceTemplateId = "approach_06";' });
   await ctx.addInitScript(() => { try { localStorage.setItem("qr.sessionContext", JSON.stringify({ tenantId: "t", roles: ["owner"] })); } catch { /* none */ } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) { const [file, a, b] = MUT[MUTATE]; await ctx.route(`**/${file.replace("app/", "")}*`, (r) => { const src = fs.readFileSync(file, "utf8"); if (src.split(a).length !== 2) throw new Error(`mutation anchor missing or not unique: ${MUTATE}`); r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: src.split(a).join(b) }); }); }
@@ -41,8 +42,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   const out = await ev(() => ({ w: document.querySelector("#pl-7 [data-open-word]")?.getAttribute("href") ?? null, g: document.querySelector("#pl-7 [data-open-grammar]")?.getAttribute("href") ?? null, wt: document.querySelector("#pl-7 [data-open-word]")?.textContent.trim() ?? "", hs: [...document.querySelectorAll("#pl-7 [data-open-word], #pl-7 [data-open-grammar]")].map((e) => Math.round(e.getBoundingClientRect().height)) }));
   check(`${tag} an entry met in the lessons offers the Word Card of the first word it was met at`, !!met && out.w === `./quranrevival.html?word=1:${met.split(":")[0]}:${met.split(":")[1]}&back=1`, JSON.stringify({ met, out }));
   const GID = await ev(async () => (await import("/app/js/stumble-lists-view.js")).GRAMMAR_APPROACH_ID);
-  const known = await ev(async (id) => !!(await import("/app/js/approach-walk.js")).walkFor(id), GID);
-  check(`${tag} the Grammar approach id is the one approach-walk.js knows`, known === true, GID);
+  const known = await ev(async (id) => (await import("/app/js/approach-tools.js")).familyIdFor(id) === "grammar", GID);
+  check(`${tag} the Grammar approach id is the one approach-tools.js knows`, known === true, GID);
   check(`${tag} the Grammar approach link opens the Grammar walk's id`, !!out.g && out.g.includes(`qpWalk=${GID}.0`) && out.g.startsWith("./quranrevival.html?qpSurah=1&qpAyah="), JSON.stringify(out));
   check(`${tag} both links carry the way back (back=1)`, !!out.w && !!out.g && /[?&]back=1$/.test(out.w) && /[?&]back=1$/.test(out.g), JSON.stringify(out));
   check(`${tag} the links are finger-sized and the page has no sideways scroll`, out.hs.length === 2 && out.hs.every((h) => h >= 40) && !(await ev(() => document.documentElement.scrollWidth > innerWidth + 1)), JSON.stringify(out.hs));
@@ -75,8 +76,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   check(`${tag} ← Back from the Word Card reopens the same entry`, back.lists === "true" && back.open, JSON.stringify(back));
   // and the Grammar approach card opens the walk, with the same way back
   await Promise.all([P.waitForURL(/quranrevival\.html/, { timeout: 15000 }), P.evaluate(() => document.querySelector("#pl-7 [data-open-grammar]").click())]);
-  await P.waitForFunction(() => { const sh = document.querySelector("#approachWalkHost .aw-sheet"); return !!sh && sh.getBoundingClientRect().height > 0; }, null, { timeout: 25000 }).catch(() => {});
-  const gw = await ev(() => ({ walk: !!document.querySelector("#approachWalkHost .aw-sheet") && document.querySelector("#approachWalkHost .aw-sheet").getBoundingClientRect().height > 0, back: !!document.querySelector("[data-ayah-card-back], #approachWalkHost [data-aw]") }));
+  await P.waitForFunction(() => { const sh = document.querySelector('[data-approach-card]:not(.ac-flow) .ac'); return !!sh && sh.getBoundingClientRect().height > 0; }, null, { timeout: 25000 }).catch(() => {});
+  const gw = await ev(() => ({ walk: !!document.querySelector('[data-approach-card]:not(.ac-flow) .ac') && /grammar|ব্যাকরণ/i.test(document.querySelector('[data-approach-card]:not(.ac-flow) .ac-q')?.textContent ?? ""), back: !!document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-act="leave"]') }));
   check(`${tag} the Grammar approach link opens the Grammar walk, with a way on screen`, gw.walk && gw.back, JSON.stringify(gw));
   await P.goBack().catch(() => {}); await P.waitForURL(/stumble\.html/, { timeout: 15000 }).catch(() => {});
   await P.waitForSelector(".ayah .word", { timeout: 15000 }).catch(() => {}); await P.waitForTimeout(500);
