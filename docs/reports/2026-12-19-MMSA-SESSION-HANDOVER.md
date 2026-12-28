@@ -29,8 +29,8 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **BIG 1: ONE Approach Card (AC)**, opens the next app version (v18; archive v17) | Architect plans, QR Lead 33 builds | the Owner, 28 Dec: join the walk ("Take an Approach") and the "Track this unit" card into ONE AC: study prompts, choose next/another Approach, status, attempts and difficulty of this and all Approaches in brief and expandable, way to the wheel; full screen on phone and tablet, THIRD BLOCK on PC; then each AC gets its own Approach's tools (all listening options in the Listening AC). Demo: https://claude.ai/artifact/8sW6RoX8HNkiNJfqK4G7pa | the Owner's answer on the demo, then build |
-| **BIG 2: new PC layout in blocks** | Owner | announced 28 Dec, description still to come | wait for the Owner's description; the AC is its third block |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 33 builds, Architect reviews | APPROVED 28 Dec: "Make sure the JOB is built as you shown in DEMO." Brief: `docs/governance/v18-build-plan.md`; demo `docs/demos/approach-card-demo.html` | stage 1a, the shell in place of the two views |
+| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | described by the Owner 28 Dec, word for word in `docs/governance/v18-build-plan.md` | archive v17, then stage 2a (`app/js/pc-blocks.js`) |
 | J196 attempt counting | QR Lead 33 | 2b released v17.64 (#2232) without listening; #2228 closed | cards, then reports; listening needs its own bounded storage |
 | J195 editable titles | QR Lead 33 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
 | J179 Asma study time | Owner | released v17.65 | a look on the phone, then close in the PMS |
