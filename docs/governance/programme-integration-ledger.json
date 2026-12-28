@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.62",
+    "version": "17.63",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9935,7 +9935,7 @@
     {
       "version": "17.62",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Home menu buttons and the Knowledge link follow an in-place language switch (#2229).",
       "integration": {
         "authorizedOn": "2026-12-27",
@@ -9943,10 +9943,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "17.63",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Quran Study's menus and tabs take the Owner's titles (#2231).",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "17.63",
+  "nextUnallocated": "17.64",
   "nextUnallocatedNote": [
+    "v17.63 was allocated to Menus and tabs take the Owner's titles, 2026-12-28.",
     "v17.62 was allocated to Home menu follows a language switch, 2026-12-27.",
     "v17.61 was allocated to Attempts counted, 2026-12-27.",
     "v17.60 was allocated to Read on menu buttons, 2026-12-27.",
