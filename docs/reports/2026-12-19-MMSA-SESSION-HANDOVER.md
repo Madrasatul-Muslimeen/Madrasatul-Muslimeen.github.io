@@ -14,40 +14,41 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (27 Dec 2026, about 21:30 UTC; 28 Dec, Sydney)
+## Where things stand (28 Dec 2026, about 02:45 UTC)
 
-- **Live:** v17.61 on `main`. **Next free version: 17.62** (re-read `main`: another session, from the Owner's account, also releases).
-- **Architect:** the successor of `session_01PL2xbMCfXV3WJiVLP63khd` (📌 in its title); it cannot open further sessions.
-- **Leads:** 📌 QR Lead 31 (`session_01PL2xbNLGwhekG8Ju5LsMQw`): J196 stage 2b, J195 stage 3, J179 (Owner: b and Both).
-  📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **Session links (the Owner, 28 Dec):** each session adds its own `meta/sessions` row in its one PMS update (CLAUDE.md).
-- **Session depth:** the current Architect and QR Lead 31 cannot open further sessions; the Owner starts the next by hand.
+- **Live:** v17.63 on `main`. **Next free version: 17.64** (re-read `main`).
+- **Architect:** `session_01PL2xbLjJUzzdoXjCs4FXhR` (📌); it cannot open further sessions.
+- **Leads:** 📌 QR Lead 32 (`session_01PL2xbNZGYAMxd4F62e7Uwc`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
+- **Waiting for the Owner's "Allow once" (not yet run):** (a) the PMS page change making both rules fields
+  notepad boxes, built and tested at `pms/index.html` in the Architect's scratchpad (base version 1798408329-1b1f);
+  (b) the one PCF write (J152 and J153 Done, J197 question, meta/sessions row, p/mmsa sessionUrl and monitor).
 
-## Job register (every open job; updated 27 Dec 2026, about 22:05 UTC)
+## Job register (every open job; updated 28 Dec 2026, about 02:45 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| J196 attempt counting | QR Lead 31 | stage 2b being built | then Page/Rukūʿ/Ḥizb/Sūrah cards, then weekly/monthly reports |
-| J195 editable titles | QR Lead 31 | stage 3 not started | menus and tabs; Owner checks on phone before stage 4; never close early |
-| J179 Asma study time | QR Lead 31 | queued | Owner answered: b and Both |
-| J152 People: Name column, edit and remove | Architect | not verified | the invites table already has a Name column: measure what is missing; "delete" means archive or revoke (Owner gate) |
-| J153 QR installable as an app | Architect | probably done (PCA J117 install, J163 card) | verify on the built QR, then close in the PMS with a Done line |
-| J106 Hadith Study page | Hadith Lead | 26L idle; its last work is released | open a fresh Lead only when there is work |
+| J196 attempt counting | QR Lead 32 | 2b: #2228 on hold (listening would fill the records document); fixed PR without listening coming | Architect releases it, then cards, then reports; listening needs a bounded design |
+| J195 editable titles | QR Lead 32 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
+| J179 Asma study time | QR Lead 32 | built, waiting to push after the 2b PR | Architect reviews and releases |
+| J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; tick asked | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
+| J152 People names | Architect | done (v17.04, 10/0 today) | close in the PCF write |
+| J153 QR installable | Architect | done (v15.15, v17.09; 0 install errors today) | close in the PCF write |
+| J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main: lang-switch 4, read-bar-bookmark-layers 11, bookmark-open 8 and others (see QR Lead brief) | Architect | not started | fix or re-baseline with reasons |
+| Red on main: read-contents-browser 1 (tab order), read-note-pane-browser 12 (Unit card Note) | Architect | not started | fix or re-baseline with reasons |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in the
-   job in its one PCF write. Stages 1 and 2 released and confirmed; stage 3 with QR Lead 31; stage 4 after. Do not close J195.
-2. **J196:** stage 1 (v17.56) and stage 2a (v17.61) released; QR Lead 31 continues. A Rules need is reported first.
-3. **J179:** answered; QR Lead 31 builds it.
-4. PMS page: v03.26 (pop-outs below the Architects bar), edited by this session on the Owner's word.
-5. Never run the pipeline's publish. Leave #1454.
+1. QR Lead 32's new J196 2b PR, then J179. #2228 closes when the replacement exists.
+2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
+   one PCF write. Stages 1 to 3 released; stage 4 after the Owner's check.
+3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
+4. Never run the pipeline's publish. Leave #1454.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
