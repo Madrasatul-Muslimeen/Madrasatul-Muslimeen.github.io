@@ -303,6 +303,7 @@ let onPlaybackState = null; // shell round 21 -- see setPlaybackStateHandler()
 let oneShotActive = false; // true only while playOneAndWait() owns the shared <audio> element -- see handleEnded() below
 let atEndOfRun = false; // shell round 26 -- see isPaused()
 let userPaused = false; // QR Lead, 28 Oct 2026 -- see isRunContinuing()
+let inGap = false; // a "Pause between" silence is running -- see gapWait()
 let currentMediaUrl = null; // shell round 26 -- the ONE record of what the shared element was last pointed at; see setMediaSource()
 let nowPlaying = null; // { surahNum, ayahNum, reciterId } -- what a failure message names
 let lastFailure = { key: "", at: 0 }; // shell round 26 -- see reportFailure()
@@ -615,6 +616,7 @@ function isSilentUnlock() {
 function ensureAudioEl() {
   if (!audioEl) {
     audioEl = new Audio();
+    applyRate(audioEl);
     audioEl.addEventListener("ended", handleEnded);
     // Shell round 21: one button is Play AND Pause now, so its label has to
     // follow the audio's REAL state rather than whatever the last click
@@ -674,6 +676,12 @@ function handleEnded() {
   }
   atEndOfRun = true; // nothing left to play: the next Play starts afresh, it does not "resume"
 }
+
+// J198 stage 1b: the reader's speed (Approach Card). Kept on the element's default too, so loading the next file does not put it back to 1x.
+let playbackRate = 1;
+function applyRate(el) { el.defaultPlaybackRate = playbackRate; el.playbackRate = playbackRate; }
+export function setPlaybackRate(rate) { playbackRate = [0.75, 1, 1.25].includes(rate) ? rate : 1; if (audioEl) applyRate(audioEl); }
+export function getPlaybackRate() { return playbackRate; }
 
 export function setLoop(enabled) {
   loopEnabled = enabled;
@@ -1075,6 +1083,8 @@ export function pause() {
 
 /** Resumes whatever pause() left loaded. Safe to call when nothing is paused. */
 export function resume() {
+  // In a "Pause between" silence the element still holds the clip just finished: playing it would repeat that āyah. Only let go of the hold.
+  if (inGap && userPaused) { userPaused = false; return Promise.resolve(true); }
   if (!audioEl || !audioEl.paused || !audioEl.src || isSilentUnlock()) return Promise.resolve(false);
   userPaused = false;
   return startPlayback(audioEl).then(() => true);
@@ -1384,7 +1394,7 @@ let drillAbortController = null;
  * modes exactly (PHASE-5-STATUS.md). Resolves when the drill finishes
  * normally; rejects with an AbortError if stopDrill() is called mid-way.
  */
-export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
+export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode, pauseBetween = "none" }) {
   if (drillAbortController) drillAbortController.abort();
   const controller = new AbortController();
   drillAbortController = controller;
@@ -1414,18 +1424,26 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
   // J95 E: a Bangla stretch plays several āyāt in one clip. covered[reciter] = { from, to } of the last one, so the
   // āyāt after `from` inside it are not played again by that reciter in the same pass (the other reciters still are).
   const covered = new Map();
+  let lastMs = null; // how long the step before this one sounded; null before the first
   const step = async (surah, ayahNum, reciterId) => {
     if (failed.has(reciterId)) return;
     const c = covered.get(reciterId);
     if (c && ayahNum > c.from && ayahNum <= c.to) return;
+    if (lastMs !== null) await gapWait(pauseBetween === "2s" ? 2000 : pauseBetween === "ayah" ? lastMs : 0, signal);
+    // "Length of the āyah": the time the clip really sounded (a reader's pause does not count).
+    let soundedMs = 0;
+    const tick = pauseBetween === "ayah" ? setInterval(() => { if (audioEl && !audioEl.paused) soundedMs += 100; }, 100) : null;
     try {
       const to = await playOneAndWait(surah, ayahNum, reciterId, { signal });
+      lastMs = soundedMs;
       if (to > ayahNum) covered.set(reciterId, { from: ayahNum, to });
     } catch (err) {
       if (err?.name === "AbortError") throw err;
       failed.add(reciterId);
       lastError = err;
       if (failed.size >= reciterIds.length) throw err; // nobody left to carry the run
+    } finally {
+      clearInterval(tick);
     }
   };
 
@@ -1492,6 +1510,20 @@ export function moveReciter(ids, id, dir) {
   return a;
 }
 
+
+/** The Approach Card's "Pause between": a silent wait before the next āyah, ended at once by Stop or a new run. */
+function gapWait(ms, signal) {
+  if (!(ms > 0)) return Promise.resolve();
+  inGap = true;
+  return new Promise((resolve, reject) => {
+    let timer = 0;
+    const done = () => { inGap = false; signal.removeEventListener("abort", abort); };
+    const abort = () => { clearTimeout(timer); done(); reject(new DOMException("aborted", "AbortError")); };
+    // A reader's Pause needs nothing here: the next āyah's file loads but does not start until ▶ (startPlayback).
+    timer = setTimeout(() => { done(); resolve(); }, ms);
+    if (signal.aborted) abort(); else signal.addEventListener("abort", abort, { once: true });
+  });
+}
 
 /** Stops a running drill (if any) and any other playback — safe to call any time. */
 export function stopDrill() {
