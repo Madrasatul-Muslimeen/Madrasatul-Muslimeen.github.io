@@ -7,6 +7,12 @@
 // are `lent`: live elements that move in and out with the block and show or hide by their own switches; `view()` says which one
 // is in front, and the title bar carries the ← Back to what it covers.
 //
+// Stage 2c: "Clicking any other action opens the act in the 3rd Block. (Example, note, Writing, Poster etc.)" The Note, the Notes pane,
+// the Writing sheet and the Poster are windows of the page (`acts`). Most hold a frame, and a frame that is MOVED in the page loads again
+// and loses what is being typed, so an act never moves: it stays where it lives and is laid exactly over block 3 (`.pcb-act`), following
+// it as it is dragged, resized, collapsed or filled. It is noticed by itself when it opens, from any button. Acts (and the Approach Card)
+// lie on each other, the newest in front; ← closes the front one and gives back what was under it, last of all the wheel.
+//
 // Stage 2a: the three blocks and their controls, on the landing (Approach) screen of Quran Study. It is shown only on a
 // computer: 1100px or wider with a mouse. A tablet turned sideways can be that wide too, and tablets keep their layout.
 //
@@ -19,6 +25,7 @@
 import { t, num } from "./i18n.js";
 import { HANDLES, handleCss, startDrag, clampRect } from "./float-window.js";
 import { inPageWindow } from "./home-window.js";
+import { collapseWindow, restoreWindow } from "./minimise.js";
 
 const KEY = "mmsa-pc-blocks-v1";
 export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
@@ -118,6 +125,21 @@ ${handleCss("pcb-h")}
 /* the wheel */
 .pcb-block #wheelPopupView { position: static !important; width: auto !important; height: auto !important; flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
 .pcb-block #wheelPopupTitleBar, .pcb-block #wheelListSplitter { display: none; }
+/* an act laid over block 3 (stage 2c). Its own bar, its handles and its – ⛶ ✕ give way to the block's; what it says and does stays. On
+   paper (the Writing sheet's Print A4) it is itself again, so these are for the screen only. */
+@media screen {
+  .pcb-act { position: fixed !important; inset: auto !important; left: var(--pcb-x) !important; top: var(--pcb-y) !important; width: var(--pcb-w) !important; height: var(--pcb-h) !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; z-index: var(--pcb-z) !important; }
+  .pcb-act-under { visibility: hidden !important; }
+  .pcb-act-under * { visibility: hidden !important; }
+  .pcb-act > :is(.no-bar, .no-h, .rnp-win-h, .jt-bar, .jt-h, .mm-h), .pcb-act :is(.rnp-back, .rnp-title, .rnp-close, .mm-min-btn, .mm-full-btn, .ws-title), .pcb-act [data-ws="close"] { display: none !important; }
+  .pcb-act .rnp-bar { cursor: default !important; padding-inline: 0.5rem; }
+  .pcb-act .rnp-find { max-width: none; }
+  .pcb-act .ws-chrome { position: relative !important; }
+  .pcb-act.ws-tools-hidden .ws-chrome { position: absolute !important; }
+  .pcb-act:has(> .wp) { z-index: 9500 !important; } /* a letter popped out of the Writing sheet still has the whole window */
+  .pcb-acting > * { visibility: hidden !important; opacity: 0 !important; }
+  .pcb-dragging .pcb-act iframe { pointer-events: none; }
+}
 `;
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -157,10 +179,11 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
  * clear; onLanding(): is a screen showing that belongs in the blocks; onEnter() / onLeave(): the caller fills what it must;
  * titles: { id: () => text }; lent: { id: [elements] }, more live elements of that block, first at the back; view(): "" while
  * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; onChange(): a
- * lent element was shown, hidden or redrawn.
- * Returns { sync, active, show, cover, uncover, relayout, state }.
+ * lent element was shown, hidden or redrawn; acts: [{ sel, title(el), titleEl, close, when(el), park }], the windows that open in
+ * block 3: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
+ * Returns { sync, active, show, cover, uncover, front, isUnder, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {} }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {}, acts = [] }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
@@ -178,7 +201,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     IDS.forEach((id, i) => {
       const el = document.createElement("section");
       el.className = "pcb-block"; el.dataset.pcb = id;
-      el.innerHTML = `<div class="pcb-bar">${id === "approaches" ? '<button type="button" class="pcb-btn" data-pcb-do="back" hidden></button>' : ""}<span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
+      el.innerHTML = `<div class="pcb-bar">${id === "surah" ? "" : '<button type="button" class="pcb-btn" data-pcb-do="back" hidden></button>'}<span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
         `<button type="button" class="pcb-btn" data-pcb-do="pop"></button><button type="button" class="pcb-btn" data-pcb-do="full"></button><button type="button" class="pcb-btn" data-pcb-do="min"></button></div>` +
         `<div class="pcb-body"></div>` + HANDLES.map((h) => `<div class="pcb-h" data-h="${h}"></div>`).join("");
       el.querySelector(".pcb-num").textContent = num(i + 1);
@@ -188,7 +211,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       el.addEventListener("pointerdown", () => raise(id), true);
       bar.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-pcb-do]")) pressBar(e, id); });
       title.addEventListener("click", (e) => { if (e.detail === 0) toggleMin(id); }); // the keyboard; a mouse press is pressBar()'s
-      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin, back: () => back()?.go() })[b.dataset.pcbDo](id)));
+      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin, back: () => (id === "wheel" ? closeAct() : back()?.go()) })[b.dataset.pcbDo](id)));
       el.querySelectorAll(".pcb-h").forEach((h) => h.addEventListener("pointerdown", (e) => pressHandle(e, id, h.dataset.h)));
       host.appendChild(el);
     });
@@ -201,6 +224,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     document.addEventListener("fullscreenchange", () => { if (on) label(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && on && full && !e.defaultPrevented && parts[full].el.contains(document.activeElement)) toggleFull(full); });
     stageEl.appendChild(host);
+    watchActs();
     // Cards open and close from many places; whatever shows, hides or redraws a lent element is noticed here, once per frame.
     let due = 0;
     const lentSeen = new MutationObserver(() => { due ||= requestAnimationFrame(() => { due = 0; if (on) { label(); layout(); onChange(); } }); });
@@ -243,8 +267,11 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     document.body.classList.add("pc-blocks");
     label(); layout(); onEnter();
     IDS.forEach(giveScroll);
+    for (const el of away.splice(0)) if (el.isConnected && !el.hidden) { el.classList.remove("pcb-act-under"); restoreWindow(el); }
+    scanActs();
   }
   function leave() {
+    dropActs();
     on = false; full = null;
     IDS.forEach(holdScroll);
     for (const id of IDS) homes[id].replaceWith(els[id]);
@@ -256,10 +283,11 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function sync() {
     const want = mq.matches && !inPageWindow() && onLanding();
     if (want && !on) enter(); else if (!want && on) leave(); else if (on) { label(); layout(); }
+    if (!on && !mq.matches) for (const el of away.splice(0)) { el.classList.remove("pcb-act-under"); restoreWindow(el); } // the window became small: nothing stays out of sight
   }
 
   // ---- what the reader does ----
-  function raise(id) { if (order[order.length - 1] === id) return; order = [...order.filter((x) => x !== id), id]; if (on) stack(); }
+  function raise(id) { if (order[order.length - 1] === id) return; order = [...order.filter((x) => x !== id), id]; if (on) { stack(); placeActs(); } }
   function setMode(id, mode) {
     const b = state.blocks[id];
     if (b.mode === mode) return;
@@ -327,6 +355,92 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   }
 
+  // ---- the acts laid over block 3 (stage 2c) ----
+  const CARD = "card"; // the lent Approach Card's place in the pile
+  let pile = [], away = []; // what lies over the wheel, the newest last; acts put out of sight while another screen shows
+  const seenActs = new WeakSet(), specOf = new Map();
+  const top = () => pile[pile.length - 1] ?? null;
+  const actEls = () => pile.filter((x) => x !== CARD);
+  function watchActs() {
+    if (!acts.length) return;
+    new MutationObserver(scanActs).observe(document.body, { childList: true });
+    // An open window that is opened again (its button pressed while something lies over it) comes to the front.
+    document.addEventListener("mm-window-open", (e) => { if (isUnder(e.target)) front(e.target); });
+    // A window's own bar no longer moves it: the block's does.
+    document.addEventListener("pointerdown", (e) => {
+      const el = e.target instanceof Element ? e.target.closest(".pcb-act") : null; if (!el) return;
+      raise("wheel");
+      if (e.target.closest(".rnp-bar") && !e.target.closest("button, input, .rnp-results")) e.stopPropagation();
+    }, true);
+    window.addEventListener("blur", () => { if (on && document.activeElement?.closest?.(".pcb-act")) raise("wheel"); }); // a press inside its frame
+    // Esc closes the act only when the reader is in block 3; a card open in block 2 keeps its own Esc.
+    document.addEventListener("keydown", (e) => {
+      const el = top();
+      if (e.key !== "Escape" || !on || !el || el === CARD || el.querySelector(":scope > .wp, .no-attach:not([hidden])") || e.target.closest?.(".rnp-find")) return;
+      const at = document.activeElement, here = el.contains(at) || parts.wheel.el.contains(at) || ((!at || at === document.body) && !view());
+      if (!here || (full && full !== "wheel")) return;
+      e.preventDefault(); e.stopImmediatePropagation(); closeAct();
+    }, true);
+  }
+  /** Reads off the page which act windows are open; one that opened goes on top, one that closed leaves the pile. */
+  function scanActs() {
+    let changed = false, opened = null;
+    for (const spec of acts) {
+      const el = document.querySelector(spec.sel); if (!el) continue;
+      specOf.set(el, spec);
+      if (!seenActs.has(el)) {
+        seenActs.add(el);
+        new MutationObserver(scanActs).observe(el, { attributes: true, attributeFilter: ["hidden", "data-mm-min"] });
+        const name = spec.titleEl && el.querySelector(spec.titleEl); if (name) new MutationObserver(() => { if (on) label(); }).observe(name, { childList: true, characterData: true, subtree: true });
+      }
+      if (on && !pile.includes(el) && !el.hidden && !el.hasAttribute("data-mm-min") && (spec.when?.(el) ?? true)) { pile.push(el); opened = el; changed = true; }
+    }
+    const gone = actEls().filter((el) => !el.isConnected || el.hidden || el.hasAttribute("data-mm-min"));
+    for (const el of gone) { release(el); changed = true; }
+    pile = pile.filter((x) => !gone.includes(x)); away = away.filter((el) => el.isConnected && !el.hidden);
+    if (!changed || !on) return;
+    if (opened) { opened.classList.add("pcb-act"); show("wheel"); } else { label(); layout(); }
+    if (opened) focusAct(opened);
+    else if (!top() && gone.length) giveScroll("wheel");
+  }
+  /** The window put the focus on its own ✕, which the block's ← stands for now. */
+  function focusAct(el) {
+    requestAnimationFrame(() => { const at = document.activeElement; if (top() === el && (!at || at === document.body || (el.contains(at) && !at.getClientRects().length))) parts.wheel.el.querySelector('[data-pcb-do="back"]').focus({ preventScroll: true }); });
+  }
+  function release(el) { el.classList.remove("pcb-act", "pcb-act-under"); for (const k of ["x", "y", "w", "h", "z"]) el.style.removeProperty(`--pcb-${k}`); }
+  /** Leaving the blocks: for a smaller window each act is its own window again; for another screen it steps aside, and comes back with the blocks. */
+  function dropActs() {
+    const aside = mq.matches && !onLanding();
+    const els = actEls(); pile = pile.filter((x) => x === CARD);
+    for (const el of els) {
+      release(el);
+      if (!aside) continue;
+      away.push(el);
+      if (specOf.get(el).park) el.classList.add("pcb-act-under"); else collapseWindow(el);
+    }
+  }
+  function closeAct() { const el = top(); if (el && el !== CARD) el.querySelector(specOf.get(el).close)?.click(); }
+  /** Brings an act that lies under another one to the front. */
+  function front(el) {
+    if (away.includes(el)) { away = away.filter((x) => x !== el); el.classList.remove("pcb-act-under"); restoreWindow(el); return true; } // asked for on another screen
+    if (!on || !pile.includes(el)) return false; pile = [...pile.filter((x) => x !== el), el]; show("wheel"); return true;
+  }
+  function isUnder(el) { return on && pile.includes(el) && top() !== el; }
+  const EDGE = 8; // px: the block's own sides stay in reach of the mouse beside the act
+  function placeActs() {
+    const { body, el: block } = parts.wheel, head = top(), hidden = state.blocks.wheel.mode === "min" && full !== "wheel";
+    const act = head && head !== CARD; body.classList.toggle("pcb-acting", !!act); body.inert = !!act;
+    const r = body.getBoundingClientRect();
+    for (const el of actEls()) {
+      el.classList.add("pcb-act"); el.classList.toggle("pcb-act-under", el !== head || hidden);
+      if (hidden || !r.width) continue; // collapsed, or the page is being printed: it keeps its size, so nothing in it is laid out again
+      const px = { x: r.left + EDGE, y: r.top, w: r.width - 2 * EDGE, h: r.height - EDGE };
+      for (const k of Object.keys(px)) el.style.setProperty(`--pcb-${k}`, `${Math.round(px[k])}px`);
+      el.style.setProperty("--pcb-z", block.style.zIndex);
+    }
+  }
+  const actTitle = (el) => specOf.get(el).title(el);
+
   // ---- drawing ----
   function room() {
     const s = strip.getBoundingClientRect(), d = dockEl.getBoundingClientRect();
@@ -349,12 +463,12 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       else if (b.mode === "min") { el.style.width = el.style.height = ""; const s = strip.getBoundingClientRect(); put(el, park, s.top + (s.height - el.offsetHeight) / 2); park += el.offsetWidth + 6; }
       if (b.mode === "dock") { if (full !== id) put(el, x, area.top, w[id], area.bottom - area.top); x += w[id] + GAP; }
     }
-    stack();
+    stack(); placeActs();
   }
   function label() {
     const set = (b, icon, text, pressed) => { b.textContent = icon; b.title = text; b.setAttribute("aria-label", text); if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed)); };
     for (const id of IDS) {
-      const { el, title } = parts[id], b = state.blocks[id], name = titles[id]();
+      const { el, title } = parts[id], b = state.blocks[id], name = id === "wheel" && top() && top() !== CARD ? actTitle(top()) : titles[id]();
       title.textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
       title.setAttribute("aria-expanded", String(b.mode !== "min")); el.setAttribute("aria-label", name);
       set(el.querySelector('[data-pcb-do="pop"]'), b.mode === "float" ? "⊡" : "⧉", b.mode === "float" ? t("Put back in the page") : t("Pop out"), b.mode === "float");
@@ -369,6 +483,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     parts.approaches.el.dataset.view = seenView;
     const way = back(), backBtn = parts.approaches.el.querySelector('[data-pcb-do="back"]');
     backBtn.hidden = !way; if (way) set(backBtn, "←", way.label);
+    const under = pile[pile.length - 2], actBack = parts.wheel.el.querySelector('[data-pcb-do="back"]');
+    actBack.hidden = !top() || top() === CARD;
+    if (!actBack.hidden) set(actBack, "←", !under ? t("Back to the wheel") : under === CARD ? t("Back to the Approach Card") : t("Back to {unit}", { unit: actTitle(under) }));
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
     strip.querySelector("[data-pcb-reset]").textContent = `↺ ${t("Reset layout")}`;
     strip.querySelector("[data-pcb-screen]").textContent = `⛶ ${document.fullscreenElement ? t("Exit full screen") : t("Full screen")}`;
@@ -379,7 +496,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
 
   /** Lends a block: returns an empty element that fills it, over what it holds. null when the blocks are not on. */
   function cover(id) {
-    if (!show(id)) return null;
+    if (!on) return null;
+    if (id === "wheel") pile = [...pile.filter((x) => x !== CARD), CARD]; // the card asked for is in front of an act already open
+    show(id);
     let c = parts[id].body.querySelector(":scope > .pcb-cover");
     if (!c) { holdScroll(id); c = document.createElement("div"); c.className = "pcb-cover"; parts[id].body.appendChild(c); }
     return c;
@@ -388,11 +507,12 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function uncover(id) {
     const c = parts[id]?.body.querySelector(":scope > .pcb-cover");
     if (!c) return false;
-    c.remove(); if (on) { label(); layout(); giveScroll(id); }
+    c.remove(); if (id === "wheel") pile = pile.filter((x) => x !== CARD);
+    if (on) { label(); layout(); giveScroll(id); }
     return true;
   }
 
   mq.addEventListener("change", sync);
   window.addEventListener("resize", () => { if (on) layout(); });
-  return { sync, active: () => on, show, cover, uncover, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
+  return { sync, active: () => on, show, cover, uncover, front, isUnder, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
 }

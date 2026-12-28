@@ -318,7 +318,7 @@ function build() {
   document.body.appendChild(pane);
   onAppLangChange(relabel); // audit 47 langpane
   window.addEventListener("resize", apply);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pane && !pane.hidden && !document.getElementById("journeyTray")?.offsetParent) closeReadNotePane(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pane && !pane.hidden && !pane.classList.contains("pcb-act") /* J199: block 3 answers Esc */ && !document.getElementById("journeyTray")?.offsetParent) closeReadNotePane(); });
   window.addEventListener("message", (ev) => {
     if (ev.origin !== location.origin || ev.source !== frame.contentWindow) return;
     if (ev.data?.type === "mmsa-open-journey") {
