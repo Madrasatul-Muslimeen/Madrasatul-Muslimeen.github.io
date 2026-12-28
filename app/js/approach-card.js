@@ -146,6 +146,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
  *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter, pauseBetween }, playToggle(info, set), playStop(), setRate(n), setPauseBetween(mode), setStopAfter(min)
+ *   listened() -> how much of the unit has been listened to, in words ("" when not known)
  *   mountListening(slot) / releaseListening() -> the live reciter, repeat, mode, loop and offline controls move in and back
  *   act(name, { info, approachId }) -> the page's own actions; showLocked(); chosen(id) (the page's selected Approach)
  */
@@ -282,6 +283,8 @@ export function createApproachCard(host) {
         parts.push(`<div class="ac-play ac-opts"><label>${escapeHtml(t("Play set"))}<select data-ac-set>${sets.map(([v, l]) => `<option value="${v}"${v === s.playSet ? " selected" : ""}>${escapeHtml(l)}</option>`).join("")}</select></label></div>`);
       }
       parts.push(playBar());
+      const heard = host.listened();
+      if (heard) parts.push(`<p class="ac-note" data-ac-heard>${escapeHtml(heard)}</p>`);
       if (familyId === "listenm") parts.push(`<p class="ac-note">${escapeHtml(t("Tick a meaning reciter (English or Bangla) below: each meaning plays after the Arabic."))}</p>`);
       parts.push(listenSlot());
       if (unitText) {

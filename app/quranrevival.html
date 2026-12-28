@@ -9000,6 +9000,7 @@
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
     import { createApproachCard } from "./js/approach-card.js";
+    import { createListenTally, recordListens, listenSummary } from "./js/listen-count.js";
     import { isStumblePublic } from "./js/stumble-gate.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
     import { INTENTION_CSS, getIntentionMode, setIntentionMode, getClosedDay, markClosedToday, shouldShowIntention, intentionCardHtml, intentionSettingHtml, wireIntention, localDay } from "./js/intention-reminder.js";
@@ -9100,7 +9101,7 @@
       RECITERS, insertReciterByDefault, moveReciter, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
       setLoop, setPlaybackErrorHandler, setAyahChangeHandler, stop as stopAudio, playDrill, stopDrill,
       warmSegmentedTimestamps, pause as pauseAudio, resume as resumeAudio, isPlaying, isPaused, isRunContinuing, unlockAudio,
-      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler, setPlaybackRate, getPlaybackRate,
+      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler, setPlaybackRate, getPlaybackRate, setAyahFinishedHandler,
     } from "./js/audio-player.js";
     import { translateStatic, t, num, parseNum, surahName, ensureCatalogueReady } from "./js/i18n.js";
     import { registerServiceWorker } from "./js/sw-register.js";
@@ -14216,6 +14217,15 @@
           return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
         },
         isUnitOnScreen: (info) => info.unitKey === currentUnitInfo().unitKey,
+        // J196: how much of the unit on screen has been listened to, from the sūrah's records already in memory (no read).
+        listened: () => {
+          if (currentChunkLoadedFor !== `${selectedPersonId}::surah_${currentSurahNum}`) return "";
+          const [from, to] = currentUnitAyahBounds();
+          const s = listenSummary(currentChunk, currentSurahNum, from, to);
+          if (!s.heard) return t("Not listened to yet.");
+          return s.total === 1 ? (s.days === 1 ? t("Listened to on 1 day.") : t("Listened to on {n} days.", { n: num(s.days) }))
+            : t("{n} of {total} āyāt listened to.", { n: num(s.heard), total: num(s.total) });
+        },
         player: () => ({ playing: isPlaying() || isRunContinuing(), paused: isPaused(), rate: getPlaybackRate(), stopAfter: cardStopAfter, pauseBetween: cardPauseBetween }),
         playToggle: (info, set) => playFromCard(set),
         playStop: () => readStopBtn.click(),
@@ -31288,7 +31298,37 @@
 
     // A clip finishing on its own, a playlist advancing, a drill step ending:
     // none of those are clicks, and all of them change what this button means.
-    setPlaybackStateHandler(() => renderReadTransport());
+    setPlaybackStateHandler(() => {
+      renderReadTransport();
+      flushListensIfIdle(); // J196: a run that has ended (or been paused) hands on what was heard
+    });
+
+    // PCF MSA J196 -- counting listening: once per āyah per day, when it plays to its end (js/listen-count.js). The acting person's own.
+    const listenTally = createListenTally({
+      who: () => (auth.currentUser && activeTenantId && currentActingPersonId() && !currentPreview().viewAsRole
+        ? { tenantId: activeTenantId, personId: currentActingPersonId() } : null),
+      write: async (batch) => {
+        const outcome = await safeWrite(
+          () => recordListens(db, { ...batch, weekStartsOn: tenantWeekStartsOn, uid: auth.currentUser.uid }),
+          { collection: "records", action: "recordListens" }
+        );
+        if (!outcome.ok) return false;
+        patchListens(batch, outcome.result?.listens);
+        return true;
+      },
+    });
+    function flushListensIfIdle() { if (!isPlaying() && !isRunContinuing()) listenTally.flush().catch(() => {}); }
+    setAyahFinishedHandler((surahNum, from, to) => {
+      listenTally.finished(surahNum, from, to);
+      setTimeout(flushListensIfIdle, 1500); // the run's last āyah finishes after the player's last state change
+    });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") listenTally.flush().catch(() => {}); });
+    /** Carries a written count into the chunk in memory, so the card shows it without a read. */
+    function patchListens(batch, listens) {
+      if (!listens || batch.personId !== selectedPersonId || batch.surah !== currentSurahNum || !currentChunk) return;
+      currentChunk.listens = { ...(currentChunk.listens ?? {}), ...listens };
+      approachCardOverlay.repaint(); approachCardPane?.repaint();
+    }
 
     // Shell round 21 -- the same button pauses what is already sounding.
     // Shell round 22 -- Play SOUNDS WHAT IS ON SCREEN: a Range plays the range,

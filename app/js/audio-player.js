@@ -683,6 +683,10 @@ function applyRate(el) { el.defaultPlaybackRate = playbackRate; el.playbackRate 
 export function setPlaybackRate(rate) { playbackRate = [0.75, 1, 1.25].includes(rate) ? rate : 1; if (audioEl) applyRate(audioEl); }
 export function getPlaybackRate() { return playbackRate; }
 
+// J196: told when an āyah (or a Bangla stretch of āyāt) has played to its END in a run, never on a stop or a failure.
+let onAyahFinished = null;
+export function setAyahFinishedHandler(fn) { onAyahFinished = fn; }
+
 export function setLoop(enabled) {
   loopEnabled = enabled;
 }
@@ -1437,6 +1441,7 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
       const to = await playOneAndWait(surah, ayahNum, reciterId, { signal });
       lastMs = soundedMs;
       if (to > ayahNum) covered.set(reciterId, { from: ayahNum, to });
+      try { onAyahFinished?.(surah, ayahNum, to ?? ayahNum); } catch { /* counting must never stop a recitation */ }
     } catch (err) {
       if (err?.name === "AbortError") throw err;
       failed.add(reciterId);
