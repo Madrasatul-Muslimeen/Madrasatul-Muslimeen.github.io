@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.04", date: "28 Dec 2026", lines: ["On a computer, Note, Writing sheet and Poster now open in the third block of Quran Study, with ← back to the Wheel. The Surah list and your page or card stay beside it.", "You can move, resize or fold that block while you write; nothing you typed is lost."] },
   { v: "18.03", date: "28 Dec 2026", lines: ["A bookmark of a page, Surah, rukuʿ, juz or ḥizb now opens the whole of it, with that unit still chosen."] },
   { v: "18.02", date: "28 Dec 2026", lines: ["On a computer, choosing a Surah in Quran Study now opens its page in the middle block; the Surah list and the Wheel stay beside it.", "Tap a word or an āyah and its card opens in the middle block too, with ← to go back, and the Wheel at once shows that word or āyah."] },
   { v: "18.01", date: "28 Dec 2026", lines: ["Quran Study on a computer now opens as three blocks side by side: the Surah list, the Approaches and the Wheel. Pop out, resize, fill the window or fold each one away; Reset layout puts them back.", "One Approach Card: choosing any Approach opens one card with its question, steps, your status, attempts and difficulty, and all the Approaches together. On a computer it opens in the third block."] },

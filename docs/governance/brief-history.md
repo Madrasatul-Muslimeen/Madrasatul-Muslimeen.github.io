@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.03 on `main`** (28 Dec 2026 Sydney, shown with that date). J197 (#2249): a bookmark of a page, sūrah, rukūʿ, juz or ḥizb opens the whole unit, with that unit still chosen.
+
 **Previous milestone: v18.02 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2b (#2247): on a PC a sūrah opens its page in block 2, a word or āyah opens its card there with ←, and the wheel in block 3 follows at once.
 
 **Previous milestone: v18.01 on `main`** (28 Dec 2026 Sydney, shown with that date). Opens the v18 line (v17 archived in `legacy-v17/`): J199 stage 2a, the PC in three blocks (#2240), and J198 stage 1a, the ONE Approach Card (#2243), which opens in the third block on a PC.
