@@ -10,6 +10,7 @@
 //   --mutate=noback     no "Back to the Approach Card" pill              -> the way-back checks fail
 //   --mutate=norecord   the stage buttons write nothing                  -> "Learning is saved" fails
 //   --mutate=nodiff     the difficulty buttons write nothing             -> "difficulty is saved" fails
+//   --mutate=norevise   the "Revise again" pull-down writes nothing        -> the revise checks fail
 //   --mutate=nomount    the pane's Track tab draws no card               -> the pane checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -23,6 +24,7 @@ const MUT = {
   noback: [PG, '      setAppReturn(t("Back to the Approach Card"), "", backToCard);\n', "\n"],
   norecord: [CARD, "const ok = await host.claim(info(), s.id, d.acStage).catch(() => false);", "const ok = true;"],
   nodiff: [CARD, "const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);", "const ok = true;"],
+  norevise: [CARD, "const ok = await host.setRevise(i, s.id, v ? dayAfter(new Date(), REVISE_STEPS[v]) : null).catch(() => false);", "const ok = true;"],
   nomount: [PG, "      approachCardPane.open(id, { mount: el, flow: true, unit: paneApproachInfo(u) });\n", "\n"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -146,6 +148,29 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     const d1 = await writes(page);
     check(`${tag} difficulty is saved per Approach, as the level's permanent id`, d1.length > d0 && /difficulty\.[^"]*::memorise/.test(JSON.stringify(d1.slice(d0))) && /"level":"hard"/.test(JSON.stringify(d1.slice(d0))), JSON.stringify(d1.slice(d0)).slice(0, 300));
     check(`${tag} the glance shows the difficulty`, !/Not marked|চিহ্নিত নয়/.test(s.glance[2]), s.glance[2]);
+
+    // Revise again (the Hifz card's date; kept with the claim, never a reminder)
+    const pick = async (v) => { await page.selectOption(`${card} [data-ac-revise]`, v); await page.waitForTimeout(700); };
+    const revise = () => page.evaluate((card) => ({ line: document.querySelector(`${card} [data-ac-revise] option[value="keep"]:checked`)?.textContent ?? "", sel: document.querySelector(`${card} [data-ac-revise]`)?.value ?? "none", text: document.querySelector(`${card} [data-ac-reviserow]`)?.textContent ?? "" }), card);
+    check(`${tag} the Hifz tool offers "Revise again", with no date yet`, (await revise()).sel === "" && !(await revise()).line, JSON.stringify(await revise()));
+    const want = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 7); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; });
+    const r0 = (await writes(page)).length;
+    await pick("w1");
+    const rw = JSON.stringify((await writes(page)).slice(r0));
+    check(`${tag} "In a week" is saved per Approach as that day's date`, /revise\.[^"]*::memorise/.test(rw) && rw.includes(`"on":"${want}"`) && !/claimedStatus/.test(rw), rw.slice(0, 300));
+    let rv = await revise();
+    check(`${tag} the card shows the date it was set for`, rv.line.length > 6 && rv.sel === "keep", JSON.stringify(rv));
+    check(`${tag} "Revise again" words are all translated`, lang !== "bn" || !AR_BN.test(rv.text), rv.text);
+    await pick("");
+    rv = await revise();
+    check(`${tag} "No date" takes it off`, rv.sel === "" && !rv.line, JSON.stringify(rv));
+    await pick("d1");
+    await press(page, '[data-ac-act="change"]');
+    const s0 = (await writes(page)).length;
+    await press(page, '[data-ac-stage="mastered"]'); await page.waitForTimeout(700);
+    // The stub never keeps a write, so "kept" is proved from the write itself: a new stage is a dot-path update that never names `revise`.
+    const sw = JSON.stringify((await writes(page)).slice(s0));
+    check(`${tag} a new stage leaves the date alone`, /entries\./.test(sw) && !sw.includes("revise"), sw.slice(0, 300));
 
     // +1
     await press(page, '[data-ac-act="again"]'); await page.waitForTimeout(700); s = await state(page);
