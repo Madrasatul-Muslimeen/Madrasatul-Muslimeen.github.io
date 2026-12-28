@@ -14,22 +14,22 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (28 Dec 2026, about 06:15 UTC)
+## Where things stand (28 Dec 2026, about 06:30 UTC)
 
-- **Live:** v18.01 on `main`. **Next free version: 18.02** (re-read `main`).
-- **Architect:** the successor of `session_01PL2xbJjeX9ZR4rN9XDj91d` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** 📌 QR Lead 35 (`session_01PL2xbMghzKZx4yw9TBBF3q`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Live:** v18.02 on `main`. **Next free version: 18.03** (re-read `main`).
+- **Architect:** `session_01PL2xbKJ8dRT7bvib1Vxy8k` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **Leads:** 📌 QR Lead 36 (`session_01PL2xbJZ5mWQhTuctcLWjGY`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
-## Job register (every open job; updated 28 Dec 2026, about 06:15 UTC)
+## Job register (every open job; updated 28 Dec 2026, about 06:30 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 35 builds, Architect reviews | 1a released v18.01. 1b (Listening, Word by Word, Hifz) is PR #2245; asked on 28 Dec to merge main, show the cards in block 3, run qr-verify, and settle "Pause between" and "Revise again" (in the demo, not built) | review #2245 by measurement, release |
-| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01 (`app/js/pc-blocks.js`); the Approach Card opens in block 3 with `pcBlocks.cover("wheel")` | 2b: a sūrah opens the Mushaf in block 2, word and āyah cards in block 2 with ← Back, the wheel following; then 2c, 2d (Sūrah list, folder tree, blank note), 2e asked first |
-| J196 attempt counting | QR Lead 35 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | Related and Connected, listening count, reports |
-| J195 editable titles | QR Lead 35 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36 builds, Architect reviews | 1a released v18.01. 1b (Listening, Word by Word, Hifz) is PR #2245; asked on 28 Dec to merge main, show the cards in block 3, run qr-verify, and settle "Pause between" and "Revise again" (in the demo, not built) | review #2245 by measurement, release |
+| **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01, 2b released v18.02: the page and the word / āyah cards live in block 2 (`lent`, `view`, `back` in `app/js/pc-blocks.js`; `followPcWheel` in the page) | 2c: Note, Writing, Poster and other actions in block 3 with ← back to the wheel; then 2d (Sūrah list, folder tree, blank note), 2e asked first |
+| J196 attempt counting | QR Lead 36 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | review PR #2248 (listening count, stacked on #2245) after #2245; then Related and Connected, reports |
+| J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
 | J179 Asma study time | Owner | released v17.65 | a look on the phone, then close in the PMS |
 | J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; j197n3 not ticked on 28 Dec | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
@@ -49,7 +49,7 @@ Update this file at the end of each job and before you stop.
 
 5. Testing notes: QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
    run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
-   `applyAppLangChange()`. The PC blocks need a mouse and 1100px; `pcBlocks: false` in the harness gives the touch layout.
+   `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
@@ -65,7 +65,7 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 
 ## Waiting on the Owner (do not nag)
 
-- A look at v18.01: the three blocks on a PC, the Approach Card on a phone.
+- A look at v18.01 and v18.02: the three blocks on a PC (tap a sūrah, a word, an āyah), the Approach Card on a phone.
 - A look on a real phone at v16.54 to v16.81.
 - Bangla wording (now including v17.02's 171 Study time lines); archive.org uploads of 3 recitations.
 - The account-save Rules step for Stumble unlocks (Owner Control Gate).
@@ -188,3 +188,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.65** (2026-12-28): Asma ul Husna counts study time.
 - **v17.66** (2026-12-28): the Unit card laid out like the Ayah card (#2241).
 - **v18.01** (2026-12-28): the PC in three blocks and the ONE Approach Card.
+- **v18.02** (2026-12-28): J199 stage 2b: block 2 holds the page and the cards.

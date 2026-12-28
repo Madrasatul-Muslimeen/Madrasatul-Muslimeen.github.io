@@ -327,7 +327,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.01 on `main`** (28 Dec 2026 Sydney, shown with that date). Opens the v18 line (v17 archived in `legacy-v17/`): J199 stage 2a, the PC in three blocks (#2240), and J198 stage 1a, the ONE Approach Card (#2243), which opens in the third block on a PC.
+**Current milestone: v18.02 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2b (#2247): on a PC a sūrah opens its page in block 2, a word or āyah opens its card there with ←, and the wheel in block 3 follows at once.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
