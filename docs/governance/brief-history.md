@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.02 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2b (#2247): on a PC a sūrah opens its page in block 2, a word or āyah opens its card there with ←, and the wheel in block 3 follows at once.
+
 **Previous milestone: v18.01 on `main`** (28 Dec 2026 Sydney, shown with that date). Opens the v18 line (v17 archived in `legacy-v17/`): J199 stage 2a, the PC in three blocks (#2240), and J198 stage 1a, the ONE Approach Card (#2243), which opens in the third block on a PC.
 
 **Previous milestone: v17.66 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 3: the Unit card laid out like the Āyah card, with levels of understanding (#2241).
