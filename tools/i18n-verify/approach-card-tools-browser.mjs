@@ -1,0 +1,155 @@
+// PCF MSA J198 stage 1b -- the Listening, Word by Word and Hifz tools on the ONE Approach Card (app/js/approach-card.js), demo docs/demos/approach-card-demo.html.
+// The fixture's Approach "memorise" answers as the family each block asks for. The recitation files are served from the repo's own short clip.
+// Run from the repository root with serve.js on :8080. Widths 360, 390, 768, 1100, 1366, 1920; English and Bangla.
+//   --mutate=nomount    the live listening controls are never moved in   -> the listening checks fail
+//   --mutate=norelease  they are not sent home before a redraw            -> "the controls survive a redraw" fails
+//   --mutate=norate     the speed choice is ignored                       -> "the speed is set" fails
+//   --mutate=noword     a long press opens nothing                        -> "a long press opens the Word card" fails
+//   --mutate=nocover    the slider blurs nothing                          -> "the slider covers" fails
+import { chromium, newContext, openPage } from "./harness.mjs";
+import fs from "node:fs";
+
+const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
+const SHOT = process.env.SHOT_DIR || "";
+const PG = "app/quranrevival.html", TOOLS = "app/js/approach-tools.js", CARD = "app/js/approach-card.js";
+const MUT = {
+  nomount: [CARD, "if (slot) host.mountListening(slot);", ""],
+  norelease: [CARD, "    host.releaseListening(); // the live controls go home before this redraw, or it would destroy them\n", ""],
+  norate: [CARD, "{ host.setRate(Number(e.target.value)); return; }", "return;"],
+  noword: [CARD, 'pressTimer = setTimeout(() => openWord(w), 550);', ""],
+  nocover: [CARD, 'sp.classList.toggle("ac-blur", k < s.coverN)', 'sp.classList.toggle("ac-blur", false)'],
+};
+if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
+
+let pass = 0, fail = 0;
+const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error(`check "${n}" was handed a promise`); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
+const SEED = `
+DATA.records.push({ _id: TENANT_ID + "__p1__surah_1", tenantId: TENANT_ID, personId: "p1", chunkKey: "surah_1", entries: {} });`;
+const clip = fs.readFileSync("tools/quran-data-pull/output/audio/audhu.mp3");
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--autoplay-policy=no-user-gesture-required"] });
+
+async function open(fam, lang, width) {
+  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: false });
+  await ctx.route("**/*.mp3", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: clip }));
+  const mutated = MUTATE ? MUT[MUTATE] : null;
+  const serve = (path, type) => ctx.route(`**/${path}*`, async (r) => {
+    let src = fs.readFileSync(path, "utf8");
+    if (path === TOOLS) src = src.replace('approach_01: "recite",', `memorise: "${fam}", approach_01: "recite",`);
+    if (mutated && mutated[0] === path) { const n = src.split(mutated[1]).length - 1; if (n !== 1) throw new Error(`mutation anchor found ${n} times: ${MUTATE}`); src = src.replace(mutated[1], mutated[2]); }
+    await r.fulfill({ status: 200, contentType: type, body: src });
+  });
+  await serve(TOOLS, "application/javascript");
+  if (mutated && mutated[0] !== TOOLS) await serve(mutated[0], "application/javascript");
+  const { page, errors } = await openPage(ctx, "/app/quranrevival.html");
+  await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
+  await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'), null, { timeout: 20000 });
+  await page.waitForTimeout(500);
+  await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  await page.waitForTimeout(800);
+  return { ctx, page, errors };
+}
+const card = '[data-approach-card="over"]';
+const press = async (page, sel) => { await page.evaluate((s) => document.querySelector(s)?.click(), `${card} ${sel}`); await page.waitForTimeout(350); };
+const measure = (page) => page.evaluate((card) => {
+  const h = document.querySelector(card), c = h.querySelector(".ac"), rect = c.getBoundingClientRect();
+  const q = (s) => h.querySelector(s);
+  const vis = (e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).visibility !== "hidden";
+  const controls = [...c.querySelectorAll("[data-ac-toolpanel] button, [data-ac-toolpanel] select, [data-ac-toolpanel] label, [data-ac-toolpanel] input")].filter(vis);
+  const inSlot = (sel) => !!q(`[data-ac-listen-slot] ${sel}`);
+  return {
+    sw: document.documentElement.scrollWidth, iw: innerWidth,
+    over: controls.filter((e) => e.getBoundingClientRect().right > rect.right + 1).map((e) => e.textContent.trim().slice(0, 30)),
+    small: [...c.querySelectorAll("[data-ac-toolpanel] button, [data-ac-toolpanel] select")].filter((e) => vis(e) && e.getBoundingClientRect().height < 39).map((e) => e.textContent.trim().slice(0, 20)),
+    text: q("[data-ac-toolpanel]")?.textContent ?? "",
+    reciters: inSlot("#drillReciterChecks input"), repeat: inSlot("#drillRepeatSelect"), mode: inSlot("#drillModeSelect"), loop: inSlot("#loopToggle"), offline: inSlot("#recitationOfflineBox"),
+    ids: ["drillReciterChecks", "drillRepeatSelect", "drillModeSelect", "loopToggle", "recitationOfflineBox"].map((i) => document.querySelectorAll("#" + i).length).join(""),
+    oldButtons: [...c.querySelectorAll("#drillReadBtn, #drillPlayBtn")].filter(vis).length,
+    play: q('[data-ac-act="play"]')?.textContent ?? "", state: q("[data-ac-state]")?.textContent ?? "", ar: q(".ac-ar")?.textContent ?? "",
+    words: [...h.querySelectorAll(".ac-words button")].map((b) => ({ hidden: b.dataset.hidden, meaning: b.querySelector("small").textContent, vis: getComputedStyle(b.querySelector("small")).visibility })),
+    blurred: [...h.querySelectorAll(".ac-ar span")].filter((s) => getComputedStyle(s).filter.includes("blur")).length,
+    spans: h.querySelectorAll(".ac-ar span").length, covered: !!q(".ac-ar.ac-covered"),
+  };
+}, card);
+const home = (page) => page.evaluate(() => ["audioControls", "drillControls", "recitationOfflineBox"].every((i) => document.getElementById(i)?.parentElement?.id === "listeningCard"));
+
+const WIDTHS = [360, 390, 768, 1100, 1366, 1920];
+for (const lang of ["en", "bn"]) {
+  for (const width of WIDTHS) {
+    for (const fam of ["listen", "listenm", "hifz", "wbw"]) {
+      const tag = `[${fam} ${lang} ${width}]`;
+      const deep = lang === "en" && width === 390;
+      try {
+        const { ctx, page, errors } = await open(fam, lang, width);
+        let m = await measure(page);
+        check(`${tag} no horizontal overflow and nothing past the card`, m.sw <= m.iw && m.over.length === 0, `${m.sw}>${m.iw} ${m.over.join("|")}`);
+        check(`${tag} every button and list is a finger tall`, m.small.length === 0, m.small.join("|"));
+        if (lang === "bn") check(`${tag} the tools are in Bangla`, !/\b(Play|Stop|Speed|Cover|Hide|Show|Listening|Ready)\b/.test(m.text.replace(/\([A-Za-z]+\)/g, "").replace(/(Abdullah Basfar|Ibraheem Walk|Kevan Brighting|Shareef Bayezid Mahmud|ZikrullahTV|MP3)[^\n]*?\)/g, "")), m.text.slice(0, 200));
+        if (fam !== "wbw") {
+          check(`${tag} one of each live control, in the card`, m.reciters && m.repeat && m.mode && m.loop && m.offline && m.ids === "11111", JSON.stringify([m.reciters, m.repeat, m.mode, m.loop, m.offline, m.ids]));
+          check(`${tag} the Study options Read and Play buttons are not repeated`, m.oldButtons === 0, String(m.oldButtons));
+          if (fam !== "hifz") check(`${tag} the Repeat choice is readable`, await page.evaluate((c) => document.querySelector(`${c} #drillRepeatSelect`).getBoundingClientRect().width >= 70, card));
+          check(`${tag} the play bar starts ready`, m.play === "▶", m.play + m.state);
+        }
+        if (fam === "listen" || fam === "listenm") check(`${tag} the text is hidden until asked`, m.ar === "", m.ar);
+        if (fam === "hifz") check(`${tag} the words are there to cover`, m.spans > 1 && m.blurred === 0, `${m.spans} ${m.blurred}`);
+        if (fam === "wbw") check(`${tag} every word with its meaning`, m.words.length > 1 && m.words.every((w) => w.meaning.length > 0 && w.vis === "visible"), JSON.stringify(m.words.slice(0, 2)));
+        if (SHOT && lang === "en" && (width === 390 || width === 1366)) await page.screenshot({ path: `${SHOT}/${fam}-${width}.png` });
+        if (SHOT && lang === "bn" && width === 390) await page.screenshot({ path: `${SHOT}/${fam}-bn-390.png` });
+
+        if (deep && (fam === "listen" || fam === "listenm")) {
+          await press(page, '[data-ac-act="showtext"]');
+          m = await measure(page);
+          check(`${tag} Show the text shows the āyah`, m.ar.length > 0, m.ar);
+          check(`${tag} the controls survive a redraw`, m.reciters && m.mode && m.ids === "11111", JSON.stringify([m.reciters, m.mode, m.ids]));
+          await page.selectOption(`${card} [data-ac-speed]`, "1.25"); await page.waitForTimeout(200);
+          const rate = await page.evaluate(async () => (await import("./js/audio-player.js")).getPlaybackRate());
+          check(`${tag} the speed is set`, rate === 1.25, String(rate));
+          await press(page, '[data-ac-act="play"]'); await page.waitForTimeout(900);
+          m = await measure(page);
+          check(`${tag} Play sounds the unit and the button follows`, m.play === "⏸" || /Playing/.test(m.state), m.play + m.state);
+          await press(page, '[data-ac-act="stopplay"]');
+          m = await measure(page);
+          check(`${tag} Stop ends it`, m.play === "▶", m.play + m.state);
+          await press(page, '[data-ac-act="leave"]');
+          check(`${tag} closing the card sends the controls home`, await home(page));
+        }
+        if (deep && fam === "hifz") {
+          await page.evaluate((c) => { const r = document.querySelector(`${c} [data-ac-cover]`); r.value = "2"; r.dispatchEvent(new Event("input", { bubbles: true })); }, card);
+          m = await measure(page);
+          check(`${tag} the slider covers the first two words`, m.blurred === 2, String(m.blurred));
+          await press(page, '[data-ac-act="uncover"]');
+          m = await measure(page);
+          check(`${tag} Show the text clears the slider`, m.blurred === 0 && !m.covered, `${m.blurred} ${m.covered}`);
+          await press(page, '[data-ac-act="uncover"]');
+          m = await measure(page);
+          check(`${tag} Cover the text covers all`, m.covered, String(m.covered));
+          await press(page, '[data-ac-listenopts] summary');
+          m = await measure(page);
+          check(`${tag} the listening options open with the controls inside`, m.reciters && m.repeat, "");
+          await press(page, '[data-ac-act="leave"]');
+          check(`${tag} closing the card sends the controls home`, await home(page));
+        }
+        if (deep && fam === "wbw") {
+          await press(page, '.ac-words button');
+          m = await measure(page);
+          check(`${tag} a tap hides that word's meaning`, m.words[0].vis === "hidden" && m.words[1].vis === "visible", JSON.stringify(m.words.slice(0, 2)));
+          await press(page, '[data-ac-act="hidewords"]');
+          m = await measure(page);
+          check(`${tag} Hide the meanings hides all`, m.words.every((w) => w.vis === "hidden"));
+          await press(page, '[data-ac-act="hidewords"]');
+          const second = `${card} .ac-words button:nth-child(2)`;
+          await page.locator(second).scrollIntoViewIfNeeded();
+          const box = await page.locator(second).boundingBox();
+          await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.mouse.down(); await page.waitForTimeout(800); await page.mouse.up(); await page.waitForTimeout(900);
+          const opened = await page.evaluate((c) => ({ word: !!document.querySelector("#quranWordCardMount .wc-card, [data-word-card], .word-card"), hidden: document.querySelector(c)?.style.display === "none", pill: document.querySelector("#ayahCardBackPill")?.textContent ?? "" }), card);
+          check(`${tag} a long press opens the Word card`, opened.hidden && /Approach Card/.test(opened.pill), JSON.stringify(opened));
+        }
+        check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+        await ctx.close();
+      } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
+    }
+  }
+}
+await browser.close();
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);

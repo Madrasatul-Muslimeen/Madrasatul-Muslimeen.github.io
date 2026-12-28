@@ -615,6 +615,7 @@ function isSilentUnlock() {
 function ensureAudioEl() {
   if (!audioEl) {
     audioEl = new Audio();
+    applyRate(audioEl);
     audioEl.addEventListener("ended", handleEnded);
     // Shell round 21: one button is Play AND Pause now, so its label has to
     // follow the audio's REAL state rather than whatever the last click
@@ -674,6 +675,12 @@ function handleEnded() {
   }
   atEndOfRun = true; // nothing left to play: the next Play starts afresh, it does not "resume"
 }
+
+// J198 stage 1b: the reader's speed (Approach Card). Kept on the element's default too, so loading the next file does not put it back to 1x.
+let playbackRate = 1;
+function applyRate(el) { el.defaultPlaybackRate = playbackRate; el.playbackRate = playbackRate; }
+export function setPlaybackRate(rate) { playbackRate = [0.75, 1, 1.25].includes(rate) ? rate : 1; if (audioEl) applyRate(audioEl); }
+export function getPlaybackRate() { return playbackRate; }
 
 export function setLoop(enabled) {
   loopEnabled = enabled;

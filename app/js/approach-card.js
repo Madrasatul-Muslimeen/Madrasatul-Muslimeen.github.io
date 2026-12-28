@@ -91,6 +91,23 @@ const CSS = `
 .ac-note { font-size: 13px; color: var(--card-text-muted, #666); margin: 0; }
 .ac-foot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--card-line, #ddd); background: var(--card-bg-inset, #fff); }
 .ac .ac-foot button { padding: 4px 6px; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.ac-play { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac .ac-play button[data-ac-act="play"] { width: 56px; height: 56px; border-radius: 50%; padding: 0; font-size: 20px; }
+.ac-play [data-ac-state] { font-size: 13px; color: var(--card-text-muted, #666); }
+.ac-play label, .ac-opts label { display: grid; gap: 2px; font-size: 12px; color: var(--card-text-muted, #666); flex: 1 1 120px; }
+.ac-play label select { width: 100%; }
+.ac-listen { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
+.ac-listen .opt-cell > label, .ac-listen .opt-note, .ac-listen .recit-off-status { color: var(--card-text-muted, #666); }
+.ac-listen .recit-off { margin-top: 0.4rem; }
+.ac-listen #drillReadBtn, .ac-listen #drillPlayBtn { display: none; }
+.ac .ac-listen .opt-bar-listen > .opt-cell-num { flex: 0 0 5.5rem !important; }
+.ac-words { direction: rtl; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ac .ac-words button { display: grid; justify-items: center; padding: 4px 10px 8px; background: var(--card-bg, #fff); }
+.ac-words i { font: normal 26px/1.8 'Amiri Quran', 'Amiri', serif; }
+.ac-words small { direction: ltr; font-size: 13px; color: var(--card-text-muted, #666); }
+.ac-words button[data-hidden="1"] small { visibility: hidden; }
+.ac-ar span.ac-blur { filter: blur(9px); }
+.ac input[type="range"] { width: 100%; min-height: 40px; accent-color: #c9a24b; margin: 0; }
 .ac-wheel { border: 0; border-radius: 16px; background: #121b2c; color: #f2e8d5; padding: 14px; width: min(640px, 96vw); max-height: 96vh; }
 .ac-wheel::backdrop { background: #000a; }
 .ac-wheel svg { width: 100%; height: auto; display: block; }
@@ -126,6 +143,8 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   mountClaimFor(root, selector)
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
+ *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter }, playToggle(info, set), playStop(), setRate(n), setStopAfter(min)
+ *   mountListening(slot) / releaseListening() -> the live reciter, repeat, mode, loop and offline controls move in and back
  *   act(name, { info, approachId }) -> the page's own actions; showLocked(); chosen(id) (the page's selected Approach)
  */
 export function createApproachCard(host) {
@@ -143,6 +162,7 @@ export function createApproachCard(host) {
     dialog?.close();
     dialog?.remove();
     dialog = null;
+    host.releaseListening();
     holder?.remove();
     holder = null;
     s = null;
@@ -152,7 +172,7 @@ export function createApproachCard(host) {
     style();
     if (list().find((a) => a.id === approachId)?.locked) { host.showLocked(); return false; }
     const mount = opts.mount ?? null;
-    if (holder && holder.parentElement !== (mount ?? document.body)) { holder.remove(); holder = null; }
+    if (holder && holder.parentElement !== (mount ?? document.body)) { host.releaseListening(); holder.remove(); holder = null; }
     if (!holder) {
       holder = document.createElement("div");
       holder.className = mount ? `ac-root ac-mounted${opts.flow ? " ac-flow" : ""}` : "ac-root ac-over";
@@ -160,7 +180,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, units: false, pageStudy: null, result: "" };
+    s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     host.chosen(approachId);
     render();
     holder.querySelector("[data-ac-select]")?.focus({ preventScroll: true });
@@ -168,7 +188,7 @@ export function createApproachCard(host) {
   }
 
   /** Hidden while the reader is away (Word Card, Read, Mushaf); `show()` draws it again where it was. */
-  function hide() { if (holder) holder.style.display = "none"; dialog?.close(); }
+  function hide() { if (holder) { host.releaseListening(); holder.style.display = "none"; } dialog?.close(); }
   function show() { if (holder && s) { holder.style.display = ""; render(); } }
 
   function leave() {
@@ -227,11 +247,75 @@ export function createApproachCard(host) {
       <div data-ac-claimfor="difficulty"></div></div>`;
   }
 
+  /** What a tool hid or showed starts afresh on another Approach, unit or āyah. */
+  function resetTools() { s.covered = false; s.coverN = 0; s.showText = false; s.hidden = new Set(); s.hideAll = false; }
+
+  const arLine = (unitText, attrs = "") => `<p class="ac-ar${s.covered ? " ac-covered" : ""}" lang="ar" ${attrs}>${escapeHtml(unitText.text)}</p>`;
+  const playerState = (p) => (p.playing ? t("Playing") : p.paused ? t("Paused") : t("Ready"));
+
+  /** The play bar (stage 1b): the app's own player -- Play / Pause, Stop, speed and stop-after. The reciters, repeat, mode, loop and offline
+      controls under it are the page's live ones, moved here (host.mountListening) so there is one setting everywhere. */
+  function playBar() {
+    const p = host.player();
+    const rates = [0.75, 1, 1.25];
+    return `<div class="ac-play" data-ac-player>
+      <button type="button" class="ac-go" data-ac-act="play" aria-label="${escapeHtml(p.playing ? t("Pause") : t("Play"))}">${p.playing ? "⏸" : "▶"}</button>
+      <button type="button" data-ac-act="stopplay">⏹ ${escapeHtml(t("Stop"))}</button><span role="status" data-ac-state>${escapeHtml(playerState(p))}</span></div>
+      <div class="ac-play ac-opts"><label>${escapeHtml(t("Speed"))}<select data-ac-speed>${rates.map((r) => `<option value="${r}"${r === p.rate ? " selected" : ""}>${escapeHtml(`${num(r)}×`)}</option>`).join("")}</select></label>
+      <label>${escapeHtml(t("Stop after"))}<select data-ac-stopafter>${[0, 10, 20, 30].map((m) => `<option value="${m}"${m === p.stopAfter ? " selected" : ""}>${escapeHtml(m ? t("{n} minutes", { n: num(m) }) : t("When finished"))}</option>`).join("")}</select></label></div>`;
+  }
+  const listenSlot = () => (s.flow ? "" : `<div class="ac-listen" data-ac-listen-slot></div>`);
+
+  /** The Listening, Word by Word and Hifz tools, as the approved demo draws them. Returns null for every other family. */
+  function familyTools(i, a, family, familyId, unitText) {
+    const onScreen = host.isUnitOnScreen(i); // the player and the word list belong to the unit the page is showing
+    if (familyId === "listen" || familyId === "listenm") {
+      if (!onScreen) return null;
+      const parts = [];
+      if (a.templateId === "approach_11") {
+        const sets = [["unit", t("This unit")], ["fatiha", t("Al-Faatiha")], ["kursi", t("Aayat al-Kursi")], ["quls", t("Al-Ikhlaas, Al-Falaq, An-Naas")]];
+        parts.push(`<div class="ac-play ac-opts"><label>${escapeHtml(t("Play set"))}<select data-ac-set>${sets.map(([v, l]) => `<option value="${v}"${v === s.playSet ? " selected" : ""}>${escapeHtml(l)}</option>`).join("")}</select></label></div>`);
+      }
+      parts.push(playBar());
+      if (familyId === "listenm") parts.push(`<p class="ac-note">${escapeHtml(t("Tick a meaning reciter (English or Bangla) below: each meaning plays after the Arabic."))}</p>`);
+      parts.push(listenSlot());
+      if (unitText) {
+        parts.push(`<div class="ac-row"><button type="button" data-ac-act="showtext" aria-pressed="${s.showText}">${escapeHtml(s.showText ? t("Hide the text") : t("Show the text"))}</button></div>`);
+        if (s.showText) parts.push(arLine(unitText) + (familyId === "listenm" && unitText.translation ? `<p class="ac-tr">${escapeHtml(unitText.translation)}</p>` : ""));
+      }
+      return parts;
+    }
+    if (familyId === "hifz") {
+      if (!onScreen) return null;
+      const parts = [];
+      const words = unitText?.words ?? [];
+      if (words.length) {
+        const n = s.covered ? words.length : Math.min(s.coverN, words.length);
+        parts.push(`<p class="ac-ar${s.covered ? " ac-covered" : ""}" lang="ar" data-ac-act="uncover" tabindex="0">${words.map((w, k) => `<span class="${k < n && !s.covered ? "ac-blur" : ""}">${escapeHtml(w.arabic)}</span>`).join(" ")}</p>`);
+        if (s.covered) parts.push(`<p class="ac-tr">${escapeHtml(t("Tap to uncover"))}</p>`);
+        parts.push(`<div class="ac-row"><button type="button" data-ac-act="uncover" aria-pressed="${s.covered || n > 0}">${escapeHtml(s.covered || n > 0 ? t("Show the text") : t("Cover the text"))}</button></div>`);
+        parts.push(`<label class="ac-note">${escapeHtml(t("Cover the words, from the start"))}<input type="range" data-ac-cover min="0" max="${words.length}" value="${n}"></label>`);
+      }
+      parts.push(playBar());
+      if (!s.flow) parts.push(`<details data-ac-listenopts${s.listenOpen ? " open" : ""}><summary>${escapeHtml(t("Listening options"))}</summary>${listenSlot()}</details>`);
+      return parts;
+    }
+    if (familyId === "wbw" && unitText?.words?.length) {
+      const bn = getAppLang() === "bn";
+      return [`<div class="ac-words">${unitText.words.map((w) => `<button type="button" data-ac-word="${w.position}" data-hidden="${s.hideAll !== s.hidden.has(w.position) ? 1 : 0}"><i lang="ar">${escapeHtml(w.arabic)}</i><small>${escapeHtml((bn ? w.translation?.bn : "") || w.translation?.en || "")}</small></button>`).join("")}</div>`,
+        `<div class="ac-row"><button type="button" data-ac-act="hidewords" aria-pressed="${s.hideAll}">${escapeHtml(s.hideAll ? t("Show the meanings") : t("Hide the meanings"))}</button></div>`,
+        `<p class="ac-note">${escapeHtml(t("Tap a word to show or hide its meaning. A long press opens its Word card."))}</p>`];
+    }
+    return null;
+  }
+
   function toolPanel(i, a, family) {
     const unitText = host.unitText(i);
     const choose = needsAyahChoice(family, i.unitType) && !(i.unitType === "page" && s.pageStudy === i.unitKey);
     const parts = [];
-    if (unitText) {
+    const own = choose ? null : familyTools(i, a, family, familyIdFor(a.templateId, a.name), unitText);
+    if (own) parts.push(...own);
+    else if (unitText) {
       parts.push(`<p class="ac-ar${s.covered ? " ac-covered" : ""}" lang="ar" ${family.covers ? 'data-ac-act="uncover" tabindex="0"' : ""}>${escapeHtml(unitText.text)}</p>`);
       if (s.covered) parts.push(`<p class="ac-tr">${escapeHtml(t("Tap to uncover"))}</p>`);
       else if (unitText.translation) parts.push(`<p class="ac-tr">${escapeHtml(unitText.translation)}</p>`);
@@ -247,7 +331,7 @@ export function createApproachCard(host) {
     const buttons = host.tools(i, a.id, family, { pageStudy: s.pageStudy === i.unitKey }).map((b) => (b.href
       ? `<a class="ac-link" href="${escapeHtml(b.href)}" data-ac-stumble>${escapeHtml(b.label)}</a>`
       : `<button type="button" data-ac-act="${escapeHtml(b.act)}" aria-label="${escapeHtml(b.title ?? b.label)}" title="${escapeHtml(b.title ?? b.label)}">${b.icon ? `<span aria-hidden="true">${b.icon}</span> ` : ""}${escapeHtml(b.label)}</button>`));
-    if (family.covers && unitText) buttons.unshift(`<button type="button" data-ac-act="uncover" aria-pressed="${s.covered}">${escapeHtml(s.covered ? t("Show the text") : t("Cover the text"))}</button>`);
+    if (family.covers && unitText && !own) buttons.unshift(`<button type="button" data-ac-act="uncover" aria-pressed="${s.covered}">${escapeHtml(s.covered ? t("Show the text") : t("Cover the text"))}</button>`);
     if (buttons.length) parts.push(`<div class="ac-row" data-ac-tools>${buttons.join("")}</div>`);
     return parts.length ? `<section class="ac-panel" data-ac-toolpanel><h3>${escapeHtml(pick(family.tool))}</h3>${parts.join("")}</section>` : "";
   }
@@ -332,7 +416,12 @@ export function createApproachCard(host) {
       </div>
       <div class="ac-foot"><button type="button" data-ac-act="again">${escapeHtml(t("+1 I did it again"))}</button><button type="button" data-ac-act="mark">${escapeHtml(t("Mark difficulty"))}</button><button type="button" class="ac-go" data-ac-act="nx">${escapeHtml(t("Next: {name}", { name: next?.name ?? a.name }))}</button></div>
     </article>`;
+    const liveFocus = holder.contains(document.activeElement) && !focusKey ? document.activeElement : null; // a live listening control keeps the focus
+    host.releaseListening(); // the live controls go home before this redraw, or it would destroy them
     holder.innerHTML = s.mounted ? card : `<div class="ac-veil">${card}</div>`;
+    const slot = holder.querySelector("[data-ac-listen-slot]");
+    if (slot) host.mountListening(slot);
+    if (liveFocus?.isConnected) liveFocus.focus({ preventScroll: true });
     holder.querySelector(".ac-body").scrollTop = scroll;
     if (!s.saved) host.mountClaimFor(holder, "[data-ac-record-title]");
     if (focusKey) holder.querySelector(focusKey)?.focus({ preventScroll: true });
@@ -362,7 +451,7 @@ export function createApproachCard(host) {
     const a = list().find((x) => x.id === id);
     if (!a) return;
     if (a.locked) { host.showLocked(); render(); return; }
-    s.id = id; s.saved = null; s.covered = false; s.result = ""; s.sub = null; s.panel = null;
+    s.id = id; s.saved = null; resetTools(); s.result = ""; s.sub = null; s.panel = null;
     host.chosen(id);
     render();
     holder.querySelector(".ac-body").scrollTop = 0;
@@ -410,12 +499,45 @@ export function createApproachCard(host) {
 
   // ---------------------------------------------------------------- input
 
+  let pressTimer = null, longPressed = false;
+  const openWord = (el) => { longPressed = true; host.act("wordcard", { info: info(), approachId: s.id, value: Number(el.dataset.acWord) }); };
   function wire(root) {
+    // A long press (or a right click) on a word opens its Word card; a tap only shows or hides its meaning.
+    root.addEventListener("pointerdown", (e) => {
+      const w = e.target.closest("[data-ac-word]");
+      if (!s || !w || e.button !== 0) return;
+      longPressed = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => openWord(w), 550);
+    });
+    for (const type of ["pointerup", "pointercancel", "pointerleave"]) root.addEventListener(type, () => clearTimeout(pressTimer), true);
+    root.addEventListener("contextmenu", (e) => {
+      const w = e.target.closest("[data-ac-word]");
+      if (!s || !w) return;
+      e.preventDefault(); clearTimeout(pressTimer);
+      if (!longPressed) openWord(w);
+    });
+    root.addEventListener("input", (e) => {
+      if (!s || !e.target.matches("[data-ac-cover]")) return;
+      s.covered = false; s.coverN = Number(e.target.value);
+      // Only the blur and the button change while dragging: redrawing would drop the slider from under the finger.
+      root.querySelectorAll(".ac-ar span").forEach((sp, k) => sp.classList.toggle("ac-blur", k < s.coverN));
+      root.querySelector(".ac-ar")?.classList.remove("ac-covered");
+      const b = root.querySelector('button[data-ac-act="uncover"]');
+      if (b) { b.textContent = s.coverN > 0 ? t("Show the text") : t("Cover the text"); b.setAttribute("aria-pressed", String(s.coverN > 0)); }
+    });
+    root.addEventListener("toggle", (e) => { if (s && e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open; }, true);
     root.addEventListener("click", async (e) => {
       if (!s) return;
-      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go]");
+      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word]");
       if (!el || !root.contains(el)) return;
       const d = el.dataset;
+      if (d.acWord) {
+        if (longPressed) { longPressed = false; return; }
+        const p = Number(d.acWord);
+        if (s.hidden.has(p)) s.hidden.delete(p); else s.hidden.add(p);
+        render(); return;
+      }
       if (d.acStage) {
         el.disabled = true;
         const want = s;
@@ -447,7 +569,11 @@ export function createApproachCard(host) {
         case "units": s.units = !s.units; render(); return;
         case "wheel": openWheel(); return;
         case "full": s.full = !s.full; render(); return;
-        case "uncover": s.covered = !s.covered; render(); return;
+        case "uncover": { const on = !(s.covered || s.coverN > 0); s.covered = on; s.coverN = 0; render(); return; }
+        case "showtext": s.showText = !s.showText; render(); return;
+        case "hidewords": s.hideAll = !s.hideAll; s.hidden = new Set(); render(); return;
+        case "play": await host.playToggle(info(), s.playSet); return;
+        case "stopplay": host.playStop(); return;
         case "change": s.saved = null; render(); return;
         case "mark":
           s.panel = "difficulty"; s.sub = null; render();
@@ -467,7 +593,7 @@ export function createApproachCard(host) {
           if (!n) return;
           s.saved = null; await host.act("pickayah", { info: info(), approachId: s.id, value: n }); render(); return;
         }
-        case "nextayah": s.saved = null; s.covered = false; await host.act("nextayah", { info: info(), approachId: s.id }); render(); return;
+        case "nextayah": s.saved = null; resetTools(); await host.act("nextayah", { info: info(), approachId: s.id }); render(); return;
         case "another": leave(); return;
         default: await host.act(d.acAct, { info: info(), approachId: s.id });
       }
@@ -475,6 +601,9 @@ export function createApproachCard(host) {
     root.addEventListener("change", async (e) => {
       if (!s) return;
       if (e.target.matches("[data-ac-select]")) { choose(e.target.value); return; }
+      if (e.target.matches("[data-ac-speed]")) { host.setRate(Number(e.target.value)); return; }
+      if (e.target.matches("[data-ac-stopafter]")) { host.setStopAfter(Number(e.target.value)); return; }
+      if (e.target.matches("[data-ac-set]")) { host.playStop(); s.playSet = e.target.value; return; }
       if (e.target.matches("[data-ac-tick]")) {
         const key = `${info().unitKey}|${s.id}`;
         const set = ticks.get(key) ?? new Set();
@@ -487,7 +616,7 @@ export function createApproachCard(host) {
         const want = s, srcId = e.target.dataset.acSrc;
         await host.pick(srcId, e.target.value);
         if (s !== want) return;
-        s.saved = null; s.covered = false; s.result = "";
+        s.saved = null; resetTools(); s.result = "";
         render();
         holder.querySelector(`[data-ac-src="${srcId}"]`)?.focus();
       }
@@ -502,6 +631,12 @@ export function createApproachCard(host) {
   return {
     open, close, hide, show, leave, isOpen,
     repaint: () => render(),
+    paintPlayer: () => {
+      if (!s || !holder) return;
+      const p = host.player(), b = holder.querySelector('[data-ac-act="play"]'), st = holder.querySelector("[data-ac-state]");
+      if (b) { b.textContent = p.playing ? "⏸" : "▶"; b.setAttribute("aria-label", p.playing ? t("Pause") : t("Play")); }
+      if (st) st.textContent = playerState(p);
+    },
     state: () => (s ? { id: s.id, pageStudy: s.pageStudy } : null),
     isHidden: () => holder?.style.display === "none",
   };

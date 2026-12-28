@@ -9097,7 +9097,7 @@
       RECITERS, insertReciterByDefault, moveReciter, reciterIsReady, reciterSupportsSingleAyah, reciterOffersSurah, playSurah,
       setLoop, setPlaybackErrorHandler, setAyahChangeHandler, stop as stopAudio, playDrill, stopDrill,
       warmSegmentedTimestamps, pause as pauseAudio, resume as resumeAudio, isPlaying, isPaused, isRunContinuing, unlockAudio,
-      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler,
+      setPlaybackStateHandler, playOneAndWait, setTimingNoteHandler, setOpeningStepHandler, setPlaybackRate, getPlaybackRate,
     } from "./js/audio-player.js";
     import { translateStatic, t, num, parseNum, surahName, ensureCatalogueReady } from "./js/i18n.js";
     import { registerServiceWorker } from "./js/sw-register.js";
@@ -14117,6 +14117,24 @@
           if (!ay) return null;
           return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
         },
+        isUnitOnScreen: (info) => info.unitKey === currentUnitInfo().unitKey,
+        player: () => ({ playing: isPlaying() || isRunContinuing(), paused: isPaused(), rate: getPlaybackRate(), stopAfter: cardStopAfter }),
+        playToggle: (info, set) => playFromCard(set),
+        playStop: () => readStopBtn.click(),
+        setRate: (rate) => setPlaybackRate(rate),
+        setStopAfter: (minutes) => {
+          cardStopAfter = minutes;
+          clearTimeout(cardStopTimer);
+          if (minutes) cardStopTimer = setTimeout(() => { cardStopAfter = 0; readStopBtn.click(); approachCardOverlay.repaint(); approachCardPane?.repaint(); }, minutes * 60000);
+        },
+        mountListening: (slot) => {
+          renderListeningControls();
+          for (const id of CARD_LISTEN_IDS) { const el = document.getElementById(id); if (el) slot.appendChild(el); }
+        },
+        releaseListening: () => {
+          const home = document.getElementById("listeningCard");
+          for (const id of CARD_LISTEN_IDS) { const el = document.getElementById(id); if (el && home && el.parentElement !== home) home.appendChild(el); }
+        },
         unitAyahs: () => {
           const [from, to] = currentUnitAyahBounds();
           return (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => ({ value: a.ayah, label: num(a.ayah), selected: a.ayah === currentAyahNum }));
@@ -14188,6 +14206,22 @@
         act: async (name, ctx) => approachCardAct(name, ctx),
       };
     }
+    const CARD_LISTEN_IDS = ["audioControls", "drillControls", "recitationOfflineBox"]; // in their Study options order
+    let cardStopAfter = 0, cardStopTimer = null;
+    /** ▶ on the Listening and Hifz tools: the reading screen's own Play for the unit on screen (pause and resume included), or a Ruqyah set. */
+    async function playFromCard(set) {
+      if (isPlaying() || isRunContinuing() || isPaused() || !set || set === "unit") { await playCurrentSelection(); approachCardOverlay.paintPlayer(); return; }
+      const sets = { fatiha: [[1, 1, 7]], kursi: [[2, 255, 255]], quls: [[112, 1, 4], [113, 1, 5], [114, 1, 6]] };
+      unlockAudio(); warmSegmentedTimestamps(); stopDrill(); stopAudio();
+      try {
+        for (const [surahNum, fromAyah, toAyah] of sets[set] ?? []) {
+          const ids = (drillSelectedReciterIds ?? []).filter((id) => RECITERS[id] && reciterSupportsSingleAyah(id) && reciterOffersSurah(id, surahNum));
+          if (!ids.length) { alert(t("Pick a reciter in Listening settings first.")); return; }
+          await playDrill({ surahNum, fromAyah, toAyah, reciterIds: ids, repeatCount: drillRepeatCount, mode: drillMode });
+        }
+      } catch (err) { reportPlayFailure(err); }
+      renderReadTransport();
+    }
     /** The card's Unit pull-downs: mirrors of the canonical unit controls (shown by unit type exactly as the Choose a Unit panel shows them). */
     function approachCardPickersHtml() {
       const numbered = NUMBERED_UNITS.includes(currentUnitType);
@@ -14226,8 +14260,9 @@
         return;
       }
       if (name === "wordcard") {
-        // Step 2 of Word by Word opens the real Word Card on this āyah's first word, with a way back to the card.
-        const first = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words?.[0];
+        // Step 2 of Word by Word opens the real Word Card (on the word long-pressed, else this āyah's first), with a way back to the card.
+        const words = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words;
+        const first = words?.find((w) => w.position === value) ?? words?.[0];
         if (!first) return;
         card.hide();
         openWordCardForOccurrenceId(`quran-word-occurrence:v1:${currentSurahNum}:${currentAyahNum}:${first.position}`, null);
@@ -31048,6 +31083,7 @@
       const label = playing ? t("⏸ Pause") : t("▶ Play");
       readPlayBtn.setAttribute("aria-label", label);
       readPlayBtn.setAttribute("title", label);
+      try { approachCardOverlay.paintPlayer(); approachCardPane?.paintPlayer(); } catch { /* before the card exists at start-up */ }
     }
 
     // A clip finishing on its own, a playlist advancing, a drill step ending:
