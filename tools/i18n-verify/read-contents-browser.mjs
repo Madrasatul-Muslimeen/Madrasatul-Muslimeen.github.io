@@ -13,7 +13,7 @@ const check = (n, ok, d = "") => ok ? (pass++, console.log(`  PASS  ${n}`)) : (f
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function start({ lang = "en", width = 390, height = 844 } = {}) {
-  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width, height } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang, banner: false, viewport: { width, height } });
   await ctx.addInitScript(() => {
     window.__played = 0;
     const orig = HTMLMediaElement.prototype.play;
@@ -212,7 +212,8 @@ for (const lang of ["en", "bn"]) {
   // line (the Owner: "Mention the numbers count in each unit"), so the name is
   // read from .rc-tab-name rather than the whole button's text.
   const tabs = await page.$$eval("#readContentsTabs .rc-tab .rc-tab-name", (els) => els.map((e) => e.textContent.trim()));
-  check("five tabs in order", tabs.join("|") === "Surah|Juz|Hizb|Page|Ruku'", tabs.join("|"));
+  // Updated in place 28 Dec 2026: v17.43 moved Page to right after Surah, on the Owner's word.
+  check("five tabs in order", tabs.join("|") === "Surah|Page|Juz|Hizb|Ruku'", tabs.join("|"));
   const counts = {};
   for (const [k, expected] of [["surah", 114], ["juz", 30], ["hizb", 60], ["page", 604], ["ruku", 556]]) {
     await page.click(`[data-rc-tab="${k}"]`);

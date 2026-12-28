@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.66 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 3: the Unit card laid out like the Āyah card, with levels of understanding (#2241).
+
 **Previous milestone: v17.65 on `main`** (28 Dec 2026 Sydney, shown with that date). J179: the Asma ul Husna app counts study time (#2238).
 
 **Previous milestone: v17.64 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 2b: Mark as read, a saved writing sheet and a word mark count as attempts (#2234).

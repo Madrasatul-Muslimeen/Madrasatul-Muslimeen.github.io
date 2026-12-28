@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-card-look="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MMSA — Version History</title>
+<!-- The Owner, 25 Dec 2026 Sydney: every app files its updates under Home ▸ Version History, each titled
+     "What's NEW in v…". Reached from Home (js/nav.js, renderHomeExtras). The list is js/version-history-data.js
+     (QR: its own overlay file, which shows QuranRevival's RELEASES). Needs no sign-in. -->
+<script>
+  try {
+    document.documentElement.setAttribute("data-card-look", localStorage.getItem("mm_card_look") === "light" ? "light" : "night");
+    if (localStorage.getItem("mm_app_lang") === "bn") document.documentElement.lang = "bn";
+  } catch (e) { /* storage blocked: Night, English */ }
+</script>
+<style>
+  :root { --bg: #12192a; --surface: #1b2438; --line: #2e3a55; --ink: #eef1f6; --muted: #a9b3c6; --heading: #e7c873; }
+  [data-card-look="light"] { --bg: #f6f4ee; --surface: #ffffff; --line: #ddd6c6; --ink: #1f2430; --muted: #5d6473; --heading: #1F3A6E; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .vh-top { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+  .vh-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; }
+  main { max-width: 46rem; margin: 0 auto; padding: 12px 16px 40px; }
+  h1 { margin: 6px 0 4px; font-size: 1.35rem; color: var(--heading); }
+  .vh-current, .vh-date, .vh-only { margin: 0 0 6px; color: var(--muted); font-size: 0.9rem; }
+  .vh-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; }
+  .vh-item h2 { margin: 0 0 2px; font-size: 1.02rem; color: var(--heading); }
+  .vh-item ul { margin: 6px 0 0; padding-left: 1.3rem; }
+  .vh-item li { margin: 4px 0; }
+  h1, h2, p, li { overflow-wrap: anywhere; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<header class="vh-top"><a class="vh-back" href="./" data-vh-back data-vh-t="back">← Back</a></header>
+<main>
+  <h1 data-vh-t="title">Version History</h1>
+  <p class="vh-current" data-vh-t="current"></p>
+  <p class="vh-only" lang="bn" data-vh-only hidden data-vh-t="only"></p>
+  <div id="vhList" lang="en"></div>
+</main>
+<noscript><p>This page needs JavaScript switched on.</p></noscript>
+<script type="module" src="./js/version-history.js"></script>
+</body>
+</html>

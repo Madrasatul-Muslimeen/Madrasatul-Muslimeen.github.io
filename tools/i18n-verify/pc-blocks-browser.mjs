@@ -1,0 +1,297 @@
+// PCF MSA J199 stage 2a -- the PC in three blocks (js/pc-blocks.js). Run from the repository root with serve.js on :8080.
+// Expected values are written by hand from the Owner's words of 28 Dec 2026 (docs/governance/v18-build-plan.md, Job 2).
+//   node tools/i18n-verify/pc-blocks-browser.mjs [--shots DIR] [--prove]
+// --prove breaks the module one way at a time (served copy only) and expects the named check to fail.
+import fs from "node:fs";
+import { chromium, newContext, openPage } from "./harness.mjs";
+
+const SHOTS = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
+const SRC = fs.readFileSync("app/js/pc-blocks.js", "utf8");
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+let failed = [], passed = 0;
+const record = (n, ok, d = "") => { if (ok) { passed++; console.log(`  PASS  ${n}`); } else { failed.push(n); console.log(`  FAIL  ${n} ${typeof d === "string" ? d : JSON.stringify(d)}`); } };
+
+async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, touch = false } = {}) {
+  const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h } });
+  if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch { /* */ } }, look);
+  if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
+  if (pageHtml) await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }));
+  const requests = []; ctx.on("request", (r) => requests.push(r.url()));
+  const { page } = await openPage(ctx, "/app/quranrevival.html");
+  // Wait for the landing itself (its bottom tabs), then let it settle; on a PC the blocks must follow, or the checks below say so.
+  await page.waitForFunction(() => document.getElementById("dock")?.getBoundingClientRect().height > 0, null, { timeout: 25000 });
+  if (!touch && w >= 1100) await page.waitForSelector('[data-pcb="surah"]', { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(700);
+  return { ctx, page, requests };
+}
+const look = (page) => page.evaluate(() => {
+  const R = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }; };
+  const o = { on: document.body.classList.contains("pc-blocks"), vw: innerWidth, vh: innerHeight, dock: R(document.getElementById("tabRow")), nav: R(document.getElementById("topNav")), sideways: document.documentElement.scrollWidth - innerWidth };
+  for (const id of ["surah", "approaches", "wheel"]) { const e = document.querySelector(`[data-pcb="${id}"]`); o[id] = e ? { ...R(e), mode: e.dataset.mode, full: e.hasAttribute("data-full"), title: e.querySelector(".pcb-title").textContent, body: R(e.querySelector(".pcb-body")) } : null; }
+  return o;
+});
+const bar = (id) => `[data-pcb="${id}"] .pcb-title`;
+const act = (id, d) => `[data-pcb="${id}"] [data-pcb-do="${d}"]`;
+async function drag(page, x, y, dx, dy) { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 }); await page.mouse.move(x + dx, y + dy, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(80); }
+
+async function behaviour(code, check = record) {
+  const { ctx, page, requests } = await start({ code });
+  page.setDefaultTimeout(6000);
+  let s = await look(page);
+  check("open: three blocks, Surah list, Approaches, Mastery Wheel, left to right", s.on && s.surah?.title === "Surah list" && s.approaches?.title === "Approaches" && s.wheel?.title === "Mastery Wheel" && s.surah.r < s.approaches.x && s.approaches.r < s.wheel.x, s);
+  check("open: 114 surahs in block 1", await page.locator('[data-pcb="surah"] .rc-row[data-rc-kind="surah"]').count() === 114);
+  check("open: the Approaches list is in block 2 and the wheel in block 3", await page.evaluate(() => !!document.querySelector('[data-pcb="approaches"] #wheelSidebarContainer .ways-list') && !!document.querySelector('[data-pcb="wheel"] #wheelContainer svg')));
+  check("open: no juz/hizb/page/ruku list is fetched for the blocks", !requests.some((u) => /(juz|hizb|page|ruku)-index\.json/.test(u)), requests.filter((u) => /-index\.json/.test(u)));
+  check("open: no id twice", await page.evaluate(() => { const ids = [...document.querySelectorAll("[id]")].map((e) => e.id); return ids.filter((x, i) => ids.indexOf(x) !== i); }).then((d) => d.length === 0 || JSON.stringify(d)) === true);
+
+  // the line between two blocks
+  await drag(page, s.surah.r - 3, 500, 90, 0);
+  let n = await look(page);
+  check("side: dragging the side shared by 1 and 2 widens 1 and narrows 2, wheel still", Math.abs(n.surah.w - s.surah.w - 90) <= 3 && Math.abs(s.approaches.w - n.approaches.w - 90) <= 3 && Math.abs(n.wheel.w - s.wheel.w) <= 2, [s.surah.w, n.surah.w, s.approaches.w, n.approaches.w, s.wheel.w, n.wheel.w]);
+
+  // collapse
+  await page.evaluate(() => { document.getElementById("readContentsBody").scrollTop = 900; });
+  await page.click(bar("surah")); await page.waitForTimeout(120);
+  let c = await look(page);
+  check("bar click: block 1 collapses to its title at the top left", c.surah.mode === "min" && c.surah.h <= 44 && c.surah.x <= 16 && c.surah.y >= 0 && c.surah.b <= c.wheel.y && c.surah.body.h === 0, c.surah);
+  check("collapse: the other two take its room", c.approaches.x <= 16 && c.wheel.r >= c.vw - 16 && c.approaches.w + c.wheel.w > n.approaches.w + n.wheel.w + 200, c);
+  await page.click(bar("surah")); await page.waitForTimeout(120);
+  c = await look(page);
+  check("bar click again: block 1 is back in its place, at the same width and the same row", c.surah.mode === "dock" && Math.abs(c.surah.w - n.surah.w) <= 2 && await page.evaluate(() => document.getElementById("readContentsBody").scrollTop) === 900, c.surah);
+  await page.focus(bar("approaches")); await page.keyboard.press("Enter"); await page.waitForTimeout(80);
+  check("keyboard: Enter on the title collapses", (await look(page)).approaches.mode === "min");
+  await page.keyboard.press("Enter"); await page.waitForTimeout(80);
+  check("keyboard: Enter again brings it back", (await look(page)).approaches.mode === "dock");
+
+  // something above the blocks appears late (the madrasah's banner): the blocks move down, the strip stays pressable
+  const pressable = () => page.evaluate(() => [...document.querySelectorAll(".pcb-tool")].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
+  const before = await pressable();
+  await page.evaluate(() => { const host = document.getElementById("pcBlocks"); const d = document.createElement("div"); d.id = "lateBanner"; d.style.cssText = "height:48px;flex:0 0 auto"; host.parentElement.insertBefore(d, host); });
+  await page.waitForTimeout(200);
+  check("late banner: Full screen and Reset layout are not covered by the blocks", before && (await pressable()), before);
+  await page.evaluate(() => document.getElementById("lateBanner").remove()); await page.waitForTimeout(200);
+
+  // drag
+  s = await look(page);
+  await drag(page, s.approaches.x + 80, s.approaches.y + 20, 120, 60);
+  n = await look(page);
+  check("bar drag: block 2 pops out and moves, and is not collapsed", n.approaches.mode === "float" && Math.abs(n.approaches.x - s.approaches.x - 120) <= 3 && Math.abs(n.approaches.y - s.approaches.y - 60) <= 3, [s.approaches, n.approaches]);
+  // a popped-out block pushed to the bottom keeps its title bar in reach, above the Zab bar
+  s = await look(page);
+  await drag(page, s.approaches.x + 80, s.approaches.y + 20, 0, 560);
+  const low = await page.evaluate(() => { const r = document.querySelector('[data-pcb="approaches"] .pcb-title').getBoundingClientRect(); return !!document.elementFromPoint(r.x + 20, r.y + r.height / 2)?.closest('[data-pcb="approaches"]'); });
+  check("popped out and pushed down: the title bar can still be pressed", low);
+  { const q = (await look(page)).approaches; await drag(page, q.x + 80, q.y + 20, 0, 150 - q.y); }
+  // resize the popped-out block from all four sides and corners
+  for (const [h, dx, dy] of [["n", 0, 20], ["s", 0, -24], ["e", 30, 0], ["w", -30, 0], ["ne", 20, 20], ["nw", -20, 20], ["se", -20, -20], ["sw", 20, -20]]) {
+    const a = await look(page), q = a.approaches;
+    const x = h.includes("e") ? q.r - 4 : h.includes("w") ? q.x + 4 : q.x + q.w / 2, y = h.includes("n") ? q.y + 4 : h.includes("s") ? q.b - 4 : q.y + q.h / 2;
+    await drag(page, x, y, dx, dy);
+    const z = (await look(page)).approaches;
+    check(`resize from ${h}`, Math.abs(z.w - (q.w + (h.includes("e") ? dx : h.includes("w") ? -dx : 0))) <= 3 && Math.abs(z.h - (q.h + (h.includes("s") ? dy : h.includes("n") ? -dy : 0))) <= 3, [q, z]);
+  }
+  // kept on this device
+  const kept = (await look(page)).approaches;
+  await page.reload(); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"]')); await page.waitForTimeout(900);
+  n = await look(page);
+  check("kept: the popped-out block opens at the same place and size next time", n.approaches.mode === "float" && ["x", "y", "w", "h"].every((k) => Math.abs(n.approaches[k] - kept[k]) <= 1), [kept, n.approaches]);
+  await page.click(act("approaches", "pop")); await page.waitForTimeout(80);
+  check("put back: the pop-out button returns it to its place", (await look(page)).approaches.mode === "dock");
+
+  // full screen of a block
+  await page.click(act("wheel", "full")); await page.waitForTimeout(250);
+  n = await look(page);
+  check("full screen: the wheel fills the window", n.wheel.full && n.wheel.x === 0 && n.wheel.y === 0 && n.wheel.w === n.vw && n.wheel.h >= n.vh - 60, n.wheel);
+  await page.keyboard.press("Escape"); await page.waitForTimeout(150);
+  check("full screen: Esc puts it back", !(await look(page)).wheel.full);
+
+  // the corner of a block in its place pops it out at its new size
+  s = await look(page);
+  await drag(page, s.wheel.x + 4, s.wheel.b - 4, 60, -50);
+  n = await look(page);
+  check("corner of a block in its place: resized and popped out", n.wheel.mode === "float" && Math.abs(n.wheel.w - s.wheel.w + 60) <= 3 && Math.abs(n.wheel.h - s.wheel.h + 50) <= 3, [s.wheel, n.wheel]);
+  await page.click(bar("surah")); await page.click("[data-pcb-reset]"); await page.waitForTimeout(120);
+  n = await look(page);
+  check("Reset layout: all three back in their places", ["surah", "approaches", "wheel"].every((i) => n[i].mode === "dock") && Math.abs(n.wheel.w - 2 * n.surah.w) <= 24, n);
+
+  // the list: tabs, the bar's Read, a surah, and the way back
+  await page.click('[data-pcb="surah"] [data-rc-tab="juz"]');
+  await page.waitForFunction(() => document.querySelectorAll('#readContentsBody [data-rc-kind="juz"]').length === 30).then(() => check("tab: Juz fetches its list when asked", true)).catch(() => check("tab: Juz fetches its list when asked", false));
+  await page.click('[data-pcb="surah"] [data-rc-tab="surah"]');
+  await page.click(bar("surah")); await page.waitForTimeout(80);
+  await page.evaluate(() => document.getElementById("readContentsBtn").click()); await page.waitForTimeout(120);
+  n = await look(page);
+  check("Read: shows block 1, no pop-up over the page", n.surah.mode === "dock" && await page.evaluate(() => document.getElementById("readContentsMount").hidden));
+  await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]');
+  await page.waitForFunction(() => !document.getElementById("readView").hidden); await page.waitForTimeout(300);
+  check("a surah: the reading view opens as today, the list back in its pop-up", await page.evaluate(() => !document.body.classList.contains("pc-blocks") && document.getElementById("readContentsCard").parentElement.id === "readContentsMount" && document.getElementById("wheelPopupView").parentElement.id === "stage" && document.getElementById("wheelSidebarContainer").parentElement.id === "wheelSection" && document.getElementById("readContentsCard").getAttribute("aria-modal") === "true"));
+  await page.evaluate(() => document.getElementById("readBarHomeBtn").click()); await page.waitForTimeout(300);
+  check("way back: Home shows the list at the same row as before", (await look(page)).on && await page.evaluate(() => document.getElementById("readContentsBody").scrollTop) > 3000);
+  await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]');
+  await page.waitForFunction(() => !document.getElementById("readView").hidden); await page.waitForTimeout(200);
+  await page.evaluate(() => document.getElementById("readListBtn").click()); await page.waitForTimeout(300);
+  check("reading view: ☰ Surah list still opens the pop-up list", await page.evaluate(() => { const r = document.getElementById("readContentsCard").getBoundingClientRect(); return !document.getElementById("readContentsMount").hidden && r.width > 300 && r.height > 300 && document.getElementById("readContentsCloseBtn").getClientRects().length > 0; }));
+  await page.click("#readContentsHomeBtn"); await page.waitForTimeout(400);
+  n = await look(page);
+  check("Home: the three blocks are back", n.on && n.surah.mode === "dock" && n.surah.w > 200 && n.wheel.w > 400, n);
+  // a resize below 1100 and back
+  await page.setViewportSize({ width: 1090, height: 768 }); await page.waitForTimeout(300);
+  check("narrower than 1100: today's layout", await page.evaluate(() => !document.body.classList.contains("pc-blocks") && document.getElementById("wheelSidebarContainer").parentElement.id === "wheelSection"));
+  await page.setViewportSize({ width: 1366, height: 768 }); await page.waitForTimeout(300);
+  check("wide again: the blocks return", (await look(page)).on);
+  await ctx.close();
+}
+
+async function sizes() {
+  const check = record;
+  const wide = async (lang, w, h) => {
+    const { ctx, page } = await start({ w, h, lang });
+    const s = await look(page), at = `${lang} ${w}`;
+    check(`${at}: on, no sideways scroll, blocks between the menu and the tabs`, s.on && s.sideways <= 0 && s.surah.y >= s.nav.b && s.wheel.b <= s.dock.y && s.surah.x >= 0 && s.wheel.r <= s.vw, s);
+    check(`${at}: the menu and title take one row`, s.nav.h <= 60 && s.surah.y <= 165, [s.nav, s.surah.y]);
+    const cut = await page.evaluate(() => {
+      const out = [];
+      for (const b of document.querySelectorAll(".pcb-block")) {
+        const box = b.getBoundingClientRect();
+        for (const e of b.querySelectorAll("button, .rc-ar, .rc-name, .rc-side, #wheelResizeWrap")) {
+          const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
+          if (r.left < box.left - 1 || r.right > box.right + 1) out.push([b.dataset.pcb, e.id || e.className, Math.round(r.left - box.left), Math.round(r.right - box.right)]);
+        }
+        const t = b.querySelector(".pcb-title"); if (t.scrollWidth > t.clientWidth + 1) out.push([b.dataset.pcb, "title cut"]);
+        for (const k of b.querySelectorAll(".pcb-btn")) { const r = k.getBoundingClientRect(); if (r.width < 40 || r.height < 40) out.push([b.dataset.pcb, "small button"]); }
+      }
+      const wheel = document.getElementById("wheelResizeWrap").getBoundingClientRect(), sec = document.getElementById("wheelSection").getBoundingClientRect();
+      if (wheel.bottom > sec.bottom + 1 || wheel.width < 200) out.push(["wheel does not fit", Math.round(wheel.width), Math.round(wheel.bottom - sec.bottom)]);
+      return out;
+    });
+    check(`${at}: nothing cut in any block, buttons 40px, the wheel fits`, cut.length === 0, cut.slice(0, 6));
+    if (lang === "bn") check(`${at}: the block titles and tools are in Bangla`, await page.evaluate(() => [...document.querySelectorAll(".pcb-title, .pcb-tool")].every((e) => /[\u0980-\u09ff]/.test(e.textContent) && !/[A-Za-z]/.test(e.textContent))));
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb-${lang}-${w}.png` });
+    for (const id of ["surah", "approaches", "wheel"]) await page.click(bar(id));
+    await page.waitForTimeout(100);
+    const m = await page.evaluate(() => { const r = [...document.querySelectorAll(".pcb-block, .pcb-tool")].map((e) => e.getBoundingClientRect()); return r.some((a, i) => r.some((b, j) => j > i && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)); });
+    check(`${at}: three collapsed titles stand in a row and cover nothing`, !m);
+    await ctx.close();
+  };
+  const narrow = async (w, h, touch) => {
+    const { ctx, page } = await start({ w, h, touch });
+    check(`${w}${touch ? " touch" : ""}: phone and tablet keep today's layout`, await page.evaluate(() => !document.body.classList.contains("pc-blocks") && !document.getElementById("pcBlocks") && document.getElementById("wheelSidebarContainer").parentElement.id === "wheelSection"));
+    await ctx.close();
+  };
+  await Promise.all(["en", "bn"].map(async (lang) => { for (const [w, h] of [[1100, 700], [1366, 768], [1920, 1080]]) await wide(lang, w, h); }));
+  { // the light look, blocks popped out and collapsed: titles readable (contrast of the bar's own colours)
+    const { ctx, page } = await start({ look: "light" });
+    await page.click(act("approaches", "pop")); await page.click(bar("surah")); await page.waitForTimeout(150);
+    const bad = await page.evaluate(() => { const L = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const eff = (e) => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!/, 0\)$/.test(b) && b !== "transparent") return b; } return "rgb(255,255,255)"; };
+      return [...document.querySelectorAll(".pcb-title, .pcb-btn, .pcb-tool, .pcb-num")].filter((e) => { const a = L(getComputedStyle(e).color), b = L(eff(e)); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 4.5; }).map((e) => e.className); });
+    check("light look: titles, buttons and tools readable", bad.length === 0 && await page.evaluate(() => document.documentElement.dataset.cardLook === "light"), bad);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb-light.png` });
+    await ctx.close();
+  }
+  await Promise.all(["en", "bn"].map(async (lang) => { // the reader's larger text (150%) in the narrowest PC window
+    const { ctx, page } = await start({ w: 1100, h: 700, lang });
+    await page.addStyleTag({ content: "html{font-size:150% !important}" }); await page.waitForTimeout(500);
+    const bad = await page.evaluate(() => [...document.querySelectorAll(".pcb-title, .rc-row:nth-child(-n+6) .rc-name")].filter((e) => {
+      const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(), b = e.closest(".pcb-block").getBoundingClientRect(), bar = e.closest(".pcb-bar")?.getBoundingClientRect();
+      return r.right > b.right || (bar ? r.bottom > bar.bottom + 1 || r.top < bar.top - 1 : r.width > 0 && r.height > 80);
+    }).map((e) => e.textContent));
+    check(`${lang} 1100, larger text: titles and surah names whole`, bad.length === 0, bad);
+    if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb-large-${lang}.png` });
+    await ctx.close();
+  }));
+  await Promise.all([[360, 780, true], [390, 844, true], [768, 1024, true], [1000, 700, false], [1366, 1024, true]].map((a) => narrow(...a)));
+}
+
+// J198 + J199: the ONE Approach Card opens in the third block ("In PC, as the third block"), over the wheel, and Back gives the wheel back.
+async function approachCard(edits = null, check = record) {
+  for (const [w, h, lang] of edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"]]) {
+    const at = `card ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+    page.setDefaultTimeout(6000);
+    const card = () => page.evaluate(() => {
+      const c = document.querySelector('[data-pcb="wheel"] .ac'), b = document.querySelector('[data-pcb="wheel"] .pcb-body')?.getBoundingClientRect(), r = c?.getBoundingClientRect(), f = c?.querySelector(".ac-foot button:last-child")?.getBoundingClientRect();
+      const seen = (e) => { const q = e?.getBoundingClientRect(); return !!q && q.width > 0 && !!document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest(".ac"); };
+      return { on: document.body.classList.contains("pc-blocks"), open: !!c && r.height > 200, over: !!document.querySelector('[data-approach-card="over"]'), chosen: c?.querySelector("[data-ac-select]")?.value, fills: !!r && Math.abs(r.width - b.width) <= 2 && Math.abs(r.height - b.height) <= 2,
+        foot: !!f && f.bottom <= b.bottom + 1, back: seen(c?.querySelector('[data-ac-act="leave"]')), out: [...(c?.querySelectorAll("button, select, p, h2, h3, label") ?? [])].filter((e) => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > r.right + 1).map((e) => e.textContent.trim().slice(0, 25)),
+        scroll: c ? c.querySelector(".ac-body").scrollHeight > c.querySelector(".ac-body").clientHeight : false, wheel: (document.querySelector("#wheelContainer svg")?.getBoundingClientRect().width ?? 0) | 0, title: document.querySelector('[data-pcb="wheel"] .pcb-title')?.textContent, sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const slice = (n) => page.evaluate((k) => { const e = document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[k]; e.dispatchEvent(new MouseEvent("click", { bubbles: true })); return e.dataset.key; }, n);
+    const start0 = await card();
+    const key = await slice(1); await page.waitForTimeout(500);
+    let c = await card();
+    if (process.env.SHOT_DIR && !edits) await page.screenshot({ path: `${process.env.SHOT_DIR}/block-card-${lang}-${w}.png` });
+    check(`${at}: a slice opens the card in block 3, filling it, nothing over the page`, c.on && c.open && !c.over && c.fills && c.chosen === key, c);
+    check(`${at}: nothing runs off, its foot stays on screen, the middle scrolls`, c.out.length === 0 && c.foot && c.scroll && c.sideways <= 0, c);
+    check(`${at}: the block is named for the card, and the wheel waits`, c.title !== start0.title && c.wheel === 0, [start0.title, c]);
+    check(`${at}: the Surah list and the Approaches stay`, await page.evaluate(() => ["surah", "approaches"].every((i) => document.querySelector(`[data-pcb="${i}"] .pcb-body`).getBoundingClientRect().height > 200)));
+    // another Approach, from the list in block 2
+    const other = await page.evaluate((k) => { const e = [...document.querySelectorAll('[data-pcb="approaches"] .ways-list [data-key]')].find((x) => x.dataset.key !== k); e?.click(); return e?.dataset.key; }, key);
+    await page.waitForTimeout(400); c = await card();
+    check(`${at}: choosing another in the list changes the card in place`, !!other && c.chosen === other && c.open && !c.over && await page.locator(".ac").count() === 1, [other, c.chosen]);
+    // the language, changed from the menu with the card open: the list, the titles and the card all follow
+    const words = () => page.evaluate(() => { const b = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim()); return { sub: b('[data-pcb="surah"] .rc-surah .rc-sub')[36], tab: b('[data-pcb="surah"] .rc-tab-name')[0], titles: b(".pcb-title").join("|"), q: b(".ac-q")[0], top: (() => { const c = document.getElementById("readContentsBody"), t = c.getBoundingClientRect().top; return [...c.querySelectorAll(".rc-row")].find((e) => e.getBoundingClientRect().bottom > t + 1)?.dataset.rcN; })() }; });
+    const lang2 = lang === "en" ? "bn" : "en", isBn = (x) => /[\u0980-\u09FF]/.test(x);
+    await page.evaluate(() => { document.getElementById("readContentsBody").scrollTop = 1500; });
+    const pickLang = (l) => page.evaluate((v) => { const e = document.getElementById("navAppLangSelect"); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }, l);
+    const l0 = await words();
+    await pickLang(lang2); await page.waitForTimeout(1200);
+    const l2 = await words();
+    check(`${at}: a language change redraws the list (same place), the titles and the open card`, [l2.sub, l2.tab, l2.titles, l2.q].every((x) => x && isBn(x) === (lang2 === "bn")) && l2.top === l0.top && Number(l0.top) > 10, [l0, l2]);
+    await pickLang(lang); await page.waitForTimeout(900);
+    const l1 = await words();
+    check(`${at}: and back again`, [l1.sub, l1.tab, l1.titles, l1.q].every((x) => x && isBn(x) === (lang === "bn")), l1);
+    // collapse and back
+    await page.click(bar("wheel")); await page.waitForTimeout(120); await page.click(bar("wheel")); await page.waitForTimeout(150); c = await card();
+    check(`${at}: collapsed and brought back, the card is still there`, c.open && c.chosen === other && c.fills, c);
+    // away to the reading view and back
+    await page.evaluate(() => document.querySelector('.ac [data-ac-act="go:read"]')?.click()); await page.waitForTimeout(900);
+    const away = await page.evaluate(() => !document.body.classList.contains("pc-blocks") && !document.getElementById("readView").hidden);
+    await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click()); await page.waitForTimeout(900); c = await card();
+    check(`${at}: Read opens the reading view, and its way back returns to the card in block 3`, away && c.on && c.open && c.fills && c.chosen === other, [away, c]);
+    check(`${at}: the card's Back can be pressed`, c.back, c);
+    await page.evaluate(() => document.querySelector('.ac [data-ac-act="leave"]')?.click()); await page.waitForTimeout(500); c = await card();
+    check(`${at}: Back gives the wheel back as it was`, !c.open && Math.abs(c.wheel - start0.wheel) <= 2 && c.title === start0.title, [start0, c]);
+    // narrower than the blocks: the card opens over the page as before
+    await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(300); await slice(1); await page.waitForTimeout(400); c = await card();
+    check(`${at}: narrower than 1100 it opens over the page`, c.over && !c.on, c);
+    await ctx.close();
+  }
+}
+
+if (process.argv.includes("--prove")) {
+  const M = [
+    ["a drag counts as a click", "if (far) save(); else if (!cancelled) toggleMin(id);", "toggleMin(id);", "bar drag:"],
+    ["the others keep their width on a collapse", 'docked = IDS.filter((id) => state.blocks[id].mode === "dock");\n    const w', 'docked = [...IDS];\n    const w', "collapse: the other two"],
+    ["scroll is not kept", "function giveScroll(id) {", "function giveScroll(id) { return;", "way back:"],
+    ["elements are not moved back", "for (const id of IDS) homes[id].replaceWith(els[id]);", "", "a surah:"],
+    ["the shared side pops the block out", "if (!other) {", "if (true) {", "side:"],
+    ["nothing is remembered", "localStorage.setItem(KEY, JSON.stringify(state))", "void 0", "kept:"],
+    ["a late banner is not noticed", "seen.observe(strip); seen.observe(host);\n", "seen.observe(strip); return;\n", "late banner:"],
+    ["reset leaves the modes", "function reset() { state = freshState();", "function reset() { state.cols = { ...DEFAULT_COLS };", "Reset layout"],
+  ];
+  let bad = 0;
+  const run = async ([name, from, to, want]) => {
+    if (SRC.split(from).length !== 2) { console.log(`  UNPROVEN  ${name}: text found ${SRC.split(from).length - 1} times`); bad++; return; }
+    const failed = []; try { await behaviour(SRC.replace(from, () => to), (n, ok) => { if (!ok) failed.push(n); }); } catch (e) { failed.push("stopped early"); }
+    const hit = failed.some((f) => f.startsWith(want));
+    console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 3).join(" | ") || "nothing failed"}`); if (!hit) bad++;
+  };
+  { // the card's own joins
+    const PAGE = fs.readFileSync("app/quranrevival.html", "utf8");
+    for (const [name, key, src, from, to, want] of [
+      ["the card is not put in the block", "page", PAGE, 'pcBlocks?.cover("wheel") ?? null', "null", "card en 1366: a slice"],
+      ["the list keeps the old language", "page", PAGE, "pcBlocks.relayout(); renderReadContents();", "", "card en 1366: a language change"],
+      ["the wheel is not given back", "blocks", SRC, "    c.remove(); if (on)", "    if (on)", "card en 1366: Back gives"],
+    ]) {
+      const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await approachCard({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
+      const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
+    }
+  }
+  await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < M.length; i += 3) await run(M[i]); })); // three at a time
+  await browser.close(); process.exit(bad ? 1 : 0);
+}
+await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes(), approachCard().catch((e) => record("the card ran to its end", false, String(e).split("\n")[0]))]);
+await browser.close();
+console.log(`\n==== PC blocks: ${passed} passed, ${failed.length} failed ====`);
+process.exit(failed.length ? 1 : 0);

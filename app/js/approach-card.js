@@ -7,7 +7,8 @@
 //
 // This file draws and listens only. It reads and writes nothing itself: the page hands in `host` (below) and every record goes through the page's own
 // calls. It can be mounted into any element (`open(id, { mount })`: it fills it and scrolls inside, as the PC's third block wants; `flow: true` lets the
-// element's own page scroll it, as the Notes pane does) or over the page (no mount).
+// element's own page scroll it, as the Notes pane does) or over the page (no mount). A mounted card shows ← Back only with `canLeave: true`;
+// `onClose` tells whoever lent the element that the card has gone.
 
 import { t, num } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
@@ -17,7 +18,7 @@ import { LEVEL_IDS, keyName } from "./ayah-keys.js";
 import { familyIdFor, FAMILIES, needsAyahChoice } from "./approach-tools.js";
 
 const DIFF_COLOURS = Object.freeze({
-  easy: "#1b6f45", "little-hard": "#8a7710", hard: "#b3541e", practice: "#8a4b6b", "not-understood": "#6b2fa0",
+  easy: "#1b6f45", "little-hard": "#7d6c0e", hard: "#b3541e", practice: "#8a4b6b", "not-understood": "#6b2fa0",
   reconcile: "#1f5a9a", clarify: "#0f6b6b", questions: "#a3245f",
 });
 const NONE_COLOUR = "#4a5673";
@@ -72,7 +73,8 @@ const CSS = `
 .ac-steps input { width: 22px; height: 22px; accent-color: #c9a24b; margin: 0; }
 .ac-stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .ac .ac-stages button { font-weight: 600; border-width: 2px; }
-.ac .ac-stages button[data-ac-diff] { color: #fff; border-color: transparent; }
+.ac .ac-stages button[data-ac-stage] { background: var(--stage-bg) !important; color: var(--stage-fg) !important; border-color: transparent; } /* the wheel's own colours, over the night theme's button rule */
+.ac .ac-stages button[data-ac-diff] { background: var(--diff-bg) !important; color: #fff !important; border-color: transparent; }
 .ac .ac-stages button[data-ac-stage][aria-pressed="true"], .ac .ac-stages button[data-ac-diff][aria-pressed="true"] { border-color: #c9a24b; outline: 2px solid #c9a24b; }
 .ac .ac-small button { min-height: 40px; font-size: 13px; }
 .ac a.ac-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--card-line, #ccc); background: var(--card-bg, #fff); color: var(--card-text, #13241f); font-weight: 600; text-decoration: none; text-align: center; overflow-wrap: anywhere; }
@@ -143,7 +145,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   mountClaimFor(root, selector)
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
- *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter }, playToggle(info, set), playStop(), setRate(n), setStopAfter(min)
+ *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter, pauseBetween }, playToggle(info, set), playStop(), setRate(n), setPauseBetween(mode), setStopAfter(min)
  *   listened() -> how much of the unit has been listened to, in words ("" when not known)
  *   mountListening(slot) / releaseListening() -> the live reciter, repeat, mode, loop and offline controls move in and back
  *   act(name, { info, approachId }) -> the page's own actions; showLocked(); chosen(id) (the page's selected Approach)
@@ -160,6 +162,7 @@ export function createApproachCard(host) {
   const current = () => list().find((a) => a.id === s.id);
 
   function close() {
+    const closed = s?.onClose;
     dialog?.close();
     dialog?.remove();
     dialog = null;
@@ -167,6 +170,7 @@ export function createApproachCard(host) {
     holder?.remove();
     holder = null;
     s = null;
+    closed?.();
   }
 
   function open(approachId, opts = {}) {
@@ -181,7 +185,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     host.chosen(approachId);
     render();
     holder.querySelector("[data-ac-select]")?.focus({ preventScroll: true });
@@ -189,7 +193,7 @@ export function createApproachCard(host) {
   }
 
   /** Hidden while the reader is away (Word Card, Read, Mushaf); `show()` draws it again where it was. */
-  function hide() { if (holder) { host.releaseListening(); holder.style.display = "none"; } dialog?.close(); }
+  function hide() { if (holder) { host.releaseListening(); if (!s?.mounted) holder.style.display = "none"; } dialog?.close(); } // mounted, it is part of the page: what opens lies over it
   function show() { if (holder && s) { holder.style.display = ""; render(); } }
 
   function leave() {
@@ -244,7 +248,7 @@ export function createApproachCard(host) {
     }
     const level = host.difficulty(i, chunk, s.id);
     return `<div class="ac-panel" data-ac-open="difficulty"><h3>${escapeHtml(t("How hard is it for you?"))}</h3>
-      <div class="ac-stages">${LEVEL_IDS.map((k) => `<button type="button" data-ac-diff="${k}" style="background:${DIFF_COLOURS[k]}" aria-pressed="${level === k}">${escapeHtml(keyName(k, getAppLang()))}</button>`).join("")}</div>
+      <div class="ac-stages">${LEVEL_IDS.map((k) => `<button type="button" data-ac-diff="${k}" style="--diff-bg:${DIFF_COLOURS[k]}" aria-pressed="${level === k}">${escapeHtml(keyName(k, getAppLang()))}</button>`).join("")}</div>
       <div data-ac-claimfor="difficulty"></div></div>`;
   }
 
@@ -263,6 +267,7 @@ export function createApproachCard(host) {
       <button type="button" class="ac-go" data-ac-act="play" aria-label="${escapeHtml(p.playing ? t("Pause") : t("Play"))}">${p.playing ? "⏸" : "▶"}</button>
       <button type="button" data-ac-act="stopplay">⏹ ${escapeHtml(t("Stop"))}</button><span role="status" data-ac-state>${escapeHtml(playerState(p))}</span></div>
       <div class="ac-play ac-opts"><label>${escapeHtml(t("Speed"))}<select data-ac-speed>${rates.map((r) => `<option value="${r}"${r === p.rate ? " selected" : ""}>${escapeHtml(`${num(r)}×`)}</option>`).join("")}</select></label>
+      <label>${escapeHtml(t("Pause between"))}<select data-ac-gap>${[["none", t("None")], ["2s", t("2 seconds")], ["ayah", t("Length of the āyah")]].map(([v, l]) => `<option value="${v}"${v === p.pauseBetween ? " selected" : ""}>${escapeHtml(l)}</option>`).join("")}</select></label>
       <label>${escapeHtml(t("Stop after"))}<select data-ac-stopafter>${[0, 10, 20, 30].map((m) => `<option value="${m}"${m === p.stopAfter ? " selected" : ""}>${escapeHtml(m ? t("{n} minutes", { n: num(m) }) : t("When finished"))}</option>`).join("")}</select></label></div>`;
   }
   const listenSlot = () => (s.flow ? "" : `<div class="ac-listen" data-ac-listen-slot></div>`);
@@ -405,7 +410,7 @@ export function createApproachCard(host) {
     const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${x.no}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
-      <div class="ac-top">${s.mounted ? "" : `<button type="button" data-ac-act="leave" title="${escapeHtml(s.backLabel)}">← ${escapeHtml(t("Back"))}</button>`}<b>${escapeHtml(t("Approach Card"))}</b><button type="button" data-ac-act="wheel">${escapeHtml(t("Wheel"))}</button></div>
+      <div class="ac-top">${!s.canLeave ? "" : `<button type="button" data-ac-act="leave" title="${escapeHtml(s.backLabel)}">← ${escapeHtml(t("Back"))}</button>`}<b>${escapeHtml(t("Approach Card"))}</b><button type="button" data-ac-act="wheel">${escapeHtml(t("Wheel"))}</button></div>
       <div class="ac-pick"><button type="button" data-ac-act="prev" aria-label="${escapeHtml(t("Previous Approach"))}">‹</button><select data-ac-select aria-label="${escapeHtml(t("Choose an Approach"))}">${options}</select><button type="button" data-ac-act="next" aria-label="${escapeHtml(t("Next Approach"))}">›</button>
         <div class="ac-sec"><span>${escapeHtml(a.sectionName)}</span>${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}</div>
         ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>
@@ -605,6 +610,7 @@ export function createApproachCard(host) {
       if (!s) return;
       if (e.target.matches("[data-ac-select]")) { choose(e.target.value); return; }
       if (e.target.matches("[data-ac-speed]")) { host.setRate(Number(e.target.value)); return; }
+      if (e.target.matches("[data-ac-gap]")) { host.setPauseBetween(e.target.value); return; } // applies from the next Play
       if (e.target.matches("[data-ac-stopafter]")) { host.setStopAfter(Number(e.target.value)); return; }
       if (e.target.matches("[data-ac-set]")) { host.playStop(); s.playSet = e.target.value; return; }
       if (e.target.matches("[data-ac-tick]")) {

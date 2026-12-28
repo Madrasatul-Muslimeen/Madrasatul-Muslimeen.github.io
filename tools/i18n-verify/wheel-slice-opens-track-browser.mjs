@@ -32,17 +32,17 @@ for (const lang of ["en", "bn"]) for (const unit of ["ayah", "surah"]) for (cons
     if (!ok) { check(`${lang} ${unit} ${width}px list: the Approach row exists`, false); await ctx.close(); continue; }
   }
   // UPDATED in place (decision 95, R3a): the card is the Notes pane's Track tab in the Read view; the Note view stays hidden.
-  await page.waitForFunction(() => document.querySelector('[data-approach-card="over"] [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(400);
   const m = await page.evaluate(() => {
-    const b = document.querySelector('[data-approach-card="over"] .ac');
+    const b = document.querySelector('[data-approach-card]:not(.ac-flow) .ac');
     const r = b ? b.getBoundingClientRect() : null;
     return {
       note: !!document.getElementById("noteView"),
       pane: !!b,
       open: b ? getComputedStyle(b).display !== "none" && r.height > 0 : false,
       onScreen: r ? r.top < innerHeight && r.bottom > 0 : false,
-      chosen: document.querySelector('[data-approach-card="over"] [data-ac-select]')?.value ?? null,
+      chosen: document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]')?.value ?? null,
       writes: (window.__stubWriteData || []).map((x) => ({ kind: x.kind, col: x.col, keys: Object.keys(x.data || {}).sort() })),
     };
   });

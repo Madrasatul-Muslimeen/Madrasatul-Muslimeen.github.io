@@ -46,7 +46,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
     return { ctx, page, errors };
   };
-  const onCard = (page) => page.waitForSelector('[data-approach-card="over"] .ac-q', { timeout: 8000 }).then(() => true, () => false);
+  const onCard = (page) => page.waitForSelector('[data-approach-card]:not(.ac-flow) .ac-q', { timeout: 8000 }).then(() => true, () => false);
   const ev = (page, f, a) => page.evaluate(f, a);
 
   // ---- from the landing wheel's slice ----
@@ -57,7 +57,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     const got = await onCard(page);
     await page.waitForTimeout(300);
-    const C = '[data-approach-card="over"]';
+    const C = '[data-approach-card]:not(.ac-flow)';
     const m = await ev(page, (C) => ({ noteHidden: (document.getElementById("noteView") === null), chosen: document.querySelector(`${C} [data-ac-select]`)?.value, pane: !!document.getElementById("readNotePane") && !document.getElementById("readNotePane").hidden }), C);
     check(`${tag} the slice opens the Approach Card on memorise, over the page (no Notes pane, no Note view)`, got && m.chosen === "memorise" && m.pane === false && m.noteHidden === true, JSON.stringify(m));
     await page.click(`${C} [data-ac-panel="status"]`); await page.click(`${C} [data-ac-sub="guide"]`); await page.waitForTimeout(200);
@@ -73,7 +73,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     const title = await ev(page, (C) => document.querySelector(`${C} [data-ac-act="leave"]`)?.title ?? "", C);
     check(`${tag} ← Back says where it goes (${W.backWheel})`, `← ${title}` === W.backWheel, title);
     await page.click(`${C} [data-ac-act="leave"]`); await page.waitForTimeout(500);
-    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card="over"]'), wheel: (document.getElementById("wheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
+    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow)'), wheel: (document.getElementById("wheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
     check(`${tag} ← Back returns to the landing wheel`, !after.card && after.wheel, JSON.stringify(after));
     check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
     await ctx.close();
@@ -95,13 +95,13 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.click('.aa-sheet [data-aa-act="guide"]');
     const got = await onCard(page);
     await page.waitForTimeout(300);
-    const C = '[data-approach-card="over"]';
+    const C = '[data-approach-card]:not(.ac-flow)';
     const m = await ev(page, (C) => ({ noteHidden: (document.getElementById("noteView") === null), chosen: document.querySelector(`${C} [data-ac-select]`)?.value, guide: document.querySelector(`${C} .way-guide`)?.textContent ?? "" }), C);
     check(`${tag} Guide opens the Approach Card on memorise, with its guide text already shown`, got && m.chosen === "memorise" && m.noteHidden === true && W.guide.every((s) => m.guide.includes(s)), JSON.stringify(m).slice(0, 300));
     const title = await ev(page, (C) => document.querySelector(`${C} [data-ac-act="leave"]`)?.title ?? "", C);
     check(`${tag} ← Back says where it goes (${W.backExplore})`, `← ${title}` === W.backExplore, title);
     await page.click(`${C} [data-ac-act="leave"]`); await page.waitForTimeout(700);
-    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card="over"]'), explore: (document.getElementById("exploreWheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
+    const after = await ev(page, () => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow)'), explore: (document.getElementById("exploreWheelContainer")?.getBoundingClientRect().width ?? 0) > 0 }));
     check(`${tag} ← Back returns to Explore`, !after.card && after.explore, JSON.stringify(after));
     await ctx.close();
   }

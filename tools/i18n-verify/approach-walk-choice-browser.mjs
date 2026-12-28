@@ -53,7 +53,7 @@ for (const [width] of [[1024], [390]]) {
     check(`D ${tag}: Study Unit, Surah, From and To sit on ONE row, no sideways scroll`, rows.tops.length === 4 && Math.max(...rows.tops) - Math.min(...rows.tops) <= 6 && !rows.scrollX, JSON.stringify(rows));
     await page.click("#wbUnit"); await page.waitForTimeout(300);
   }
-  const C = '[data-approach-card="over"]';
+  const C = '[data-approach-card]:not(.ac-flow)';
   const press = async (sel) => { await page.evaluate((s) => document.querySelector(s)?.click(), `${C} ${sel}`); await page.waitForTimeout(350); };
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(700);

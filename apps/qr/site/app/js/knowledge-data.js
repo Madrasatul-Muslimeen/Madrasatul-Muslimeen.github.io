@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.01", date: "28 Dec 2026", lines: ["Quran Study on a computer now opens as three blocks side by side: the Surah list, the Approaches and the Wheel. Pop out, resize, fill the window or fold each one away; Reset layout puts them back.", "One Approach Card: choosing any Approach opens one card with its question, steps, your status, attempts and difficulty, and all the Approaches together. On a computer it opens in the third block."] },
   { v: "17.66", date: "28 Dec 2026", lines: ["The cards of a page, rukuʿ, ḥizb, juz, sūrah and range now have the same sections as the Āyah card, one open at a time. New on them: Mark Your Level of Understanding, and Study Next."] },
   { v: "17.65", date: "28 Dec 2026", lines: ["Asma ul Husna now counts your study time. See it on the Asma app's About page, and on Study time if you are signed in on the same phone."] },
   { v: "17.64", date: "28 Dec 2026", lines: ["Mark as read, a saved writing sheet and a word mark are now counted as attempts."] },

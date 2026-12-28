@@ -84,7 +84,7 @@ for (const lang of arg("lang") ? [arg("lang")] : ["en", "bn"]) for (const [w, h]
   check(`${tag} Take an Approach lifts the veil (the same as the wheel's own centre button) and returns to the Approaches wheel even from Vocabulary`, await P.evaluate(() => !document.getElementById("wheelStageWrap").classList.contains("wheel-veiled") && !document.getElementById("wheelStageWrap").classList.contains("wheel-vocab")));
   // Read opens the Surah list (the Owner, 15 Nov 2026)
   await open("wbRead");
-  const rd = await P.evaluate(() => ({ mushaf: document.getElementById("mushafToggle").checked, list: (() => { const m = document.getElementById("readContentsMount"); return !!m && !m.hidden; })(), landing: document.body.classList.contains("landing-view") }));
+  const rd = await P.evaluate(() => ({ mushaf: document.getElementById("mushafToggle").checked, list: (() => { if (document.body.classList.contains("pc-blocks")) return !!document.activeElement?.closest('[data-pcb="surah"][data-mode="dock"]'); const m = document.getElementById("readContentsMount"); return !!m && !m.hidden; })() /* J199: on a PC the list is block 1, already on the page; Read goes to it */, landing: document.body.classList.contains("landing-view") }));
   check(`${tag} MUTATION TARGET (readlist): Read opens the Surah list (the Mushaf waits for a surah to be chosen)`, !rd.mushaf && rd.list && rd.landing, JSON.stringify(rd));
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|net::|api\.quran/.test(e)).length === 0, errors.slice(0, 2).join(" | "));
   await ctx.close();

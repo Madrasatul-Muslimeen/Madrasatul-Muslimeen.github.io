@@ -56,8 +56,11 @@ The Owner, 28 Dec 2026, word for word:
 | Taps a word or āyah | Sūrah list | Word / Āyah card, with ← back to the page | Wheel, showing that word's or āyah's status at once |
 | Chooses an Approach (list or wheel) | Sūrah list | stays | the Approach Card (Job 1: "In PC, as the third block") |
 | Note, Writing, Poster, any other action | Sūrah list | stays | that action, with ← back to the wheel |
-| Opens the notebook | Folder tree | Blank note (two blocks only) | |
+| Opens the notebook | Sūrah list | Folder tree | Blank note |
 
+- **The notebook row was corrected by the Owner, 28 Dec 2026** (in the Architect's chat, circling "Folder tree / Blank note / not
+  used"): **"1st block Surah list."** So block 1 keeps the Sūrah list; the Architect reads the folder tree as block 2 and the blank
+  note as block 3 (told to the Owner the same day). This replaces the "2 blocks" line in the first description above.
 - **Every block:** a title bar with pop out, full screen and collapse; resize from all four sides and corners; clicking the title bar
   collapses it to its title and parks it at the top left, and clicking it again puts it back. A drag of the bar moves it and must not
   count as a click. When one collapses, the others take its room.
@@ -69,7 +72,7 @@ The Owner, 28 Dec 2026, word for word:
   Sizes and places are kept per device; "Reset layout" puts all three back.
 - **Load speed:** no new read at startup.
 - **Stages:** 2a the three blocks and their controls; 2b sūrah to Mushaf, word and āyah cards to block 2 with the wheel following;
-  2c other actions to block 3; 2d the notebook in two blocks; 2e Hadith, Dua and the other pages, asked first.
+  2c other actions to block 3; 2d the notebook: Sūrah list, folder tree, blank note; 2e Hadith, Dua and the other pages, asked first.
 
 ## Order and who
 
