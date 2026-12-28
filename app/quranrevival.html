@@ -30418,8 +30418,7 @@
       });
       return { surah, ayah, half };
     }
-    // R3a (decision 95): the Approach card inside the pane's Track tab. The same renderApproachEmbedHtml() /
-    // wireApproachEmbed() the Note view uses (I2), bound under `el`; a claim or a change of Approach redraws only this card.
+    // R3a (decision 95), J198: the pane's Track tab carries the Approach Card, mounted under `el`, for the pane's own unit.
     function paneApproachInfo(u) {
       const cur = currentUnitInfo();
       if (cur.unitKey === u.unitKey) return cur;
@@ -31614,18 +31613,6 @@
       if (stageView === "read") ensureAyahNoteDataLoaded();
       scheduleKnownWordMarks(); // issue #472 -- after the switch has settled, for the new person
     });
-
-    // ---------------------------------------------------------------------
-    // Way modal -- ayah-level. The wheel-click path used to open its own
-    // floating overlay here (Phase 4); it now opens the Ayah Note screen
-    // instead (openNoteView(), wired from jumpToApproach() in renderWheel()
-    // above), with the same Track/Guide/Breakdown/Coverage card embedded
-    // inline after Notes (renderApproachEmbedHtml()/wireApproachEmbed(),
-    // beside renderNoteViewNow()). Nothing here builds that overlay any
-    // more; openUnitWayModal() below still does, for "Track this unit"'s
-    // wider Study Units (Range/Whole Surah/Ruku'/Juz/Hizb/Page), which the
-    // Note screen doesn't cover.
-    // ---------------------------------------------------------------------
 
     // ---------------------------------------------------------------------
     // "Track this unit" (the Track button in Study options) opens the Approach Card on the unit being tracked (J198).
