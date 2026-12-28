@@ -16,9 +16,9 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (28 Dec 2026, about 10:30 UTC)
 
-- **Live:** v18.06 on `main`. **Next free version: 18.07** (re-read `main`).
+- **Live:** v18.07 on `main`. **Next free version: 18.08** (re-read `main`).
 - **Architect:** `session_01PL2xbLcTiaB3CnKWj4BUVt` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** 📌 QR Lead 36 (`session_01PL2xbJZ5mWQhTuctcLWjGY`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Leads:** 📌 QR Lead 37 (`session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
@@ -28,20 +28,21 @@ Update this file at the end of each job and before you stop.
 |---|---|---|---|
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36, then 37 builds; Architect reviews | 1a v18.01, 1b v18.06 (#2254) | 1c is PR #2252 (row below); then "Revise again" (additive field, own PR), then 1d |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| **J198 stage 1c** (Reading, Meaning, Writing, Grammar, Journaling) | QR Lead 37 | PR #2252 (8e7a3501f), stacked on #2248 | review after #2248 |
+| **J198 stage 1c** (Reading, Meaning, Writing, Grammar, Journaling) | QR Lead 37 | PR #2252 (8e7a3501f) | ask QR Lead 37 to merge `main` in; then review (its Writing and Note tools must not hide the card on the PC blocks) and release |
 | Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 37 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
-| J196 attempt counting | QR Lead 37 | stage 3 released v17.66; listening count is PR #2248 (b024e7c12), waiting for review | review #2248: no Rules change, the weekly document size; then Related and Connected, reports |
+| J196 attempt counting | QR Lead 37 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected, then reports |
 | J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | pane-approach-card 3 (Juz), wheel-centre 5 (320px), wheel-fill 5, popup-home-size 2, wheel-unit-go, qr-landing-large-text, QR links-browser 1 ("QR_PAGES is exactly the pages in app/") | fix or re-baseline with reasons |
+| Red on main, all older than v18 | Architect | `journey-note-pane-browser` (12: "Move to…" and the folder chips: look first whether the app or the test is wrong), `note-opens-in-journey-browser` (4), pane-approach-card 3 (Juz), wheel-centre 5 (320px), wheel-fill 5, popup-home-size 2, wheel-unit-go, qr-landing-large-text, QR links-browser 1 ("QR_PAGES is exactly the pages in app/") | fix or re-baseline with reasons |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. #2248 (J196 listening count), then #2252 (J198 1c). #2245 and #2243 are in `main` through v18.06 and v18.01: close them.
+1. #2252 (J198 1c). #2243, #2245 and #2248 are in `main` (v18.01, v18.06, v18.07): close them. The merge command is blocked by auto mode
+   each time: run it as the last call, and the Owner gets a permission question.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
@@ -205,3 +206,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.04** (2026-12-28): J199 stage 2c: actions open in block 3.
 - **v18.05** (2026-12-28): J199 stage 2d: The Map in the blocks.
 - **v18.06** (2026-12-28): J198 stage 1b: Listening, Word by Word and Hifz tools.
+- **v18.07** (2026-12-28): J196: listening is counted.

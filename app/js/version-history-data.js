@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.07", "date": "28 Dec 2026", "lines": ["Listening now counts: each āyah once a day, when it plays to the end. The Approach Card's Listening part shows how much of the Surah or page you have listened to."]},
   {"v": "18.06", "date": "28 Dec 2026", "lines": ["The Approach Card now has its own tools for three Approaches. Listening: play, speed, a pause between āyāt, and your reciters, on the card itself.", "Word by Word: every word with its meaning; tap to hide it. Hifz: a slider covers the words so you can recite from memory."]},
   {"v": "18.05", "date": "28 Dec 2026", "lines": ["On a computer, The Map now opens inside Quran Study: your folders in the second block and a blank note in the third. The Surah list stays beside them.", "Press a Note in your folders and it opens in the third block. The blank note is made only when you start writing."]},
   {"v": "18.04", "date": "28 Dec 2026", "lines": ["On a computer, Note, Writing sheet and Poster now open in the third block of Quran Study, with ← back to the Wheel. The Surah list and your page or card stay beside it.", "You can move, resize or fold that block while you write; nothing you typed is lost."]},

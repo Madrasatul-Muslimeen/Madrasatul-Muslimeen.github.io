@@ -25704,3 +25704,7 @@ PCF MSA J199 stage 2d. On a PC The Map (the Journey tray, `journey-map.html?embe
 ## v18.06 — 28 Dec 2026 (Sydney) — the Approach Card's own tools: Listening, Word by Word, Hifz (#2254)
 
 PCF MSA J198 stage 1b, built by QR Lead 36 (#2245). Listening: play, stop, speed (`setPlaybackRate`), stop after, "Pause between" (`gapWait`), and the app's live reciter, repeat and offline controls, moved into the card and sent home before every redraw (`mountListening` / `releaseListening`); Study options takes them back while it is open. Word by Word: words with meanings, hidden one by one or all, a long press opens the Word card. Hifz: a slider covers the words. ▶ inside a "Pause between" silence no longer repeats the āyah. New suite `approach-card-tools-browser.mjs` (424, seven breaks proven). No Rules change, no new read at startup.
+
+## v18.07 — 28 Dec 2026 (Sydney) — listening is counted (#2255)
+
+PCF MSA J196, built by QR Lead 36 (#2248). `js/listen-count.js`: an āyah counts once per day, when it plays to its end (`setAyahFinishedHandler` in `audio-player.js`). The day's āyāt go to `activity.listenDays` (this also stops a second count) and the running total to `records.listens`; `entries` is untouched. Written in batches of 20, when playing stops, and when the page is hidden; a failed write is told to the reader. The Approach Card's Listening part shows how much of the unit has been heard. A "View as" preview counts nothing. New suite `listen-count-browser.mjs` (11, three breaks proven, the weekly size included). No Rules change.

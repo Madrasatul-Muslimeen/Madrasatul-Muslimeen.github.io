@@ -336,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.06 on `main`** (28 Dec 2026 Sydney, shown with that date). J198 stage 1b (#2254): the Approach Card has its own tools for Listening, Word by Word and Hifz.
+**Current milestone: v18.07 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 (#2255): listening is counted, once per āyah per day, when it plays to the end.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
