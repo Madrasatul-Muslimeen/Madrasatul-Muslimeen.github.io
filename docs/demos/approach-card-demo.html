@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Approach Card demo</title>
+<meta name="claude:search" content="A tappable demo of one Approach Card for a Quran study app. Choose any of 50 study approaches, follow its question and steps, use tools made for that approach, record a stage, and see status, attempts and difficulty for all approaches or open the wheel. Navy and gold, full screen on a phone, third block on a computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#13192a);--card:light-dark(#ffffff,#1b2a41);--inset:light-dark(#f6f0df,#22334e);--ink:light-dark(#1b1b16,#f2e8d5);--soft:light-dark(#595646,#b9c2d4);--head:light-dark(#1f3a6e,#e0bd6b);--line:light-dark(#d9cda9,#46536b);--go:light-dark(#1f3a6e,#d9b35c);--goink:light-dark(#ffffff,#221904);--bar:#1f3a6e;--gold:#c9a24b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 12px;cursor:pointer}
+select{max-width:100%;text-overflow:ellipsis}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:600}
+button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+h2,h3,p{margin:0}
+main{height:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+.other{display:none}
+#ac{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%;background:var(--bg)}
+.top{background:var(--bar);color:#fff;display:flex;gap:8px;align-items:center;padding:6px 10px}
+.top button{background:transparent;color:#fff;border-color:#8fa3cc}
+.top b{flex:1;text-align:center;font:700 21px/1.1 'Cormorant Garamond',Georgia,serif}
+.pick{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;padding:10px 12px 6px;border-bottom:1px solid var(--line)}
+.pick>button{padding:0;font-size:22px}
+.pick>select{font-weight:700;font-size:17px;color:var(--head)}
+.pick .sec{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}
+.pick .sec button{min-height:36px;font-size:14px;color:var(--ink)}
+#body{overflow-y:auto;padding:12px 12px 24px;display:grid;gap:14px;align-content:start}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.glance button{display:grid;gap:2px;text-align:start;padding:8px 10px;align-content:start}
+.glance small{font-size:13px;color:var(--soft)}.glance strong{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.glance button[aria-expanded=true]{border-color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;border:1px solid #0003}
+.panel{background:var(--inset);border-radius:12px;padding:12px;display:grid;gap:10px}
+.panel h3{font-size:16px;color:var(--head)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{display:grid;gap:2px;font-size:14px;color:var(--soft);flex:1 1 130px}.row label select{color:var(--ink);font-size:16px;width:100%}
+.ayah{font:32px/2 'Amiri Quran','Amiri',serif;direction:rtl;text-align:center}
+.ayah.blur span.c{filter:blur(9px)}
+.tr{text-align:center;color:var(--soft)}
+.q{font:700 25px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--head)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol.steps label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+input[type=checkbox]{width:22px;height:22px;accent-color:#c9a24b}
+input[type=range]{width:100%;height:36px;accent-color:#c9a24b}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.stages button{color:#fff;border:2px solid transparent;font-weight:600}.stages button[aria-pressed=true]{border-color:var(--gold);outline:2px solid var(--gold)}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}
+.sq button{padding:0;font-size:14px;font-weight:600;color:#fff;border:0;position:relative}
+.sq button.on{outline:3px solid var(--gold);outline-offset:1px}
+.key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--soft)}
+.all li{list-style:none}.all ul{margin:0;padding:0}.all li button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;align-items:center}
+.all li span:last-child{font-size:13px;color:var(--soft);text-align:end}
+.all h4{margin:12px 0 2px;color:var(--head);font-size:15px}
+.words{direction:rtl;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.words button{display:grid;justify-items:center;gap:0;padding:4px 10px 8px}.words i{font:26px/1.8 'Amiri Quran',serif}.words small{direction:ltr;font-size:13px;color:var(--soft)}
+.play{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center}.play button{width:56px;height:56px;border-radius:50%;padding:0;font-size:20px}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--gold)}
+canvas{width:100%;height:220px;border:1px solid var(--line);border-radius:10px;background:#fffdf5;touch-action:none;display:block}
+.foot{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.foot button{padding:4px 6px;font-size:15px;line-height:1.2}
+.note{font-size:13px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#101a30;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px;max-width:90vw;z-index:9}#toast:empty{display:none}
+dialog{border:0;border-radius:16px;background:#121b2c;color:#f2e8d5;padding:14px;width:min(640px,96vw);max-height:96vh}dialog::backdrop{background:#000a}
+dialog svg{width:100%;height:auto;display:block}dialog button{background:transparent;color:#f2e8d5;border-color:#8fa3cc}dialog button[aria-pressed=true]{background:#d9b35c;color:#221904}
+svg path{cursor:pointer}svg text{pointer-events:none;font:600 9px Inter,sans-serif;fill:#fff}
+@media(min-width:1000px){main{grid-template-columns:200px minmax(0,1fr) minmax(400px,480px)}.other{display:grid;align-content:start;gap:12px;padding:20px;border-inline-end:1px solid var(--line);overflow:auto}.other h2{font:700 24px 'Cormorant Garamond',serif;color:var(--head)}.other .ayah{font-size:42px}.other p.i{padding:6px 0;border-bottom:1px solid var(--line)}}
+@media(min-width:700px) and (max-width:999px){#body{padding-inline:max(24px,calc(50vw - 380px))}.pick{padding-inline:max(24px,calc(50vw - 380px))}}
+</style></head><body>
+<main>
+<section class="other" aria-label="First block"><h2>Block 1</h2><p class="note">Waiting for your PC layout (Job 2). For now, a stand-in.</p><p class="i">Contents</p><p class="i">Al-Mujaadila</p><p class="i">Bookmarks</p></section>
+<section class="other" aria-label="Second block"><h2>Block 2: reading</h2><p class="ayah" id="rd"></p><p class="tr" id="rdt"></p><p class="note">The reading stays open here while the Approach Card works beside it.</p></section>
+<article id="ac" aria-label="Approach Card">
+ <div class="top"><button id="back">← Back</button><b>Approach Card</b><button id="wheel">Wheel</button></div>
+ <div class="pick"><button id="prev" aria-label="Previous Approach">‹</button><select id="ap" aria-label="Choose an Approach"></select><button id="next" aria-label="Next Approach">›</button><div class="sec"><span id="secname"></span><button id="unit">Al-Mujaadila, āyah 21 ▾</button></div></div>
+ <div id="body"></div>
+ <div class="foot"><button id="again">+1 I did it again</button><button id="hard">Mark difficulty</button><button id="nx" class="go">Next Approach</button></div>
+</article></main>
+<div id="toast" role="status"></div>
+<dialog id="dl" aria-label="Approach wheel"><div class="row" style="justify-content:space-between"><div class="row" id="wm"></div><button id="dx">Close</button></div><svg id="ws" viewBox="-250 -250 500 500" role="img" aria-label="Wheel of all Approaches"></svg><p class="note" style="color:#b9c2d4">Tap a slice to open its Approach Card.</p></dialog>
+<script>{
+const AY={"ar": "كَتَبَ ٱللَّهُ لَأَغْلِبَنَّ أَنَا۠ وَرُسُلِىٓ ۚ إِنَّ ٱللَّهَ قَوِىٌّ عَزِيزٌۭ", "en": "Allah has written, \"I will surely overcome, I and My messengers.\" Indeed, Allah is Powerful and Exalted in Might.", "words": [["كَتَبَ", {"en": "Allah has decreed"}, "كتب", "Verb"], ["ٱللَّهُ", {"en": "Allah has decreed"}, "اله", "Proper Noun"], ["لَأَغْلِبَنَّ", {"en": "Surely, I will overcome"}, "غلب", "Emphatic Particle + Verb + Emphatic Particle"], ["أَنَا۠", {"en": "I"}, "", "Pronoun"], ["وَرُسُلِىٓ ۚ", {"en": "and My Messengers"}, "رسل", "Conjunction + Noun + Pronoun"], ["إِنَّ", {"en": "Indeed"}, "", "Accusative Particle"], ["ٱللَّهَ", {"en": "Allah"}, "اله", "Proper Noun"], ["قَوِىٌّ", {"en": "(is) All-Strong"}, "قوي", "Adjective"], ["عَزِيزٌۭ", {"en": "All-Mighty"}, "عزز", "Adjective"]]};
+const S={none:['Not started','#4a5673'],learning:['Learning','#7a4a2b'],practising:['Practising','#94700f'],achieved:['Achieved','#3c68ad'],mastered:['Mastered','#1f7d4c']};
+const D={none:['Not marked','#4a5673'],easy:['Easy','#1b6f45'],little:['A little hard','#8a7710'],hard:['Hard','#b3541e'],not:["Didn't understand",'#6b2fa0'],practice:['Need practice','#8a4b6b'],rec:['Need reconciliation','#1f5a9a'],clar:['Need clarification','#0f6b6b'],ques:['Have questions','#a3245f']};
+const SEC=['Read and listen','Notice and reason','Derive','Reflect','Rulings','Sources and scholars','Share and live by it'];
+// [name, section, family, question, steps, check]
+const st=(...a)=>a;
+const F={
+ recite:['Can I recite this āyah correctly, with its tajweed rules?',st('Listen to the āyah','Read it aloud, applying each rule','Loop it and match the reciter'),'Read it once more. Was no correction needed?'],
+ meaning:['Can I say in my own words what this āyah means?',st('Read the Arabic','Read the meaning','Go back and forth until it is clear'),'Could you explain it in your own words?'],
+ wbw:['Do I know what each word of this āyah means?',st('Open word by word',"Learn each word's meaning",'Hide the meanings and try again'),'Could you give the meanings without looking?'],
+ hifz:['Can I say it from memory, start to finish?',st('Repeat it aloud in a loop','Cover the text and recite','Check against the text'),'Did you recite it start to finish without a mistake?'],
+ grammar:['Can I see the grammar point in this āyah?',st('Study one grammar point','Find it in the āyah','Try a new āyah'),'Could you name the point in an unseen āyah?'],
+ write:['Can I write this āyah correctly by hand?',st('Look at the text','Copy it, letter by letter','Compare with the original'),'Does your copy match the original?'],
+ listen:['Can I follow this āyah by listening alone?',st('Choose the reciter and settings','Listen without reading along','Listen again with the text, then without'),'Did you recognise each part as you heard it?'],
+ listenm:['Can I take in the meaning while I listen?',st('Listen in Arabic','Listen again with the meaning after each āyah','Say the meaning aloud'),'Could you explain what you just heard?'],
+ story:['Can I retell the story in this passage?',st('Read or listen to the passage','Put the events in order','Retell it in your own words'),'Was your retelling accurate and in order?'],
+ numbers:['What do the counts in this āyah show me?',st('Count the words','See how often a root comes in the Qur\'an','Write what you noticed'),'Did you check the count yourself?'],
+ journal:['What stood out to me, and why?',st('Study the āyah','Write a few lines','File it in The Map'),'Have you written an entry for this session?'],
+ reflect:['What does this āyah ask of me?',st('Read it slowly','Sit with one prompt','Write what came to you'),'Did you record a real reflection, not only a restatement?'],
+ derive:['What can I draw out of this āyah?',st('Look for it in the wording','Write what you found','Say how the āyah shows it'),'Can you point to the words that show it?'],
+ ruling:['What does this āyah require, and who explained it so?',st('Gather what you understood','Read the scholars on it','Write the ruling with its source'),'Is every point tied to a named source?'],
+ scholar:['How did they explain this āyah?',st('Choose a scholar or work','Read what they said','Write the main point with its source'),'Can you say it in your own words and name the source?'],
+ share:['Can I pass this on to someone?',st('Choose the person or group','Prepare one clear point','Share it, then write how it went'),'Did they understand your main point?'],
+ live:['Am I living by this āyah?',st('Pick one action from the āyah','Do it this week','Look back honestly'),'Did your week match what you learned?']};
+const A=[['Reading Tajweed',0,'recite'],['Reading Meaning',0,'meaning'],['Word by Word',0,'wbw'],['Hifz',0,'hifz'],['Grammar',0,'grammar'],['Arabic Writing',0,'write'],['Listen Arabic',0,'listen'],['Listening Meaning',0,'listenm'],['Ruqyah',0,'listen'],['Dua Memorising',0,'hifz'],['Stories',0,'story'],['Calligraphy',0,'write'],['Numbers in the Quran',0,'numbers'],['Journaling / Noting',0,'journal'],['Observation',1,'reflect'],['Common Sense',1,'reflect'],['Deriving Dua',2,'derive'],['Names of Allah',2,'derive'],['The Prophets',2,'derive'],['Miracles',2,'derive'],['Pondering (Tafakkur)',3,'reflect'],['Contemplation (Tadabbur)',3,'reflect'],['Understanding (Fiqh)',3,'reflect'],['Remembrance (Dhikr)',3,'reflect'],['Ruling',4,'ruling'],['Judgment (Fahm)',4,'ruling'],['Authority (Hukm)',4,'ruling'],["Qur'an by Qur'an",5,'scholar'],["Qur'an by Hadith",5,'scholar'],['Sahabah',5,'scholar'],["Tabi'un",5,'scholar'],["Tabi' al-Tabi'in",5,'scholar'],['Reason of revelation',5,'scholar'],['Maliki Madhab',5,'scholar'],['Hanbali Madhab',5,'scholar'],['Hanafi Madhab',5,'scholar'],["Shafe'i Madhab",5,'scholar'],...[4,5,6,7,8,9,10].map(n=>['Gen'+n,5,'scholar']),['Modern AI Gen',5,'scholar'],['MISC. Groups',5,'scholar'],['Discussion',6,'share'],['Living by it',6,'live'],["Da'wah",6,'share'],['Teaching',6,'share']];
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const day=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getTime()};
+const seed={0:['mastered',[2,9,20,31],'easy'],1:['achieved',[3,8,15],'easy'],2:['practising',[1,4,6,11,18],'little'],3:['learning',[2,5],'hard'],5:['practising',[7,12,19],'easy'],6:['learning',[1,3],'little'],7:['none',[],'none'],13:['achieved',[10],'ques'],14:['learning',[14],'clar'],20:['learning',[21],'not'],30:['learning',[16],'rec']};
+let R=A.map((_,i)=>{const s=seed[i]||['none',[],'none'];return{s:s[0],t:s[1].map(day).sort(),d:s[2],n:'',k:[]}}),cur=6,open='',mode='s',full=false;
+try{const v=JSON.parse(localStorage.getItem('acdemo1'));if(v&&v.length===A.length)R=v}catch(x){}
+const save=()=>{try{localStorage.setItem('acdemo1',JSON.stringify(R))}catch(x){}};
+const fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+let tt;const toast=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)};
+const ar=(b='')=>`<p class="ayah ${b}" lang="ar">${AY.words.map((w,i)=>`<span class="c" data-w="${i}">${e(w[0])}</span>`).join(' ')}</p>`;
+const plain=`<p class="ayah" lang="ar">${e(AY.ar)}</p>`,tr=`<p class="tr">${e(AY.en)}</p>`;
+const sel=(l,o,d=0)=>`<label>${l}<select>${o.map((x,i)=>`<option${i===d?' selected':''}>${e(x)}</option>`).join('')}</select></label>`;
+const player=`<div class="play"><button class="go" data-a="play" aria-label="Play">▶</button><div><div class="track"><i></i></div><span class="note" data-pl>Ready</span></div><button data-a="loop" aria-pressed="false" style="width:auto;border-radius:10px;font-size:15px;padding:0 12px">Loop</button></div>`;
+const note=(p)=>`<textarea id="nt" aria-label="Your note" placeholder="${e(p)}">${e(R[cur].n)}</textarea><div class="row"><button data-a="file">Save to The Map</button><button data-a="timer">Start a 5 minute timer</button></div>`;
+const listenSet=(m)=>`${player}<div class="row">${sel('Reciter',['Abdullah Basfar','Other reciters in the app'])}${sel('Speed',['0.75×','1×','1.25×'],1)}${sel('Repeat each āyah',['1 time','3 times','5 times','10 times'],1)}${sel('Pause between',['None','2 seconds','Length of the āyah'],m?2:0)}${sel('From','This āyah,Start of sūrah'.split(','))}${sel('To','This āyah,End of page,End of sūrah'.split(','))}${sel('Meaning',['Off','English after each','Bangla after each','English and Bangla'],m?1:0)}${sel('Stop after',['When finished','10 minutes','20 minutes','30 minutes'])}</div><div class="row"><button data-a="text" aria-pressed="false">Show the text</button></div><div id="tx" hidden>${plain}${m?tr:''}</div>`;
+const T={
+ recite:()=>['Recite',plain+player+`<div class="row"><button data-a="tog" aria-pressed="true">Tajweed colours</button>${sel('Reciter',['Abdullah Basfar','Other reciters in the app'])}${sel('Repeat',['3 times','5 times','10 times'])}</div>`],
+ meaning:()=>['Read with meaning',plain+`<div class="row"><button data-a="en" aria-pressed="true">English</button><button data-a="tog" aria-pressed="false">Bangla</button><button data-a="tog" aria-pressed="false">Word by word</button></div><div id="tx">${tr}</div>`+note('Say the meaning in your own words')],
+ wbw:()=>['Words of this āyah',`<div class="words">${AY.words.map((w,i)=>`<button data-a="word" data-i="${i}"><i lang="ar">${e(w[0])}</i><small>${e(w[1].en)}</small></button>`).join('')}</div><div class="row"><button data-a="hidew" aria-pressed="false">Hide the meanings</button><span class="note">Tap a word to show or hide it. In the app, a long press opens its Word card.</span></div>`],
+ hifz:()=>['Memorise',`<div id="hz">${ar()}</div><label>Cover the text <input type="range" id="cov" min="0" max="${AY.words.length}" value="0"></label>${player}<div class="row">${sel('Repeat',['5 times','10 times','20 times'])}${sel('Revise again',['Tomorrow','In 3 days','In a week','In a month'])}</div>`],
+ grammar:()=>['Grammar in this āyah',`<div class="words">${AY.words.map((w,i)=>`<button data-a="gram" data-i="${i}"><i lang="ar">${e(w[0])}</i><small>${e(w[3]||'')}</small></button>`).join('')}</div><p id="gr">Tap a word to see its kind and root.</p><div class="row"><button data-a="soon">Open the Word card</button><button data-a="soon">Study in Stumble to Unlock</button></div>`],
+ write:()=>['Writing paper',plain+`<canvas id="cv" aria-label="Write here"></canvas><div class="row"><button data-a="clear">Clear</button><button data-a="soon">Full writing sheet</button><button data-a="soon">Trace the letters</button><button data-a="soon">Save picture</button></div>`],
+ listen:()=>['Listening',(A[cur][0]==='Ruqyah'?`<div class="row">${sel('Play set',['This unit','Al-Faatiha','Aayat al-Kursi','Al-Ikhlaas, Al-Falaq, An-Naas'])}</div>`:'')+listenSet(false)],
+ listenm:()=>['Listening with meaning',listenSet(true)],
+ story:()=>['Retell',`<div class="row"><button data-a="soon">Read the passage</button><button data-a="soon">Listen to the passage</button><button data-a="soon">Where else it is told</button></div>`+note('Who? What happened first? What came next? What is the lesson?')],
+ numbers:()=>['Counts',plain+`<p><strong>${AY.words.length}</strong> words in this āyah</p><div class="row"><button data-a="soon">Count a root across the Qur'an</button><button data-a="soon">Compare with another āyah</button></div>`+note('What did you notice?')],
+ journal:()=>['Your journal',note('What stood out today, and why?')+`<div class="row">${sel('File in',['My Journey','Gratitude','Questions to ask'])}<button data-a="soon">Earlier entries</button></div>`],
+ reflect:()=>['Reflect',plain+tr+`<div class="row">${sel('Prompt',['What does it say, plainly?','What does it teach me about Allah?','Where does it meet my life today?','What should I change?'])}</div>`+note('Write what came to you')],
+ derive:()=>['What I found',plain+tr+`<div class="row">${sel('I am looking for',['A dua','A Name of Allah','A lesson about a Prophet','A miracle'],Math.max(0,cur-16)%4)}<button data-a="soon">Open Asma ul Husna</button></div>`+note('Write it, and the words that show it')],
+ ruling:()=>['Work out the ruling',`<div class="row"><button data-a="soon">Related āyāt</button><button data-a="soon">Related hadith</button><button data-a="soon">Scholars on this āyah</button></div>`+note('The ruling, and its source')+`<p class="note">A ruling is taken from qualified scholars, so the card asks for a source.</p>`],
+ scholar:()=>[A[cur][0],`<div class="row">${sel('Scholar or work',['Choose from the Scholars Database'])}<button data-a="soon">Open the text</button></div>`+note('The main point, with its source')+`<div class="row"><button data-a="soon">Compare with another era</button></div>`],
+ share:()=>['Share it',`<div class="row">${sel('With',['My family','My class','A friend','A group'])}${sel('When',['Today','This week','Choose a date'])}</div>`+note('My one clear point')+`<div class="row"><button data-a="soon">Make a poster</button><button data-a="soon">Lesson plan</button></div>`],
+ live:()=>['This week',`<label>My one action <input id="act" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)" placeholder="One thing I will do"></label><div class="row">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<button data-a="tog" aria-pressed="false">${d}</button>`).join('')}</div>`+note('Looking back honestly')]};
+const col=(r,m)=>m==='s'?S[r.s][1]:m==='d'?D[r.d][1]:['#4a5673','#2f6f8f','#23809a','#1a8a72','#13803f'][Math.min(4,r.t.length)];
+const val=(r,m)=>m==='s'?S[r.s][0]:m==='d'?D[r.d][0]:r.t.length+(r.t.length===1?' attempt':' attempts');
+const modes=()=>[['s','Status'],['t','Attempts'],['d','Difficulty']].map(([k,l])=>`<button data-m="${k}" aria-pressed="${mode===k}">${l}</button>`).join('');
+const key=()=>mode==='t'?'Darker blue to green: 1, 2, 3, then 4 or more. The small number is the count.':Object.values(mode==='s'?S:D).map(x=>`<span><i class="dot" style="background:${x[1]}"></i>${x[0]}</span>`).join('');
+const detail=()=>{const r=R[cur];if(open==='s')return`<div class="panel"><h3>Status of this Approach</h3><p>${S[r.s][0]}${r.t.length?', last studied '+fmt(r.t.at(-1)):''}.</p><p class="note">Change it under Record your stage, below.</p><div class="row"><button data-a="soon">Āyah by āyah coverage</button><button data-a="soon">What this Approach is</button></div></div>`;
+ if(open==='t')return`<div class="panel"><h3>Attempts</h3>${r.t.length?`<p>${r.t.slice().reverse().map(fmt).join(', ')}</p>`:'<p>None yet. Recording a stage counts as the first.</p>'}<p class="note">Many attempts never change your stage by themselves.</p></div>`;
+ if(open==='d')return`<div class="panel" id="dp"><h3>How hard is it for you?</h3><div class="stages">${Object.entries(D).slice(1).map(([k,x])=>`<button data-d="${k}" style="background:${x[1]}" aria-pressed="${r.d===k}">${x[0]}</button>`).join('')}</div></div>`;return''};
+function draw(keep){const r=R[cur],f=F[A[cur][2]],b=$('body'),y=b.scrollTop,[tn,th]=T[A[cur][2]]();
+ stop();$('ap').value=cur;$('secname').textContent=SEC[A[cur][1]];
+ b.innerHTML=`<div class="glance">${[['s','Status'],['t','Attempts'],['d','Difficulty']].map(([k,l])=>`<button data-o="${k}" aria-expanded="${open===k}"><small>${l} ▾</small><strong><i class="dot" style="background:${col(r,k)}"></i>${k==='t'?r.t.length:val(r,k)}</strong></button>`).join('')}</div>${detail()}
+ <h2 class="q">${e(f[0])}</h2>
+ <ol class="steps">${f[1].map((s,i)=>`<li><label><input type="checkbox" data-k="${i}"${r.k.includes(i)?' checked':''}>${e(s)}</label></li>`).join('')}</ol>
+ <section class="panel"><h3>${e(tn)}</h3>${th}</section>
+ <section class="panel"><h3>Check, then record your stage</h3><p>${e(f[2])}</p><div class="stages">${Object.entries(S).slice(1).map(([k,x])=>`<button data-s="${k}" style="background:${x[1]}" aria-pressed="${r.s===k}">${x[0]}</button>`).join('')}</div></section>
+ <section class="panel"><div class="row" style="justify-content:space-between"><h3>All 50 Approaches on this āyah</h3><button data-a="wheel">Open the wheel</button></div><div class="row" id="md">${modes()}</div>
+ <div class="sq">${R.map((x,i)=>`<button data-g="${i}" class="${i===cur?'on':''}" style="background:${col(x,mode)}" title="${e(A[i][0])}: ${e(val(x,mode))}" aria-label="${i+1}. ${e(A[i][0])}: ${e(val(x,mode))}">${i+1}</button>`).join('')}</div><div class="key">${key()}</div>
+ <button data-a="full" aria-expanded="${full}">${full?'Hide the list':'Show names and details'}</button>${full?`<div class="all">${SEC.map((s,n)=>`<h4>${s}</h4><ul>${A.map((a,i)=>a[1]===n?`<li><button data-g="${i}"><b>${i+1}</b><span>${e(a[0])}</span><span><i class="dot" style="background:${S[R[i].s][1]}"></i>${S[R[i].s][0]}<br>${val(R[i],'t')}, ${D[R[i].d][0]}</span></button></li>`:'').join('')}</ul>`).join('')}</div>`:''}</section>
+ <p class="note">Demo with sample progress. Sound, the Word card and links marked in the app are not connected here. Numbers 16 to 35 are stand-ins for your own list.</p>`;
+ b.scrollTop=keep?y:0;pad();const n=R[(cur+1)%A.length];$('nx').textContent='Next: '+A[(cur+1)%A.length][0]}
+const go=i=>{cur=(i+A.length)%A.length;open='';draw()};
+let pt=null;function stop(){clearInterval(pt);pt=null}
+function pad(){const c=$('cv');if(!c)return;c.width=c.clientWidth*2;c.height=440;const x=c.getContext('2d');x.scale(2,2);x.lineWidth=4;x.lineCap='round';x.strokeStyle='#1f3a6e';let d=0;const p=v=>{const q=c.getBoundingClientRect();return[v.clientX-q.left,v.clientY-q.top]};c.onpointerdown=v=>{d=1;c.setPointerCapture(v.pointerId);x.beginPath();x.moveTo(...p(v))};c.onpointermove=v=>{if(d){x.lineTo(...p(v));x.stroke()}};c.onpointerup=()=>d=0}
+function wheel(){$('wm').innerHTML=modes();const n=A.length,q=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r].map(v=>v.toFixed(1)).join(' ');
+ $('ws').innerHTML=A.map((a,i)=>{const p=i/n*6.2832,z=(i+1)/n*6.2832,m=(p+z)/2,l=m>3.1416,g=m*57.2958-90+(l?180:0);return`<path data-g="${i}" d="M${q(p,95)}L${q(p,228)}A228 228 0 0 1 ${q(z,228)}L${q(z,95)}A95 95 0 0 0 ${q(p,95)}Z" fill="${col(R[i],mode)}" stroke="${i===cur?'#e0bd6b':'#121b2c'}" stroke-width="${i===cur?3:1.5}"><title>${i+1}. ${e(a[0])}: ${e(val(R[i],mode))}</title></path><text transform="translate(${q(m,162)}) rotate(${g.toFixed(1)})" text-anchor="middle" dy="3">${e(a[0].length>21?a[0].slice(0,20)+'…':a[0])}</text><text transform="translate(${q(m,239)})" text-anchor="middle" dy="3">${i+1}</text>`}).join('')+`<circle r="88" fill="#1b2a41" stroke="#c9a24b" stroke-width="2"/><text text-anchor="middle" y="-6" style="font:700 17px 'Cormorant Garamond',serif;fill:#e0bd6b">${R.filter(x=>x.s!=='none').length} of ${n} started</text><text text-anchor="middle" y="14" style="font-size:11px">${R.reduce((s,x)=>s+x.t.length,0)} attempts</text>`;
+ if(!$('dl').open)$('dl').showModal()}
+const act={
+ play(b){const p=b.closest('.play'),i=p.querySelector('.track i'),l=p.querySelector('[data-pl]');if(pt){stop();b.textContent='▶';l.textContent='Paused';return}b.textContent='❚❚';l.textContent='Playing (no sound in the demo)';let v=parseFloat(i.style.width)||0;pt=setInterval(()=>{v+=2;if(v>=100){v=0;if(p.querySelector('[data-a=loop]').getAttribute('aria-pressed')!=='true'){stop();b.textContent='▶';l.textContent='Finished'}}i.style.width=v+'%'},120)},
+ loop:t=>tog(t),tog:t=>tog(t),text(t){const v=tog(t);$('tx').hidden=!v;t.textContent=v?'Hide the text':'Show the text'},en(t){$('tx').hidden=!tog(t)},
+ word(t){const s=t.querySelector('small');s.style.visibility=s.style.visibility?'':'hidden'},hidew(t){const v=tog(t);t.textContent=v?'Show the meanings':'Hide the meanings';document.querySelectorAll('.words small').forEach(s=>s.style.visibility=v?'hidden':'')},
+ gram(t){const w=AY.words[t.dataset.i];$('gr').innerHTML=`<span lang="ar" style="font:24px 'Amiri Quran',serif">${e(w[0])}</span> ${e(w[3]||'')}${w[2]?`, root <span lang="ar">${e(w[2])}</span>`:''}: ${e(w[1].en)}`},
+ clear:()=>pad(),soon:t=>toast(`"${t.textContent}" opens the app's own screen, with a way back here.`),file:()=>toast('Saved to The Map (demo).'),timer:()=>toast('5 minute timer started (demo).'),wheel,full(){full=!full;draw(1)}};
+const tog=t=>{const v=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',v);return v};
+const attempt=()=>{R[cur].t.push(Date.now());save()};
+$('ap').innerHTML=SEC.map((s,n)=>`<optgroup label="${s}">${A.map((a,i)=>a[1]===n?`<option value="${i}">${i+1}. ${e(a[0])}</option>`:'').join('')}</optgroup>`).join('');
+$('ap').onchange=v=>go(+v.target.value);$('prev').onclick=()=>go(cur-1);$('next').onclick=$('nx').onclick=()=>go(cur+1);$('wheel').onclick=wheel;$('dx').onclick=()=>$('dl').close();
+$('back').onclick=()=>toast('Goes back to exactly where you were.');$('unit').onclick=()=>toast('Opens the unit pull-downs: āyah, range, sūrah, rukūʿ, juz, ḥizb, page.');
+$('again').onclick=()=>{attempt();draw(1);toast(`Attempt ${R[cur].t.length} counted.`)};$('hard').onclick=()=>{open='d';draw();$('dp').querySelector('button').focus()};
+document.addEventListener('click',v=>{const t=v.target.closest('[data-a],[data-o],[data-s],[data-d],[data-m],[data-g]');if(!t)return;const d=t.dataset;
+ if(d.a)act[d.a](t);else if(d.o){open=open===d.o?'':d.o;draw(1)}else if(d.s){R[cur].s=d.s;attempt();draw(1);toast('Saved as '+S[d.s][0]+'. Choose the next Approach below.')}else if(d.d){R[cur].d=d.d;save();draw(1)}else if(d.m){mode=d.m;draw(1);if($('dl').open)wheel()}else if(d.g){$('dl').close();go(+d.g)}});
+document.addEventListener('input',v=>{if(v.target.id==='nt'){R[cur].n=v.target.value;save()}else if(v.target.id==='cov'){const n=+v.target.value;document.querySelectorAll('#hz .c').forEach((s,i)=>s.style.filter=i<n?'blur(9px)':'')}else if(v.target.dataset.k){const k=+v.target.dataset.k;R[cur].k=v.target.checked?[...R[cur].k,k]:R[cur].k.filter(x=>x!==k);save()}});
+$('rd').textContent=AY.ar;$('rdt').textContent=AY.en;draw();
+}</script></body></html>
