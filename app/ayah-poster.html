@@ -169,6 +169,7 @@
     // own address); opened on its own, it goes to the Qur'an.
     translateStatic(document.querySelector(".ap-bar")); // also translates <title> from bn.js (the one-source rule: no app name in code)
     $("apBack").textContent = `← ${t("Back")}`;
+    if (params.get("embed") === "1") $("apBack").hidden = true; // PCF MSA J199: in the PC's third block, whose own ← closes it
     $("apBack").addEventListener("click", () => { if (history.length > 1) history.back(); else location.href = "./quranrevival.html"; });
     $("apTitle").textContent = t("Āyah poster");
     // ‹ › (the Owner, 29 Oct 2026): the previous / next āyah, one āyah per poster, across a sūrah's edge; ← Back still

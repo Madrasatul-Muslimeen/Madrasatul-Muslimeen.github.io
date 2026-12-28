@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.03",
+    "version": "18.04",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10019,8 +10019,20 @@
     {
       "version": "18.03",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "A bookmark of a page, surah, ruku, juz or hizb opens the whole unit, still chosen (#2249).",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.04",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J199 stage 2c: on a PC the Note, Notes pane, Writing sheet and Poster open in block 3 (#2251).",
       "integration": {
         "authorizedOn": "2026-12-28",
         "integratedOn": "2026-12-28",
@@ -10029,8 +10041,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.04",
+  "nextUnallocated": "18.05",
   "nextUnallocatedNote": [
+    "v18.04 was allocated to J199 stage 2c: actions open in block 3, 2026-12-28.",
     "v18.03 was allocated to J197: whole-unit bookmarks, 2026-12-28.",
     "v18.02 was allocated to J199 stage 2b: block 2 holds the page and the cards, 2026-12-28.",
     "v18.01 was allocated to the PC in three blocks and the ONE Approach Card, 2026-12-28.",

@@ -11,11 +11,12 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 let failed = [], passed = 0;
 const record = (n, ok, d = "") => { if (ok) { passed++; console.log(`  PASS  ${n}`); } else { failed.push(n); console.log(`  FAIL  ${n} ${typeof d === "string" ? d : JSON.stringify(d)}`); } };
 
-async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, touch = false } = {}) {
+async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, file = null, touch = false } = {}) {
   const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h }, pcBlocks: true });
   if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch { /* */ } }, look);
   if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
   if (pageHtml) await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }));
+  if (file) await ctx.route(`**/js/${file[0]}*`, (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: file[1] }));
   const requests = []; ctx.on("request", (r) => requests.push(r.url()));
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   // Wait for the landing itself (its bottom tabs), then let it settle; on a PC the blocks must follow, or the checks below say so.
@@ -347,7 +348,166 @@ async function pages(edits = null, check = record, only = null) {
   }));
 }
 
+// Stage 2c: "Clicking any other action opens the act in the 3rd Block. (Example, note, Writing, Poster etc.)", each with a way back to the wheel.
+async function actions(edits = null, check = record) {
+  await Promise.all((edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"], [1920, 1080, "en"]]).map(async ([w, h, lang]) => {
+    const at = `act ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null, file: edits?.file ?? null });
+    page.setDefaultTimeout(8000);
+    const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+    const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb3-${n}-${lang}-${w}.png` }); };
+    const see = (sel) => page.evaluate((q) => {
+      const B = (id) => document.querySelector(`[data-pcb="${id}"]`), e = document.querySelector(q), r = e?.getBoundingClientRect(), b = B("wheel").querySelector(".pcb-body").getBoundingClientRect(), back = B("wheel").querySelector('[data-pcb-do="back"]');
+      const vis = (n) => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden";
+      const front = (n) => { const k = n?.getBoundingClientRect(); const hit = k && document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2); return !!hit && n.contains(hit); };
+      const cut = vis(e) ? [...e.querySelectorAll("button, select, input")].filter((x) => { const k = x.getBoundingClientRect(); return k.width > 0 && getComputedStyle(x).visibility !== "hidden" && (k.left < r.left - 1 || k.right > r.right + 1); }).map((x) => x.textContent.slice(0, 20)) : [];
+      const kids = vis(e) ? [...e.querySelectorAll(".ws-row1 button, .ws-row2 button, .ws-row2 select, .rnp-bar > *")].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()) : [];
+      const lap = kids.some((a, i) => kids.some((c, j) => j > i && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1));
+      return { on: document.body.classList.contains("pc-blocks"), shown: vis(e), front: front(e), fits: !!r && r.left >= b.left && r.right <= b.right && r.left - b.left <= 10 && b.right - r.right <= 10 && Math.abs(r.top - b.top) <= 1 && b.bottom - r.bottom <= 10 && r.bottom <= b.bottom,
+        rect: r && [r.x, r.y, r.width, r.height].map(Math.round), body: [b.x, b.y, b.width, b.height].map(Math.round), title: B("wheel").querySelector(".pcb-title").textContent, back: vis(back) && front(back) ? back.title : "", ownBar: [...(e?.querySelectorAll(".no-bar, .no-close, .rnp-close, .rnp-back, [data-ws='close'], .mm-min-btn, .mm-full-btn, .no-h, .rnp-win-h") ?? [])].filter(vis).length,
+        cut, lap, wheel: Math.round(document.querySelector("#wheelContainer svg")?.getBoundingClientRect().width ?? 0), wheelSeen: vis(document.querySelector("#wheelContainer svg")), list: vis(B("surah").querySelector(".rc-row")), view: B("approaches").dataset.view, blocks: ["surah", "approaches"].every((i) => B(i).dataset.mode === "dock"), sideways: document.documentElement.scrollWidth - innerWidth };
+    }, sel);
+    const press = (sel) => page.evaluate((q) => document.querySelector(q).click(), sel);
+    const back = async () => { await page.click(act("wheel", "back")); await page.waitForTimeout(500); };
+    const W = { en: { wheel: "Back to the wheel", card: "Back to the Approach Card" }, bn: { wheel: "চাকায় ফিরে যান", card: "পদ্ধতি কার্ডে ফিরুন" } }[lang];
+    const NOTE = "#noteOpener", SHEET = "#writingSheet", PANE = "#readNotePane", POSTER = "#pcPoster";
+    const first = await see(NOTE);
+    // a Note
+    await press("#tabNoteBtn"); await page.waitForSelector(`${NOTE}:not([hidden])`);
+    await page.waitForFunction(() => document.querySelector("#noteOpener iframe").contentDocument?.querySelector("[data-edit-body]"), null, { timeout: 20000 }).catch(() => {});
+    await page.waitForTimeout(400); let s = await see(NOTE); await shot("note");
+    check(`${at}: Note opens in block 3, filling it, and nothing else moves`, s.on && s.shown && s.front && s.fits && s.list && s.blocks && s.view === "" && !s.wheelSeen && s.sideways <= 0, s);
+    check(`${at}: block 3 is named for it, with a ← back to the wheel, and its own bar is gone`, s.title !== first.title && s.title.length > 2 && s.back === W.wheel && s.ownBar === 0, s);
+    const typed = () => page.evaluate(() => { const d = document.querySelector("#noteOpener iframe").contentWindow; const b = d.document.querySelector("[data-edit-body]"); return { mark: d.__mark ?? 0, text: b?.textContent.includes("Bismillah typed") ?? false }; });
+    await page.evaluate(() => { const d = document.querySelector("#noteOpener iframe").contentWindow; d.__mark = 7; const b = d.document.querySelector("[data-edit-body]"); if (b) { b.focus(); d.document.execCommand("insertText", false, "Bismillah typed"); } });
+    const kept = async (what) => { const k = await typed(), q = await see(NOTE); check(`${at}: ${what}: the Note follows and what was typed is still there`, k.mark === 7 && k.text && q.shown && q.fits, [k, q]); };
+    let q = await look(page);
+    await drag(page, q.approaches.r - 3, 420, -40, 0); await kept("block 3 widened by its side");
+    q = await look(page); await drag(page, q.wheel.x + 160, q.wheel.y + 20, -90, 40); check(`${at}: dragged by its title it is popped out`, (await look(page)).wheel.mode === "float"); await kept("block 3 dragged");
+    q = await look(page); await drag(page, q.wheel.r - 4, q.wheel.b - 4, -30, -40); check(`${at}: its corner is in reach beside the Note`, Math.abs((await look(page)).wheel.w - q.wheel.w + 30) <= 3, [q.wheel, (await look(page)).wheel]); await kept("block 3 resized");
+    await page.click(act("wheel", "full")); await page.waitForTimeout(200); s = await see(NOTE); check(`${at}: ⛶ gives the Note the window`, s.shown && s.front && s.rect[2] >= w - 20, s);
+    await page.click(act("wheel", "full")); await page.click("[data-pcb-reset]"); await page.waitForTimeout(200);
+    await page.click(bar("wheel")); await page.waitForTimeout(200); check(`${at}: collapsed, the Note goes out of sight with its block`, !(await see(NOTE)).shown);
+    await page.click(bar("wheel")); await page.waitForTimeout(250); await kept("block 3 collapsed and brought back");
+    // a surah while the Note is open: "stays"
+    await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]'); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"] #readView:not([hidden]) [data-ayah-marker]')); await page.waitForTimeout(500);
+    s = await see(NOTE); check(`${at}: a surah opens in block 2 and the Note stays`, s.view === "page" && s.shown && s.fits, s); await kept("a surah opened");
+    await page.click(act("approaches", "back")); await page.waitForTimeout(400);
+    // the Approach Card over the Note, and back
+    await page.evaluate(() => document.querySelector('[data-pcb="approaches"] .ways-list [data-key]').click()); await page.waitForTimeout(500);
+    s = await see('[data-pcb="wheel"] .ac'); check(`${at}: an Approach chosen now opens its card over the Note`, s.shown && s.front && s.back === "" && !(await see(NOTE)).shown, s);
+    await press('.ac [data-ac-act="leave"]'); await page.waitForTimeout(500); await kept("the card's Back");
+    // the Writing sheet over the Note
+    await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForFunction(() => document.querySelector("#writingSheet .ws-page canvas")); await page.waitForTimeout(700);
+    s = await see(SHEET); await shot("writing");
+    check(`${at}: Writing opens in block 3, over the Note, nothing cut or overlapping`, s.shown && s.front && s.fits && s.cut.length === 0 && !s.lap && s.ownBar === 0 && s.list && s.back.length > 3 && s.back !== W.wheel && !(await see(NOTE)).shown, s);
+    await back(); await kept("← from the Writing sheet");
+    // Explore and back: the Note steps aside, and returns
+    await press("#tabExploreBtn"); await page.waitForTimeout(500);
+    const ex = await page.evaluate(() => ({ on: document.body.classList.contains("pc-blocks"), note: document.getElementById("noteOpener").getClientRects().length }));
+    await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(700);
+    check(`${at}: on another screen the Note steps aside`, !ex.on && ex.note === 0, ex); await kept("back from Explore");
+    // Esc in block 3
+    await page.focus(act("wheel", "back")); await page.keyboard.press("Escape"); await page.waitForTimeout(700); s = await see(NOTE);
+    check(`${at}: Esc in block 3 closes the Note and the wheel is there, whole`, !s.shown && s.wheelSeen && s.wheel <= first.wheel + 3 && s.wheel >= first.wheel - 26 /* the "Tracking: …" line, there once a surah was opened, takes 22px */ && s.title === first.title && s.back === "", [first, s]);
+    // Writing from the Approach Card
+    await page.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(400);
+    await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForTimeout(600); s = await see(SHEET);
+    check(`${at}: over an open Approach Card the ← names the card`, s.front && s.back === W.card, s);
+    await back(); s = await see('[data-pcb="wheel"] .ac'); check(`${at}: and gives the card back`, s.shown && s.front, s);
+    await press('.ac [data-ac-act="leave"]'); await page.waitForTimeout(400);
+    // the Ayah card: Note, Notes pane, Poster; the card stays
+    await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]'); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"] #readView:not([hidden]) [data-ayah-marker]')); await page.waitForTimeout(400);
+    const stage = await see(NOTE);
+    await page.locator("#readView [data-ayah-marker]:visible").nth(1).click(); await page.waitForTimeout(600);
+    await press("#ayahActionSheetMount [data-ayah-sheet-note]"); await page.waitForSelector(`${NOTE}:not([hidden])`); await page.waitForTimeout(900); s = await see(NOTE); await shot("ayah-note");
+    check(`${at}: the Āyah card's Note opens in block 3 and the card stays in block 2`, s.shown && s.front && s.fits && s.view === "ayah" && s.back === W.wheel, s);
+    await back(); await page.waitForTimeout(400); s = await see(NOTE);
+    check(`${at}: ← gives the wheel back and the card is still there`, !s.shown && s.wheelSeen && s.view === "ayah", s);
+    await press("#ayahActionSheetMount [data-ayah-sheet-poster]"); await page.waitForFunction(() => document.querySelector("#pcPoster iframe")?.contentDocument?.querySelector("[data-ap-choose]")).catch(() => {}); await page.waitForTimeout(600); if (!page.url().includes("quranrevival.html")) { check(`${at}: Poster opens in block 3, the page is not left, the card stays`, false, page.url()); await ctx.close(); return; } s = await see(POSTER); await shot("poster");
+    const inPoster = await page.evaluate(() => { const d = document.querySelector("#pcPoster iframe").contentDocument; return { back: d.getElementById("apBack").getClientRects().length, side: d.documentElement.scrollWidth - d.documentElement.clientWidth }; });
+    check(`${at}: Poster opens in block 3, the page is not left, the card stays`, s.shown && s.front && s.fits && s.view === "ayah" && s.back === W.wheel && inPoster.back === 0 && inPoster.side <= 0 && page.url().includes("quranrevival.html"), [s, inPoster]);
+    await back(); s = await see(POSTER); check(`${at}: ← from the Poster is the wheel, the card still there`, !s.shown && s.wheelSeen && s.view === "ayah", s);
+    // Writing from the Ayah card, unsaved ink
+    await press("#ayahActionSheetMount [data-ayah-sheet-writing]"); await page.waitForSelector(SHEET); await page.waitForFunction(() => document.querySelector("#writingSheet .ws-ink")); await page.waitForTimeout(900); s = await see(SHEET);
+    check(`${at}: the Āyah card's Writing opens in block 3 and the card stays`, s.shown && s.front && s.fits && s.view === "ayah", s);
+    await page.click(`${SHEET} [data-ws="write"]`); const ink = await page.locator(`${SHEET} .ws-ink`).first().boundingBox();
+    await drag(page, ink.x + ink.width / 2, ink.y + 60, 50, 30);
+    const px = () => page.evaluate(() => { const c = document.querySelector("#writingSheet .ws-ink"); if (!c?.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
+    const inked = await px();
+    await press("#tabWritingBtn"); await page.waitForTimeout(500);
+    const asked = await page.evaluate(() => document.querySelector("#writingSheet [data-ws-confirm]")?.hidden === false);
+    check(`${at}: Writing pressed again asks before unsaved writing is dropped, and keeps it`, inked > 20 && asked && (await px()) > 20, [inked, asked]);
+    await page.click(`${SHEET} [data-ws="keep"]`);
+    await press("#tabExploreBtn"); await page.waitForTimeout(500); const hid = await see(SHEET).catch(() => ({ shown: true })); const vis = await page.evaluate(() => getComputedStyle(document.getElementById("writingSheet")).visibility);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(150);
+    await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(700); s = await see(SHEET);
+    check(`${at}: on another screen the sheet is out of sight, and its writing returns with it`, vis === "hidden" && s.shown && s.fits && (await px()) > 20, [vis, s]);
+    await page.click(act("wheel", "back")); await page.waitForTimeout(200); await page.click(`${SHEET} [data-ws="close-anyway"]`); await page.waitForTimeout(400); s = await see(SHEET);
+    check(`${at}: ← asks about the writing, then gives the wheel back`, !s.shown && s.wheelSeen, s);
+    // the Notes pane under the Writing sheet, a language switch with both open, and paper
+    await press("#readNotesBtn"); await page.waitForSelector(`${PANE}:not([hidden])`); await page.waitForTimeout(700); s = await see(PANE); await shot("pane");
+    check(`${at}: the Notes pane opens in block 3, its search kept, nothing cut or overlapping`, s.shown && s.front && s.fits && s.cut.length === 0 && !s.lap && s.ownBar === 0 && s.back === W.wheel, s);
+    const place = () => page.evaluate(() => [localStorage.getItem("mmsa-read-note-window"), document.getElementById("readNotePane").style.left].join()); const p0 = await place(), pr = await page.locator(`${PANE} .rnp-journey`).boundingBox(); await drag(page, pr.x - 3, pr.y + 3, -60, 30);
+    check(`${at}: its bar no longer moves it, nor the place it keeps for other screens`, (await see(PANE)).fits && (await place()) === p0, [p0, await place()]);
+    await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForTimeout(800);
+    await page.emulateMedia({ media: "print" }); const paper = await page.evaluate(() => { const e = document.getElementById("writingSheet"), c = getComputedStyle(e); return [c.position, e.getBoundingClientRect().width >= innerWidth - 40, e.parentElement.tagName, [...document.body.children].filter((x) => x !== e && x.getClientRects().length && getComputedStyle(x).display !== "none").length]; }); await page.emulateMedia({ media: null });
+    check(`${at}: on paper the sheet is the page, not the block`, paper[0] === "static" && paper[1] && paper[3] === 0, paper);
+    const isBn = (x) => /[\u0980-\u09FF]/.test(x), other = lang === "en" ? "bn" : "en";
+    const pick = (l) => page.evaluate((v) => { const e = document.getElementById("navAppLangSelect"); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }, l);
+    await pick(other); await page.waitForTimeout(1800); s = await see(SHEET); const [tool, unitName] = await page.evaluate(() => ["write", "unit"].map((k) => document.querySelector(`#writingSheet [data-ws="${k}"]`).textContent));
+    check(`${at}: a language switch reaches the title, the ← and the open sheet`, s.shown && s.fits && [s.title, s.back, tool, unitName].every((x) => isBn(x) === (other === "bn")), [s.title, s.back, tool, unitName]);
+    await pick(lang); await page.waitForTimeout(1500);
+    await press("#readNotesBtn"); await page.waitForTimeout(500); s = await see(PANE);
+    check(`${at}: Notes pressed while the pane lies under the sheet brings it to the front`, s.shown && s.front, s);
+    await back(); s = await see(SHEET); check(`${at}: and its ← gives the sheet back`, s.shown && s.front, s);
+    await back(); s = await see(SHEET); check(`${at}: then the wheel`, !s.shown && s.wheelSeen && s.back === "", s);
+    // narrower: the Note is its own window again
+    await press("#tabNoteBtn"); await page.waitForSelector(`${NOTE}:not([hidden])`); await page.waitForTimeout(700); await page.evaluate(() => { document.querySelector("#noteOpener iframe").contentWindow.__mark = 9; });
+    await page.setViewportSize({ width: 1060, height: h }); await page.waitForTimeout(500);
+    const own = await page.evaluate(() => { const e = document.getElementById("noteOpener"), r = e.getBoundingClientRect(); return { cls: e.className, bar: e.querySelector(".no-close").getClientRects().length, w: r.width, mark: e.querySelector("iframe").contentWindow.__mark }; });
+    check(`${at}: narrower than the blocks the Note is its own window again, unharmed`, !/pcb/.test(own.cls) && own.bar === 1 && own.w >= 420 && own.mark === 9, own);
+    check(`${at}: no page errors`, errors.length === 0, errors);
+    await ctx.close();
+  }));
+}
+
+if (process.argv.includes("--acts") && !process.argv.includes("--prove")) { await actions(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--look")) { await pages(); await browser.close(); process.exit(failed.length ? 1 : 0); }
+if (process.argv.includes("--prove") && process.argv.includes("--acts")) { // one break at a time, in the served copy only
+  const html = fs.readFileSync("app/quranrevival.html", "utf8"), ws = fs.readFileSync("app/js/writing-sheet.js", "utf8"), mm = fs.readFileSync("app/js/minimise.js", "utf8");
+  const M = [
+    ["blocks", "the act does not follow the block", "stack(); placeActs();\n  }\n  function label", "stack();\n  }\n  function label", "Note opens in block 3"],
+    ["blocks", "a collapsed block leaves its act on the page", 'el !== head || hidden', "el !== head", "collapsed, the Note goes"],
+    ["blocks", "the side handles are covered", "const EDGE = 8", "const EDGE = 0", "its corner is in reach"],
+    ["blocks", "the card opens under the act", "pile = [...pile.filter((x) => x !== CARD), CARD];", "pile = [CARD, ...pile.filter((x) => x !== CARD)];", "opens its card over the Note"],
+    ["blocks", "Esc is not answered", "e.stopImmediatePropagation(); closeAct();", "e.stopImmediatePropagation();", "Esc in block 3"],
+    ["blocks", "acts do not step aside", "const aside = mq.matches && !onLanding();", "const aside = false;", "on another screen the Note"],
+    ["blocks", "nothing comes back from another screen", "for (const el of away.splice(0)) if (el.isConnected", "for (const el of []) if (el.isConnected", "back from Explore"],
+    ["blocks", "the window keeps the block's place when narrower", 'function release(el) { el.classList.remove("pcb-act", "pcb-act-under");', "function release(el) {", "narrower than the blocks"],
+    ["blocks", "the window's own bar still drags it", ") e.stopPropagation();\n    }, true);\n    window.addEventListener(\"blur\"", ") void 0;\n    }, true);\n    window.addEventListener(\"blur\"", "its bar no longer moves"],
+    ["blocks", "an act pressed again stays underneath", "if (isUnder(e.target)) front(e.target);", "", "brings it to the front"],
+    ["blocks", "the block's look goes on paper too", "@media screen {\n  .pcb-act {", "@media all {\n  .pcb-act {", "on paper"],
+    ["page", "the Ayah card closes for its Note", "        staysOpen: () => !!pcBlocks?.active(), // J199: the Note, the Writing sheet and the Poster open in block 3\n", "", "the card stays in block 2"],
+    ["page", "the Poster leaves the page", "if (pcBlocks?.active()) { openPosterInBlock(surah, ayahNum); return; }", "", "Poster opens in block 3"],
+    ["page", "a language switch does not reach the sheet", "      relabelBlockActs();\n", "", "a language switch reaches"],
+    ["page", "unsaved writing is dropped", "if (kept) { pcBlocks?.front(kept); return; }", "", "asks before unsaved", ["writing-sheet.js", ws.replace("if (!openSheet?.dirty?.()) return null; openSheet.ask();", "if (!openSheet) return null; openSheet.destroy();")]],
+    ["file", "Explore collapses it before the blocks see it", 'if (shown(root) && !root.matches(".pcb-act")', "if (shown(root) && true", "a surah|pane|sheet|Note", ["minimise.js", mm]],
+  ];
+  let bad = 0;
+  const run = async ([where, name, from, to, want, file]) => {
+    const src = where === "blocks" ? SRC : where === "page" ? html : file[1];
+    if (src.split(from).length !== 2) { console.log(`  UNPROVEN ${name}: anchor not found once`); bad++; return; }
+    const broken = src.replace(from, () => to), fails = [];
+    const e = where === "blocks" ? { blocks: broken } : where === "page" ? { page: broken, file } : { file: [file[0], broken] };
+    let threw = ""; await actions(e, (n, ok) => { if (!ok) fails.push(n); }).catch((x) => { threw = String(x.message).split("\n")[0]; });
+    const hit = fails.some((n) => new RegExp(want).test(n)); if (!hit) bad++;
+    console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"} ${name} -> ${fails.slice(0, 3).join(" | ") || "nothing failed"}${threw ? ` (stopped: ${threw.slice(0, 90)})` : ""}`);
+  };
+  const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7), L = only ? M.filter((m) => new RegExp(only).test(m[1])) : M;
+  for (let i = 0; i < L.length; i += 4) await Promise.all(L.slice(i, i + 4).map(run));
+  await browser.close(); process.exit(bad ? 1 : 0);
+}
 if (process.argv.includes("--prove")) {
   const M = [
     ["a drag counts as a click", "if (far) save(); else if (!cancelled) toggleMin(id);", "toggleMin(id);", "bar drag:"],

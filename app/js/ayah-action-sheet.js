@@ -835,12 +835,13 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   const unitKey = sheet.dataset.unitKey;
   wireApproachSquares(sheet, { onAgain: (approachId) => callbacks.onAgain?.(unitKey, approachId) });
   const putAway = () => { uiOpen.loc = false; uiOpen.menu = false; uiOpen.sec = null; };
-  const fire = (fn) => { putAway(); callbacks.onClose?.(); fn?.(unitKey); };
-  const fireUnlessDisabled = (btn, fn) => {
+  // J199: on a PC the Note, the Writing sheet and the Poster open in block 3, and the card stays in block 2 (`staysOpen`).
+  const fire = (fn, beside = false) => { if (!(beside && callbacks.staysOpen?.())) { putAway(); callbacks.onClose?.(); } fn?.(unitKey); };
+  const fireUnlessDisabled = (btn, fn, beside = false) => {
     if (!btn) return;
     btn.addEventListener("click", () => {
       if (btn.getAttribute("aria-disabled") === "true") return;
-      fire(fn);
+      fire(fn, beside);
     });
   };
   sheet.querySelectorAll("[data-ayah-sheet-close]").forEach((b) => b.addEventListener("click", () => { putAway(); callbacks.onClose?.(); }));
@@ -889,8 +890,8 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   sheet.querySelector("[data-ayah-sheet-bookmark]")?.addEventListener("click", () => fire(callbacks.onBookmark));
   // Decision 94: one 📝 Note; with no Note yet it opens the Note view ready to write.
   const noteBtn = sheet.querySelector("[data-ayah-sheet-note]");
-  fireUnlessDisabled(noteBtn, noteBtn?.getAttribute("data-ayah-sheet-note-new") != null ? (callbacks.onTakeNote ?? callbacks.onNote) : callbacks.onNote);
-  sheet.querySelector("[data-ayah-sheet-writing]")?.addEventListener("click", () => fire(callbacks.onWriting));
+  fireUnlessDisabled(noteBtn, noteBtn?.getAttribute("data-ayah-sheet-note-new") != null ? (callbacks.onTakeNote ?? callbacks.onNote) : callbacks.onNote, true);
+  sheet.querySelector("[data-ayah-sheet-writing]")?.addEventListener("click", () => fire(callbacks.onWriting, true));
   sheet.querySelector("[data-ayah-sheet-asma]")?.addEventListener("click", () => fire(callbacks.onAsma));
   sheet.querySelector("[data-ayah-sheet-qcr]")?.addEventListener("click", () => fire(callbacks.onQcr));
   fireUnlessDisabled(sheet.querySelector("[data-ayah-sheet-file-folder]"), callbacks.onFileInFolder);
@@ -907,14 +908,14 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
     onApproachPicked: (approachId) => { if (sheet.querySelector('[data-ayah-sec="record"]')) openSection("record"); callbacks.onApproachPicked?.(unitKey, approachId); },
     onStageChoice: (approachId, statusId) => callbacks.onStageChoice?.(unitKey, approachId, statusId),
   });
-  sheet.querySelector("[data-ayah-sheet-poster]")?.addEventListener("click", () => fire(callbacks.onPoster));
+  sheet.querySelector("[data-ayah-sheet-poster]")?.addEventListener("click", () => fire(callbacks.onPoster, true));
   // The row's own "Take Note" button (8 Oct 2026; it was the poster hint's button until then) shares data-ayah-sheet-note
   // with the main "Note & more…" item on purpose (I2 -- one callback, two
   // doors in). fireUnlessDisabled() above already wired the FIRST element
   // that attribute matches; querySelectorAll here reaches every remaining
   // one (there is at most one more: the poster hint's own button, and only
   // when it is on screen at all).
-  sheet.querySelectorAll("[data-ayah-sheet-note]").forEach((btn, i) => { if (i > 0) fireUnlessDisabled(btn, callbacks.onNote); });
+  sheet.querySelectorAll("[data-ayah-sheet-note]").forEach((btn, i) => { if (i > 0) fireUnlessDisabled(btn, callbacks.onNote, true); });
   sheet.querySelector("[data-ayah-sheet-see-wheel]")?.addEventListener("click", () => fire(callbacks.onSeeOnWheel));
   // Word-by-Word chips -- one delegated listener rather than one per word
   // (an āyah can carry dozens), the same shape the shared readView/noteView
