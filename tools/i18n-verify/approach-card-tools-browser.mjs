@@ -28,8 +28,8 @@ DATA.records.push({ _id: TENANT_ID + "__p1__surah_1", tenantId: TENANT_ID, perso
 const clip = fs.readFileSync("tools/quran-data-pull/output/audio/audhu.mp3");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--autoplay-policy=no-user-gesture-required"] });
 
-async function open(fam, lang, width) {
-  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: false });
+async function open(fam, lang, width, pc = false) {
+  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: pc });
   await ctx.route("**/*.mp3", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: clip }));
   const mutated = MUTATE ? MUT[MUTATE] : null;
   const serve = (path, type) => ctx.route(`**/${path}*`, async (r) => {
@@ -48,7 +48,7 @@ async function open(fam, lang, width) {
   await page.waitForTimeout(800);
   return { ctx, page, errors };
 }
-const card = '[data-approach-card="over"]';
+let card = '[data-approach-card="over"]';
 const press = async (page, sel) => { await page.evaluate((s) => document.querySelector(s)?.click(), `${card} ${sel}`); await page.waitForTimeout(350); };
 const measure = (page) => page.evaluate((card) => {
   const h = document.querySelector(card), c = h.querySelector(".ac"), rect = c.getBoundingClientRect();
@@ -148,6 +148,25 @@ for (const lang of ["en", "bn"]) {
         await ctx.close();
       } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
     }
+  }
+}
+// J199: on a PC with the three blocks the same tools open in the third block, not over the page.
+card = '[data-pcb="wheel"] [data-approach-card]';
+for (const [lang, width] of [["en", 1100], ["en", 1366], ["bn", 1920]]) {
+  for (const fam of ["listen", "hifz", "wbw"]) {
+    const tag = `[block 3: ${fam} ${lang} ${width}]`;
+    try {
+      const { ctx, page, errors } = await open(fam, lang, width, true);
+      const m = await measure(page);
+      if (SHOT) await page.screenshot({ path: `${SHOT}/block3-${fam}-${width}.png` });
+      check(`${tag} no horizontal overflow and nothing past the card`, m.sw <= m.iw && m.over.length === 0, `${m.sw}>${m.iw} ${m.over.join("|")}`);
+      check(`${tag} every button and list is a finger tall`, m.small.length === 0, m.small.join("|"));
+      if (fam === "wbw") check(`${tag} every word with its meaning`, m.words.length > 1 && m.words.every((w) => w.meaning.length > 0), String(m.words.length));
+      else check(`${tag} one of each live control, in the card`, m.reciters && m.repeat && m.mode && m.loop && m.offline && m.ids === "11111", JSON.stringify([m.reciters, m.repeat, m.mode, m.loop, m.offline, m.ids]));
+      if (fam !== "wbw") { await press(page, '[data-ac-act="leave"]'); check(`${tag} ← Back sends the controls home and gives the wheel back`, await home(page) && await page.evaluate(() => !!document.querySelector('[data-pcb="wheel"] #wheelContainer svg')?.getBoundingClientRect().width)); }
+      check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+      await ctx.close();
+    } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
   }
 }
 await browser.close();
