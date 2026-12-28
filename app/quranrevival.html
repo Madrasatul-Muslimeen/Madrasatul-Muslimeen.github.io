@@ -9406,6 +9406,15 @@
       // language change is not one of the strip's own changes.
       redrawTaglineStrip();
       renderStudyScreen();
+      // J199: on a PC the Surah list and the Approach Card stay on the page, so a switch redraws them where they stand.
+      if (pcBlocks?.active() && surahIndex.length) {
+        const body = document.getElementById("readContentsBody"), top = body.getBoundingClientRect().top;
+        const at = [...body.querySelectorAll(".rc-row")].find((r) => r.getBoundingClientRect().bottom > top + 1), n = at?.dataset.rcN, off = at ? at.getBoundingClientRect().top - top : 0;
+        pcBlocks.relayout(); renderReadContents();
+        const row = n && body.querySelector(`.rc-row[data-rc-n="${n}"]`); // the rows' heights differ by language: the same row stays at the top
+        if (row) body.scrollTop += row.getBoundingClientRect().top - top - off;
+      }
+      if (approachCardOverlay.isOpen() && !approachCardOverlay.isHidden()) approachCardOverlay.repaint();
       // Issue #328 -- "My Status" is JS-rendered too, so it needs the same
       // explicit redraw the tagline strip above already gets, but only
       // while it is actually open (I9 -- never read data on a language

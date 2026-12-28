@@ -229,6 +229,18 @@ async function approachCard(edits = null, check = record) {
     const other = await page.evaluate((k) => { const e = [...document.querySelectorAll('[data-pcb="approaches"] .ways-list [data-key]')].find((x) => x.dataset.key !== k); e?.click(); return e?.dataset.key; }, key);
     await page.waitForTimeout(400); c = await card();
     check(`${at}: choosing another in the list changes the card in place`, !!other && c.chosen === other && c.open && !c.over && await page.locator(".ac").count() === 1, [other, c.chosen]);
+    // the language, changed from the menu with the card open: the list, the titles and the card all follow
+    const words = () => page.evaluate(() => { const b = (s) => [...document.querySelectorAll(s)].map((e) => e.textContent.trim()); return { sub: b('[data-pcb="surah"] .rc-surah .rc-sub')[36], tab: b('[data-pcb="surah"] .rc-tab-name')[0], titles: b(".pcb-title").join("|"), q: b(".ac-q")[0], top: (() => { const c = document.getElementById("readContentsBody"), t = c.getBoundingClientRect().top; return [...c.querySelectorAll(".rc-row")].find((e) => e.getBoundingClientRect().bottom > t + 1)?.dataset.rcN; })() }; });
+    const lang2 = lang === "en" ? "bn" : "en", isBn = (x) => /[\u0980-\u09FF]/.test(x);
+    await page.evaluate(() => { document.getElementById("readContentsBody").scrollTop = 1500; });
+    const pickLang = (l) => page.evaluate((v) => { const e = document.getElementById("navAppLangSelect"); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }, l);
+    const l0 = await words();
+    await pickLang(lang2); await page.waitForTimeout(1200);
+    const l2 = await words();
+    check(`${at}: a language change redraws the list (same place), the titles and the open card`, [l2.sub, l2.tab, l2.titles, l2.q].every((x) => x && isBn(x) === (lang2 === "bn")) && l2.top === l0.top && Number(l0.top) > 10, [l0, l2]);
+    await pickLang(lang); await page.waitForTimeout(900);
+    const l1 = await words();
+    check(`${at}: and back again`, [l1.sub, l1.tab, l1.titles, l1.q].every((x) => x && isBn(x) === (lang === "bn")), l1);
     // collapse and back
     await page.click(bar("wheel")); await page.waitForTimeout(120); await page.click(bar("wheel")); await page.waitForTimeout(150); c = await card();
     check(`${at}: collapsed and brought back, the card is still there`, c.open && c.chosen === other && c.fills, c);
@@ -269,6 +281,7 @@ if (process.argv.includes("--prove")) {
     const PAGE = fs.readFileSync("app/quranrevival.html", "utf8");
     for (const [name, key, src, from, to, want] of [
       ["the card is not put in the block", "page", PAGE, 'pcBlocks?.cover("wheel") ?? null', "null", "card en 1366: a slice"],
+      ["the list keeps the old language", "page", PAGE, "pcBlocks.relayout(); renderReadContents();", "", "card en 1366: a language change"],
       ["the wheel is not given back", "blocks", SRC, "    c.remove(); if (on)", "    if (on)", "card en 1366: Back gives"],
     ]) {
       const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await approachCard({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
