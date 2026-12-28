@@ -11,10 +11,11 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 let failed = [], passed = 0;
 const record = (n, ok, d = "") => { if (ok) { passed++; console.log(`  PASS  ${n}`); } else { failed.push(n); console.log(`  FAIL  ${n} ${typeof d === "string" ? d : JSON.stringify(d)}`); } };
 
-async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, touch = false } = {}) {
+async function start({ w = 1366, h = 768, lang = "en", look = null, code = null, page: pageHtml = null, touch = false } = {}) {
   const ctx = await newContext(touch ? { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) } : browser, { appLang: lang, banner: false, viewport: { width: w, height: h } });
   if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch { /* */ } }, look);
   if (code) await ctx.route("**/js/pc-blocks.js*", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: code }));
+  if (pageHtml) await ctx.route("**/app/quranrevival.html*", (r) => r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: pageHtml }));
   const requests = []; ctx.on("request", (r) => requests.push(r.url()));
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   // Wait for the landing itself (its bottom tabs), then let it settle; on a PC the blocks must follow, or the checks below say so.
@@ -202,6 +203,50 @@ async function sizes() {
   await Promise.all([[360, 780, true], [390, 844, true], [768, 1024, true], [1000, 700, false], [1366, 1024, true]].map((a) => narrow(...a)));
 }
 
+// J198 + J199: the ONE Approach Card opens in the third block ("In PC, as the third block"), over the wheel, and Back gives the wheel back.
+async function approachCard(edits = null, check = record) {
+  for (const [w, h, lang] of edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"]]) {
+    const at = `card ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+    page.setDefaultTimeout(6000);
+    const card = () => page.evaluate(() => {
+      const c = document.querySelector('[data-pcb="wheel"] .ac'), b = document.querySelector('[data-pcb="wheel"] .pcb-body')?.getBoundingClientRect(), r = c?.getBoundingClientRect(), f = c?.querySelector(".ac-foot button:last-child")?.getBoundingClientRect();
+      const seen = (e) => { const q = e?.getBoundingClientRect(); return !!q && q.width > 0 && !!document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest(".ac"); };
+      return { on: document.body.classList.contains("pc-blocks"), open: !!c && r.height > 200, over: !!document.querySelector('[data-approach-card="over"]'), chosen: c?.querySelector("[data-ac-select]")?.value, fills: !!r && Math.abs(r.width - b.width) <= 2 && Math.abs(r.height - b.height) <= 2,
+        foot: !!f && f.bottom <= b.bottom + 1, back: seen(c?.querySelector('[data-ac-act="leave"]')), out: [...(c?.querySelectorAll("button, select, p, h2, h3, label") ?? [])].filter((e) => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > r.right + 1).map((e) => e.textContent.trim().slice(0, 25)),
+        scroll: c ? c.querySelector(".ac-body").scrollHeight > c.querySelector(".ac-body").clientHeight : false, wheel: (document.querySelector("#wheelContainer svg")?.getBoundingClientRect().width ?? 0) | 0, title: document.querySelector('[data-pcb="wheel"] .pcb-title')?.textContent, sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const slice = (n) => page.evaluate((k) => { const e = document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[k]; e.dispatchEvent(new MouseEvent("click", { bubbles: true })); return e.dataset.key; }, n);
+    const start0 = await card();
+    const key = await slice(1); await page.waitForTimeout(500);
+    let c = await card();
+    if (process.env.SHOT_DIR && !edits) await page.screenshot({ path: `${process.env.SHOT_DIR}/block-card-${lang}-${w}.png` });
+    check(`${at}: a slice opens the card in block 3, filling it, nothing over the page`, c.on && c.open && !c.over && c.fills && c.chosen === key, c);
+    check(`${at}: nothing runs off, its foot stays on screen, the middle scrolls`, c.out.length === 0 && c.foot && c.scroll && c.sideways <= 0, c);
+    check(`${at}: the block is named for the card, and the wheel waits`, c.title !== start0.title && c.wheel === 0, [start0.title, c]);
+    check(`${at}: the Surah list and the Approaches stay`, await page.evaluate(() => ["surah", "approaches"].every((i) => document.querySelector(`[data-pcb="${i}"] .pcb-body`).getBoundingClientRect().height > 200)));
+    // another Approach, from the list in block 2
+    const other = await page.evaluate((k) => { const e = [...document.querySelectorAll('[data-pcb="approaches"] .ways-list [data-key]')].find((x) => x.dataset.key !== k); e?.click(); return e?.dataset.key; }, key);
+    await page.waitForTimeout(400); c = await card();
+    check(`${at}: choosing another in the list changes the card in place`, !!other && c.chosen === other && c.open && !c.over && await page.locator(".ac").count() === 1, [other, c.chosen]);
+    // collapse and back
+    await page.click(bar("wheel")); await page.waitForTimeout(120); await page.click(bar("wheel")); await page.waitForTimeout(150); c = await card();
+    check(`${at}: collapsed and brought back, the card is still there`, c.open && c.chosen === other && c.fills, c);
+    // away to the reading view and back
+    await page.evaluate(() => document.querySelector('.ac [data-ac-act="go:read"]')?.click()); await page.waitForTimeout(900);
+    const away = await page.evaluate(() => !document.body.classList.contains("pc-blocks") && !document.getElementById("readView").hidden);
+    await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click()); await page.waitForTimeout(900); c = await card();
+    check(`${at}: Read opens the reading view, and its way back returns to the card in block 3`, away && c.on && c.open && c.fills && c.chosen === other, [away, c]);
+    check(`${at}: the card's Back can be pressed`, c.back, c);
+    await page.evaluate(() => document.querySelector('.ac [data-ac-act="leave"]')?.click()); await page.waitForTimeout(500); c = await card();
+    check(`${at}: Back gives the wheel back as it was`, !c.open && Math.abs(c.wheel - start0.wheel) <= 2 && c.title === start0.title, [start0, c]);
+    // narrower than the blocks: the card opens over the page as before
+    await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(300); await slice(1); await page.waitForTimeout(400); c = await card();
+    check(`${at}: narrower than 1100 it opens over the page`, c.over && !c.on, c);
+    await ctx.close();
+  }
+}
+
 if (process.argv.includes("--prove")) {
   const M = [
     ["a drag counts as a click", "if (far) save(); else if (!cancelled) toggleMin(id);", "toggleMin(id);", "bar drag:"],
@@ -220,10 +265,20 @@ if (process.argv.includes("--prove")) {
     const hit = failed.some((f) => f.startsWith(want));
     console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 3).join(" | ") || "nothing failed"}`); if (!hit) bad++;
   };
+  { // the card's own joins
+    const PAGE = fs.readFileSync("app/quranrevival.html", "utf8");
+    for (const [name, key, src, from, to, want] of [
+      ["the card is not put in the block", "page", PAGE, 'pcBlocks?.cover("wheel") ?? null', "null", "card en 1366: a slice"],
+      ["the wheel is not given back", "blocks", SRC, "    c.remove(); if (on)", "    if (on)", "card en 1366: Back gives"],
+    ]) {
+      const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await approachCard({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
+      const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
+    }
+  }
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < M.length; i += 3) await run(M[i]); })); // three at a time
   await browser.close(); process.exit(bad ? 1 : 0);
 }
-await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes()]);
+await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes(), approachCard().catch((e) => record("the card ran to its end", false, String(e).split("\n")[0]))]);
 await browser.close();
 console.log(`\n==== PC blocks: ${passed} passed, ${failed.length} failed ====`);
 process.exit(failed.length ? 1 : 0);

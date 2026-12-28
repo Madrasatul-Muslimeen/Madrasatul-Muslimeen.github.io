@@ -14114,7 +14114,7 @@
         dateLabel: (iso) => new Date(iso).toLocaleDateString(getAppLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" }),
         stages: () => {
           const labels = statusLabelsById();
-          const main = approachStageIdsFor(viewerCanConfirmProgress()).filter((id) => id !== "not_applicable");
+          const main = approachStageIdsFor(viewerCanConfirmProgress()).filter((id) => id !== "not_applicable" && id !== "not_started");
           return [...main.map((id) => ({ id, extra: false })), { id: "not_applicable", extra: true }, { id: "not_started", extra: true }]
             .map((x) => ({ ...x, label: labels[x.id] ?? x.id, style: stageColourStyle(x.id) }));
         },
@@ -14208,7 +14208,12 @@
       if (isApproachLocked(approachId)) { showApproachLockedCard(); return false; } // QR: locked Approaches open the coming-soon card
       const id = approachId || firstOpenApproachId();
       if (!id) return false;
-      return approachCardOverlay.open(id, { backLabel, back, ...opts });
+      // J199: on a PC with the three blocks the card opens in the third one, over the wheel; ← Back gives the wheel back.
+      const mount = pcBlocks?.cover("wheel") ?? null;
+      if (!mount) pcBlocks?.uncover("wheel");
+      const opened = approachCardOverlay.open(id, { backLabel, back, ...opts, ...(mount ? { mount, canLeave: true, onClose: () => { if (pcBlocks.uncover("wheel")) renderWheel(); } } : {}) });
+      pcBlocks?.relayout();
+      return opened;
     }
     /** The card's own actions that need the page: leaving for the āyah's card, the ONE Ayah View, its Mushaf page or the Word Card
         (the way-back law: "Back to the Approach Card" restores the view the reader was on and reopens the card where it was). */
@@ -17835,7 +17840,7 @@
       dockEl: document.getElementById("dock"),
       onLanding: () => stageView === "wheel",
       onEnter: () => { if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
-      titles: { surah: () => t("Surah list"), approaches: () => t("Approaches"), wheel: () => t("Mastery Wheel") },
+      titles: { surah: () => t("Surah list"), approaches: () => t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
     });
     pcBlocks.sync();
     [["quranWordCardMount", "wordcard"]].forEach(([mountId, geomId]) => {

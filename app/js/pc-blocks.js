@@ -78,6 +78,9 @@ ${handleCss("pcb-h")}
 .pcb-block .wheel-sidebar { display: flex !important; flex-direction: column; flex: 1 1 auto; width: auto !important; max-width: none; min-width: 0; min-height: 0; padding: 0.7rem; box-sizing: border-box; font-family: 'Inter', sans-serif; overflow-y: auto; }
 .pcb-block .wheel-sidebar .ways-list { flex: 1 1 auto; max-height: none; min-height: 0; }
 .pcb-empty { display: none; margin: 0; padding: 1rem; color: var(--card-text-muted); font: 0.9rem 'Inter', system-ui, sans-serif; }
+/* a block lent to something else (the Approach Card in block 3): what it held waits underneath, unchanged */
+.pcb-cover { flex: 1 1 auto; min-height: 0; min-width: 0; }
+.pcb-body:has(> .pcb-cover) > :not(.pcb-cover) { display: none !important; }
 .pcb-block .wheel-sidebar:empty { display: none !important; }
 .pcb-block .wheel-sidebar:empty + .pcb-empty { display: block; }
 /* the wheel */
@@ -120,7 +123,7 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
 /**
  * els: { surah, approaches, wheel } the live elements; stageEl: where the blocks live; dockEl: the bottom tabs, which stay
  * clear; onLanding(): is the landing screen showing; onEnter(): the caller fills what it must; titles: { id: () => text }.
- * Returns { sync, active, show, relayout }.
+ * Returns { sync, active, show, cover, uncover, relayout, state }.
  */
 export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, titles }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
@@ -318,7 +321,22 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   /** Brings a block into sight (the wheel bar's Read shows the Sūrah list). */
   function show(id) { if (!on) return false; if (full && full !== id) full = null; if (state.blocks[id].mode === "min") { toggleMin(id); } raise(id); label(); layout(); return true; }
 
+  /** Lends a block: returns an empty element that fills it, over what it holds. null when the blocks are not on. */
+  function cover(id) {
+    if (!show(id)) return null;
+    let c = parts[id].body.querySelector(":scope > .pcb-cover");
+    if (!c) { holdScroll(id); c = document.createElement("div"); c.className = "pcb-cover"; parts[id].body.appendChild(c); }
+    return c;
+  }
+  /** Gives the block back what it held, at the place it was scrolled to. */
+  function uncover(id) {
+    const c = parts[id]?.body.querySelector(":scope > .pcb-cover");
+    if (!c) return false;
+    c.remove(); if (on) { label(); layout(); giveScroll(id); }
+    return true;
+  }
+
   mq.addEventListener("change", sync);
   window.addEventListener("resize", () => { if (on) layout(); });
-  return { sync, active: () => on, show, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
+  return { sync, active: () => on, show, cover, uncover, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
 }

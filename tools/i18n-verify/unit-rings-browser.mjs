@@ -215,10 +215,10 @@ for (const lang of ["en", "bn"]) {
   // tab (openApproachCardInPane), not the Note view, which is now deleted. Stale on main since v10.09; the pane is
   // then closed with its ← Back (the way back, decision 86) so the Explore step below starts from the wheel.
   // UPDATED IN PLACE for PCF MSA J198: "Take this Approach" opens the Approach Card over the page; its ← Back returns to the wheel.
-  await page.waitForFunction(() => document.querySelector('[data-approach-card="over"] [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
-  const noteOpen = await page.evaluate(() => ({ card: !!document.querySelector('[data-approach-card="over"] .ac'), noteView: !!document.getElementById("noteView"), approach: document.getElementById("trackableSelect").value }));
+  await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]'), null, { timeout: 8000 }).catch(() => {});
+  const noteOpen = await page.evaluate(() => ({ card: !!document.querySelector('[data-approach-card]:not(.ac-flow) .ac'), noteView: !!document.getElementById("noteView"), approach: document.getElementById("trackableSelect").value }));
   check(`[${lang}] "Take this Approach" opens the Approach Card on that Approach`, noteOpen.card && !noteOpen.noteView && noteOpen.approach === "recite", JSON.stringify(noteOpen));
-  if (noteOpen.card) await page.click('[data-approach-card="over"] [data-ac-act="leave"]');
+  if (noteOpen.card) await page.click('[data-approach-card]:not(.ac-flow) [data-ac-act="leave"]');
   await page.waitForTimeout(500);
   const backOnWheel = await page.evaluate(() => !document.querySelector("[data-approach-card]") && document.querySelectorAll("#wheelContainer .wheel-seg").length > 0 && !document.getElementById("wheelPopupView")?.hidden);
   check(`[${lang}] ...and its ← Back returns to the Approach wheel`, backOnWheel, backOnWheel);

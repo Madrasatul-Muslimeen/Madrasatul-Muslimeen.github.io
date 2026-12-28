@@ -98,15 +98,15 @@ for (const [lang, width] of [["en", 390], ["en", 1280], ["bn", 390]]) {
   const g = await openPage(ctx, "/app/quranrevival.html"); const gp = g.page;
   await gp.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]')); await gp.waitForTimeout(800);
   await gp.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))); await gp.waitForTimeout(700);
-  const gl = await gp.evaluate(() => !!document.querySelector('[data-approach-card="over"] [data-ac-stumble]'));
+  const gl = await gp.evaluate(() => !!document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-stumble]'));
   if (GATE_OFF) check(`${tag} gate OFF: the Grammar card has no link into Stumble`, !gl);
   else check(`${tag} POSITIVE CONTROL: the Grammar card offers the Stumble link (gate on)`, gl);
   if (gl && !GATE_OFF) {
-    await Promise.all([gp.waitForURL(/stumble\.html/, { timeout: 12000 }), gp.evaluate(() => document.querySelector('[data-approach-card="over"] [data-ac-stumble]').click())]);
+    await Promise.all([gp.waitForURL(/stumble\.html/, { timeout: 12000 }), gp.evaluate(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-stumble]').click())]);
     await gp.waitForSelector("[data-back]", { timeout: 12000 });
     await Promise.all([gp.waitForURL(/quranrevival\.html/, { timeout: 12000 }), gp.evaluate(() => document.querySelector("[data-back]").click())]);
     await gp.waitForSelector("#tabReadBtn", { state: "attached", timeout: 20000 }); await gp.waitForTimeout(2500);
-    const gb = await gp.evaluate(() => { const sh = document.querySelector('[data-approach-card="over"] .ac'); return { open: !!sh && sh.getBoundingClientRect().height > 0, chosen: document.querySelector('[data-approach-card="over"] [data-ac-select]')?.value, url: location.search }; });
+    const gb = await gp.evaluate(() => { const sh = document.querySelector('[data-approach-card]:not(.ac-flow) .ac'); return { open: !!sh && sh.getBoundingClientRect().height > 0, chosen: document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-select]')?.value, url: location.search }; });
     check(`${tag} Grammar card: ← Back reopens the card (way-back law)`, gb.open, JSON.stringify(gb));
     check(`${tag} Grammar card: ...on the SAME Approach, and the reopen request leaves the address once used`, gb.open && gb.chosen === "memorise" && !/qpWalk/.test(gb.url), JSON.stringify(gb));
   }

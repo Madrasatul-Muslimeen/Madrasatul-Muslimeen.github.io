@@ -76,8 +76,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   check(`${tag} ← Back from the Word Card reopens the same entry`, back.lists === "true" && back.open, JSON.stringify(back));
   // and the Grammar approach card opens the walk, with the same way back
   await Promise.all([P.waitForURL(/quranrevival\.html/, { timeout: 15000 }), P.evaluate(() => document.querySelector("#pl-7 [data-open-grammar]").click())]);
-  await P.waitForFunction(() => { const sh = document.querySelector('[data-approach-card="over"] .ac'); return !!sh && sh.getBoundingClientRect().height > 0; }, null, { timeout: 25000 }).catch(() => {});
-  const gw = await ev(() => ({ walk: !!document.querySelector('[data-approach-card="over"] .ac') && /grammar|ব্যাকরণ/i.test(document.querySelector('[data-approach-card="over"] .ac-q')?.textContent ?? ""), back: !!document.querySelector('[data-approach-card="over"] [data-ac-act="leave"]') }));
+  await P.waitForFunction(() => { const sh = document.querySelector('[data-approach-card]:not(.ac-flow) .ac'); return !!sh && sh.getBoundingClientRect().height > 0; }, null, { timeout: 25000 }).catch(() => {});
+  const gw = await ev(() => ({ walk: !!document.querySelector('[data-approach-card]:not(.ac-flow) .ac') && /grammar|ব্যাকরণ/i.test(document.querySelector('[data-approach-card]:not(.ac-flow) .ac-q')?.textContent ?? ""), back: !!document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-act="leave"]') }));
   check(`${tag} the Grammar approach link opens the Grammar walk, with a way on screen`, gw.walk && gw.back, JSON.stringify(gw));
   await P.goBack().catch(() => {}); await P.waitForURL(/stumble\.html/, { timeout: 15000 }).catch(() => {});
   await P.waitForSelector(".ayah .word", { timeout: 15000 }).catch(() => {}); await P.waitForTimeout(500);
