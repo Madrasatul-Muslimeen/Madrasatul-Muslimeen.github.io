@@ -6049,7 +6049,6 @@
   .unit-ft-ayah { padding: 0.3rem 0 0.2rem; border-top: 1px solid var(--card-line); }
   .unit-ft-ayah:first-child { border-top: 0; }
   .unit-ft-ref { display: inline-block; min-width: 2.6rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--card-bg-inset); border: 1px solid var(--card-line); color: var(--card-heading); font-size: 0.78rem; font-weight: 700; text-align: center; }
-  @media (min-width: 900px) { .ayah-sheet[data-ayah-win] .ayah-sheet-pane-info > .unit-card-inside { order: 3; } }
   .unit-card-inside-chip { min-width: 40px; min-height: 40px; padding: 0.2rem 0.6rem; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,0.35); border: none; border-radius: 0.35rem; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
 
   /* Issue #348 -- the boundary markers inside the flowing Read view
@@ -9004,7 +9003,7 @@
     // The Note's question card toggle (PCF MSA J05, T15 A): the card itself is placed on the Note by the shared Note window.
     import { QUESTION_CARD_CSS, getQuestionCardMode, setQuestionCardMode, questionCardSettingHtml } from "./js/critical-reasoning-guides.js";
     // PCF MSA J03 K2 -- the three marks (Difficult / Need practice / Done) on the Āyah card, the Word card and the Marks wheel.
-    import { loadSurahKeys, loadPersonSurahKeys, setAyahKey, setWordKey, setWordMarks } from "./js/ayah-keys-data.js";
+    import { loadSurahKeys, loadPersonSurahKeys, setAyahKey, setWordKey, setWordMarks, setUnitKeyMark } from "./js/ayah-keys-data.js";
     import { wordMarksRowHtml, wireWordMarksRow, tapMark, tallyDegrees, effortTableHtml, WORD_EFFORT_CSS } from "./js/word-effort.js"; // MSA · QR J136
     // PCF MSA J119 -- words the Qur'an shares with Bangla (Word Card button + list; marks stay on this device until the Rules are published).
     import { loadBanglaState, saveBanglaState, setBanglaWord, toggleBanglaKind, setBanglaWheel, banglaWheelPlan, activeBanglaSet, activeMarkedSet, banglaFigures, banglaListPayload, withBanglaList, devicePrefsState, replayBanglaChange } from "./js/bangla-words.js";
@@ -9021,7 +9020,7 @@
     // Issue #348 -- the Unit Card (Ruku'/Page/Hizb/Juz/Surah/Range) and the
     // ladder shared with the Ayah Card, both pure renderers reusing the same
     // Approach four-stage picker and Approach-status strip as the cards above.
-    import { renderUnitCardHtml, attachUnitCardHandlers, unitFullTextHtml } from "./js/unit-card.js";
+    import { renderUnitCardHtml, attachUnitCardHandlers, unitFullTextHtml, unitInsideBodyHtml, wireUnitInsideChips } from "./js/unit-card.js";
     import { restoreWindow } from "./js/minimise.js"; // PCF MSA J81: the – beside ✕ on every pop-up
     import { renderUnitLadderHtml } from "./js/unit-ladder.js";
     import { resolveUnitInfo, ladderRungsForAyah } from "./js/unit-resolve.js";
@@ -26764,7 +26763,8 @@
         markAsRead: unitCardMarkAsReadState(info),
         approachStatuses,
         achievedLine: "", wbwLine: "",
-        insideTitle: "", insideItems: [],
+        insideItems: [],
+        marksHtml: unitMarksRowFor(info.unitKey, info.fromSurah),
         fullTextHtml: unitCardFullText?.key === info.unitKey ? unitCardFullText.html : "",
         canStep: info.unitType !== "ayah" && currentUnitInfo().unitKey === info.unitKey, // the Owner, 2 Dec 2026: ‹ › on the unit card
       });
@@ -26787,6 +26787,7 @@
         },
         onApproachPicked: (approachId) => { unitCardSelectedApproachId = approachId; mushafRingApproachId = approachId; renderUnitCardNow(); applyMushafMarkerRings(); },
         onStageChoice: (approachId, statusId) => takeApproachForUnit(info.unitKey, approachId, statusId),
+        onMark: (unitKey, keyId, on) => onUnitMarkToggle(unitKey, info.fromSurah, keyId, on),
         onAgain: (unitKey, approachId) => recordAgain(unitKey, approachId, () => { if (unitCardUnitKey === unitKey) renderUnitCardNow(); }),
         onNote: (unitKey) => unitCardOpenNote(unitKey),
         onBookmark: (unitKey) => unitCardToggleBookmark(unitKey, info.label),
@@ -26809,19 +26810,22 @@
         const wbwEl = el.querySelector("[data-unit-card-wbw-line]");
         if (wbwEl) wbwEl.textContent = wbwLine;
       });
-      unitCardInsideItems(info, unitCardSelectedApproachId).then(({ title, items }) => {
+      unitCardInsideItems(info, unitCardSelectedApproachId).then(({ items }) => {
         if (unitCardUnitKey !== info.unitKey) return;
-        const el = ayahActionSheetMountEl.querySelector("[data-unit-card]");
-        if (!el || !items.length) return;
-        (el.querySelector("[data-ayah-sheet-paneinfo]") ?? el).insertAdjacentHTML("beforeend", `<div class="unit-card-inside" data-unit-card-inside-block><h4 class="ayah-status-heading">${escapeHtml(title)}</h4><div class="unit-card-inside-row">${items.map((it) => `<button type="button" class="unit-card-inside-chip" style="background:${it.color}" data-unit-card-inside="${escapeHtml(it.unitKey ?? "")}" data-unit-card-jump="${escapeHtml(it.jump ?? "")}">${escapeHtml(it.label)}</button>`).join("")}</div></div>`);
-        el.querySelectorAll("[data-unit-card-inside-block] .unit-card-inside-chip").forEach((chip) => {
-          chip.addEventListener("click", () => {
-            closeUnitCard();
-            const jump = chip.dataset.unitCardJump;
-            if (jump) { const [s, a] = jump.split(":").map(Number); navigateToAyah(s, a, "read"); return; }
-            const key = chip.dataset.unitCardInside;
-            if (key) openUnitCard(key, unitCardOpenedFromAyah);
-          });
+        const body = ayahActionSheetMountEl.querySelector("[data-unit-card-inside-body]");
+        if (!body) return;
+        if (!items.length) {
+          const none = body.querySelector("[data-unit-card-inside-none]");
+          if (none && unitCardSelectedApproachId) none.textContent = t("Nothing to list here.");
+          return;
+        }
+        body.innerHTML = unitInsideBodyHtml(items);
+        wireUnitInsideChips(body, {
+          onClose: closeUnitCard,
+          onInsideJump: (item) => {
+            if (item.jump) { const [s, a] = item.jump.split(":").map(Number); navigateToAyah(s, a, "read"); return; }
+            if (item.unitKey) openUnitCard(item.unitKey, unitCardOpenedFromAyah);
+          },
         });
       });
     }
@@ -27209,6 +27213,34 @@
       marksStore = { id, mine: {}, mineEffort: {}, state: "loading" };
       loadSurahKeys(db, c, surah).then((r) => { if (marksStore.id !== id) return; marksStore = { id, mine: r.mine ?? {}, mineEffort: r.mineEffort ?? {}, state: "ready" }; repaintMarks(); })
         .catch((err) => { if (marksStore.id !== id) return; marksStore = { id, mine: {}, mineEffort: {}, state: "failed" }; console.warn("marks not loaded:", err?.code || err?.message || err); repaintMarks(); });
+    }
+    // J196 stage 3: the Unit card keeps its own copy of the marks of the unit's first sūrah, so a page or ḥizb that starts in
+    // another sūrah never replaces (and so never re-reads) the marks of the sūrah on screen.
+    let unitMarks = { id: "", mine: {}, state: "idle" };
+    function unitMarksRowFor(unitKey, surah) {
+      const c = marksCtx();
+      if (!c || !surah) return "";
+      const id = marksStoreId(c, surah);
+      if (unitMarks.id !== id) {
+        unitMarks = { id, mine: {}, state: "loading" };
+        loadSurahKeys(db, c, surah).then((r) => { if (unitMarks.id !== id) return; unitMarks = { id, mine: r.mine ?? {}, state: "ready" }; if (unitCardUnitKey) renderUnitCardNow(); })
+          .catch((err) => { if (unitMarks.id !== id) return; unitMarks = { id, mine: {}, state: "failed" }; console.warn("marks not loaded:", err?.code || err?.message || err); });
+      }
+      if (unitMarks.state !== "ready") return "";
+      return marksRowHtml({ unitKey, keys: unitMarks.mine[unitKey] ?? [], lang: marksLang(), busy: marksBusy.has(unitKey), ariaLabel: titleT("understanding.mark", t("Mark Your Level of Understanding")), levels: true });
+    }
+    async function onUnitMarkToggle(unitKey, surah, keyId, on) {
+      const c = marksCtx();
+      if (!c || marksBusy.has(unitKey)) return;
+      marksBusy.add(unitKey); renderUnitCardNow();
+      const base = { scope: c.personId, surah, unitKey, on };
+      try {
+        let res = await setUnitKeyMark(db, c, { ...base, keyId });
+        // As on the Āyah card: turning Easy off also takes away an old saved `done`, which is read as Easy.
+        if (res?.ok && keyId === "easy" && !on && res.keys.includes("done")) res = await setUnitKeyMark(db, c, { ...base, keyId: "done", on: false }) ?? res;
+        if (res?.ok && unitMarks.id === marksStoreId(c, surah)) unitMarks.mine = { ...unitMarks.mine, [unitKey]: res.keys };
+        if (res?.ok && marksStore.id === marksStoreId(c, surah)) marksStore.mine = { ...marksStore.mine, [unitKey]: res.keys };
+      } finally { marksBusy.delete(unitKey); renderUnitCardNow(); }
     }
     function marksReadyFor(surah) { const c = marksCtx(); return !!c && marksStore.id === marksStoreId(c, surah) && marksStore.state === "ready"; }
     /** The marks row for one unit, or "" while the marks are not loaded (the card says nothing rather than something false). */

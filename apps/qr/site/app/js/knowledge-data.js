@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.66", date: "28 Dec 2026", lines: ["The cards of a page, rukuʿ, ḥizb, juz, sūrah and range now have the same sections as the Āyah card, one open at a time. New on them: Mark Your Level of Understanding, and Study Next."] },
   { v: "17.65", date: "28 Dec 2026", lines: ["Asma ul Husna now counts your study time. See it on the Asma app's About page, and on Study time if you are signed in on the same phone."] },
   { v: "17.64", date: "28 Dec 2026", lines: ["Mark as read, a saved writing sheet and a word mark are now counted as attempts."] },
   { v: "17.63", date: "28 Dec 2026", lines: ["Edit titles now also renames the menus and tabs in Quran Study (tap a word, then ☰, then ✎ Edit titles)."] },
