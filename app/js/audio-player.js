@@ -303,6 +303,7 @@ let onPlaybackState = null; // shell round 21 -- see setPlaybackStateHandler()
 let oneShotActive = false; // true only while playOneAndWait() owns the shared <audio> element -- see handleEnded() below
 let atEndOfRun = false; // shell round 26 -- see isPaused()
 let userPaused = false; // QR Lead, 28 Oct 2026 -- see isRunContinuing()
+let inGap = false; // a "Pause between" silence is running -- see gapWait()
 let currentMediaUrl = null; // shell round 26 -- the ONE record of what the shared element was last pointed at; see setMediaSource()
 let nowPlaying = null; // { surahNum, ayahNum, reciterId } -- what a failure message names
 let lastFailure = { key: "", at: 0 }; // shell round 26 -- see reportFailure()
@@ -1086,6 +1087,8 @@ export function pause() {
 
 /** Resumes whatever pause() left loaded. Safe to call when nothing is paused. */
 export function resume() {
+  // In a "Pause between" silence the element still holds the clip just finished: playing it would repeat that āyah. Only let go of the hold.
+  if (inGap && userPaused) { userPaused = false; return Promise.resolve(true); }
   if (!audioEl || !audioEl.paused || !audioEl.src || isSilentUnlock()) return Promise.resolve(false);
   userPaused = false;
   return startPlayback(audioEl).then(() => true);
@@ -1516,9 +1519,13 @@ export function moveReciter(ids, id, dir) {
 /** The Approach Card's "Pause between": a silent wait before the next āyah, ended at once by Stop or a new run. */
 function gapWait(ms, signal) {
   if (!(ms > 0)) return Promise.resolve();
+  inGap = true;
   return new Promise((resolve, reject) => {
-    const abort = () => { clearTimeout(timer); reject(new DOMException("aborted", "AbortError")); };
-    const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, ms);
+    let timer = 0;
+    const done = () => { inGap = false; signal.removeEventListener("abort", abort); };
+    const abort = () => { clearTimeout(timer); done(); reject(new DOMException("aborted", "AbortError")); };
+    // A reader's Pause needs nothing here: the next āyah's file loads but does not start until ▶ (startPlayback).
+    timer = setTimeout(() => { done(); resolve(); }, ms);
     if (signal.aborted) abort(); else signal.addEventListener("abort", abort, { once: true });
   });
 }

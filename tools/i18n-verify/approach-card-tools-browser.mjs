@@ -18,6 +18,8 @@ const MUT = {
   norate: [CARD, "{ host.setRate(Number(e.target.value)); return; }", "return;"],
   noword: [CARD, 'pressTimer = setTimeout(() => openWord(w), 550);', ""],
   nocover: [CARD, 'sp.classList.toggle("ac-blur", k < s.coverN)', 'sp.classList.toggle("ac-blur", false)'],
+  noyield: [PG, "home.appendChild(el); }\n      } else if", "void el; }\n      } else if"],
+  replay: ["app/js/audio-player.js", "if (inGap && userPaused) { userPaused = false; return Promise.resolve(true); }", ""],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 
@@ -39,7 +41,7 @@ async function open(fam, lang, width, pc = false) {
     await r.fulfill({ status: 200, contentType: type, body: src });
   });
   await serve(TOOLS, "application/javascript");
-  if (mutated && mutated[0] !== TOOLS) await serve(mutated[0], "application/javascript");
+  if (mutated && mutated[0] !== TOOLS) await serve(mutated[0], mutated[0].endsWith(".html") ? "text/html" : "application/javascript");
   const { page, errors } = await openPage(ctx, "/app/quranrevival.html");
   await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
   await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'), null, { timeout: 20000 });
@@ -169,6 +171,63 @@ for (const lang of ["en", "bn"]) {
   check("Pause between: none starts the next āyah at once, 2 seconds waits, the āyah's length waits", times.none < 700 && times.two >= 1900 && times.ayah >= 300 && times.ayah < 1900 + 8000, JSON.stringify(times));
   check("Pause between: no page errors", errors.filter((e) => !/ERR_CERT|archive\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
   await ctx.close();
+}
+// A Play / Pause press during a "Pause between" silence pauses the run and resumes it, without repeating the āyah just heard.
+{
+  const { ctx, page, errors } = await open("listen", "en", 390);
+  const r = await page.evaluate(async () => {
+    const m = await import("./js/audio-player.js");
+    const ids = Object.keys(m.RECITERS).filter((id) => m.RECITERS[id].lang === "ar" && m.reciterSupportsSingleAyah(id));
+    const orig = HTMLMediaElement.prototype.play, ev = [];
+    HTMLMediaElement.prototype.play = function () { if (!this.__h) { this.__h = 1; for (const n of ["playing", "ended"]) this.addEventListener(n, () => ev.push([n, Date.now(), this.currentSrc])); } return orig.call(this); };
+    const wait = (ms) => new Promise((f) => setTimeout(f, ms));
+    const run = m.playDrill({ surahNum: 1, fromAyah: 2, toAyah: 3, reciterIds: [ids[0]], repeatCount: 1, mode: "each", pauseBetween: "2s" });
+    while (!ev.some((e) => e[0] === "ended")) await wait(20);
+    await wait(300);
+    const continuing = m.isRunContinuing();
+    m.pause();
+    const paused = { paused: m.isPaused(), playing: m.isPlaying(), continuing: m.isRunContinuing() };
+    await wait(3000);
+    const heldPlays = ev.filter((e) => e[0] === "playing").length;
+    const resumedAt = Date.now();
+    await m.resume();
+    await run;
+    const playing = ev.filter((e) => e[0] === "playing");
+    // The same, but ▶ comes back while the silence is still running.
+    ev.length = 0;
+    const run2 = m.playDrill({ surahNum: 1, fromAyah: 2, toAyah: 3, reciterIds: [ids[0]], repeatCount: 1, mode: "each", pauseBetween: "2s" });
+    while (!ev.some((e) => e[0] === "ended")) await wait(20);
+    await wait(200); m.pause(); await wait(300); await m.resume();
+    await run2;
+    const quick = ev.filter((e) => e[0] === "playing").map((e) => e[2].slice(-10));
+    return { quick, continuing, paused, heldPlays, plays: playing.map((e) => e[2].slice(-10)), secondAfter: playing[1] ? playing[1][1] - resumedAt : -1 };
+  });
+  check("Pause between: the silence counts as playing, so the button means Pause", r.continuing === true, JSON.stringify(r));
+  check("Pause between: ⏸ in the silence pauses the run", r.paused.paused && !r.paused.playing && !r.paused.continuing, JSON.stringify(r));
+  check("Pause between: while paused the next āyah does not start", r.heldPlays === 1, JSON.stringify(r));
+  check("Pause between: ▶ plays the next āyah, not the same one again", r.plays.length === 2 && r.plays[0] !== r.plays[1] && r.secondAfter >= 0 && r.secondAfter < 800, JSON.stringify(r));
+  check("Pause between: ▶ inside the silence does not repeat the āyah just heard", r.quick.length === 2 && r.quick[0] !== r.quick[1], JSON.stringify(r.quick));
+  check("Pause between (pause): no page errors", errors.filter((e) => !/ERR_CERT|archive\\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+  await ctx.close();
+}
+// PC, the card mounted in block 3: Study options takes the live controls back, and gives them to the card again when it closes.
+{
+  card = '[data-pcb="wheel"] [data-approach-card]';
+  const { ctx, page, errors } = await open("listen", "en", 1366, true);
+  const where = () => page.evaluate((c) => ["drillReciterChecks", "drillRepeatSelect", "loopToggle", "recitationOfflineBox"].map((i) => { const e = document.getElementById(i); return e.closest("#listeningCard") ? "options" : e.closest(c) ? "card" : "?"; }).join(","), card);
+  const before = await where();
+  await page.evaluate(() => document.querySelector('#dock [data-panel="panelStudyOptions"]').click());
+  await page.waitForTimeout(600);
+  const open1 = await where(), shown = await page.evaluate(() => !document.getElementById("panelStudyOptions").hidden);
+  await page.evaluate(() => document.querySelector('#dock [data-panel="panelStudyOptions"]').click());
+  await page.waitForTimeout(600);
+  const after = await where();
+  check("block 3: the card holds the controls", before === "card,card,card,card", before);
+  check("block 3: Study options has its reciter controls back while it is open", shown && open1 === "options,options,options,options", `${shown} ${open1}`);
+  check("block 3: closing Study options gives them to the card again", after === "card,card,card,card", after);
+  check("block 3 (options): no page errors", errors.filter((e) => !/ERR_CERT|archive\\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+  await ctx.close();
+  card = '[data-approach-card="over"]';
 }
 // J199: on a PC with the three blocks the same tools open in the third block, not over the page.
 card = '[data-pcb="wheel"] [data-approach-card]';
