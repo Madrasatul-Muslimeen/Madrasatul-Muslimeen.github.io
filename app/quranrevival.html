@@ -14214,7 +14214,7 @@
         unitText: (info) => {
           const ay = ayahOf(info);
           if (!ay) return null;
-          return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
+          return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", translations: ay.translations ?? {}, tajweedHtml: ay.tajweedText ? tajweedRawToSafeHtml(ay.tajweedText) : "", words: ay.words ?? [] };
         },
         isUnitOnScreen: (info) => info.unitKey === currentUnitInfo().unitKey,
         // J196: how much of the unit on screen has been listened to, from the sūrah's records already in memory (no read).
@@ -14370,6 +14370,19 @@
         closeAllPanels(); tabReadBtn.click(); return;
       }
       if (name === "writing" && pcBlocks?.active()) { await openWritingSheetForCurrentUnit(); return; } // J199: it lies over the card in block 3
+      // J198 1c: the app's own note window and Notes pane. On the PC blocks they lie over the card in block 3 (J199); elsewhere the card steps aside.
+      if (name === "notenew") {
+        const over = pcBlocks?.active();
+        if (!over) card.hide();
+        await openNewNoteHere({ unitKey: info.unitKey, unitLabel: info.label, title: `${info.label}:`, approachId, backLabel: t("Back to the Approach Card"), onClosed: over ? () => {} : () => card.show() });
+        return;
+      }
+      if (name === "noteold") {
+        const over = pcBlocks?.active();
+        if (!over) card.hide();
+        await openReadNotesPane(readNotesUnit(), {}, over ? () => {} : () => card.show());
+        return;
+      }
       if (name === "writing") {
         card.hide(); // the sheet closes back to the card
         await openWritingSheetForCurrentUnit({ onClose: () => card.show() });

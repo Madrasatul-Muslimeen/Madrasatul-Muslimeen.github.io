@@ -65,6 +65,7 @@ const CSS = `
 .ac-panel .ac button, .ac-panel button { background: var(--card-bg, #fff); }
 .ac-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ac-ar { font: 30px/2 'Amiri Quran', 'Amiri', serif; direction: rtl; text-align: center; margin: 0; overflow-wrap: anywhere; }
+.ac-pad { display: block; width: 100%; aspect-ratio: 600 / 260; touch-action: none; cursor: crosshair; border: 1px solid var(--card-line, #c9a24b); border-radius: 10px; background: #fbf6ea; }
 .ac-ar.ac-covered { filter: blur(9px); cursor: pointer; user-select: none; }
 .ac-tr { text-align: center; color: var(--card-text-muted, #666); margin: 0; }
 .ac-q { margin: 0; font: 700 23px/1.25 'Cormorant Garamond', Georgia, serif; color: var(--card-heading, #1F3A6E); }
@@ -163,6 +164,7 @@ export function createApproachCard(host) {
 
   function close() {
     const closed = s?.onClose;
+    stopTimer();
     dialog?.close();
     dialog?.remove();
     dialog = null;
@@ -186,6 +188,7 @@ export function createApproachCard(host) {
       wire(holder);
     }
     s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    resetTools();
     host.chosen(approachId);
     render();
     holder.querySelector("[data-ac-select]")?.focus({ preventScroll: true });
@@ -253,7 +256,10 @@ export function createApproachCard(host) {
   }
 
   /** What a tool hid or showed starts afresh on another Approach, unit or āyah. */
-  function resetTools() { s.covered = false; s.coverN = 0; s.showText = false; s.hidden = new Set(); s.hideAll = false; }
+  function resetTools() {
+    s.covered = false; s.coverN = 0; s.showText = false; s.hidden = new Set(); s.hideAll = false;
+    s.tajweed = true; s.meaningEn = getAppLang() !== "bn"; s.meaningBn = !s.meaningEn; s.meaningWbw = false; s.strokes = [];
+  }
 
   const arLine = (unitText, attrs = "") => `<p class="ac-ar${s.covered ? " ac-covered" : ""}" lang="ar" ${attrs}>${escapeHtml(unitText.text)}</p>`;
   const playerState = (p) => (p.playing ? t("Playing") : p.paused ? t("Paused") : t("Ready"));
@@ -272,7 +278,19 @@ export function createApproachCard(host) {
   }
   const listenSlot = () => (s.flow ? "" : `<div class="ac-listen" data-ac-listen-slot></div>`);
 
-  /** The Listening, Word by Word and Hifz tools, as the approved demo draws them. Returns null for every other family. */
+  const toggle = (act, on, label) => `<button type="button" data-ac-act="${act}" aria-pressed="${on}">${escapeHtml(label)}</button>`;
+  const wordGrid = (words, attr, hidden = () => false) => {
+    const bn = getAppLang() === "bn";
+    return `<div class="ac-words">${words.map((w) => `<button type="button" ${attr}="${w.position}" data-hidden="${hidden(w) ? 1 : 0}"><i lang="ar">${escapeHtml(w.arabic)}</i><small>${escapeHtml((bn ? w.translation?.bn : "") || w.translation?.en || "")}</small></button>`).join("")}</div>`;
+  };
+  /** Writing a note opens the app's own note window (The Map); the card comes back when it closes. Nothing is kept here. */
+  function noteRow(i) {
+    if (s.flow) return ""; // in the Notes pane the reader is already in their notes
+    const left = timerLeft();
+    return `<div class="ac-row" data-ac-noterow><button type="button" data-ac-act="notenew">📝 ${escapeHtml(t("Write a note"))}</button>${i.unitType === "ayah" ? `<button type="button" data-ac-act="noteold">${escapeHtml(t("Notes on this āyah"))}</button>` : ""}<button type="button" data-ac-act="timer" aria-pressed="${left > 0}">⏱ <span data-ac-timer>${escapeHtml(timerLabel())}</span></button></div>`;
+  }
+
+  /** The tools of the families built so far (stages 1b and 1c), as the approved demo draws them. Returns null for every other family. */
   function familyTools(i, a, family, familyId, unitText) {
     const onScreen = host.isUnitOnScreen(i); // the player and the word list belong to the unit the page is showing
     if (familyId === "listen" || familyId === "listenm") {
@@ -308,9 +326,34 @@ export function createApproachCard(host) {
       if (!s.flow) parts.push(`<details data-ac-listenopts${s.listenOpen ? " open" : ""}><summary>${escapeHtml(t("Listening options"))}</summary>${listenSlot()}</details>`);
       return parts;
     }
+    if (familyId === "recite") {
+      if (!onScreen || !unitText) return null;
+      const colour = s.tajweed && unitText.tajweedHtml;
+      return [colour ? `<p class="ac-ar" lang="ar" data-ac-tajweed>${unitText.tajweedHtml}</p>` : arLine(unitText),
+        ...(unitText.tajweedHtml ? [`<div class="ac-row">${toggle("tajweed", s.tajweed, t("Tajweed colours"))}</div>`] : []),
+        playBar(), listenSlot()];
+    }
+    if (familyId === "meaning") {
+      if (!unitText) return null;
+      const lines = [s.meaningEn && unitText.translations?.en, s.meaningBn && unitText.translations?.bn].filter(Boolean);
+      return [arLine(unitText),
+        `<div class="ac-row">${toggle("men", s.meaningEn, "English")}${toggle("mbn", s.meaningBn, "বাংলা")}${unitText.words.length ? toggle("mwbw", s.meaningWbw, t("Word by word")) : ""}</div>`,
+        ...lines.map((l) => `<p class="ac-tr">${escapeHtml(l)}</p>`),
+        ...(s.meaningWbw ? [wordGrid(unitText.words, "data-ac-gword")] : []), noteRow(i)];
+    }
+    if (familyId === "write") {
+      return [...(unitText ? [arLine(unitText)] : []),
+        `<canvas class="ac-pad" data-ac-pad width="600" height="260" role="img" aria-label="${escapeHtml(t("Write here"))}"></canvas>`,
+        `<div class="ac-row"><button type="button" data-ac-act="clearpad">${escapeHtml(t("Clear"))}</button><button type="button" data-ac-act="savepad">${escapeHtml(t("Save picture"))}</button></div>`];
+    }
+    if (familyId === "grammar") {
+      if (!unitText?.words?.length) return null;
+      return [wordGrid(unitText.words, "data-ac-gword"),
+        `<p class="ac-note">${escapeHtml(t("Tap a word to open its Word card: its root and grammar."))}</p>`];
+    }
+    if (familyId === "journal") return [...(unitText ? [arLine(unitText)] : []), noteRow(i)];
     if (familyId === "wbw" && unitText?.words?.length) {
-      const bn = getAppLang() === "bn";
-      return [`<div class="ac-words">${unitText.words.map((w) => `<button type="button" data-ac-word="${w.position}" data-hidden="${s.hideAll !== s.hidden.has(w.position) ? 1 : 0}"><i lang="ar">${escapeHtml(w.arabic)}</i><small>${escapeHtml((bn ? w.translation?.bn : "") || w.translation?.en || "")}</small></button>`).join("")}</div>`,
+      return [wordGrid(unitText.words, "data-ac-word", (w) => s.hideAll !== s.hidden.has(w.position)),
         `<div class="ac-row"><button type="button" data-ac-act="hidewords" aria-pressed="${s.hideAll}">${escapeHtml(s.hideAll ? t("Show the meanings") : t("Hide the meanings"))}</button></div>`,
         `<p class="ac-note">${escapeHtml(t("Tap a word to show or hide its meaning. A long press opens its Word card."))}</p>`];
     }
@@ -429,6 +472,7 @@ export function createApproachCard(host) {
     holder.innerHTML = s.mounted ? card : `<div class="ac-veil">${card}</div>`;
     const slot = holder.querySelector("[data-ac-listen-slot]");
     if (slot) host.mountListening(slot);
+    paintPad();
     if (liveFocus?.isConnected) liveFocus.focus({ preventScroll: true });
     holder.querySelector(".ac-body").scrollTop = scroll;
     if (!s.saved) host.mountClaimFor(holder, "[data-ac-record-title]");
@@ -507,6 +551,49 @@ export function createApproachCard(host) {
 
   // ---------------------------------------------------------------- input
 
+  // ---------------------------------------------------------------- writing paper and the 5 minute timer (nothing is kept)
+  const PAD_W = 600, PAD_H = 260;
+  function paintPad() {
+    const pad = holder?.querySelector("[data-ac-pad]");
+    if (!pad || !s) return;
+    const g = pad.getContext("2d");
+    g.fillStyle = "#fbf6ea"; g.fillRect(0, 0, PAD_W, PAD_H);
+    g.strokeStyle = "#1b2233"; g.lineWidth = 4; g.lineCap = "round"; g.lineJoin = "round";
+    for (const line of s.strokes) {
+      g.beginPath(); g.moveTo(line[0][0], line[0][1]);
+      for (const [x, y] of line.length > 1 ? line : [line[0], line[0]]) g.lineTo(x, y);
+      g.stroke();
+    }
+  }
+  const padPoint = (pad, e) => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * PAD_W / r.width, (e.clientY - r.top) * PAD_H / r.height]; };
+  function savePad() {
+    const pad = holder?.querySelector("[data-ac-pad]");
+    pad?.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `writing-${String(info().unitKey).replace(/[^a-z0-9]+/gi, "-")}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  }
+  let timerEnd = 0, timerTick = null, timerDone = false;
+  const timerLeft = () => Math.max(0, Math.round((timerEnd - Date.now()) / 1000));
+  function timerLabel() {
+    const left = timerLeft();
+    if (left > 0) return `${num(Math.floor(left / 60))}:${num(Math.floor((left % 60) / 10))}${num(left % 10)}`;
+    return timerDone ? t("Time is up") : t("5 minute timer");
+  }
+  function paintTimer() { const e = holder?.querySelector("[data-ac-timer]"); if (e) { e.textContent = timerLabel(); e.parentElement.setAttribute("aria-pressed", String(timerLeft() > 0)); } }
+  function stopTimer() { clearInterval(timerTick); timerEnd = 0; timerDone = false; }
+  function toggleTimer() {
+    if (timerLeft() > 0) { stopTimer(); paintTimer(); return; }
+    stopTimer();
+    timerEnd = Date.now() + 5 * 60000;
+    timerTick = setInterval(() => { if (!timerLeft()) { clearInterval(timerTick); timerEnd = 0; timerDone = true; } paintTimer(); }, 500);
+    paintTimer();
+  }
+
   let pressTimer = null, longPressed = false;
   const openWord = (el) => { longPressed = true; host.act("wordcard", { info: info(), approachId: s.id, value: Number(el.dataset.acWord) }); };
   function wire(root) {
@@ -519,6 +606,15 @@ export function createApproachCard(host) {
       pressTimer = setTimeout(() => openWord(w), 550);
     });
     for (const type of ["pointerup", "pointercancel", "pointerleave"]) root.addEventListener(type, () => clearTimeout(pressTimer), true);
+    let line = null;
+    root.addEventListener("pointerdown", (e) => {
+      const pad = e.target.closest("[data-ac-pad]");
+      if (!s || !pad || e.button !== 0) return;
+      e.preventDefault(); pad.setPointerCapture?.(e.pointerId);
+      line = [padPoint(pad, e)]; s.strokes.push(line); paintPad();
+    });
+    root.addEventListener("pointermove", (e) => { const pad = line && e.target.closest("[data-ac-pad]"); if (pad) { line.push(padPoint(pad, e)); paintPad(); } });
+    for (const type of ["pointerup", "pointercancel"]) root.addEventListener(type, () => { line = null; });
     root.addEventListener("contextmenu", (e) => {
       const w = e.target.closest("[data-ac-word]");
       if (!s || !w) return;
@@ -537,7 +633,9 @@ export function createApproachCard(host) {
     root.addEventListener("toggle", (e) => { if (s && e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open; }, true);
     root.addEventListener("click", async (e) => {
       if (!s) return;
-      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word]");
+      const gw = e.target.closest("[data-ac-gword]");
+      if (s && gw && root.contains(gw)) { await host.act("wordcard", { info: info(), approachId: s.id, value: Number(gw.dataset.acGword) }); return; }
+      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word],[data-ac-gword]");
       if (!el || !root.contains(el)) return;
       const d = el.dataset;
       if (d.acWord) {
@@ -579,6 +677,13 @@ export function createApproachCard(host) {
         case "full": s.full = !s.full; render(); return;
         case "uncover": { const on = !(s.covered || s.coverN > 0); s.covered = on; s.coverN = 0; render(); return; }
         case "showtext": s.showText = !s.showText; render(); return;
+        case "tajweed": s.tajweed = !s.tajweed; render(); return;
+        case "men": s.meaningEn = !s.meaningEn; render(); return;
+        case "mbn": s.meaningBn = !s.meaningBn; render(); return;
+        case "mwbw": s.meaningWbw = !s.meaningWbw; render(); return;
+        case "clearpad": s.strokes = []; paintPad(); return;
+        case "savepad": savePad(); return;
+        case "timer": toggleTimer(); return;
         case "hidewords": s.hideAll = !s.hideAll; s.hidden = new Set(); render(); return;
         case "play": await host.playToggle(info(), s.playSet); return;
         case "stopplay": host.playStop(); return;
