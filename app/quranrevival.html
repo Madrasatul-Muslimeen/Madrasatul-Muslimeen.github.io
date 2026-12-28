@@ -14136,6 +14136,15 @@
     // reads and writes (`approachCardHost`) -- every record goes through the same calls the cards always used.
     // -----------------------------------------------------------------------
     const approachCardOverlay = createApproachCard(approachCardHost());
+    // J198 1b: a card mounted in the PC's third block holds the live listening controls, moved out of Study options. Study options opening takes them
+    // back; closing puts them in the card again (its repaint).
+    new MutationObserver(() => {
+      if (!approachCardOverlay.isOpen()) return;
+      if (!document.getElementById("panelStudyOptions").hidden) {
+        const home = document.getElementById("listeningCard");
+        for (const id of CARD_LISTEN_IDS) { const el = document.getElementById(id); if (el && el.parentElement !== home) home.appendChild(el); }
+      } else if (!approachCardOverlay.isHidden()) approachCardOverlay.repaint();
+    }).observe(document.getElementById("panelStudyOptions"), { attributes: true, attributeFilter: ["hidden"] });
     let approachCardPane = null; // the same card, mounted in the Notes pane's Track tab (created on first use)
     function approachCardHost() {
       const chunkKnown = (info) => {
@@ -14215,6 +14224,7 @@
           if (minutes) cardStopTimer = setTimeout(() => { cardStopAfter = 0; readStopBtn.click(); approachCardOverlay.repaint(); approachCardPane?.repaint(); }, minutes * 60000);
         },
         mountListening: (slot) => {
+          if (!document.getElementById("panelStudyOptions").hidden) return; // Study options is showing them: they stay there
           renderListeningControls();
           for (const id of CARD_LISTEN_IDS) { const el = document.getElementById(id); if (el) slot.appendChild(el); }
         },

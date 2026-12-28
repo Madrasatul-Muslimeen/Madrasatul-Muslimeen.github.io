@@ -192,7 +192,7 @@ export function createApproachCard(host) {
   }
 
   /** Hidden while the reader is away (Word Card, Read, Mushaf); `show()` draws it again where it was. */
-  function hide() { if (holder) { host.releaseListening(); if (!s?.mounted) holder.style.display = "none"; } dialog?.close(); } // mounted, it is part of the page: what opens lies over it
+  function hide() { if (holder && !s?.mounted) { host.releaseListening(); holder.style.display = "none"; } dialog?.close(); } // mounted, it is part of the page: what opens lies over it
   function show() { if (holder && s) { holder.style.display = ""; render(); } }
 
   function leave() {
