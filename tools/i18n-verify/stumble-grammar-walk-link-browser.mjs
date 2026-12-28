@@ -43,20 +43,20 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'));
   await page.waitForTimeout(800);
-  const state = () => page.evaluate(() => { const h = document.querySelector('[data-approach-card="over"]'), a = h?.querySelector("[data-ac-stumble]"), sh = h?.querySelector(".ac"), r = a?.getBoundingClientRect(), sr = sh?.getBoundingClientRect(); return { open: !!sh, text: sh?.innerText ?? "", link: !!a, href: a?.getAttribute("href"), label: a?.textContent.trim(), h: r?.height ?? 0, inside: !!r && !!sr && r.left >= sr.left - 1 && r.right <= sr.right + 1 && r.right <= innerWidth + 1, scrollX: document.documentElement.scrollWidth > innerWidth + 1 }; });
+  const state = () => page.evaluate(() => { const h = document.querySelector('[data-approach-card]:not(.ac-flow)'), a = h?.querySelector("[data-ac-stumble]"), sh = h?.querySelector(".ac"), r = a?.getBoundingClientRect(), sr = sh?.getBoundingClientRect(); return { open: !!sh, text: sh?.innerText ?? "", link: !!a, href: a?.getAttribute("href"), label: a?.textContent.trim(), h: r?.height ?? 0, inside: !!r && !!sr && r.left >= sr.left - 1 && r.right <= sr.right + 1 && r.right <= innerWidth + 1, scrollX: document.documentElement.scrollWidth > innerWidth + 1 }; });
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(700);
   let s = await state();
   check(`${tag} the card opens on the Grammar question`, s.open && (lang === "en" ? /grammar point in this āyah/.test(s.text) : /ব্যাকরণ/.test(s.text)), s.text);
   if (GATE_OFF) {
     check(`${tag} gate OFF: no link into Stumble to Unlock on the card`, s.open && !s.link, JSON.stringify(s));
-    check(`${tag} gate OFF: nothing on the card points at stumble.html`, await page.evaluate(() => !document.querySelector('[data-approach-card="over"] a[href*="stumble"]')));
+    check(`${tag} gate OFF: nothing on the card points at stumble.html`, await page.evaluate(() => !document.querySelector('[data-approach-card]:not(.ac-flow) a[href*="stumble"]')));
   } else {
     check(`${tag} gate ON: the card links to Stumble to Unlock with back=1 (way-back law)`, s.link && s.href === "./stumble.html?back=1", JSON.stringify(s));
     check(`${tag} gate ON: the link reads in the reader's language`, lang === "en" ? /Study grammar in Stumble to Unlock/.test(s.label) : /হোঁচটে আনলক/.test(s.label), s.label);
     check(`${tag} gate ON: the link is finger-sized, inside the card, no sideways scroll`, s.h >= 40 && s.inside && !s.scrollX, JSON.stringify(s));
     if (width === 390 && lang === "en") {
-      await Promise.all([page.waitForURL(/stumble\.html\?back=1/, { timeout: 10000 }), page.evaluate(() => document.querySelector('[data-approach-card="over"] [data-ac-stumble]').click())]);
+      await Promise.all([page.waitForURL(/stumble\.html\?back=1/, { timeout: 10000 }), page.evaluate(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-stumble]').click())]);
       await page.waitForSelector(".ayah .word", { timeout: 10000 });
       const back = await page.evaluate(() => { const b = document.querySelector("[data-back]"); return { has: !!b, text: b?.textContent.trim(), tab: document.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab }; });
       check(`${tag} way back: Stumble draws ← Back, on its Lessons tab`, back.has && /Back/.test(back.text) && back.tab === "lesson", JSON.stringify(back));

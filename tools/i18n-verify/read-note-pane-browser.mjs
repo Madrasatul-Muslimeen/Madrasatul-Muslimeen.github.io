@@ -71,6 +71,7 @@ for (const lang of ["en", "bn"]) for (const [width, height, mode] of [[390, 844,
   await P.click("#tabReadBtn"); await P.waitForTimeout(400);
   await ev(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]'), null, { timeout: 15000 });
+  await P.waitForFunction(() => [...document.getElementById("ayahSelect").options].some((o) => o.value === "256"), null, { timeout: 15000 }); // the picker must hold 256 before it is chosen
   await ev(() => { const el = document.getElementById("ayahSelect"); el.value = "256"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await P.waitForTimeout(900);
   await ev(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
@@ -308,9 +309,11 @@ for (const lang of ["en", "bn"]) for (const [width, height, mode] of [[390, 844,
   await P.waitForFunction(() => { const t = document.getElementById("journeyTray"); return t && !t.hidden; }, null, { timeout: 8000 }).catch(() => {});
   await ev(() => { const t = document.getElementById("journeyTray"); if (t) t.hidden = true; });
   //   a Unit card's 📝 Note on this Surah: the pane on surah:2, "← Back to the unit card" reopens the card.
-  await ev(() => { const s = document.getElementById("unitTypeSelect"); s.value = "surah"; s.dispatchEvent(new Event("change", { bubbles: true })); });
-  await P.waitForTimeout(800);
-  await ev(() => document.getElementById("readUnitChip")?.click());
+  // UPDATED IN PLACE 28 Dec 2026: the unit chip of the ONE Ayah view opens the āyah's card, so the whole Surah's card is reached
+  // the way a reader reaches it, from the unit ladder on the Āyah card.
+  await ev(() => document.querySelector('[data-ayah-num-badge="2:256"]')?.click());
+  await P.waitForFunction(() => document.querySelector("[data-unit-ladder-rung='surah:2']"), null, { timeout: 8000 }).catch(() => {});
+  await ev(() => document.querySelector("[data-unit-ladder-rung='surah:2']")?.click());
   await P.waitForFunction(() => document.querySelector("[data-unit-card-note]"), null, { timeout: 8000 }).catch(() => {});
   await ev(() => document.querySelector("[data-unit-card-note]")?.click());
   // UPDATED IN PLACE (J108): a Unit card's 📝 Note opens a NEW Note on the unit in the shared Note opener; ← Back reopens the card.

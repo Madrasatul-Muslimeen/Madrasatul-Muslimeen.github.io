@@ -34,7 +34,7 @@ const NAVY = (page, id, v) => page.evaluate(([i, val]) => { const s = document.g
 const browser = await chromium.launch();
 
 async function open(lang, width, { baseline = false } = {}) {
-  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 900 } });
+  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 900 }, pcBlocks: false });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const swaps = [];
   if (baseline) swaps.push([HTML, fs.readFileSync("/tmp/audit-main-quranrevival.html", "utf8")]);

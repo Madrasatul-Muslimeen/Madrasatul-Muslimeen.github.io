@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "17.66",
+    "version": "18.01",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -9983,8 +9983,20 @@
     {
       "version": "17.66",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J196 stage 3: the Unit card's sections and levels of understanding (#2241).",
+      "integration": {
+        "authorizedOn": "2026-12-28",
+        "integratedOn": "2026-12-28",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.01",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J199 stage 2a and J198 stage 1a; opens the v18 line, 17.67 unused",
       "integration": {
         "authorizedOn": "2026-12-28",
         "integratedOn": "2026-12-28",
@@ -9993,8 +10005,9 @@
       }
     }
   ],
-  "nextUnallocated": "17.67",
+  "nextUnallocated": "18.02",
   "nextUnallocatedNote": [
+    "v18.01 was allocated to the PC in three blocks and the ONE Approach Card, 2026-12-28.",
     "v17.66 was allocated to the Unit card laid out like the Ayah card (#2241), 2026-12-28.",
     "v17.65 was allocated to Asma ul Husna counts study time, 2026-12-28.",
     "v17.64 was allocated to More acts count as attempts, 2026-12-28.",

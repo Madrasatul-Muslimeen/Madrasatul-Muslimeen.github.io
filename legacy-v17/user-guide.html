@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-card-look="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MMSA — User Guide</title>
+<!-- The Owner, 27 Dec 2026 Sydney: "Place the user guide in the Home menu of MSA and make it editable by me with all standard
+     editable functions. Enable a marking what goes to QR, so that only that part goes n updates in the QR at the same time."
+     and "I edit only in MSA, QR gets that auto updated." Reached from Home ▸ 📖 User Guide. MSA shows every section and,
+     for the Owner (the older app's Admin account), ✎ Edit. QR shows only the sections marked "Show in QR", read only.
+     js/user-guide.js draws it; the saved copy is appSettings/userGuide (js/user-guide-store.js). -->
+<script>
+  try {
+    document.documentElement.setAttribute("data-card-look", localStorage.getItem("mm_card_look") === "light" ? "light" : "night");
+    if (localStorage.getItem("mm_app_lang") === "bn") document.documentElement.lang = "bn";
+  } catch (e) { /* storage blocked: Night, English */ }
+</script>
+<script src="vendor/purify.min.js" defer></script>
+<style>
+  :root { --bg: #12192a; --surface: #1b2438; --line: #2e3a55; --ink: #eef1f6; --muted: #a9b3c6; --heading: #e7c873; --accent: #c9a24b; --edit: #222d45; }
+  [data-card-look="light"] { --bg: #f6f4ee; --surface: #ffffff; --line: #ddd6c6; --ink: #1f2430; --muted: #5d6473; --heading: #1F3A6E; --edit: #fffdf6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .ug-top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+  .ug-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: inherit; text-decoration: none; font: inherit; font-weight: 600; cursor: pointer; }
+  .ug-btn.ug-primary { border-color: var(--accent); }
+  .ug-btn:focus-visible, .ug-body:focus-visible, .ug-tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .ug-gap { flex: 1 1 auto; }
+  main { max-width: 48rem; margin: 0 auto; padding: 12px 16px 48px; }
+  h1 { margin: 6px 0 4px; font-size: 1.35rem; color: var(--heading); }
+  .ug-note, .ug-status { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+  .ug-status:empty { display: none; }
+  .ug-toc { margin: 8px 0 16px; padding: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .ug-toc summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+  .ug-toc ol { margin: 0 0 8px; padding-left: 1.4rem; }
+  .ug-toc li { margin: 6px 0; }
+  .ug-toc li.ug-sub { margin-left: 1rem; list-style: circle; }
+  .ug-toc a { color: inherit; }
+  .ug-sec { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; scroll-margin-top: 72px; }
+  .ug-sec.ug-l3 { margin-left: clamp(0px, 3vw, 20px); }
+  .ug-sec h2 { margin: 0 0 6px; font-size: 1.12rem; color: var(--heading); }
+  .ug-sec.ug-l3 h2 { font-size: 1.02rem; }
+  .ug-body h3, .ug-body h4 { color: var(--heading); margin: 10px 0 4px; font-size: 1rem; }
+  .ug-body ul, .ug-body ol { padding-left: 1.3rem; }
+  .ug-body li { margin: 4px 0; }
+  .ug-body a { color: var(--heading); }
+  .ug-body blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--accent); }
+  .ug-body table { width: 100%; border-collapse: collapse; margin: 8px 0; display: block; overflow-x: auto; }
+  .ug-body th, .ug-body td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; min-width: 7rem; }
+  h1, h2, p, li, td, th { overflow-wrap: anywhere; }
+  /* Edit mode (MSA, the Owner only) */
+  .ug-tools { position: sticky; top: 61px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; margin: 0 0 12px; background: var(--surface); border: 1px solid var(--accent); border-radius: 14px; }
+  .ug-tool { min-height: 44px; min-width: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: inherit; font: inherit; cursor: pointer; }
+  .ug-tool select, select.ug-tool { min-height: 44px; }
+  .ug-edit .ug-sec { border-style: dashed; }
+  .ug-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+  .ug-title-in { flex: 1 1 14rem; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--edit); color: inherit; font: inherit; font-weight: 600; }
+  .ug-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  .ug-check input { width: 22px; height: 22px; }
+  .ug-edit .ug-body { min-height: 5rem; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--edit); }
+  .ug-add { display: block; width: 100%; margin: 0 0 12px; }
+  .ug-qr-tag { display: inline-block; margin-left: 6px; padding: 0 8px; border: 1px solid var(--accent); border-radius: 999px; font-size: 0.78rem; color: var(--heading); vertical-align: middle; }
+  .ug-search { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
+  .ug-search-in { flex: 1 1 12rem; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; }
+  .ug-search-in:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .ug-count { color: var(--muted); font-size: 0.92rem; }
+  mark.ug-hit { background: #e7c873; color: #1f2430; border-radius: 3px; padding: 0 1px; }
+  mark.ug-hit.ug-now { background: #ff9f43; outline: 2px solid #ff9f43; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="ug-top">
+  <a class="ug-btn" href="./" data-ug-back data-ug-t="back">← Back</a>
+  <span class="ug-gap"></span>
+  <button type="button" class="ug-btn ug-primary" data-ug-edit hidden data-ug-t="edit">✎ Edit</button>
+  <button type="button" class="ug-btn ug-primary" data-ug-save hidden data-ug-t="save">Save</button>
+  <button type="button" class="ug-btn" data-ug-cancel hidden data-ug-t="cancel">Cancel</button>
+</header>
+<main>
+  <h1 data-ug-title>User Guide</h1>
+  <p class="ug-note" lang="bn" data-ug-only hidden></p>
+  <div class="ug-search" role="search" data-ug-search>
+    <input type="search" class="ug-search-in" data-ug-q autocomplete="off" enterkeyhint="search" aria-label="Search the guide" placeholder="Search the guide">
+    <button type="button" class="ug-tool" data-ug-prev aria-label="Previous match" title="Previous match">‹</button>
+    <button type="button" class="ug-tool" data-ug-next aria-label="Next match" title="Next match">›</button>
+    <span class="ug-count" aria-live="polite" data-ug-count></span>
+  </div>
+  <p class="ug-status" role="status" aria-live="polite" data-ug-status></p>
+  <div data-ug-tools hidden></div>
+  <details class="ug-toc" data-ug-toc hidden><summary data-ug-t="contents">Contents</summary><ol data-ug-toc-list></ol></details>
+  <div id="ugList" lang="en"></div>
+</main>
+<noscript><p>This page needs JavaScript switched on.</p></noscript>
+<script type="module" src="./js/user-guide.js"></script>
+</body>
+</html>

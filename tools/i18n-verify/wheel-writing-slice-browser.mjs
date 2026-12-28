@@ -78,7 +78,7 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     await tapSlice(page, "tajweed");
     await page.waitForTimeout(1500);
     // UPDATED in place for PCF MSA J198: every other slice opens the ONE Approach Card.
-    check(`${tag}: another slice (Tajweed) still opens its Approach Card, not the sheet`, !(await sheetOpen(page)) && await page.evaluate(() => !!document.querySelector('[data-approach-card="over"] .ac') && !document.getElementById("noteView"))); // #742: the Note view is deleted, not just hidden
+    check(`${tag}: another slice (Tajweed) still opens its Approach Card, not the sheet`, !(await sheetOpen(page)) && await page.evaluate(() => !!document.querySelector('[data-approach-card]:not(.ac-flow) .ac') && !document.getElementById("noteView"))); // #742: the Note view is deleted, not just hidden
     await ctx.close();
   }
 }

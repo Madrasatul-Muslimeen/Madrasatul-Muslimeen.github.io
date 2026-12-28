@@ -31,7 +31,7 @@ const HOLD = 900;
 
 for (const [w, h] of [[390, 844], [1280, 800]]) for (const lang of ["en", "bn"]) for (const route of ["surah", "juz", "ref"]) {
   const tag = `${w} ${lang} ${route}`;
-  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width: w, height: h } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width: w, height: h } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUT) await ctx.route("**/app/quranrevival.html*", async (r) => {
     const res = await r.fetch(); let body = await res.text();

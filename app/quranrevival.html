@@ -7052,6 +7052,8 @@
           <a href="https://madrasatul-muslimeen.github.io/legacy-v13/index.html" class="nav-legacy-link" target="_blank" rel="noopener">v13 ↗</a>
           <a href="https://madrasatul-muslimeen.github.io/legacy-v14/index.html" class="nav-legacy-link" target="_blank" rel="noopener">v14 ↗</a>
           <a href="https://madrasatul-muslimeen.github.io/legacy-v15/index.html" class="nav-legacy-link" target="_blank" rel="noopener">v15 ↗</a>
+          <a href="https://madrasatul-muslimeen.github.io/legacy-v16/index.html" class="nav-legacy-link" target="_blank" rel="noopener">v16 ↗</a>
+          <a href="https://madrasatul-muslimeen.github.io/legacy-v17/index.html" class="nav-legacy-link" target="_blank" rel="noopener">v17 ↗</a>
           </div>
         </details>
         <div id="who">Checking sign-in…</div>
@@ -8882,6 +8884,7 @@
     import { initReadWindow } from "./js/read-window.js";
     import { initAyahCardWindow, ayahCardRectJustNow } from "./js/ayah-card-window.js";
     import { placeAtHome, placeDialogAtHome } from "./js/home-window.js";
+    import { initPcBlocks } from "./js/pc-blocks.js"; // PCF MSA J199: the PC in three blocks
     import { initPopupWindow, initSideSplitter, initListCollapse, loadSideViewMode, saveSideViewMode } from "./js/note-popup.js";
     import {
       collectionsFrom, activeCollections,
@@ -9403,6 +9406,15 @@
       // language change is not one of the strip's own changes.
       redrawTaglineStrip();
       renderStudyScreen();
+      // J199: on a PC the Surah list and the Approach Card stay on the page, so a switch redraws them where they stand.
+      if (pcBlocks?.active() && surahIndex.length) {
+        const body = document.getElementById("readContentsBody"), top = body.getBoundingClientRect().top;
+        const at = [...body.querySelectorAll(".rc-row")].find((r) => r.getBoundingClientRect().bottom > top + 1), n = at?.dataset.rcN, off = at ? at.getBoundingClientRect().top - top : 0;
+        pcBlocks.relayout(); renderReadContents();
+        const row = n && body.querySelector(`.rc-row[data-rc-n="${n}"]`); // the rows' heights differ by language: the same row stays at the top
+        if (row) body.scrollTop += row.getBoundingClientRect().top - top - off;
+      }
+      if (approachCardOverlay.isOpen() && !approachCardOverlay.isHidden()) approachCardOverlay.repaint();
       // Issue #328 -- "My Status" is JS-rendered too, so it needs the same
       // explicit redraw the tagline strip above already gets, but only
       // while it is actually open (I9 -- never read data on a language
@@ -10563,6 +10575,7 @@
     // Owner decision 82 -- the Surah level reads "all" (every Approach on each Ayah slice) or "one"
     // (today's view); exploreAyahIdx is the Ayah level's position among the Surah's drawn units.
     let exploreSurahMode = "all"; // "all" | "one"
+    let pcBlocks = null; // PCF MSA J199 (initPcBlocks, js/pc-blocks.js)
     let wheelPopupWin = null, explorePopupWin = null; // initPopupWindow() handles (audit14: refit() once the dock can be measured)
     let exploreAyahIdx = null;
     let exploreUnitsCache = null; // { sn, units } for the Surah on screen -- see exploreSurahUnits()
@@ -12016,6 +12029,7 @@
       currentTrackableId = firstOpenApproachId();
 
       surahIndex = loadedSurahIndex;
+      if (pcBlocks?.active()) renderReadContents(); // J199: block 1
       fillSurahSelect();
       // The remembered surah is applied HERE, before the first loadSurah(),
       // not afterwards by restoreLastSession(). Doing it afterwards read the
@@ -13604,6 +13618,7 @@
       // now (see its own markup comment) -- one hidden toggle covers both,
       // same as every other stage view.
       wheelPopupViewEl.hidden = !onWheel;
+      pcBlocks?.sync(); // J199: the three blocks belong to the landing screen on a PC; every other view keeps its own layout
       readView.hidden = !reading;
       exploreView.hidden = !exploring;
       if (onWheel) wheelPopupWin?.refit(); // audit14: a never-moved window is sized clear of the dock now that the dock can be measured
@@ -14108,7 +14123,7 @@
         dateLabel: (iso) => new Date(iso).toLocaleDateString(getAppLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" }),
         stages: () => {
           const labels = statusLabelsById();
-          const main = approachStageIdsFor(viewerCanConfirmProgress()).filter((id) => id !== "not_applicable");
+          const main = approachStageIdsFor(viewerCanConfirmProgress()).filter((id) => id !== "not_applicable" && id !== "not_started");
           return [...main.map((id) => ({ id, extra: false })), { id: "not_applicable", extra: true }, { id: "not_started", extra: true }]
             .map((x) => ({ ...x, label: labels[x.id] ?? x.id, style: stageColourStyle(x.id) }));
         },
@@ -14236,7 +14251,12 @@
       if (isApproachLocked(approachId)) { showApproachLockedCard(); return false; } // QR: locked Approaches open the coming-soon card
       const id = approachId || firstOpenApproachId();
       if (!id) return false;
-      return approachCardOverlay.open(id, { backLabel, back, ...opts });
+      // J199: on a PC with the three blocks the card opens in the third one, over the wheel; ← Back gives the wheel back.
+      const mount = pcBlocks?.cover("wheel") ?? null;
+      if (!mount) pcBlocks?.uncover("wheel");
+      const opened = approachCardOverlay.open(id, { backLabel, back, ...opts, ...(mount ? { mount, canLeave: true, onClose: () => { if (pcBlocks.uncover("wheel")) renderWheel(); } } : {}) });
+      pcBlocks?.relayout();
+      return opened;
     }
     /** The card's own actions that need the page: leaving for the āyah's card, the ONE Ayah View, its Mushaf page or the Word Card
         (the way-back law: "Back to the Approach Card" restores the view the reader was on and reopens the card where it was). */
@@ -15952,6 +15972,7 @@
     // Audit part 88 (keyboard): the button that opened the list gets its focus back when the list closes without a choice.
     let readContentsOpener = null;
     async function openReadContents(e) {
+      if (pcBlocks?.show("surah")) { readContentsSearchEl.focus(); return; } // J199: on a PC the list is already on the page, as block 1
       readContentsOpener = e?.currentTarget instanceof HTMLElement ? e.currentTarget : document.activeElement;
       readContentsMountEl.hidden = false;
       placeAtHome(document.getElementById("readContentsCard")); // PCF MSA J72: the home window's size and place
@@ -16069,6 +16090,11 @@
       const tab = e.target.closest("[data-rc-tab]");
       if (!tab) return;
       readContentsTab = tab.dataset.rcTab;
+      if (!readContentsTables) { // J199: block 1 opens without these packaged lists (no read at startup); the first tab fetches them
+        readContentsBodyEl.innerHTML = `<p class="rc-empty">${rcEsc(t("Loading…"))}</p>`;
+        loadReadContentsTables().catch((error) => { readContentsTab = "surah"; reportWriteFailure(error, { what: "load the contents list" }); }).then(() => { renderReadContents(); readContentsBodyEl.scrollTop = 0; }); // I15
+        return;
+      }
       renderReadContents();
       readContentsBodyEl.scrollTop = 0;
     });
@@ -17850,6 +17876,17 @@
     // card never shoves the Note view's one somewhere the reader didn't put
     // it. Below 900px initPopupWindow applies no inline geometry at all and
     // the docked strip is untouched.
+    // PCF MSA J199 stage 2a (the Owner, 28 Dec 2026): on a PC the landing is three blocks -- the Surah list, the Approaches
+    // list and the wheel (js/pc-blocks.js moves these live elements in and back; nothing is copied).
+    pcBlocks = initPcBlocks({
+      els: { surah: document.getElementById("readContentsCard"), approaches: wheelSidebarContainer, wheel: wheelPopupViewEl },
+      stageEl: document.getElementById("stage"),
+      dockEl: document.getElementById("dock"),
+      onLanding: () => stageView === "wheel",
+      onEnter: () => { if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
+      titles: { surah: () => t("Surah list"), approaches: () => t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
+    });
+    pcBlocks.sync();
     [["quranWordCardMount", "wordcard"]].forEach(([mountId, geomId]) => {
       const mountEl = document.getElementById(mountId);
       if (!mountEl) return;

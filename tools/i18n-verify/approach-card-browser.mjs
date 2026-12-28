@@ -39,7 +39,7 @@ const AR_BN = /[A-Za-z]{3,}/;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function open(lang, width) {
-  const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: false }); // J199: the single-window landing on a PC (no effect before #2240)
+  const ctx = await newContext(browser, { pcBlocks: false, /* a wide touch screen: the right-hand column; the card in block 3 is in pc-blocks-browser.mjs */ banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const mutated = MUTATE ? MUT[MUTATE] : null;
   const serve = (path, type) => ctx.route(`**/${path}*`, async (r) => {
@@ -94,6 +94,14 @@ for (const lang of ["en", "bn"]) {
       check(`${tag} nothing runs off the card, and no sideways scroll`, s.over.length === 0 && s.sw <= s.iw + 1, JSON.stringify(s.over));
       check(`${tag} every button and pull-down is finger-sized`, s.small.length === 0, JSON.stringify(s.small));
       check(`${tag} question, three steps, three at-a-glance tiles, record stages, every Approach as a square`, s.question.length > 10 && s.steps === 3 && s.glance.length === 3 && s.stages.includes("learning") && s.stages.includes("not_applicable") && s.stages.includes("not_started") && s.squares === 10, JSON.stringify({ q: s.question, steps: s.steps, glance: s.glance, stages: s.stages, squares: s.squares }));
+      const paint = (sel) => page.evaluate((q) => { const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map((x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        return [...document.querySelectorAll(q)].map((e) => { const s = getComputedStyle(e), a = lum(s.color), b = lum(s.backgroundColor); return { id: e.dataset.acStage ?? e.dataset.acDiff, bg: s.backgroundColor, img: s.backgroundImage, contrast: Math.round((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) * 10) / 10 }; }); }, `${card} ${sel}`);
+      const st = await paint("[data-ac-stage]"), main = st.filter((x) => ["learning", "practising", "achieved", "mastered"].includes(x.id));
+      check(`${tag} every stage once, each in its own colour as in the demo, and readable`, new Set(st.map((x) => x.id)).size === st.length && new Set(main.map((x) => x.bg)).size === main.length && main.length >= 3 && main.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(st));
+      await press(page, '[data-ac-act="mark"]');
+      const df = await paint("[data-ac-diff]");
+      check(`${tag} each difficulty in its own colour, and readable`, df.length === 8 && new Set(df.map((x) => x.bg)).size === 8 && df.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(df));
+      await press(page, '[data-ac-panel="difficulty"]');
       if (lang === "bn") check(`${tag} the card's own words are Bangla`, !AR_BN.test(s.question + s.glance.join(" ")), s.question + s.glance.join(" "));
       if (SHOT) await page.screenshot({ path: `${SHOT}/ac-${lang}-${width}.png` });
       await ctx.close();

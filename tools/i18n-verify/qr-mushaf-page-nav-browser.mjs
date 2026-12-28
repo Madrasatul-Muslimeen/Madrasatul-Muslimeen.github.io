@@ -34,7 +34,7 @@ if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function start(width, height) {
-  const ctx = await newContext(browser, { viewport: { width, height } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ viewport: { width, height } });
   if (MUTATE) {
     const [from, to] = MUT[MUTATE];
     await ctx.route("**/app/quranrevival.html*", async (r) => {

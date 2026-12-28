@@ -30,7 +30,7 @@ process.exit(fail ? 1 : 0);
 
 async function run(width, height) {
   const tag = `@${width}`;
-  const ctx = await newContext(browser, { viewport: { width, height } });
+  const ctx = await newContext(browser, { pcBlocks: false, /* J199: on a PC the wheel is block 3 (pc-blocks-browser.mjs); a wide touch screen keeps this window */ viewport: { width, height } });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));

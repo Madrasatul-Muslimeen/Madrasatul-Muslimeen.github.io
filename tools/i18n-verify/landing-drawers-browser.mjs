@@ -24,7 +24,7 @@ const MUTATE = process.argv[2] || "";
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const clear = (page) => page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((el) => el.remove()));
 const open = async (lang, width, look) => {
-  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: width >= 768 ? 1000 : 844 }, seedTemplates: SEED_TEMPLATES });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ appLang: lang === "bn" ? "bn" : null, viewport: { width, height: width >= 768 ? 1000 : 844 }, seedTemplates: SEED_TEMPLATES });
   if (look) await ctx.addInitScript((l) => { try { localStorage.setItem("mm_card_look", l); } catch {} }, look);
   const { page, errors } = await openPage(ctx, "/app/quranrevival.html");
   if (MUTATE === "two") {
@@ -187,7 +187,7 @@ for (const lang of ["en", "bn"]) {
 // Owner, 1 Oct 2026: a tall header (a long tagline, Bangla) on a short screen
 // must not hide the drawer row behind the dock -- the wheel shrinks instead.
 {
-  const ctx = await newContext(browser, { viewport: { width: 390, height: 700 }, seedTemplates: SEED_TEMPLATES });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ viewport: { width: 390, height: 700 }, seedTemplates: SEED_TEMPLATES });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   await page.waitForSelector("#wheelContainer .wheel-seg-num", { timeout: 20000 });
   await clear(page);
@@ -205,7 +205,7 @@ for (const lang of ["en", "bn"]) {
 // large): "In pc, the numbers gets cut." The overhang grows with the wheel, so
 // the gap is measured at three wheel sizes in a maximised window.
 for (const size of [0, 560, 760]) {
-  const ctx = await newContext(browser, { viewport: { width: 1640, height: 1200 }, seedTemplates: SEED_TEMPLATES });
+  const ctx = await newContext(browser, { pcBlocks: false, /* the single-window landing (touch screens); the PC blocks have pc-blocks-browser.mjs */ viewport: { width: 1640, height: 1200 }, seedTemplates: SEED_TEMPLATES });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   await page.waitForSelector("#wheelContainer .wheel-seg-num", { timeout: 20000 });
   await clear(page);
