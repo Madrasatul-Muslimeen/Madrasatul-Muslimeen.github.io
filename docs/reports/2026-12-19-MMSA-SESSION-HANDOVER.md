@@ -188,3 +188,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.65** (2026-12-28): Asma ul Husna counts study time.
 - **v17.66** (2026-12-28): the Unit card laid out like the Ayah card (#2241).
 - **v18.01** (2026-12-28): the PC in three blocks and the ONE Approach Card.
+- **v18.02** (2026-12-28): J199 stage 2b: block 2 holds the page and the cards.

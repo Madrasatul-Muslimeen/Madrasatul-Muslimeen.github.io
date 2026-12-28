@@ -1379,3 +1379,4 @@ total). Allocated by the MMSA Architect.
 17.65: Asma ul Husna counts study time. Allocated by the MMSA Architect.
 17.66: the Unit card laid out like the Ayah card (#2241). Allocated by the MMSA Architect.
 18.01: the PC in three blocks and the ONE Approach Card. Allocated by the MMSA Architect.
+18.02: J199 stage 2b: block 2 holds the page and the cards. Allocated by the MMSA Architect.
