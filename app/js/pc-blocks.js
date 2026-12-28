@@ -88,8 +88,8 @@ ${handleCss("pcb-h")}
 .pcb-body:has(> .pcb-cover) > :not(.pcb-cover) { display: none !important; }
 .pcb-block .wheel-sidebar:empty { display: none !important; }
 .pcb-block .wheel-sidebar:empty + .pcb-empty { display: block; }
-/* the reading page and the cards over it (stage 2b). The list waits underneath, laid out, so its scroll place is never lost. */
-.pcb-block[data-pcb="approaches"]:not([data-view=""]) .wheel-sidebar { position: absolute; inset: 0; visibility: hidden; }
+/* the reading page and the cards over it (stage 2b). The list waits underneath. */
+.pcb-block[data-pcb="approaches"]:not([data-view=""]) .wheel-sidebar { display: none !important; }
 .pcb-block[data-pcb="approaches"]:not([data-view=""]) .pcb-empty { display: none !important; }
 .pcb-btn[hidden] { display: none; }
 .pcb-block #readView { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; }
@@ -164,6 +164,8 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
+  let seenView = "", listAt = null; // where the reader left block 2's own list (its elements are redrawn, so kept by class)
+  els.approaches.addEventListener("scroll", (e) => { if (on && !view() && !seenView && e.target.className) listAt = { cls: e.target.className, y: e.target.scrollTop }; }, true);
   const colsKey = () => (view() ? "pageCols" : "cols");
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
 
@@ -359,7 +361,12 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       set(el.querySelector('[data-pcb-do="full"]'), full === id ? "🗗" : "⛶", full === id ? t("Exit full screen") : t("Full screen"), full === id);
       set(el.querySelector('[data-pcb-do="min"]'), "–", t("Collapse"));
     }
-    parts.approaches.el.dataset.view = view();
+    if (view() !== seenView) {
+      seenView = view();
+      // Under a page the list is laid out wider and may not need to scroll at all, so its place is given back when it returns.
+      if (!seenView) requestAnimationFrame(() => { for (const n of els.approaches.querySelectorAll("*")) if (n.className === listAt?.cls) n.scrollTop = listAt.y; });
+    }
+    parts.approaches.el.dataset.view = seenView;
     const way = back(), backBtn = parts.approaches.el.querySelector('[data-pcb-do="back"]');
     backBtn.hidden = !way; if (way) set(backBtn, "←", way.label);
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");

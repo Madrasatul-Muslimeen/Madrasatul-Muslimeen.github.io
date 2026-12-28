@@ -12633,7 +12633,7 @@
         }
       });
       const sectionWords = { openAll: t("Open all"), closeAll: t("Close all") };
-      const listTop = wheelSidebarContainer.querySelector(".ways-list")?.scrollTop ?? 0; // J199: a redraw keeps the list where it was
+      const listTop = wheelSidebarContainer.querySelector(".ways-list")?.scrollTop ?? 0; // J199: beside the page the list stays put when the wheel is redrawn
       wheelSidebarContainer.innerHTML = renderWheelSidebar(sidebarItems, labelsById, {
         collapsible: true,
         openGroups: landingOpenSections,

@@ -277,9 +277,9 @@ async function pages(edits = null, check = record, only = null) {
     const tapAyah = async (k) => { const l = page.locator("#readView [data-ayah-marker]:visible").nth(k); const id = await l.getAttribute("data-ayah-marker"); await l.click(); await page.waitForTimeout(500); return id; };
     const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb2-${n}-${lang}-${w}.png` }); };
     const w0 = (await see()).wheel;
-    await page.evaluate(() => { document.querySelector(".ways-toggle-all")?.click(); const l = document.querySelector(".ways-list"); (l.scrollHeight > l.clientHeight + 4 ? l : document.getElementById("wheelSidebarContainer")).scrollTop = 40; });
-    const listTop = () => page.evaluate(() => document.querySelector(".ways-list").scrollTop + document.getElementById("wheelSidebarContainer").scrollTop);
-    const listAt = await listTop(), listCan = await page.evaluate(() => [".ways-list", "#wheelSidebarContainer"].some((q) => { const e = document.querySelector(q); return e.scrollHeight > e.clientHeight + 4; }));
+    await page.evaluate(() => { document.querySelector("#wheelSidebarContainer .ways-toggle-all")?.click(); const l = document.querySelector("#wheelSidebarContainer .ways-list"); (l.scrollHeight > l.clientHeight + 4 ? l : document.getElementById("wheelSidebarContainer")).scrollTop = 40; });
+    const listTop = () => page.evaluate(() => document.querySelector("#wheelSidebarContainer .ways-list").scrollTop + document.getElementById("wheelSidebarContainer").scrollTop);
+    const listAt = await listTop(), listCan = await page.evaluate(() => ["#wheelSidebarContainer .ways-list", "#wheelSidebarContainer"].some((q) => { const e = document.querySelector(q); return e.scrollHeight > e.clientHeight + 4; }));
     await surah(112); let s = await see(); await shot("page");
     check(`${at}: the surah's page fills block 2, with the list and the wheel beside it and a ← back`, s.on && s.view === "page" && s.page && s.list && s.back && s.wheelIn && s.sideways <= 0, s);
     check(`${at}: nothing on the page's bar or the wheel's bar is cut`, s.cut.length === 0 && s.bar === 0, s);
@@ -386,7 +386,7 @@ if (process.argv.includes("--prove")) {
       ["the card is not held by the block", "blocks", SRC, ".pcb-block #quranWordCardMount:not([hidden]) {", ".pcb-nothing {", "page en 1366: a word opens"],
       ["the lent parts are not put back", "blocks", SRC, "for (const [el, home] of lentHomes) home.replaceWith(el);", "", "page en 1366: leaving the blocks"],
       ["the blocks stay in the page's full screen", "page", PAGE, '(stageView === "read" && readChromeState === 0)', 'stageView === "read"', "page en 1366: the page's own full screen"],
-      ["the list jumps to its top", "page", PAGE, "if (listTop && pcBlocks?.active())", "if (false)", "page en 1366: ← from the page"],
+      ["the list jumps to its top", "blocks", SRC, "if (!seenView) requestAnimationFrame", "if (false) requestAnimationFrame", "page en 1366: ← from the page"],
     ];
     await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < P.length; i += 3) {
       const [name, key, src, from, to, want] = P[i], failed = [];
