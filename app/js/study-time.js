@@ -24,6 +24,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getActiveContext } from "./session-context.js";
 import { screensaverRunning } from "./screensaver-idle.js";
+import { takeAsmaTime } from "./asma-time.js";
 
 export const STUDY_TIME = "studyTime";
 export const STUDY_PROFILES = "studyProfiles";
@@ -214,6 +215,8 @@ async function sendPending() {
   if (!user) return;
   const uid = user.uid;
   const commits = [];
+  // J179: time counted by the Asma app on this phone (no sign-in there) joins this signed-in person's days once.
+  for (const [date, day] of takeAsmaTime()) addPending(uid, date, day);
   const days = takePending(uid);
   const touched = Object.keys(days);
   let profile = null;
