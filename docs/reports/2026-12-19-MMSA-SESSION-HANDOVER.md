@@ -14,41 +14,41 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (28 Dec 2026, about 10:30 UTC)
+## Where things stand (28 Dec 2026, about 11:40 UTC)
 
-- **Live:** v18.07 on `main`. **Next free version: 18.08** (re-read `main`).
-- **Architect:** `session_01PL2xbLcTiaB3CnKWj4BUVt` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** 📌 QR Lead 37 (`session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** is release PR #2258; read `main` for whether it is merged. **Next free version: 18.10** (re-read `main`).
+- **Architect:** `session_01PL2xbMp7z3FDcoxFFnzxcK` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **Leads:** 📌 QR Lead 38 (successor of Lead 37, `session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
-## Job register (every open job; updated 28 Dec 2026, about 10:30 UTC)
+## Job register (every open job; updated 28 Dec 2026, about 11:40 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36, then 37 builds; Architect reviews | 1a v18.01, 1b v18.06 (#2254) | 1c is PR #2252 (row below); then "Revise again" (additive field, own PR), then 1d |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 38 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09 | 1d (story, reflect, derive, ruling, share, live, numbers, scholar), QR Lead 38, from `main` once v18.09 is in; nothing built yet. Add there: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| **J198 stage 1c** (Reading, Meaning, Writing, Grammar, Journaling) | QR Lead 37 | PR #2252 (8e7a3501f) | ask QR Lead 37 to merge `main` in; then review (its Writing and Note tools must not hide the card on the PC blocks) and release |
-| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 37 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
-| J196 attempt counting | QR Lead 37 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected, then reports |
-| J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 38 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
+| J196 attempt counting | QR Lead 38 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected on Unit cards, then weekly and monthly reports |
+| J195 editable titles | QR Lead 38 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| J179 | QR Lead 38 | released v17.65 | the Owner's phone check |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | `journey-note-pane-browser` (12: "Move to…" and the folder chips: look first whether the app or the test is wrong), `note-opens-in-journey-browser` (4), pane-approach-card 3 (Juz), wheel-centre 5 (320px), wheel-fill 5, popup-home-size 2, wheel-unit-go, qr-landing-large-text, QR links-browser 1 ("QR_PAGES is exactly the pages in app/") | fix or re-baseline with reasons |
+| Red on main, all older than v18 | Architect | Looked at on 28 Dec: **no app fault found so far, the tests are out of date.** Fixed in v18.08/09: `journey-note-pane` ("Move to…" works), `ayah-action-sheet-boundary`, `note-view-decoupled`, one of 4 in `study-note-boundary`. Still red: `note-opens-in-journey-browser` (the ⋮ sheet does say Notes; the test clicks an old route), `unit-card-browser` (end-of-unit markers do show; the test's range route is old), `global-approach-card-browser` (looks for the old pull-down), `study-note-boundary` and `journey-map-boundary` (page lists older than offline notes and Hadith's notes: audit, then re-pin), `study-note-binding` (unit list lacks dua), wheel-unit-go, popup-home-size, wheel-fill 5, wheel-centre 5 (320px), pane-approach-card 3 (Juz), `read-note-pane-units-browser`, qr-landing-large-text, QR links-browser 1 | update each test to today's route, with a reason |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. #2252 (J198 1c). #2243, #2245 and #2248 are in `main` (v18.01, v18.06, v18.07): close them. The merge command is blocked by auto mode
-   each time: run it as the last call, and the Owner gets a permission question.
+1. #2258 (v18.09; it holds #2256). Auto mode blocks the merge command each time: run it as
+   the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
 4. Never run the pipeline's publish. Leave #1454.
 
-5. Testing notes: QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
+5. Testing notes: `student-device` and `lang-switch` start their own server: give each side-by-side copy its own `PORT=`. QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
    run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
    `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
 
@@ -57,6 +57,7 @@ Update this file at the end of each job and before you stop.
 - **Never move an iframe in the page: it reloads and loses typing.** A window stays where it lives and is laid over its block (`.pcb-act`; the
   `acts` list in `quranrevival.html`, `block: "approaches"` for the tree). The Map is two pages: the tree (`side=1`) and the Note window (`new=1`,
   `lazy=1` for the blank sheet); they keep in step on a BroadcastChannel (`pair`).
+- Long suites take `--part=N/M` (the three approach-card suites) or `--only=en390` (`journey-note-pane`): run 4 to 6 copies side by side.
 - Tests: `pc-blocks-browser.mjs --acts` (114) and `--map` (66), each with `--prove [--only=NAME]`, plain (147), `--look`. `QR_PC_BLOCKS=1` runs any other suite in the blocks.
 - The clone in a fresh container is shallow: `programme-ledger` then reports "not an ancestor" falsely; trust GitHub's after-merge run.
 - A fresh container has no `node_modules`: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright` (git-ignored).
@@ -208,3 +209,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.06** (2026-12-28): J198 stage 1b: Listening, Word by Word and Hifz tools.
 - **v18.07** (2026-12-28): J196: listening is counted.
 - **v18.08** (2026-12-28): Approach Card tools 1c.
+- **v18.09** (2026-12-28): Revise again.

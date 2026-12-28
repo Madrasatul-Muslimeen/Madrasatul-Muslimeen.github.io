@@ -1,4 +1,4 @@
-// Note view retirement step (a): the four shared helpers must not know the Note view exists.
+// Note view retirement step (a): the shared helpers (three since J198 stage 1a removed wireApproachEmbed) must not know the Note view exists.
 // Run from the repository root:  node tools/i18n-verify/note-view-decoupled.mjs
 // Strips both comment forms, extracts each helper (parameter list + body) by brace matching,
 // and asserts none mentions noteView, renderNoteViewNow or noteScope.
@@ -12,7 +12,7 @@ const code = src
   .replace(/\/\*[\s\S]*?\*\//g, "")
   .replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
 
-const HELPERS = ["refreshQcrDrawerSummaries", "wireApproachEmbed", "wireAsmaTrackEmbed", "wireAsmaXNoteFields"];
+const HELPERS = ["refreshQcrDrawerSummaries", "wireAsmaTrackEmbed", "wireAsmaXNoteFields"];
 const FORBIDDEN = /\b(noteView|renderNoteViewNow|noteScope)\b/;
 
 let pass = 0, fail = 0;

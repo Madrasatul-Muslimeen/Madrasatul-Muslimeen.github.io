@@ -53,3 +53,31 @@ export function addDifficulty(chunk, entryKey, mark) {
   if (list.some((x) => x.at === mark.at && x.level === mark.level)) return;
   chunk.difficulty[entryKey] = [...list, mark];
 }
+
+// PCF MSA J198 -- the Hifz tool's "Revise again" date, kept per Approach and unit in the same records chunk, as
+// `revise.<unitKey>::<trackableId>` = [{ at, on, by }]: nothing is removed (I4), the latest entry is the value, `on: null` clears it.
+
+/** The date ("YYYY-MM-DD") last chosen for one Approach on one unit, or null. */
+export function reviseOf(chunk, unitKey, trackableId) {
+  const list = chunk?.revise?.[`${unitKey}::${trackableId}`];
+  if (!Array.isArray(list) || !list.length) return null;
+  return list.reduce((last, a) => (!last || a.at >= last.at ? a : last), null)?.on ?? null;
+}
+
+/** Carries a just-saved revise date into an in-memory chunk. */
+export function addRevise(chunk, entryKey, mark) {
+  if (!chunk || !mark) return;
+  chunk.revise = chunk.revise ?? {};
+  const list = chunk.revise[entryKey] ?? [];
+  if (list.some((x) => x.at === mark.at && x.on === mark.on)) return;
+  chunk.revise[entryKey] = [...list, mark];
+}
+
+/** The local calendar day `days` days after `from` (a Date), as "YYYY-MM-DD"; `months` adds whole months instead. */
+export function dayAfter(from, { days = 0, months = 0 } = {}) {
+  const y = from.getFullYear(), m = from.getMonth() + months;
+  let d = from.getDate();
+  if (months) d = Math.min(d, new Date(y, m + 1, 0).getDate()); // 31 Jan + 1 month is the last day of February
+  const at = new Date(y, m, d + days);
+  return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+}

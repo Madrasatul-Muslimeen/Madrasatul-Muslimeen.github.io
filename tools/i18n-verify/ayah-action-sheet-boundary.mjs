@@ -770,11 +770,18 @@ function claimStatusFieldsAfter(text, anchorFnName) {
 // takeApproachForPage() (the "This page" card's own stage press) go through
 // one shared claimApproachStatus() helper instead, so THAT function is now
 // the one to compare against the Track tab's own claim button.
-check("claimApproachStatus() (shared by the Ayah Card and the This page card) and wireApproachEmbed() (the Track tab's own claim button) call claimStatus() with the identical field set", () => {
-  const text = read("app/quranrevival.html");
-  const sharedFields = claimStatusFieldsAfter(text, "claimApproachStatus");
-  const trackTabFields = claimStatusFieldsAfter(text, "wireApproachEmbed");
-  assert.deepEqual(sharedFields, trackTabFields, "the two claimStatus() calls no longer pass the same fields -- a second write path may have been introduced");
+// Until v18.00 this compared two claimStatus() calls; J198 stage 1a removed the Track tab's own one (wireApproachEmbed), so it now pins that there is only one.
+check("a Quran stage is saved by ONE call: claimStatusF() in claimApproachStatusFor(); claimStatus() itself is called only by claimStatusF() and the Asma Track tab", () => {
+  const callers = (re) => {
+    let fn = ""; const out = [];
+    for (const line of read("app/quranrevival.html").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").split("\n")) {
+      fn = /^    (?:async )?function (\w+)/.exec(line)?.[1] ?? fn;
+      if (re.test(line) && !/function claimStatus/.test(line)) out.push(fn);
+    }
+    return out;
+  };
+  assert.deepEqual(callers(/\bclaimStatusF\(/), ["claimApproachStatusFor"], "a second route saves a Quran stage");
+  assert.deepEqual(callers(/\bclaimStatus\(/), ["claimStatusF", "claimStatusF", "wireAsmaTrackEmbed"], "a new direct claimStatus() call: audit it");
 });
 
 check("takeApproachForAyah() and takeApproachForPage() both write through the shared claimApproachStatus() helper, never a second write path of their own", () => {

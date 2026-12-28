@@ -25712,3 +25712,7 @@ PCF MSA J196, built by QR Lead 36 (#2248). `js/listen-count.js`: an āyah counts
 ## v18.08 — 28 Dec 2026 (Sydney) — Approach Card tools, stage 1c (#2257)
 
 PCF MSA J198 stage 1c, built by QR Lead 37 (#2252). In `js/approach-card.js`: Reading (Tajweed colours on or off, the player), Meaning (English, Bangla, word by word), Writing (paper to write on, Clear, Save picture; nothing is kept), Grammar (a tap on a word opens its Word card) and Journaling (Write a note, Notes on this āyah, a 5 minute timer). On the PC blocks the note window opens over the card in block 3; elsewhere the card steps aside and comes back. New suite `approach-card-study-tools-browser.mjs` (348, five breaks proven). Tests: `--part=N/M` on the three Approach Card suites and `--only=` on `journey-note-pane-browser.mjs`, whose 12 old failures were the test's: it did not know the `~siyagah` mark. No Rules change.
+
+## v18.09 — 28 Dec 2026 (Sydney) — Revise again (#2258)
+
+PCF MSA J198, built by QR Lead 37 (#2256). The Approach Card's Hifz part has a "Revise again" pull-down. The date is appended to `revise.<unit>::<approach>` in the records document (`setReviseDate()` in `records.js`, `reviseOf()` in `attempts.js`): append-only, the latest entry is the value, `on: null` clears it, and a new stage never touches it. Difficulty and Revise share one save helper. Nothing reminds. Tests: `ayah-action-sheet-boundary` now pins that one call saves a Quran stage; `note-view-decoupled` follows the function removed in v18.01. No Rules change.

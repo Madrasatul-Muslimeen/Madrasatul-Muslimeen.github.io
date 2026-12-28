@@ -77,7 +77,7 @@ const SEED = `
       noteId: nid, folderId: "fold" + (i % 40), order: i, status: "active", createdAt: at, updatedAt: at });
     if (i < 450) sources.push({ _id: TID + "__src" + i, sourceLinkId: "src" + i, tenantId: TID, ownerPersonId: PID, ownerUid: UID, noteId: nid,
       sourceKind: i % 5 === 0 ? "hadith-unit" : "quran-unit", sourceKey: i % 5 === 0 ? "hadith:bukhari:" + (1 + i) : (i % 3 === 1 ? "ayah:2:255" : "ayah:" + (1 + (i % 114)) + ":" + (1 + (i % 7))),
-      relationshipKind: "origin", approachId: null, provenanceKind: "authored", status: "active", createdAt: at, updatedAt: at });
+      relationshipKind: "origin", approachId: null, provenanceKind: "study-note", status: "active", createdAt: at, updatedAt: at });
   }
   DATA.notes = notes; DATA.noteFolders = folders; DATA.notePlacements = placements; DATA.noteSources = sources;
   DATA.noteLinks = []; DATA.noteSections = []; DATA.noteTags = []; DATA.noteTagLinks = [];
