@@ -587,13 +587,13 @@ if (process.argv.includes("--prove") && process.argv.includes("--map")) { // one
     ["blocks", "a long title grows the bar", "-webkit-line-clamp: 2;", "-webkit-line-clamp: 9;", "long title"],
     ["page", "no blank sheet", 'if (!pcBlocks.holds("wheel")) openNewNoteHere({ blank: true', 'if (false) openNewNoteHere({ blank: true', "The Map opens as|stopped"],
     ["page", "the blank Note is made at once", "openNewNoteHere({ blank: true,", "openNewNoteHere({ blank: false,", "made nothing yet"],
-    ["page", "Approach leaves the tree", 'if (pcBlocks?.holds("approaches")) closeJourneyTray();', "", "Approach then shows"],
+    ["page", "Approach leaves the tree", 'if (pcBlocks?.holds("approaches")) trayMod?.closeJourneyTray();', "", "Approach then shows"],
     ["page", "an untouched blank sheet is left behind", "if (noteOpenerMod?.isBlankSheet()) noteOpenerMod.closeNewNote({ quiet: true });", "", "untouched blank"],
     ["map", "a Note opens inside the tree", "if (sideMode) { openBeside(noteId); return; }", "", "opens in block 3, and the tree"],
     ["map", "the tree is not told of a change", "function tellBeside(n) {", "function tellBeside(n) { return;", "in the tree's list at once"],
     ["map", "what was being written is dropped", "if (paneView.noteId !== null && !(await closeNewNote()))", "if (false)", "if it cannot be saved"],
     ["map", "typed letters are lost", 'document.execCommand("insertText", false, typedEarly);', "", "keeps every letter"],
-    ["page", "the tree keeps sending Notes away when narrow", "onPlace: (el, on) => setJourneySide(on)", "onPlace: () => {}", "one window and holds its own Note", null, ["journey-tray.js", tray.replace("else setJourneySide(false, ev.data.noteId);", "")]],
+    ["page", "the tree keeps sending Notes away when narrow", "onPlace: (el, on) => trayMod?.setJourneySide(on)", "onPlace: () => {}", "one window and holds its own Note", null, ["journey-tray.js", tray.replace("else setJourneySide(false, ev.data.noteId);", "")]],
   ];
   let bad = 0;
   const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7), L = only ? M.filter((m) => new RegExp(only).test(m[1])) : M;

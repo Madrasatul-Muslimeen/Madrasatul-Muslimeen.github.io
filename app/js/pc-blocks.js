@@ -57,7 +57,7 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-bar:active { cursor: grabbing; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
 .pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; line-height: 1.15; text-align: start; overflow-wrap: anywhere; cursor: inherit; }
-.pcb-title > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* a Note's long title: two lines; the Note shows it whole */
+.pcb-title.pcb-act-name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* a Note's long title: two lines; the Note shows it whole */
 .pcb-btn { flex: 0 0 40px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0.45rem; background: transparent; color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; }
 .pcb-btn:hover { background: rgba(255,255,255,0.16); }
 .pcb-title:focus-visible, .pcb-btn:focus-visible { outline: 2px solid #ecd49a; outline-offset: -3px; }
@@ -494,6 +494,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     for (const id of IDS) {
       const { el, title } = parts[id], b = state.blocks[id], name = topAct(id) ? actTitle(topAct(id)) : titles[id]();
       (title.firstElementChild ?? title.appendChild(document.createElement("span"))).textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
+      title.classList.toggle("pcb-act-name", !!topAct(id));
       title.setAttribute("aria-expanded", String(b.mode !== "min")); el.setAttribute("aria-label", name);
       set(el.querySelector('[data-pcb-do="pop"]'), b.mode === "float" ? "⊡" : "⧉", b.mode === "float" ? t("Put back in the page") : t("Pop out"), b.mode === "float");
       set(el.querySelector('[data-pcb-do="full"]'), full === id ? "🗗" : "⛶", full === id ? t("Exit full screen") : t("Full screen"), full === id);

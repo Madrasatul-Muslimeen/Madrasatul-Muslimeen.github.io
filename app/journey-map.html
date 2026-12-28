@@ -1883,7 +1883,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         tenantId: activeTenantId, ownerPersonId: selectedPersonId, noteId: note.noteId, expectedRevisionId, title, bodyHtml, actorUid: auth.currentUser.uid,
       }),
       keptOnDevice: (noteId, revisionId) => keptOnDevice(noteId, revisionId),
-      afterRevise: (n) => { renderCurrentView(); scheduleSyncScan(); if (n) { tellBeside(n); if (newMode && n.noteId === paneView.noteId) toOpener({ type: "mmsa-new-note-title", title: n.title ?? "" }); } },
+      afterRevise: (n) => { renderCurrentView(); scheduleSyncScan(); tellBeside(n); },
       status: showPageStatus,
       refresh: () => refreshAll(),
       chips: (note) => [...activeFilingFolderIds(note)].map((id) => findNodeByIdOrRole(mergedRoots(), id, null)).filter(Boolean)
@@ -4797,7 +4797,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       document.getElementById("noteLayout").before(b);
       const start = () => {
         if (!newLazy) return;
-        newLazy = false; b.disabled = true; p.textContent = t("Making your Note…");
+        newLazy = false; b.disabled = true; toOpener({ type: "mmsa-new-note-started" }); p.textContent = t("Making your Note…");
         try { selectedFolderKey = localStorage.getItem(SELECTED_FOLDER_KEY) || selectedFolderKey; } catch { /* private browsing */ }
         refreshAll().catch((error) => { console.error("[blank sheet]", error); });
       };
@@ -4822,7 +4822,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       for (const f of filings.map(unpackTimes)) { const i = allPlacements.findIndex((x) => x.placementId === f.placementId); if (i >= 0) Object.assign(allPlacements[i], f); else allPlacements.push(f); }
       return allNotes.find((x) => x.noteId === n.noteId);
     }
-    function tellBeside(n) { try { sideChannel?.postMessage({ type: "note", ...packNote(n) }); } catch (error) { console.error("[beside]", error); } }
+    function tellBeside(n) {
+      if (!n) return;
+      if (newMode && n.noteId === paneView.noteId) toOpener({ type: "mmsa-new-note-title", title: n.title ?? "" }); // the window's own name follows
+      try { sideChannel?.postMessage({ type: "note", ...packNote(n) }); } catch (error) { console.error("[beside]", error); }
+    }
     let tellTimer = 0;
     function tellBesideReload() { if (!sideChannel) return; clearTimeout(tellTimer); tellTimer = setTimeout(() => sideChannel.postMessage({ type: "reload" }), 300); }
     let reloadTimer = 0;

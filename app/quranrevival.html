@@ -8884,7 +8884,6 @@
     import { initReadWindow } from "./js/read-window.js";
     import { initAyahCardWindow, ayahCardRectJustNow } from "./js/ayah-card-window.js";
     import { placeAtHome, placeDialogAtHome } from "./js/home-window.js";
-    import { setJourneyTrayHost, setJourneySide, closeJourneyTray } from "./js/journey-tray.js"; // already loaded by account-card.js
     import { initPcBlocks } from "./js/pc-blocks.js"; // PCF MSA J199: the PC in three blocks
     import { initPopupWindow, initSideSplitter, initListCollapse, loadSideViewMode, saveSideViewMode } from "./js/note-popup.js";
     import {
@@ -10577,6 +10576,7 @@
     // Owner decision 82 -- the Surah level reads "all" (every Approach on each Ayah slice) or "one"
     // (today's view); exploreAyahIdx is the Ayah level's position among the Surah's drawn units.
     let exploreSurahMode = "all"; // "all" | "one"
+    let trayMod = null; // js/journey-tray.js, already on the page through account-card.js (J199 2d)
     let pcBlocks = null; // PCF MSA J199 (initPcBlocks, js/pc-blocks.js)
     let wheelPopupWin = null, explorePopupWin = null; // initPopupWindow() handles (audit14: refit() once the dock can be measured)
     let exploreAyahIdx = null;
@@ -14128,7 +14128,7 @@
       renderWheel(); // lay the hub out for real -- see the comment on tabReadBtn's own close branch
     }
     tabApproachBtn.addEventListener("click", () => {
-      if (pcBlocks?.holds("approaches")) closeJourneyTray(); // J199 2d: Approach shows the Approaches in block 2 again
+      if (pcBlocks?.holds("approaches")) trayMod?.closeJourneyTray(); // J199 2d: Approach shows the Approaches in block 2 again
       if (stageView === "wheel") return; // already showing -- nothing to toggle back to
       openApproachWheel();
     });
@@ -17933,7 +17933,7 @@
       acts: [
         { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close" },
         { sel: "#readNotePane", titleEl: ".rnp-title", title: (el) => el.querySelector(".rnp-title").textContent, close: ".rnp-close" },
-        { sel: "#journeyTray", block: "approaches", title: () => titleT("tab.map", t("The Map")), close: ".jt-close", onPlace: (el, on) => setJourneySide(on) }, // stage 2d: the folder tree in block 2; its Notes open in block 3
+        { sel: "#journeyTray", block: "approaches", title: () => titleT("tab.map", t("The Map")), close: ".jt-close", onPlace: (el, on) => trayMod?.setJourneySide(on) }, // stage 2d: the folder tree in block 2; its Notes open in block 3
         { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
@@ -17945,12 +17945,12 @@
     // J199 stage 2d (the Owner, 28 Dec 2026: "When the notebook is opened ... The Folder tree on the left and the Blank note block on the right"; the same day:
     // "1st block Surah list."): The Map is the folder tree in block 2 and a blank sheet in block 3, unless something is open there already.
     const mapPair = Math.random().toString(36).slice(2); // the two pages keep in step on this name; no other tab hears them
-    setJourneyTrayHost({
+    import("./js/journey-tray.js").then((m) => { trayMod = m; m.setJourneyTrayHost({
       active: () => !!pcBlocks?.active(), pair: mapPair,
       openNote: (note) => openNoteInBlock(note),
       opened: () => { if (!pcBlocks.holds("wheel")) openNewNoteHere({ blank: true, approachId: null, backLabel: t("Back") }); },
       closed: () => { if (noteOpenerMod?.isBlankSheet()) noteOpenerMod.closeNewNote({ quiet: true }); },
-    });
+    }); }).catch(() => { /* without it The Map opens as its own page, as before */ });
     pcBlocks.sync();
     [["quranWordCardMount", "wordcard"]].forEach(([mountId, geomId]) => {
       const mountEl = document.getElementById(mountId);

@@ -208,6 +208,8 @@ function onMessage(ev) {
     else say(cur.opening ? t("That Note could not be opened just now. Please try again.") : t("A new Note could not be made just now. Please try again."));
   } else if (m.type === "mmsa-new-note-count" && m.unit === cur.unitKey && Number.isFinite(m.count)) {
     cur.count = m.count; paintCount();
+  } else if (m.type === "mmsa-new-note-started") {
+    cur.blank = false; // the blank sheet is being written on
   } else if (m.type === "mmsa-new-note-title") {
     if (cur.shownTitle != null && typeof m.title === "string") { cur.shownTitle = m.title; paint(); }
   } else if (m.type === "mmsa-new-note-back") {
@@ -284,6 +286,7 @@ export function isNewNoteOpen() { return !!win && !win.hidden; }
     window open and says so in words (I15); a second ✕ closes it, the text still kept on this device as a draft. */
 export function closeNewNote({ quiet = false, thenRun = null } = {}) {
   if (!win || win.hidden) return Promise.resolve();
+  if (cur?.blank) { finishClose(!quiet, thenRun); return Promise.resolve(); } // an untouched blank sheet: nothing to save, nobody to ask
   return new Promise((resolve) => {
     let done = false;
     const end = (ok) => {
