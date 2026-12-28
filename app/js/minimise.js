@@ -168,7 +168,7 @@ let colStack = null;
 export function collapseAll({ except = null, inside = null } = {}) {
   for (const spec of WINDOWS) {
     if (spec.id === except) continue;
-    document.querySelectorAll(spec.root).forEach((root) => { if (shown(root) && root !== inside && !root.contains(inside)) collapseWindow(root, spec); });
+    document.querySelectorAll(spec.root).forEach((root) => { if (shown(root) && !root.matches(".pcb-act") /* J199: it is block 3's, not a window over the page */ && root !== inside && !root.contains(inside)) collapseWindow(root, spec); });
   }
 }
 
@@ -195,6 +195,7 @@ onAppLangChange(relabel); // audit 47 langmin
 /** Bring a minimised window back (also called by a window's own "open" code, so opening it again shows it). */
 export function restoreWindow(el) {
   if (!el) return;
+  el.dispatchEvent(new CustomEvent("mm-window-open", { bubbles: true })); // J199: in the PC blocks it comes to the front of block 3
   const target = [...minimised.keys()].find((k) => k === el || k.contains(el) || el.contains?.(k)) ?? null;
   if (!target) return;
   const { chip, spec } = minimised.get(target);

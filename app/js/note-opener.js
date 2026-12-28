@@ -154,6 +154,7 @@ function build() {
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || !win || win.hidden) return;
     if (!attachEl.hidden) { e.preventDefault(); closeAttach({ restore: true }); return; }
+    if (win.classList.contains("pcb-act")) return; // J199: in the PC blocks Esc is block 3's (pc-blocks.js)
     closeNewNote();
   });
   window.addEventListener("message", onMessage);

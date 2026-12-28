@@ -100,7 +100,7 @@ function build() {
   document.body.appendChild(tray);
   onAppLangChange(relabel); // audit 47 langtray
   window.addEventListener("resize", apply);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tray.hidden) closeJourneyTray(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tray.hidden && !tray.classList.contains("pcb-act") /* J199: block 3 answers Esc */) closeJourneyTray(); });
 }
 
 /** Audit part 47 (PCF MSA J29): quranrevival.html switches language IN PLACE. The window's bar is painted once and the page
