@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.04 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2c (#2251): on a PC the Note, the Notes pane, the Writing sheet and the Poster open in block 3, with ← back to the wheel.
+
 **Previous milestone: v18.03 on `main`** (28 Dec 2026 Sydney, shown with that date). J197 (#2249): a bookmark of a page, sūrah, rukūʿ, juz or ḥizb opens the whole unit, with that unit still chosen.
 
 **Previous milestone: v18.02 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2b (#2247): on a PC a sūrah opens its page in block 2, a word or āyah opens its card there with ←, and the wheel in block 3 follows at once.
