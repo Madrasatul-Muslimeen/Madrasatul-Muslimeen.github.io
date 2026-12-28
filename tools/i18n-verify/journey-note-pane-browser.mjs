@@ -12,6 +12,9 @@ function check(name, ok, detail = "") {
   if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name}${detail ? `\n        ${detail}` : ""}`); }
 }
 
+// --only=en390 runs one language and width of the main block (en|bn, 390|820|1280), so six copies can run side by side.
+const ONLY = (process.argv.find((x) => x.startsWith("--only=")) || "").slice(7);
+if (ONLY && !/^(en|bn)(390|820|1280)$/.test(ONLY)) throw new Error(`unknown --only=${ONLY}`);
 const LONG_TITLE = "A deliberately long Note title that a real tenant might really write down";
 // Alpha{n1 (two filings: Alpha and Beta), n2, n3 (2 headings)}, Beta{} > BetaKid{n4}, Gamma{g1..g14} (so the list scrolls), Delta{nD}.
 const SEED = `
@@ -93,6 +96,7 @@ async function closePane(page, wide) {
 
 for (const lang of ["en", "bn"]) {
   for (const width of [390, 820, 1280]) {
+    if (ONLY && ONLY !== `${lang}${width}`) continue;
     const tag = `${lang} ${width}px`;
     const wide = width >= 1200;
     const ctx = await newContext(browser, { appLang: lang, viewport: { width, height: 900 }, extraSeedJs: SEED });
@@ -229,14 +233,15 @@ for (const lang of ["en", "bn"]) {
     await page.click("#folderPicker [data-picker-cancel]");
     check(`${tag}: Copy to… from the pane — a placement is created and NO note is written`, w1.some((w) => w.col === "notePlacements" && w.op !== "update") && !w1.some((w) => w.col === "notes"), JSON.stringify(w1.map((w) => `${w.col}:${w.op}`)));
     check(`${tag}: Copy to… — the confirmation line is shown${lang === "bn" ? " in Bangla" : ""}`, lang === "bn" ? hasBn(copiedStatus) : /filed in/i.test(copiedStatus), copiedStatus);
-    check(`${tag}: the chips now show the extra folder`, JSON.stringify(await page.$$eval("[data-pane-chip]", (c) => c.map((x) => x.dataset.paneChip).sort())) === '["fA","fD"]');
+    // "~siyagah" is the "in step with Mapping My Journey" mark, drawn as a chip since MSA J112 (d) D2; it is not a folder.
+    check(`${tag}: the chips now show the extra folder`, JSON.stringify(await page.$$eval("[data-pane-chip]", (c) => c.map((x) => x.dataset.paneChip).sort())) === '["fA","fD","~siyagah"]');
     await resetWrites(page);
     await openMenu(page); await page.click("[data-pane-menu] [data-pane-move]");
     await page.waitForSelector("#folderPicker");
     await page.click('#folderPicker [data-pick="fBk"]'); await settle(page);
     const w2 = await writes(page);
     check(`${tag}: Move to… from the pane — filed in the new folder and gone from the old, no note written`,
-      JSON.stringify(await page.$$eval("[data-pane-chip]", (c) => c.map((x) => x.dataset.paneChip).sort())) === '["fBk","fD"]' && w2.length > 0 && !w2.some((w) => w.col === "notes"));
+      JSON.stringify(await page.$$eval("[data-pane-chip]", (c) => c.map((x) => x.dataset.paneChip).sort())) === '["fBk","fD","~siyagah"]' && w2.length > 0 && !w2.some((w) => w.col === "notes"));
 
     // ---- A folder chip opens that folder in the tree (ancestors expanded, scrolled into view) -----
     await page.click('[data-pane-chip="fBk"]');

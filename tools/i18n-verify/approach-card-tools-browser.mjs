@@ -75,8 +75,14 @@ const measure = (page) => page.evaluate((card) => {
 const home = (page) => page.evaluate(() => ["audioControls", "drillControls", "recitationOfflineBox"].every((i) => document.getElementById(i)?.parentElement?.id === "listeningCard"));
 
 const WIDTHS = [360, 390, 768, 1100, 1366, 1920];
+// --part=2/4 runs every 4th block from the 2nd, so copies run side by side finish in about a minute. Without it, everything runs.
+const [PART, PARTS] = ((process.argv.find((x) => x.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+if (!(PART >= 1 && PART <= PARTS)) throw new Error("--part=N/M needs 1 <= N <= M");
+let blockNo = 0;
+const mine = () => blockNo++ % PARTS === PART - 1;
 for (const lang of ["en", "bn"]) {
   for (const width of WIDTHS) {
+    if (!mine()) continue;
     for (const fam of ["listen", "listenm", "hifz", "wbw"]) {
       const tag = `[${fam} ${lang} ${width}]`;
       const deep = lang === "en" && width === 390;
@@ -232,6 +238,7 @@ for (const lang of ["en", "bn"]) {
 // J199: on a PC with the three blocks the same tools open in the third block, not over the page.
 card = '[data-pcb="wheel"] [data-approach-card]';
 for (const [lang, width] of [["en", 1100], ["en", 1366], ["bn", 1920]]) {
+  if (!mine()) continue;
   for (const fam of ["listen", "hifz", "wbw"]) {
     const tag = `[block 3: ${fam} ${lang} ${width}]`;
     try {

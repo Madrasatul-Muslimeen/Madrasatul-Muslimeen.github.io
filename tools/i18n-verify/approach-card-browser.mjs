@@ -81,8 +81,14 @@ const state = (page) => page.evaluate((card) => {
 const writes = (page) => page.evaluate(() => (window.__stubWriteData || []).filter((w) => w.col === "records"));
 const back = async (page) => { await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click()); await page.waitForTimeout(900); };
 
+// --part=2/4 runs every 4th block from the 2nd, so copies run side by side finish in about a minute. Without it, everything runs.
+const [PART, PARTS] = ((process.argv.find((x) => x.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+if (!(PART >= 1 && PART <= PARTS)) throw new Error("--part=N/M needs 1 <= N <= M");
+let blockNo = 0;
+const mine = () => blockNo++ % PARTS === PART - 1;
 for (const lang of ["en", "bn"]) {
   for (const width of [360, 390, 768, 1100, 1366, 1920]) {
+    if (!mine()) continue;
     const tag = `[${lang} ${width}]`;
     try {
       const { ctx, page, errors } = await open(lang, width);
@@ -112,6 +118,7 @@ for (const lang of ["en", "bn"]) {
 
 // ---- what it does ----
 for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
+  if (!mine()) continue;
   const tag = `[${lang} ${width} use]`;
   try {
     const { ctx, page, errors } = await open(lang, width);
@@ -212,6 +219,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
 
 // ---- the Notes pane's Track tab carries the same card ----
 for (const [lang, width] of [["bn", 390], ["en", 1280]]) {
+  if (!mine()) continue;
   const tag = `[${lang} ${width} pane]`;
   try {
     const { ctx, page, errors } = await open(lang, width);

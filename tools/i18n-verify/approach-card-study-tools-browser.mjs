@@ -68,7 +68,10 @@ const ink = (page, card) => page.evaluate((c) => { const p = document.querySelec
 const RUNS = [];
 for (const lang of ["en", "bn"]) for (const width of [360, 390, 768, 1100, 1366, 1920]) RUNS.push([lang, width, false]);
 for (const width of [1100, 1366, 1920]) RUNS.push([width === 1920 ? "bn" : "en", width, true]);
-for (const [lang, width, pc] of RUNS) {
+// --part=2/4 runs every 4th width block from the 2nd, so four copies side by side finish in under a minute.
+const [PART, PARTS] = ((process.argv.find((x) => x.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+if (!(PART >= 1 && PART <= PARTS)) throw new Error("--part=N/M needs 1 <= N <= M");
+for (const [lang, width, pc] of RUNS.filter((_, n) => n % PARTS === PART - 1)) {
   const card = pc ? '[data-pcb="wheel"] [data-approach-card]' : '[data-approach-card="over"]';
   for (const fam of ["recite", "meaning", "write", "grammar", "journal"]) {
     const tag = `[${pc ? "block 3 " : ""}${fam} ${lang} ${width}]`;
