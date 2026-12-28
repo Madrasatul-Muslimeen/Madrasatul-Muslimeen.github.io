@@ -261,6 +261,20 @@ export async function recordAttempt(db, { tenantId, personId, subjectId, unitKey
   return { entryKey, attempt };
 }
 
+/**
+ * PCF MSA J198 -- the Approach Card's "How hard is it for you?": one difficulty mark for one Approach on one unit, or `level: null`
+ * to take it off. Append-only (I4): the latest entry is the value. It never changes a status and is not an attempt.
+ */
+export async function setDifficulty(db, { tenantId, personId, subjectId, unitKey, trackableId, level, byPersonId, uid }) {
+  const docId = recordsDocId(tenantId, personId, chunkKeyFor(unitKey, subjectId));
+  const entryKey = `${unitKey}::${trackableId}`;
+  const mark = { at: new Date().toISOString(), level: level ?? null, by: byPersonId ?? null };
+  const snap = await getDoc(doc(db, TENANT.RECORDS, docId));
+  if (snap.exists()) await updateDocument(db, TENANT.RECORDS, docId, { [`difficulty.${entryKey}`]: arrayUnion(mark), tenantId, personId });
+  else await createDocument(db, TENANT.RECORDS, docId, { tenantId, personId, difficulty: { [entryKey]: [mark] } }, uid);
+  return { entryKey, mark };
+}
+
 /** Explicit confirm by a teacher/guardian/prime/owner (or self). Freezes confirmedStatus at whatever claimedStatus is right now (I6). */
 export async function confirmEntry(db, { tenantId, personId, chunkKey, entryKey, confirmedByPersonId }) {
   const docId = recordsDocId(tenantId, personId, chunkKey);

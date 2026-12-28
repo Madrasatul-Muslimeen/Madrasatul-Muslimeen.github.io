@@ -1437,44 +1437,6 @@
   #approachLockHost .al-go { width: 100%; border: 0; background: #1F3A6E; color: #fff; font-size: 0.95rem; font-weight: 600; }
   #approachLockHost .al-x { position: absolute; top: 6px; right: 6px; min-width: 44px; border: 0; background: transparent; color: #4a5568; font-size: 1.1rem; }
   #approachLockHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
-  /* The Approach Walk (the Owner, 3 Dec 2026): question, ways, check, record -- one Approach, one unit, one screen at a time. */
-  #approachWalkHost .aw-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
-  #approachWalkHost .aw-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 560px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: grid; gap: 10px; min-width: 0; }
-  #approachWalkHost .aw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  #approachWalkHost .aw-head h4 { margin: 0; font-size: 1.05rem; color: #1F3A6E; overflow-wrap: anywhere; }
-  /* QR B5: the title IS the Approach pull-down -- the title's own face (bold navy, 1.05rem), at least 44px to tap, never wider than the head */
-  #approachWalkHost .aw-head .aw-title { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 1.05rem; font-weight: 700; color: #1F3A6E; padding: 0 10px; text-overflow: ellipsis; }
-  /* QR B5: the Unit row where the chip was -- one pill-tinted row of small labelled pull-downs that wrap as whole fields */
-  #approachWalkHost .aw-unitpick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; min-width: 0; background: #e8eef7; border-radius: 14px; padding: 6px 10px 8px; }
-  #approachWalkHost .aw-upick { display: grid; gap: 2px; font-size: 0.72rem; font-weight: 600; color: #4a5568; flex: 0 1 auto; min-width: 0; }
-  #approachWalkHost .aw-upick-surah { flex: 1 1 9rem; }
-  #approachWalkHost .aw-upick select { width: 100%; }
-  #approachWalkHost button { font-family: 'Inter', sans-serif; font-size: 0.9rem; min-height: 44px; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; cursor: pointer; padding: 0 14px; }
-  #approachWalkHost button.aw-primary { background: #1F3A6E; color: #fff; font-weight: 600; }
-  #approachWalkHost button.aw-link { border: 0; background: transparent; text-decoration: underline; color: #4a5568; }
-  #approachWalkHost a.aw-stumble { display: flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; font-weight: 600; text-decoration: none; padding: 6px 14px; text-align: center; overflow-wrap: anywhere; }
-  #approachWalkHost a.aw-stumble:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
-  #approachWalkHost button:focus-visible { outline: 3px solid #b8892b; outline-offset: 2px; }
-  #approachWalkHost .aw-x { min-width: 44px; }
-  #approachWalkHost select { min-height: 40px; max-width: 100%; min-width: 0; border-radius: 10px; border: 1px solid #1F3A6E; background: #fff; color: #1F3A6E; font-size: 0.9rem; padding: 0 8px; }
-  #approachWalkHost .aw-nav select { flex: 1 1 6rem; }
-  /* QR A2 (the Owner, 5 Dec 2026): beside the "Ayah N" pill, three ways to the āyah itself; the three keep one row and wrap under the pill as a group */
-  #approachWalkHost .aw-unitrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
-  #approachWalkHost .aw-go { display: flex; gap: 6px; flex: 0 1 auto; min-width: 0; }
-  #approachWalkHost .aw-go button { min-height: 44px; padding: 0 10px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
-  #approachWalkHost .aw-dots { display: flex; gap: 5px; } #approachWalkHost .aw-dots i { flex: 1; height: 6px; border-radius: 3px; background: #d6dbe4; } #approachWalkHost .aw-dots i.on { background: #1F3A6E; }
-  #approachWalkHost .aw-lbl { font-size: 0.75rem; letter-spacing: .05em; text-transform: uppercase; color: #5a6578; font-weight: 600; }
-  #approachWalkHost .aw-q { font-size: 1.15rem; font-weight: 600; margin: 2px 0; text-wrap: balance; }
-  #approachWalkHost .aw-ar { font-family: var(--arabic-font, 'Amiri', serif); font-size: 1.8rem; line-height: 1.9; text-align: center; direction: rtl; margin: 2px 0; }
-  #approachWalkHost .aw-ar.aw-covered { filter: blur(8px); cursor: pointer; }
-  #approachWalkHost .aw-tr { text-align: center; color: #4a5568; margin: 0; font-size: 0.9rem; }
-  #approachWalkHost .aw-step { background: #e8eef7; border-radius: 10px; padding: 12px; }
-  #approachWalkHost .aw-tool { display: inline-block; margin-top: 6px; font-size: 0.78rem; color: #8a5a00; font-weight: 600; }
-  #approachWalkHost .aw-nav { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
-  #approachWalkHost .aw-stages { display: grid; gap: 8px; }
-  #approachWalkHost .aw-stages button { text-align: start; font-weight: 600; }
-  #approachWalkHost .aw-saved { background: #1F3A6E; color: #fff; border-radius: 10px; padding: 10px 12px; font-weight: 600; }
-  #approachWalkHost .aw-result { margin: 0; color: #8a3b12; font-size: 0.85rem; min-height: 1em; }
   .aa-veil { position: fixed; inset: 0; background: rgba(10,16,30,.55); display: flex; align-items: flex-end; justify-content: center; z-index: 1000; }
   .aa-sheet { background: #fbf8f0; color: #1c2433; width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -8px 30px rgba(0,0,0,.25); box-sizing: border-box; }
   .aa-sheet h4 { font-size: 1.1rem; font-weight: 700; color: #1F3A6E; margin: 0 0 2px; overflow-wrap: anywhere; }
@@ -5354,16 +5316,7 @@
      computer) the Approach pull-down, "Surah 2, Ayah 158" and the 👥 pill share one line; where it has not (a phone), the
      Approach pull-down takes the whole first line, never cut, and "Surah 2, Ayah 158" (left) and 👥 (right) share the next.
      Without a card (no Approach to show) the sentence stays. Scoped to the pane: the Unit card and Asma keep their header. */
-  .rnp-track > p:has(+ .rnp-approach-card .way-embed) { display: none; }
-  .rnp-track .way-embed-header { flex-wrap: wrap; gap: 0.5rem 0.6rem; }
-  .rnp-track .way-embed-header .note-approach-wrap { flex: 1 1 18rem; min-width: 0; }
-  .rnp-track .way-embed-header .note-approach-select { min-height: 40px; }
-  .rnp-track .way-embed-ref { flex: 0 1 auto; min-width: 0; }
-  /* A very long name shortens with "…" inside the pill (the whole name is in its list) rather than push it off the card or
-     onto a third line: its basis is 0 (so it always joins the ref's line), and it grows back to its own width first (grow 100). */
-  .rnp-track .way-embed-header .assign-trigger-wrap { flex: 100 1 0; min-width: 4.5rem; max-width: max-content; margin-left: auto; }
-  .rnp-track .way-embed-header .assign-trigger { min-height: 40px; max-width: 100%; box-sizing: border-box; }
-  .rnp-track .way-embed-header [data-assign-trigger-label] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .rnp-track > p:has(+ .rnp-approach-card [data-approach-card]) { display: none; } /* J198: the Approach Card says what it is */
 
   /* "Assign to" -- one Claim recorded for several people at once. A compact
      dropdown pinned top-right of the card (Track/way-modal.js) rather than a
@@ -8908,8 +8861,8 @@
     import { getTrackables, syncUnneditedTrackableNames, tenantOwnsSections, sectionsFromTenantDoc, approachListTitleFromTenantDoc } from "./js/catalogue.js";
     import { groupApproachesBySection } from "./js/approach-sections.js";
     import { buildUnitKey, parseUnitKey, unitKeyLabel, STATUSES, rukuIndexInSurah, localRukuIndexFromTable, statusLabelsById, statusLabel } from "./js/unit-keys.js";
-    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt } from "./js/records.js";
-    import { attemptSummary, addAttempt } from "./js/attempts.js";
+    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt, setDifficulty } from "./js/records.js";
+    import { attemptSummary, addAttempt, attemptDates, difficultyOf, addDifficulty } from "./js/attempts.js";
     import { weekKeyFor, logActivity } from "./js/activity.js";
     // MAP Phase 4 (P4-D) -- Study interactions to ADR-008 Activity evidence.
     // Evidence goes to its own subcollection; nothing here touches the legacy
@@ -9044,7 +8997,7 @@
     // Card "This āyah ⋯") and its one new action, filing this reader's own
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
-    import { walkFor, walkScreens, walkMove, walkNeedsAyahChoice } from "./js/approach-walk.js";
+    import { createApproachCard } from "./js/approach-card.js";
     import { isStumblePublic } from "./js/stumble-gate.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
     import { INTENTION_CSS, getIntentionMode, setIntentionMode, getClosedDay, markClosedToday, shouldShowIntention, intentionCardHtml, intentionSettingHtml, wireIntention, localDay } from "./js/intention-reminder.js";
@@ -9138,7 +9091,7 @@
     import { ayahIndexer, rowSpan, spanToCoverage, textWeigher, layoutRing, clipSpan, LANDING_RING_ORDER } from "./js/unit-rings.js";
     import {
       renderGuideTab, renderTrackTab, renderBreakdownTab, renderCoverageTab,
-      renderWayModalShell, attachWayModalHandlers, renderWayEmbed, attachWayEmbedHandlers,
+      renderWayEmbed, attachWayEmbedHandlers,
       renderAssignDropdown, wireAssignDropdown, checkedAssignees, buildClaimResultMessage,
     } from "./js/way-modal.js";
     import {
@@ -9565,7 +9518,6 @@
     const mushafPageRef = document.getElementById("mushafPageRef"); // issue #322 -- Mushaf's own top-bar Surah/āyāt reference
     const readBarRecordBtn = document.getElementById("readBarRecordBtn"); // issue #428
     const wayModalOverlay = document.getElementById("wayModalOverlay");
-    const wayModalMount = document.getElementById("wayModalMount");
 
     const unitTypeSelect = document.getElementById("unitTypeSelect");
     const rangeControls = document.getElementById("rangeControls");
@@ -11303,7 +11255,7 @@
       // reading screen shows an empty number cell for those three units.
       syncReadPickers();
       syncWheelUnitPalette(); // and the Approach view's copy, for the same reason
-      syncWalkUnitPickers(); // QR B5: and the Approach walk card's Unit row, when the card is open
+      syncApproachCardPickers(); // and the open Approach Card's Unit row
     }
 
     /** What the chosen unit covers, in words. The owner's own rule for a unit
@@ -12568,16 +12520,8 @@
         openLandingSectionFor(key);
         currentTrackableId = key;
         trackableSelect.value = key;
-        // The Owner, 3 Dec 2026: the six reading Approaches open their WALK on the unit on screen ("Skip to record" jumps to the record screen).
-        if (walkFor(key)) { openApproachWalk(key, t("Back to the Approach wheel"), openApproachWheel); return; }
-        // 30 Sep 2026, Owner: "Clicking on the approach slice at the landing
-        // wheel brings here, asking for another click. Why not straight to the
-        // view it is meant for?" A slice (or list row) means THIS Approach on
-        // THIS unit, so its Track card opens already unfolded, the tapped
-        // Approach chosen, and scrolled into view -- no second click. Reading
-        // the unit stays one tap away ("Open in Read"), as before.
-        // Decision 95 (R3a): the card is the Notes pane's Track tab now, not the Note view.
-        openApproachCardInPane(key, t("Back to the Approach wheel"), openApproachWheel);
+        // J198 (the Owner, 28 Dec 2026): every slice or list row opens the ONE Approach Card for that Approach on the unit on screen.
+        openApproachCard(key, t("Back to the Approach wheel"), openApproachWheel);
       };
       if (show !== "all") attachScopedWheelClickHandler(wheelContainer, jumpToApproach);
 
@@ -13155,7 +13099,7 @@
       }
       host.innerHTML = landingRingPanelHtml;
       host.querySelector('[data-ring-action="take"]')?.addEventListener("click", () => {
-        openApproachCardInPane(landingRingPickedId, t("Back to the Approach wheel"), openApproachWheel);
+        openApproachCard(landingRingPickedId, t("Back to the Approach wheel"), openApproachWheel);
       });
       host.querySelector('[data-ring-action="explore"]')?.addEventListener("click", async () => {
         changeCurrentTrackable(landingRingPickedId);
@@ -14102,118 +14046,209 @@
     });
 
     // -----------------------------------------------------------------------
-    // The Approach Walk (the Owner, 3 Dec 2026, "build the full step-by-step walk"; demo https://claude.ai/artifact/STvswEaEVgkNcDbX6U93s9).
-    // Tapping an Approach on the wheel walks it on the unit on screen: the QUESTION it answers, the WAYS to study it, the CHECK, then RECORD your stage
-    // (the same call the Track card uses). "Skip to record" jumps to the last screen; ✕ goes back to where the reader came from.
-    // The content is app/js/approach-walk.js; Arabic Writing keeps opening the Writing sheet (the Owner, 6 Oct 2026).
+    // PCF MSA J198 stage 1a -- the ONE Approach Card (js/approach-card.js; content js/approach-tools.js; demo docs/demos/approach-card-demo.html).
+    // It replaces the Approach Walk sheet and the "Track this unit" card: every way into either opens it. This page only hands it what it
+    // reads and writes (`approachCardHost`) -- every record goes through the same calls the cards always used.
     // -----------------------------------------------------------------------
-    const approachWalkHost = document.createElement("div");
-    approachWalkHost.id = "approachWalkHost";
-    document.body.appendChild(approachWalkHost);
-    let approachWalk = null; // { approachId, at, saved, covered, backLabel, back }
-    function closeApproachWalk() { approachWalk = null; approachWalkHost.innerHTML = ""; }
-    const walkText = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
-    function paintApproachWalk(resultText = "") {
-      const w = approachWalk;
-      const walk = w && walkFor(w.approachId);
-      if (!walk) { closeApproachWalk(); return; }
-      const screens = walkScreens(walk), screen = screens[w.at], info = currentUnitInfo();
-      const tr = quranTrackables.find((x) => x.id === w.approachId);
-      // The Owner, 5 Dec 2026: the Approach AND the Unit can be chosen again in the walk's own header.
-      const approachOpts = quranTrackables.filter((x) => walkFor(x.id)).map((x) => `<option value="${escapeHtml(x.id)}"${x.id === w.approachId ? " selected" : ""}>${escapeHtml(exploreApproachName(x))}</option>`).join("");
-      // QR B5 (the Owner, 13 Dec 2026, tick "B: pull-downs in place"): the TITLE is the Approach pull-down, and the unit chip is a row of the
-      // Unit pull-downs (Study Unit, its number, Surah, Ayah / From / To). Each mirrors the canonical Study-options control (the same shape as the
-      // Choose a Unit panel's WHEEL_HUB_MIRRORS): a change sets that control and re-fires its own change, then the card re-draws for the new choice.
-      const headHtml = `<div class="aw-head"><select class="aw-title" data-aw-approach aria-label="${escapeHtml(t("Approach"))}">${approachOpts}</select><button type="button" class="aw-x" data-aw="leave" aria-label="${escapeHtml(t("Leave the walk"))}">✕</button></div>`;
-      const unitPickersHtml = walkUnitPickersHtml();
-      // PCF MSA J167 (the Owner, 24 Dec 2026, Word by Word on a Page unit: "Enable Approach by page"; ticked "Open the whole page"): on a Page unit
-      // the card offers "Study this page" instead of the āyah choice. It opens that page in Read on with the words under every āyah, with
-      // "Back to the walk"; from then on the walk goes on over the page itself (w.pageStudy holds the page's unit key) and records for the page.
-      const pageStudy = info.unitType === "page" && w.pageStudy === info.unitKey;
-      if (info.unitType === "page" && !pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {
-        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">${headHtml}
-          ${unitPickersHtml}
-          <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("This page"))}</div>
-          <p class="aw-q">${escapeHtml(t("Word by Word on the whole page: every āyah, with its words under it."))}</p>
-          <div class="aw-nav"><span></span><button type="button" class="aw-primary" data-aw="studypage">${escapeHtml(t("Study this page"))}</button></div></div></div>`;
-        return;
-      }
-      if (!pageStudy && walkNeedsAyahChoice(walk, info.unitType)) {
-        // Word by Word studies ONE āyah's words at a time: choose which āyah of the unit, then walk it.
-        const [from, to] = currentUnitAyahBounds();
-        const opts = (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => `<option value="${a.ayah}"${a.ayah === currentAyahNum ? " selected" : ""}>${escapeHtml(num(a.ayah))}</option>`).join("");
-        approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">${headHtml}
-          ${unitPickersHtml}
-          <div class="aw-lbl" data-aw-choose-title>${escapeHtml(t("Choose an āyah"))}</div>
-          <p class="aw-q">${escapeHtml(t("Word by Word studies one āyah at a time. Which āyah of this unit?"))}</p>
-          <div class="aw-nav"><select data-aw-ayah aria-label="${escapeHtml(t("Choose an āyah"))}">${opts}</select><button type="button" class="aw-primary" data-aw="pickayah">${escapeHtml(t("Study this āyah"))}</button></div></div></div>`;
-        return;
-      }
-      const ay = info.unitType === "ayah" ? currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum) : null;
-      const way = screen.kind === "way" ? walk.steps[screen.index - 1] : null;
-      const covers = !!way?.coversText && w.covered;
-      const trText = ay ? (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) : "";
-      const text = ay && screen.kind !== "record" ? `<p class="aw-ar${covers ? " aw-covered" : ""}" lang="ar" ${way?.coversText ? 'data-aw="uncover" tabindex="0"' : ""}>${escapeHtml(ay.uthmaniText ?? "")}</p>${covers ? `<p class="aw-tr">${escapeHtml(t("Tap to uncover"))}</p>` : (trText ? `<p class="aw-tr">${escapeHtml(trText)}</p>` : "")}` : "";
-      let body = "", nav = "";
-      if (screen.kind === "question") body = `<div class="aw-lbl">${escapeHtml(t("The question"))}</div><p class="aw-q">${escapeHtml(walkText(walk.question))}</p>`;
-      else if (screen.kind === "way") body = `<div class="aw-lbl">${escapeHtml(t("Step {n}", { n: num(screen.index) }))}</div><div class="aw-step"><b>${escapeHtml(walkText(way.text))}</b><br><span class="aw-tool">${escapeHtml(t("Opens: {tool}", { tool: walkText(way.tool) }))}</span></div>${way.opensWordCard && ay?.words?.length ? `<button type="button" class="aw-primary" data-aw="wordcard">${escapeHtml(t("Open the Word Card"))}</button>` : ""}${way.opensStumble && isStumblePublic() ? `<a class="aw-stumble" data-aw-stumble href="./stumble.html?back=1">${escapeHtml(walkText(way.opensStumble))}</a>` : ""}`; // Stumble to Unlock link: only once the Owner approves it (stumble-gate.js); back=1 = the way back
-      else if (screen.kind === "check") body = `<div class="aw-lbl">${escapeHtml(t("The check"))}</div><p class="aw-q">${escapeHtml(walkText(walk.check))}</p>`;
-      else {
-        const labels = statusLabelsById();
-        if (w.saved !== null) {
-          const nextOk = info.unitType === "ayah" && currentSurahData?.ayahs?.some((a) => a.ayah === currentAyahNum + 1);
-          body = `<div class="aw-saved" data-aw-saved>${escapeHtml(t("Saved as {stage}", { stage: labels[w.saved] ?? w.saved }))}</div><div class="aw-lbl">${escapeHtml(t("What next?"))}</div><div class="aw-stages">${nextOk ? `<button type="button" data-aw="nextayah">${escapeHtml(t("Same Approach on the next āyah"))}</button>` : ""}<button type="button" data-aw="another">${escapeHtml(t("Another Approach"))}</button><button type="button" data-aw="reading">${escapeHtml(t("Back to reading"))}</button></div>`;
+    const approachCardOverlay = createApproachCard(approachCardHost());
+    let approachCardPane = null; // the same card, mounted in the Notes pane's Track tab (created on first use)
+    function approachCardHost() {
+      const chunkKnown = (info) => {
+        if (info.chunkKey === "subject_quran") return quranSubjectChunkReady() ? (quranSubjectChunk ?? null) : undefined;
+        if (info.chunkKey === `surah_${currentSurahNum}`) return currentChunkLoadedFor === `${selectedPersonId}::${info.chunkKey}` ? (currentChunk ?? null) : undefined;
+        const n = Number(info.chunkKey.slice("surah_".length));
+        return unitCardChunksBySurah.has(n) ? (unitCardChunksBySurah.get(n) ?? null) : undefined;
+      };
+      const loadChunk = async (info) => {
+        if (!selectedPersonId) return;
+        if (info.chunkKey === "subject_quran") await ensureQuranSubjectChunk();
+        else if (info.chunkKey === `surah_${currentSurahNum}`) await refreshChunkAndWheel();
+        else await ensureSurahChunkForUnitCard(Number(info.chunkKey.slice("surah_".length)));
+      };
+      /** After a write: read the chunk the record landed in again, then carry the written value into memory (the read may lag). */
+      const refreshAfterWrite = async (info, patch) => {
+        if (info.chunkKey === "subject_quran") {
+          await ensureQuranSubjectChunk({ force: true });
+          if (!quranSubjectChunk) quranSubjectChunk = { entries: {} };
+          patch(quranSubjectChunk);
+        } else if (info.chunkKey === `surah_${currentSurahNum}`) {
+          await refreshChunkAndWheel();
+          if (!currentChunk) currentChunk = { entries: {} };
+          patch(currentChunk);
         } else {
-          const stages = approachStageIdsFor(viewerCanConfirmProgress());
-          body = `<div class="aw-lbl" data-aw-record-title>${escapeHtml(t("Record your stage"))}</div><div class="aw-stages">${stages.map((sid) => `<button type="button" data-aw-stage="${sid}" style="${stageColourStyle(sid)}">${escapeHtml(labels[sid] ?? sid)}</button>`).join("")}</div>`;
+          const n = Number(info.chunkKey.slice("surah_".length));
+          unitCardChunksBySurah.delete(n);
+          await ensureSurahChunkForUnitCard(n);
+          const chunk = unitCardChunksBySurah.get(n) ?? { entries: {} };
+          patch(chunk);
+          unitCardChunksBySurah.set(n, chunk);
         }
-      }
-      if (screen.kind === "record") nav = w.saved === null ? `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button></div>` : "";
-      else if (screen.kind === "check") nav = `<div class="aw-nav"><button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button><button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Yes"))}</button></div><div class="aw-nav"><button type="button" class="aw-link" data-aw="notyet">${escapeHtml(t("Not yet"))}</button><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
-      else nav = `<div class="aw-nav">${w.at > 0 ? `<button type="button" data-aw="prev">${escapeHtml(t("Back"))}</button>` : "<span></span>"}<button type="button" class="aw-primary" data-aw="next">${escapeHtml(t("Next"))}</button></div><div class="aw-nav"><span></span><button type="button" class="aw-link" data-aw="skip">${escapeHtml(t("Skip to record"))}</button></div>`;
-      approachWalkHost.innerHTML = `<div class="aw-veil" data-aw-veil><div class="aw-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(titleT("approach.take", t("Take an Approach")))}">
-        ${headHtml}
-        ${unitPickersHtml}${ay ? `<div class="aw-unitrow">${walkGoButtonsHtml()}</div>` : ""}${pageStudy ? `<div class="aw-unitrow"><span class="aw-go"><button type="button" data-aw-go="page" aria-label="${escapeHtml(t("Study this page"))}" title="${escapeHtml(t("Study this page"))}"><span aria-hidden="true">📖</span>${escapeHtml(t("Study this page"))}</button></span></div>` : ""}
-        <div class="aw-dots" aria-hidden="true">${screens.map((_, i) => `<i class="${i <= w.at ? "on" : ""}"></i>`).join("")}</div>
-        ${text}${body}<p class="aw-result" role="alert" data-aw-result>${escapeHtml(resultText)}</p>${nav}</div></div>`;
-      if (screen.kind === "record" && w.saved === null) mountClaimForPicker(approachWalkHost, "[data-aw-record-title]"); // 👥 who this records for
-      (approachWalkHost.querySelector(".aw-primary") ?? approachWalkHost.querySelector("[data-aw-stage], [data-aw]"))?.focus();
+        renderWheel();
+        applyMushafMarkerRings();
+        paintOpeningBandDots();
+      };
+      const ayahOf = (info) => (info.unitType === "ayah" && currentSurahData && info.unitKey === currentUnitInfo().unitKey ? currentSurahData.ayahs.find((a) => a.ayah === currentAyahNum) : null);
+      return {
+        approaches: () => groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc)).flatMap((sec) => sec.items.map((tr) => {
+          const name = langText(sec.name, getAppLang(), "");
+          return {
+            id: tr.id, templateId: tr.sourceTemplateId || tr.id, no: approachNo(tr), name: langText(tr.name, getAppLang(), tr.id),
+            sectionKey: sec.n ?? name, sectionName: name && sec.n != null ? `${t("S{n}", { n: num(sec.n) })} · ${name}` : name, locked: isApproachLocked(tr.id),
+          };
+        })),
+        unit: (override) => override ?? currentUnitInfo(),
+        chunk: chunkKnown,
+        loadChunk,
+        chosen: (id) => { currentTrackableId = id; trackableSelect.value = id; },
+        showLocked: () => showApproachLockedCard(),
+        status: (info, chunk, id) => entryForKey(chunk?.entries, info.unitKey, id)?.claimedStatus ?? "not_started",
+        entry: (info, chunk, id) => entryForKey(chunk?.entries, info.unitKey, id) ?? null,
+        attempts: (info, chunk, id) => attemptDates(chunk, info.unitKey, id),
+        difficulty: (info, chunk, id) => difficultyOf(chunk, info.unitKey, id),
+        statusLabel: (id) => statusLabelsById()[id] ?? id,
+        dateLabel: (iso) => new Date(iso).toLocaleDateString(getAppLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", year: "numeric" }),
+        stages: () => {
+          const labels = statusLabelsById();
+          const main = approachStageIdsFor(viewerCanConfirmProgress()).filter((id) => id !== "not_applicable");
+          return [...main.map((id) => ({ id, extra: false })), { id: "not_applicable", extra: true }, { id: "not_started", extra: true }]
+            .map((x) => ({ ...x, label: labels[x.id] ?? x.id, style: stageColourStyle(x.id) }));
+        },
+        unitText: (info) => {
+          const ay = ayahOf(info);
+          if (!ay) return null;
+          return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
+        },
+        unitAyahs: () => {
+          const [from, to] = currentUnitAyahBounds();
+          return (currentSurahData?.ayahs ?? []).filter((a) => a.ayah >= from && a.ayah <= to).map((a) => ({ value: a.ayah, label: num(a.ayah), selected: a.ayah === currentAyahNum }));
+        },
+        hasNextAyah: (info) => info.unitType === "ayah" && !!currentSurahData?.ayahs?.some((a) => a.ayah === currentAyahNum + 1),
+        pickersHtml: () => approachCardPickersHtml(),
+        pick: async (srcId, value) => {
+          const src = document.getElementById(srcId);
+          if (!src) return;
+          src.value = value; src.dispatchEvent(new Event("change", { bubbles: true }));
+          // A new Surah (or a numbered unit in another Surah) loads its āyahs first.
+          for (let i = 0; i < 100 && currentSurahData?.surahNumber !== currentSurahNum; i++) await new Promise((r) => setTimeout(r, 50));
+        },
+        claim: async (info, id, statusId) => {
+          const outcome = await claimApproachStatus(info.unitKey, id, statusId);
+          if (!outcome.ok) return false;
+          if (outcome.shownUnchanged) return true;
+          mushafRingApproachId = id;
+          await refreshAfterWrite(info, (chunk) => { patchClaimedEntry(chunk, info.unitKey, id, statusId); addAttempt(chunk, outcome.result?.entryKey, outcome.result?.attempt); });
+          return true;
+        },
+        again: (info, id) => recordAgain(info.unitKey, id, () => {}),
+        setDifficulty: async (info, id, level) => {
+          if (!auth.currentUser || !selectedPersonId) return false;
+          let mine = null;
+          for (const personId of claimTargetIds()) {
+            const o = await safeWrite(() => setDifficulty(db, {
+              tenantId: activeTenantId, personId, subjectId: "quran", unitKey: info.unitKey, trackableId: id, level,
+              byPersonId: currentActingPersonId(), uid: auth.currentUser.uid,
+            }), { collection: "records", action: "setDifficulty" });
+            if (!o.ok) return false;
+            if (personId === selectedPersonId) mine = o.result;
+          }
+          if (!mine) { showStudyNotice(t("Recorded for {names}.", { names: assignableRoster().filter((p) => claimTargetIds().includes(p.id)).map((p) => p.name).join(", ") })); return true; }
+          // No re-read: a mark changes no status and no wheel, so it is carried into the chunk already in memory (a missing one is read now).
+          if (chunkKnown(info) === undefined) await loadChunk(info);
+          let chunk = chunkKnown(info);
+          if (!chunk) {
+            chunk = { entries: {} };
+            if (info.chunkKey === "subject_quran") quranSubjectChunk = chunk;
+            else if (info.chunkKey === `surah_${currentSurahNum}`) currentChunk = chunk;
+            else unitCardChunksBySurah.set(Number(info.chunkKey.slice("surah_".length)), chunk);
+          }
+          addDifficulty(chunk, mine.entryKey, mine.mark);
+          return true;
+        },
+        mountClaimFor: (root, selector) => mountClaimForPicker(root, selector),
+        guideHtml: (id) => { const tr = quranTrackables.find((x) => x.id === id); return tr ? renderGuideTab(tr, getAppLang()) : ""; },
+        breakdownHtml: (info, chunk, id) => renderBreakdownTab(Object.values(chunk?.entries ?? {}).filter((e) => e.trackableId === id).map((e) => e.claimedStatus)),
+        // Ayah-by-ayah coverage is drawn from the Surah on screen; any other unit says so in words.
+        coverageHtml: (info) => (info.chunkKey === `surah_${currentSurahNum}`
+          ? renderCoverageTab(ayahStatusesForCurrentTrackable())
+          : `<div class="way-coverage"><p>${t("Ayah-by-ayah coverage isn't available at this granularity — switch Study Unit to Ayah, Range, Whole Surah or Ruku' to see it.")}</p></div>`),
+        tools: (info, id, family, { pageStudy, mounted }) => {
+          const tools = [];
+          if (mounted) return tools; // in the Notes pane the reader is already on the text
+          const ay = ayahOf(info);
+          if (ay) tools.push(
+            { act: "go:card", icon: "🎴", label: t("Ayah Card"), title: t("Open this āyah's card") },
+            { act: "go:read", icon: "📖", label: titleT("menu.read", t("Read")), title: t("ONE Ayah View") },
+            { act: "go:mushaf", icon: "📜", label: t("Mushaf"), title: t("Mushaf view") });
+          if (pageStudy) tools.push({ act: "studypage", icon: "📖", label: t("Study this page") });
+          if (family.wordCard && ay?.words?.length) tools.push({ act: "wordcard", label: t("Open the Word Card") });
+          if (family.writing && isWritingApproach(id)) tools.push({ act: "writing", icon: "✍", label: t("Open the writing sheet") });
+          // Stumble to Unlock link: only once the Owner approves it (stumble-gate.js); back=1 = the way back.
+          if (family.stumble && isStumblePublic()) tools.push({ href: "./stumble.html?back=1", label: getAppLang() === "bn" ? family.stumble.bn : family.stumble.en });
+          return tools;
+        },
+        act: async (name, ctx) => approachCardAct(name, ctx),
+      };
     }
-    /** QR B5: the walk's Unit row, mirrors of the canonical unit controls (shown by unit type exactly as the Choose a Unit panel shows them). */
-    function walkUnitPickersHtml() {
+    /** The card's Unit pull-downs: mirrors of the canonical unit controls (shown by unit type exactly as the Choose a Unit panel shows them). */
+    function approachCardPickersHtml() {
       const numbered = NUMBERED_UNITS.includes(currentUnitType);
-      const pick = (src, label, cls = "") => `<label class="aw-upick${cls}">${escapeHtml(label)}<select data-aw-src="${src.id}">${[...src.options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === src.value ? " selected" : ""}>${escapeHtml(o.textContent)}</option>`).join("")}</select></label>`;
-      return `<div class="aw-unitpick" data-aw-unitpick>${pick(unitTypeSelect, t("Study Unit"))}${numbered ? pick(unitNumSelect, t(UNIT_NUM_LABELS[currentUnitType])) : ""}${pick(surahSelect, t("Surah"), " aw-upick-surah")}${currentUnitType === "ayah" ? pick(ayahSelect, t("Ayah")) : ""}${currentUnitType === "range" ? pick(rangeFromSelect, t("From")) + pick(rangeToSelect, t("To")) : ""}</div>`;
+      const pick = (src, label) => `<label>${escapeHtml(label)}<select data-ac-src="${src.id}">${[...src.options].map((o) => `<option value="${escapeHtml(o.value)}"${o.value === src.value ? " selected" : ""}>${escapeHtml(o.textContent)}</option>`).join("")}</select></label>`;
+      return `${pick(unitTypeSelect, t("Study Unit"))}${numbered ? pick(unitNumSelect, t(UNIT_NUM_LABELS[currentUnitType])) : ""}${pick(surahSelect, t("Surah"))}${currentUnitType === "ayah" ? pick(ayahSelect, t("Ayah")) : ""}${currentUnitType === "range" ? pick(rangeFromSelect, t("From")) + pick(rangeToSelect, t("To")) : ""}`;
     }
-    /** QR B5: re-fills the open walk card's Unit row in place (no re-draw of the card) once a late list arrives -- Juz/Hizb/Page numbers
-        fill only after their boundary table loads, the same reason renderUnitNumberPicker() re-syncs the other mirrors. */
-    function syncWalkUnitPickers() {
-      let row;
-      try { row = approachWalk && !approachWalk.hidden ? approachWalkHost.querySelector("[data-aw-unitpick]") : null; } catch { return; } // before the walk's own state exists at start-up
-      if (row) row.outerHTML = walkUnitPickersHtml();
+    /** Redraws the open card once a late list arrives -- Juz/Hizb/Page numbers fill only after their boundary table loads. */
+    function syncApproachCardPickers() {
+      try { if (approachCardOverlay.isOpen() && !approachCardOverlay.isHidden()) approachCardOverlay.repaint(); } catch { /* before the card exists at start-up */ }
     }
-    /** QR A2 (the Owner, 5 Dec 2026): on a walk over ONE āyah, three buttons beside its "Ayah N" pill: its Āyah card, the ONE Ayah View, its Mushaf page. */
-    function walkGoButtonsHtml() {
-      const b = (go, icon, word, label) => `<button type="button" data-aw-go="${go}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"><span aria-hidden="true">${icon}</span>${escapeHtml(word)}</button>`;
-      return `<span class="aw-go">${b("card", "🎴", t("Ayah Card"), t("Open this āyah's card"))}${b("read", "📖", titleT("menu.read", t("Read")), t("ONE Ayah View"))}${b("mushaf", "📜", t("Mushaf"), t("Mushaf view"))}</span>`;
+    function openApproachCard(approachId, backLabel, back, opts = {}) {
+      if (isApproachLocked(approachId)) { showApproachLockedCard(); return false; } // QR: locked Approaches open the coming-soon card
+      const id = approachId || firstOpenApproachId();
+      if (!id) return false;
+      return approachCardOverlay.open(id, { backLabel, back, ...opts });
     }
-    /** Leaves the walk for the āyah's card, the ONE Ayah View or its Mushaf page, with "Back to the walk" (the way-back law): back restores the view the
-        reader was on (stage, Mushaf tick, Read on) and reopens the walk at the same screen. */
-    async function walkGoTo(go) {
-      const w = approachWalk;
-      if (!w) return;
+    /** The card's own actions that need the page: leaving for the āyah's card, the ONE Ayah View, its Mushaf page or the Word Card
+        (the way-back law: "Back to the Approach Card" restores the view the reader was on and reopens the card where it was). */
+    async function approachCardAct(name, { info, approachId, value }) {
+      const card = approachCardOverlay;
+      if (name === "pickayah") {
+        unitTypeSelect.value = "ayah"; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        setAyahNum(value); renderStudyScreen(); renderWheel();
+        return;
+      }
+      if (name === "nextayah") { setAyahNum(currentAyahNum + 1); renderStudyScreen(); renderWheel(); return; }
+      if (name === "reading") {
+        card.close();
+        approachCardPane?.close();
+        if (readNotePaneMod?.isReadNotePaneOpen()) readNotePaneMod.closeReadNotePane({ quiet: true });
+        closeAllPanels(); tabReadBtn.click(); return;
+      }
+      if (name === "writing") {
+        card.hide(); // the sheet closes back to the card
+        await openWritingSheetForCurrentUnit({ onClose: () => card.show() });
+        return;
+      }
+      if (name === "wordcard") {
+        // Step 2 of Word by Word opens the real Word Card on this āyah's first word, with a way back to the card.
+        const first = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words?.[0];
+        if (!first) return;
+        card.hide();
+        openWordCardForOccurrenceId(`quran-word-occurrence:v1:${currentSurahNum}:${currentAyahNum}:${first.position}`, null);
+        setAppReturn(t("Back to the Approach Card"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); card.show(); });
+        return;
+      }
+      const go = name === "studypage" ? "page" : name.startsWith("go:") ? name.slice(3) : null;
+      if (!go) return;
       const s = currentSurahNum, a = currentAyahNum;
       const was = { stage: stageView, mushaf: mushafToggle.checked, meaning: readMeaningOn, wbw: !!readMeaningLayers.wbw };
-      w.hidden = true; approachWalkHost.innerHTML = "";
-      const backToWalk = async () => {
+      card.hide();
+      const backToCard = async () => {
         if (go === "card") closeAyahActionSheet();
-        if (go !== "card") {
+        else {
           if (readMeaningOn !== was.meaning) { readMeaningOn = was.meaning; try { localStorage.setItem(READ_MEANING_KEY, was.meaning ? "1" : "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
-          if (!!readMeaningLayers.wbw !== was.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: was.wbw }; // J167: the page's words were shown for the walk only
+          if (!!readMeaningLayers.wbw !== was.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: was.wbw }; // J167: the page's words were shown for the card only
           if (mushafToggle.checked !== was.mushaf) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
           if (stageView !== was.stage) { closeAllPanels(); setStageView(was.stage); if (was.stage === "wheel") renderWheel(); }
         }
-        if (approachWalk === w) { w.hidden = false; paintApproachWalk(); }
+        card.show();
       };
       if (go === "card") {
         openAyahActionSheet(`${s}:${a}`);
@@ -14232,77 +14267,8 @@
         await navigateToAyah(s, a, "read");
         if (wantMushaf) await scrollMushafToKey(`${s}:${a}`);
       }
-      setAppReturn(t("Back to the walk"), "", backToWalk);
+      setAppReturn(t("Back to the Approach Card"), "", backToCard);
     }
-    function openApproachWalk(approachId, backLabel, back) {
-      if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
-      currentTrackableId = approachId;
-      trackableSelect.value = approachId;
-      approachWalk = { approachId, at: 0, saved: null, covered: true, backLabel, back };
-      paintApproachWalk();
-    }
-    approachWalkHost.addEventListener("click", async (e) => {
-      const w = approachWalk;
-      if (!w) return;
-      if (e.target.matches("[data-aw-veil]")) return; // a tap beside the sheet does nothing: ✕ is the way out
-      const stageBtn = e.target.closest("[data-aw-stage]");
-      if (stageBtn) {
-        stageBtn.disabled = true;
-        const ok = await takeApproachForCurrentUnit(w.approachId, stageBtn.dataset.awStage).catch(() => false);
-        if (!approachWalk) return;
-        if (ok) { w.saved = stageBtn.dataset.awStage; paintApproachWalk(); } else paintApproachWalk(t("That save did not go through."));
-        return;
-      }
-      const go = e.target.closest("[data-aw-go]")?.dataset.awGo;
-      if (go) { await walkGoTo(go); return; }
-      const act = e.target.closest("[data-aw]")?.dataset.aw;
-      if (!act) return;
-      const walk = walkFor(w.approachId);
-      if (act === "next" || act === "prev" || act === "skip" || act === "notyet") { w.at = walkMove(walk, w.at, act === "notyet" ? "notYet" : act); w.covered = true; paintApproachWalk(); return; }
-      if (act === "studypage") { const info = currentUnitInfo(); if (info.unitType !== "page") return; w.pageStudy = info.unitKey; w.at = 0; w.saved = null; await walkGoTo("page"); return; }
-      if (act === "pickayah") {
-        const n = Number(approachWalkHost.querySelector("[data-aw-ayah]")?.value);
-        if (!n) return;
-        unitTypeSelect.value = "ayah"; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
-        setAyahNum(n); renderStudyScreen(); renderWheel();
-        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk(); return;
-      }
-      if (act === "wordcard") {
-        // Step 2 of Word by Word opens the real Word Card on this āyah's first word, with a way back to the walk (the way-back law).
-        const first = currentSurahData?.ayahs?.find((a) => a.ayah === currentAyahNum)?.words?.[0];
-        if (!first) return;
-        w.hidden = true; approachWalkHost.innerHTML = "";
-        openWordCardForOccurrenceId(`quran-word-occurrence:v1:${currentSurahNum}:${currentAyahNum}:${first.position}`, null);
-        setAppReturn(t("Back to the walk"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); if (approachWalk === w) { w.hidden = false; paintApproachWalk(); } });
-        return;
-      }
-      if (act === "uncover") { w.covered = !w.covered; paintApproachWalk(); return; }
-      if (act === "leave") { const { back } = w; closeApproachWalk(); back?.(); return; }
-      if (act === "another") { const { back } = w; closeApproachWalk(); back?.(); return; }
-      if (act === "reading") { closeApproachWalk(); closeAllPanels(); tabReadBtn.click(); return; }
-      if (act === "nextayah") { setAyahNum(currentAyahNum + 1); w.at = 0; w.saved = null; w.covered = true; renderStudyScreen(); paintApproachWalk(); }
-    });
-    approachWalkHost.addEventListener("change", async (e) => {
-      const w = approachWalk;
-      if (!w) return;
-      if (e.target.matches("[data-aw-approach]")) {
-        w.approachId = e.target.value; currentTrackableId = w.approachId; trackableSelect.value = w.approachId;
-        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
-      } else if (e.target.matches("[data-aw-src]")) {
-        const srcId = e.target.dataset.awSrc, src = document.getElementById(srcId), want = e.target.value;
-        if (!src) return;
-        src.value = want; src.dispatchEvent(new Event("change", { bubbles: true }));
-        // A new Surah (or a numbered unit in another Surah) loads its āyahs first: re-draw once the page holds the chosen Surah's data.
-        for (let i = 0; i < 100 && approachWalk === w && currentSurahData?.surahNumber !== currentSurahNum; i++) await new Promise((r) => setTimeout(r, 50));
-        if (approachWalk !== w) return;
-        w.at = 0; w.saved = null; w.covered = true; paintApproachWalk();
-        approachWalkHost.querySelector(`[data-aw-src="${srcId}"]`)?.focus();
-      }
-    });
-    document.addEventListener("keydown", (e) => {
-      if (!approachWalk || approachWalk.hidden) return;
-      if (e.key === "Escape") { const { back } = approachWalk; closeApproachWalk(); back?.(); }
-    });
     // Issue #419 -- the Read contents list's three quick buttons, same routes.
     // Decision 95: the Read bar's quick "Notes" opens the Notes pane (it opened the Note view).
     // J108: the same route as Study ▸ Notes -- a new blank Note (the Read bar's 📝 still opens this āyah's Notes).
@@ -14446,7 +14412,7 @@
         if (al === "writing") {
           closeApproachLockedCard();
           const w = quranTrackables.find((x) => isWritingApproach(x.id))?.id;
-          if (approachWalk) closeApproachWalk();
+          approachCardOverlay.close();
           if (w) { currentTrackableId = w; trackableSelect.value = w; renderWheel(); }
           openWritingSheetForCurrentUnit();
           return;
@@ -14486,7 +14452,7 @@
         requestAnimationFrame(() => { marking = false; markLockedApproaches(); });
       }).observe(document.body, { childList: true, subtree: true });
     }
-    async function openWritingSheetForCurrentUnit() {
+    async function openWritingSheetForCurrentUnit(opts = {}) {
       if (!currentSurahData) return;
       try {
         const info = currentUnitInfo();
@@ -14513,6 +14479,7 @@
         const sheetType = ["ayah", "range", "surah", "page"].includes(info.unitType) ? info.unitType : "surah";
         await openWritingSheet({
           pages, range, fatihaCount: fatihaOn(),
+          onClose: opts.onClose ?? null, // the Approach Card comes back when the sheet closes
           surahArabicName: (n) => surahIndex.find((s) => s.surahNumber === n)?.nameArabic ?? null,
           // W1 (Owner, 6 Oct 2026, decision 75): the sheet asks, this applies the choice to the app's own Study Unit.
           onChooseUnit: applyWritingSheetChoice,
@@ -17215,8 +17182,8 @@
       else if (act === "write") await openWritingSheetForCurrentUnit();
       else if (act === "guide") {
         closeAllPanels();
-        // Decision 95 (R3a): the Track/Guide card is the Notes pane's Track tab; the way back is Explore.
-        await openApproachCardInPane(take.approachId, t("Back to Explore"), backToExplore);
+        // J198: the Approach Card, opened on the Guide; the way back is Explore.
+        openApproachCard(take.approachId, t("Back to Explore"), backToExplore, { panel: "status", sub: "guide" });
       }
     }
 
@@ -26178,6 +26145,7 @@
         const sn = unitKey.startsWith("opening:") ? 1 : Number(unitKey.split(":")[1]);
         if (chunkKeyFor(unitKey, "quran") === "subject_quran") { if (!quranSubjectChunk) await ensureQuranSubjectChunk(); addAttempt(quranSubjectChunk, counted.entryKey, counted.attempt); }
         else if (sn === currentSurahNum) { currentChunk = currentChunk ?? { entries: {} }; addAttempt(currentChunk, counted.entryKey, counted.attempt); }
+        else unitCardChunksBySurah.delete(sn); // another Surah's chunk is read again when next shown
         redraw();
       } else showStudyNotice(t("Recorded."));
     }
@@ -26994,19 +26962,19 @@
     }
     document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-forms]")) rememberWordPlace(); }, true);
     document.addEventListener("click", (e) => { if (e.target.closest?.("[data-word-card-study-grammar]")) rememberWordPlace(); }, true); // the Word Card's "Study this āyah's grammar" (WbW)
-    /** The same for the Approach walk's link into Stumble to Unlock: the Approach and the step are written into this page's address, so ← Back reopens the walk where it was (qpWalk=<approachId>.<step>). */
-    function rememberWalkPlace() {
+    /** The same for the Approach Card's link into Stumble to Unlock: the Approach is written into this page's address, so ← Back reopens the card (qpWalk=<approachId>.0). */
+    function rememberCardPlace() {
       try {
-        const w = approachWalk;
-        if (!w || !walkFor(w.approachId)) return;
+        const w = approachCardOverlay.state();
+        if (!w) return;
         const u = new URL(location.href);
         u.searchParams.set("qpSurah", String(currentSurahNum)); u.searchParams.set("qpAyah", String(currentAyahNum));
-        u.searchParams.set("qpWalk", `${w.approachId}.${w.at}`);
+        u.searchParams.set("qpWalk", `${w.id}.0`);
         u.searchParams.set("qpView", "read"); u.searchParams.delete("qpUnit"); u.searchParams.delete("qpCard"); u.searchParams.delete("qpWord");
         history.replaceState(history.state, "", u);
       } catch { /* the link still opens Stumble */ }
     }
-    document.addEventListener("click", (e) => { if (e.target.closest?.("[data-aw-stumble]")) rememberWalkPlace(); }, true);
+    document.addEventListener("click", (e) => { if (e.target.closest?.("[data-ac-stumble]")) rememberCardPlace(); }, true);
 
     // ===== The intention reminder (PCF MSA J05). Shown when the Read view opens; never at start-up (I9). Per device, per person. =====
     const intentionStyleEl = document.createElement("style"); // "A page is a page" (shell round 17; the Architect, 4 Nov 2026): above a Mushaf page the card is ONE line (the intention clipped with …,
@@ -29353,131 +29321,6 @@
       }, { passive: true, capture: true });
     })();
 
-    /** The wheel-slice card (Track/Guide/Breakdown/Coverage), now built for
-        embedding inline in the Note view after Notes rather than a floating
-        overlay -- the owner's own framing: everything above this card is
-        STUDY (reading, word-by-word, notes), this card is ASSESSMENT (what
-        status has been claimed for this āyah). Only shown for a single-āyah
-        scope (unchanged from before this round -- a wider unit already has
-        its own path, "Track this unit" in Study options). Reads
-        currentTrackableId, the same "whichever Approach was last picked"
-        state the wheel-click path and "Track this unit" both already
-        operate on -- empty string when nothing's selected yet, the same
-        guard the old floating card had.
-        6 Sep 2026 -- it takes the SCOPE ({unitKey, chunkKey, label}, straight
-        from noteScopeUnitInfo()) instead of a surah and an ayah number, which
-        is the whole of "enable the NOTE view to be worked for claiming the
-        respective unit": a Range, a Whole Surah, a Ruku', a Juz, a Hizb and a
-        Page each read and claim their own unit key, in the document that
-        unit's records actually live in (surah_N for the first four, the
-        Qur'an-wide subject_quran for the last three). */
-    function renderApproachEmbedHtml(info) {
-      const trackable = currentTrackable();
-      if (!trackable) return "";
-      const unitKey = info.unitKey;
-      const entryKey = `${unitKey}::${trackable.id}`;
-      const chunk = chunkForUnitInfo(info);
-      const entry = entryForKey(chunk?.entries, unitKey, trackable.id) ?? null;
-      const statusIdsForTrackable = Object.values(chunk?.entries ?? {})
-        .filter((e) => e.trackableId === trackable.id)
-        .map((e) => e.claimedStatus);
-      // Note view enhancement round -- the Approach picker itself moves
-      // INTO this card's own header (the owner's own ask: "change the
-      // approach from inside the card straight away, without moving back
-      // to the wheel"), a real <select> built here exactly like the
-      // canonical trackableSelect (buildTrackableOptionsHtml() is the one
-      // source of truth every Approach picker already shares) and carrying
-      // the SAME data-note-approach-select attribute the ⋯ menu's own copy
-      // used to -- attachNoteViewHandlers()'s existing onApproachChange
-      // wiring finds it wherever it lives, so no new JS plumbing is needed
-      // to wire the select itself, only to build it here instead of there.
-      const approachSelectHtml = `<div class="note-approach-wrap"><select class="note-approach-select" data-note-approach-select title="${t("Choose an Approach")}" aria-label="${t("Choose an Approach")}">${buildTrackableOptionsHtml()}</select></div>`;
-      const tabBodies = {
-        Track: renderTrackTab(entry, entry?.claimedStatus ?? "not_started"),
-        Guide: renderGuideTab(trackable, getAppLang()),
-        Breakdown: renderBreakdownTab(statusIdsForTrackable),
-        // Ayah-by-ayah coverage is drawn from the surah's own chunk, so a
-        // Qur'an-wide unit says so in words rather than showing an empty
-        // strip -- the same answer, now translated, that "Track this unit"'s
-        // own floating card has always given for Juz/Hizb/Page.
-        Coverage: info.chunkKey === `surah_${currentSurahNum}`
-          ? renderCoverageTab(ayahStatusesForCurrentTrackable())
-          : `<div class="way-coverage"><p>${t("Ayah-by-ayah coverage isn't available at this granularity — switch Study Unit to Ayah, Range, Whole Surah or Ruku' to see it.")}</p></div>`,
-      };
-      return renderWayEmbed(info.label, tabBodies, undefined, renderAssignDropdown(assignableRoster(), selectedPersonId), approachSelectHtml);
-    }
-
-    /** Wires the embedded card's tabs + Claim button, right after
-        renderNoteViewNow() has just (re)built the Note view's markup -- same
-        claim/refresh shape the old floating openWayModal() had, just
-        targeting noteView instead of the overlay. A no-op when there's no
-        card on screen (no Approach selected yet). This card deliberately
-        does NOT live-update the way Arabic/English/Bangla/Notes do above it
-        -- it only changes when the reader taps Claim right here, same as it
-        always has. */
-    function wireApproachEmbed(info, root, rerender, { fieldScoped = false } = {}) {
-      if (!root) throw new Error("wireApproachEmbed: a root element is required");
-      if (typeof rerender !== "function") throw new Error("wireApproachEmbed: a rerender function is required");
-      const unitKey = info.unitKey;
-      // Scoped to the Approach field itself: Asma ul Husna's own Track card
-      // (#asmaTrackEmbedWrap) uses the same .way-embed class and can be on
-      // screen at the same time, so a bare query could bind this claim
-      // handler to the wrong card. In the Notes pane (R3a) the root holds
-      // only this card.
-      const embedEl = fieldScoped ? root.querySelector('[data-note-field="approach"] .way-embed') : root.querySelector(".way-embed");
-      const trackable = currentTrackable();
-      if (!embedEl || !trackable) return;
-      attachWayEmbedHandlers(embedEl);
-      const claimBtn = embedEl.querySelector(".way-claim-btn");
-      const statusSelectEl = embedEl.querySelector(".way-status-select");
-      const resultEl = embedEl.querySelector(".way-claim-result");
-      wireAssignDropdown(embedEl, claimBtn);
-      claimBtn.addEventListener("click", async () => {
-        claimBtn.disabled = true;
-        const assignees = checkedAssignees(embedEl, selectedPersonId);
-        const outcomes = await Promise.all(assignees.map(async (a) => {
-          const r = await safeWrite(
-            () => claimStatusF(db, {
-              tenantId: activeTenantId,
-              personId: a.id,
-              subjectId: "quran",
-              unitKey,
-              trackableId: trackable.id,
-              statusId: statusSelectEl.value,
-              notes: "",
-              domainIds: [],
-              claimedByPersonId: currentActingPersonId(),
-              claimedByUid: auth.currentUser.uid,
-            }),
-            { collection: "records", action: "claimStatus" }
-          );
-          if (r.ok) {
-            await logActivity(db, {
-              tenantId: activeTenantId, personId: a.id, date: new Date(),
-              weekStartsOn: tenantWeekStartsOn, subjectId: "quran", unitKey,
-              trackableId: trackable.id, action: "claimed", uid: auth.currentUser.uid,
-              viaProgramId: programBySubjectId.get("quran") ?? null,
-            });
-          }
-          return { name: a.name, ok: r.ok, needsConfirmation: r.ok ? r.result.needsConfirmation : null, message: r.ok ? null : r.entry.message };
-        }));
-        const message = buildClaimResultMessage(outcomes);
-        if (outcomes.some((o) => o.ok)) {
-          // Re-read the document the claim actually landed in: surah_N for
-          // ayah/range/surah/ruku (refreshChunkAndWheel(), which redraws the
-          // wheel itself), subject_quran for a Juz/Hizb/Page claim.
-          if (info.chunkKey === "subject_quran") { await ensureQuranSubjectChunk({ force: true }); renderWheel(); }
-          else await refreshChunkAndWheel();
-          rerender(); // rebuilds the whole Note view (or just the pane's card), including this card, against the fresh chunk
-          const freshResultEl = root.querySelector(".way-claim-result");
-          if (freshResultEl) freshResultEl.textContent = message;
-        } else {
-          resultEl.textContent = message;
-          claimBtn.disabled = false;
-        }
-      });
-    }
-
     /** Asma-in-Explore round -- "Enable AH will to have track/claim card in
         the note view, same as Ayah... so, coloring also same" (the owner's
         own answer). The exact same claim/track mechanism asma-study.js's
@@ -29935,12 +29778,12 @@
         try { const u = new URL(location.href); u.searchParams.delete("qpWord"); u.searchParams.delete("qpLevel"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
         await openWordOccurrenceAt(surah, ayah, Number(word[3]), "read", level ? { level } : null);
       }
-      // ...and the Approach walk the reader left from (the Grammar link into Stumble), once, on the same step.
+      // ...and the Approach Card the reader left from (the Grammar link into Stumble), once.
       const walkKey = /^([A-Za-z0-9_-]+)\.(\d{1,2})$/.exec(params.get("qpWalk") ?? "");
       if (walkKey) {
         try { const u = new URL(location.href); u.searchParams.delete("qpWalk"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
-        const wk = walkFor(walkKey[1]);
-        if (wk && Number(walkKey[2]) < walkScreens(wk).length && !isApproachLocked(walkKey[1])) { openApproachWalk(walkKey[1], t("Back"), openApproachWheel); approachWalk.at = Number(walkKey[2]); paintApproachWalk(); }
+        const hit = quranTrackables.find((x) => x.id === walkKey[1] || x.sourceTemplateId === walkKey[1]); // the link names a catalogue id
+        if (hit) openApproachCard(hit.id, t("Back"), openApproachWheel);
       }
       const unit = params.get("qpUnit");
       if (params.get("qpView") === "note" && unit) {
@@ -30557,22 +30400,10 @@
       return info;
     }
     function paintPaneApproachCard(u, el) {
-      const info = paneApproachInfo(u);
-      el.innerHTML = renderApproachEmbedHtml(info);
-      el.querySelectorAll("[data-note-approach-select]").forEach((sel) => {
-        sel.value = currentTrackableId;
-        sel.addEventListener("change", () => { changeCurrentTrackable(sel.value); paintPaneApproachCard(u, el); });
-      });
-      wireApproachEmbed(info, el, () => paintPaneApproachCard(u, el));
-    }
-    /** A route that used to open the Note view just to show the Approach card (the landing wheel's slice, the ring panel's
-        Take, Explore's 🧭 Guide): the Read view on the unit, the pane on its Track tab with `approachId` chosen, and a
-        way back to `backLabel` (decision 86). */
-    async function openApproachCardInPane(approachId, backLabel, back) {
-      if (isApproachLocked(approachId)) { showApproachLockedCard(); return; } // QR: locked Approaches open the coming-soon card
-      currentTrackableId = approachId;
-      trackableSelect.value = approachId;
-      await openNotesPaneForKey(currentUnitInfo().unitKey, { tab: "track", backLabel }, () => { paintReadNotesBtn(); back(); });
+      approachCardPane ??= createApproachCard(approachCardHost());
+      const id = currentTrackableId && !isApproachLocked(currentTrackableId) ? currentTrackableId : firstOpenApproachId();
+      if (!id) return;
+      approachCardPane.open(id, { mount: el, flow: true, unit: paneApproachInfo(u) });
     }
     const readNotePaneTrackHost = {
       // The Owner, 13 Nov 2026: the pane carries the Read bar's own Study Unit picker (all seven units).
@@ -31765,83 +31596,9 @@
     // ---------------------------------------------------------------------
 
     // ---------------------------------------------------------------------
-    // Phase 5 -- Way modal for the currently-selected Study Unit (Range/
-    // Whole Surah/Ruku'/Juz/Page). Still the floating overlay, on purpose:
-    // the Ayah Note screen (and its embedded card) is ayah-scoped only, so a
-    // wider unit has nowhere else to open. This is the "Track this unit"
-    // path.
+    // "Track this unit" (the Track button in Study options) opens the Approach Card on the unit being tracked (J198).
     // ---------------------------------------------------------------------
-
-    async function openUnitWayModal() {
-      const trackable = currentTrackable();
-      if (!trackable) return;
-      const info = currentUnitInfo();
-      const entryKey = `${info.unitKey}::${trackable.id}`;
-      const surahChunkKey = `surah_${currentSurahNum}`;
-      // 6 Sep 2026: through the shared subject_quran cache rather than its own
-      // read each time this opens -- one document, one copy, so this card and
-      // the wheel can never disagree about what has been claimed.
-      const chunk = info.chunkKey === surahChunkKey ? currentChunk : await ensureQuranSubjectChunk();
-      const entry = entryForKey(chunk?.entries, info.unitKey, trackable.id) ?? null;
-
-      const statusIdsForTrackable = Object.values(chunk?.entries ?? {})
-        .filter((e) => e.trackableId === trackable.id)
-        .map((e) => e.claimedStatus);
-
-      const title = `${langText(trackable.name, getAppLang(), trackable.id)} — ${info.label}`;
-      const tabBodies = {
-        Track: renderTrackTab(entry, entry?.claimedStatus ?? "not_started"),
-        Guide: renderGuideTab(trackable, getAppLang()),
-        Breakdown: renderBreakdownTab(statusIdsForTrackable),
-        Coverage: info.chunkKey === surahChunkKey
-          ? renderCoverageTab(ayahStatusesForCurrentTrackable())
-          // Same sentence as the Note view's own embedded card, and through
-          // t() at both sites now -- it was a bare English literal here since
-          // Phase 5, on a screen the rest of which is translated.
-          : `<div class="way-coverage"><p>${t("Ayah-by-ayah coverage isn't available at this granularity — switch Study Unit to Ayah, Range, Whole Surah or Ruku' to see it.")}</p></div>`,
-      };
-      wayModalMount.innerHTML = renderWayModalShell(title, tabBodies, undefined, renderAssignDropdown(assignableRoster(), selectedPersonId));
-      wayModalOverlay.classList.add("open");
-      attachWayModalHandlers(wayModalMount.firstElementChild, { onClose: () => wayModalOverlay.classList.remove("open") });
-
-      const claimBtn = wayModalMount.querySelector(".way-claim-btn");
-      const statusSelectEl = wayModalMount.querySelector(".way-status-select");
-      const resultEl = wayModalMount.querySelector(".way-claim-result");
-      wireAssignDropdown(wayModalMount, claimBtn);
-      claimBtn.addEventListener("click", async () => {
-        claimBtn.disabled = true;
-        const assignees = checkedAssignees(wayModalMount, selectedPersonId);
-        const outcomes = await Promise.all(assignees.map(async (a) => {
-          const r = await safeWrite(
-            () => claimStatusF(db, {
-              tenantId: activeTenantId, personId: a.id, subjectId: "quran",
-              unitKey: info.unitKey, trackableId: trackable.id, statusId: statusSelectEl.value,
-              notes: "", domainIds: [], claimedByPersonId: currentActingPersonId(), claimedByUid: auth.currentUser.uid,
-            }),
-            { collection: "records", action: "claimStatus" }
-          );
-          if (r.ok) {
-            await logActivity(db, {
-              tenantId: activeTenantId, personId: a.id, date: new Date(), weekStartsOn: tenantWeekStartsOn,
-              subjectId: "quran", unitKey: info.unitKey, trackableId: trackable.id, action: "claimed", uid: auth.currentUser.uid,
-              viaProgramId: programBySubjectId.get("quran") ?? null,
-            });
-          }
-          return { name: a.name, ok: r.ok, needsConfirmation: r.ok ? r.result.needsConfirmation : null, message: r.ok ? null : r.entry.message };
-        }));
-        const message = buildClaimResultMessage(outcomes);
-        if (outcomes.some((o) => o.ok)) {
-          if (info.chunkKey === surahChunkKey) await refreshChunkAndWheel();
-          else { await ensureQuranSubjectChunk({ force: true }); renderWheel(); } // the wheel can be showing this very Juz/Hizb/Page now
-          await openUnitWayModal();
-          const freshResultEl = wayModalMount.querySelector(".way-claim-result");
-          if (freshResultEl) freshResultEl.textContent = message;
-        } else {
-          resultEl.textContent = message;
-          claimBtn.disabled = false;
-        }
-      });
-    }
+    function openUnitWayModal() { openApproachCard(currentTrackableId, t("Back"), null); }
 
     // Owner, 5 Oct 2026: "I pressed Track, the screen appeared but the
     // option screen didn't move." Study options sits in the dock, a layer
