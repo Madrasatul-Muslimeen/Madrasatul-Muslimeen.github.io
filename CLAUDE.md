@@ -336,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.05 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2d (#2253): on a PC The Map opens as the folder tree in block 2 and a blank note in block 3.
+**Current milestone: v18.06 on `main`** (28 Dec 2026 Sydney, shown with that date). J198 stage 1b (#2254): the Approach Card has its own tools for Listening, Word by Word and Hifz.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
