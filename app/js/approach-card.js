@@ -16,6 +16,7 @@ import { escapeHtml } from "./html-escape.js";
 import { STATUS_COLORS } from "./mastery-wheel.js";
 import { LEVEL_IDS, keyName } from "./ayah-keys.js";
 import { familyIdFor, FAMILIES, needsAyahChoice } from "./approach-tools.js";
+import { dayAfter } from "./attempts.js";
 
 const DIFF_COLOURS = Object.freeze({
   easy: "#1b6f45", "little-hard": "#7d6c0e", hard: "#b3541e", practice: "#8a4b6b", "not-understood": "#6b2fa0",
@@ -142,6 +143,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   unitText(info)               -> { text, translation, words } | null (one āyah units only)
  *   unitAyahs(info)              -> [{ value, label, selected }] for the choose-an-āyah list
  *   pickersHtml(), pick(srcId, value) -> Promise
+ *   reviseOn(info, chunk, id) -> "YYYY-MM-DD" | null; setRevise(info, id, on) -> Promise<boolean>
  *   claim(info, id, statusId) -> Promise<boolean>; again(info, id) -> Promise; setDifficulty(info, id, level) -> Promise<boolean>
  *   mountClaimFor(root, selector)
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
@@ -290,6 +292,18 @@ export function createApproachCard(host) {
     return `<div class="ac-row" data-ac-noterow><button type="button" data-ac-act="notenew">📝 ${escapeHtml(t("Write a note"))}</button>${i.unitType === "ayah" ? `<button type="button" data-ac-act="noteold">${escapeHtml(t("Notes on this āyah"))}</button>` : ""}<button type="button" data-ac-act="timer" aria-pressed="${left > 0}">⏱ <span data-ac-timer>${escapeHtml(timerLabel())}</span></button></div>`;
   }
 
+  const REVISE_STEPS = Object.freeze({ d1: { days: 1 }, d3: { days: 3 }, w1: { days: 7 }, m1: { months: 1 } });
+  /** "Revise again" (the demo's Hifz card): a date the learner picks, kept and shown. It is a note to oneself: nothing reminds. */
+  function reviseRow(i) {
+    const chunk = host.chunk(i);
+    if (chunk === undefined) return "";
+    const on = host.reviseOn(i, chunk, s.id);
+    const opts = [["", t("No date")], ["d1", t("Tomorrow")], ["d3", t("In 3 days")], ["w1", t("In a week")], ["m1", t("In a month")]];
+    // The steps are read from today, so none can stand for a date saved earlier: a saved date gets its own selected line.
+    const saved = on ? `<option value="keep" selected>${escapeHtml(host.dateLabel(`${on}T12:00:00`))}</option>` : "";
+    return `<div class="ac-play ac-opts" data-ac-reviserow><label>${escapeHtml(t("Revise again"))}<select data-ac-revise>${saved}${opts.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join("")}</select></label></div>`;
+  }
+
   /** The tools of the families built so far (stages 1b and 1c), as the approved demo draws them. Returns null for every other family. */
   function familyTools(i, a, family, familyId, unitText) {
     const onScreen = host.isUnitOnScreen(i); // the player and the word list belong to the unit the page is showing
@@ -322,7 +336,7 @@ export function createApproachCard(host) {
         parts.push(`<div class="ac-row"><button type="button" data-ac-act="uncover" aria-pressed="${s.covered || n > 0}">${escapeHtml(s.covered || n > 0 ? t("Show the text") : t("Cover the text"))}</button></div>`);
         parts.push(`<label class="ac-note">${escapeHtml(t("Cover the words, from the start"))}<input type="range" data-ac-cover min="0" max="${words.length}" value="${n}"></label>`);
       }
-      parts.push(playBar());
+      parts.push(playBar(), reviseRow(i));
       if (!s.flow) parts.push(`<details data-ac-listenopts${s.listenOpen ? " open" : ""}><summary>${escapeHtml(t("Listening options"))}</summary>${listenSlot()}</details>`);
       return parts;
     }
@@ -482,7 +496,7 @@ export function createApproachCard(host) {
 
   /** A selector that finds the same control again after a redraw. */
   function keyOf(el) {
-    for (const name of ["data-ac-act", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-select", "data-ac-ayah"]) {
+    for (const name of ["data-ac-act", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-select", "data-ac-ayah", "data-ac-revise"]) {
       if (el?.hasAttribute?.(name)) { const v = el.getAttribute(name); return v === "" ? `[${name}]` : `[${name}="${CSS_ESC(v)}"]`; }
     }
     return null;
@@ -714,6 +728,16 @@ export function createApproachCard(host) {
     root.addEventListener("change", async (e) => {
       if (!s) return;
       if (e.target.matches("[data-ac-select]")) { choose(e.target.value); return; }
+      if (e.target.matches("[data-ac-revise]")) {
+        const want = s, v = e.target.value, i = info();
+        if (v === "keep") return;
+        e.target.disabled = true;
+        const ok = await host.setRevise(i, s.id, v ? dayAfter(new Date(), REVISE_STEPS[v]) : null).catch(() => false);
+        if (s !== want) return;
+        s.result = ok ? "" : t("That save did not go through.");
+        render();
+        return;
+      }
       if (e.target.matches("[data-ac-speed]")) { host.setRate(Number(e.target.value)); return; }
       if (e.target.matches("[data-ac-gap]")) { host.setPauseBetween(e.target.value); return; } // applies from the next Play
       if (e.target.matches("[data-ac-stopafter]")) { host.setStopAfter(Number(e.target.value)); return; }

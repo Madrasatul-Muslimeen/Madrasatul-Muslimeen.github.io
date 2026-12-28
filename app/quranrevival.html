@@ -8862,8 +8862,8 @@
     import { getTrackables, syncUnneditedTrackableNames, tenantOwnsSections, sectionsFromTenantDoc, approachListTitleFromTenantDoc } from "./js/catalogue.js";
     import { groupApproachesBySection } from "./js/approach-sections.js";
     import { buildUnitKey, parseUnitKey, unitKeyLabel, STATUSES, rukuIndexInSurah, localRukuIndexFromTable, statusLabelsById, statusLabel } from "./js/unit-keys.js";
-    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt, setDifficulty } from "./js/records.js";
-    import { attemptSummary, addAttempt, attemptDates, difficultyOf, addDifficulty } from "./js/attempts.js";
+    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt, setDifficulty, setReviseDate } from "./js/records.js";
+    import { attemptSummary, addAttempt, attemptDates, difficultyOf, addDifficulty, reviseOf, addRevise } from "./js/attempts.js";
     import { weekKeyFor, logActivity } from "./js/activity.js";
     // MAP Phase 4 (P4-D) -- Study interactions to ADR-008 Activity evidence.
     // Evidence goes to its own subcollection; nothing here touches the legacy
@@ -14186,6 +14186,31 @@
         paintOpeningBandDots();
       };
       const ayahOf = (info) => (info.unitType === "ayah" && currentSurahData && info.unitKey === currentUnitInfo().unitKey ? currentSurahData.ayahs.find((a) => a.ayah === currentAyahNum) : null);
+      /** The card's marks that are not a status (difficulty, the Hifz revise date): one write per person, carried into the chunk in memory. */
+      const saveCardMark = async (info, action, fields, write, add) => {
+        if (!auth.currentUser || !selectedPersonId) return false;
+        let mine = null;
+        for (const personId of claimTargetIds()) {
+          const o = await safeWrite(() => write(db, {
+            tenantId: activeTenantId, personId, subjectId: "quran", unitKey: info.unitKey, ...fields,
+            byPersonId: currentActingPersonId(), uid: auth.currentUser.uid,
+          }), { collection: "records", action });
+          if (!o.ok) return false;
+          if (personId === selectedPersonId) mine = o.result;
+        }
+        if (!mine) { showStudyNotice(t("Recorded for {names}.", { names: assignableRoster().filter((p) => claimTargetIds().includes(p.id)).map((p) => p.name).join(", ") })); return true; }
+        // No re-read: a mark changes no status and no wheel, so it is carried into the chunk already in memory (a missing one is read now).
+        if (chunkKnown(info) === undefined) await loadChunk(info);
+        let chunk = chunkKnown(info);
+        if (!chunk) {
+          chunk = { entries: {} };
+          if (info.chunkKey === "subject_quran") quranSubjectChunk = chunk;
+          else if (info.chunkKey === `surah_${currentSurahNum}`) currentChunk = chunk;
+          else unitCardChunksBySurah.set(Number(info.chunkKey.slice("surah_".length)), chunk);
+        }
+        add(chunk, mine.entryKey, mine.mark);
+        return true;
+      };
       return {
         approaches: () => groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc)).flatMap((sec) => sec.items.map((tr) => {
           const name = langText(sec.name, getAppLang(), "");
@@ -14267,30 +14292,9 @@
           return true;
         },
         again: (info, id) => recordAgain(info.unitKey, id, () => {}),
-        setDifficulty: async (info, id, level) => {
-          if (!auth.currentUser || !selectedPersonId) return false;
-          let mine = null;
-          for (const personId of claimTargetIds()) {
-            const o = await safeWrite(() => setDifficulty(db, {
-              tenantId: activeTenantId, personId, subjectId: "quran", unitKey: info.unitKey, trackableId: id, level,
-              byPersonId: currentActingPersonId(), uid: auth.currentUser.uid,
-            }), { collection: "records", action: "setDifficulty" });
-            if (!o.ok) return false;
-            if (personId === selectedPersonId) mine = o.result;
-          }
-          if (!mine) { showStudyNotice(t("Recorded for {names}.", { names: assignableRoster().filter((p) => claimTargetIds().includes(p.id)).map((p) => p.name).join(", ") })); return true; }
-          // No re-read: a mark changes no status and no wheel, so it is carried into the chunk already in memory (a missing one is read now).
-          if (chunkKnown(info) === undefined) await loadChunk(info);
-          let chunk = chunkKnown(info);
-          if (!chunk) {
-            chunk = { entries: {} };
-            if (info.chunkKey === "subject_quran") quranSubjectChunk = chunk;
-            else if (info.chunkKey === `surah_${currentSurahNum}`) currentChunk = chunk;
-            else unitCardChunksBySurah.set(Number(info.chunkKey.slice("surah_".length)), chunk);
-          }
-          addDifficulty(chunk, mine.entryKey, mine.mark);
-          return true;
-        },
+        setDifficulty: (info, id, level) => saveCardMark(info, "setDifficulty", { trackableId: id, level }, setDifficulty, addDifficulty),
+        reviseOn: (info, chunk, id) => reviseOf(chunk, info.unitKey, id),
+        setRevise: (info, id, on) => saveCardMark(info, "setReviseDate", { trackableId: id, on }, setReviseDate, addRevise),
         mountClaimFor: (root, selector) => mountClaimForPicker(root, selector),
         guideHtml: (id) => { const tr = quranTrackables.find((x) => x.id === id); return tr ? renderGuideTab(tr, getAppLang()) : ""; },
         breakdownHtml: (info, chunk, id) => renderBreakdownTab(Object.values(chunk?.entries ?? {}).filter((e) => e.trackableId === id).map((e) => e.claimedStatus)),
