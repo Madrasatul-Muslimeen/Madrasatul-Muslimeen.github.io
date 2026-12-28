@@ -25664,3 +25664,7 @@ Each attempt is saved with its date in the person's records document (attempts.<
 ## v17.62 — 28 Dec 2026 (Sydney) — the Home menu follows a language switch (#2229)
 
 Switching language on Quran Study left the Home menu's full-screen and Close buttons, and the QuranRevival Knowledge link, in the old language. nav.js now rewrites them on a switch; the link has Bangla (new wording, for the Owner to read). QR lang-switch-browser 297/0 (285/8 before). read-bar-bookmark-layers-browser and the QR suite updated in place with reasons.
+
+## v17.63 — 28 Dec 2026 (Sydney) — J195 stage 3: menus and tabs take the Owner's titles (#2231)
+
+13 more titles in ✎ Edit titles (#2230): the four bottom tabs, the five Study menu items and the Word card's Root, Family, Taṣrīf and Depth tabs. WbW is left out (it also names a switch); the top bar is for stage 4. titles-bound 100 mentions 0 hand-typed; titles-editor-browser 80/0.

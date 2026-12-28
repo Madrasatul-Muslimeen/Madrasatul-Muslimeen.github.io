@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.63", date: "28 Dec 2026", lines: ["Edit titles now also renames the menus and tabs in Quran Study (tap a word, then ☰, then ✎ Edit titles)."] },
   { v: "17.62", date: "28 Dec 2026", lines: ["A language switch now also changes the Home menu's full-screen and Close buttons, and the QuranRevival Knowledge link."] },
   { v: "17.61", date: "28 Dec 2026", lines: ["Attempts are now counted: press ＋1 I did it again, or a stage, and the number shows above the Approach's square."] },
   { v: "17.60", date: "28 Dec 2026", lines: ["In Read on, the ⋮ menu now has the same buttons as the ONE Ayah view (card, Play, Note, Bookmark, Copy, Share and more), for what you are reading.", "On a phone, the ← × back button no longer takes a line of its own on the Read bar."] },

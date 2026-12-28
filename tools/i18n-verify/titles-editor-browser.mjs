@@ -8,6 +8,8 @@
 //   cansave   Save is offered to a sign-in the rules refuse -> (h)
 //   prime     a Prime is not offered the tool               -> (i)
 //   card      an Āyah card section keeps the app's words     -> (j)
+//   tab       the Explore tab is not taken from its id       -> (k)
+//   level     the Word card level tabs keep the app's words  -> (k)
 import { TITLE_IDS } from "../../app/js/titles.js";
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -25,6 +27,8 @@ const MUT = {
   cansave: ["app/quranrevival.html", "return t(\"This sign-in cannot save", "return \"\" && t(\"This sign-in cannot save"],
   prime: ["app/quranrevival.html", "const editTitles = canAdminCatalogueClientSide() ?", "const editTitles = currentPreview().effRoles.includes(\"owner\") ?"],
   card: ["app/js/ayah-action-sheet.js", `title: titleText("related.ayat", t("Related āyāt"), getAppLang())`, `title: t("Related āyāt")`],
+  tab: ["app/quranrevival.html", `aria-pressed="false" data-title-id="tab.explore">Explore</button>`, `aria-pressed="false">Explore</button>`],
+  level: ["app/quranrevival.html", `basic: titleT("level.family", t("Family")),`, `basic: t("Family"),`],
   faint: ["app/js/bangla-words-ui.js", ".we-row .bnk-btn,.we-row .kg-chip{--we-c:var(--bnk)}", ".we-row .bnk-btn{--we-c:var(--bnk)}"],
 };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -180,6 +184,22 @@ for (const lang of ["en", "bn"]) for (const width of [390, 1280]) {
     const card = await ev(o7.page, () => document.querySelector("[data-ayah-sheet]").textContent);
     const missing = ["approach.take", "approach.status", "understanding.mark", "related.ayat", "related.hadith", "connected.ayat", "full.text"].filter((id) => !card.includes(`Mine ${id}`));
     check(`${tag} (j) the Āyah card's section titles take the words`, missing.length === 0, missing.join(", "));
+    await ctx.close(); ctx = null;
+
+    // (k) stage 3: the menus and tabs take the Owner's words.
+    const three = ["tab.approach", "tab.study", "tab.explore", "tab.map", "menu.read", "menu.notes", "menu.writing", "menu.vocabulary", "menu.options", "level.root", "level.family", "level.tasrif", "level.depth"];
+    const t3 = Object.fromEntries(three.map((id) => [id, { [lang]: { text: `Mine ${id.split(".")[1]}`, was: "w", off: false } }]));
+    const o8 = await openApp(lang, width, `\nDATA.appSettings = [{ _id: "wording", titles: ${JSON.stringify(t3)} }];\n` + ADMIN); ctx = o8.ctx;
+    await o8.page.waitForTimeout(2000);
+    const menus = await ev(o8.page, () => {
+      const txt = (q) => document.querySelector(q)?.textContent.trim();
+      return { approach: txt("#tabApproachBtn"), study: txt("#tabStudyBtn"), explore: txt("#tabExploreBtn"), map: txt("#tabJourneyBtn"), read: txt("#tabReadBtn"), notes: txt("#tabNoteBtn"), writing: txt('#tabWritingBtn [data-title-id]'), vocabulary: txt("#tabVocabularyBtn"), options: txt("#tabStudyOptionsBtn") };
+    });
+    const wrong = Object.entries(menus).filter(([k, v]) => v !== `Mine ${k}`);
+    check(`${tag} (k) the bottom tabs and Study menu take the words`, wrong.length === 0, JSON.stringify(wrong));
+    await openWord(o8.page);
+    const tabs = await ev(o8.page, () => [...document.querySelectorAll(".quran-word-card [data-word-card-level] .word-card-tab-name")].map((e) => e.textContent));
+    check(`${tag} (k) the Word card's level tabs take the words`, ["Mine root", "Mine family", "Mine tasrif", "Mine depth"].every((w) => tabs.includes(w)), JSON.stringify(tabs));
   } catch (error) {
     check(`${tag} run`, false, error.stack || error.message);
   } finally { await ctx?.close(); }
