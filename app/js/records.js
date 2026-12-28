@@ -60,6 +60,9 @@ export function chunkKeyFor(unitKey, subjectId) {
   }
   // PCF J26: Aʿūdhu billāh (`opening:taawwudh`) is kept with Al-Fātiḥah's records, which the page already loads (no new read, I9).
   if (unitType === "opening") return "surah_1";
+  // PCF MSA J196 stage 2b: a word's attempts are kept with its sūrah's records (already loaded with the sūrah, and never
+  // the one whole-subject document, which every word of the Qur'an would outgrow). No word claims exist elsewhere.
+  if (unitType === "qword" && Number.isFinite(Number(parts[0]))) return `surah_${Number(parts[0])}`;
   // Decision 92: a dua's words get one chunk per dua (a few hundred entries at most), never the whole subject's chunk,
   // which 18,040 words would outgrow.
   if (unitType === "duaword") {

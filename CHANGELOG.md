@@ -25668,3 +25668,7 @@ Switching language on Quran Study left the Home menu's full-screen and Close but
 ## v17.63 — 28 Dec 2026 (Sydney) — J195 stage 3: menus and tabs take the Owner's titles (#2231)
 
 13 more titles in ✎ Edit titles (#2230): the four bottom tabs, the five Study menu items and the Word card's Root, Family, Taṣrīf and Depth tabs. WbW is left out (it also names a switch); the top bar is for stage 4. titles-bound 100 mentions 0 hand-typed; titles-editor-browser 80/0.
+
+## v17.64 — 28 Dec 2026 (Sydney) — J196 stage 2b: more acts count as attempts (#2234)
+
+Mark as read, a saved writing sheet and a mark put on a word now count as attempts; a word shows its count and last date (#2232, replaces #2228). Listening is left out on purpose: a dated entry per āyah per day would fill the sūrah records document (about 40 days of daily Al-Baqarah reaches 1 MB); it comes back with its own storage. No Rules change. attempts suites 7/0, 14/0, 22/0.

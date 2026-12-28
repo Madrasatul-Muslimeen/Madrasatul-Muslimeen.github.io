@@ -182,3 +182,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.61** (2026-12-27): Attempts counted.
 - **v17.62** (2026-12-27): Home menu follows a language switch.
 - **v17.63** (2026-12-28): Menus and tabs take the Owner's titles.
+- **v17.64** (2026-12-28): More acts count as attempts.

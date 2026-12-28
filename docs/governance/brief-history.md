@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v17.63 on `main`** (28 Dec 2026 Sydney, shown with that date). J195 stage 3: Quran Study's menus and tabs take the Owner's titles (#2231).
+
 **Previous milestone: v17.62 on `main`** (28 Dec 2026 Sydney, shown with that date). The Home menu's full-screen and Close buttons, and the Knowledge link, follow a language switch (#2229).
 
 **Previous milestone: v17.61 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 2a: attempts at Approaches are counted, each with its date.
