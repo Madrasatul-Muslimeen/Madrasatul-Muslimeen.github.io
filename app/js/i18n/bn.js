@@ -5748,7 +5748,6 @@ export const BN = {
   "This wheel has no list.": "এই চাকার কোনো তালিকা নেই।", // J199
   "Not saved: this account is not allowed to save titles for everyone.": "সংরক্ষণ হয়নি: এই অ্যাকাউন্টের সবার জন্য শিরোনাম সংরক্ষণের অনুমতি নেই।", // J195
   "This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.": "এই সাইন-ইন সবার জন্য শিরোনাম সংরক্ষণ করতে পারবে না: সংরক্ষণের নিয়মে পুরনো অ্যাপের Admin অ্যাকাউন্ট লাগে। সেই অ্যাকাউন্টে সাইন ইন করুন, অথবা Architect-কে জানান।", // J195
-
   // J196 stage 3: the Unit card's sections.
   "Inside this rukuʿ": "এই রুকূ‘র ভেতরে",
   "Inside this page": "এই পৃষ্ঠার ভেতরে",
@@ -5766,4 +5765,36 @@ export const BN = {
   "Study the next unit": "পরের ইউনিট অধ্যয়ন করুন",
   "Choose an Approach to see each part's colour.": "প্রতিটি অংশের রং দেখতে একটি পদ্ধতি বেছে নিন।",
   "Nothing to list here.": "এখানে তালিকার কিছু নেই।",
+  // PCF MSA J198: the one Approach Card. Claude's draft Bangla, for the Owner to check.
+  "1 attempt": "১টি চেষ্টা",
+  "{n} attempts": "{n}টি চেষ্টা",
+  "Attempts": "চেষ্টা",
+  "Difficulty": "কঠিনতা",
+  "Status of this Approach": "এই পদ্ধতির অবস্থা",
+  "What this Approach is": "এই পদ্ধতিটি কী",
+  "Āyah by āyah coverage": "আয়াতভিত্তিক অগ্রগতি",
+  "None yet. Recording a stage counts as the first.": "এখনও নেই। ধাপ রেকর্ড করলে সেটিই প্রথম চেষ্টা ধরা হবে।",
+  "Many attempts never change your stage by themselves.": "অনেক চেষ্টা করলেই আপনার ধাপ নিজে থেকে বদলায় না।",
+  "How hard is it for you?": "আপনার কাছে এটি কতটা কঠিন?",
+  "Show the text": "লেখা দেখান",
+  "Cover the text": "লেখা ঢাকুন",
+  "Change the stage": "ধাপ বদলান",
+  "Check, then record your stage": "যাচাই করে আপনার ধাপ রেকর্ড করুন",
+  "Darker blue to green: 1, 2, 3, then 4 or more. The small number is the count.": "গাঢ় নীল থেকে সবুজ: ১, ২, ৩, তারপর ৪ বা তার বেশি। ছোট সংখ্যাটি গণনা।",
+  "All {n} Approaches on this āyah": "এই আয়াতের সব {n}টি পদ্ধতি",
+  "All {n} Approaches on this unit": "এই এককের সব {n}টি পদ্ধতি",
+  "Open the wheel": "চাকা খুলুন",
+  "Hide the list": "তালিকা লুকান",
+  "Show names and details": "নাম ও বিস্তারিত দেখান",
+  "Approach Card": "পদ্ধতি কার্ড",
+  "Previous Approach": "আগের পদ্ধতি",
+  "Next Approach": "পরের পদ্ধতি",
+  "+1 I did it again": "+১ আবার করেছি",
+  "Mark difficulty": "কঠিনতা চিহ্নিত করুন",
+  "Next: {name}": "পরেরটি: {name}",
+  "Wheel of all Approaches": "সব পদ্ধতির চাকা",
+  "{n} of {total} started": "{total}টির মধ্যে {n}টি শুরু হয়েছে",
+  "Tap a slice to open its Approach Card.": "কার্ড খুলতে একটি অংশে ট্যাপ করুন।",
+  "Open the writing sheet": "লেখার পাতা খুলুন",
+  "Back to the Approach Card": "পদ্ধতি কার্ডে ফিরুন",
 };

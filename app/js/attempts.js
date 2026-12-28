@@ -27,3 +27,29 @@ export function addAttempt(chunk, entryKey, attempt) {
   if (list.some((x) => x.at === attempt.at && x.how === attempt.how)) return; // a re-read chunk may already carry it
   chunk.attempts[entryKey] = [...list, attempt];
 }
+
+// PCF MSA J198 -- the Approach Card's difficulty, kept per Approach and unit in the same records chunk, as
+// `difficulty.<unitKey>::<trackableId>` = [{ at, level, by }]: nothing is removed (I4), the latest entry is the value,
+// and a `level` of null takes the mark off. `level` is one of ayah-keys.js's eight permanent level ids.
+
+/** The level id last marked for one Approach on one unit, or null. */
+export function difficultyOf(chunk, unitKey, trackableId) {
+  const list = chunk?.difficulty?.[`${unitKey}::${trackableId}`];
+  if (!Array.isArray(list) || !list.length) return null;
+  return list.reduce((last, a) => (!last || a.at >= last.at ? a : last), null)?.level ?? null;
+}
+
+/** The dates of one Approach's attempts on one unit, oldest first. */
+export function attemptDates(chunk, unitKey, trackableId) {
+  const list = chunk?.attempts?.[`${unitKey}::${trackableId}`];
+  return Array.isArray(list) ? list.map((a) => a.at).filter(Boolean).sort() : [];
+}
+
+/** Carries a just-saved difficulty mark into an in-memory chunk. */
+export function addDifficulty(chunk, entryKey, mark) {
+  if (!chunk || !mark) return;
+  chunk.difficulty = chunk.difficulty ?? {};
+  const list = chunk.difficulty[entryKey] ?? [];
+  if (list.some((x) => x.at === mark.at && x.level === mark.level)) return;
+  chunk.difficulty[entryKey] = [...list, mark];
+}

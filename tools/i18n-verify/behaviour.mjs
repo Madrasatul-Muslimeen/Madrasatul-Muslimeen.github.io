@@ -5120,32 +5120,28 @@ console.log("\n=== 43. The wheel's one-time intro + in-hub Surah/Ayah pickers, a
   // after Notes, and Notes itself still starting closed even reached this way.
   await page.click(".wheel-seg");
   await page.waitForTimeout(300);
-  // UPDATED IN PLACE, 10 Oct 2026 (decision 95, R3a, #725): a wheel slice now opens the Read view with the Notes pane on
-  // its Track tab, and the Approach card lives THERE; the Note view stays hidden. The facts kept: no old floating pop-up,
-  // the card is present with its Track/Guide/Breakdown/Coverage tabs, and Notes (now the pane's other tab) is not what shows.
+  // UPDATED IN PLACE for PCF MSA J198 (the one Approach Card): a wheel slice opens the Approach Card over the page. The facts kept:
+  // no old floating pop-up and no Note view; the card shows the Approach's status (with its guide, breakdown and coverage behind it);
+  // and it shows the real claim state for this āyah.
   const clicked = await page.evaluate(() => {
-    const track = document.querySelector(".rnp-track:not([hidden])");
+    const card = document.querySelector('[data-approach-card="over"] .ac');
     return {
       noteShown: !!document.getElementById("noteView"),
-      paneTrack: !!track,
+      card: !!card,
       modalOpen: document.getElementById("wayModalOverlay").classList.contains("open"),
-      embedPresent: !!track?.querySelector(".way-embed"),
-      tabs: [...(track?.querySelectorAll(".way-embed .way-tab-btn") ?? [])].map((b) => b.dataset.tab).join(),
-      notesTabHidden: document.querySelector(".rnp-frame")?.hidden === true,
-      trackState: track?.querySelector(".way-embed .way-track-state")?.textContent.trim(),
-      trackPill: !!track?.querySelector(".way-embed .way-track-state .pill"),
+      glance: card?.querySelector(".ac-glance button")?.textContent.replace(/\s+/g, " ").trim() ?? "",
+      paneOpen: !!document.getElementById("readNotePane") && !document.getElementById("readNotePane").hidden,
     };
   });
-  check("43e clicking a wheel slice opens the Notes pane's Track tab, not the Note view or the old floating pop-up",
-        clicked.paneTrack && !clicked.noteShown && !clicked.modalOpen, JSON.stringify(clicked));
-  check("43f the Approach card (Track/Guide/Breakdown/Coverage) is in the pane's Track tab",
-        clicked.embedPresent && clicked.tabs === "Track,Guide,Breakdown,Coverage", JSON.stringify(clicked));
-  check("43g the pane's Notes tab is not the one showing when reached from a wheel slice", clicked.notesTabHidden);
-  check("43h the embedded card shows the real claim state for this āyah/Approach -- one of the two shapes way-modal.js renders",
-        Boolean(clicked.trackState)
-          && (/Not claimed yet/.test(clicked.trackState)
-              || (/Confirmed:/.test(clicked.trackState) && clicked.trackPill === true)),
-        JSON.stringify({ trackState: clicked.trackState, trackPill: clicked.trackPill }));
+  check("43e clicking a wheel slice opens the Approach Card, not the Note view or the old floating pop-up",
+        clicked.card && !clicked.noteShown && !clicked.modalOpen, JSON.stringify(clicked));
+  await page.click('[data-approach-card="over"] [data-ac-panel="status"]');
+  const panel = await page.evaluate(() => [...document.querySelectorAll('[data-approach-card="over"] [data-ac-sub]')].map((b) => b.dataset.acSub).join());
+  check("43f the card's Status holds the guide, breakdown and coverage", panel === "guide,breakdown,coverage", panel);
+  check("43g the Notes pane does not open for a wheel slice", !clicked.paneOpen, JSON.stringify(clicked));
+  const trackState = await page.evaluate(() => document.querySelector('[data-approach-card="over"] .ac-track-state')?.textContent.trim() ?? "");
+  check("43h the card shows the real claim state for this āyah/Approach",
+        /Not claimed yet/.test(trackState) || /Confirmed:/.test(trackState), JSON.stringify({ trackState, glance: clicked.glance }));
 
   check("43 no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
   await page.close();
