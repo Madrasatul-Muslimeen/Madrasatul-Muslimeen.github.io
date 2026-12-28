@@ -327,7 +327,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v17.64 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 stage 2b: Mark as read, a saved writing sheet and a word mark count as attempts (#2234).
+**Current milestone: v17.65 on `main`** (28 Dec 2026 Sydney, shown with that date). J179: the Asma ul Husna app counts study time (#2238).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

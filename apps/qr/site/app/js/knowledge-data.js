@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "17.65", date: "28 Dec 2026", lines: ["Asma ul Husna now counts your study time. See it on the Asma app's About page, and on Study time if you are signed in on the same phone."] },
   { v: "17.64", date: "28 Dec 2026", lines: ["Mark as read, a saved writing sheet and a word mark are now counted as attempts."] },
   { v: "17.63", date: "28 Dec 2026", lines: ["Edit titles now also renames the menus and tabs in Quran Study (tap a word, then ☰, then ✎ Edit titles)."] },
   { v: "17.62", date: "28 Dec 2026", lines: ["A language switch now also changes the Home menu's full-screen and Close buttons, and the QuranRevival Knowledge link."] },
