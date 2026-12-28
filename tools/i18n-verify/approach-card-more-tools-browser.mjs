@@ -2,6 +2,7 @@
 // The fixture's Approach "memorise" answers as the family each block asks for. Run from the repository root with serve.js on :8080. --part=N/M.
 //   --mutate=notopic   the chosen topic is dropped from the note title  -> "the choice becomes the note's title" fails
 //   --mutate=nostudy   Study Next is not mounted                        -> "Study Next is on the card" fails
+//   --mutate=notranslate  the note title keeps the English words after a switch -> "the choice becomes the note's title" fails
 //   --mutate=nocount   the word count is not drawn                      -> "the word count" fails
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -12,6 +13,7 @@ const TOOLS = "app/js/approach-tools.js", CARD = "app/js/approach-card.js", PG =
 const MUT = {
   notopic: [PG, "title: value ? `${info.label}: ${value}` : `${info.label}:`, approachId,", "title: `${info.label}:`, approachId,"],
   nostudy: [PG, "if (approachStudyNext.box) slot.appendChild", "if (false) slot.appendChild"],
+  notranslate: [CARD, 'return s.topic ? t(set[1][Number(s.topic)]) : "";', 'return s.topic ? set[1][Number(s.topic)] : "";'],
   nocount: [CARD, "`<p data-ac-count>", "`<p hidden>"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -80,9 +82,17 @@ for (const [lang, width, pc] of RUNS.filter((_, n) => n % PARTS === PART - 1)) {
       if (lang === "bn") check(`${tag} the new tools are in Bangla`, !/(My one action|Choose…|What does|My family|I am looking for|Tap a word|words in this|A ruling is taken)/.test(m.text), m.text.slice(0, 250));
       if (SHOT && (width === 390 || width === 1366)) await page.screenshot({ path: `${SHOT}/${pc ? "block3-" : ""}${fam}-${lang}-${width}.png` });
       if (deep && (fam === "reflect" || fam === "live")) {
-        const want = fam === "live" ? "Give water" : "What should I change?";
+        let want = fam === "live" ? "Give water" : "What should I change?";
         if (fam === "live") await page.fill(`${card} input[data-ac-topic]`, want);
-        else await page.selectOption(`${card} select[data-ac-topic]`, want);
+        else {
+          await page.selectOption(`${card} select[data-ac-topic]`, { label: want });
+          // The language switches with the card open: the same choice stays selected, and the note title carries it in that language.
+          await page.evaluate(() => { const x = document.getElementById("navAppLangSelect"); x.value = "bn"; x.dispatchEvent(new Event("change", { bubbles: true })); });
+          await page.waitForTimeout(1500);
+          want = "আমার কী বদলানো উচিত?";
+          const sel = await page.evaluate((c) => { const e = document.querySelector(`${c} select[data-ac-topic]`); return e?.options[e.selectedIndex]?.textContent ?? ""; }, card);
+          check(`${tag} the same choice stays selected after a language switch`, sel === want, sel);
+        }
         await press(page, card, '[data-ac-act="notenew"]');
         await page.waitForTimeout(1500);
         const src = await page.evaluate(() => [...document.querySelectorAll("iframe")].map((f) => f.getAttribute("src") || "").find((x) => /new=1/.test(x)) ?? "");

@@ -304,10 +304,17 @@ export function createApproachCard(host) {
     if (s.flow) return ""; // no note button there, so a choice would feed nothing
     if (familyId === "live") return `<label class="ac-note">${escapeHtml(t("My one action"))}<input type="text" data-ac-topic maxlength="120" value="${escapeHtml(s.topic ?? "")}"></label>`;
     const [label, items] = TOPICS[familyId];
+    // The choice is kept as its place in the list, never as words: a language switch must show (and put in the note) the same choice.
     const def = familyId === "derive" ? DERIVE_DEFAULT[a.templateId] : undefined;
-    const chosen = s.topic ?? (def === undefined ? "" : t(items[def]));
+    const chosen = s.topic ?? (def === undefined ? "" : String(def));
     s.topic = chosen;
-    return `<div class="ac-play ac-opts"><label>${escapeHtml(t(label))}<select data-ac-topic><option value="">${escapeHtml(t("Choose…"))}</option>${items.map((x) => `<option value="${escapeHtml(t(x))}"${t(x) === chosen ? " selected" : ""}>${escapeHtml(t(x))}</option>`).join("")}</select></label></div>`;
+    return `<div class="ac-play ac-opts"><label>${escapeHtml(t(label))}<select data-ac-topic><option value="">${escapeHtml(t("Choose…"))}</option>${items.map((x, n) => `<option value="${n}"${String(n) === chosen ? " selected" : ""}>${escapeHtml(t(x))}</option>`).join("")}</select></label></div>`;
+  }
+  /** The words that go into the note title, in the language on screen now. "My one action" stays as typed. */
+  function topicWords(a) {
+    const set = TOPICS[familyIdFor(a?.templateId, a?.name)];
+    if (!set) return (s.topic ?? "").trim();
+    return s.topic ? t(set[1][Number(s.topic)]) : "";
   }
   const ayahText = (unitText) => (unitText ? [arLine(unitText), ...(unitText.translation ? [`<p class="ac-tr">${escapeHtml(unitText.translation)}</p>`] : [])] : []);
   const studyNextSlot = (i, onScreen) => (onScreen && i.unitType === "ayah" ? `<div data-ac-studynext></div>` : "");
@@ -759,7 +766,7 @@ export function createApproachCard(host) {
           if (!n) return;
           s.saved = null; await host.act("pickayah", { info: info(), approachId: s.id, value: n }); render(); return;
         }
-        case "notenew": await host.act("notenew", { info: info(), approachId: s.id, value: (s.topic ?? "").trim() }); return;
+        case "notenew": await host.act("notenew", { info: info(), approachId: s.id, value: topicWords(list().find((a) => a.id === s.id)) }); return;
         case "nextayah": s.saved = null; resetTools(); await host.act("nextayah", { info: info(), approachId: s.id }); render(); return;
         case "another": leave(); return;
         default: await host.act(d.acAct, { info: info(), approachId: s.id });
