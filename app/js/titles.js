@@ -43,6 +43,21 @@ export const TITLES = Object.freeze({
   "search.quran": { en: "Search the Qur'an", where: ["Quran Study: the search window, its button and the Options heading"] },
   "copy.ayat": { en: "Copy āyāt", where: ["Quran Study: the Copy window's heading"] },
   "play.options": { en: "Play options", where: ["Quran Study: the Play window's heading"] },
+  // Stage 3: menus and tabs. `alsoWord` marks a name that is also an ordinary word in the app (a field label, a
+  // short tile name), so only the menu or tab itself carries it; titles-bound checks those elements one by one.
+  "tab.approach": { en: "Approach", alsoWord: true, where: ["Quran Study: the first tab at the bottom"] },
+  "tab.study": { en: "Study", where: ["Quran Study: the Study tab at the bottom and its group in the quick menu"] },
+  "tab.explore": { en: "Explore", where: ["Quran Study: the Explore tab at the bottom and its window"] },
+  "tab.map": { en: "The Map", where: ["Quran Study: the last tab at the bottom (Mapping My Journey)"] },
+  "menu.read": { en: "Read", where: ["Quran Study: Study menu, wheel bar, the Read list's heading and ways back to it"] },
+  "menu.notes": { en: "Notes", where: ["Quran Study: Study menu, quick buttons and the Note pane beside the Read view"] },
+  "menu.writing": { en: "Writing sheet", where: ["Quran Study: Study menu", AYAH] },
+  "menu.vocabulary": { en: "Vocabulary", where: ["Quran Study: Study menu, the Vocabulary window and Learn next"] },
+  "menu.options": { en: "Options", where: ["Quran Study: the last item in the Study menu"] },
+  "level.root": { en: "Root", bn: "মূল", alsoWord: true, where: [`${CARD}: the second level tab`, "Learn next: the level buttons"] },
+  "level.family": { en: "Family", alsoWord: true, where: [`${CARD}: the third level tab`, "Learn next: the level buttons"] },
+  "level.tasrif": { en: "Taṣrīf", alsoWord: true, where: [`${CARD}: the fourth level tab`, "Learn next: the level buttons"] },
+  "level.depth": { en: "Depth", alsoWord: true, where: [`${CARD}: the fifth level tab`, "Learn next: the level buttons"] },
 });
 
 export const TITLE_IDS = Object.freeze(Object.keys(TITLES));
