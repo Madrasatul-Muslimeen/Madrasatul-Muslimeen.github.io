@@ -60,7 +60,8 @@ body.no-dragging { user-select: none; }
 
 let win = null, frame = null, titleEl = null, countEl = null, msgEl = null, attachEl = null, rect = null;
 let cur = null; // the opening on screen: { refs, unitKey, unitLabel, title, backLabel, onClosed, onOpenExisting, noteId, count }
-let closing = null;
+let closing = null, pair = ""; // J199 2d: `pair` names the channel on which this window's page and the folder tree beside it keep in step
+export function setNotePair(p) { pair = p; }
 let heldInert = []; // audit 143 D1: the page's own elements made inert while the window holds it (only ones that were not already)
 
 /** Audit 143 D1/D2. FULL SCREEN (below WINDOW_FROM) the window covers the whole page, so it is modal: aria-modal="true" and
@@ -163,7 +164,7 @@ function build() {
 
 function paint() {
   const label = cur.unitLabel;
-  titleEl.textContent = label ? `📝 ${t("New note on {unit}", { unit: label })}` : `📝 ${t("New note")}`;
+  titleEl.textContent = cur.shownTitle != null ? `📝 ${cur.shownTitle || t("(untitled)")}` : label ? `📝 ${t("New note on {unit}", { unit: label })}` : `📝 ${t("New note")}`;
   win.setAttribute("aria-label", titleEl.textContent.replace(/^📝 /, ""));
   titleEl.title = titleEl.textContent.replace(/^📝 /, ""); // audit 144 D3: a long title is cut in the bar; its whole text on hover
   frame.title = t("New note");
@@ -200,12 +201,15 @@ function onMessage(ev) {
   if (!frame || ev.origin !== location.origin || ev.source !== frame.contentWindow || !cur) return;
   const m = ev.data || {};
   if (m.type === "mmsa-new-note-hello") {
-    toFrame({ type: "mmsa-new-note-refs", refs: cur.refs, noteId: cur.noteId ?? null, backLabel: cur.backLabel || "" });
+    toFrame({ type: "mmsa-new-note-refs", refs: cur.refs, noteId: cur.opening ? null : cur.noteId ?? null, backLabel: cur.backLabel || "" });
+    if (cur.opening) toFrame({ ...cur.opening, type: "mmsa-new-note-open" }); // J199 2d: a Note that exists already
   } else if (m.type === "mmsa-new-note-ready") {
-    if (m.ok) { cur.noteId = m.noteId; say(""); }
-    else say(t("A new Note could not be made just now. Please try again."));
+    if (m.ok) { cur.noteId = m.noteId; cur.blank = false; if (cur.opening) { cur = { ...cur, refs: [], unitKey: null, unitLabel: "", count: 0, opening: null, shownTitle: m.title ?? "" }; paint(); } say(""); }
+    else say(cur.opening ? t("That Note could not be opened just now. Please try again.") : t("A new Note could not be made just now. Please try again."));
   } else if (m.type === "mmsa-new-note-count" && m.unit === cur.unitKey && Number.isFinite(m.count)) {
     cur.count = m.count; paintCount();
+  } else if (m.type === "mmsa-new-note-title") {
+    if (cur.shownTitle != null && typeof m.title === "string") { cur.shownTitle = m.title; paint(); }
   } else if (m.type === "mmsa-new-note-back") {
     finishClose(true);
   } else if (m.type === "mmsa-new-note-attach") {
@@ -224,19 +228,26 @@ function onMessage(ev) {
  * `onOpenExisting()`: what "open" does on the "You have N Notes" line; `count`: an already known number of earlier Notes;
  * `approachId` (J05): the Approach the reader has selected where the Note is made ("approach_14"); the Note keeps it on its
  * source, and the window shows that Approach's question card. Anything not of that shape is left out.
+ * `blank` (J199 2d): a blank sheet beside the folder tree; the Note is made when the reader first presses or types in it.
  */
-export async function openNewNote({ ref = null, unitKey = null, unitLabel = "", title = "", backLabel = "", onClosed = null, onOpenExisting = null, count = null, approachId = null } = {}) {
+export async function openNewNote({ ref = null, unitKey = null, unitLabel = "", title = "", backLabel = "", onClosed = null, onOpenExisting = null, count = null, approachId = null, blank = false } = {}) {
   if (win && !win.hidden) await closeNewNote({ quiet: true }); // one new Note at a time; the one open is saved first
   if (!win) build();
   await ensureCatalogueReady();
-  const clean = ref ? cleanRefState(ref) : null;
-  cur = { refs: clean ? [clean] : [], unitKey: unitKey || (clean ? clean.id : null), unitLabel, title, backLabel, onClosed, onOpenExisting, noteId: null, count: Number.isFinite(count) ? count : 0 };
-  const q = new URLSearchParams({ embed: "1", new: "1" });
+  const clean = ref ? cleanRefState(ref) : null, paramsExtra = new Map();
+  cur = { refs: clean ? [clean] : [], unitKey: unitKey || (clean ? clean.id : null), unitLabel, title, backLabel, onClosed, onOpenExisting, noteId: null, count: Number.isFinite(count) ? count : 0, blank };
+  if (blank) paramsExtra.set("lazy", "1");
+  const q = new URLSearchParams({ embed: "1", new: "1", ...Object.fromEntries(paramsExtra) });
+  if (pair) q.set("pair", pair);
   if (cur.unitKey) q.set("unit", cur.unitKey);
   if (unitLabel) q.set("unitLabel", unitLabel);
   if (title) q.set("noteTitle", title);
   if (typeof approachId === "string" && /^approach_\d{1,2}$/.test(approachId)) q.set("approach", approachId);
   q.set("refs", "1"); // wait for the opener's answer (its refs, and the way back's name) before making the Note
+  show(q);
+}
+
+function show(q) {
   say("");
   closeAttach();
   paint();
@@ -248,6 +259,25 @@ export async function openNewNote({ ref = null, unitKey = null, unitLabel = "", 
   win.querySelector(".no-close").focus({ preventScroll: true });
 }
 
+/** J199 stage 2d: a Note that exists already, in this same window. `note`: { noteId, snap, filings } from the folder tree (snap = its own copy of the
+    Note, so it shows at once), or only its noteId. An open window saves what is being written, then turns to this Note without loading again. */
+export async function openExistingNote(note, { backLabel = "", onClosed = null } = {}) {
+  if (!win) build();
+  await ensureCatalogueReady();
+  if (cur && !win.hidden && frame.getAttribute("src")) {
+    if (cur.noteId === note.noteId && !cur.opening) { restoreWindow(win); return; }
+    cur.opening = note; // what the window says changes when that Note is really there (mmsa-new-note-ready)
+    restoreWindow(win);
+    toFrame({ ...note, type: "mmsa-new-note-open" });
+    return;
+  }
+  cur = { refs: [], unitKey: null, unitLabel: "", title: "", backLabel, onClosed, onOpenExisting: null, noteId: null, count: 0, opening: note, shownTitle: note.snap?.title ?? "" };
+  const q = new URLSearchParams({ embed: "1", new: "1", lazy: "1", open: "1" });
+  if (pair) q.set("pair", pair);
+  show(q);
+}
+/** The blank sheet, not written on yet. */
+export function isBlankSheet() { return !!win && !win.hidden && !!cur?.blank; }
 export function isNewNoteOpen() { return !!win && !win.hidden; }
 
 /** Saves the Note being written (the page inside answers once its revision has settled), then closes. A failed save keeps the

@@ -8884,6 +8884,7 @@
     import { initReadWindow } from "./js/read-window.js";
     import { initAyahCardWindow, ayahCardRectJustNow } from "./js/ayah-card-window.js";
     import { placeAtHome, placeDialogAtHome } from "./js/home-window.js";
+    import { setJourneyTrayHost, setJourneySide, closeJourneyTray } from "./js/journey-tray.js"; // already loaded by account-card.js
     import { initPcBlocks } from "./js/pc-blocks.js"; // PCF MSA J199: the PC in three blocks
     import { initPopupWindow, initSideSplitter, initListCollapse, loadSideViewMode, saveSideViewMode } from "./js/note-popup.js";
     import {
@@ -14127,6 +14128,7 @@
       renderWheel(); // lay the hub out for real -- see the comment on tabReadBtn's own close branch
     }
     tabApproachBtn.addEventListener("click", () => {
+      if (pcBlocks?.holds("approaches")) closeJourneyTray(); // J199 2d: Approach shows the Approaches in block 2 again
       if (stageView === "wheel") return; // already showing -- nothing to toggle back to
       openApproachWheel();
     });
@@ -17931,7 +17933,7 @@
       acts: [
         { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close" },
         { sel: "#readNotePane", titleEl: ".rnp-title", title: (el) => el.querySelector(".rnp-title").textContent, close: ".rnp-close" },
-        { sel: "#journeyTray", title: () => t("Notes"), close: ".jt-close", when: (el) => /[?&]note=/.test(el.querySelector("iframe")?.getAttribute("src") ?? "") }, // one Note; the notebook itself is stage 2d
+        { sel: "#journeyTray", block: "approaches", title: () => titleT("tab.map", t("The Map")), close: ".jt-close", onPlace: (el, on) => setJourneySide(on) }, // stage 2d: the folder tree in block 2; its Notes open in block 3
         { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
@@ -17939,6 +17941,15 @@
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
       titles: { surah: () => t("Surah list"), approaches: () => ({ page: t("Read"), word: t("Word Card"), ayah: t("Ayah Card") })[pcBlockView()] ?? t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
+    });
+    // J199 stage 2d (the Owner, 28 Dec 2026: "When the notebook is opened ... The Folder tree on the left and the Blank note block on the right"; the same day:
+    // "1st block Surah list."): The Map is the folder tree in block 2 and a blank sheet in block 3, unless something is open there already.
+    const mapPair = Math.random().toString(36).slice(2); // the two pages keep in step on this name; no other tab hears them
+    setJourneyTrayHost({
+      active: () => !!pcBlocks?.active(), pair: mapPair,
+      openNote: (note) => openNoteInBlock(note),
+      opened: () => { if (!pcBlocks.holds("wheel")) openNewNoteHere({ blank: true, approachId: null, backLabel: t("Back") }); },
+      closed: () => { if (noteOpenerMod?.isBlankSheet()) noteOpenerMod.closeNewNote({ quiet: true }); },
     });
     pcBlocks.sync();
     [["quranWordCardMount", "wordcard"]].forEach(([mountId, geomId]) => {
@@ -30625,10 +30636,18 @@
     // over the page, which is never moved -- so closing it leaves the reader exactly where they were (decision 86).
     // -----------------------------------------------------------------------
     let noteOpenerMod = null;
+    /** J199 2d: a Note that exists already, in block 3. */
+    async function openNoteInBlock(note) {
+      try { noteOpenerMod ??= await import("./js/note-opener.js"); }
+      catch (error) { reportWriteFailure(error, { what: "open the Note", read: true }); return; } // I15
+      noteOpenerMod.setNotePair(mapPair);
+      await noteOpenerMod.openExistingNote(note, { backLabel: t("Back"), onClosed: () => paintReadNotesBtn() });
+    }
     async function openNewNoteHere({ focusBack = null, onClosed = null, ...opts } = {}) {
       try { noteOpenerMod ??= await import("./js/note-opener.js"); }
       catch (error) { reportWriteFailure(error, { what: "open a new Note", read: true }); return; } // I15
       if (readNotePaneMod?.isReadNotePaneOpen()) readNotePaneMod.closeReadNotePane({ quiet: true });
+      noteOpenerMod.setNotePair(pcBlocks?.active() ? mapPair : ""); // J199 2d: the folder tree in block 2 shows the new Note at once
       // J05: a Note made here takes the Approach selected in Quran Study at this moment (its question card, its source).
       await noteOpenerMod.openNewNote({ approachId: currentTrackableId, ...opts, onClosed: onClosed ?? (() => {
         paintReadNotesBtn();

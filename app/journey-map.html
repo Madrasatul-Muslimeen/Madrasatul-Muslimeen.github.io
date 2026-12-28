@@ -489,6 +489,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
   html.new-mode #notePane [data-pane-bar] > :not([data-nn-tool]):not([data-pane-menu-wrap]) { display: none !important; }
   html.new-mode #notePane [data-pane-bar] { gap: 6px; flex-wrap: nowrap; min-width: 0; }
   html.new-mode #notePane [data-pane-bar] > .nn-tb, html.new-mode #notePane [data-pane-bar] > [data-pane-menu-wrap] { flex: 1 1 0; min-width: 0; }
+  /* J199 2d: the blank sheet beside the folder tree -- the whole window is the paper */
+  #blankSheet { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.8rem; width: 100%; min-height: calc(100vh - 1.2rem); box-sizing: border-box; padding: 1.2rem; border: 1px solid #ddd; border-radius: 0.6rem; background: #fff; color: #1d2433; text-align: start; font: inherit; cursor: text; }
+  #blankSheet .bs-title { font-size: 1.35rem; font-weight: 700; color: #6b7280; }
+  #blankSheet .bs-hint { font-size: 1rem; color: #4f5868; line-height: 1.5; }
+  #blankSheet:focus-visible { outline: 3px solid #2a5bb8; outline-offset: -4px; }
   html.new-mode .nn-tb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-height: 44px; padding: 0; box-sizing: border-box;
     border: 1px solid #c9d0dc; border-radius: 10px; background: #fff; color: #1d2433; font: inherit; font-size: 1.05rem; cursor: pointer; white-space: nowrap; overflow: hidden; }
   html.new-mode .nn-tb[data-nn-tool="folders"] { border-color: #2a5bb8; color: #2a5bb8; font-weight: 600; }
@@ -855,7 +860,9 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     async function runFolderWrite(writeFn, context) {
       try {
         // { ok, result }, or { ok, savedOnDevice: true } offline when the caller set context.deviceCopyOk (errors.js)
-        return await settleWrite(writeFn, context);
+        const done = await settleWrite(writeFn, context);
+        if (done.ok) tellBesideReload();
+        return done;
       } catch (err) {
         const known = folderBusinessRefusal(err);
         if (known) {
@@ -977,6 +984,10 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // PCF MSA J05: `approach` -- the Approach the reader had selected where the Note was made ("approach_14"). The new Note keeps
     // it on its noteSources link (createStudyNote's approachId), and while it is written its question card shows above the toolbar.
     let newApproachId = null;
+    // J199 stage 2d (the PC blocks): `lazy` -- a blank sheet: nothing is read or made until the reader presses or types in it, or the folder tree beside it
+    // sends a Note to open (`open`: one is on its way). `side` -- this page IS that folder tree: a Note tapped opens in block 3, not here.
+    let newLazy = false, newOpening = false, sideMode = false, sidePair = "";
+    try { const q = new URLSearchParams(location.search); if (q.get("embed") === "1") { sidePair = q.get("pair") || ""; sideMode = q.get("side") === "1" && q.get("new") !== "1" && !unitMode; } } catch { /* the ordinary page */ }
     try {
       const q = new URLSearchParams(location.search);
       if (q.get("embed") === "1" && q.get("new") === "1") {
@@ -985,6 +996,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         if (typeof u === "string" && NEW_UNIT_SHAPES.some((re) => re.test(u))) newUnitKey = u;
         newTitleParam = q.get("noteTitle") || "";
         newWaitRefs = q.get("refs") === "1";
+        newLazy = q.get("lazy") === "1"; newOpening = q.get("open") === "1"; // J199 2d
         const a = q.get("approach");
         if (typeof a === "string" && /^approach_\d{1,2}$/.test(a)) newApproachId = a;
       }
@@ -1219,6 +1231,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // "resolve stale nodes" the way the old drill-down path once did.
     // -------------------------------------------------------------------
     async function refreshAll() {
+      if (newLazy) { if (!newOpening) showBlankSheet(); return; }
       renderReadOnlyBanner();
       const myRefresh = ++refreshToken;
       if (!activeTenantId || !selectedPersonId) {
@@ -1236,6 +1249,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       // PREVIOUS person's Note counts under the new person's folder names
       // while the new load is still in flight. Kept: what this page itself just made for this person (the opener's new Note and
       // its filing, a Note made in the unit pane), so an open Note is never dropped, and its editor closed, mid-reload (ABR on #2216).
+      for (const list of [[unitMadeHere, allNotes, "noteId"], [placementsMadeHere, allPlacements, "placementId"]]) list[0].forEach((x, i) => { const now = list[1].find((y) => y[list[2]] === x[list[2]]); if (now) list[0][i] = now; }); // ...as they are now, not as they were made
       const madeHereNow = (x) => x.tenantId === activeTenantId && x.ownerPersonId === selectedPersonId;
       allNotes = unitMadeHere.filter(madeHereNow); allPlacements = placementsMadeHere.filter(madeHereNow); folderCounts = {};
       notesTruncated = false; placementsTruncated = false;
@@ -1627,7 +1641,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     let noteFocus = document.documentElement.classList.contains("embed") && (!!new URLSearchParams(location.search).get("note") || newMode); // J108: the opener's Note, the whole width
     let noteFocusShown = false;
     function noteLayoutTier() {
-      if (noteFocus) return "narrow";
+      if (noteFocus || sideMode) return "narrow";
       const from = document.documentElement.classList.contains("embed") ? NOTE_PANE_WIDE_FROM_EMBED : NOTE_PANE_WIDE_FROM;
       return document.documentElement.clientWidth >= from ? "wide" : "narrow";
     }
@@ -1869,7 +1883,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         tenantId: activeTenantId, ownerPersonId: selectedPersonId, noteId: note.noteId, expectedRevisionId, title, bodyHtml, actorUid: auth.currentUser.uid,
       }),
       keptOnDevice: (noteId, revisionId) => keptOnDevice(noteId, revisionId),
-      afterRevise: () => { renderCurrentView(); scheduleSyncScan(); },
+      afterRevise: (n) => { renderCurrentView(); scheduleSyncScan(); if (n) { tellBeside(n); if (newMode && n.noteId === paneView.noteId) toOpener({ type: "mmsa-new-note-title", title: n.title ?? "" }); } },
       status: showPageStatus,
       refresh: () => refreshAll(),
       chips: (note) => [...activeFilingFolderIds(note)].map((id) => findNodeByIdOrRole(mergedRoots(), id, null)).filter(Boolean)
@@ -1990,6 +2004,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // Mapping My Journey tray over the reading, not in this small pane (which keeps listing and starting Notes).
     function openNotePane(noteId, fromEl) {
       if (unitMode) { openUnitInJourney(noteId); return; }
+      if (sideMode) { openBeside(noteId); return; }
       openNotePaneHere(noteId, fromEl);
     }
 
@@ -2296,7 +2311,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         if (allNotes.some((n) => n.noteId === wanted && n.status !== NOTE_STATUS.RETIRED)) {
           pendingOpenNoteId = null;
           openNotePane(wanted, null);
-        }
+          if (newMode) noteOpened(wanted);
+        } else if (newMode && notesAndPlacementsLoaded) { pendingOpenNoteId = null; toOpener({ type: "mmsa-new-note-ready", ok: false }); }
       }
       noteViews.sync();
     }
@@ -4769,6 +4785,78 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // the chosen folder (the selected one, else the first) once the tree is in (fileNewNoteWhenTreeIn). Offline it is made and filed
     // together, after the tree, as before, so the device keeps both (keepCreate).
     let newFilingP = null;
+    // ---- J199 stage 2d: the blank sheet, and the folder tree beside it --------------------------------------------------
+    let typedEarly = ""; // what was typed on the blank sheet while its Note was being made
+    function showBlankSheet() {
+      if (document.getElementById("blankSheet")) return;
+      const b = document.createElement("button");
+      b.type = "button"; b.id = "blankSheet";
+      const h = document.createElement("span"), p = document.createElement("span");
+      h.className = "bs-title"; h.textContent = t("New note"); p.className = "bs-hint"; p.textContent = `✏️ ${t("Press here, or just type, to start a new Note in the chosen folder.")}`;
+      b.append(h, p);
+      document.getElementById("noteLayout").before(b);
+      const start = () => {
+        if (!newLazy) return;
+        newLazy = false; b.disabled = true; p.textContent = t("Making your Note…");
+        try { selectedFolderKey = localStorage.getItem(SELECTED_FOLDER_KEY) || selectedFolderKey; } catch { /* private browsing */ }
+        refreshAll().catch((error) => { console.error("[blank sheet]", error); });
+      };
+      b.addEventListener("click", start);
+      document.addEventListener("keydown", function onKey(e) {
+        if (!b.isConnected) { document.removeEventListener("keydown", onKey); return; }
+        if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || (e.key === " " && !typedEarly)) return;
+        e.preventDefault(); typedEarly += e.key; start();
+      });
+    }
+    function hideBlankSheet() { document.getElementById("blankSheet")?.remove(); }
+    const sideChannel = sidePair && typeof BroadcastChannel === "function" ? new BroadcastChannel(`mmsa-map-${sidePair}`) : null;
+    // Times are objects with methods in a loaded Note; they cross to the other page as numbers.
+    const packTimes = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v !== "function").map(([k, v]) => [k, typeof v?.toMillis === "function" ? { __ms: v.toMillis() } : v]));
+    const unpackTimes = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v && typeof v === "object" && Number.isFinite(v.__ms) ? { toMillis: () => v.__ms, toDate: () => new Date(v.__ms) } : v]));
+    const packNote = (n) => ({ noteId: n.noteId, snap: packTimes(n), filings: allPlacements.filter((x) => x.noteId === n.noteId).map(packTimes) });
+    /** The Note as the other page has it, put into this page's own lists. */
+    function takeNote({ snap, filings = [] }) {
+      const n = unpackTimes(snap), at = allNotes.findIndex((x) => x.noteId === n.noteId);
+      if (n.tenantId !== activeTenantId || n.ownerPersonId !== selectedPersonId) return null;
+      if (at >= 0) Object.assign(allNotes[at], n); else allNotes.push(n);
+      for (const f of filings.map(unpackTimes)) { const i = allPlacements.findIndex((x) => x.placementId === f.placementId); if (i >= 0) Object.assign(allPlacements[i], f); else allPlacements.push(f); }
+      return allNotes.find((x) => x.noteId === n.noteId);
+    }
+    function tellBeside(n) { try { sideChannel?.postMessage({ type: "note", ...packNote(n) }); } catch (error) { console.error("[beside]", error); } }
+    let tellTimer = 0;
+    function tellBesideReload() { if (!sideChannel) return; clearTimeout(tellTimer); tellTimer = setTimeout(() => sideChannel.postMessage({ type: "reload" }), 300); }
+    let reloadTimer = 0;
+    if (sideChannel) sideChannel.onmessage = (ev) => {
+      const m = ev.data || {};
+      if (newLazy) return; // the blank sheet has read nothing yet
+      if (m.type === "note" && m.snap && !paneView.ed) { if (takeNote(m)) { folderCounts = folderNoteCounts(rawFolderList(folderTree), allPlacements, allNotes); renderCurrentView(); if (paneView.noteId === m.noteId) noteViews.sync(); } }
+      else if (m.type === "reload") { clearTimeout(reloadTimer); const go = () => { if (paneView.ed) { reloadTimer = setTimeout(go, 1500); return; } refreshAll().catch((error) => console.error("[beside]", error)); }; reloadTimer = setTimeout(go, 200); }
+    };
+    /** The folder tree: a Note tapped here opens in block 3 (this page's own copy goes with it, so it shows at once). */
+    function openBeside(noteId) { const n = allNotes.find((x) => x.noteId === noteId); toOpener({ type: "mmsa-map-open", ...(n ? packNote(n) : { noteId }) }); }
+    window.addEventListener("message", async (ev) => {
+      if (ev.origin !== location.origin || ev.source !== window.parent || ev.data?.type !== "mmsa-map-side" || newMode || unitMode || !isEmbedded) return;
+      sideMode = !!ev.data.on;
+      if (sideMode && paneView.noteId !== null) { const id = paneView.noteId; try { await endEdit(paneView); } catch { /* the draft is kept */ } closeNotePane(); openBeside(id); }
+      applyNoteTier();
+      if (!sideMode && typeof ev.data.open === "string") openNotePane(ev.data.open, null);
+    });
+    /** The Note window: turns to a Note that exists already. What is being written is saved first; if that fails, nothing changes. */
+    async function openGivenNote(m) {
+      if (paneView.noteId !== null && !(await closeNewNote())) { showPageStatus(t("Not saved yet — will try again")); toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
+      const first = newLazy; newLazy = false; newOpening = false; newStarted = true; newApproachId = null; newUnitKey = null;
+      hideBlankSheet();
+      while (!activeTenantId || !selectedPersonId) await new Promise((r) => setTimeout(r, 60)); // still signing in
+      const n = m.snap ? takeNote(m) : allNotes.find((x) => x.noteId === m.noteId);
+      if (n) {
+        newNoteId = n.noteId; // open for writing before the other Notes are in
+        if (!unitMadeHere.some((x) => x.noteId === n.noteId)) unitMadeHere.push(n);
+        for (const f of allPlacements) if (f.noteId === n.noteId && !placementsMadeHere.some((x) => x.placementId === f.placementId)) placementsMadeHere.push(f);
+        openNotePaneHere(n.noteId, null); noteOpened(n.noteId);
+        if (first) refreshAll().catch((error) => console.error("[open Note]", error));
+      } else { pendingOpenNoteId = m.noteId; refreshAll().catch((error) => { console.error("[open Note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); }); }
+    }
+    function noteOpened(noteId) { paintNewTools(); const n = allNotes.find((x) => x.noteId === noteId); toOpener({ type: "mmsa-new-note-ready", ok: true, noteId, title: n?.title ?? "" }); }
     async function startNewNote() {
       if (newStarted) return;
       newStarted = true;
@@ -4818,6 +4906,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     function keepNewPlacement({ placementId, noteId, folderId, order }) {
       const p = { placementId, noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId };
       if (!allPlacements.some((x) => x.placementId === placementId)) allPlacements.push(p);
+      { const n = allNotes.find((x) => x.noteId === noteId); if (n) tellBeside(n); }
       placementsMadeHere.push(p); // kept through the full load that lands later (refreshAll)
     }
     /** The new Note, already open, is filed once the folder tree is in: the chosen folder, after that folder's own filings. */
@@ -4843,10 +4932,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       return true;
     }
     function openNewNoteForWriting(noteId) {
+      hideBlankSheet();
       openNotePaneHere(noteId, null);
       if (paneView.noteId === noteId && !paneView.ed) notePaneEl.querySelector("[data-pane-edit-toggle]")?.click();
       paintNewTools();
-      requestAnimationFrame(() => { const b = notePaneEl.querySelector("[data-edit-body]"); if (b) { b.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } });
+      requestAnimationFrame(() => { const b = notePaneEl.querySelector("[data-edit-body]"); if (b) { b.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(b); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); if (typedEarly) { document.execCommand("insertText", false, typedEarly); typedEarly = ""; } } });
     }
     /** Q2 = A: "You have N Notes on this āyah — open". The earlier Notes on the unit, read once (notesForStudyUnit), not counting the new one. */
     async function countEarlierNotes() {
@@ -4922,6 +5012,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           newBackLabel = typeof m.backLabel === "string" ? m.backLabel.slice(0, 80) : "";
           paintNewTools();
           const w = newRefsWaiters; newRefsWaiters = []; for (const f of w) f();
+        } else if (m.type === "mmsa-new-note-open" && typeof m.noteId === "string") {
+          openGivenNote(m).catch((error) => { console.error("[open Note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
         } else if (m.type === "mmsa-new-note-add-ref" && m.ref) {
           if (!paneView.ed && paneView.noteId) notePaneEl.querySelector("[data-pane-edit-toggle]")?.click();
           const ok = !!paneView.ed && noteViews.insertRef(paneView, m.ref);

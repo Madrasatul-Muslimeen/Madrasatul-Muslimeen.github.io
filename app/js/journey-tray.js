@@ -100,6 +100,10 @@ function build() {
   document.body.appendChild(tray);
   onAppLangChange(relabel); // audit 47 langtray
   window.addEventListener("resize", apply);
+  window.addEventListener("message", (ev) => { // a Note tapped in the folder tree
+    if (ev.origin !== location.origin || ev.source !== frame.contentWindow || ev.data?.type !== "mmsa-map-open" || typeof ev.data.noteId !== "string") return;
+    if (host?.active()) host.openNote(ev.data); else setJourneySide(false, ev.data.noteId);
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tray.hidden && !tray.classList.contains("pcb-act") /* J199: block 3 answers Esc */) closeJourneyTray(); });
 }
 
@@ -123,15 +127,25 @@ async function relabel() {
   try { frame.contentWindow.location.reload(); } catch { frame.setAttribute("src", frame.getAttribute("src")); } // the same Note, the same place, read again
 }
 
+// J199 stage 2d: on a PC, Quran Study shows this window as the folder tree in block 2 and each Note in block 3 (its own window, js/note-opener.js).
+// The page hands over { active(), pair, openNote(noteId), opened(), closed() }; without it, or off the blocks, nothing here changes.
+let host = null;
+export function setJourneyTrayHost(h) { host = h; }
+/** Tells the page inside whether a tapped Note opens beside it (`on`) or in it, and which Note to open in it now. */
+export function setJourneySide(on, open = null) { try { frame?.contentWindow?.postMessage({ type: "mmsa-map-side", on, open }, location.origin); } catch { /* not loaded */ } }
+
 /** `noteId` (decision 95: "Open in Mapping My Journey" from the Read view's Notes pane) opens that Note in the tray. */
 export function openJourneyTray({ noteId = null } = {}) {
+  const beside = !!host?.active();
+  if (beside && noteId) { host.openNote({ noteId }); return; }
   if (!tray) build();
   rect = load() || defaultRect();
   if (noteId) frame.setAttribute("src", `journey-map.html?embed=1&note=${encodeURIComponent(noteId)}#folders`);
-  else if (!frame.getAttribute("src")) frame.setAttribute("src", SRC);
+  else if (!frame.getAttribute("src")) frame.setAttribute("src", beside ? SRC.replace("#", `&side=1&pair=${encodeURIComponent(host.pair)}#`) : SRC);
   tray.hidden = false;
   restoreWindow(tray); // PCF MSA J81: opening it again brings a minimised tray back
   apply();
+  if (beside) host.opened();
 }
 
 export function closeJourneyTray() {
@@ -142,6 +156,7 @@ export function closeJourneyTray() {
   tray.hidden = true;
   // Fresh each time it opens, so the screen is never stale; the page underneath was never touched.
   frame.removeAttribute("src");
+  host?.closed();
 }
 
 function isJourneyLink(a) {
