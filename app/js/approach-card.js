@@ -99,6 +99,7 @@ const CSS = `
 .ac .ac-play button[data-ac-act="play"] { width: 56px; height: 56px; border-radius: 50%; padding: 0; font-size: 20px; }
 .ac-play [data-ac-state] { font-size: 13px; color: var(--card-text-muted, #666); }
 .ac-play label, .ac-opts label { display: grid; gap: 2px; font-size: 12px; color: var(--card-text-muted, #666); flex: 1 1 120px; }
+.ac-note input[data-ac-topic] { display: block; width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 2px; padding: 8px; font: inherit; font-size: 16px; color: var(--card-text, #111); background: transparent; border: 1px solid currentColor; border-radius: 10px; }
 .ac-play label select { width: 100%; }
 .ac-listen { display: grid; grid-template-columns: minmax(0,1fr); gap: 4px; }
 .ac-listen .opt-cell > label, .ac-listen .opt-note, .ac-listen .recit-off-status { color: var(--card-text-muted, #666); }
@@ -260,7 +261,7 @@ export function createApproachCard(host) {
   /** What a tool hid or showed starts afresh on another Approach, unit or āyah. */
   function resetTools() {
     s.covered = false; s.coverN = 0; s.showText = false; s.hidden = new Set(); s.hideAll = false;
-    s.tajweed = true; s.meaningEn = getAppLang() !== "bn"; s.meaningBn = !s.meaningEn; s.meaningWbw = false; s.strokes = [];
+    s.tajweed = true; s.meaningEn = getAppLang() !== "bn"; s.meaningBn = !s.meaningEn; s.meaningWbw = false; s.strokes = []; s.topic = null;
   }
 
   const arLine = (unitText, attrs = "") => `<p class="ac-ar${s.covered ? " ac-covered" : ""}" lang="ar" ${attrs}>${escapeHtml(unitText.text)}</p>`;
@@ -291,6 +292,25 @@ export function createApproachCard(host) {
     const left = timerLeft();
     return `<div class="ac-row" data-ac-noterow><button type="button" data-ac-act="notenew">📝 ${escapeHtml(t("Write a note"))}</button>${i.unitType === "ayah" ? `<button type="button" data-ac-act="noteold">${escapeHtml(t("Notes on this āyah"))}</button>` : ""}<button type="button" data-ac-act="timer" aria-pressed="${left > 0}">⏱ <span data-ac-timer>${escapeHtml(timerLabel())}</span></button></div>`;
   }
+
+  /** J198 1d: a choice (or a line of the learner's own) that becomes the title of the note they write next. Nothing else keeps it. */
+  const TOPICS = Object.freeze({
+    reflect: ["Prompt", ["What does it say, plainly?", "What does it teach me about Allah?", "Where does it meet my life today?", "What should I change?"]],
+    derive: ["I am looking for", ["A dua", "A Name of Allah", "A lesson about a Prophet", "A miracle"]],
+    share: ["With", ["My family", "My class", "A friend", "A group"]],
+  });
+  const DERIVE_DEFAULT = Object.freeze({ approach_16: 0, approach_17: 1, approach_18: 2, approach_19: 3 });
+  function topicRow(a, familyId) {
+    if (s.flow) return ""; // no note button there, so a choice would feed nothing
+    if (familyId === "live") return `<label class="ac-note">${escapeHtml(t("My one action"))}<input type="text" data-ac-topic maxlength="120" value="${escapeHtml(s.topic ?? "")}"></label>`;
+    const [label, items] = TOPICS[familyId];
+    const def = familyId === "derive" ? DERIVE_DEFAULT[a.templateId] : undefined;
+    const chosen = s.topic ?? (def === undefined ? "" : t(items[def]));
+    s.topic = chosen;
+    return `<div class="ac-play ac-opts"><label>${escapeHtml(t(label))}<select data-ac-topic><option value="">${escapeHtml(t("Choose…"))}</option>${items.map((x) => `<option value="${escapeHtml(t(x))}"${t(x) === chosen ? " selected" : ""}>${escapeHtml(t(x))}</option>`).join("")}</select></label></div>`;
+  }
+  const ayahText = (unitText) => (unitText ? [arLine(unitText), ...(unitText.translation ? [`<p class="ac-tr">${escapeHtml(unitText.translation)}</p>`] : [])] : []);
+  const studyNextSlot = (i, onScreen) => (onScreen && i.unitType === "ayah" ? `<div data-ac-studynext></div>` : "");
 
   const REVISE_STEPS = Object.freeze({ d1: { days: 1 }, d3: { days: 3 }, w1: { days: 7 }, m1: { months: 1 } });
   /** "Revise again" (the demo's Hifz card): a date the learner picks, kept and shown. It is a note to oneself: nothing reminds. */
@@ -370,6 +390,22 @@ export function createApproachCard(host) {
       return [wordGrid(unitText.words, "data-ac-word", (w) => s.hideAll !== s.hidden.has(w.position)),
         `<div class="ac-row"><button type="button" data-ac-act="hidewords" aria-pressed="${s.hideAll}">${escapeHtml(s.hideAll ? t("Show the meanings") : t("Hide the meanings"))}</button></div>`,
         `<p class="ac-note">${escapeHtml(t("Tap a word to show or hide its meaning. A long press opens its Word card."))}</p>`];
+    }
+    if (familyId === "story") {
+      return [...ayahText(unitText), ...(onScreen ? [playBar(), listenSlot()] : []), noteRow(i)];
+    }
+    if (familyId === "reflect" || familyId === "derive" || familyId === "share" || familyId === "live") {
+      return [...ayahText(unitText), topicRow(a, familyId), noteRow(i)];
+    }
+    if (familyId === "ruling" || familyId === "scholar") {
+      return [...ayahText(unitText), studyNextSlot(i, onScreen), noteRow(i),
+        ...(familyId === "ruling" ? [`<p class="ac-note">${escapeHtml(t("A ruling is taken from qualified scholars, so name the source in your note."))}</p>`] : [])];
+    }
+    if (familyId === "numbers") {
+      const words = unitText?.words ?? [];
+      return [...ayahText(unitText),
+        ...(words.length ? [`<p data-ac-count>${escapeHtml(t("{n} words in this āyah", { n: num(words.length) }))}</p>`, wordGrid(words, "data-ac-gword"),
+          `<p class="ac-note">${escapeHtml(t("Tap a word to open its Word card: its root, and where else it comes."))}</p>`] : []), noteRow(i)];
     }
     return null;
   }
@@ -486,6 +522,8 @@ export function createApproachCard(host) {
     holder.innerHTML = s.mounted ? card : `<div class="ac-veil">${card}</div>`;
     const slot = holder.querySelector("[data-ac-listen-slot]");
     if (slot) host.mountListening(slot);
+    const studyBox = holder.querySelector("[data-ac-studynext]");
+    if (studyBox) host.mountStudyNext(studyBox, info());
     paintPad();
     if (liveFocus?.isConnected) liveFocus.focus({ preventScroll: true });
     holder.querySelector(".ac-body").scrollTop = scroll;
@@ -636,6 +674,7 @@ export function createApproachCard(host) {
       if (!longPressed) openWord(w);
     });
     root.addEventListener("input", (e) => {
+      if (s && e.target.matches("input[data-ac-topic]")) { s.topic = e.target.value; return; }
       if (!s || !e.target.matches("[data-ac-cover]")) return;
       s.covered = false; s.coverN = Number(e.target.value);
       // Only the blur and the button change while dragging: redrawing would drop the slider from under the finger.
@@ -720,6 +759,7 @@ export function createApproachCard(host) {
           if (!n) return;
           s.saved = null; await host.act("pickayah", { info: info(), approachId: s.id, value: n }); render(); return;
         }
+        case "notenew": await host.act("notenew", { info: info(), approachId: s.id, value: (s.topic ?? "").trim() }); return;
         case "nextayah": s.saved = null; resetTools(); await host.act("nextayah", { info: info(), approachId: s.id }); render(); return;
         case "another": leave(); return;
         default: await host.act(d.acAct, { info: info(), approachId: s.id });
@@ -738,6 +778,7 @@ export function createApproachCard(host) {
         render();
         return;
       }
+      if (e.target.matches("select[data-ac-topic]")) { s.topic = e.target.value; return; }
       if (e.target.matches("[data-ac-speed]")) { host.setRate(Number(e.target.value)); return; }
       if (e.target.matches("[data-ac-gap]")) { host.setPauseBetween(e.target.value); return; } // applies from the next Play
       if (e.target.matches("[data-ac-stopafter]")) { host.setStopAfter(Number(e.target.value)); return; }
