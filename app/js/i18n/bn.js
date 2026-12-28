@@ -5746,4 +5746,22 @@ export const BN = {
   "No change.": "কোনো পরিবর্তন নেই।", // J195
   "Not saved: this account is not allowed to save titles for everyone.": "সংরক্ষণ হয়নি: এই অ্যাকাউন্টের সবার জন্য শিরোনাম সংরক্ষণের অনুমতি নেই।", // J195
   "This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.": "এই সাইন-ইন সবার জন্য শিরোনাম সংরক্ষণ করতে পারবে না: সংরক্ষণের নিয়মে পুরনো অ্যাপের Admin অ্যাকাউন্ট লাগে। সেই অ্যাকাউন্টে সাইন ইন করুন, অথবা Architect-কে জানান।", // J195
+
+  // J196 stage 3: the Unit card's sections.
+  "Inside this rukuʿ": "এই রুকূ‘র ভেতরে",
+  "Inside this page": "এই পৃষ্ঠার ভেতরে",
+  "Inside this sūrah": "এই সূরার ভেতরে",
+  "Inside this juz": "এই জুযের ভেতরে",
+  "Inside this ḥizb": "এই হিযবের ভেতরে",
+  "Inside this range": "এই অংশের ভেতরে",
+  "Inside this unit": "এই ইউনিটের ভেতরে",
+  "Study the next rukuʿ": "পরের রুকূ‘ অধ্যয়ন করুন",
+  "Study the next page": "পরের পৃষ্ঠা অধ্যয়ন করুন",
+  "Study the next sūrah": "পরের সূরা অধ্যয়ন করুন",
+  "Study the next juz": "পরের জুয অধ্যয়ন করুন",
+  "Study the next ḥizb": "পরের হিযব অধ্যয়ন করুন",
+  "Study the next range": "পরের অংশ অধ্যয়ন করুন",
+  "Study the next unit": "পরের ইউনিট অধ্যয়ন করুন",
+  "Choose an Approach to see each part's colour.": "প্রতিটি অংশের রং দেখতে একটি পদ্ধতি বেছে নিন।",
+  "Nothing to list here.": "এখানে তালিকার কিছু নেই।",
 };

@@ -112,7 +112,7 @@ function withSelectedOption(optionsHtml, selectedId) {
  * a tap anywhere on the row toggles it, except on the 👥 picker that mountClaimForPicker() puts beside the Record title
  * (`recordAnchor` marks that title as its anchor, data-gac-record-title, exactly as the old title was).
  */
-function ayahSectionHtml({ id, icon, title, open = false, sub = "", subHtml = "", body = "", recordAnchor = false }) {
+export function ayahSectionHtml({ id, icon, title, open = false, sub = "", subHtml = "", body = "", recordAnchor = false }) {
   const bodyId = `ayahSec-${id}`;
   return `<section class="ayah-sec${open ? " is-open" : ""}" data-ayah-sec="${id}">
             <div class="ayah-sec-head" data-ayah-sec-head="${id}">
@@ -149,8 +149,8 @@ export function renderApproachStagePickerHtml({
   approachOptionsHtml = "", selectedApproachId = null, selectedApproachStatusId = "not_started",
   selectId = "ayahSheetApproachSelect", approachSummary = null, canConfirm = false,
   // QR A3 (the Owner, via the Architect, 12 Dec 2026): the Āyah card gives each part its own titled on/off section, all
-  // closed at first, one open at a time. `sections` = { open } turns that on (the Āyah card only); the Page and Unit
-  // cards pass nothing and keep today's open layout.
+  // closed at first, one open at a time. `sections` = { open } turns that on (the Āyah card and, J196 stage 3, the Unit card);
+  // the Page card passes nothing and keeps today's open layout. `recordExtra` is markup added under the stages.
   sections = null,
 } = {}) {
   // Issue #370 (Global Approach Card): "Mastered is confirmed by a teacher"
@@ -199,7 +199,7 @@ export function renderApproachStagePickerHtml({
     return `
         <div class="ayah-sheet-item ayah-sheet-select-item ayah-sec-group">
           ${ayahSectionHtml({ id: "approach", icon: "🎯", title: titleText("approach.take", t("Take an Approach"), getAppLang()), open: sections.open === "approach", sub: approachSummary?.name ?? "", body: summaryHtml + selectHtml })}
-          ${ayahSectionHtml({ id: "record", icon: "✅", title: titleText("record", t("Record Your Progress"), getAppLang()), open: sections.open === "record", recordAnchor: true, body: stagesHtml })}
+          ${ayahSectionHtml({ id: "record", icon: "✅", title: titleText("record", t("Record Your Progress"), getAppLang()), open: sections.open === "record", recordAnchor: true, body: stagesHtml + (sections.recordExtra ?? "") })}
         </div>`;
   }
   return `
@@ -808,6 +808,25 @@ function watchAyahSheetHeader(header) {
   if (document.fonts?.ready) document.fonts.ready.then(() => fitAyahSheetHeader(header));
 }
 
+/** A tap on a section's row opens it and closes the others; a second tap closes it. Painted in place (no redraw).
+    `getOpen`/`setOpen` keep which one is open in the caller's own memory. Returns openSection(id). Shared by the Āyah and Unit cards. */
+export function wireCardSections(sheet, getOpen, setOpen) {
+  const paint = () => sheet.querySelectorAll("[data-ayah-sec]").forEach((sec) => {
+    const open = sec.dataset.ayahSec === getOpen();
+    sec.classList.toggle("is-open", open);
+    sec.querySelector("[data-ayah-sec-toggle]")?.setAttribute("aria-expanded", String(open));
+    const body = sec.querySelector("[data-ayah-sec-body]"); if (body) body.hidden = !open;
+  });
+  const openSection = (id) => { setOpen(id); paint(); };
+  sheet.querySelectorAll("[data-ayah-sec-head]").forEach((head) => head.addEventListener("click", (e) => {
+    if (e.target.closest("[data-claim-for]")) return; // the 👥 picker beside the Record title is its own control
+    const id = head.dataset.ayahSecHead;
+    openSection(getOpen() === id ? null : id);
+  }));
+  sheet.querySelectorAll("[data-ayah-sec-goto]").forEach((b) => b.addEventListener("click", () => openSection(b.dataset.ayahSecGoto)));
+  return openSection;
+}
+
 export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   const sheet = container.querySelector("[data-ayah-sheet]");
   if (!sheet) return;
@@ -829,22 +848,9 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
   // Stumble to Unlock's "Study this āyah's grammar" leaves the page: the page writes this card's place into its own address first (the way-back law, decision 86), so ← Back reopens this card.
   sheet.querySelector("[data-ayah-sheet-stumble-link]")?.addEventListener("click", () => callbacks.onLeave?.(unitKey));
   sheet.querySelector("[data-ayah-sheet-home]")?.addEventListener("click", () => { putAway(); callbacks.onClose?.(); callbacks.onHome?.(); });
-  // QR A3: the card's titled sections (Take an Approach, Record Your Progress, Status of Approach, Word by Word). A tap on a
-  // section's row opens it and closes the others; a second tap closes it. Painted in place (no redraw), and remembered in
+  // QR A3: the card's titled sections (Take an Approach, Record Your Progress, Status of Approach, Word by Word), remembered in
   // uiOpen.sec so the card's own redraws (data arriving, a stage pressed) keep the reader's section open.
-  const paintSections = () => sheet.querySelectorAll("[data-ayah-sec]").forEach((sec) => {
-    const open = sec.dataset.ayahSec === uiOpen.sec;
-    sec.classList.toggle("is-open", open);
-    sec.querySelector("[data-ayah-sec-toggle]")?.setAttribute("aria-expanded", String(open));
-    const body = sec.querySelector("[data-ayah-sec-body]"); if (body) body.hidden = !open;
-  });
-  const openSection = (id) => { uiOpen.sec = id; paintSections(); };
-  sheet.querySelectorAll("[data-ayah-sec-head]").forEach((head) => head.addEventListener("click", (e) => {
-    if (e.target.closest("[data-claim-for]")) return; // the 👥 picker beside the Record title is its own control
-    const id = head.dataset.ayahSecHead;
-    openSection(uiOpen.sec === id ? null : id);
-  }));
-  sheet.querySelectorAll("[data-ayah-sec-goto]").forEach((b) => b.addEventListener("click", () => openSection(b.dataset.ayahSecGoto)));
+  const openSection = wireCardSections(sheet, () => uiOpen.sec, (id) => { uiOpen.sec = id; });
   // The Location card (the six unit buttons) and the ⋮ menu: each opens under the row; opening one puts the other away.
   const locBtn = sheet.querySelector("[data-ayah-sheet-location-btn]"), locBox = sheet.querySelector("[data-ayah-sheet-location]");
   const moreBtn = sheet.querySelector("[data-ayah-sheet-more]"), menuBox = sheet.querySelector("[data-ayah-sheet-menu]");
