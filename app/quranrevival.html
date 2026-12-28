@@ -8959,7 +8959,7 @@
     import { createWordCardState, openWordCard, closeWordCard, selectWordCardLevel, moveWordCard, renderQuranWordCard, fitWordCardFamilyRows, WORD_CARD_POS_SEGMENTS, progressDataOn, setProgressDataOn } from "./js/quran-word-card.js";
     import { occurrenceRefsFor, occurrenceRefsForClaimKey, rootFormsFor, unpackWordIndexRef, loadWordIdentityIndex } from "./js/quran-word-index.js";
     import { wbwClaimKey, isFormKey } from "./js/quran-word-form-key.js";
-    import { relatedBySharedWords, relatedThroughLists, connectedThroughNotes } from "./js/ayah-related.js";
+    import { relatedBySharedWords, relatedThroughLists, connectedThroughNotes, hadithInUnit } from "./js/ayah-related.js";
     import { wordSegmentsFor } from "./js/quran-word-segments.js";
     import { nounCodeFor } from "./js/word-card-depth.js";
     import { wordFeaturesFor, loadLemmaForms, loadVerbForms, loadNounForms, loadWordFeaturesForSurah, loadWordFormsIndex, loadWordSyntaxForSurah, loadFuruqIndex, loadMufradatForRoot, loadLemmaSenseIndex } from "./js/quran-word-features.js";
@@ -9024,7 +9024,7 @@
     // Issue #348 -- the Unit Card (Ruku'/Page/Hizb/Juz/Surah/Range) and the
     // ladder shared with the Ayah Card, both pure renderers reusing the same
     // Approach four-stage picker and Approach-status strip as the cards above.
-    import { renderUnitCardHtml, attachUnitCardHandlers, unitFullTextHtml, unitInsideBodyHtml, wireUnitInsideChips } from "./js/unit-card.js";
+    import { renderUnitCardHtml, attachUnitCardHandlers, unitFullTextHtml, unitInsideBodyHtml, wireUnitInsideChips, unitRelatedHtml, wireUnitRelated } from "./js/unit-card.js";
     import { restoreWindow } from "./js/minimise.js"; // PCF MSA J81: the – beside ✕ on every pop-up
     import { renderUnitLadderHtml } from "./js/unit-ladder.js";
     import { resolveUnitInfo, ladderRungsForAyah } from "./js/unit-resolve.js";
@@ -26978,6 +26978,7 @@
         approachStatuses,
         achievedLine: "", wbwLine: "",
         insideItems: [],
+        relatedHtml: unitCardRelated?.key === `${activeTenantId}::${selectedPersonId}::${info.unitKey}` ? unitRelatedHtml(unitCardRelated.data) : "",
         marksHtml: unitMarksRowFor(info.unitKey, info.fromSurah),
         fullTextHtml: unitCardFullText?.key === info.unitKey ? unitCardFullText.html : "",
         canStep: info.unitType !== "ayah" && currentUnitInfo().unitKey === info.unitKey, // the Owner, 2 Dec 2026: ‹ › on the unit card
@@ -26986,6 +26987,8 @@
       mountClaimForPicker(ayahActionSheetMountEl, "[data-gac-record-title]"); // 👥 who this records for
       attachUnitCardHandlers(ayahActionSheetMountEl, {
         onClose: closeUnitCard,
+        onRelatedOpen: () => ensureUnitRelatedLoaded(info),
+        ...unitRelatedCallbacks(info),
         // The Owner, 2 Dec 2026 ("add nav buttons here ... previous/next"): the page's own Previous / Next unit, then the card for the unit it lands on.
         onStep: async (dir) => {
           const before = currentUnitInfo().unitKey;
@@ -27112,6 +27115,7 @@
       unitCardOpenedFromAyah = null;
       unitCardSelectedApproachId = null;
       unitCardCurrentInfo = null;
+      unitCardRelated = null; // read again next time: a Note may have been written since
       ayahActionSheetOverlayEl.classList.remove("open");
       ayahActionSheetMountEl.innerHTML = "";
     }
@@ -27841,6 +27845,167 @@
       openAyahActionSheet(`${surah}:${ayah}`, h || null);
     }
 
+    /** The āyāt reached from the home Notes (the Notes on this āyah, or on any āyah of a unit): their other anchors, and
+        whatever else the folders filing them file. `isHere(sourceKey)` leaves out what is already on screen. */
+    async function connectionsOfNotes({ tenantId, ownerPersonId, homeNoteIds, titleByNoteId, linksByNoteId, isHere }) {
+          // Through a Note: each home note's OWN other anchors.
+          const noteLinks = [];
+          for (const noteId of homeNoteIds) {
+            for (const sourceKey of linksByNoteId.get(noteId) ?? []) {
+              if (isHere(sourceKey)) continue;
+              noteLinks.push({ sourceKey, label: titleByNoteId.get(noteId) });
+            }
+          }
+
+          // Through a folder: folders filing a home note, then whatever
+          // ELSE those folders file, resolved to ITS OWN other anchors via
+          // the same linksByNoteId map built by the caller.
+          const folderLabelById = new Map();
+          await Promise.all(homeNoteIds.map(async (noteId) => {
+            let rows = [];
+            try { ({ rows } = await noteFilings(db, { tenantId, ownerPersonId, noteId })); } catch { rows = []; }
+            for (const { folder } of rows) {
+              if (folder && !folderLabelById.has(folder.folderId)) folderLabelById.set(folder.folderId, folder.name);
+            }
+          }));
+          const folderFilings = [];
+          const seenFolderConnection = new Set();
+          await Promise.all([...folderLabelById.entries()].map(async ([folderId, folderLabel]) => {
+            let rows = [];
+            try { ({ rows } = await folderContents(db, { tenantId, ownerPersonId, folderId })); } catch { rows = []; }
+            for (const { note: otherNote } of rows) {
+              // A home note's OWN other anchors are the "through a Note"
+              // case above; skipping it here keeps the two reasons distinct
+              // instead of reporting the identical anchor twice under two
+              // labels for one note filed in its own folder.
+              if (!otherNote || homeNoteIds.includes(otherNote.noteId)) continue;
+              for (const sourceKey of linksByNoteId.get(otherNote.noteId) ?? []) {
+                if (isHere(sourceKey)) continue;
+                const dedupeKey = `${folderId}::${sourceKey}`;
+                if (seenFolderConnection.has(dedupeKey)) continue;
+                seenFolderConnection.add(dedupeKey);
+                folderFilings.push({ sourceKey, label: folderLabel });
+              }
+            }
+          }));
+          return { noteLinks, folderFilings };
+    }
+
+    function linksByNote(links) {
+      const map = new Map();
+      for (const link of links) {
+        if (!map.has(link.noteId)) map.set(link.noteId, []);
+        map.get(link.noteId).push(link.sourceKey);
+      }
+      return map;
+    }
+
+    /* J196 -- "Related and Connected" on a Unit card. Read only when the section is opened (I9): the surahs' āyah-hadith
+       files (cached) and, for the connected half, the reader's own Note links (the Āyah card's own bounded read). */
+    const UNIT_RELATED_HADITH_LIMIT = 12;
+    const UNIT_RELATED_NOTE_LIMIT = 20; // distinct anchors inside the unit whose Notes are read
+    let unitCardRelated = null; // { key, data: null (loading) | { error } | { hadith, connected } | { surahs } }
+    function unitAyahRefs(info) {
+      const refs = [];
+      for (let s = info.fromSurah; s <= info.toSurah; s++) {
+        const last = s === info.toSurah ? info.toAyah : surahIndex.find((x) => x.surahNumber === s)?.ayahCount ?? 0;
+        for (let a = s === info.fromSurah ? info.fromAyah : 1; a <= last; a++) refs.push({ surah: s, ayah: a });
+      }
+      return refs;
+    }
+    async function unitConnected(info, inside) {
+      if (!activeTenantId || !selectedPersonId) return { items: [] };
+      const tenantId = activeTenantId, ownerPersonId = selectedPersonId;
+      const isHere = (key) => key === info.unitKey || inside.has(key);
+      try {
+        const links = await loadOwnerNoteSourceLinksBounded(tenantId, ownerPersonId);
+        const anchors = [...new Set(links.map((l) => l.sourceKey).filter(isHere))].slice(0, UNIT_RELATED_NOTE_LIMIT);
+        const found = await Promise.all(anchors.map((unitKey) => notesForStudyUnit(db, { tenantId, ownerPersonId, unitKey })));
+        const homeRows = found.flatMap((r) => r.rows);
+        const homeNoteIds = [...new Set(homeRows.map((row) => row.note.noteId))];
+        const titleByNoteId = new Map(homeRows.map((row) => [row.note.noteId, row.note.title?.trim() || t("(untitled Note)")]));
+        const { noteLinks, folderFilings } = await connectionsOfNotes({ tenantId, ownerPersonId, homeNoteIds, titleByNoteId, linksByNoteId: linksByNote(links), isHere });
+        const all = connectedThroughNotes({ surah: 0, ayah: 0, noteLinks, folderFilings });
+        return {
+          all: [...noteLinks, ...folderFilings].map((l) => l.sourceKey),
+          items: all.map((c) => ({ ...c, ref: relatedRefLabel(c.surah, c.ayah), reason: c.via.map((v) => (v.kind === "note" ? t("Note: {title}", { title: v.label }) : t("Folder: {name}", { name: v.label }))).join(" · ") })),
+        };
+      } catch (err) {
+        if (err?.code === "permission-denied") return { restricted: true };
+        throw err;
+      }
+    }
+    async function loadUnitRelated(info) {
+      const refs = unitAyahRefs(info);
+      const inside = new Set(refs.map((r) => buildUnitKey.ayah(r.surah, r.ayah)));
+      const [rows, connected] = await Promise.all([
+        Promise.all(refs.map(async (r) => ({ ...r, hits: await loadAyahHadithHits(r.surah, r.ayah) }))),
+        unitConnected(info, inside),
+      ]);
+      const { hits, bySurah } = hadithInUnit(rows);
+      if (info.unitType === "juz" || info.unitType === "hizb") {
+        const connectedBySurah = new Map();
+        for (const key of new Set(connected.all ?? [])) {
+          const m = CONNECTED_AYAH_KEY.exec(key);
+          if (m) connectedBySurah.set(Number(m[1]), (connectedBySurah.get(Number(m[1])) ?? 0) + 1);
+        }
+        const surahs = [...new Set([...bySurah.keys(), ...connectedBySurah.keys()])].sort((a, b) => a - b).map((s) => ({
+          surah: s, hadith: bySurah.get(s) ?? 0, connected: connectedBySurah.get(s) ?? 0,
+          name: `${surahName(s, surahIndex.find((x) => x.surahNumber === s)?.nameEnglish)} ${num(s)}`,
+        }));
+        return { surahs, connected, anyHadith: hits.length > 0 };
+      }
+      const described = await Promise.all(hits.slice(0, UNIT_RELATED_HADITH_LIMIT).map((h) => describeHit(h)));
+      const lang = getAppLang();
+      const items = described.map((d) => ({
+        label: `${(lang === "bn" ? d.titleAr : d.titleEn) || d.titleEn || d.titleAr || d.book} ${num(d.number)}`,
+        ref: relatedRefLabel(d.surah, d.ayah), firstLine: d.firstLine, hit: d,
+      }));
+      return { hadith: { items, more: Math.max(0, hits.length - items.length) }, connected };
+    }
+    function unitRelatedCallbacks(info) {
+      const back = () => {
+        const from = unitCardOpenedFromAyah;
+        closeUnitCard();
+        setAppReturn(t("Back to the card"), info.label, () => openUnitCard(info.unitKey, from));
+      };
+      return {
+        onRelatedJump: (s, a) => { back(); navigateToAyah(s, a, "read"); },
+        onRelatedSurah: (s) => openUnitCard(buildUnitKey.surah(s), unitCardOpenedFromAyah),
+        onRelatedHadith: (i) => {
+          const item = unitCardRelated?.data?.hadith?.items?.[i];
+          if (!item) return;
+          // The card is written into this page's address first, so the library's ← Back reopens it (decision 86).
+          try { const u = new URL(location.href); u.searchParams.set("unitCard", info.unitKey); history.replaceState(history.state, "", u); } catch { /* the link still opens */ }
+          location.href = hadithHitHref(item.hit).replace("&backTo=ayah", ""); // its button reads "← Back"
+        },
+      };
+    }
+    function ensureUnitRelatedLoaded(info) {
+      const key = `${activeTenantId}::${selectedPersonId}::${info.unitKey}`;
+      if (unitCardRelated?.key === key && !unitCardRelated.data?.error) return;
+      const mine = unitCardRelated = { key, data: null };
+      const paint = () => {
+        const body = unitCardRelated === mine && unitCardUnitKey === info.unitKey ? ayahActionSheetMountEl.querySelector("[data-unit-card-related-body]") : null;
+        if (!body) return;
+        body.innerHTML = unitRelatedHtml(mine.data);
+        wireUnitRelated(body, unitRelatedCallbacks(info));
+      };
+      paint();
+      loadUnitRelated(info).catch((err) => { console.error(err); return { error: true }; }).then((data) => { mine.data = data; paint(); });
+    }
+    /** ?unitCard=<key> (written just before leaving for the Hadith library) reopens that card. */
+    async function openUnitCardFromQueryString() {
+      const key = new URLSearchParams(location.search).get("unitCard");
+      if (!key) return;
+      try { const u = new URL(location.href); u.searchParams.delete("unitCard"); history.replaceState(history.state, "", u); } catch { /* ignore */ }
+      let info = null;
+      try { info = resolveUnitInfo(key, await unitCardBoundaryTables()); } catch { info = null; }
+      if (!info) return;
+      await navigateToAyah(info.fromSurah, info.fromAyah, "read");
+      openUnitCard(key);
+    }
+
     const CONNECTED_AYAH_KEY = /^ayah:(\d+):(\d+)$/;
 
     /** Ayah Card section C part 2, "Connected āyāt" (issue #318) -- a
@@ -27928,52 +28093,9 @@
           const allLinks = homeRows.length ? await loadOwnerNoteSourceLinksBounded(tenantId, ownerPersonId) : [];
           const homeNoteIds = [...new Set(homeRows.map((row) => row.note.noteId))];
           const titleByNoteId = new Map(homeRows.map((row) => [row.note.noteId, row.note.title?.trim() || t("(untitled Note)")]));
-          const linksByNoteId = new Map();
-          for (const link of allLinks) {
-            if (!linksByNoteId.has(link.noteId)) linksByNoteId.set(link.noteId, []);
-            linksByNoteId.get(link.noteId).push(link.sourceKey);
-          }
+          const linksByNoteId = linksByNote(allLinks);
 
-          // Through a Note: each home note's OWN other anchors.
-          const noteLinks = [];
-          for (const noteId of homeNoteIds) {
-            for (const sourceKey of linksByNoteId.get(noteId) ?? []) {
-              if (sourceKey === unitKey) continue;
-              noteLinks.push({ sourceKey, label: titleByNoteId.get(noteId) });
-            }
-          }
-
-          // Through a folder: folders filing a home note, then whatever
-          // ELSE those folders file, resolved to ITS OWN other anchors via
-          // the same linksByNoteId map built above.
-          const folderLabelById = new Map();
-          await Promise.all(homeNoteIds.map(async (noteId) => {
-            let rows = [];
-            try { ({ rows } = await noteFilings(db, { tenantId, ownerPersonId, noteId })); } catch { rows = []; }
-            for (const { folder } of rows) {
-              if (folder && !folderLabelById.has(folder.folderId)) folderLabelById.set(folder.folderId, folder.name);
-            }
-          }));
-          const folderFilings = [];
-          const seenFolderConnection = new Set();
-          await Promise.all([...folderLabelById.entries()].map(async ([folderId, folderLabel]) => {
-            let rows = [];
-            try { ({ rows } = await folderContents(db, { tenantId, ownerPersonId, folderId })); } catch { rows = []; }
-            for (const { note: otherNote } of rows) {
-              // A home note's OWN other anchors are the "through a Note"
-              // case above; skipping it here keeps the two reasons distinct
-              // instead of reporting the identical anchor twice under two
-              // labels for one note filed in its own folder.
-              if (!otherNote || homeNoteIds.includes(otherNote.noteId)) continue;
-              for (const sourceKey of linksByNoteId.get(otherNote.noteId) ?? []) {
-                if (sourceKey === unitKey) continue;
-                const dedupeKey = `${folderId}::${sourceKey}`;
-                if (seenFolderConnection.has(dedupeKey)) continue;
-                seenFolderConnection.add(dedupeKey);
-                folderFilings.push({ sourceKey, label: folderLabel });
-              }
-            }
-          }));
+          const { noteLinks, folderFilings } = await connectionsOfNotes({ tenantId, ownerPersonId, homeNoteIds, titleByNoteId, linksByNoteId, isHere: (key) => key === unitKey });
 
           const studiedKeys = {};
           for (const { sourceKey } of [...noteLinks, ...folderFilings]) {
@@ -32053,6 +32175,7 @@
         await step("open remembered place", openPlaceFromQueryString);
         await step("open remembered Asma Name", openAsmaNameFromQueryString);
         await step("open remembered Āyah card", openAyahCardFromQueryString);
+        await step("open remembered Unit card", openUnitCardFromQueryString);
         await step("open last place", openLastFromQueryString);
         window.__bmCoverDone?.(false); // issue #468 -- target is open; remove the cover in one step
         // Last: "the app opens in the last settings/options in all view."

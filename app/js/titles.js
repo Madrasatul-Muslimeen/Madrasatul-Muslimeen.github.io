@@ -34,6 +34,7 @@ export const TITLES = Object.freeze({
   "related.ayat": { en: "Related āyāt", where: [`${AYAH}: section title`] },
   "related.hadith": { en: "Related hadith", where: [`${AYAH}: section title`] },
   "connected.ayat": { en: "Connected āyāt", where: [`${AYAH}: section title`] },
+  "related.connected": { en: "Related and Connected", where: [`Unit cards: section title`] },
   "full.text": { en: "Full text", where: [`${AYAH} and unit cards: heading of the text side`] },
   "word.dictionary": { en: "Dictionary", where: [`${CARD}: the Dictionary heading`] },
   "root.family": { en: "The root's words, by meaning", where: [`${CARD}: Root and Family headings`] },

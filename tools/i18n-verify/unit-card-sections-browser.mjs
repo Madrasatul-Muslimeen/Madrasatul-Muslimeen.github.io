@@ -30,7 +30,8 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[320, 700], [390
   await P.waitForFunction(() => document.querySelector("[data-unit-card] [data-ayah-sec='understanding']"), null, { timeout: 8000 }).catch(() => {});
   await P.waitForTimeout(400);
   const secs = await P.evaluate(() => [...document.querySelectorAll("[data-unit-card] [data-ayah-sec]")].map((s) => `${s.dataset.ayahSec}:${s.querySelector("[data-ayah-sec-body]").hidden ? "shut" : "open"}`));
-  check(`${tag}: the sections are Status, Take, Record, Level, Word by Word, Inside, all closed`, secs.join() === ["status:shut", "approach:shut", "record:shut", "understanding:shut", "wbw:shut", "inside:shut"].join(), secs.join());
+  // J196 (28 Dec 2026): "Related and Connected" sits after Inside.
+  check(`${tag}: the sections are Status, Take, Record, Level, Word by Word, Inside, Related, all closed`, secs.join() === ["status:shut", "approach:shut", "record:shut", "understanding:shut", "wbw:shut", "inside:shut", "related:shut"].join(), secs.join());
   const tap = (id) => P.click(`[data-unit-card] [data-ayah-sec-toggle="${id}"]`);
   const open = () => P.evaluate(() => [...document.querySelectorAll("[data-unit-card] [data-ayah-sec].is-open")].map((s) => s.dataset.ayahSec).join());
   await tap("status"); await tap("approach");
