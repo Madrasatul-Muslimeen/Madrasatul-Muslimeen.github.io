@@ -6007,6 +6007,7 @@
   .ayah-approach-line { margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--card-text); overflow-wrap: anywhere; }
   .ayah-approach-again { width: auto; min-height: 40px; margin: 0 0.5rem 0.4rem 0; padding: 0.3rem 0.8rem; border: 1px solid var(--card-button-border); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 700; cursor: pointer; }
   .ayah-approach-again[hidden] { display: none; }
+  .wc-attempts { margin: 0.2rem 0 0.4rem; font-size: 0.82rem; color: var(--card-text-muted); }
   .ayah-approach-all { width: auto; min-height: 40px; margin: 0; padding: 0.3rem 0.8rem; border: 1px solid var(--card-line); border-radius: 0.6rem; background: var(--card-bg-inset); color: var(--card-heading); font: inherit; font-weight: 600; cursor: pointer; }
   .ayah-approach-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0.3rem 0 0.4rem; font-size: 0.78rem; color: var(--card-text-muted); }
   .ayah-approach-legend i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 0.3rem; border-radius: 3px; background: var(--sq); }
@@ -14519,6 +14520,8 @@
           initial: { type: sheetType, surah: currentSurahNum, from: uFrom, to: uTo, page: info.unitType === "page" ? currentUnitNumber() : (pages[0] ?? 1) },
           // Architect review (#603): name the Surah, not "Whole Surah 1" -- "Al-Faatiha", "Yaseen 1–12", "Page 50".
           // The Owner, 9 Oct 2026: "Need a bookmark button here." It reopens on this writing sheet (view "writing").
+          // PCF MSA J196: a saved sheet is an attempt at Arabic Writing, on the unit the sheet is on when saved.
+          onSaved: () => countActAttempt({ unitKey: currentUnitInfo().unitKey, templateId: WRITING_APPROACH_ID, how: "writing" }),
           onBookmark: () => toggleAyahBookmark(info.unitKey, `✍ ${surahName(currentSurahNum, surahIndex.find((x) => x.surahNumber === currentSurahNum)?.nameEnglish)} ${num(uFrom)}`, { ...captureQuranBookmarkSettings(), view: "writing" }, { toggle: false }),
           // The Owner, 9 Oct 2026: "a progress record button for All family". The sheet hides itself (the writing is kept) and hands back how to show it again.
           onRecord: (showSheet) => {
@@ -26130,6 +26133,33 @@
       return outcome;
     }
 
+    /** The person's own id for an Approach named by its catalogue id (a tenant's copy keeps it in sourceTemplateId). */
+    const approachIdFor = (templateId) => quranTrackables.find((x) => x.id === templateId || x.sourceTemplateId === templateId)?.id ?? templateId;
+
+    /** PCF MSA J196 stage 2b -- an act that counts as an attempt (Mark as read, a saved writing sheet, a word marked).
+        Listening is NOT counted yet: a dated entry per āyah per day would outgrow the sūrah's records document (1 MB). Silent: the act has its own message, and a failed save is told by safeWrite (I15).
+        One at a time, so two acts on a records document that does not exist yet cannot overwrite each other. */
+    let attemptQueue = Promise.resolve();
+    function countActAttempt({ unitKey, templateId, how, personId = currentActingPersonId() }) {
+      if (!auth.currentUser || !activeTenantId || !personId || !unitKey) return Promise.resolve();
+      const tenantId = activeTenantId;
+      attemptQueue = attemptQueue.then(async () => {
+        const o = await safeWrite(() => recordAttempt(db, {
+          tenantId, personId, subjectId: "quran", unitKey, trackableId: approachIdFor(templateId), how,
+          byPersonId: currentActingPersonId(), uid: auth.currentUser.uid,
+        }), { collection: "records", action: "recordAttempt" });
+        if (!o.ok || !o.result.attempt || tenantId !== activeTenantId || personId !== selectedPersonId) return;
+        const { entryKey, attempt } = o.result;
+        const chunkKey = chunkKeyFor(unitKey, "quran");
+        if (chunkKey === "subject_quran") { if (quranSubjectChunk) addAttempt(quranSubjectChunk, entryKey, attempt); }
+        else if (chunkKey === `surah_${currentSurahNum}`) { currentChunk = currentChunk ?? { entries: {} }; addAttempt(currentChunk, entryKey, attempt); }
+        if (ayahSheetUnitKey === unitKey) renderAyahActionSheetNow();
+        if (unitCardUnitKey === unitKey) renderUnitCardNow();
+        if (entryKey.startsWith("qword:")) repaintMarks(); // the open Word card shows its new count
+      }).catch((error) => console.warn("Attempt not counted", error));
+      return attemptQueue;
+    }
+
     /** PCF MSA J196 -- "+1 I did it again" on a numbered square: one more attempt, no change of status, for whoever the
         card records for (👥). The card is then redrawn from memory, without reading again. */
     async function recordAgain(unitKey, approachId, redraw) {
@@ -26617,6 +26647,7 @@
       });
       if (!args) return;
       const r = await safeWrite(() => recordStudyEvidence(db, args, { uid: auth.currentUser.uid }), { collection: "activity", action: "readingCompleted" });
+      if (r.ok && !r.result?.blocked) countActAttempt({ unitKey: args.unitKey, templateId: args.trackableId, how: "read", personId: args.personId });
       if (r.ok) showStudyNotice(t("Reading marked complete."));
       else showStudyNotice(studyEvidenceUnavailableText(true));
     }
@@ -27235,7 +27266,14 @@
       ensureSurahMarks(surah);
       if (!marksReadyFor(surah)) return "";
       const lang = marksLang();
-      return wordMarksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], effort: marksStore.mineEffort[unitKey] ?? null, lang, heading, busy: marksBusy.has(unitKey), note: wordEffortNote.unitKey === unitKey ? wordEffortNote.text : "", detailsHtml: "" });
+      return wordMarksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], effort: marksStore.mineEffort[unitKey] ?? null, lang, heading, busy: marksBusy.has(unitKey), note: wordEffortNote.unitKey === unitKey ? wordEffortNote.text : "", detailsHtml: "" }) + wordAttemptsLine(unitKey);
+    }
+    /** PCF MSA J196: "Attempts: 3 · last 27 Dec" under a word's marks, once it has any. */
+    function wordAttemptsLine(unitKey) {
+      const { attempts, lastAt } = attemptSummary(currentChunk, unitKey, approachIdFor("approach_04"));
+      if (!attempts) return "";
+      const last = lastAt ? ` · ${t("last {date}", { date: new Date(lastAt).toLocaleDateString(getAppLang() === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short" }) })}` : "";
+      return `<p class="wc-attempts" data-word-attempts>${escapeHtml(t("Attempts: {n}", { n: num(attempts) }) + last)}</p>`;
     }
     /** The Owner, 15 Nov 2026: "Move the 'how hard' line below Bangla Marking." The "How hard was it, in this sūrah" table is no longer inside the
         Mark the Word row; the Word Card draws it after the Bangla marking (context.effortDetailsHtml). */
@@ -27251,6 +27289,7 @@
       const [, s, a, w] = unitKey.split(":");
       const surah = Number(s);
       const next = tapMark(marksStore.mine[unitKey] ?? [], marksStore.mineEffort[unitKey] ?? null, markId);
+      const before = { keys: marksStore.mine[unitKey] ?? [], effort: marksStore.mineEffort[unitKey] ?? null };
       wordEffortNote = { unitKey: "", text: "" };
       marksBusy.add(unitKey); repaintMarks();
       try {
@@ -27260,6 +27299,8 @@
         } else if (res?.ok && marksStore.id === marksStoreId(c, surah)) {
           marksStore.mine = { ...marksStore.mine, [unitKey]: res.keys };
           marksStore.mineEffort = { ...marksStore.mineEffort, [unitKey]: res.effort };
+          // PCF MSA J196: a mark pressed ON is an attempt at Word-by-Word on that word; taking it off is not.
+          if (res.keys.length > (before.keys.length) || (res.effort && res.effort !== before.effort)) countActAttempt({ unitKey, templateId: "approach_04", how: "mark", personId: c.personId });
           // J135: switching Learn ON also takes the reader to learn the word; switching it off only unmarks.
           if (markId === "learn" && res.keys.includes("practice")) {
             const lemma = currentSurahData?.ayahs?.find((x) => x.ayah === Number(a))?.words?.find((x) => x.position === Number(w))?.morphology?.lemma;
@@ -27283,6 +27324,7 @@
         if (res?.ok && type !== "qword" && keyId === "easy" && !on && res.keys.includes("done")) res = await setAyahKey(db, c, { ...base, keyId: "done", on: false }) ?? res;
         // Failed saves are already reported (I15); the mark simply stays as it was.
         if (res?.ok && marksStore.id === marksStoreId(c, surah)) marksStore.mine = { ...marksStore.mine, [unitKey]: res.keys };
+        if (res?.ok && on && type === "qword") countActAttempt({ unitKey, templateId: "approach_04", how: "mark", personId: c.personId });
         // MSA · QR J135 (the Owner, 9 Nov 2026): marking a word 📖 Learn also takes the reader to learn it -- the ten-question practise round
         // that the Word card's own "Learn" button used to start. Turning the mark OFF only unmarks.
         if (res?.ok && on && type === "qword" && keyId === "practice") {
@@ -31321,6 +31363,7 @@
         announceReadingResult(studyEvidenceUnavailableText(false), false);
         showStudyNotice(studyEvidenceUnavailableText(true));
       } else if (r.ok) {
+        countActAttempt({ unitKey: args.unitKey, templateId: args.trackableId, how: "read", personId: args.personId });
         // written:false means the event was already recorded -- a retry is a
         // successful no-op, not a failure, so it reads as done either way.
         announceReadingResult(

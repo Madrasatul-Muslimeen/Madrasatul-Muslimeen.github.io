@@ -1,5 +1,6 @@
 // PCF MSA J196 stage 2 -- counting attempts: the pure rules.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { countsAsNew, attemptSummary, addAttempt, SAME_ACT_MS } from "../../app/js/attempts.js";
 
 let pass = 0, fail = 0;
@@ -26,6 +27,11 @@ check("adding the same attempt twice (a chunk read again) counts it once", () =>
   assert.equal(chunk.attempts["ayah:1:1::a"].length, 1);
   addAttempt(chunk, "ayah:1:1::a", null);
   assert.equal(chunk.attempts["ayah:1:1::a"].length, 1);
+});
+
+check("a word's attempts are kept with its sūrah's records, not the whole-subject document", () => {
+  const src = readFileSync(new URL("../../app/js/records.js", import.meta.url), "utf8"); // records.js imports Firebase, so it is read, not imported
+  assert.match(src, /unitType === "qword" && Number\.isFinite\(Number\(parts\[0\]\)\)\) return `surah_/);
 });
 
 console.log(`\n==== attempts (J196): ${pass} passed, ${fail} failed ====`);
