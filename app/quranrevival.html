@@ -28570,7 +28570,8 @@
         }
         // The Owner, 27 Dec 2026 (PCF MSA J197): "Yes, open the whole range on read on." The ONE Ayah View stays locked to one
         // āyah, so a range bookmark that would open there opens with Read on instead. Not saved as the reader's own choice.
-        if (position && ONE_AYAH_VIEW && currentUnitType === "range" && !mushafToggle.checked && !readMeaningOn
+        // The Owner, 28 Dec 2026 (j197n3): "Yes open and active the unit it was selected." -- so do a page, sūrah, rukūʿ, juz and ḥizb.
+        if (position && ONE_AYAH_VIEW && currentUnitType !== "ayah" && !mushafToggle.checked && !readMeaningOn
           && !["writing", "study", "landing"].includes(settings.view)) {
           readMeaningOn = true;
           paintReadMeaningBtn();

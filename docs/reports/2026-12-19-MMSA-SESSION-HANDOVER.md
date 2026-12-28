@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (28 Dec 2026, about 06:30 UTC)
 
-- **Live:** v18.02 on `main`. **Next free version: 18.03** (re-read `main`).
+- **Live:** v18.03 on `main`. **Next free version: 18.04** (re-read `main`).
 - **Architect:** `session_01PL2xbKJ8dRT7bvib1Vxy8k` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 36 (`session_01PL2xbJZ5mWQhTuctcLWjGY`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -30,8 +30,8 @@ Update this file at the end of each job and before you stop.
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect builds | 2a released v18.01, 2b released v18.02: the page and the word / āyah cards live in block 2 (`lent`, `view`, `back` in `app/js/pc-blocks.js`; `followPcWheel` in the page) | 2c: Note, Writing, Poster and other actions in block 3 with ← back to the wheel; then 2d (Sūrah list, folder tree, blank note), 2e asked first |
 | J196 attempt counting | QR Lead 36 | stage 3 (cards) released v17.66; the shape of the listening count is approved (once per āyah per day, played to the end; prove the Rules and the weekly document size) | review PR #2248 (listening count, stacked on #2245) after #2245; then Related and Connected, reports |
 | J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
-| J179 Asma study time | Owner | released v17.65 | a look on the phone, then close in the PMS |
-| J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; j197n3 not ticked on 28 Dec | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
+| J179 Asma study time | Architect | the Owner: "Looks good!" (28 Dec) | close in the PMS with the session's one write |
+| J197 bookmarks | Architect | the Owner said yes on 28 Dec; the whole unit opens, still chosen (v18.03) | close in the PMS with the session's one write |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
@@ -189,3 +189,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v17.66** (2026-12-28): the Unit card laid out like the Ayah card (#2241).
 - **v18.01** (2026-12-28): the PC in three blocks and the ONE Approach Card.
 - **v18.02** (2026-12-28): J199 stage 2b: block 2 holds the page and the cards.
+- **v18.03** (2026-12-28): J197: whole-unit bookmarks.
