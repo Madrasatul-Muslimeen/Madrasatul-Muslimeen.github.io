@@ -165,6 +165,20 @@ export async function setWordKey(db, ctx, { scope, surah, ayah, position, keyId,
 }
 
 /**
+ * PCF MSA J196 stage 3 -- one level of understanding on a whole unit (rukūʿ, page, ḥizb, juz, sūrah or range), kept under its own
+ * permanent unit key in the document of the unit's FIRST sūrah (`surah`), in the same `entries` map as the āyāt. The wheel and the
+ * teacher's view count only ayah:/qword: keys, so these are not mixed into their totals.
+ */
+export async function setUnitKeyMark(db, ctx, { scope, surah, unitKey, keyId, on } = {}) {
+  requireCtx(ctx);
+  if (!isKeyId(keyId)) return { ok: false, refused: "unknown-key" };
+  if (!validSurah(surah) || !/^(ruku|page|hizb|juz|surah|range):[a-z0-9:-]+$/.test(unitKey ?? "")) return { ok: false, refused: "bad-unit" };
+  if (!validScope(scope)) return { ok: false, refused: "bad-scope" };
+  return toggleKey(db, ctx, TENANT.AYAH_KEY_MARKS, docKey(ctx.tenantId, scope, surah),
+    { tenantId: ctx.tenantId, scope, surah }, unitKey, keyId, !!on, "set unit key");
+}
+
+/**
  * MSA · QR J136 -- save ALL of one word's marks at once: its key ids (`keys`, the whole next list) and its effort word
  * (`effort`: "known" | "easy" | "little" | "very" | null). One document, one update.
  *   * `effort` is written only when WORD_EFFORT_RULES_PUBLISHED; if the request needs it before then ("known", "little" or "very"),
