@@ -3,6 +3,10 @@
 // full screnable, through any corner and sides ... collapsible to its title and move to the top-left corner upon clicking
 // on the top bar."
 //
+// Stage 2b: block 2 also holds the reading page (a Surah chosen in block 1) and, over it, the Ayah card and the Word card. They
+// are `lent`: live elements that move in and out with the block and show or hide by their own switches; `view()` says which one
+// is in front, and the title bar carries the ← Back to what it covers.
+//
 // Stage 2a: the three blocks and their controls, on the landing (Approach) screen of Quran Study. It is shown only on a
 // computer: 1100px or wider with a mouse. A tablet turned sideways can be that wide too, and tablets keep their layout.
 //
@@ -20,6 +24,7 @@ const KEY = "mmsa-pc-blocks-v1";
 export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
 const IDS = ["surah", "approaches", "wheel"];
 const DEFAULT_COLS = { surah: 0.25, approaches: 0.25, wheel: 0.5 };
+const PAGE_COLS = { surah: 0.2, approaches: 0.47, wheel: 0.33 }; // while block 2 holds a page or a card, which needs the room
 const MIN_W = { surah: 260, approaches: 240, wheel: 420 };
 const MIN_H = 180, BAR = 44, GAP = 8;
 const CLICK_SLOP = 5; // px: a press that moves less than this is a click (collapse), more is a drag (pop out and move)
@@ -83,20 +88,47 @@ ${handleCss("pcb-h")}
 .pcb-body:has(> .pcb-cover) > :not(.pcb-cover) { display: none !important; }
 .pcb-block .wheel-sidebar:empty { display: none !important; }
 .pcb-block .wheel-sidebar:empty + .pcb-empty { display: block; }
+/* the reading page and the cards over it (stage 2b). The list waits underneath, laid out, so its scroll place is never lost. */
+.pcb-block[data-pcb="approaches"]:not([data-view=""]) .wheel-sidebar { position: absolute; inset: 0; visibility: hidden; }
+.pcb-block[data-pcb="approaches"]:not([data-view=""]) .pcb-empty { display: none !important; }
+.pcb-btn[hidden] { display: none; }
+.pcb-block #readView { position: relative; flex: 1 1 auto; min-height: 0; min-width: 0; }
+.pcb-block #readView[hidden] { display: none !important; }
+.pcb-block #quranWordCardMount:not([hidden]) { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; z-index: 20; border: 0; border-radius: 0; box-shadow: none; display: flex; flex-direction: column; background: var(--card-bg); }
+.pcb-block #quranWordCardMount .note-popup-resize { display: none; }
+.pcb-block #quranWordCardMount .quran-word-card header { cursor: default; }
+.pcb-block #ayahActionSheetOverlay.open { position: absolute; inset: 0; z-index: 30; background: var(--card-bg); }
+.pcb-block #ayahActionSheetOverlay .ayah-sheet { position: absolute !important; inset: 0 !important; width: auto !important; height: auto !important; max-width: none !important; max-height: none !important; border: 0; border-radius: 0; box-shadow: none; }
+.pcb-block .ayah-win-frame { display: none !important; }
+.pcb-block #readView { background: #fff; color: #1f2937; }
+/* what the blocks themselves already give: the list is block 1, ← is in the title bar, and a block has its own ⧉ */
+.pcb-block #readBar :is(#readListBtn, #readHomeBtn, #readBarHomeBtn, #readNavHomeBtn, #readNavBackBtn, #readWindowBtn) { display: none !important; }
+.pcb-block #readBar { flex-wrap: wrap; padding-inline: 0.4rem; box-sizing: border-box; }
+.pcb-block #readBar #readMeaningBtn .read-meaning-word { display: none; }
+.pcb-block #readBar #readMeaningBtn { width: 40px; min-width: 40px; padding: 0; }
+.pcb-block #quranWordCardMount header > :is(.mm-full-btn, .mm-min-btn, [data-word-card-close]) { display: none !important; }
+.pcb-block #ayahActionSheetOverlay :is([data-ayah-sheet-close], [data-gac-close], .mm-min-btn, .ayah-sheet-homebtn, .ayah-sheet-handle) { display: none !important; }
+.pcb-block[data-pcb="wheel"] .pcb-body { container-type: inline-size; }
+.pcb-block .mk-view-switch .wheel-look-btn { padding-inline: 0.55rem; font-size: 0.74rem; }
+@container (max-width: 38rem) { /* the wheel's bar in a narrow block: as on a phone, the icon over the word */
+  .pcb-block .wheel-bar .wheel-bar-g1 { flex: 3.3 1 0; }
+  .pcb-block .wheel-bar .wheel-bar-g2 { flex: 1.7 1 0; }
+  .pcb-block .wheel-bar .wheel-bar-btn { flex-direction: column; gap: 2px; padding: 0.25rem 0.1rem; font-size: 0.72rem; }
+}
 /* the wheel */
 .pcb-block #wheelPopupView { position: static !important; width: auto !important; height: auto !important; flex: 1 1 auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
 .pcb-block #wheelPopupTitleBar, .pcb-block #wheelListSplitter { display: none; }
 `;
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const freshState = () => ({ cols: { ...DEFAULT_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
+const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
 
 /** The kept layout, checked field by field: anything missing or damaged falls back to the opening layout. */
 export function readLayout(raw) {
   const s = freshState();
   let k; try { k = JSON.parse(raw || "null"); } catch { return s; }
   if (!k || typeof k !== "object") return s;
-  if (IDS.every((id) => Number.isFinite(k.cols?.[id]) && k.cols[id] > 0)) for (const id of IDS) s.cols[id] = k.cols[id];
+  for (const c of ["cols", "pageCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
   for (const id of IDS) {
     const b = k.blocks?.[id]; if (!b) continue;
     const rect = b.rect && [b.rect.x, b.rect.y, b.rect.w, b.rect.h].every(Number.isFinite) ? { x: b.rect.x, y: b.rect.y, w: b.rect.w, h: b.rect.h } : null;
@@ -122,13 +154,17 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
 
 /**
  * els: { surah, approaches, wheel } the live elements; stageEl: where the blocks live; dockEl: the bottom tabs, which stay
- * clear; onLanding(): is the landing screen showing; onEnter(): the caller fills what it must; titles: { id: () => text }.
+ * clear; onLanding(): is a screen showing that belongs in the blocks; onEnter() / onLeave(): the caller fills what it must;
+ * titles: { id: () => text }; lent: { id: [elements] }, more live elements of that block, first at the back; view(): "" while
+ * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; onChange(): a
+ * lent element was shown, hidden or redrawn.
  * Returns { sync, active, show, cover, uncover, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, titles }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {} }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
-  const parts = {}, homes = {}, scrolls = {};
+  const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
+  const colsKey = () => (view() ? "pageCols" : "cols");
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
 
   function build() {
@@ -140,7 +176,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     IDS.forEach((id, i) => {
       const el = document.createElement("section");
       el.className = "pcb-block"; el.dataset.pcb = id;
-      el.innerHTML = `<div class="pcb-bar"><span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
+      el.innerHTML = `<div class="pcb-bar">${id === "approaches" ? '<button type="button" class="pcb-btn" data-pcb-do="back" hidden></button>' : ""}<span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
         `<button type="button" class="pcb-btn" data-pcb-do="pop"></button><button type="button" class="pcb-btn" data-pcb-do="full"></button><button type="button" class="pcb-btn" data-pcb-do="min"></button></div>` +
         `<div class="pcb-body"></div>` + HANDLES.map((h) => `<div class="pcb-h" data-h="${h}"></div>`).join("");
       el.querySelector(".pcb-num").textContent = num(i + 1);
@@ -150,7 +186,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       el.addEventListener("pointerdown", () => raise(id), true);
       bar.addEventListener("pointerdown", (e) => { if (!e.target.closest("[data-pcb-do]")) pressBar(e, id); });
       title.addEventListener("click", (e) => { if (e.detail === 0) toggleMin(id); }); // the keyboard; a mouse press is pressBar()'s
-      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin })[b.dataset.pcbDo](id)));
+      el.querySelectorAll("[data-pcb-do]").forEach((b) => b.addEventListener("click", () => ({ pop: togglePop, full: toggleFull, min: toggleMin, back: () => back()?.go() })[b.dataset.pcbDo](id)));
       el.querySelectorAll(".pcb-h").forEach((h) => h.addEventListener("pointerdown", (e) => pressHandle(e, id, h.dataset.h)));
       host.appendChild(el);
     });
@@ -163,6 +199,11 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     document.addEventListener("fullscreenchange", () => { if (on) label(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && on && full && !e.defaultPrevented && parts[full].el.contains(document.activeElement)) toggleFull(full); });
     stageEl.appendChild(host);
+    // Cards open and close from many places; whatever shows, hides or redraws a lent element is noticed here, once per frame.
+    let due = 0;
+    const lentSeen = new MutationObserver(() => { due ||= requestAnimationFrame(() => { due = 0; if (on) { label(); layout(); onChange(); } }); });
+    for (const el of Object.values(lent).flat()) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden", "class"] });
+    for (const el of Object.values(lent).flatMap((els) => els.flatMap((e) => [...e.querySelectorAll("[data-pcb-watch]")]))) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
     // The strip moves without changing size when something above it appears late or grows (the madrasah's banner, a longer
     // header), so everything above it is watched too, or the blocks would stay where they were and cover the strip.
     const seen = new ResizeObserver(() => { if (on) layout(); });
@@ -175,9 +216,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   // ---- the elements: in, out, and their scroll places (moving or hiding an element resets its scroll) ----
   function holdScroll(id) {
     const root = els[id];
-    const now = [root, ...root.querySelectorAll("*")].filter((n) => n.scrollTop > 0).map((n) => [n, n.scrollTop]);
+    const now = [root, ...(lent[id] ?? [])].flatMap((n) => [n, ...n.querySelectorAll("*")]).filter((n) => n.scrollTop > 0).map((n) => [n, n.scrollTop]);
     // An element that is not on screen reads 0 everywhere: keep the place it was last seen at.
-    if (now.length || root.getClientRects().length) scrolls[id] = now;
+    if (now.length || root.getClientRects().length || lent[id]?.some((n) => n.getClientRects().length)) scrolls[id] = now;
   }
   function giveScroll(id) { (scrolls[id] || []).forEach(([n, y]) => { n.scrollTop = y; }); }
 
@@ -190,6 +231,10 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       holdScroll(id);
       els[id].before(homes[id]);
       parts[id].body.prepend(els[id]);
+      for (const el of lent[id] ?? []) {
+        if (!lentHomes.has(el)) lentHomes.set(el, document.createComment(`pc-blocks: ${el.id}`));
+        el.before(lentHomes.get(el)); parts[id].body.appendChild(el);
+      }
     }
     // The list is a pop-up elsewhere (role=dialog, aria-modal); inside a block it is part of the page.
     els.surah.setAttribute("role", "region"); els.surah.removeAttribute("aria-modal");
@@ -201,9 +246,10 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     on = false; full = null;
     IDS.forEach(holdScroll);
     for (const id of IDS) homes[id].replaceWith(els[id]);
+    for (const [el, home] of lentHomes) home.replaceWith(el);
     els.surah.setAttribute("role", "dialog"); els.surah.setAttribute("aria-modal", "true");
     document.body.classList.remove("pc-blocks");
-    IDS.forEach(giveScroll);
+    IDS.forEach(giveScroll); onLeave();
   }
   function sync() {
     const want = mq.matches && !inPageWindow() && onLanding();
@@ -266,13 +312,13 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     if (e.button > 0) return;
     e.preventDefault();
     const [a, b] = h === "e" ? [id, other] : [other, id], el = e.currentTarget, sx = e.clientX;
-    const wa = parts[a].el.offsetWidth, wb = parts[b].el.offsetWidth, sum = docked.reduce((s, x) => s + parts[x].el.offsetWidth, 0), share = docked.reduce((s, x) => s + state.cols[x], 0);
+    const wa = parts[a].el.offsetWidth, wb = parts[b].el.offsetWidth, sum = docked.reduce((s, x) => s + parts[x].el.offsetWidth, 0), cols = state[colsKey()], share = docked.reduce((s, x) => s + cols[x], 0);
     const widths = Object.fromEntries(docked.map((x) => [x, parts[x].el.offsetWidth]));
     try { el.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
     const move = (ev) => {
       const na = Math.min(Math.max(wa + ev.clientX - sx, Math.min(MIN_W[a], wa)), wa + wb - Math.min(MIN_W[b], wb));
       widths[a] = na; widths[b] = wa + wb - na;
-      for (const x of docked) state.cols[x] = (share * widths[x]) / sum;
+      for (const x of docked) cols[x] = (share * widths[x]) / sum;
       layout();
     };
     const up = () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); save(); };
@@ -291,7 +337,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function layout() {
     if (!on) return;
     const area = room(), docked = IDS.filter((id) => state.blocks[id].mode === "dock");
-    const w = shareRoom(docked, state.cols, area.right - area.left - GAP * Math.max(0, docked.length - 1));
+    const w = shareRoom(docked, state[colsKey()], area.right - area.left - GAP * Math.max(0, docked.length - 1));
     let x = area.left, park = area.left;
     for (const id of IDS) {
       const { el } = parts[id], b = state.blocks[id];
@@ -313,6 +359,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       set(el.querySelector('[data-pcb-do="full"]'), full === id ? "🗗" : "⛶", full === id ? t("Exit full screen") : t("Full screen"), full === id);
       set(el.querySelector('[data-pcb-do="min"]'), "–", t("Collapse"));
     }
+    parts.approaches.el.dataset.view = view();
+    const way = back(), backBtn = parts.approaches.el.querySelector('[data-pcb-do="back"]');
+    backBtn.hidden = !way; if (way) set(backBtn, "←", way.label);
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
     strip.querySelector("[data-pcb-reset]").textContent = `↺ ${t("Reset layout")}`;
     strip.querySelector("[data-pcb-screen]").textContent = `⛶ ${document.fullscreenElement ? t("Exit full screen") : t("Full screen")}`;
