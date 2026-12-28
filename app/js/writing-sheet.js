@@ -471,7 +471,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     st.destroyed = true;
     st.popout?.destroy();
     io?.disconnect();
-    window.removeEventListener("resize", onResize);
+    window.removeEventListener("resize", onResize); sized?.disconnect(); window.removeEventListener("beforeunload", onUnload);
     window.visualViewport?.removeEventListener("resize", onViewport);
     window.visualViewport?.removeEventListener("scroll", onViewport);
     window.removeEventListener("afterprint", clearPrint);
@@ -484,12 +484,15 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     destroy();
     onClose?.();
   }
-  function onKey(e) { if (root.hidden) return; if (e.key === "Escape") { e.preventDefault(); requestClose(); } }
+  function onKey(e) { if (root.hidden || root.matches(".pcb-act, .pcb-act-under")) return; /* J199: in the PC blocks block 3 answers Esc */ if (e.key === "Escape") { e.preventDefault(); requestClose(); } }
   document.addEventListener("keydown", onKey);
-  openSheet = { root, destroy };
+  // J199: in the PC blocks the rest of the page stays live beside the sheet, so leaving the page with unsaved writing is asked about.
+  const onUnload = (e) => { if (st.dirty.size && root.matches(".pcb-act, .pcb-act-under")) e.preventDefault(); };
+  window.addEventListener("beforeunload", onUnload);
+  openSheet = { root, destroy, dirty: () => st.dirty.size > 0, ask: () => { root.hidden = false; requestClose(); } };
 
   // ---- data and fonts: only now, after the button press (I9)
-  let io = null;
+  let io = null, sized = null;
   try {
     await ensureMushafData();
   } catch (err) {
@@ -626,6 +629,10 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     }, 120);
   }
   window.addEventListener("resize", onResize);
+  // J199: laid over a block, the sheet changes width without the window changing.
+  let lastW = root.clientWidth;
+  sized = new ResizeObserver(() => { if (root.clientWidth && root.clientWidth !== lastW) { lastW = root.clientWidth; onResize(); } });
+  sized.observe(root);
 
   // ---- writing
   function wireInk(info) {
@@ -933,4 +940,9 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   return openSheet;
 }
 
+/** Is a sheet open with writing that has not been saved? Then it is shown again with its own "Close without saving?" and stays. */
+export function holdUnsavedWriting() { if (!openSheet?.dirty?.()) return null; openSheet.ask(); return openSheet.root; }
+export function writingSheetDirty() { return !!openSheet?.dirty?.(); }
+/** The open sheet, or null. */
+export function openWritingSheetRoot() { return openSheet?.root ?? null; }
 export function closeWritingSheet() { if (openSheet) openSheet.destroy(); }

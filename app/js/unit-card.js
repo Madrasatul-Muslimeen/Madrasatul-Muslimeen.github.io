@@ -243,7 +243,7 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
     onApproachPicked: (approachId) => { openSection("record"); callbacks.onApproachPicked?.(approachId); },
     onStageChoice: (approachId, statusId) => callbacks.onStageChoice?.(approachId, statusId),
   });
-  card.querySelector("[data-unit-card-note]")?.addEventListener("click", () => fire(callbacks.onNote));
+  card.querySelector("[data-unit-card-note]")?.addEventListener("click", () => (callbacks.staysOpen?.() ? callbacks.onNote?.(unitKey) : fire(callbacks.onNote))); // J199: on a PC the Note opens in block 3 and the card stays
   card.querySelector("[data-unit-card-bookmark]")?.addEventListener("click", () => fire(callbacks.onBookmark));
   card.querySelector("[data-unit-card-play]")?.addEventListener("click", () => fire(callbacks.onPlay));
   fireUnlessDisabled(card.querySelector("[data-unit-card-mark-read]"), callbacks.onMarkAsRead);
