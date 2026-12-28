@@ -16,9 +16,9 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (28 Dec 2026, about 11:40 UTC)
 
-- **v18.08** is PR #2257 and **v18.09** the release PR stacked on it; read `main` for which are merged. **Next free version: 18.10** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** is release PR #2258; read `main` for whether it is merged. **Next free version: 18.10** (re-read `main`).
 - **Architect:** `session_01PL2xbMp7z3FDcoxFFnzxcK` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** 📌 QR Lead 37 (`session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Leads:** 📌 QR Lead 38 (successor of Lead 37, `session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
@@ -26,11 +26,12 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 36, then 37 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09 | 1d, built by QR Lead 37 |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 38 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09 | 1d (story, reflect, derive, ruling, share, live, numbers, scholar), QR Lead 38, from `main` once v18.09 is in; nothing built yet. Add there: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 37 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
-| J196 attempt counting | QR Lead 37 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected, then reports |
-| J195 editable titles | QR Lead 36 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 38 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
+| J196 attempt counting | QR Lead 38 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected on Unit cards, then weekly and monthly reports |
+| J195 editable titles | QR Lead 38 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| J179 | QR Lead 38 | released v17.65 | the Owner's phone check |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
@@ -40,14 +41,14 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. #2257 (v18.08), then the v18.09 release PR (it holds #2252 and #2256). Auto mode blocks the merge command each time: run it as
+1. #2258 (v18.09; it holds #2256). Auto mode blocks the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
 4. Never run the pipeline's publish. Leave #1454.
 
-5. Testing notes: QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
+5. Testing notes: `student-device` and `lang-switch` start their own server: give each side-by-side copy its own `PORT=`. QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
    run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
    `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
 
