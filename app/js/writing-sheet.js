@@ -320,7 +320,7 @@ const CSS = `
  *   initial       { type, surah, from, to, page } of the current unit
  *   unitLabel     what the sheet holds now, in words
  */
-export async function openWritingSheet({ fatihaCount = false, pages, range = null, surahArabicName = null, onClose = null, onChooseUnit = null, surahs = [], initial = null, unitLabel = "", onBookmark = null, onRecord = null } = {}) {
+export async function openWritingSheet({ fatihaCount = false, pages, range = null, surahArabicName = null, onClose = null, onChooseUnit = null, surahs = [], initial = null, unitLabel = "", onBookmark = null, onRecord = null, onSaved = null } = {}) {
   if (openSheet) openSheet.destroy();
   const inUnit = (s, a) => {
     if (!range) return true;
@@ -780,6 +780,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
       if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
         await navigator.share({ files: [file], title: name });
         st.dirty.delete(info.n);
+        onSaved?.();
         return;
       }
     } catch (err) {
@@ -794,6 +795,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     st.dirty.delete(info.n);
+    onSaved?.();
   }
 
   // ---- printing

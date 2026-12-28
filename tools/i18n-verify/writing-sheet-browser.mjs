@@ -313,7 +313,12 @@ for (const width of [320, 1280]) {
   const keysAfter = await page.evaluate(() => Object.keys(localStorage));
   const extra = keysAfter.filter((k) => !keysBefore.includes(k));
   check("no localStorage key other than writingSheetShade appeared", extra.every((k) => k === "writingSheetShade"), JSON.stringify(extra));
-  check("no Firestore write (__stubWriteData unchanged)", (await page.evaluate(() => (window.__stubWriteData || []).length)) === writesBefore);
+  // UPDATED IN PLACE (27 Dec 2026, PCF MSA J196 stage 2b): saving the sheet now counts one attempt at Arabic Writing.
+  // That is the ONLY write allowed: the attempt list on the person's records, nothing else (no claim, no confirmation).
+  await page.waitForTimeout(600);
+  const added = await page.evaluate((n) => (window.__stubWriteData || []).slice(n), writesBefore);
+  const attemptOnly = (w) => w.col === "records" && Object.keys(w.data).some((k) => k.startsWith("attempts")) && !Object.keys(w.data).some((k) => k.startsWith("entries"));
+  check("the only Firestore write is the attempt at Arabic Writing", added.length === 1 && attemptOnly(added[0]), JSON.stringify(added));
   const idbAfter = await page.evaluate(async () => (indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name).sort() : []));
   check("no new IndexedDB database", JSON.stringify(idbAfter) === JSON.stringify(idbBefore), JSON.stringify(idbAfter));
   check("the saved picture is composite (the ink is in it)", buf.length > 20000);
