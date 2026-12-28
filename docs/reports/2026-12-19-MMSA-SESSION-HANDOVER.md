@@ -207,3 +207,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.05** (2026-12-28): J199 stage 2d: The Map in the blocks.
 - **v18.06** (2026-12-28): J198 stage 1b: Listening, Word by Word and Hifz tools.
 - **v18.07** (2026-12-28): J196: listening is counted.
+- **v18.08** (2026-12-28): Approach Card tools 1c.

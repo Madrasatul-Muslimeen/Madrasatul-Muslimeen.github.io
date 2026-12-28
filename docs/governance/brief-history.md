@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.07 on `main`** (28 Dec 2026 Sydney, shown with that date). J196 (#2255): listening is counted, once per āyah per day, when it plays to the end.
+
 **Previous milestone: v18.06 on `main`** (28 Dec 2026 Sydney, shown with that date). J198 stage 1b (#2254): the Approach Card has its own tools for Listening, Word by Word and Hifz.
 
 **Previous milestone: v18.05 on `main`** (28 Dec 2026 Sydney, shown with that date). J199 stage 2d (#2253): on a PC The Map opens as the folder tree in block 2 and a blank note in block 3.
