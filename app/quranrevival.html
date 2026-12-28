@@ -7807,7 +7807,7 @@
              .note-popup-resize, which is already display:none below 900px
              and absolutely positioned above it, so the phone layout is
              untouched and no new CSS decides when they appear. -->
-        <div id="quranWordCardMount" hidden>
+        <div id="quranWordCardMount" hidden data-pcb-watch>
           <div class="word-card-content" data-word-card-content aria-live="polite"></div>
           <div class="note-popup-resize" data-note-resize="n"></div>
           <div class="note-popup-resize" data-note-resize="s"></div>
@@ -12429,6 +12429,55 @@
       }
     }
 
+    // PCF MSA J199 stage 2b (the Owner, 28 Dec 2026: "the 3rd block (wheel) remains but instantly shows the selected Word/ Ayah
+    // status in the wheel of whatever is chosen from the Word/Ayah Card"). What is open in block 2 is read off the cards themselves,
+    // never kept in a second place that could go stale.
+    function pcBlockView() {
+      if (ayahActionSheetOverlayEl.classList.contains("open")) return "ayah";
+      if (stageView !== "read") return "";
+      return document.getElementById("quranWordCardMount")?.hidden === false ? "word" : "page";
+    }
+    /** Block 2's ← : a card gives back the page (or the list) under it, the page gives back the Approaches. */
+    function pcBlockBack() {
+      const v = pcBlockView();
+      if (v === "ayah") return { label: t("Back"), go: () => { const x = ayahActionSheetMountEl.querySelector("[data-ayah-sheet-close]"); if (x) x.click(); else { closeAyahActionSheet(); closePageApproachCard(); } } };
+      if (v === "word") return { label: t("Back"), go: () => { document.querySelector("#quranWordCardMount [data-word-card-close]")?.click(); if (pcWordFromWheel) openApproachWheel(); } };
+      return v === "page" ? { label: `${t("Back")} · ${t("Approaches")}`, go: openApproachWheel } : null;
+    }
+    function pcWheelFocus() {
+      if (!pcBlocks?.active()) return null;
+      const v = pcBlockView();
+      if (v === "ayah" && ayahSheetUnitKey && !ayahSheetUnitKey.startsWith("opening:")) {
+        const { surah, ayah, half } = parseAyahUnitKey(ayahSheetUnitKey);
+        return { kind: "ayah", surah, ayah, half: half ?? null, unitKey: ayahSheetUnitKey };
+      }
+      if (v === "word" && quranWordCardState?.open) {
+        try { const o = parseQuranWordOccurrenceId(quranWordCardState.occurrenceId); return { kind: "word", surah: o.surah, ayah: o.ayah, position: o.position, unitKey: buildUnitKey.qword(o.surah, o.ayah, o.position) }; } catch { return null; }
+      }
+      return null;
+    }
+    /** While reading, block 3 keeps the wheel; without the blocks the Read view stands alone, as on a phone. */
+    function pcReadStage() {
+      if (stageView !== "read") return;
+      const on = !!pcBlocks?.active();
+      wheelPopupViewEl.hidden = !on; document.body.classList.toggle("landing-view", on);
+      if (on) requestAnimationFrame(renderWheel);
+    }
+    let pcWheelAt = "", pcWheelWas = null, pcWordFromWheel = false; // a word tapped on the landing's wheel: its ← goes back there
+    /** Redraws block 3's wheel when the card in block 2 changes. A word is shown on the Marks wheel, its āyah's words round it; the wheel
+        the reader had is given back when the card goes. They may still turn the wheel to another kind while the card is open. */
+    function followPcWheel() {
+      const f = pcWheelFocus(), at = f?.unitKey ?? "";
+      if (at === pcWheelAt) return;
+      pcWheelAt = at;
+      if (f?.kind === "word") {
+        if (!pcWheelWas) { pcWheelWas = { kind: wheelKind, view: marksWheelView }; wheelKind = "marks"; marksWheelView = "ayah-words"; }
+      } else if (pcWheelWas) { wheelKind = pcWheelWas.kind; marksWheelView = pcWheelWas.view; pcWheelWas = null; }
+      if (f && !wheelIntroDismissed) wheelCtaBtn?.click(); // the wheel answers the card at once, so its opening veil is lifted
+      renderWheel();
+      if (pcBlocks?.active()) { pcBlocks.relayout(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); }
+    }
+
     function renderWheel() {
       dropWheelPaintCopy();
       syncWheelKindSwitch();
@@ -12444,9 +12493,10 @@
       // Issue #352 -- the Show toggle. "unit" (the default) is the wheel as
       // it has always been; a single unit type is that one ring around the
       // current āyah; "all" is six rings (renderWheelRings()).
-      const show = effectiveWheelShow();
+      const focus = pcWheelFocus(); // J199: the āyah whose card is open in block 2
+      const show = focus ? "unit" : effectiveWheelShow();
       syncWheelShowSwitch();
-      const unitInfo = show === "unit" ? currentUnitInfo() : (wheelShowUnitInfo(show) ?? currentUnitInfo());
+      const unitInfo = focus ? { unitType: "ayah", unitKey: ayahRecordKey(focus.surah, focus.ayah, focus.half ?? null), chunkKey: `surah_${focus.surah}`, label: ayahNameFor(focus.surah, focus.ayah, focus.half) } : show === "unit" ? currentUnitInfo() : (wheelShowUnitInfo(show) ?? currentUnitInfo());
       // A Juz/Hizb/Page unit's claims live in subject_quran, which may not be
       // in memory the first time one is picked -- ask for it and redraw once
       // it lands (see ensureUnitChunkThen()). Until then every slice reads
@@ -12460,7 +12510,7 @@
       const wheelLabels = statusLabelsById();
       // PCF MSA J48 round 3 (1B): on one āyah, the Word by word slice also fills in gold by how many of the āyah's
       // words are known -- read from what is already in memory, so drawing the Wheel never waits on a read.
-      const wordFrac = show === "unit" && currentUnitType === "ayah" ? ayahWheelWordFraction() : null;
+      const wordFrac = show === "unit" && currentUnitType === "ayah" && !focus ? ayahWheelWordFraction() : null;
       lastWheelWordFrac = wordFrac ? `${wordFrac.known}/${wordFrac.total}` : "";
       const items = approachStatuses.map(({ trackable, statusId }) => {
         const item = {
@@ -12534,7 +12584,12 @@
         currentTrackableId = key;
         trackableSelect.value = key;
         // J198 (the Owner, 28 Dec 2026): every slice or list row opens the ONE Approach Card for that Approach on the unit on screen.
-        openApproachCard(key, t("Back to the Approach wheel"), openApproachWheel);
+        if (focus && focus.surah === currentSurahNum && !(currentUnitType === "ayah" && currentAyahNum === focus.ayah)) {
+          // J199: the wheel is showing the āyah whose card is open in block 2, so the Approach opens on that āyah.
+          unitTypeSelect.value = "ayah"; unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          setAyahNum(focus.ayah, focus.half ?? null); syncAyahSelect(); renderStudyScreen(); renderWheel();
+        }
+        openApproachCard(key, t("Back to the Approach wheel"), pcBlocks?.active() ? () => {} : openApproachWheel); // in the blocks ← gives block 3 its wheel back, and block 2 stays
       };
       if (show !== "all") attachScopedWheelClickHandler(wheelContainer, jumpToApproach);
 
@@ -12578,6 +12633,7 @@
         }
       });
       const sectionWords = { openAll: t("Open all"), closeAll: t("Close all") };
+      const listTop = wheelSidebarContainer.querySelector(".ways-list")?.scrollTop ?? 0; // J199: beside the page the list stays put when the wheel is redrawn
       wheelSidebarContainer.innerHTML = renderWheelSidebar(sidebarItems, labelsById, {
         collapsible: true,
         openGroups: landingOpenSections,
@@ -12586,6 +12642,7 @@
         formatBadge: (n) => t("S{n}", { n: num(n) }),
         countAriaLabel: (n) => t("{n} Approaches", { n: num(n) }),
       });
+      if (listTop && pcBlocks?.active()) wheelSidebarContainer.querySelector(".ways-list").scrollTop = listTop;
       attachWheelSidebarClickHandler(wheelSidebarContainer, jumpToApproach);
       attachWheelSectionToggles(wheelSidebarContainer, landingOpenSections, sectionWords);
       if (show === "all") placeWheelRingPanel();
@@ -12715,7 +12772,8 @@
       if (wheelRingPanelEl) wheelRingPanelEl.hidden = true;
       wheelHubPickers.hidden = true;
       wheelCtaBtn.hidden = true;
-      wheelSidebarContainer.innerHTML = "";
+      const focus = pcWheelFocus(), at = focus?.ayah ?? currentAyahNum; // J199: the card open in block 2
+      if (!focus) wheelSidebarContainer.innerHTML = "";
       const lang = marksLang();
       wheelLegendContainer.innerHTML = marksLegendHtml(lang);
       const surah = currentSurahData?.surahNumber;
@@ -12730,12 +12788,13 @@
         return;
       }
       const names = { "ayat": t("Āyāt of this sūrah"), "ayah-words": t("Words of this āyah"), "all-words": t("Words of every āyah") };
-      const pieces = wheelPieces(marksWheelView, currentSurahData, currentAyahNum);
+      const pieces = wheelPieces(marksWheelView, currentSurahData, at);
       const switchHtml = `<div class="mk-view-switch wheel-look-switch" data-mk-view-switch role="group" aria-label="${escapeHtml(t("Which view"))}">${MARKS_WHEEL_VIEWS.map((v) => `<button type="button" class="wheel-look-btn" data-mk-view="${v}" aria-pressed="${v === marksWheelView}">${escapeHtml(names[v])}</button>`).join("")}</div>`;
-      const top = marksWheelView === "ayah-words" ? `${surah}:${currentAyahNum}` : `${t("Sūrah")} ${num(surah)}`;
+      const top = marksWheelView === "ayah-words" ? `${surah}:${at}` : `${t("Sūrah")} ${num(surah)}`;
+      const here = focus?.kind === "word" && marksWheelView === "ayah-words" ? pieces.find((p) => p.key === focus.unitKey) : null; // the word itself in the centre
       const knownMap = marksWheelView === "ayat" ? null : wheelKnownMap(pieces); // the Owner, 26 Dec 2026: How You Already Knew this Word on the word views
       wheelLegendContainer.innerHTML = marksLegendHtml(lang, countMarks(pieces, marksStore.mine, marksWheelView === "ayat"), marksWheelView === "ayat", knownMap ? countKnew(pieces, knownMap) : null); // J183 step 3: the eight counts are in the legend (āyāt only; a word view keeps the three marks, the Owner 26 Dec 2026)
-      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: names[marksWheelView], effort: marksStore.mineEffort, levels: marksWheelView === "ayat", title: marksWheelView === "ayat" ? t("My Level of Understanding") : "", known: knownMap })}</div>`;
+      wheelContainer.innerHTML = `<div class="mk-wheel-wrap">${switchHtml}${marksWheelHtml(pieces, marksStore.mine, { lang, centreTop: top, centreSub: here?.label ?? names[marksWheelView], effort: marksStore.mineEffort, levels: marksWheelView === "ayat", title: marksWheelView === "ayat" ? t("My Level of Understanding") : "", known: knownMap, here: focus ? (marksWheelView === "ayat" ? buildUnitKey.ayah(focus.surah, focus.ayah) : focus.unitKey) : "" })}</div>`;
       wireMarksWheel(wheelContainer, pieces, (p) => {
         if (p.go.kind === "ayah") openAyahActionSheet(`${surah}:${p.go.ayah}`);
         else openWordCardForOccurrenceId(`quran-word-occurrence:v1:${surah}:${p.go.ayah}:${p.go.position}`);
@@ -13157,8 +13216,15 @@
       return { line1: info.label, line2: t("from {place}", { place }), cta: `${info.label} · ${name}` };
     }
 
+    /** J199: the āyah whose card is open in block 2, named in the wheel's centre. */
+    function wheelHubFocusText() {
+      const f = pcWheelFocus();
+      if (f?.kind !== "ayah") return null;
+      const l1 = ayahNameFor(f.surah, f.ayah, f.half), name = surahName(f.surah, surahIndex?.find((x) => x.surahNumber === f.surah)?.nameEnglish);
+      return { line1: l1, line2: `${t("Surah {n}", { n: num(f.surah) })} · ${name}`, cta: `${l1} · ${name}` };
+    }
     function renderWheelHubUnit() {
-      const text = wheelHubUnitText();
+      const text = wheelHubFocusText() ?? wheelHubUnitText();
       const unitLabelEl = document.getElementById("wheelHubUnitLabel");
       const ctaLine2 = document.getElementById("wheelCtaLine2");
       if (unitLabelEl) {
@@ -13618,8 +13684,10 @@
       // now (see its own markup comment) -- one hidden toggle covers both,
       // same as every other stage view.
       wheelPopupViewEl.hidden = !onWheel;
-      pcBlocks?.sync(); // J199: the three blocks belong to the landing screen on a PC; every other view keeps its own layout
       readView.hidden = !reading;
+      if (!reading && readChromeState) setImmersive(false); // before the blocks are asked: they stand aside for the Read view's own full screen
+      pcBlocks?.sync(); // J199: the landing and the reading page live in the three blocks on a PC; every other view keeps its own layout
+      if (reading) pcReadStage();
       exploreView.hidden = !exploring;
       if (onWheel) wheelPopupWin?.refit(); // audit14: a never-moved window is sized clear of the dock now that the dock can be measured
       if (exploring) explorePopupWin?.refit();
@@ -13910,6 +13978,9 @@
       hideChromeBtn.setAttribute("aria-label", btnLabel);
       hideChromeBtn.setAttribute("title", btnLabel);
       hideChromeBtn.setAttribute("aria-pressed", state !== 0 ? "true" : "false");
+      if (stageView === "read" && pcBlocks) { // J199: the Read view's own full screen takes the whole window; leaving it brings the blocks back
+        pcBlocks.sync();
+      }
     }
 
     /** One step round the cycle -- what both the tap and the button do. */
@@ -14005,7 +14076,7 @@
       // out of the way (the owner's answer, round 18), and one tap brings them
       // back. Now that Mushaf is a tick rather than a unit-type accident, this
       // applies to a single ayah's page too.
-      if (mushafToggle.checked) setImmersive(true);
+      if (mushafToggle.checked && !pcBlocks?.active()) setImmersive(true); // J199: in the blocks the page is block 2
     }
 
     tabStudyBtn.addEventListener("click", () => {
@@ -16055,6 +16126,7 @@
     document.getElementById("readNavBackBtn")?.addEventListener("click", () => {
       const chip = document.querySelector("#ayahCardBackPill:not([hidden]) [data-ayah-card-back]");
       if (chip) { chip.click(); return; }
+      if (pcBlocks?.active()) { openApproachWheel(); return; } // J199: the list is already on the page, as block 1
       const list = document.getElementById("readListBtn");
       if (document.body.classList.contains("read-from-contents") && list && !list.hidden) { list.click(); return; }
       if (readNavPrevStage === "explore") { document.getElementById("tabExploreBtn")?.click(); return; }
@@ -17829,7 +17901,7 @@
         dock: document.getElementById("readWinDockBtn"),
         close: document.getElementById("readWinCloseBtn"),
       },
-      isOpen: () => stageView === "read",
+      isOpen: () => stageView === "read" && !pcBlocks?.active(), // J199: in the blocks the page is block 2, which has its own controls
       getTitle: () => { try { return currentUnitInfo().label; } catch { return ""; } },
       onClose: () => { setStageView("wheel"); renderWheel(); },
     });
@@ -17883,9 +17955,12 @@
       els: { surah: document.getElementById("readContentsCard"), approaches: wheelSidebarContainer, wheel: wheelPopupViewEl },
       stageEl: document.getElementById("stage"),
       dockEl: document.getElementById("dock"),
-      onLanding: () => stageView === "wheel",
-      onEnter: () => { if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
-      titles: { surah: () => t("Surah list"), approaches: () => t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
+      // J199 stage 2b: the reading page and the Ayah / Word cards open in block 2; the Read view's own full screen still takes the window.
+      lent: { approaches: [readView, ayahActionSheetOverlayEl] },
+      view: pcBlockView, back: pcBlockBack, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
+      onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
+      onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
+      titles: { surah: () => t("Surah list"), approaches: () => ({ page: t("Read"), word: t("Word Card"), ayah: t("Ayah Card") })[pcBlockView()] ?? t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
     });
     pcBlocks.sync();
     [["quranWordCardMount", "wordcard"]].forEach(([mountId, geomId]) => {
@@ -23685,6 +23760,8 @@
         that held it has already been removed, per attachAyahActionSheetHandlers'
         own "close first" rule). */
     function openWordCardForOccurrenceId(occurrenceId, triggerEl = null) {
+      if (pcBlockView() !== "word") pcWordFromWheel = false;
+      if (pcBlocks?.active() && stageView === "wheel") { setStageView("read"); pcWordFromWheel = true; } // J199: the card belongs to block 2's reading page
       quranWordCardTrigger = triggerEl;
       quranWordCardOrigin = null;
       renderWordCardReturnBar();
@@ -28529,7 +28606,8 @@
         }
         // The Owner, 27 Dec 2026 (PCF MSA J197): "Yes, open the whole range on read on." The ONE Ayah View stays locked to one
         // āyah, so a range bookmark that would open there opens with Read on instead. Not saved as the reader's own choice.
-        if (position && ONE_AYAH_VIEW && currentUnitType === "range" && !mushafToggle.checked && !readMeaningOn
+        // The Owner, 28 Dec 2026 (j197n3): "Yes open and active the unit it was selected." -- so do a page, sūrah, rukūʿ, juz and ḥizb.
+        if (position && ONE_AYAH_VIEW && currentUnitType !== "ayah" && !mushafToggle.checked && !readMeaningOn
           && !["writing", "study", "landing"].includes(settings.view)) {
           readMeaningOn = true;
           paintReadMeaningBtn();
