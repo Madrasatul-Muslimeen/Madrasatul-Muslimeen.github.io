@@ -14133,10 +14133,11 @@
           return { text: ay.uthmaniText ?? "", translation: (getAppLang() === "bn" ? ay.translations?.bn : ay.translations?.en) ?? "", words: ay.words ?? [] };
         },
         isUnitOnScreen: (info) => info.unitKey === currentUnitInfo().unitKey,
-        player: () => ({ playing: isPlaying() || isRunContinuing(), paused: isPaused(), rate: getPlaybackRate(), stopAfter: cardStopAfter }),
+        player: () => ({ playing: isPlaying() || isRunContinuing(), paused: isPaused(), rate: getPlaybackRate(), stopAfter: cardStopAfter, pauseBetween: cardPauseBetween }),
         playToggle: (info, set) => playFromCard(set),
         playStop: () => readStopBtn.click(),
         setRate: (rate) => setPlaybackRate(rate),
+        setPauseBetween: (mode) => { cardPauseBetween = mode; },
         setStopAfter: (minutes) => {
           cardStopAfter = minutes;
           clearTimeout(cardStopTimer);
@@ -14222,17 +14223,17 @@
       };
     }
     const CARD_LISTEN_IDS = ["audioControls", "drillControls", "recitationOfflineBox"]; // in their Study options order
-    let cardStopAfter = 0, cardStopTimer = null;
+    let cardStopAfter = 0, cardStopTimer = null, cardPauseBetween = "none"; // "Pause between" is read when a run starts
     /** ▶ on the Listening and Hifz tools: the reading screen's own Play for the unit on screen (pause and resume included), or a Ruqyah set. */
     async function playFromCard(set) {
-      if (isPlaying() || isRunContinuing() || isPaused() || !set || set === "unit") { await playCurrentSelection(); approachCardOverlay.paintPlayer(); return; }
+      if (isPlaying() || isRunContinuing() || isPaused() || !set || set === "unit") { await playCurrentSelection({ pauseBetween: cardPauseBetween }); approachCardOverlay.paintPlayer(); return; }
       const sets = { fatiha: [[1, 1, 7]], kursi: [[2, 255, 255]], quls: [[112, 1, 4], [113, 1, 5], [114, 1, 6]] };
       unlockAudio(); warmSegmentedTimestamps(); stopDrill(); stopAudio();
       try {
         for (const [surahNum, fromAyah, toAyah] of sets[set] ?? []) {
           const ids = (drillSelectedReciterIds ?? []).filter((id) => RECITERS[id] && reciterSupportsSingleAyah(id) && reciterOffersSurah(id, surahNum));
           if (!ids.length) { alert(t("Pick a reciter in Listening settings first.")); return; }
-          await playDrill({ surahNum, fromAyah, toAyah, reciterIds: ids, repeatCount: drillRepeatCount, mode: drillMode });
+          await playDrill({ surahNum, fromAyah, toAyah, reciterIds: ids, repeatCount: drillRepeatCount, mode: drillMode, pauseBetween: cardPauseBetween });
         }
       } catch (err) { reportPlayFailure(err); }
       renderReadTransport();
@@ -31020,7 +31021,7 @@
     // Mode and Loop; it pauses what is already sounding; and it resumes what is
     // sitting paused rather than restarting it.
     // -----------------------------------------------------------------------
-    async function playCurrentSelection({ fresh = false, startAyah = null } = {}) {
+    async function playCurrentSelection({ fresh = false, startAyah = null, pauseBetween = "none" } = {}) {
       // The Owner, 4 Oct 2026: "The Read/play button at the settings should be
       // enough to start the desired read/play act." A SETTINGS Play (Study
       // options, Choose a Unit) passes `fresh`: whatever is sounding or paused
@@ -31070,7 +31071,7 @@
         } else {
           await playDrill({
             surahNum: currentSurahNum, fromAyah, toAyah, reciterIds,
-            repeatCount: drillRepeatCount, mode: drillMode,
+            repeatCount: drillRepeatCount, mode: drillMode, pauseBetween,
           });
         }
       } catch (err) {

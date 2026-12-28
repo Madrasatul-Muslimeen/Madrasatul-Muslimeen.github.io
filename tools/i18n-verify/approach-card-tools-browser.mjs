@@ -104,6 +104,11 @@ for (const lang of ["en", "bn"]) {
           await page.selectOption(`${card} [data-ac-speed]`, "1.25"); await page.waitForTimeout(200);
           const rate = await page.evaluate(async () => (await import("./js/audio-player.js")).getPlaybackRate());
           check(`${tag} the speed is set`, rate === 1.25, String(rate));
+          await page.selectOption(`${card} [data-ac-gap]`, "2s");
+          await press(page, '[data-ac-act="showtext"]');
+          check(`${tag} Pause between stays chosen after a redraw`, await page.$eval(`${card} [data-ac-gap]`, (e) => e.value) === "2s");
+          await press(page, '[data-ac-act="showtext"]');
+          await page.selectOption(`${card} [data-ac-gap]`, "none");
           await press(page, '[data-ac-act="play"]'); await page.waitForTimeout(900);
           m = await measure(page);
           check(`${tag} Play sounds the unit and the button follows`, m.play === "⏸" || /Playing/.test(m.state), m.play + m.state);
@@ -149,6 +154,21 @@ for (const lang of ["en", "bn"]) {
       } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
     }
   }
+}
+// Pause between: two āyāt of Al-Faatiha, timed from the first one ending to the second one starting.
+{
+  const { ctx, page, errors } = await open("listen", "en", 390);
+  const times = await page.evaluate(async () => {
+    const m = await import("./js/audio-player.js");
+    const ids = Object.keys(m.RECITERS).filter((id) => m.RECITERS[id].lang === "ar" && m.reciterSupportsSingleAyah(id));
+    const orig = HTMLMediaElement.prototype.play, ev = [];
+    HTMLMediaElement.prototype.play = function () { if (!this.__h) { this.__h = 1; for (const n of ["playing", "ended"]) this.addEventListener(n, () => ev.push([n, Date.now()])); } return orig.call(this); };
+    const run = async (pauseBetween) => { ev.length = 0; await m.playDrill({ surahNum: 1, fromAyah: 2, toAyah: 3, reciterIds: [ids[0]], repeatCount: 1, mode: "each", pauseBetween }); const end = ev.find((e) => e[0] === "ended")[1], next = ev.find((e) => e[0] === "playing" && e[1] >= end)[1]; return next - end; };
+    return { none: await run("none"), two: await run("2s"), ayah: await run("ayah") };
+  });
+  check("Pause between: none starts the next āyah at once, 2 seconds waits, the āyah's length waits", times.none < 700 && times.two >= 1900 && times.ayah >= 300 && times.ayah < 1900 + 8000, JSON.stringify(times));
+  check("Pause between: no page errors", errors.filter((e) => !/ERR_CERT|archive\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+  await ctx.close();
 }
 // J199: on a PC with the three blocks the same tools open in the third block, not over the page.
 card = '[data-pcb="wheel"] [data-approach-card]';

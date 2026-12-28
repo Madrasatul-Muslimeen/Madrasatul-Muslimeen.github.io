@@ -1391,7 +1391,7 @@ let drillAbortController = null;
  * modes exactly (PHASE-5-STATUS.md). Resolves when the drill finishes
  * normally; rejects with an AbortError if stopDrill() is called mid-way.
  */
-export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode }) {
+export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeatCount, mode, pauseBetween = "none" }) {
   if (drillAbortController) drillAbortController.abort();
   const controller = new AbortController();
   drillAbortController = controller;
@@ -1421,18 +1421,26 @@ export async function playDrill({ surahNum, fromAyah, toAyah, reciterIds, repeat
   // J95 E: a Bangla stretch plays several āyāt in one clip. covered[reciter] = { from, to } of the last one, so the
   // āyāt after `from` inside it are not played again by that reciter in the same pass (the other reciters still are).
   const covered = new Map();
+  let lastMs = null; // how long the step before this one sounded; null before the first
   const step = async (surah, ayahNum, reciterId) => {
     if (failed.has(reciterId)) return;
     const c = covered.get(reciterId);
     if (c && ayahNum > c.from && ayahNum <= c.to) return;
+    if (lastMs !== null) await gapWait(pauseBetween === "2s" ? 2000 : pauseBetween === "ayah" ? lastMs : 0, signal);
+    // "Length of the āyah": the time the clip really sounded (a reader's pause does not count).
+    let soundedMs = 0;
+    const tick = pauseBetween === "ayah" ? setInterval(() => { if (audioEl && !audioEl.paused) soundedMs += 100; }, 100) : null;
     try {
       const to = await playOneAndWait(surah, ayahNum, reciterId, { signal });
+      lastMs = soundedMs;
       if (to > ayahNum) covered.set(reciterId, { from: ayahNum, to });
     } catch (err) {
       if (err?.name === "AbortError") throw err;
       failed.add(reciterId);
       lastError = err;
       if (failed.size >= reciterIds.length) throw err; // nobody left to carry the run
+    } finally {
+      clearInterval(tick);
     }
   };
 
@@ -1499,6 +1507,16 @@ export function moveReciter(ids, id, dir) {
   return a;
 }
 
+
+/** The Approach Card's "Pause between": a silent wait before the next āyah, ended at once by Stop or a new run. */
+function gapWait(ms, signal) {
+  if (!(ms > 0)) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const abort = () => { clearTimeout(timer); reject(new DOMException("aborted", "AbortError")); };
+    const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, ms);
+    if (signal.aborted) abort(); else signal.addEventListener("abort", abort, { once: true });
+  });
+}
 
 /** Stops a running drill (if any) and any other playback — safe to call any time. */
 export function stopDrill() {

@@ -145,7 +145,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   mountClaimFor(root, selector)
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
- *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter }, playToggle(info, set), playStop(), setRate(n), setStopAfter(min)
+ *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter, pauseBetween }, playToggle(info, set), playStop(), setRate(n), setPauseBetween(mode), setStopAfter(min)
  *   mountListening(slot) / releaseListening() -> the live reciter, repeat, mode, loop and offline controls move in and back
  *   act(name, { info, approachId }) -> the page's own actions; showLocked(); chosen(id) (the page's selected Approach)
  */
@@ -266,6 +266,7 @@ export function createApproachCard(host) {
       <button type="button" class="ac-go" data-ac-act="play" aria-label="${escapeHtml(p.playing ? t("Pause") : t("Play"))}">${p.playing ? "⏸" : "▶"}</button>
       <button type="button" data-ac-act="stopplay">⏹ ${escapeHtml(t("Stop"))}</button><span role="status" data-ac-state>${escapeHtml(playerState(p))}</span></div>
       <div class="ac-play ac-opts"><label>${escapeHtml(t("Speed"))}<select data-ac-speed>${rates.map((r) => `<option value="${r}"${r === p.rate ? " selected" : ""}>${escapeHtml(`${num(r)}×`)}</option>`).join("")}</select></label>
+      <label>${escapeHtml(t("Pause between"))}<select data-ac-gap>${[["none", t("None")], ["2s", t("2 seconds")], ["ayah", t("Length of the āyah")]].map(([v, l]) => `<option value="${v}"${v === p.pauseBetween ? " selected" : ""}>${escapeHtml(l)}</option>`).join("")}</select></label>
       <label>${escapeHtml(t("Stop after"))}<select data-ac-stopafter>${[0, 10, 20, 30].map((m) => `<option value="${m}"${m === p.stopAfter ? " selected" : ""}>${escapeHtml(m ? t("{n} minutes", { n: num(m) }) : t("When finished"))}</option>`).join("")}</select></label></div>`;
   }
   const listenSlot = () => (s.flow ? "" : `<div class="ac-listen" data-ac-listen-slot></div>`);
@@ -606,6 +607,7 @@ export function createApproachCard(host) {
       if (!s) return;
       if (e.target.matches("[data-ac-select]")) { choose(e.target.value); return; }
       if (e.target.matches("[data-ac-speed]")) { host.setRate(Number(e.target.value)); return; }
+      if (e.target.matches("[data-ac-gap]")) { host.setPauseBetween(e.target.value); return; } // applies from the next Play
       if (e.target.matches("[data-ac-stopafter]")) { host.setStopAfter(Number(e.target.value)); return; }
       if (e.target.matches("[data-ac-set]")) { host.playStop(); s.playSet = e.target.value; return; }
       if (e.target.matches("[data-ac-tick]")) {
