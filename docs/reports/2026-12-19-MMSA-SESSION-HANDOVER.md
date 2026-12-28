@@ -18,7 +18,7 @@ Update this file at the end of each job and before you stop.
 
 - **Live:** v17.64 on `main`. **Next free version: 17.65** (re-read `main`).
 - **Architect:** `session_01PL2xbLjJUzzdoXjCs4FXhR` (📌); it cannot open further sessions.
-- **Leads:** 📌 QR Lead 32 (`session_01PL2xbNZGYAMxd4F62e7Uwc`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Leads:** 📌 QR Lead 33 (`session_01PL2xbJ95spLuPyG97Lfb84`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 - **Waiting for the Owner's "Allow once" (not yet run):** (a) the PMS page change making both rules fields
@@ -29,9 +29,11 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| J196 attempt counting | QR Lead 32 | 2b released v17.64 (#2232) without listening; #2228 closed | cards, then reports; listening needs its own bounded storage |
-| J195 editable titles | QR Lead 32 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
-| J179 Asma study time | QR Lead 32 | built; QR Lead 32 told to push it now | Architect reviews and releases |
+| **BIG 1: ONE Approach Card (AC)**, opens the next app version (v18; archive v17) | Architect plans, QR Lead 33 builds | the Owner, 28 Dec: join the walk ("Take an Approach") and the "Track this unit" card into ONE AC: study prompts, choose next/another Approach, status, attempts and difficulty of this and all Approaches in brief and expandable, way to the wheel; full screen on phone and tablet, THIRD BLOCK on PC; then each AC gets its own Approach's tools (all listening options in the Listening AC). Demo: https://claude.ai/artifact/8sW6RoX8HNkiNJfqK4G7pa | the Owner's answer on the demo, then build |
+| **BIG 2: new PC layout in blocks** | Owner | announced 28 Dec, description still to come | wait for the Owner's description; the AC is its third block |
+| J196 attempt counting | QR Lead 33 | 2b released v17.64 (#2232) without listening; #2228 closed | cards, then reports; listening needs its own bounded storage |
+| J195 editable titles | QR Lead 33 | stage 3 released in v17.63 | Owner checks on phone before stage 4 (top bar with stage 4); never close early |
+| J179 Asma study time | QR Lead 33 | #2235 open, ready | Architect reviews and releases |
 | J197 bookmarks | Owner | page, sūrah, rukūʿ and juz bookmarks open as one āyah; tick asked | build "whole unit, Read on" if ticked; then bookmark-open-browser (8 red) goes green |
 | J152 People names | Architect | done (v17.04, 10/0 today) | close in the PCF write |
 | J153 QR installable | Architect | done (v15.15, v17.09; 0 install errors today) | close in the PCF write |
@@ -44,7 +46,7 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. QR Lead 32's J179 PR: review and release.
+1. #2235 (J179): review and release.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released; stage 4 after the Owner's check.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
