@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.09",
+    "version": "18.10",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10091,7 +10091,7 @@
     {
       "version": "18.09",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J198: Revise again on the Hifz card (#2258).",
       "integration": {
         "authorizedOn": "2026-12-28",
@@ -10099,10 +10099,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "18.10",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "J198 stage 1d: eight more families of tools on the ONE Approach Card (#2260).",
+      "integration": {
+        "authorizedOn": "2026-12-29",
+        "integratedOn": "2026-12-29",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "18.10",
+  "nextUnallocated": "18.11",
   "nextUnallocatedNote": [
+    "v18.10 was allocated to Approach Card tools 1d, 2026-12-29.",
     "v18.09 was allocated to Revise again, 2026-12-28.",
     "v18.08 was allocated to Approach Card tools 1c, 2026-12-28.",
     "v18.07 was allocated to J196: listening is counted, 2026-12-28.",
