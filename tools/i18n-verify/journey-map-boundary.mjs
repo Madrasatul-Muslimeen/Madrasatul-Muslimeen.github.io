@@ -138,7 +138,12 @@ check("POSITIVE CONTROL: the reachability walker really does find a wired module
 // bounded scope -- exactly which Phase 6 functions it may call, and that it
 // calls none of the folder-EDITING wrappers -- is asserted directly, below,
 // the same way `app/notes.html` and `app/journey-map.html` already are.
-const CONTRACT_WIRED_PAGES = ["app/import-notes.html", "app/journey-map.html", "app/notes.html", "app/quranrevival.html"];
+// UPDATED 29 Dec 2026 after an audit, reason recorded: the two Hadith pages load the contract too. The marks on a hadith
+// (PCF J03, 4 Nov 2026) made hadith-key-marks.js import hadith-study-actions.js for its key builder, and that module reads
+// a hadith's own Notes through study-note-service.js -> note-foundation.js. They only LOAD it: the check
+// after this list proves that nothing on that route names a folder or placement function.
+const HADITH_PAGES = ["app/hadith-collections.html", "app/hadith-study.html"];
+const CONTRACT_WIRED_PAGES = [...HADITH_PAGES, "app/import-notes.html", "app/journey-map.html", "app/notes.html", "app/quranrevival.html"];
 const SERVICE_WIRED_PAGES = ["app/journey-map.html", "app/quranrevival.html"];
 
 check("journey-map-service.js -- the Phase 6 service -- is reachable ONLY from the audited pages that import it directly", () => {
@@ -148,7 +153,7 @@ check("journey-map-service.js -- the Phase 6 service -- is reachable ONLY from t
     `unexpected page(s) reaching journey-map-service.js: ${chains.join(" | ")}`);
 });
 
-check("journey-map-contract.js is reachable ONLY via note-foundation.js, journey-map-service.js, wordpress-import-service.js or evernote-import-service.js, and ONLY from the four audited pages", () => {
+check("journey-map-contract.js is reachable ONLY via note-foundation.js, journey-map-service.js, wordpress-import-service.js or evernote-import-service.js, and ONLY from the audited pages", () => {
   const chains = chainsToTarget("journey-map-contract.js");
   const pages = [...new Set(chains.map((c) => c.split(" -> ")[0]))].sort();
   assert.deepEqual(pages, CONTRACT_WIRED_PAGES,
@@ -261,6 +266,13 @@ const PHASE_6_DATA_LAYER_FUNCTIONS = [
   "listNotePlacementsForFolder", "listNotePlacementsForNote", "listNotePlacementsForOwnerPage",
   "retireNotePlacement", "moveNotePlacement",
 ];
+check("the Hadith route (its pages and every module between them and note-foundation.js) names no Phase 6 folder/placement function", () => {
+  const files = [...HADITH_PAGES, ...["hadith-browser.js", "hadith-word-card.js", "hadith-key-marks.js", "hadith-shared-ui.js", "hadith-study-actions.js", "study-note-service.js"].map((f) => `app/js/${f}`)];
+  for (const f of files) {
+    const text = fs.readFileSync(path.join(root, f), "utf8");
+    assert.deepEqual(PHASE_6_DATA_LAYER_FUNCTIONS.filter((fn) => text.includes(fn)), [], `${f} names a Phase 6 function`);
+  }
+});
 check("app/notes.html (P5-D's own scope) still never calls a Phase 6 folder/placement function", () => {
   const text = fs.readFileSync(path.join(root, "app/notes.html"), "utf8");
   const used = PHASE_6_DATA_LAYER_FUNCTIONS.filter((fn) => text.includes(fn));

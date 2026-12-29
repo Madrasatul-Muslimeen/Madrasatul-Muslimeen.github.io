@@ -53,7 +53,10 @@ check("A4 EVERY unit type buildUnitKey produces is bindable -- none silently mis
   // NOT: Notes are on the dua, not on each word -- so it is named here as the one exception, and still checked refused.
   // UPDATED 16 Oct 2026 (audit part 20): `opening` (Aʿūdhu billāh, J26, commit e8b95083) was added to buildUnitKey and this
   // check was never told. It is not bindable either: bindableUnitType() has no case for it, so it joins duaWord here.
-  const NOT_BINDABLE = { duaWord: buildUnitKey.duaWord(12, 3), opening: buildUnitKey.opening("taawwudh") };
+  // UPDATED 29 Dec 2026: K0 (PCF J03, 4 Nov 2026) added qword and hadithWord, one WORD of an āyah or a hadith. They hold the
+  // three marks, never a Note (a Note is on the āyah or the hadith), so they join duaWord: refused, and checked refused.
+  const NOT_BINDABLE = { duaWord: buildUnitKey.duaWord(12, 3), opening: buildUnitKey.opening("taawwudh"),
+    qword: buildUnitKey.qword(2, 255, 3), hadithWord: buildUnitKey.hadithWord("bukhari", 1, 3) };
   assert.deepEqual([...Object.keys(sample), ...Object.keys(NOT_BINDABLE)].sort(), Object.keys(buildUnitKey).sort(),
     "this check must cover buildUnitKey's own set, not a stale copy of it");
   for (const key of Object.values(NOT_BINDABLE)) assert.equal(bindableUnitType(key), null, `${key} must stay unbindable`);

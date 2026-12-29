@@ -62,7 +62,10 @@ async function toRead(P) {
 const openCard = async (P) => { await P.evaluate(() => document.querySelector('[data-ayah-num-badge="2:18"]')?.click()); await P.waitForFunction(() => document.querySelector("[data-ayah-sheet] .ayah-sheet-ref"), null, { timeout: 8000 }); await P.waitForTimeout(400); };
 const cardSel = "[data-ayah-sheet].ayah-sheet, [data-ayah-sheet] .ayah-sheet";
 
-for (const lang of ["en", "bn"]) {
+// A new Note is made and filed at once (v17.57); the stub never keeps the Note, so its filing is refused there. Real Firestore keeps it.
+const NOTE_STUB = /createNotePlacement.*Note and Folder must exist/;
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7); // --only=en, bn or phone
+for (const lang of ["en", "bn"].filter((l) => !ONLY || ONLY === l)) {
   const tag = `[${lang} 1440]`;
   const ctx = await ctxFor(lang, 1440, 900);
   const { page: P, errors } = await openPage(ctx, "/app/quranrevival.html");
@@ -129,10 +132,17 @@ for (const lang of ["en", "bn"]) {
   await openCard(P);
   check(`${tag} the Āyah card opens at that rect`, same(await R(P, cardSel), home), JSON.stringify(await R(P, cardSel)));
   const cb = await P.evaluate(() => { const b = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-homeback]"); const r = b?.getBoundingClientRect(); return r ? { w: r.width, h: r.height, t: b.textContent } : null; });
-  check(`${tag} the Āyah card has a 40px ← Back`, cb && cb.w >= 39.5 && cb.h >= 39.5 && /←/.test(cb.t), JSON.stringify(cb));
-  await clickAyahTile(P, "[data-ayah-sheet] [data-ayah-sheet-note]"); await P.waitForTimeout(1500);
-  check(`${tag} the Notes window (from the Āyah card) opens at that rect`, same(await R(P, "#readNotePane"), home), JSON.stringify(await R(P, "#readNotePane")));
-  await P.click("#readNotePane .rnp-close"); await P.waitForTimeout(400); await P.keyboard.press("Escape"); await P.waitForTimeout(300);
+  // UPDATED IN PLACE 29 Dec 2026: on a computer the card's buttons sit in one row beside Full text (26 Dec 2026), 36px by design for a
+  // pointer (ayah-card-window.js); the phone and tablet card keeps 40px (section 5 measures it).
+  check(`${tag} the Āyah card has a ← Back, 36px beside Full text`, cb && cb.w >= 35.5 && cb.h >= 35.5 && /←/.test(cb.t), JSON.stringify(cb));
+  // UPDATED IN PLACE 29 Dec 2026: Note opens the one shared Note window (J108, v13.01), a paper of its own size over the card.
+  await clickAyahTile(P, "[data-ayah-sheet] [data-ayah-sheet-note]");
+  await P.waitForFunction(() => document.querySelector("#noteOpener:not([hidden]) .no-close")?.getBoundingClientRect().width > 0, null, { timeout: 8000 });
+  await P.waitForTimeout(600);
+  const nw = await P.evaluate(() => { const w = document.getElementById("noteOpener"), b = w.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + 20); return { x: b.x, y: b.y, r: b.right, b: b.bottom, on: w.contains(hit) }; });
+  check(`${tag} the Note window (from the Āyah card) opens on top, whole on the screen`, nw.on && nw.x >= 0 && nw.y >= 0 && nw.r <= 1440 && nw.b <= 900, JSON.stringify(nw));
+  await P.click("#noteOpener .no-close"); await P.waitForTimeout(500);
+  check(`${tag} ...and closing it is back on the same card, same place`, same(await R(P, cardSel), home) && await P.evaluate(() => { const w = document.getElementById("noteOpener"); return !w || w.hidden; }), JSON.stringify(await R(P, cardSel)));
   await P.evaluate(() => document.querySelectorAll("[data-ayah-sheet] [data-ayah-sheet-close]")[0]?.click()); await P.waitForTimeout(300);
   await P.evaluate(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:18:"]')?.click()); await P.waitForTimeout(1500);
   check(`${tag} the Word card opens at that rect`, same(await R(P, "#quranWordCardMount"), home), JSON.stringify(await R(P, "#quranWordCardMount")));
@@ -150,16 +160,19 @@ for (const lang of ["en", "bn"]) {
   await P.waitForTimeout(800);
   const chip = await P.evaluate(() => { const b = document.querySelector("[data-bm-back] .bm-back"); const r = b?.getBoundingClientRect(); return r && r.width ? { text: b.textContent.trim(), href: b.getAttribute("href") || "" } : null; });
   check(`${tag} the page it opens shows ← Back to the page it came from`, !!chip && /←/.test(chip.text) && /people\.html/.test(chip.href), JSON.stringify(chip));
-  check(`${tag} no page errors`, errors.length === 0, errors.slice(0, 2).join(" | "));
+  check(`${tag} no page errors`, errors.filter((e) => !NOTE_STUB.test(e)).length === 0, errors.slice(0, 2).join(" | "));
   await ctx.close();
 }
 // (5) a phone is unchanged
+if (!ONLY || ONLY === "phone")
 {
   const ctx = await ctxFor("en", 390, 844);
   const { page: P } = await openPage(ctx, "/app/quranrevival.html");
   await clean(P); await P.waitForTimeout(800);
   await toRead(P); await openCard(P);
   check("[en 390] the Āyah card still fills the phone's screen", same(await R(P, cardSel), { x: 0, y: 0, w: 390, h: 844 }), JSON.stringify(await R(P, cardSel)));
+  const cb = await P.evaluate(() => { const r = document.querySelector("[data-ayah-sheet] [data-ayah-sheet-homeback]")?.getBoundingClientRect(); return r ? { w: r.width, h: r.height } : null; });
+  check("[en 390] ...with a ← Back of 40px or more", !!cb && cb.w >= 39.5 && cb.h >= 39.5, JSON.stringify(cb));
   await ctx.close();
 }
 await browser.close();

@@ -94,7 +94,7 @@ function entryModulesOf(htmlPath) {
   return [...fs.readFileSync(htmlPath, "utf8").matchAll(/["'`](?:\.\/)?js\/([A-Za-z0-9._-]+\.js)["'`]/g)].map((m) => m[1]);
 }
 /** Every `app/*.html` page that can reach `target`, with the chain by which it does. */
-function chainsToTarget(target) {
+function chainsToTarget(target, { skipEdge = null } = {}) {
   const found = [];
   for (const entry of fs.readdirSync(appDir)) {
     if (!entry.endsWith(".html")) continue;
@@ -108,7 +108,7 @@ function chainsToTarget(target) {
       if (head === target) { found.push(`app/${entry} -> ${chain.join(" -> ")}`); break; }
       const full = path.join(appJs, head);
       if (!fs.existsSync(full)) continue;
-      for (const next of localImportsOf(full)) queue.push([...chain, next]);
+      for (const next of localImportsOf(full)) if (`${head} -> ${next}` !== skipEdge) queue.push([...chain, next]);
     }
   }
   return found;
@@ -151,16 +151,41 @@ check("POSITIVE CONTROL: the reachability walker really does find a wired module
 // on it with createStudyNote() -- the same two accepted functions quranrevival.html's "File in folder(s)" uses (I2),
 // not a copy. It imports the SERVICE directly and never the binding (it checks the āyah key's shape itself), so the
 // binding check below still holds as written.
-const KNOWN_WIRED_PAGES = ["app/notes.html", "app/quranrevival.html", "app/hadith-collections.html", "app/hadith-study.html", "app/journey-map.html"];
+//
+// UPDATED 29 Dec 2026 after an audit of every new chain, reason recorded rather than the check weakened:
+//   * `app/dua-study.html` (Dua module): dua-browser.js loads the same hadith-study-actions.js, on demand, for a dua's own
+//     Notes count and Note link. ADR-009 §9 made a dua bindable.
+//   * EVERY page with sw-register.js reaches the service through ONE edge, offline-line.js -> note-outbox.js (J120 O3,
+//     Notes offline): when the internet returns, Notes the reader already wrote are sent, and their Journaling evidence is
+//     recorded. That edge is left out of the page list and checked by its own case below (on demand, replay only), so a
+//     page that gains any OTHER route to the service still fails here.
+const KNOWN_WIRED_PAGES = ["app/notes.html", "app/quranrevival.html", "app/hadith-collections.html", "app/hadith-study.html", "app/journey-map.html", "app/dua-study.html"];
+const OUTBOX_EDGE = "offline-line.js -> note-outbox.js";
 
 check("EXACTLY the audited pages reach the service, and nothing else does, by any chain of any length", () => {
-  const reachable = chainsToTarget("study-note-service.js");
+  const reachable = chainsToTarget("study-note-service.js", { skipEdge: OUTBOX_EDGE });
   const pages = reachable.map((r) => r.split(" -> ")[0]).sort();
   assert.deepEqual(pages, [...KNOWN_WIRED_PAGES].sort(),
     `unexpected page(s) reaching study-note-service.js: ${reachable.join(" | ")}`);
 });
 
-check("the binding is reached ONLY through the service -- never directly by any page", () => {
+check("the offline line reaches the Notes outbox on demand only, and the outbox calls nothing of the service but the evidence recorder", () => {
+  const line = codeOf("offline-line.js");
+  assert.deepEqual(line.split("\n").filter((l) => /import.*note-outbox\.js/.test(l)).map((l) => l.trim()), ['const outbox = await import("./note-outbox.js");'],
+    "offline-line.js must load the outbox with one dynamic import (never at page start, I9)");
+  assert.deepEqual([...line.matchAll(/\boutbox\.(\w+)\(/g)].map((m) => m[1]), ["replayOutbox"], "the line may only replay what waits");
+  const reg = codeOf("sw-register.js");
+  assert.ok(!/from\s*["']\.\/offline-line\.js/.test(reg) && /import\("\.\/offline-line\.js"\)/.test(reg), "sw-register.js must load the line on demand");
+  const outbox = codeOf("note-outbox.js");
+  assert.deepEqual(outbox.match(/[^\n]*study-note-(?:service|binding)\.js[^\n]*/g)?.map((l) => l.trim()),
+    ['const { recordJournalEvidence } = await import("./study-note-service.js");'], "the outbox's use of the service changed");
+});
+
+// UPDATED 29 Dec 2026, reason recorded: `app/journey-map.html` imports the binding itself now (J120 O3b). A Note written
+// offline is kept with the source it will be saved with, and studyNoteSource() is the accepted builder of that source
+// (it refuses anything that is not a permanent unit key). It writes nothing; the one use is pinned below.
+const DIRECT_BINDING_PAGE = "app/journey-map.html";
+check("the binding is reached ONLY through the service, except the one audited page that builds an offline Note's source", () => {
   // Issue #311's two hadith pages reach the service (and so the binding)
   // through TWO extra hops (hadith-browser.js -> hadith-study-actions.js)
   // that notes.html/quranrevival.html don't have -- both import the service
@@ -171,11 +196,14 @@ check("the binding is reached ONLY through the service -- never directly by any 
   // page -> binding import, skipping the service), and the SET of pages
   // reaching the binding is exactly the known-wired set -- the same
   // narrower claim as the service check just above.
-  const reachable = chainsToTarget("study-note-binding.js").sort();
+  const reachable = chainsToTarget("study-note-binding.js", { skipEdge: OUTBOX_EDGE }).sort();
   const pages = reachable.map((r) => r.split(" -> ")[0]).sort();
   assert.deepEqual(pages, [...KNOWN_WIRED_PAGES].sort(),
     `unexpected page(s) reaching study-note-binding.js: ${reachable.join(" | ")}`);
+  const page = fs.readFileSync(path.join(root, DIRECT_BINDING_PAGE), "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+  assert.equal((page.match(/\bstudyNoteSource\(/g) ?? []).length, 1, "journey-map.html builds a source in one place: createNoteKeepingOffline()");
   for (const chain of reachable) {
+    if (chain === `${DIRECT_BINDING_PAGE} -> study-note-binding.js`) continue;
     assert.ok(chain.endsWith(" -> study-note-service.js -> study-note-binding.js"),
       `a page reaches the binding NOT through the service: ${chain}`);
   }
@@ -207,7 +235,8 @@ check("no app source imports the binding or the service, except the audited dire
       }
     }
   }
-  const expected = KNOWN_DIRECT_SERVICE_IMPORTERS.map((file) => `${file} -> study-note-service.js`).sort();
+  const expected = [...KNOWN_DIRECT_SERVICE_IMPORTERS.map((file) => `${file} -> study-note-service.js`),
+    `${DIRECT_BINDING_PAGE} -> study-note-binding.js`].sort();
   assert.deepEqual(importers.sort(), expected,
     `unexpected importer set for the service/binding: ${JSON.stringify(importers)}`);
 });
@@ -350,6 +379,9 @@ check("firestore.rules carried no Rules change from P5-C's own round, measured a
   // points, not one contiguous block, so a substring check would be wrong --
   // same line-membership technique rules-deployment-candidate.mjs already
   // uses for the identical purative-addition question.
+  // A fresh container's clone is shallow and lacks this commit: git then says the file is "not in" it, which is not a finding.
+  try { execFileSync("git", ["cat-file", "-e", PRE_DEPLOYMENT_REF], { cwd: root, stdio: "ignore" }); }
+  catch { throw new Error(`shallow clone: run  git fetch --depth 1 origin ${PRE_DEPLOYMENT_REF}  and run this again`); }
   const pinned = execFileSync("git", ["show", `${PRE_DEPLOYMENT_REF}:firestore.rules`], { cwd: root, encoding: "utf8" });
   const now = fs.readFileSync(path.join(root, "firestore.rules"), "utf8");
   const missing = pinned.split("\n").filter((l) => l.trim() && !now.includes(l));

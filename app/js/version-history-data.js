@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.15", "date": "29 Dec 2026", "lines": ["In Read on, the \"How did it go?\" question is back at the end of the Range, Rukuʿ, Page, Juz or Sūrah you chose. Tap Learning, Practising or Achieved to record it. Switch it off in Study Options (End-of-unit prompt).", "With very large text on a tablet or computer, the list of Approaches on the first screen can be reached again."]},
   {"v": "18.14", "date": "29 Dec 2026", "lines": ["See how many Approaches and words you worked on, this week or this month.", "Open Your last reads in the Surah list, then tap Attempts report."]},
   {"v": "18.13", "date": "29 Dec 2026", "lines": ["The Mastery Wheel now marks two groups of Approaches: Critical Reasoning, and the Scholars of the eras.", "Choose how they are marked (Soft colour, Outer band, Bracket or Inner ring) under Know Your Status on the wheel."]},
   {"v": "18.12", "date": "29 Dec 2026", "lines": ["In the ONE Āyah view, the Notes pane can move to a Range, Sūrah, Rukuʿ, Juz, Ḥizb or Page again, and your reading stays on its āyah.", "On the Mastery Wheel, Choose a Unit closes by itself after you press Read or Play."]},
