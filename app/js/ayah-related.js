@@ -185,3 +185,25 @@ export function connectedThroughNotes({ surah, ayah, noteLinks = [], folderFilin
     .sort((a, b) => b.via.length - a.via.length || byAyah(a, b))
     .slice(0, RELATED_CONNECTED_LIMIT);
 }
+
+/**
+ * J196: the hadith quoting any āyah of a Unit card. `rows`: [{ surah, ayah, hits }] in reading order (ayah-hadith.js's hits).
+ * One hadith quoting several of the unit's āyāt is listed once, with the first of them; hits the book itself labels come
+ * first (the Āyah card's own order), then reading order. `bySurah` counts each surah's distinct hadith.
+ */
+export function hadithInUnit(rows = []) {
+  const found = new Map();
+  const perSurah = new Map();
+  for (const row of rows) {
+    for (const hit of row.hits ?? []) {
+      const key = `${hit.book}#${hit.n}`;
+      if (!perSurah.has(row.surah)) perSurah.set(row.surah, new Set());
+      perSurah.get(row.surah).add(key);
+      const entry = found.get(key);
+      if (!entry) found.set(key, { ...hit, surah: row.surah, ayah: row.ayah });
+      else if (entry.test !== "label" && hit.test === "label") entry.test = "label";
+    }
+  }
+  const hits = [...found.values()].sort((a, b) => (a.test === b.test ? byAyah(a, b) : a.test === "label" ? -1 : 1));
+  return { hits, bySurah: new Map([...perSurah].map(([s, set]) => [s, set.size])) };
+}
