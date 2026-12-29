@@ -25716,3 +25716,7 @@ PCF MSA J198 stage 1c, built by QR Lead 37 (#2252). In `js/approach-card.js`: Re
 ## v18.09 — 28 Dec 2026 (Sydney) — Revise again (#2258)
 
 PCF MSA J198, built by QR Lead 37 (#2256). The Approach Card's Hifz part has a "Revise again" pull-down. The date is appended to `revise.<unit>::<approach>` in the records document (`setReviseDate()` in `records.js`, `reviseOf()` in `attempts.js`): append-only, the latest entry is the value, `on: null` clears it, and a new stage never touches it. Difficulty and Revise share one save helper. Nothing reminds. Tests: `ayah-action-sheet-boundary` now pins that one call saves a Quran stage; `note-view-decoupled` follows the function removed in v18.01. No Rules change.
+
+## v18.10 — 29 Dec 2026 (Sydney) — Approach Card tools, stage 1d (#2260)
+
+PCF MSA J198 stage 1d, built by QR Lead 38 (#2259). In `js/approach-card.js`: Story (the passage, the player, a note), Reflect, Derive and Share (a choice that becomes the note's title), Live (one action, typed), Ruling and Scholar (Study Next, kept per āyah), Numbers (word count and every word; found by the Approach's name, as it has no template id). The choice is kept by its place, so a language switch keeps it. New suite `approach-card-more-tools-browser.mjs` (659, four breaks proven). No Rules change.

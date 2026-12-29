@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.10", date: "29 Dec 2026", lines: ["Eight more kinds of Approach now have their own tools on the Approach Card: Story, Reflect, Derive, Ruling, Share, Live, Numbers and Scholar.", "Choose a question or write your one action, and it becomes the title of your note. Study Next is on the Ruling and Scholar cards, and Numbers counts the words of the āyah."] },
   { v: "18.09", date: "28 Dec 2026", lines: ["The Approach Card's Hifz part now has Revise again: choose tomorrow, 3 days, a week or a month, and the card keeps and shows that date. It is a note to yourself; it does not send a reminder."] },
   { v: "18.08", date: "28 Dec 2026", lines: ["The Approach Card now has its own tools for five more kinds of Approach. Reading: Tajweed colours on or off, with the player. Meaning: English, Bangla or word by word. Writing: paper to write on, which you can save as a picture.", "Grammar: tap a word to open its Word card. Journaling: write a note, see your notes on the āyah, and a 5 minute timer."] },
   { v: "18.07", date: "28 Dec 2026", lines: ["Listening now counts: each āyah once a day, when it plays to the end. The Approach Card's Listening part shows how much of the Surah or page you have listened to."] },
