@@ -463,6 +463,21 @@ export async function listAllRecordsForPerson(db, tenantId, personId) {
   return out;
 }
 
+/**
+ * PCF MSA J196 (4) -- each records chunk's `attempts` for one person, for the weekly and monthly report. The same
+ * tenantId + personId query as listAllRecordsForPerson (equality only: no index), read-only, and called only when the report
+ * is opened.
+ */
+export async function listAttemptChunksForPerson(db, tenantId, personId) {
+  const q = query(
+    collection(db, TENANT.RECORDS),
+    where("tenantId", "==", tenantId),
+    where("personId", "==", personId)
+  );
+  const snap = await getDocs(q);
+  return snap.docs.map((d) => ({ attempts: d.data().attempts ?? {} }));
+}
+
 export async function listPendingForPerson(db, tenantId, personId) {
   const all = await listAllRecordsForPerson(db, tenantId, personId);
   return all.filter((e) => e.confirmState === "pending");
