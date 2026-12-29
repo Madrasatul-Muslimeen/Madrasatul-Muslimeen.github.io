@@ -1388,3 +1388,4 @@ total). Allocated by the MMSA Architect.
 18.08: Approach Card tools 1c. Allocated by the MMSA Architect.
 18.09: Revise again. Allocated by the MMSA Architect.
 18.10: Approach Card tools 1d. Allocated by the MMSA Architect.
+18.11: Related and Connected on the Unit cards. Allocated by the MMSA Architect.

@@ -336,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.10 on `main`** (29 Dec 2026 Sydney, shown with that date). J198 stage 1d (#2260): Story, Reflect, Derive, Ruling, Share, Live, Numbers and Scholar have their own tools on the ONE Approach Card.
+**Current milestone: v18.11 on `main`** (29 Dec 2026, Sydney; #2262, holding #2261). PCF MSA J196: the Page, Rukuʿ, Sūrah, Range, Juz and Ḥizb cards have a section "Related and Connected": the hadith that quote the unit's āyāt and the āyāt the reader's own Notes and folders connect to it (Juz and Ḥizb: counts per sūrah). Loaded only when opened. No Rules change. Next for J196: weekly and monthly reports.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
