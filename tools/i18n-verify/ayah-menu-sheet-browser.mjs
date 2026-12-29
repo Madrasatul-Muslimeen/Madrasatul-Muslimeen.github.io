@@ -33,7 +33,7 @@ const sheetInfo = (page, scope) => page.evaluate((sc) => {
   const tiles = all.filter((b) => b.classList.contains("qm-tile"));
   const rects = tiles.map((t) => t.getBoundingClientRect());
   // MSA · QR J132: the Study group's three tiles (Approach | Record | Status) are their own row of three, above the four-column grid: the "rows of four" rule is about the grid.
-  const gridRects = tiles.filter((t) => !t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect()); const tops = [...new Set(gridRects.map((r) => Math.round(r.top)))];
+  const gridRects = tiles.filter((t) => !t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect()); const tops = [...new Set(gridRects.map((r) => Math.round(r.top)))].sort((a, b) => a - b); // UPDATED IN PLACE, 29 Dec 2026: top to bottom, not DOM order: the grid places its tiles by CSS order
   const studyRects = tiles.filter((t) => t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect());
   const oneLine = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length === 1; };
   const word = (k) => { const t = tiles.find((x) => key(x) === k); const l = t?.querySelector(".qm-label"); return l ? oneLine(l) : null; };
@@ -65,7 +65,7 @@ for (const width of [320, 390, 768, 1280]) {
   check(`${tag} ONE Ayah View: there is no row and no chip, and no button in the sheet that is not a tile`, !!one && one.oldParts === 0 && one.notTiles.length === 0, JSON.stringify(one));
   // UPDATED IN PLACE, MSA · QR J132 (the Owner, 10 Nov 2026: "Study moves to dot"): the three study buttons are tiles in the ⋮ Study group at EVERY width (they were tiles below 600px only, the bar having them from 600px); with Mark complete that is four data-qm-act tiles.
   // UPDATED IN PLACE, v16.56 (the Owner, 14 Dec 2026: "Now 5 buttons can be placed in one row"): below 600px the three join the one grid (its fourth row), so the Study group has no row of its own there.
-  check(`${tag} ONE Ayah View: the three study buttons are ${width < 600 ? "in the sheet's one grid" : "one row of three tiles in the sheet's Study group"}`, !!one && one.keys.filter((k) => k === "data-qm-act").length === (one.texts.includes("Where") ? 5 : 4) /* 15 Nov 2026: below 400px the "Where this āyah is" tile (pin moved into ⋮) is a fifth data-qm-act tile; wider, 4 as before */ && (width < 600 ? ["approach", "record", "status"].every((a) => one.gridOrder.includes(a)) : one.studyRow), JSON.stringify(one));
+  check(`${tag} ONE Ayah View: the three study buttons are ${width < 600 ? "in the sheet's one grid" : "one row of three tiles in the sheet's Study group"}`, !!one && one.keys.filter((k) => k === "data-qm-act").length === 4 + one.gridOrder.filter((k) => k === "location" || k === "search").length /* UPDATED IN PLACE, 29 Dec 2026: Where and Search are data-qm-act tiles too, at the widths that carry them */ /* 15 Nov 2026: below 400px the "Where this āyah is" tile (pin moved into ⋮) is a fifth data-qm-act tile; wider, 4 as before */ && (width < 600 ? ["approach", "record", "status"].every((a) => one.gridOrder.includes(a)) : one.studyRow), JSON.stringify(one));
   if (width < 600) {
     // v16.56: the Owner's order, left to right, row by row; a tile this view does not offer leaves its place and the rest follow.
     const OWNER = ["ayahcard", "play", "writing", "note", "bookmark", "unit-bookmark", "copy", "share", "textsize", "collapse", "complete", "en", "bn", "wbw", "roots", "derivatives", "approach", "asma", "qcr", "record", "status"];
@@ -74,7 +74,7 @@ for (const width of [320, 390, 768, 1280]) {
     check(`${tag} ONE Ayah View: the phone sheet spans the screen, 8px in from each side`, !!one && Math.abs(one.mLeft - 8) <= 1.5 && Math.abs(one.vw - one.mRight - 8) <= 1.5, JSON.stringify({ l: one?.mLeft, r: one?.mRight, vw: one?.vw }));
   }
   check(`${tag} ONE Ayah View: the open sheet is inside the screen`, !!one && one.inside && one.bottomOk, JSON.stringify(one));
-  const across = width < 600 ? 5 : 4; // v16.56: five across on a phone
+  const across = width >= 600 || width < 340 ? 4 : 5; /* UPDATED IN PLACE, 29 Dec 2026: four across below 340px */ // v16.56: five across on a phone
   check(`${tag} ONE Ayah View at 100% text: every row is ${across} tiles but the last (never short in the middle)`, !!one && one.perRow.slice(0, -1).every((n) => n === across) && one.perRow.at(-1) <= across, JSON.stringify(one));
   await page.evaluate(() => document.querySelector("#readQuickMenuSlot [data-qm-toggle]")?.click());
   // Reading View
@@ -82,7 +82,7 @@ for (const width of [320, 390, 768, 1280]) {
   await page.waitForSelector(".meaning-ayah .ayah-quick-btn", { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.querySelector(".meaning-ayah .ayah-quick-btn")?.click()); await page.waitForTimeout(300);
   const rv = await sheetInfo(page, ".meaning-ayah");
-  check(`${tag} Reading View: an āyah's ⋮ is the same tiles (Play, Note, Bookmark, QCR, Copy, Share, Writing) without the bar's Text size and Mark complete, inside the screen`, !!rv && ["data-qm-play", "data-qm-note", "data-qm-bookmark", "data-qm-qcr", "data-qm-sub-toggle", "data-qm-writing"].every((k) => rv.keys.includes(k)) && !rv.keys.includes("text-size") && !rv.keys.includes("data-qm-act") && rv.notTiles.length === 0 && rv.inside, JSON.stringify(rv));
+  check(`${tag} Reading View: an āyah's ⋮ is the same tiles (Play, Note, Bookmark, QCR, Copy, Share, Writing) and, since 14 Dec 2026 (the Owner: "Enable read on button menu"), Text size and the study tiles, inside the screen`, !!rv && ["data-qm-play", "data-qm-note", "data-qm-bookmark", "data-qm-qcr", "data-qm-sub-toggle", "data-qm-writing"].every((k) => rv.keys.includes(k)) && rv.keys.includes("text-size") && rv.keys.includes("data-qm-act") && rv.notTiles.length === 0 && rv.inside, JSON.stringify(rv));
   await page.evaluate(() => document.querySelector(".meaning-ayah .ayah-quick-btn")?.click());
   // Mushaf: the bar's ⋮ follows ◂ ▸
   await page.click("#readMeaningBtn"); await page.waitForTimeout(1500);
@@ -111,7 +111,7 @@ for (const [lang, width, pct] of [["en", 390, 100], ["en", 360, 100], ["en", 320
   const g = await sheetInfo(page, "#readQuickMenuSlot");
   check(`${tag} every tile is inside the sheet and the screen, and the sheet is inside the screen`, !!g && g.inside && g.bottomOk && g.keys.length >= 13, JSON.stringify(g));
   check(`${tag} the labels are allowed to wrap`, !!g && g.labelsWrap, JSON.stringify(g));
-  const cols = pct >= 150 ? 2 : 5; // UPDATED IN PLACE, v16.56: five across on a phone at 100%; two by two at larger text, as before (every width here is a phone)
+  const cols = pct >= 150 ? 2 : width < 340 ? 4 : 5; /* UPDATED IN PLACE, 29 Dec 2026: four across below 340px, where five broke "Bookmark" inside the word */ // UPDATED IN PLACE, v16.56: five across on a phone at 100%; two by two at larger text, as before (every width here is a phone)
   check(`${tag} ${cols} equal columns: every row but the last is ${cols} tiles`, !!g && g.perRow.slice(0, -1).every((n) => n === cols) && g.perRow.at(-1) <= cols && Math.max(...g.gridWs) - Math.min(...g.gridWs) <= 1, JSON.stringify(g)); // UPDATED IN PLACE, MSA · QR J132: equal columns is the grid's rule; the Study group's row of three has its own equal width
   if (pct === 100 && lang === "en") check(`${tag} the words Play, Bookmark, QCR and Copy are not cut`, !!g && g.words.play && g.words.bookmark && g.words.qcr && g.words.copy, JSON.stringify(g.words));
   if (lang === "bn") check(`${tag} every tile carries Bangla words (QCR and A± are signs)`, !!g && g.texts.every((tx) => /[ঀ-৿]/.test(tx) || /^(QCR|A±)$/.test(tx)), JSON.stringify(g?.texts));
@@ -158,7 +158,7 @@ for (const [lang, width, pct] of [["bn", 390, 100], ["en", 390, 150], ["en", 390
   check(`${tag} the open sheet is inside the screen with no sideways scroll`, r.open && r.l >= 0 && r.r <= r.vw && r.over <= 0, JSON.stringify(r));
   check(`${tag} every tile is there and none clips its label`, r.tiles.length >= 8 && r.tiles.every((t) => !t.clipped), JSON.stringify(r.tiles));
   const rows = await page.evaluate(() => { const ts = [...document.querySelectorAll(".quick-menu.open .qm-tile")]; const tops = [...new Set(ts.map((t) => Math.round(t.getBoundingClientRect().top)))]; return { n: ts.length, rows: tops.length, perRow: tops.map((tp) => ts.filter((t) => Math.round(t.getBoundingClientRect().top) === tp).length) }; });
-  const cols = pct >= 150 ? 2 : 4;
+  const cols = pct >= 150 ? 2 : width < 340 || width >= 600 ? 4 : 5; // UPDATED IN PLACE, 29 Dec 2026: five across on a phone since 14 Dec, four below 340px
   check(`${tag} tile layout is ${cols} columns (never 3+1 in the middle, never one column)`, rows.perRow.slice(0, -1).every((n) => n === cols) && rows.perRow.at(-1) <= cols, JSON.stringify(rows));
   if (lang === "bn") check(`${tag} the tiles carry Bangla words (QCR is the acronym alone)`, r.tiles.every((t) => /[ঀ-৿]/.test(t.text) || /QCR$/.test(t.text)), JSON.stringify(r.tiles.map((t) => t.text)));
   await ctx.close();

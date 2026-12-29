@@ -11,7 +11,7 @@
 // sheet. So section 1 now asserts (a) the old pill is NOT on screen at any width and (b) the three tiles are equal, uncut, finger-sized,
 // inside the screen and readable; section 2 presses the same three things through their tiles. The pill's own palette / divider / line
 // position checks are retired with the pill (it still exists, hidden, as the button the tiles press).
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, goReadOn } from "./harness.mjs";
 import fs from "fs";
 
 let pass = 0, fail = 0;
@@ -63,6 +63,10 @@ async function click(page, sel) {
   }
 }
 /** Read, Surah 3, unit Whole Surah; mushaf true/false. */
+async function wholeSurah(page) {
+  await page.evaluate(() => { const s = document.getElementById("unitTypeSelect"); s.value = "surah"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForTimeout(800);
+}
 async function openRead(page, mushaf) {
   const inRead = await page.evaluate(() => (document.getElementById("readBar")?.getBoundingClientRect().width ?? 0) > 0);
   if (!inRead) {
@@ -73,13 +77,14 @@ async function openRead(page, mushaf) {
   }
   await page.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "3"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForTimeout(1500);
-  await page.evaluate(() => { const s = document.getElementById("unitTypeSelect"); s.value = "surah"; s.dispatchEvent(new Event("change", { bubbles: true })); });
-  await page.waitForTimeout(800);
+  await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (c?.checked) c.click(); }); await page.waitForTimeout(500); // Read on off first: the Mushaf tick has no effect while it runs
   await page.evaluate((m) => {
     const t = document.getElementById("mushafToggle");
     if (t && t.checked !== m) { t.checked = m; t.dispatchEvent(new Event("change", { bubbles: true })); }
   }, mushaf);
   await page.waitForTimeout(800);
+  // UPDATED IN PLACE, 29 Dec 2026: the unit is chosen last, in the view it is for; since 14 Dec the ONE Ayah view turns a longer unit back into one āyah.
+  await wholeSurah(page);
   if (mushaf) await page.waitForFunction(() => Number.isFinite(Number(document.getElementById("mushafPageRef")?.dataset.page)), null, { timeout: 10000 }).catch(() => {});
 }
 const BAR = { read: "#readQuickMenuSlot .qm-study-tiles" };
@@ -159,12 +164,13 @@ for (const lang of ["en", "bn"]) {
 
 // ---- 2. What each button opens (390, English)
 {
-  const { ctx, page } = await start("en", 390);
+  let { ctx, page } = await start("en", 390);
   const wheelShown = () => page.evaluate(() => { const w = document.getElementById("wheelSection"); return !!w && !w.hidden && w.getBoundingClientRect().width > 0; });
   const statusShown = () => page.evaluate(() => { const m = document.getElementById("myStatusMount"); return !!m && !m.hidden && m.getBoundingClientRect().width > 0; });
 
   // Read, text view
   await openRead(page, false);
+  await goReadOn(page); await page.waitForTimeout(1500); await wholeSurah(page);
   await click(page, "#readBarRecordBtn");
   await page.waitForTimeout(700);
   const unit = await page.evaluate(() => { const o = document.getElementById("ayahActionSheetOverlay"); const cards = [...document.querySelectorAll("#ayahActionSheetMount [data-unit-card]")].filter((e) => e.getBoundingClientRect().width > 0); return { open: o.classList.contains("open"), n: cards.length, text: cards.map((c) => c.textContent).join(" ") }; });
@@ -178,7 +184,8 @@ for (const lang of ["en", "bn"]) {
   await page.waitForTimeout(700);
   check("Read text: Take an Approach shows the Approaches wheel view", await wheelShown());
 
-  // Read, Mushaf view
+  // Read, Mushaf view (UPDATED IN PLACE, 29 Dec 2026: on a freshly opened page, so nothing the Read on part left behind is measured here)
+  await ctx.close(); ({ ctx, page } = await start("en", 390));
   await openRead(page, true);
   const pageNum = await page.evaluate(() => document.getElementById("mushafPageRef").dataset.page);
   check("Mushaf: the page on screen is 50 (hand-written fixture)", pageNum === "50", pageNum);

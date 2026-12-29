@@ -13,7 +13,7 @@
 //   --mutate=tight       the band's lines go back to 1em tall (harakāt cut by the border)  -> "room for its harakāt" FAILS
 //   --mutate=noframe     the opening band loses its gold border                             -> "one framed band inside its line" FAILS
 //   --mutate=noorn       the Mushaf draws no ۞ between Aʿūdhu and the Basmalah              -> "one framed band inside its line" FAILS
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, goReadOn } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
@@ -102,7 +102,8 @@ for (const width of [390, 1280]) {
   b = await blocks(page);
   const fat = await page.evaluate(() => { const t = document.querySelector("#readView, #ayahPanels")?.textContent ?? ""; return { band: !!document.querySelector("[data-opening-band]"), bismillahWords: (t.match(/In the name of Allah/g) ?? []).length }; });
   check(`${tag} 1:1: the study-items band, Aʿūdhu as a block, and the Basmalah once (its own āyah), not twice`, b.length === 1 && b[0].id === "taawwudh" && fat.band && fat.bismillahWords === 1, JSON.stringify({ ids: b.map((x) => x.id), ...fat }));
-  // a whole sūrah, drawn as a flow
+  // a whole sūrah, drawn as a flow. UPDATED IN PLACE, 29 Dec 2026: in Read on; since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock).
+  await goReadOn(page); await sleep(page, 1200);
   await setSel(page, "surahSelect", "2"); await sleep(page, 1200); await setSel(page, "unitTypeSelect", "surah"); await sleep(page, 1500);
   const fl = await page.evaluate(() => ({ n: document.querySelectorAll("#pageViewContainer [data-opening-block]").length, ids: [...document.querySelectorAll("#pageViewContainer [data-opening-block]")].map((x) => x.dataset.openingBlock), firstAyahAfter: (() => { const blk = document.querySelector("#pageViewContainer [data-opening-block]"); const a = document.querySelector("#readView .page-flow-ayah[data-ayah='1'] .ayah-arabic:not([data-opening-block] .ayah-arabic), #readView .meaning-ayah[data-meaning-key='2:1'] .ayah-arabic:not([data-opening-block] .ayah-arabic)"); return !!(blk && a && (blk.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)); })() }));
   check(`${tag} a whole sūrah drawn as a flow: the two blocks once, before āyah 1`, fl.n === 2 && fl.ids.join() === "taawwudh,basmalah" && fl.firstAyahAfter, JSON.stringify(fl));

@@ -49,6 +49,9 @@ async function openRange57(page) {
   if (!ok) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
   await page.click("#tabReadBtn"); await page.waitForTimeout(500);
   await setSel(page, "surahSelect", "57"); await page.waitForTimeout(1500);
+  // UPDATED IN PLACE, 29 Dec 2026: the Mushaf first, then the range; since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock).
+  await page.evaluate(() => { const t = document.getElementById("mushafToggle"); if (t && !t.checked) { t.checked = true; t.dispatchEvent(new Event("change", { bubbles: true })); } });
+  await page.waitForFunction(() => document.querySelector(".hifz-page[data-mushaf-page]"), null, { timeout: 15000 }).catch(() => {});
   await setSel(page, "unitTypeSelect", "range"); await page.waitForTimeout(800);
   await setSel(page, "rangeFromSelect", "1"); await page.waitForTimeout(300);
   await setSel(page, "rangeToSelect", "6"); await page.waitForTimeout(800);
@@ -85,7 +88,7 @@ const flow = (page) => page.evaluate(() => {
 async function toMeaning(page) {
   for (let i = 0; i < 3; i++) {
     if (await page.evaluate(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length > 0)) return;
-    await goReadOn(page); await page.waitForTimeout(1200);
+    await goReadOn(page); await page.waitForTimeout(1200); // the Mushaf goes to the ONE Ayah view first, which drops the range: chosen again below
   }
 }
 for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
@@ -100,6 +103,10 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1280]]) {
   const pageInView = await page.evaluate(() => Number(document.getElementById("mushafPageRef")?.dataset.page || 0));
 
   await toMeaning(page);
+  // UPDATED IN PLACE, 29 Dec 2026: the way to Read on goes through the ONE Ayah view, whose lock (14 Dec) drops the range; the reader chooses it again here.
+  await setSel(page, "unitTypeSelect", "range"); await page.waitForTimeout(900);
+  await setSel(page, "rangeFromSelect", "1"); await page.waitForTimeout(400);
+  await setSel(page, "rangeToSelect", "6"); await page.waitForTimeout(1200);
   await page.waitForFunction(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length > 0, null, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(600);
   const f = await flow(page);

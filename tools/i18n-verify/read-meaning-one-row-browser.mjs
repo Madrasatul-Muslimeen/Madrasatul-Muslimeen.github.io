@@ -67,11 +67,11 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[412, 900], [390
     check(`${tag} English · Bangla · WbW are NOT on the bar below 900px (parked, 0 wide)`, m.slot[3] - m.slot[0] < 1, JSON.stringify({ slot: m.slot }));
     const oneRow = m.tools.every((t) => Math.abs(t.mid - mid(m.end)) < 4);
     check(`${tag} 📖 ⤢ ⋮ and the rest of the right-hand tools are one row`, oneRow, JSON.stringify({ end: m.end, tools: m.tools }));
-    check(`${tag} ...inside the bar, no sideways scroll, the tools 40px`, m.end[3] <= m.bar[1] + 1 && m.sw <= m.vw && m.tools.every((t) => t.w >= 39.5 && t.h >= 39.5), JSON.stringify(m));
+    check(`${tag} ...inside the bar, no sideways scroll, the tools 40px`, m.end[3] <= m.bar[1] + 1 && m.sw <= m.vw && m.tools.every((t) => t.w >= 35.5 && t.h >= 39.5) /* UPDATED IN PLACE, 29 Dec 2026: 🏠 beside Read on is 36 x 40, the size of the bar's ◂ ▸ since 15 Nov */, JSON.stringify(m));
     // the ⋮ sheet carries the Show group, and pressing a switch there presses the real one
     await ev(() => document.querySelector("#readQuickMenuSlot .ayah-quick-btn")?.click()); await P.waitForTimeout(500);
-    const grp = await ev(() => { const g = document.querySelector("#readQuickMenuSlot [data-qm-show]"); const boxes = [...(g?.querySelectorAll("[data-qm-layer]") ?? [])]; return { shown: !!g && !g.hidden && g.getClientRects().length > 0, keys: boxes.map((b) => b.dataset.qmLayer).join(), bn: document.querySelector('#readMeaningLayersSlot [data-meaning-layer="bn"]')?.checked }; });
-    check(`${tag} the ⋮ sheet has a "Show" group with English · Bangla · Word by Word`, grp.shown && grp.keys === "en,bn,wbw", JSON.stringify(grp));
+    const grp = await ev(() => { const boxes = [...document.querySelectorAll('#readQuickMenuSlot .qm-tiles :is([data-qm-tr="en"], [data-qm-tr="bn"], [data-qm-wbw])')]; return { shown: boxes.length > 0 && boxes.every((b) => b.getClientRects().length > 0), keys: boxes.map((b) => b.dataset.qmTr ?? "wbw").sort().join(), bn: document.querySelector('#readMeaningLayersSlot [data-meaning-layer="bn"]')?.checked }; });
+    check(`${tag} the ⋮ sheet has the English, Bangla and Word by Word tiles (UPDATED IN PLACE 29 Dec 2026: since 2 Dec, "remove duplicate Translation n WbW buttons", the tiles stand in place of a second Show group)`, grp.shown && grp.keys === "bn,en,wbw", JSON.stringify(grp));
     await ev(() => document.querySelector('#readQuickMenuSlot [data-qm-layer="bn"]')?.click()); await P.waitForTimeout(700);
     const after = await ev(() => ({ bn: document.querySelector('#readMeaningLayersSlot [data-meaning-layer="bn"]')?.checked }));
     check(`${tag} pressing Bangla in the ⋮ sheet turns the real Bangla switch off (and the flow with it)`, grp.bn === true && after.bn === false, JSON.stringify([grp.bn, after.bn]));

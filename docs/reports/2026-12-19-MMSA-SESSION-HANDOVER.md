@@ -16,8 +16,8 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, evening Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** is the release PR of branch `release-v18.15`; read `main` for whether it is merged. **Next free version: 18.16** (re-read `main`).
-- **Architect:** `session_01PL2xbKq5TqtNWwYibJsMw4` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** is release PR #2270; read `main` for whether it is merged. **Next free version: 18.17** (re-read `main`).
+- **Architect:** `session_01PL2xbJ7qUAX2KC87hmLcQ6` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`) stopped 29 Dec, about 02:50 UTC; **the Owner starts QR Lead 40 by hand.** Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
@@ -36,13 +36,13 @@ Update this file at the end of each job and before you stop.
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | **v18.15 cleared the whole first list** (popup-home-size, unit-card, global-approach-card, study-note-boundary, journey-map-boundary, study-note-binding, qr-landing-large-text, QR links-browser, wheel-centre). Four real app faults were behind it: the end-of-unit prompt showed nowhere since 14 Dec; the Approach list had no height at 1024x768 with 200% text; "Take an Approach" ran past its button at 320px; in QR the User Guide link left QR. **A second list, found 29 Dec, same count on main v18.14:** `ayah-menu-sheet` 13, `ayah-row-badge` 39, `ayah-step-all-views` 1, `opening-blocks` 2, `qr-j110-reading-view` 17, `read-bar-asks` 16, `read-bar-tidy` 2, `read-meaning-one-row` 12, `read-meaning` 3, `read-mushaf-button` 26, `read-on-switch` 4, `read-one-bar` 10, `reload-restores-place` 2. A usual cause: a unit is chosen while the ONE Ayah view is on, which locks it back to one āyah (turn Read on or the Mushaf on first) | trace each before calling it old |
+| Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. The v18.15 release PR. Auto mode has blocked the merge command each time: run it as
-   the last call, and the Owner gets a permission question. Merge pinned to the newest head.
+1. Only #1454 (leave it). Auto mode may block a merge command: finish other work, then make the exact merge
+   command the last call, so the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
@@ -215,3 +215,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.13** (2026-12-29): the Mastery Wheel's two marked blocks.
 - **v18.14** (2026-12-29): the attempts report, this week and this month.
 - **v18.15** (2026-12-29): end-of-unit prompt in Read on, old red tests traced.
+- **v18.16** (2026-12-29): Mushaf step fix, second red list.

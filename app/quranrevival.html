@@ -3204,7 +3204,7 @@
   /* The Meaning flow: every āyah of the page(s), with its meanings, one after another. One wrapper, so "Page by
      page" (which turns each direct child of #pageViewContainer into a sideways page) makes it one page that scrolls
      down inside itself; otherwise #readScroll scrolls it. */
-  .meaning-flow { display: grid; gap: 0.8rem; padding: 0 0 1rem; }
+  .meaning-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; padding: 0 0 1rem; }
   /* 12 Oct 2026: the switches on the Read bar (#readMeaningLayersSlot), in the bar's empty space at the left. */
   #readMeaningLayersSlot { display: flex; flex-wrap: nowrap; gap: 0.3rem; flex: 0 1 auto; min-width: 0; margin-right: auto; }
   #readMeaningLayersSlot[hidden], #readBarBookmarkBtn[hidden] { display: none !important; }
@@ -3227,6 +3227,11 @@
      page reference is the elastic part (it ellipsises) and 📖 is its icon alone, so the bar keeps its single line. In the
      normal Read view below 360px the reference is elastic too (measured at 320, 390, 1280, 1440: no new line; at 320 the
      reference keeps only its first letters and ▾, the full name is its spoken name and tip). */
+  /* 29 Dec 2026: in full screen on a 360px phone 📖's name cost the bar a second row: the icon alone there (its name stays its spoken name). */
+  @media (max-width: 389.98px) {
+    body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar #readMeaningBtn { padding: 0; width: 40px; }
+    body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar #readMeaningBtn .read-meaning-word { display: none; }
+  }
   @media (max-width: 599.98px) {
     body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar:has(#mushafPagePrevBtn:not([hidden])) #mushafPageRef { flex: 1 1 0; min-width: 0; }
     body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar:has(#mushafPagePrevBtn:not([hidden])) #readMeaningBtn { padding: 0; width: 40px; }
@@ -3384,6 +3389,13 @@
   .meaning-ayah.out:focus-within, .meaning-ayah.out:hover { opacity: 1; }
   .meaning-ayah-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #7b6a45; }
   .meaning-ayah-ref { font-weight: 700; color: #1F3A6E; }
+  /* 29 Dec 2026: at very large text the title row did not fit a phone and pushed the whole āyah card, ⋮ and all, off the screen. The
+     name now shrinks to its longest word and only then do the buttons take a second line; where one row fitted before, it is one row still. */
+  .meaning-flow .meaning-ayah-head { flex-wrap: wrap; justify-content: flex-end; }
+  .meaning-flow .meaning-ayah-head > .meaning-ayah-ref { flex: 1 1 4rem; flex-basis: min-content; }
+  /* The number and its ⋮ are one piece, so a second line never parts them (the Owner, 6 Nov 2026: the number right beside the ⋮). */
+  .ayah-head-end { display: inline-flex; align-items: center; gap: 0.5rem; flex: 0 0 auto; }
+  .meaning-ayah-head > .ayah-head-end > .ayah-quick-wrap { margin-left: 0; }
   /* PCF MSA J110 C (the Owner ticked C, 2 Nov 2026): the Reading View's āyah being recited wears the same gold band
      and edge as the ONE Ayah View's (.page-flow-ayah.now-playing), so the reader sees which āyah is sounding. */
   .meaning-ayah.now-playing { background: #fff8e1; border-color: #c8a227; box-shadow: inset 4px 0 0 #c8a227; opacity: 1; }
@@ -6511,6 +6523,8 @@
   @media (max-width: 599.98px) {
     :is(#readQuickMenuSlot, .meaning-ayah-head) .quick-menu.qm-sheet.qm-phone-full { max-width: none; }
     :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; }
+    /* 29 Dec 2026: at 320px five tiles are 52px each and broke "Bookmark" and "Derivatives" inside the word: four across there. */
+    @media (max-width: 339.98px) { :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-study-tiles:empty { display: none; }
     :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles:not(.qm-study-tiles) > * { order: 40; }
     :is(#readQuickMenuSlot, .meaning-ayah-head) .qm-sheet .qm-tiles > [data-qm-ayahcard] { order: 1; }
@@ -24472,7 +24486,7 @@
           // directly above the āyah, so on a sūrah's first āyah the sūrah banner and the Aʿūdhu / Basmalah blocks come FIRST and the bar follows them.
           const introHtml = `${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}`;
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
-            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
+            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}<span class="ayah-head-end">${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</span></div>
             <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div></article>`;
         }
       }
@@ -31912,14 +31926,33 @@
         return best;
       };
       const list = markers();
-      const base = flowStepBaseFor(Date.now(), firstSeen);
+      // 29 Dec 2026: a page with no room left to scroll cannot centre its first or last markers, so "nearest the middle" skipped an
+      // āyah and then stayed on one for good. Go on from the āyah last stepped to, or the one chosen, while it is on the screen.
+      const onScreen = (m) => { if (!m) return false; const r = m.getBoundingClientRect(), v = (flowScrollRoot() ?? pageViewContainer).getBoundingClientRect(); return r.bottom > v.top && r.top < v.bottom && r.right > v.left && r.left < v.right; };
+      const lastStop = () => {
+        const chosen = list.find((m) => m.dataset.ayahMarker === `${currentSurahNum}:${currentAyahNum}`);
+        const other = flowStepBase && list.includes(flowStepBase) && !String(flowStepBase.dataset.ayahMarker).startsWith(`${currentSurahNum}:`) ? flowStepBase : null;
+        return [other, chosen].find(onScreen) ?? firstSeen();
+      };
+      const base = flowStepBaseFor(Date.now(), lastStop);
       const j = list.indexOf(base) + dir;
       if (j < 0 || j >= list.length) {
         const pageBtn = document.getElementById(dir > 0 ? "mushafPageNextBtn" : "mushafPagePrevBtn");
-        if (pageBtn && !pageBtn.hidden && !pageBtn.disabled) { pageBtn.click(); flowStepBase = null; return true; }
-        return false;
+        if (!pageBtn || pageBtn.hidden || pageBtn.disabled) return false;
+        flowStepBase = null;
+        const was = list.map((x) => x.dataset.ayahMarker).join();
+        pageBtn.click();
+        // The turned page's own first āyah (its last, going back) is the next stop: without this the following tap skipped it.
+        for (let i = 0; i < 40; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+          const now = markers();
+          if (now.length && now.map((x) => x.dataset.ayahMarker).join() !== was) { if (readViewNow() === "mushaf") lightMarker(now[dir > 0 ? 0 : now.length - 1]); break; }
+        }
+        return true;
       }
-      const m = list[j];
+      return lightMarker(list[j]);
+    }
+    function lightMarker(m) {
       m.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
       m.classList.add("mushaf-step-hit");
       setTimeout(() => m.classList.remove("mushaf-step-hit"), 1400);
