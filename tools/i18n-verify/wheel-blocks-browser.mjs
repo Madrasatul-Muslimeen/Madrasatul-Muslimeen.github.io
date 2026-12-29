@@ -55,6 +55,10 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[320, 700], [390
   });
   check(`${tag}: the switch is there with four styles (in the Know Your Status panel)`, await P.evaluate(() => { const s = document.getElementById("wheelBlocksSwitch"); return !s.hidden && s.querySelectorAll("button").length === 4 && !!s.closest("#wbPanelStatus"); }));
   if (SHOT) await P.evaluate(() => { document.querySelector('[data-wheel-look="colour"]')?.click(); });
+  // The slice numbers hang past the wheel's own drawing: all of them must still be on the screen (390px, 47 Approaches).
+  const off = await P.evaluate(() => [...document.querySelectorAll("#wheelContainer .wheel-seg-num")]
+    .map((t) => t.getBoundingClientRect()).filter((b) => b.left < 0 || b.right > document.documentElement.clientWidth).length);
+  check(`${tag}: every slice number is on the screen`, off === 0, `${off} off`);
   const pick = async (style) => { await P.evaluate((s) => document.querySelector(`[data-wheel-blocks="${s}"]`).click(), style); await P.waitForTimeout(500); };
   for (const style of ["tint", "band", "bracket", "ring"]) {
     await pick(style);
