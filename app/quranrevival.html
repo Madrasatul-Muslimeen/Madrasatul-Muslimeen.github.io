@@ -936,6 +936,9 @@
   /* The Owner, 15 Oct 2026 (PCF J25): Wheel, Legend and Unit shift left and the 🧰 takes the right end. */
   .wheel-zab-dock { display: inline-flex; align-items: center; flex: 0 0 auto; }
   .wheel-zab-dock:empty { display: none; }
+  /* The 🧰 fills this row only after the page has loaded; its 40px are held from the first paint, or the centred
+     wheel started 20px lower on a phone and jumped up (startup-paint-browser). Dropped with .zab-reserve if Zab is off. */
+  @media (max-width: 767px) { html.zab-reserve #wheelDrawerRow { min-height: 40px; } }
   @media (max-width: 767px) { .wheel-drawer-row:has(.zab-dock-btn) .wheel-drawer-btn { min-width: 4.6rem; } } /* audit-zab dock-row-fit */
   .wheel-drawer-btn {
     flex: 1 1 0; min-width: 0; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
