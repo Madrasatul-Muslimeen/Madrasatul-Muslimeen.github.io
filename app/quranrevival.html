@@ -4013,6 +4013,13 @@
   /* MSA · QR J123: "Last read" on the Surah list header -- the last 5 places read, on this device */
   @media (max-width: 359px) { #readContentsLastBtn .rc-home-word { display: none; } #readContentsLastBtn { min-width: 44px; justify-content: center; padding: 0 0.5rem; } } /* icon only on the narrowest phones: its name stays in aria-label */
   #readContentsRecent[hidden] { display: none; }
+  .rc-report-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.4rem; }
+  #readContentsRecent .rc-report-bar button { width: auto; min-height: 40px; }
+  #readContentsRecent .rc-report-tab[aria-pressed="true"] { background: #c9a24a; color: #10233a; border-color: #c9a24a; }
+  .rc-report { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .rc-report th, .rc-report td { padding: 0.3rem 0.4rem; border-bottom: 1px solid rgba(255,255,255,0.18); text-align: right; font-variant-numeric: tabular-nums; }
+  .rc-report th:first-child { text-align: left; }
+  .rc-report-total th, .rc-report-total td { font-weight: 700; }
   .rc-recent { display: grid; gap: 0.35rem; padding: 0.5rem 0.9rem 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.18); }
   .rc-recent h3 { margin: 0; font-size: 0.85rem; font-weight: 700; opacity: 0.85; }
   .rc-recent button { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.3rem 0.8rem; font: inherit; text-align: start; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); color: inherit; cursor: pointer; }
@@ -8862,7 +8869,7 @@
     import { getTrackables, syncUnneditedTrackableNames, tenantOwnsSections, sectionsFromTenantDoc, approachListTitleFromTenantDoc } from "./js/catalogue.js";
     import { groupApproachesBySection } from "./js/approach-sections.js";
     import { buildUnitKey, parseUnitKey, unitKeyLabel, STATUSES, rukuIndexInSurah, localRukuIndexFromTable, statusLabelsById, statusLabel } from "./js/unit-keys.js";
-    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, recordAttempt, setDifficulty, setReviseDate } from "./js/records.js";
+    import { chunkKeyFor, getRecordsChunk, claimStatus, copyFatihaSeventhRecords,getSubjectConfirmationOverride, computeConfirmationRequired, listAllRecordsForPerson, listAttemptChunksForPerson, recordAttempt, setDifficulty, setReviseDate } from "./js/records.js";
     import { attemptSummary, addAttempt, attemptDates, difficultyOf, addDifficulty, reviseOf, addRevise } from "./js/attempts.js";
     import { weekKeyFor, logActivity } from "./js/activity.js";
     // MAP Phase 4 (P4-D) -- Study interactions to ADR-008 Activity evidence.
@@ -8959,6 +8966,8 @@
     import { createWordCardState, openWordCard, closeWordCard, selectWordCardLevel, moveWordCard, renderQuranWordCard, fitWordCardFamilyRows, WORD_CARD_POS_SEGMENTS, progressDataOn, setProgressDataOn } from "./js/quran-word-card.js";
     import { occurrenceRefsFor, occurrenceRefsForClaimKey, rootFormsFor, unpackWordIndexRef, loadWordIdentityIndex } from "./js/quran-word-index.js";
     import { wbwClaimKey, isFormKey } from "./js/quran-word-form-key.js";
+    import { attemptReport } from "./js/attempts.js";
+    import { attemptReportHtml } from "./js/attempt-report-view.js";
     import { relatedBySharedWords, relatedThroughLists, connectedThroughNotes, hadithInUnit } from "./js/ayah-related.js";
     import { wordSegmentsFor } from "./js/quran-word-segments.js";
     import { nounCodeFor } from "./js/word-card-depth.js";
@@ -16198,10 +16207,38 @@
       const list = recentReads();
       readContentsRecentEl.setAttribute("aria-label", titleT("reads.last", t("Your last reads")));
       readContentsRecentEl.innerHTML = `<h3>${rcEsc(titleT("reads.last", t("Your last reads")))}</h3>` + (list.length ? list.map((p, i) =>
-        `<button type="button" data-recent-read="${i}"><b>${rcEsc(rcSurahName(p.surahNum))}</b><span>${rcEsc(t("Ayah {n}", { n: num(p.ayahNum) }))}</span></button>`).join("") : `<p class="rc-recent-empty">${rcEsc(t("No reads yet."))}</p>`);
+        `<button type="button" data-recent-read="${i}"><b>${rcEsc(rcSurahName(p.surahNum))}</b><span>${rcEsc(t("Ayah {n}", { n: num(p.ayahNum) }))}</span></button>`).join("") : `<p class="rc-recent-empty">${rcEsc(t("No reads yet."))}</p>`)
+        + `<button type="button" data-report-open>📈 ${rcEsc(t("Attempts report"))}</button>`;
+    }
+    /* J196 (4) -- this week's / this month's attempts, shown in the same panel as "Your last reads". The records are read
+       only when it is opened (I9). */
+    let reportPeriod = "week", reportChunks = null; // null (not loaded) | { key, chunks } | { key, error | restricted }
+    function paintReport() {
+      const report = !reportChunks || reportChunks.pending ? null
+        : reportChunks.chunks ? attemptReport(reportChunks.chunks, { period: reportPeriod, weekStartsOn: tenantWeekStartsOn }) : reportChunks;
+      readContentsRecentEl.setAttribute("aria-label", t("Attempts report"));
+      readContentsRecentEl.innerHTML = attemptReportHtml({ period: reportPeriod, report });
+    }
+    async function openAttemptReport() {
+      const mine = reportChunks = { pending: true };
+      paintReport();
+      let next;
+      try {
+        next = { chunks: activeTenantId && selectedPersonId ? await listAttemptChunksForPerson(db, activeTenantId, selectedPersonId) : [] };
+      } catch (err) {
+        if (err?.code !== "permission-denied") console.error(err);
+        next = err?.code === "permission-denied" ? { restricted: true } : { error: true };
+      }
+      if (reportChunks !== mine) return; // closed or asked again meanwhile
+      reportChunks = next;
+      if (!readContentsRecentEl.hidden && readContentsRecentEl.querySelector("[data-report-back]")) paintReport();
     }
     readContentsLastBtn?.addEventListener("click", () => { if (!readContentsRecentEl.hidden) { setRecentOpen(false); return; } renderRecentReads(); setRecentOpen(true); });
     readContentsRecentEl?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-report-open]")) { openAttemptReport(); return; }
+      if (e.target.closest("[data-report-back]")) { reportChunks = null; renderRecentReads(); return; }
+      const period = e.target.closest("[data-report-period]");
+      if (period) { reportPeriod = period.dataset.reportPeriod; paintReport(); return; }
       const b = e.target.closest("[data-recent-read]"); if (!b) return;
       const place = recentReads()[Number(b.dataset.recentRead)]; if (!place) return;
       closeReadContents({ restoreFocus: false }); openRecentRead(place);
