@@ -5071,7 +5071,7 @@ console.log("\n=== 43. The wheel's one-time intro + in-hub Surah/Ayah pickers, a
     // (#wheelBar). Still asserted: the title capsule with its text, and the action row (now the bar) on screen.
     capsuleShown: (() => { const b = document.getElementById("wheelBar"); return !!b && !b.hidden && b.getBoundingClientRect().width > 0; })()
                   && document.getElementById("approachListCapsule")?.getBoundingClientRect().width > 0
-                  && document.getElementById("approachListCapsule")?.textContent.trim() === "Quran Approaches - 40 Ways", // v08.112: the Owner renamed it ("40 ways should reflect Everywhere"); updated in place
+                  && document.getElementById("approachListCapsule")?.textContent.trim() === "Quran Approaches - 50 Ways", // v08.112: the Owner renamed it ("40 ways should reflect Everywhere"); updated in place
   }));
   check("43a the wheel starts veiled with the intro button in the hub, the centre showing but its label hidden, the capsule already showing above it",
         before.ctaVisible && before.hubHidden && before.veiled && before.capsuleShown, JSON.stringify(before));

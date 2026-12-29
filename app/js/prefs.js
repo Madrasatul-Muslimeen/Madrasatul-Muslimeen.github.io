@@ -647,6 +647,21 @@ export function setWheelLook(id) {
   return cachedWheelLook;
 }
 
+// The Owner, 29 Dec 2026 ("build all by keeping options to toggle to change views"): how the Mastery Wheel marks its two
+// blocks (wheel-blocks.js). Remembered on this device.
+const WHEEL_BLOCKS_KEY = "mm_wheel_blocks";
+const WHEEL_BLOCKS_IDS = ["tint", "band", "bracket", "ring"];
+let cachedWheelBlocks = readStored(WHEEL_BLOCKS_KEY, WHEEL_BLOCKS_IDS, "tint");
+
+export function getWheelBlocks() { return cachedWheelBlocks; }
+
+export function setWheelBlocks(id) {
+  if (!WHEEL_BLOCKS_IDS.includes(id)) return cachedWheelBlocks;
+  cachedWheelBlocks = id;
+  writeStored(WHEEL_BLOCKS_KEY, id);
+  return cachedWheelBlocks;
+}
+
 // Issue #385 -- whether each Approach slice prints its short name along it,
 // on every wheel that draws Approach slices. "on" is the default.
 const WHEEL_NAMES_KEY = "mm_wheel_names";
