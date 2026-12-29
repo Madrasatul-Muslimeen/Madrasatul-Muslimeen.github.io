@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.16 on `main`** (29 Dec 2026, Sydney; #2270). The second list of old red suites is traced and cleared; four real faults were behind it: the Mushaf's ▸ skipped an āyah and then stuck on one; with 200% text the Read on card ran off a phone, ⋮ and all; at 320px the ⋮ tiles broke "Bookmark" and "Derivatives" inside the word; full screen on a 360px phone took two rows of bar. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
+**Current milestone: v18.17 on `main`** (29 Dec 2026, Sydney; #2272). QR Lead 40's Mastery Wheel fix (#2271): the numbers around the wheel no longer run off the sides of a phone or tablet (4 to 10px off both edges from 390 to 600px wide; the wheel is held to 93% of the screen's width there). No Rules change. Next: the start-up wheel picture at 390px (QR Lead 40); J195 stage 4 once the Owner has looked at the Approach Cards.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

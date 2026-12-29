@@ -218,3 +218,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.14** (2026-12-29): the attempts report, this week and this month.
 - **v18.15** (2026-12-29): end-of-unit prompt in Read on, old red tests traced.
 - **v18.16** (2026-12-29): Mushaf step fix, second red list.
+- **v18.17** (2026-12-29): Mastery Wheel numbers on the screen.
