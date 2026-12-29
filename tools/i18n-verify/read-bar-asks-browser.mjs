@@ -116,11 +116,13 @@ try {
       const { ctx, page } = await start(lang, width);
       try {
         await page.evaluate((c) => document.body.classList.add(...c), BARE);
-        await page.evaluate(() => { document.getElementById("readMushafBtn").hidden = false; }); await page.waitForTimeout(900);
+        // UPDATED IN PLACE, 29 Dec 2026: this line used to un-hide the retired 📜 (its place on the bar is 📖's since J99); no reader has it, and with the later
+        // buttons it cost a second row. 📖, the view button, is measured in its place.
+        await page.waitForTimeout(900);
         const m = await page.evaluate(() => {
           const bar = document.getElementById("readBar"), br = bar.getBoundingClientRect(), r = (id) => { const e = document.getElementById(id); const x = e?.getBoundingClientRect(); return x && x.width > 0 ? { l: x.left, r: x.right, t: x.top - br.top, w: x.width, h: x.height } : null; };
           const word = document.querySelector("#readListBtn .read-list-word");
-          return { barH: Math.round(br.height), list: r("readListBtn"), on: r("readOnSwitch"), search: r("readSearchBtn"), mushaf: r("readMushafBtn"), wordShown: !!word && getComputedStyle(word).display !== "none", scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, barRight: br.right };
+          return { barH: Math.round(br.height), list: r("readListBtn"), on: r("readOnSwitch"), search: r("readSearchBtn"), mushaf: r("readMeaningBtn"), wordShown: !!word && getComputedStyle(word).display !== "none", scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, barRight: br.right };
         });
         check(`${tag} (3) the 🔍 is on the bar in the bare full-screen state, 40px or more`, !!m.search && m.search.w >= 40 && m.search.h >= 40, JSON.stringify(m.search));
         // From 360px the bar is one row and the 🔍 sits in the gap between "Read on" and 📜. At 320px the six controls are wider than the bar even

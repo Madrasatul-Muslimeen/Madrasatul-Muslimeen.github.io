@@ -33,7 +33,7 @@ const sheetInfo = (page, scope) => page.evaluate((sc) => {
   const tiles = all.filter((b) => b.classList.contains("qm-tile"));
   const rects = tiles.map((t) => t.getBoundingClientRect());
   // MSA · QR J132: the Study group's three tiles (Approach | Record | Status) are their own row of three, above the four-column grid: the "rows of four" rule is about the grid.
-  const gridRects = tiles.filter((t) => !t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect()); const tops = [...new Set(gridRects.map((r) => Math.round(r.top)))];
+  const gridRects = tiles.filter((t) => !t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect()); const tops = [...new Set(gridRects.map((r) => Math.round(r.top)))].sort((a, b) => a - b); // UPDATED IN PLACE, 29 Dec 2026: top to bottom, not DOM order: the grid places its tiles by CSS order
   const studyRects = tiles.filter((t) => t.closest(".qm-study-tiles")).map((t) => t.getBoundingClientRect());
   const oneLine = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getClientRects().length === 1; };
   const word = (k) => { const t = tiles.find((x) => key(x) === k); const l = t?.querySelector(".qm-label"); return l ? oneLine(l) : null; };
@@ -74,7 +74,7 @@ for (const width of [320, 390, 768, 1280]) {
     check(`${tag} ONE Ayah View: the phone sheet spans the screen, 8px in from each side`, !!one && Math.abs(one.mLeft - 8) <= 1.5 && Math.abs(one.vw - one.mRight - 8) <= 1.5, JSON.stringify({ l: one?.mLeft, r: one?.mRight, vw: one?.vw }));
   }
   check(`${tag} ONE Ayah View: the open sheet is inside the screen`, !!one && one.inside && one.bottomOk, JSON.stringify(one));
-  const across = width < 600 ? 5 : 4; // v16.56: five across on a phone
+  const across = width >= 600 || width < 340 ? 4 : 5; /* UPDATED IN PLACE, 29 Dec 2026: four across below 340px */ // v16.56: five across on a phone
   check(`${tag} ONE Ayah View at 100% text: every row is ${across} tiles but the last (never short in the middle)`, !!one && one.perRow.slice(0, -1).every((n) => n === across) && one.perRow.at(-1) <= across, JSON.stringify(one));
   await page.evaluate(() => document.querySelector("#readQuickMenuSlot [data-qm-toggle]")?.click());
   // Reading View
