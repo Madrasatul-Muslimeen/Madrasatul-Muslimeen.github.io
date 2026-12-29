@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.13", date: "29 Dec 2026", lines: ["The Mastery Wheel now marks two groups of Approaches: Critical Reasoning, and the Scholars of the eras.", "Choose how they are marked (Soft colour, Outer band, Bracket or Inner ring) under Know Your Status on the wheel."] },
   { v: "18.12", date: "29 Dec 2026", lines: ["In the ONE Āyah view, the Notes pane can move to a Range, Sūrah, Rukuʿ, Juz, Ḥizb or Page again, and your reading stays on its āyah.", "On the Mastery Wheel, Choose a Unit closes by itself after you press Read or Play."] },
   { v: "18.11", date: "29 Dec 2026", lines: ["Page, Rukuʿ, Sūrah, Juz and Ḥizb cards now have a Related and Connected part. It shows the hadith that quote their āyāt, and the āyāt your own Notes connect to them.", "Tap one to open it. A Back button brings you back to the card."] },
   { v: "18.10", date: "29 Dec 2026", lines: ["Eight more kinds of Approach now have their own tools on the Approach Card: Story, Reflect, Derive, Ruling, Share, Live, Numbers and Scholar.", "Choose a question or write your one action, and it becomes the title of your note. Study Next is on the Ruling and Scholar cards, and Numbers counts the words of the āyah."] },
