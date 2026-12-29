@@ -23,7 +23,21 @@
 // branch), earmarked for whenever that drill-down gets built, not dead
 // code.
 
-import { blockOfSlice, blockRadii } from "./wheel-blocks.js";
+// The marked blocks' geometry lives here, not in wheel-blocks.js: this file is loaded by pages (QR's Asma app among them) whose
+// offline list must not grow for a wheel that draws no blocks.
+/** The group a slice sits in (and whether it is in its lighter part), or null. */
+function blockOfSlice(blocks, i) {
+  const g = blocks?.groups.find((x) => i >= x.from && i <= x.to);
+  return g ? { group: g, light: !!g.light && i >= g.light[0] && i <= g.light[1] } : null;
+}
+
+/** The radii a style needs, out of the wheel's own outer radius: the hub (rInner) never moves. */
+function blockRadii(blocks, rInner, rOuter) {
+  const style = blocks?.style;
+  const outer = style === "band" ? rOuter - 30 : style === "bracket" ? rOuter - 26 : rOuter;
+  const slice0 = style === "tint" || style === "ring" ? rInner + 17 : rInner;
+  return { rOuter: outer, slice0 };
+}
 
 // Six on the ramp, Not Applicable off it entirely (I7, Architecture s5 —
 // "Achieved and Mastered must be visibly distinct: adjacent colours are
