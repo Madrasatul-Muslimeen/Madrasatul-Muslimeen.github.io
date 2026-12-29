@@ -3227,6 +3227,11 @@
      page reference is the elastic part (it ellipsises) and 📖 is its icon alone, so the bar keeps its single line. In the
      normal Read view below 360px the reference is elastic too (measured at 320, 390, 1280, 1440: no new line; at 320 the
      reference keeps only its first letters and ▾, the full name is its spoken name and tip). */
+  /* 29 Dec 2026: in full screen on a 360px phone 📖's name cost the bar a second row: the icon alone there (its name stays its spoken name). */
+  @media (max-width: 389.98px) {
+    body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar #readMeaningBtn { padding: 0; width: 40px; }
+    body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar #readMeaningBtn .read-meaning-word { display: none; }
+  }
   @media (max-width: 599.98px) {
     body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar:has(#mushafPagePrevBtn:not([hidden])) #mushafPageRef { flex: 1 1 0; min-width: 0; }
     body.immersive-read.fs-hide-readbar.fs-hide-transport #readBar:has(#mushafPagePrevBtn:not([hidden])) #readMeaningBtn { padding: 0; width: 40px; }

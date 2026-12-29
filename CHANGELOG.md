@@ -25747,3 +25747,14 @@ The job register's row "Red on main", first list, traced one by one, and PCF MSA
 - **QR**: `user-guide.html` joins `QR_PAGES`; its link used to leave QuranRevival.
 
 Not faults, tests updated with the reason in each file: the Notes modules' page lists (offline notes, Hadith, Dua: every new route loads on demand), `qword` / `hadithWord` (never hold a Note), the Āyah card's 36px ← on a computer, the shared Note window, numbered Approach names, and the Page row that lists only the chosen sūrah's pages. J198: `approach-card-study-tools-browser --over` proves the writing sheet and "Notes on this āyah" open over the card in block 3 and give it back. Thirteen other suites, red with the same counts on v18.14, are listed in the handover. No Rules change.
+
+## v18.16 — 29 Dec 2026 (Sydney) — the Mushaf's ▸ no longer sticks; second list of old red tests traced (#2270)
+
+The job register's row "Red on main", second list (13 suites), traced one by one. Four real faults were behind it:
+
+- **Mushaf ◂ ▸**: the next stop was counted from the āyah mark nearest the middle of the screen. A page with no room left to scroll cannot centre its marks, so a tap more than 1.2 s after the last skipped an āyah and then stayed on one for good (2:2, 2:4, 2:4, 2:4). `stepMushafAyah()` now goes on from the āyah last stepped to, or the one chosen, while it is on the screen; and after a page turn the new page's first āyah (its last, going back) is lit, where it used to be skipped.
+- **Read on, text at 200%**: the āyah's title row did not fit a phone and pushed the whole card, ⋮ included, off the right edge. The row may now take a second line; at normal text it is one row as before.
+- **320px phones**: the ⋮ sheet's five tiles across were 52px each and broke "Bookmark" and "Derivatives" inside the word. Below 340px it is four across; from 340px five, as the Owner set it.
+- **Full screen on a 360px phone**: 📖's name cost the Read bar a second row (80px, not 40). The icon stands alone there below 390px.
+
+Not faults, tests updated with the reason in each file: most chose a Range, Rukuʿ, Page or Sūrah while the ONE Ayah view was on, whose lock (the Owner, 14 Dec 2026) turns it back into one āyah; others described an older design (📖 with its name on a phone since 13 Dec, the Show group replaced by tiles since 2 Dec, the retired 🧰 and 📜 buttons forced back on).

@@ -158,7 +158,7 @@ for (const [lang, width, pct] of [["bn", 390, 100], ["en", 390, 150], ["en", 390
   check(`${tag} the open sheet is inside the screen with no sideways scroll`, r.open && r.l >= 0 && r.r <= r.vw && r.over <= 0, JSON.stringify(r));
   check(`${tag} every tile is there and none clips its label`, r.tiles.length >= 8 && r.tiles.every((t) => !t.clipped), JSON.stringify(r.tiles));
   const rows = await page.evaluate(() => { const ts = [...document.querySelectorAll(".quick-menu.open .qm-tile")]; const tops = [...new Set(ts.map((t) => Math.round(t.getBoundingClientRect().top)))]; return { n: ts.length, rows: tops.length, perRow: tops.map((tp) => ts.filter((t) => Math.round(t.getBoundingClientRect().top) === tp).length) }; });
-  const cols = pct >= 150 ? 2 : 4;
+  const cols = pct >= 150 ? 2 : width < 340 || width >= 600 ? 4 : 5; // UPDATED IN PLACE, 29 Dec 2026: five across on a phone since 14 Dec, four below 340px
   check(`${tag} tile layout is ${cols} columns (never 3+1 in the middle, never one column)`, rows.perRow.slice(0, -1).every((n) => n === cols) && rows.perRow.at(-1) <= cols, JSON.stringify(rows));
   if (lang === "bn") check(`${tag} the tiles carry Bangla words (QCR is the acronym alone)`, r.tiles.every((t) => /[ঀ-৿]/.test(t.text) || /QCR$/.test(t.text)), JSON.stringify(r.tiles.map((t) => t.text)));
   await ctx.close();

@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.15 on `main`** (29 Dec 2026, Sydney; #2269). The first list of old red suites is cleared; four real faults were behind it: the end-of-unit prompt is back (in Read on), the first screen's Approach list can be reached with very large text from 900px, "Take an Approach" fits its button at 320px, and QR's User Guide stays in QR. J198: the check that the writing sheet and "Notes on this āyah" open over the Approach Card in block 3. No Rules change. Next: the second list of old red suites; J195 stage 4 once the Owner has looked at the Approach Cards.
+
 **Previous milestone: v18.14 on `main`** (29 Dec 2026, Sydney; #2268, holding #2267). PCF MSA J196, last part: "Your last reads" has an Attempts report, a table of Approaches and words by day for this week or by week for this month. Records are read only when it is opened. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
 
 **Previous milestone: v18.13 on `main`** (29 Dec 2026, Sydney; #2266, holding #2263). The Mastery Wheel marks two groups of Approaches, Critical Reasoning and the Scholars of the eras, in four styles (Soft colour, Outer band, Bracket, Inner ring) switched in its Know Your Status panel. The groups are found by the Approaches' own names. No Rules change.

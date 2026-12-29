@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.15",
+    "version": "18.16",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10163,8 +10163,20 @@
     {
       "version": "18.15",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "J198's last check and the first list of old red suites; four faults fixed (#2269).",
+      "integration": {
+        "authorizedOn": "2026-12-29",
+        "integratedOn": "2026-12-29",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.16",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Mushaf step buttons no longer stick; large-text Read on card, 320px menu tiles and 360px full-screen bar fit; second list of old red suites traced.",
       "integration": {
         "authorizedOn": "2026-12-29",
         "integratedOn": "2026-12-29",
@@ -10173,8 +10185,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.16",
+  "nextUnallocated": "18.17",
   "nextUnallocatedNote": [
+    "v18.16 was allocated to Mushaf step fix, second red list, 2026-12-29.",
     "v18.15 was allocated to end-of-unit prompt in Read on, old red tests traced, 2026-12-29.",
     "v18.14 was allocated to the attempts report, this week and this month, 2026-12-29.",
     "v18.13 was allocated to the Mastery Wheel's two marked blocks, 2026-12-29.",
