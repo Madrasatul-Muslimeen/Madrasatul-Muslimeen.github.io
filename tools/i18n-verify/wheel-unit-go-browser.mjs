@@ -60,7 +60,9 @@ const paletteState = (page) => page.evaluate(() => {
   return { shown: getComputedStyle(p).display !== "none" && getComputedStyle(p).visibility !== "hidden" && b.width > 0, expanded: document.getElementById("wbUnit").getAttribute("aria-expanded") };
 });
 
+const ONLY = (process.argv.find((x) => x.startsWith("--only=")) || "").slice(7); // --only=en390: one language and width, so copies can run side by side
 for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
+  if (ONLY && ONLY !== `${lang}${vp[0]}`) continue;
   const tag = `[${vp[0]} ${lang}]`;
   console.log(`\n=== ${tag} ===`);
   let { ctx, page, errors } = await open(lang, vp);
@@ -99,6 +101,8 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
   // ---- Read: Page 257 -----------------------------------------------------
   ({ ctx, page, errors } = await open(lang, vp));
   await openPalette(page);
+  // UPDATED IN PLACE 29 Dec 2026: the Page list holds only the chosen surah's pages (the Owner, 6 Nov 2026), so Surah 14 is chosen first.
+  await page.selectOption("#wheelUnitSurahSelect", "14"); await page.waitForTimeout(400); await openPalette(page);
   await setUnit(page, "page"); await page.waitForTimeout(250); await openPalette(page);
   await page.selectOption("#wheelUnitNumSelect", "257"); await page.waitForTimeout(400); await openPalette(page);
   check(`${tag} (positive control) reading view is NOT shown before Read`, !(await readViewShown(page)));
@@ -107,7 +111,7 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
   await page.waitForTimeout(500);
   const rd = await page.evaluate(() => ({ surah: document.getElementById("surahSelect").value, unit: document.getElementById("unitTypeSelect").value, num: document.getElementById("unitNumSelect").value, plays: window.__plays, text: document.getElementById("readView").innerText.slice(0, 400) }));
   check(`${tag} Read opens the rendered reading view`, await readViewShown(page));
-  check(`${tag} it is Page 257 and #surahSelect is 14`, rd.unit === "page" && rd.num === "257" && rd.surah === "14", JSON.stringify(rd));
+  check(`${tag} it is Page 257 and #surahSelect is 14`, rd.unit === "ayah" && rd.num === "257" && rd.surah === "14" && /\b(11|১১)\b|১১/.test(rd.text) /* UPDATED IN PLACE 29 Dec 2026: the ONE Ayah view (14 Dec 2026) opens a Page at its first āyah, 14:11 */, JSON.stringify(rd));
   check(`${tag} the reading view has content`, rd.text.trim().length > 20, rd.text);
   check(`${tag} Read starts no audio`, rd.plays === 0, String(rd.plays));
   const ps = await paletteState(page);
@@ -136,7 +140,7 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
   await pick("#wheelUnitAyahSelect", "5", 250, "Ayah 5");
   await pick("#wheelUnitTypeSelect", "surah", 250, "Whole Surah");
   await pick("#wheelUnitTypeSelect", "page", 250, "Page");
-  await pick("#wheelUnitNumSelect", "300", 400, "Page 300");
+  await pick("#wheelUnitNumSelect", "441", 400, "Page 441 (one of Surah 36's own pages)");
   check(`${tag} the palette stays open, Play on screen, through every choice (no reopening)`, steps.every((x) => x[1]), JSON.stringify(steps.filter((x) => !x[1])));
   const playsAfter = (await stillOpen()) ? await page.evaluate(() => { const before = window.__plays; document.getElementById("wheelUnitPlayBtn").click(); return window.__plays - before; }) : 0;
   check(`${tag} ...and Play is then pressed straight from the same open palette`, playsAfter >= 1, String(playsAfter));

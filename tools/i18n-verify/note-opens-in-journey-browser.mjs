@@ -77,6 +77,8 @@ for (const lang of ["en", "bn"]) for (const [width, height] of [[1440, 900], [39
   await P.click("#tabReadBtn"); await P.waitForTimeout(400);
   await ev(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await until("surah 2 words", () => ev(() => !!document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]')));
+  // UPDATED IN PLACE 29 Dec 2026: the words can be there before the āyah list is (8 options, then 286); an āyah chosen in between is lost.
+  await until("surah 2's whole āyah list", () => ev(() => document.getElementById("ayahSelect").options.length === 286));
   const gotoAyah = async (n) => { await ev((x) => { const el = document.getElementById("ayahSelect"); el.value = String(x); el.dispatchEvent(new Event("change", { bubbles: true })); }, n); await P.waitForTimeout(700); await kill(); };
   await gotoAyah(256);
 

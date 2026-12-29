@@ -106,7 +106,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await ctx.close();
   }
 }
-// ---- a Unit card's 📝 Note on a Juz, while the Read view is on an āyah: the card claims for the Juz, in subject_quran ----
+// ---- the Notes pane on a Juz, while the Read view is on an āyah: the card claims for the Juz, in subject_quran ----
 {
   const tag = "[en 1280 juz]";
   const ctx = await newContext(browser, { appLang: "en", banner: false, viewport: { width: 1280, height: 800 } });
@@ -120,18 +120,16 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
   await ev(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
   if (!(await ev(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
   await page.click("#tabReadBtn"); await page.waitForTimeout(600);
-  const unitType = (v) => ev((x) => { const s = document.getElementById("unitTypeSelect"); s.value = x; s.dispatchEvent(new Event("change", { bubbles: true })); }, v);
-  await unitType("juz"); await page.waitForTimeout(800);
-  await ev(() => document.getElementById("readUnitChip")?.click());
-  await page.waitForFunction(() => document.querySelector("[data-unit-card-note]"), null, { timeout: 8000 }).catch(() => {});
-  await unitType("ayah"); await page.waitForTimeout(800); // the Read view moves to an āyah; the card stays on Juz 1
-  await ev(() => document.querySelector("[data-unit-card-note]")?.click());
-  await page.waitForFunction(() => !document.getElementById("readNotePane")?.hidden, null, { timeout: 8000 }).catch(() => {});
+  // UPDATED IN PLACE 29 Dec 2026: the ONE Ayah view is locked to one āyah (the Owner, 14 Dec 2026), so the Read bar cannot be put on a Juz.
+  // And a Unit card's 📝 Note opens the Note window now, not this pane. Today's route to the pane on a Juz is the pane's own Study Unit picker.
+  await ev(() => document.getElementById("readNotesBtn").click());
+  await page.waitForFunction(() => { const p = document.getElementById("readNotePane"); return p && !p.hidden; }, null, { timeout: 8000 }).catch(() => {});
+  await ev(() => { const s = document.querySelector("[data-rnp-unit-select]"); if (s) { s.value = "juz"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForTimeout(500);
   await ev(() => document.querySelector('[data-rnp-tab="track"]')?.click());
   await page.waitForTimeout(600);
-  const src = await ev(() => decodeURIComponent(document.querySelector("#readNotePane iframe")?.getAttribute("src") ?? ""));
-  check(`${tag} the pane is on Juz 1 while the Read view is on an āyah`, /unit=juz:1&/.test(src), src.slice(0, 80));
+  const on = await ev(() => [document.querySelector("#readNotePane .rnp-title")?.textContent ?? "", document.getElementById("unitTypeSelect").value]); // the page inside is told by message, so its address can name the first unit
+  check(`${tag} the pane is on Juz 1 while the Read view is on an āyah`, /Juz 1$/.test(on[0]) && on[1] === "ayah", JSON.stringify(on));
   // The stub keeps its data still unless asked: apply writes, so the refreshed chunk carries the claim (harness lesson).
   await ev(() => { window.__stubApplyBatches = true; window.__stubRecordTxData = true; });
   const n0 = await ev(() => (window.__stubWriteData || []).length);

@@ -106,7 +106,8 @@ for (const [w, h] of [[1600, 1240], [1920, 1080], [1366, 768], [1280, 800], [900
   check(`${w}x${h}: window bottom (${m.win.bottom.toFixed(0)}) is above the dock (${m.dockTop.toFixed(0)}) and within 16px of it`,
     m.win.bottom <= m.dockTop + 0.5 && m.dockTop - m.win.bottom <= 16);
   check(`${w}x${h}: all ${m.controlCount} controls under the wheel are inside the window (lowest ${m.lowestControl.toFixed(0)} <= ${(m.section.bottom - 8).toFixed(0)})`,
-    m.controlCount >= 3 && m.lowestControl <= m.section.bottom - 8 + 0.5);
+    // UPDATED IN PLACE 29 Dec 2026: v15.00 (the one bar ABOVE the wheel) took the button rows from under it; one control is left there, so 1, not 3.
+    m.controlCount >= 1 && m.lowestControl <= m.section.bottom - 8 + 0.5);
   check(`${w}x${h}: the wheel (${m.wrapW.toFixed(0)}px) is the largest that fits: 12px more would not`, await growWouldOverflow(page));
   check(`${w}x${h}: no sideways page scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   check(`${w}x${h}: no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|net::/.test(e)).length === 0, errors.join(" | "));

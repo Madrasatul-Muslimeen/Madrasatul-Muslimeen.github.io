@@ -4,6 +4,7 @@
 //   --mutate=sametab ... the Track tab keeps the āyah wording whatever the unit is -> the tab-name checks fail by name.
 //   --mutate=ayahcard ... Record on a Juz opens the Āyah card again (parseAyahUnitKey reads "juz:5" as surah 5, āyah NaN) -> the Record check fails by name.
 //   --mutate=openingunit (Architect 103L) Record sends an opening to the Unit card -> the opening check fails by name.
+//   --mutate=panelock (29 Dec 2026) the pane's own answer in the ONE Ayah view (locked to one āyah, 14 Dec 2026) removed -> "choosing juz moves the pane" fails by name.
 //   --mutate=squeeze .... (Architect 103L) the picker's old flex rule (no wrap, 7rem) -> the "every unit name whole, tabs on one line" check fails at 320/390.
 // Run from the repository root with serve.js up:  node tools/i18n-verify/read-note-pane-units-browser.mjs
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -28,6 +29,11 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
     const src = fs.readFileSync("app/js/read-note-pane.js", "utf8"), a = '? t("Track this unit") : t("Track this āyah")';
     if (!src.includes(a)) throw new Error("mutation anchor missing: sametab");
     await r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: src.replace(a, '? t("Track this āyah") : t("Track this āyah")') });
+  });
+  if (MUTATE === "panelock") await ctx.route("**/app/quranrevival.html*", async (r) => {
+    const src = fs.readFileSync("app/quranrevival.html", "utf8"), a = 'if (type !== "ayah" && oneAyahLocked()) {';
+    if (!src.includes(a)) throw new Error("mutation anchor missing: panelock");
+    await r.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: src.replace(a, "if (false) {") });
   });
   if (MUTATE === "ayahcard") await ctx.route("**/app/quranrevival.html*", async (r) => {
     const src = fs.readFileSync("app/quranrevival.html", "utf8"), a = '        if (!/^(ayah|opening):/.test(u.unitKey)) { openUnitCard(u.unitKey); backToReadNotes(u, "track"); return; }';
@@ -65,6 +71,8 @@ for (const lang of ["en", "bn"]) for (const width of [320, 390, 1280]) {
       await P.selectOption("[data-rnp-unit-select]", type); await P.waitForTimeout(700);
       const b = await sel();
       check(`${tag} choosing ${type} moves the pane to that unit (picker follows, pane named for it)`, b.value === type && want.test(b.title), JSON.stringify(b));
+      const under = await P.evaluate(() => [document.getElementById("unitTypeSelect").value, document.getElementById("ayahSelect").value].join());
+      check(`${tag} MUTATION TARGET (panelock): ...and the ONE Ayah view under it stays on 2:256`, under === "ayah,256", under);
     }
     // Architect 103L's follow-up: the Track tab must name the unit the picker put the pane on, and its three actions must work there.
     await P.selectOption("[data-rnp-unit-select]", "juz"); await P.waitForTimeout(700);
