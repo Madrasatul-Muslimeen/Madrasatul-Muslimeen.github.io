@@ -23,6 +23,8 @@
 // branch), earmarked for whenever that drill-down gets built, not dead
 // code.
 
+import { blockOfSlice, blockRadii } from "./wheel-blocks.js";
+
 // Six on the ramp, Not Applicable off it entirely (I7, Architecture s5 —
 // "Achieved and Mastered must be visibly distinct: adjacent colours are
 // indistinguishable on a small wheel segment"). Mastered is a different hue
@@ -466,11 +468,13 @@ function renderWheelRing(cx, cy, rInner, rOuter, ratio) {
  * had (byte-for-byte: `rOuter` is computed identically to before when this
  * option is absent).
  */
-export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, centerLabel, centerSub, ring = null, roomForNumbers = false, uprightNumbers = null } = {}) {
+export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, centerLabel, centerSub, ring = null, roomForNumbers = false, uprightNumbers = null, blocks = null } = {}) {
   const cx = size / 2, cy = size / 2;
   const ringMargin = ring ? 14 : 0;
-  const rOuter = size / 2 - 4 - ringMargin;
-  const rInner = rOuter * 0.5;
+  const rFull = size / 2 - 4 - ringMargin;
+  const rInner = rFull * 0.5;
+  const { rOuter, slice0 } = blockRadii(blocks, rInner, rFull);
+  if (blocks) blocks = { ...blocks, seq: ++blockSeq };
   const labelOffset = Math.max(10, rOuter * 0.065);
   const upright = [];
   const n = items.length || 1;
@@ -482,16 +486,20 @@ export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, 
       const start = i * anglePer;
       const end = start + anglePer - Math.min(1.2, anglePer * 0.08);
       const mid = (start + end) / 2;
-      const fill = entry.fill ?? STATUS_COLORS[entry.statusId] ?? STATUS_COLORS.not_started;
+      const inBlock = blockOfSlice(blocks, i);
+      // a slice not started yet takes its block's soft colour; progress colours are never changed
+      const tinted = inBlock && (blocks.style === "tint" || blocks.style === "band") && (entry.statusId ?? "not_started") === "not_started" && !entry.fill;
+      const fill = entry.fill ?? (tinted ? (inBlock.light ? inBlock.group.lightTint : inBlock.group.tint) : STATUS_COLORS[entry.statusId] ?? STATUS_COLORS.not_started);
       const rot = ringNumberRotation(mid);
       const lp = polarToCartesian(cx, cy, rOuter + labelOffset, mid);
       if (uprightNumbers) upright.push({ angle: mid, text: entry.number ?? entry.key });
-      const numText = uprightNumbers ? "" : `<text class="wheel-seg-num" x="${lp.x}" y="${lp.y}" text-anchor="middle" transform="rotate(${rot} ${lp.x} ${lp.y})" style="pointer-events:none">${entry.number ?? entry.key}</text>`;
+      const numColour = inBlock && blocks.style !== "ring" ? ` style="pointer-events:none;fill:${inBlock.group.color}"` : ` style="pointer-events:none"`;
+      const numText = uprightNumbers ? "" : `<text class="wheel-seg-num" x="${lp.x}" y="${lp.y}" text-anchor="middle" transform="rotate(${rot} ${lp.x} ${lp.y})"${numColour}>${entry.number ?? entry.key}</text>`;
       const lines = Array.isArray(entry.sliceLines) ? entry.sliceLines.filter(Boolean) : [];
       const arabicLineCount = Math.max(0, Number(entry.sliceArabicLines) || 0);
       let bodyText = "";
       if (lines.length) {
-        const midR = (rInner + rOuter) / 2;
+        const midR = (slice0 + rOuter) / 2;
         const p = polarToCartesian(cx, cy, midR, mid);
         const firstDy = -((lines.length - 1) / 2) * sliceLineHeightEm;
         const tspans = lines
@@ -511,14 +519,14 @@ export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, 
       const progress = Number(entry.progress);
       if (Number.isFinite(progress) && progress > 0) {
         const depth = Math.max(0.06, Math.min(1, progress));
-        const rTo = rInner + (rOuter - rInner) * depth;
-        progressPath = `<path class="wheel-seg-progress" d="${segmentPath(cx, cy, rInner, rTo, start, end)}" fill="${entry.progressFill ?? STATUS_COLORS.mastered}" style="pointer-events:none"></path>`;
+        const rTo = slice0 + (rOuter - slice0) * depth;
+        progressPath = `<path class="wheel-seg-progress" d="${segmentPath(cx, cy, slice0, rTo, start, end)}" fill="${entry.progressFill ?? STATUS_COLORS.mastered}" style="pointer-events:none"></path>`;
       }
       // Issue #385 -- opt-in short name along the slice (callers pass
       // `shortLabel` only while the Names toggle is on).
-      const sliceD = segmentPath(cx, cy, rInner, rOuter, start, end);
+      const sliceD = segmentPath(cx, cy, slice0, rOuter, start, end);
       const nameText = entry.shortLabel
-        ? sliceNameMarkup({ cx, cy, r0: rInner, r1: rOuter, angle: mid, arcDeg: end - start, text: entry.shortLabel, clipD: sliceD })
+        ? sliceNameMarkup({ cx, cy, r0: slice0, r1: rOuter, angle: mid, arcDeg: end - start, text: entry.shortLabel, clipD: sliceD })
         : "";
       return `<path class="wheel-seg" data-key="${entry.key}" d="${sliceD}" fill="${fill}"><title>${entry.title}</title></path>
       ${progressPath}${numText}${bodyText}${nameText}`;
@@ -533,10 +541,43 @@ export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, 
   return `<svg class="mastery-wheel" viewBox="${vb}" width="${size}" height="${size}" data-number-room="${pad}">
     <defs>${naHatchDefs()}</defs>
     ${ringMarkup}
-    ${segments}${uprightNumbers ? uprightNumbersMarkup(upright, { cx, cy, r0: rOuter + ringMargin, minPx: uprightNumbers.minPx ?? 11 }) : ""}
+    ${segments}${blockMarkup(blocks, { cx, cy, rInner, rOuter, anglePer })}${uprightNumbers ? uprightNumbersMarkup(upright, { cx, cy, r0: rOuter + ringMargin, minPx: uprightNumbers.minPx ?? 11 }) : ""}
     ${centerLabelMarkup(cx, cy, rInner, { centerArabic, centerRef, centerLabel, centerSub })}
   </svg>`;
 }
+
+/** The marked blocks' own drawing (wheel-blocks.js): arcs, curved names and brackets, over or outside the slices. Opt-in:
+ *  a wheel drawn without `blocks` is byte-for-byte what it was. */
+function blockMarkup(blocks, { cx, cy, rInner, rOuter, anglePer }) {
+  if (!blocks) return "";
+  const at = (deg, r) => { const p = polarToCartesian(cx, cy, r, deg); return `${p.x.toFixed(2)} ${p.y.toFixed(2)}`; };
+  const arc = (a, b, r, rev) => {
+    const big = b - a > 180 ? 1 : 0;
+    return rev ? `M ${at(b, r)} A ${r} ${r} 0 ${big} 0 ${at(a, r)}` : `M ${at(a, r)} A ${r} ${r} 0 ${big} 1 ${at(b, r)}`;
+  };
+  const { style } = blocks;
+  return blocks.groups.map((g, k) => {
+    const a = g.from * anglePer + 0.4, b = (g.to + 1) * anglePer - 0.8, mid = (a + b) / 2;
+    const rev = mid > 95 && mid < 265; // the text is turned over on the lower half so it reads upright
+    const id = `wheel-block-${blocks.seq}-${k}`;
+    const name = (r, size, colour, text) => `<path id="${id}" d="${arc(a, b, r, rev)}" fill="none"/><text class="wheel-block-name" font-size="${size}" font-weight="700" fill="${colour}" style="pointer-events:none"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${text}</textPath></text>`;
+    const band = (r0, r1, colour, from = a, to = b) => `<path class="wheel-block-band" data-block="${g.key}" d="${segmentPath(cx, cy, r0, r1, from, to)}" fill="${colour}" style="pointer-events:none"></path>`;
+    // the lighter part of a block is shaded lighter in the same band, in every style
+    const lightPart = (r0, r1) => (g.light && g.light[1] >= g.light[0] && g.lightColor !== g.color
+      ? band(r0, r1, g.lightColor, g.light[0] * anglePer, (g.light[1] + 1) * anglePer - 0.4) : "");
+    if (style === "band") return band(rOuter + 21, rOuter + 34, g.color) + lightPart(rOuter + 21, rOuter + 34) + name(rev ? rOuter + 30.5 : rOuter + 24.5, 8, "#111a2b", g.outer);
+    if (style === "bracket") {
+      const r = rOuter + 19;
+      const line = `<path class="wheel-block-bracket" data-block="${g.key}" d="M ${at(a, r - 4)} L ${at(a, r)} A ${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${at(b, r)} L ${at(b, r - 4)}" stroke="${g.color}" stroke-width="2.5" fill="none" style="pointer-events:none"></path>`;
+      return line + name(rev ? rOuter + 28 : rOuter + 22, 7.5, g.color, g.outer);
+    }
+    const r0 = rInner + 1, r1 = rInner + 15.5;
+    const edge = style === "tint" ? `<path d="${arc(a, b, rOuter + 1.5, false)}" stroke="${g.color}" stroke-width="2.5" fill="none" style="pointer-events:none"></path>` : "";
+    return band(r0, r1, g.color) + lightPart(r0, r1) + name(rev ? r0 + 10.5 : r0 + 5, 7.5, "#111a2b", g.inner) + edge;
+  }).join("");
+}
+
+let blockSeq = 0;
 
 /**
  * Issue #352 -- a wheel of concentric RINGS (decisions 21–24). `rings` is an
@@ -549,20 +590,22 @@ export function renderScopedWheel(items, { size = 360, centerArabic, centerRef, 
  * ring was tapped. `numbers` ([{ angle, text }]) prints outside the outer
  * ring the way renderScopedWheel prints its slice numbers.
  */
-export function renderRingWheel(rings, { size = 360, centerArabic, centerRef, centerLabel, centerSub, ring = null, numbers = null, names = null, roomForNumbers = false, uprightNumbers = null } = {}) {
+export function renderRingWheel(rings, { size = 360, centerArabic, centerRef, centerLabel, centerSub, ring = null, numbers = null, names = null, roomForNumbers = false, uprightNumbers = null, blocks = null } = {}) {
   const cx = size / 2, cy = size / 2;
   const ringMargin = ring ? 14 : 0;
-  const rOuter = size / 2 - 4 - ringMargin;
-  const rInner = rOuter * 0.5;
+  const rFull = size / 2 - 4 - ringMargin;
+  const rInner = rFull * 0.5;
+  const { rOuter, slice0 } = blockRadii(blocks, rInner, rFull);
+  if (blocks) blocks = { ...blocks, seq: ++blockSeq };
   const labelOffset = Math.max(10, rOuter * 0.065);
   const count = rings.length || 1;
-  const band = (rOuter - rInner) / count;
+  const band = (rOuter - slice0) / count;
   const radialGap = Math.min(0.8, band * 0.08);
 
   const arcs = rings
     .map((arcsInRing, k) => {
-      const r0 = rInner + k * band + (k === 0 ? 0 : radialGap);
-      const r1 = rInner + (k + 1) * band - (k === count - 1 ? 0 : radialGap);
+      const r0 = slice0 + k * band + (k === 0 ? 0 : radialGap);
+      const r1 = slice0 + (k + 1) * band - (k === count - 1 ? 0 : radialGap);
       return arcsInRing
         .map((entry) => {
           if (!(entry.a1 > entry.a0)) return "";
@@ -585,7 +628,7 @@ export function renderRingWheel(rings, { size = 360, centerArabic, centerRef, ce
   // Issue #385 -- `names` ([{ angle, arcDeg, text }]) writes each Approach's
   // short name across the whole band of rings, halo'd so it reads over them.
   const nameMarkup = (names ?? [])
-    .map(({ angle, arcDeg, text }) => sliceNameMarkup({ cx, cy, r0: rInner, r1: rOuter, angle, arcDeg, text }))
+    .map(({ angle, arcDeg, text }) => sliceNameMarkup({ cx, cy, r0: slice0, r1: rOuter, angle, arcDeg, text }))
     .join("");
 
   const ringMarkup = ring ? renderWheelRing(cx, cy, rOuter + 4, rOuter + ringMargin - 2, ring.ratio) : "";
@@ -601,6 +644,7 @@ export function renderRingWheel(rings, { size = 360, centerArabic, centerRef, ce
     ${ringMarkup}
     ${arcs}
     ${nameMarkup}
+    ${blockMarkup(blocks, { cx, cy, rInner, rOuter, anglePer: names?.length || numbers?.length ? 360 / (numbers?.length || names.length) : 0 })}
     ${nums}${uprightNumbers && numbers?.length ? uprightNumbersMarkup(numbers, { cx, cy, r0: rOuter + ringMargin, minPx: uprightNumbers.minPx ?? 11 }) : ""}
     ${centerLabelMarkup(cx, cy, rInner, { centerArabic, centerRef, centerLabel, centerSub })}
   </svg>`;

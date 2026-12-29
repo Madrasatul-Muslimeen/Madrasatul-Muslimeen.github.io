@@ -7103,7 +7103,7 @@
            exactly like #noteView's own. -->
       <div id="wheelPopupView">
         <div id="wheelPopupTitleBar" class="note-popup-titlebar">
-          <span class="note-popup-title"><span class="wheel-title-main">Mastery Wheel</span><span class="wheel-title-sep" aria-hidden="true"></span><span class="wheel-title-approach" data-approach-list-title>Quran Approaches - 40 Ways</span></span>
+          <span class="note-popup-title"><span class="wheel-title-main">Mastery Wheel</span><span class="wheel-title-sep" aria-hidden="true"></span><span class="wheel-title-approach" data-approach-list-title>Quran Approaches - 50 Ways</span></span>
           <span id="wheelKindTitleSlot" class="wheel-kind-title-slot"></span><!-- J48 round 3: the switch, on a computer -->
           <div class="note-popup-titlebar-actions">
             <button type="button" id="wheelPopupMaximizeBtn" title="Maximize" aria-pressed="false">⬜</button>
@@ -7117,7 +7117,7 @@
              (fitted to one line by fitWheelHeading()), and the three action
              buttons are one row under the wheel (#wheelIntroSettled). The
              separator is decision 36's line-or-dot, picked at random. -->
-        <h2 class="wheel-heading"><span class="wheel-title-main">Mastery Wheel</span><span class="wheel-title-sep" aria-hidden="true"></span><span id="approachListCapsule" class="wheel-title-approach" data-approach-list-title>Quran Approaches - 40 Ways</span></h2>
+        <h2 class="wheel-heading"><span class="wheel-title-main">Mastery Wheel</span><span class="wheel-title-sep" aria-hidden="true"></span><span id="approachListCapsule" class="wheel-title-approach" data-approach-list-title>Quran Approaches - 50 Ways</span></h2>
         <!-- 27 Sep 2026, owner: "The width of the capsules are different.
              make them similar (like the width of the 'approach the Quran...')."
              The heading's own "My Status" button (v08.92, there only to save a
@@ -7434,6 +7434,13 @@
                  its own: measured, its own row pushed the Approach list 46px
                  down and cost a row of it on 390/412px phones. -->
             <button type="button" id="wheelNamesBtn" class="wheel-look-btn wheel-names-btn" aria-pressed="true" aria-label="Approach names on the wheel">Names</button>
+          </div>
+          <!-- The Owner, 29 Dec 2026: how the two blocks are marked (wheel-blocks.js). Shown only for a catalogue that has them. -->
+          <div id="wheelBlocksSwitch" class="wheel-look-switch" role="group" aria-label="How the blocks are marked" hidden>
+            <button type="button" class="wheel-look-btn" data-wheel-blocks="tint" aria-pressed="true">Soft colour</button>
+            <button type="button" class="wheel-look-btn" data-wheel-blocks="band" aria-pressed="false">Outer band</button>
+            <button type="button" class="wheel-look-btn" data-wheel-blocks="bracket" aria-pressed="false">Bracket</button>
+            <button type="button" class="wheel-look-btn" data-wheel-blocks="ring" aria-pressed="false">Inner ring</button>
           </div>
           </div>
           <div class="wheel-drawer-panel" data-wheel-drawer-panel="legend" hidden>
@@ -9052,7 +9059,7 @@
       getQuranLastSession, setQuranLastSession,
       getExploreJuzView, setExploreJuzView,
       getExploreQuranView, setExploreQuranView,
-      getWheelLook, setWheelLook, getWheelShow, setWheelShow, getWheelNames, setWheelNames,
+      getWheelLook, setWheelLook, getWheelShow, setWheelShow, getWheelNames, setWheelNames, getWheelBlocks, setWheelBlocks,
       getMarkWordsMode, setMarkWordsMode, markWordsShows,
       getMushafTajweedFontOn, setMushafTajweedFontOn,
       getEndOfUnitPromptOn, setEndOfUnitPromptOn,
@@ -9090,6 +9097,7 @@
     // independently, same as when they were two separate page loads.
     showBootSplash(() => showQuranSplash());
     import { renderWheelLegend, renderScopedWheel, attachScopedWheelClickHandler, renderWheelSidebar, attachWheelSidebarClickHandler, attachWheelSectionToggles, setWheelSectionOpen, wrapWheelLabel, wordTotalRampColor, STATUS_COLORS, renderRingWheel, attachRingWheelClickHandler, fitUprightNumbers } from "./js/mastery-wheel.js";
+    import { wheelBlocks, BLOCK_STYLES } from "./js/wheel-blocks.js";
     import { countStatuses, describeCounts, renderAllApproachesWheel } from "./js/explore-all-approaches.js";
     // Issue #352 -- "Every unit on the wheel" (Owner decisions 21-24).
     import { ayahIndexer, rowSpan, spanToCoverage, textWeigher, layoutRing, clipSpan, LANDING_RING_ORDER } from "./js/unit-rings.js";
@@ -12486,6 +12494,7 @@
       dropWheelPaintCopy();
       syncWheelKindSwitch();
       wheelStageWrapEl?.classList.toggle("wheel-marks", wheelKind === "marks"); // J03 K2: the Marks wheel is never veiled (no Approach to pick)
+      if (wheelKind !== "approaches" && wheelBlocksSwitchEl) wheelBlocksSwitchEl.hidden = true;
       if (wheelKind === "vocab") { renderVocabWheel(); return; }
       if (wheelKind === "marks") { renderMarksWheel(); return; }
       if (!quranTrackables.length || !currentSurahData) {
@@ -12548,6 +12557,7 @@
         wheelContainer.innerHTML = renderScopedWheel(items, {
           centerArabic: "",
           centerRef: "",
+          blocks: landingWheelBlocks(),
         });
       }
       // Real wheel content now exists, so #wheelStageWrap is finally at its
@@ -12684,7 +12694,7 @@
         const oldPalette = document.querySelector('[data-bar-palette="wheelUnit"]');
         if (oldPalette) [...oldPalette.children].forEach((c) => unitP.append(c));
         // Know Your Status: which wheel, how it looks, and the full status card.
-        statusP.append(wheelKindRowEl, document.getElementById("wheelLookSwitch"));
+        statusP.append(wheelKindRowEl, document.getElementById("wheelLookSwitch"), document.getElementById("wheelBlocksSwitch"));
         const card = document.createElement("button");
         card.type = "button"; card.id = "wbStatusCardBtn"; card.className = "wheel-look-btn wheel-bar-status-card";
         card.textContent = t("Open my full status");
@@ -13133,7 +13143,7 @@
       const names = getWheelNames()
         ? quranTrackables.map((tr, i) => ({ angle: i * anglePer + (anglePer - gap) / 2, arcDeg: anglePer - gap, text: wheelShortLabel(tr) }))
         : null;
-      wheelContainer.innerHTML = renderRingWheel(rings, { centerArabic: "", centerRef: "", numbers, names });
+      wheelContainer.innerHTML = renderRingWheel(rings, { centerArabic: "", centerRef: "", numbers, names, blocks: landingWheelBlocks() });
       attachRingWheelClickHandler(wheelContainer, (key) => { landingRingPickedId = key; renderWheel(); });
 
       const picked = quranTrackables.find((tr) => tr.id === landingRingPickedId);
@@ -13328,6 +13338,21 @@
       btn.addEventListener("click", () => { setWheelLook(btn.dataset.wheelLook); applyWheelLook(); });
     });
     applyWheelLook();
+
+    // The two marked blocks (the Owner, 29 Dec 2026): found by the Approaches' own names; the switch shows only when they are there.
+    const wheelBlocksSwitchEl = document.getElementById("wheelBlocksSwitch");
+    function landingWheelBlocks() {
+      const blocks = wheelBlocks(quranTrackables, getWheelBlocks(), {
+        reasoning: [t("Critical Reasoning"), t("Qur'an calls for Critical Reasoning")],
+        scholars: [t("Scholars of the eras"), t("Scholars in different eras")],
+      });
+      if (wheelBlocksSwitchEl) wheelBlocksSwitchEl.hidden = !blocks || wheelKind !== "approaches";
+      wheelBlocksSwitchEl?.querySelectorAll("[data-wheel-blocks]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wheelBlocks === getWheelBlocks())));
+      return blocks;
+    }
+    wheelBlocksSwitchEl?.querySelectorAll("[data-wheel-blocks]").forEach((btn) => {
+      btn.addEventListener("click", () => { setWheelBlocks(btn.dataset.wheelBlocks); renderWheel(); });
+    });
 
     // Issue #385 -- Names On/Off. The short name printed along an Approach
     // slice, or "" while Names is off (mastery-wheel.js prints nothing then).
