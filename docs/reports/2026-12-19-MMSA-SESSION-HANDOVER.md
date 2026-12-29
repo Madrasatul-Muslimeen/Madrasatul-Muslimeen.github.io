@@ -214,3 +214,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.12** (2026-12-29): the Notes pane unit picker in the ONE Ayah view.
 - **v18.13** (2026-12-29): the Mastery Wheel's two marked blocks.
 - **v18.14** (2026-12-29): the attempts report, this week and this month.
+- **v18.15** (2026-12-29): end-of-unit prompt in Read on, old red tests traced.
