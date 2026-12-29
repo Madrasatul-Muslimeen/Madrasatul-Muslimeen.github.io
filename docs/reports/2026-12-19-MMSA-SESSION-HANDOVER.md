@@ -14,24 +14,24 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (28 Dec 2026, about 11:40 UTC)
+## Where things stand (29 Dec 2026, about 00:30 UTC)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** is release PR #2258; read `main` for whether it is merged. **Next free version: 18.10** (re-read `main`).
-- **Architect:** `session_01PL2xbMp7z3FDcoxFFnzxcK` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** 📌 QR Lead 38 (successor of Lead 37, `session_01PL2xbMghjzQn2GPad86cKC`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** is release PR #2262; read `main` for whether it is merged. **Next free version: 18.12** (re-read `main`).
+- **Architect:** `session_01PL2xbKpNZ3HeuCoke7oxht` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **Leads:** 📌 QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
-## Job register (every open job; updated 28 Dec 2026, about 11:40 UTC)
+## Job register (every open job; updated 29 Dec 2026, about 00:30 UTC)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 38 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09 | 1d (story, reflect, derive, ruling, share, live, numbers, scholar), QR Lead 38, from `main` once v18.09 is in; nothing built yet. Add there: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 39 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards; still to add: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 38 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
-| J196 attempt counting | QR Lead 38 | stage 3 v17.66; listening count v18.07 (#2255) | Related and Connected on Unit cards, then weekly and monthly reports |
-| J195 editable titles | QR Lead 38 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
-| J179 | QR Lead 38 | released v17.65 | the Owner's phone check |
+| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 39 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
+| J196 attempt counting | QR Lead 39 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262) | weekly and monthly reports |
+| J195 editable titles | QR Lead 39 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
+| J179 | QR Lead 39 | released v17.65 | the Owner's phone check |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
@@ -41,7 +41,7 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. #2258 (v18.09; it holds #2256). Auto mode blocks the merge command each time: run it as
+1. #2262 (v18.11; it holds #2261). Auto mode blocks the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
@@ -210,3 +210,5 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.07** (2026-12-28): J196: listening is counted.
 - **v18.08** (2026-12-28): Approach Card tools 1c.
 - **v18.09** (2026-12-28): Revise again.
+- **v18.10** (2026-12-29): Approach Card tools 1d.
+- **v18.11** (2026-12-29): Related and Connected on the Unit cards.
