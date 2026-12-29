@@ -25762,3 +25762,5 @@ Not faults, tests updated with the reason in each file: most chose a Range, Ruku
 ## v18.17 — 29 Dec 2026 (Sydney) — the Mastery Wheel's numbers stay on the screen (#2272)
 
 QR Lead 40, #2271. The slice numbers hang about 3.4% of the wheel's width past each side of its drawing, so a wheel as wide as the screen lost them: 4px off both edges at 390px, 5px at 412 and 430px, 10px at 600px (more with 47 Approaches). The landing wheel is now at most 93vw wide (phone and tablet rules); 320 to 360px and 768px up are unchanged, measured at ten widths. `wheel-blocks-browser` checks that every number is on the screen, and that there are numbers to check.
+
+Also in #2271: on a phone the cached wheel picture shown at start-up stood 20px lower than the real wheel, so it jumped. The toolbox row under the wheel was empty until the page had loaded; its 40px are now held from the first paint (`html.zab-reserve #wheelDrawerRow`, below 768px). `startup-paint-browser` had 2 failures on main for this. The settled page is unchanged.

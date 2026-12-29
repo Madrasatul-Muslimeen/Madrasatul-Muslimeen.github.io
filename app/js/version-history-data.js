@@ -4,7 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
-  {"v": "18.17", "date": "29 Dec 2026", "lines": ["The numbers around the Mastery Wheel no longer run off the sides of a phone or tablet."]},
+  {"v": "18.17", "date": "29 Dec 2026", "lines": ["The numbers around the Mastery Wheel no longer run off the sides of a phone or tablet.", "On a phone, the wheel no longer jumps as the app opens."]},
   {"v": "18.16", "date": "29 Dec 2026", "lines": ["In the Mushaf, the next and previous āyah buttons (◂ ▸) now go one āyah at a time, and on to the next page. Before, they could skip an āyah and then stop moving.", "On phones, in Read on: an āyah's status marks no longer cover its switch, and the āyah card stays on the screen with very large text.", "In full screen on a small phone the bar is one row, and the words in the ⋮ menu are no longer broken on a very small phone."]},
   {"v": "18.15", "date": "29 Dec 2026", "lines": ["In Read on, the \"How did it go?\" question is back at the end of the Range, Rukuʿ, Page, Juz or Sūrah you chose. Tap Learning, Practising or Achieved to record it. Switch it off in Study Options (End-of-unit prompt).", "With very large text on a tablet or computer, the list of Approaches on the first screen can be reached again."]},
   {"v": "18.14", "date": "29 Dec 2026", "lines": ["See how many Approaches and words you worked on, this week or this month.", "Open Your last reads in the Surah list, then tap Attempts report."]},
