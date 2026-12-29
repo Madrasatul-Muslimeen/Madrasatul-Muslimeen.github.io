@@ -117,7 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
-  { v: "18.16", date: "29 Dec 2026", lines: ["In the Mushaf, the next and previous āyah buttons (◂ ▸) now go one āyah at a time, and on to the next page. Before, they could skip an āyah and then stop moving.", "On phones: with very large text the āyah card in Read on stays on the screen, and the words in the ⋮ menu are no longer broken on a very small phone."] },
+  { v: "18.16", date: "29 Dec 2026", lines: ["In the Mushaf, the next and previous āyah buttons (◂ ▸) now go one āyah at a time, and on to the next page. Before, they could skip an āyah and then stop moving.", "On phones, in Read on: an āyah's status marks no longer cover its switch, and the āyah card stays on the screen with very large text.", "In full screen on a small phone the bar is one row, and the words in the ⋮ menu are no longer broken on a very small phone."] },
   { v: "18.15", date: "29 Dec 2026", lines: ["The User Guide now opens inside QuranRevival.", "With very large text on a tablet or computer, the list of Approaches on the first screen can be reached again."] },
   { v: "18.14", date: "29 Dec 2026", lines: ["See how many Approaches and words you worked on, this week or this month.", "Open Your last reads in the Surah list, then tap Attempts report."] },
   { v: "18.13", date: "29 Dec 2026", lines: ["The Mastery Wheel now marks two groups of Approaches: Critical Reasoning, and the Scholars of the eras.", "Choose how they are marked (Soft colour, Outer band, Bracket or Inner ring) under Know Your Status on the wheel."] },
