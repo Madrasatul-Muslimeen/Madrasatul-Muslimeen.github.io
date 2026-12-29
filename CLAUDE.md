@@ -336,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.11 on `main`** (29 Dec 2026, Sydney; #2262, holding #2261). PCF MSA J196: the Page, Rukuʿ, Sūrah, Range, Juz and Ḥizb cards have a section "Related and Connected": the hadith that quote the unit's āyāt and the āyāt the reader's own Notes and folders connect to it (Juz and Ḥizb: counts per sūrah). Loaded only when opened. No Rules change. Next for J196: weekly and monthly reports.
+**Current milestone: v18.12 on `main`** (29 Dec 2026, Sydney; #2265, holding #2264). Two faults found behind older red suites: in the ONE Ayah view the Notes pane's Study Unit picker did nothing for any unit but āyah (now the pane moves to the unit and the reading screen stays), and the Mastery Wheel's "Choose a Unit" panel stayed open after Read or Play. Older suites brought to today's routes. No Rules change.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

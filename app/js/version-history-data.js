@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.12", "date": "29 Dec 2026", "lines": ["In the ONE Āyah view, the Notes pane can move to a Range, Sūrah, Rukuʿ, Juz, Ḥizb or Page again, and your reading stays on its āyah.", "On the Mastery Wheel, Choose a Unit closes by itself after you press Read or Play."]},
   {"v": "18.11", "date": "29 Dec 2026", "lines": ["Page, Rukuʿ, Sūrah, Juz and Ḥizb cards now have a Related and Connected part. It shows the hadith that quote their āyāt, and the āyāt your own Notes connect to them.", "Tap one to open it. A Back button brings you back to the card."]},
   {"v": "18.10", "date": "29 Dec 2026", "lines": ["Eight more kinds of Approach now have their own tools on the Approach Card: Story, Reflect, Derive, Ruling, Share, Live, Numbers and Scholar.", "Choose a question or write your one action, and it becomes the title of your note. Study Next is on the Ruling and Scholar cards, and Numbers counts the words of the āyah."]},
   {"v": "18.09", "date": "28 Dec 2026", "lines": ["The Approach Card's Hifz part now has Revise again: choose tomorrow, 3 days, a week or a month, and the card keeps and shows that date. It is a note to yourself; it does not send a reminder."]},

@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, about 00:30 UTC)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** is release PR #2262; read `main` for whether it is merged. **Next free version: 18.12** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** is release PR #2265; read `main` for whether it is merged. **Next free version: 18.13** (re-read `main`).
 - **Architect:** `session_01PL2xbKpNZ3HeuCoke7oxht` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -41,7 +41,7 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. #2262 (v18.11; it holds #2261). Auto mode blocks the merge command each time: run it as
+1. #2265 (v18.12; it holds #2264), then #2263 (Mastery Wheel blocks, reviewed 29 Dec; regenerate the offline files). Auto mode blocks the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
@@ -212,3 +212,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.09** (2026-12-28): Revise again.
 - **v18.10** (2026-12-29): Approach Card tools 1d.
 - **v18.11** (2026-12-29): Related and Connected on the Unit cards.
+- **v18.12** (2026-12-29): the Notes pane unit picker in the ONE Ayah view.
