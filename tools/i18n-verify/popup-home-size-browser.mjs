@@ -54,6 +54,8 @@ async function toRead(P) {
   await P.click("#tabReadBtn"); await P.waitForTimeout(500);
   await P.evaluate(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]'), null, { timeout: 15000 });
+  // UPDATED IN PLACE 29 Dec 2026: the words can be there before the āyah list is (8 options, then 286); an āyah chosen in between is lost.
+  await P.waitForFunction(() => document.getElementById("ayahSelect").options.length === 286, null, { timeout: 15000 });
   await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "18"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await P.waitForTimeout(800); await clean(P);
 }
@@ -111,7 +113,9 @@ for (const lang of ["en", "bn"]) {
   check(`${tag} the Read list has a 40px ← Back`, rcBack && rcBack.h >= 39.5 && /←/.test(rcBack.text), JSON.stringify(rcBack));
   await P.click("#readContentsBackBtn"); await P.waitForTimeout(300);
   check(`${tag} ...which closes it, back on the landing screen`, await P.evaluate(() => document.getElementById("readContentsMount").hidden && document.getElementById("wheelPopupView").getBoundingClientRect().width > 0));
-  await P.evaluate(() => [...document.querySelectorAll("#wheelPopupView button")].find((x) => /Know Your Status|আপনার অবস্থা/.test(x.textContent) && x.getBoundingClientRect().width)?.click()); await P.waitForTimeout(1000);
+  await P.evaluate(() => [...document.querySelectorAll("#wheelPopupView button")].find((x) => /Know Your Status|আপনার অবস্থা/.test(x.textContent) && x.getBoundingClientRect().width)?.click()); await P.waitForTimeout(300);
+  // UPDATED IN PLACE 29 Dec 2026: since v15.00 (the one bar above the wheel) Know Your Status opens a panel, and the card is its "Open my full status".
+  await P.click("#wbStatusCardBtn"); await P.waitForTimeout(1000);
   check(`${tag} Know Your Status opens at that rect`, same(await R(P, "#myStatusCard"), home), JSON.stringify(await R(P, "#myStatusCard")));
   const kysBack = await P.evaluate(() => { const b = document.getElementById("myStatusBackBtn"); const r = b?.getBoundingClientRect(); return r ? r.height : 0; });
   check(`${tag} Know Your Status has a 40px ← Back`, kysBack >= 39.5, String(kysBack));

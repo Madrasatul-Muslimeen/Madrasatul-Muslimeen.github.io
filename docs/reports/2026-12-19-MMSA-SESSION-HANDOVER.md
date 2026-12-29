@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, about 00:30 UTC)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** is release PR #2262; read `main` for whether it is merged. **Next free version: 18.12** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** is release PR #2265; read `main` for whether it is merged. **Next free version: 18.13** (re-read `main`).
 - **Architect:** `session_01PL2xbKpNZ3HeuCoke7oxht` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -36,12 +36,12 @@ Update this file at the end of each job and before you stop.
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | Looked at on 28 Dec: **no app fault found so far, the tests are out of date.** Fixed in v18.08/09: `journey-note-pane` ("Move to…" works), `ayah-action-sheet-boundary`, `note-view-decoupled`, one of 4 in `study-note-boundary`. Still red: `note-opens-in-journey-browser` (the ⋮ sheet does say Notes; the test clicks an old route), `unit-card-browser` (end-of-unit markers do show; the test's range route is old), `global-approach-card-browser` (looks for the old pull-down), `study-note-boundary` and `journey-map-boundary` (page lists older than offline notes and Hadith's notes: audit, then re-pin), `study-note-binding` (unit list lacks dua), wheel-unit-go, popup-home-size, wheel-fill 5, wheel-centre 5 (320px), pane-approach-card 3 (Juz), `read-note-pane-units-browser`, qr-landing-large-text, QR links-browser 1 | update each test to today's route, with a reason |
+| Red on main, all older than v18 | Architect | **29 Dec: two real app faults were behind them, both fixed:** in the ONE Ayah view the Notes pane's unit picker did nothing for any unit but āyah (`read-note-pane-units` 38 red), and the wheel's "Choose a Unit" panel stayed open after Read / Play (`wheel-unit-go`). Green now: `read-note-pane-units` 98, `wheel-unit-go` (`--only=en390`), `wheel-fill` 46, `pane-approach-card` 21, `note-opens-in-journey` 44 (the test chose its āyah before the sūrah's āyah list was ready). `wheel-centre` is only slow (146 pass before a 110 s limit). Fixed on 28 Dec: `journey-note-pane`, `ayah-action-sheet-boundary`, `note-view-decoupled`. **Still red:** `popup-home-size` (routes updated; left: the Āyah card's ← is 36px on a PC, not 40, and its Note opens the Note window now, not the Notes pane), `unit-card-browser` (needs Read on, a Range 1-20 then draws only its first āyah: trace), `global-approach-card-browser` (looks for the old pull-down), `study-note-boundary` and `journey-map-boundary` (page lists older than offline notes and Hadith's notes: audit, then re-pin), `study-note-binding` (unit list lacks dua), `qr-landing-large-text` 1, QR links-browser 1 | trace each before calling it old |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. #2262 (v18.11; it holds #2261). Auto mode blocks the merge command each time: run it as
+1. #2265 (v18.12; it holds #2264), then #2263 (Mastery Wheel blocks, reviewed 29 Dec; regenerate the offline files). Auto mode blocks the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
@@ -212,3 +212,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.09** (2026-12-28): Revise again.
 - **v18.10** (2026-12-29): Approach Card tools 1d.
 - **v18.11** (2026-12-29): Related and Connected on the Unit cards.
+- **v18.12** (2026-12-29): the Notes pane unit picker in the ONE Ayah view.
