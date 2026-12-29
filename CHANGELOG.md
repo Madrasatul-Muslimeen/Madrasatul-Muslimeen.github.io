@@ -25753,7 +25753,7 @@ Not faults, tests updated with the reason in each file: the Notes modules' page 
 The job register's row "Red on main", second list (13 suites), traced one by one. Four real faults were behind it:
 
 - **Mushaf ◂ ▸**: the next stop was counted from the āyah mark nearest the middle of the screen. A page with no room left to scroll cannot centre its marks, so a tap more than 1.2 s after the last skipped an āyah and then stayed on one for good (2:2, 2:4, 2:4, 2:4). `stepMushafAyah()` now goes on from the āyah last stepped to, or the one chosen, while it is on the screen; and after a page turn the new page's first āyah (its last, going back) is lit, where it used to be skipped.
-- **Read on, text at 200%**: the āyah's title row did not fit a phone and pushed the whole card, ⋮ included, off the right edge. The row may now take a second line; at normal text it is one row as before.
+- **Read on, text at 200%**: the āyah's title row did not fit a phone and pushed the whole card, ⋮ included, off the right edge. At 320px and normal text the same happened to an āyah with several status marks: the marks ran over the switch and the ⋮ stood 27px off the screen. The row may now take a second line, and only when one row does not fit; the number and its ⋮ are one piece (`.ayah-head-end`), so they never part.
 - **320px phones**: the ⋮ sheet's five tiles across were 52px each and broke "Bookmark" and "Derivatives" inside the word. Below 340px it is four across; from 340px five, as the Owner set it.
 - **Full screen on a 360px phone**: 📖's name cost the Read bar a second row (80px, not 40). The icon stands alone there below 390px.
 

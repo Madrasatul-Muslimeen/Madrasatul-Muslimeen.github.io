@@ -11,7 +11,7 @@
 // sheet. So section 1 now asserts (a) the old pill is NOT on screen at any width and (b) the three tiles are equal, uncut, finger-sized,
 // inside the screen and readable; section 2 presses the same three things through their tiles. The pill's own palette / divider / line
 // position checks are retired with the pill (it still exists, hidden, as the button the tiles press).
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, goReadOn } from "./harness.mjs";
 import fs from "fs";
 
 let pass = 0, fail = 0;
@@ -63,6 +63,10 @@ async function click(page, sel) {
   }
 }
 /** Read, Surah 3, unit Whole Surah; mushaf true/false. */
+async function wholeSurah(page) {
+  await page.evaluate(() => { const s = document.getElementById("unitTypeSelect"); s.value = "surah"; s.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForTimeout(800);
+}
 async function openRead(page, mushaf) {
   const inRead = await page.evaluate(() => (document.getElementById("readBar")?.getBoundingClientRect().width ?? 0) > 0);
   if (!inRead) {
@@ -73,13 +77,13 @@ async function openRead(page, mushaf) {
   }
   await page.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "3"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForTimeout(1500);
-  await page.evaluate(() => { const s = document.getElementById("unitTypeSelect"); s.value = "surah"; s.dispatchEvent(new Event("change", { bubbles: true })); });
-  await page.waitForTimeout(800);
   await page.evaluate((m) => {
     const t = document.getElementById("mushafToggle");
     if (t && t.checked !== m) { t.checked = m; t.dispatchEvent(new Event("change", { bubbles: true })); }
   }, mushaf);
   await page.waitForTimeout(800);
+  // UPDATED IN PLACE, 29 Dec 2026: the unit is chosen last, in the view it is for; since 14 Dec the ONE Ayah view turns a longer unit back into one āyah.
+  await wholeSurah(page);
   if (mushaf) await page.waitForFunction(() => Number.isFinite(Number(document.getElementById("mushafPageRef")?.dataset.page)), null, { timeout: 10000 }).catch(() => {});
 }
 const BAR = { read: "#readQuickMenuSlot .qm-study-tiles" };
@@ -165,6 +169,7 @@ for (const lang of ["en", "bn"]) {
 
   // Read, text view
   await openRead(page, false);
+  await goReadOn(page); await page.waitForTimeout(1500); await wholeSurah(page);
   await click(page, "#readBarRecordBtn");
   await page.waitForTimeout(700);
   const unit = await page.evaluate(() => { const o = document.getElementById("ayahActionSheetOverlay"); const cards = [...document.querySelectorAll("#ayahActionSheetMount [data-unit-card]")].filter((e) => e.getBoundingClientRect().width > 0); return { open: o.classList.contains("open"), n: cards.length, text: cards.map((c) => c.textContent).join(" ") }; });

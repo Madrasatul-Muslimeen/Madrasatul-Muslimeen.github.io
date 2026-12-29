@@ -76,8 +76,14 @@ try {
       check(`${tag} āyah 6 has none of the three`, !c1.some((c) => ["wmark", "qcr", "asma"].includes(c.kind)), JSON.stringify(c1));
       check(`${tag} each chip is 22px to see and 40px or more to press`, c22.length > 0 && c22.every((c) => Math.abs(c.paint - 22) < 1 && c.h >= 40), JSON.stringify(c22));
       if (lang === "bn") check(`${tag} the chips' names are in Bangla (no Latin letters)`, c22.length > 0 && c22.every((c) => !/[A-Za-z]/.test(c.label.replace(/ā|Ā|QCR/g, ""))), JSON.stringify(c22.map((c) => c.label)));
-      const fits = await page.evaluate(() => { const h = document.querySelector('.meaning-ayah[data-meaning-key="1:1"] .meaning-ayah-head'); const s = h?.querySelector(".ayah-stripe"), ref = h?.querySelector(".meaning-ayah-ref"), b = h?.querySelector(".ayah-num-badge"); if (!h || !s) return null; const r = (e) => e.getBoundingClientRect(); return { overlapRef: r(s).left < r(ref).right - 0.5, overlapBadge: b ? r(s).right > r(b).left + 0.5 : false, inside: r(s).left >= r(h).left - 0.5 && r(s).right <= r(h).right + 0.5, scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
-      check(`${tag} the longer stripe still fits the row: no overlap, inside, no sideways scroll`, !!fits && !fits.overlapRef && !fits.overlapBadge && fits.inside && fits.scroll <= 0, JSON.stringify(fits));
+      // UPDATED IN PLACE, 29 Dec 2026: measured in both directions (the row may take a second line since v18.16), chip by chip, and the ⋮ must be on the
+      // screen. The old check looked at the stripe's box alone and passed while, at 320px, the chips ran over the switch and the ⋮ stood 27px off the screen.
+      const fits = await page.evaluate(() => { const h = document.querySelector('.meaning-ayah[data-meaning-key="1:1"] .meaning-ayah-head'); if (!h?.querySelector(".ayah-stripe")) return null;
+        const r = (e) => e.getBoundingClientRect(), hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5;
+        const parts = [...h.querySelectorAll(".ayah-stripe > *, :scope > .meaning-ayah-ref, :scope > .ayah-tr-switch, :scope .ayah-num-badge, :scope .ayah-quick-wrap")].filter((e) => r(e).width > 0);
+        const over = []; parts.forEach((a, i) => parts.slice(i + 1).forEach((b) => { if (hit(r(a), r(b))) over.push(`${a.className} x ${b.className}`); }));
+        return { n: parts.length, over, inside: parts.every((e) => r(e).left >= r(h).left - 0.5 && r(e).right <= r(h).right + 0.5 && r(e).right <= innerWidth), scroll: document.documentElement.scrollWidth - innerWidth }; });
+      check(`${tag} the longer stripe still fits: nothing overlaps, the ⋮ and all on the screen, no sideways scroll`, !!fits && fits.n >= 5 && fits.over.length === 0 && fits.inside && fits.scroll <= 0, JSON.stringify(fits));
       check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org|quran\.com|favicon/.test(e)).length === 0, errors.slice(0, 2).join(" | "));
     } catch (err) { check(`${tag} stopped early: ${String(err.message).split("\n")[0]}`, false); }
     await ctx.close();

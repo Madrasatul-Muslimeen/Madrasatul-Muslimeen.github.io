@@ -3390,9 +3390,12 @@
   .meaning-ayah-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #7b6a45; }
   .meaning-ayah-ref { font-weight: 700; color: #1F3A6E; }
   /* 29 Dec 2026: at very large text the title row did not fit a phone and pushed the whole āyah card, ⋮ and all, off the screen. The
-     name now keeps at least 5rem and the buttons take a second line when they must; at normal text it is one row as before. */
-  .meaning-flow .meaning-ayah-head { flex-wrap: wrap; }
-  .meaning-flow .meaning-ayah-head > .meaning-ayah-ref { flex: 1 1 5rem; min-width: 0; }
+     name now shrinks to its longest word and only then do the buttons take a second line; where one row fitted before, it is one row still. */
+  .meaning-flow .meaning-ayah-head { flex-wrap: wrap; justify-content: flex-end; }
+  .meaning-flow .meaning-ayah-head > .meaning-ayah-ref { flex: 1 1 4rem; flex-basis: min-content; }
+  /* The number and its ⋮ are one piece, so a second line never parts them (the Owner, 6 Nov 2026: the number right beside the ⋮). */
+  .ayah-head-end { display: inline-flex; align-items: center; gap: 0.5rem; flex: 0 0 auto; }
+  .meaning-ayah-head > .ayah-head-end > .ayah-quick-wrap { margin-left: 0; }
   /* PCF MSA J110 C (the Owner ticked C, 2 Nov 2026): the Reading View's āyah being recited wears the same gold band
      and edge as the ONE Ayah View's (.page-flow-ayah.now-playing), so the reader sees which āyah is sounding. */
   .meaning-ayah.now-playing { background: #fff8e1; border-color: #c8a227; box-shadow: inset 4px 0 0 #c8a227; opacity: 1; }
@@ -24483,7 +24486,7 @@
           // directly above the āyah, so on a sūrah's first āyah the sūrah banner and the Aʿūdhu / Basmalah blocks come FIRST and the bar follows them.
           const introHtml = `${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}`;
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
-            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</div>
+            ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}<span class="ayah-head-end">${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</span></div>
             <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div></article>`;
         }
       }
