@@ -77,6 +77,7 @@ async function openRead(page, mushaf) {
   }
   await page.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "3"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForTimeout(1500);
+  await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (c?.checked) c.click(); }); await page.waitForTimeout(500); // Read on off first: the Mushaf tick has no effect while it runs
   await page.evaluate((m) => {
     const t = document.getElementById("mushafToggle");
     if (t && t.checked !== m) { t.checked = m; t.dispatchEvent(new Event("change", { bubbles: true })); }
@@ -163,7 +164,7 @@ for (const lang of ["en", "bn"]) {
 
 // ---- 2. What each button opens (390, English)
 {
-  const { ctx, page } = await start("en", 390);
+  let { ctx, page } = await start("en", 390);
   const wheelShown = () => page.evaluate(() => { const w = document.getElementById("wheelSection"); return !!w && !w.hidden && w.getBoundingClientRect().width > 0; });
   const statusShown = () => page.evaluate(() => { const m = document.getElementById("myStatusMount"); return !!m && !m.hidden && m.getBoundingClientRect().width > 0; });
 
@@ -183,7 +184,8 @@ for (const lang of ["en", "bn"]) {
   await page.waitForTimeout(700);
   check("Read text: Take an Approach shows the Approaches wheel view", await wheelShown());
 
-  // Read, Mushaf view
+  // Read, Mushaf view (UPDATED IN PLACE, 29 Dec 2026: on a freshly opened page, so nothing the Read on part left behind is measured here)
+  await ctx.close(); ({ ctx, page } = await start("en", 390));
   await openRead(page, true);
   const pageNum = await page.evaluate(() => document.getElementById("mushafPageRef").dataset.page);
   check("Mushaf: the page on screen is 50 (hand-written fixture)", pageNum === "50", pageNum);
