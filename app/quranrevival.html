@@ -936,6 +936,9 @@
   /* The Owner, 15 Oct 2026 (PCF J25): Wheel, Legend and Unit shift left and the 🧰 takes the right end. */
   .wheel-zab-dock { display: inline-flex; align-items: center; flex: 0 0 auto; }
   .wheel-zab-dock:empty { display: none; }
+  /* The 🧰 fills this row only after the page has loaded; its 40px are held from the first paint, or the centred
+     wheel started 20px lower on a phone and jumped up (startup-paint-browser). Dropped with .zab-reserve if Zab is off. */
+  @media (max-width: 767px) { html.zab-reserve #wheelDrawerRow { min-height: 40px; } }
   @media (max-width: 767px) { .wheel-drawer-row:has(.zab-dock-btn) .wheel-drawer-btn { min-width: 4.6rem; } } /* audit-zab dock-row-fit */
   .wheel-drawer-btn {
     flex: 1 1 0; min-width: 0; min-height: 40px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
@@ -1166,7 +1169,9 @@
        and is reached by scrolling, as before. */
     body.landing-view #wheelSection .wheel-col { min-height: var(--landing-col-min, 0px); justify-content: center; }
     #wheelSection #wheelContainer, #wheelSection #wheelPaintCopy { padding-bottom: calc(min(100vw, 100dvh - 420px) * 0.032 + 19px); }
-    #wheelSection .mastery-wheel { width: min(100%, calc(100dvh - 420px), var(--landing-wheel-max, 100%)); max-width: none; }
+    /* 93vw: the slice numbers hang about 3.4% of the wheel's width past each side of its drawing, so a wheel as
+       wide as the screen lost them (390px, 47 Approaches: 7px off both edges). */
+    #wheelSection .mastery-wheel { width: min(100%, 93vw, calc(100dvh - 420px), var(--landing-wheel-max, 100%)); max-width: none; }
     #wheelSection .wheel-legend { font-size: 0.68rem; gap: 4px 9px; }
     #wheelSection .legend-swatch { width: 9px; height: 9px; }
     #wheelPopupView > .wheel-heading { margin-top: 0; margin-bottom: 0.15rem; font-size: 1rem; }
@@ -2045,7 +2050,7 @@
      under the wheel replaces the four corner arrows. Measured at 600px: the
      wheel goes from 533 to 587px, every button clear of the ring. */
   @media (min-width: 581px) and (max-width: 720px) {
-    body.tablet-wheel #wheelSection .mastery-wheel { width: min(100%, var(--landing-wheel-max, 100%)); }
+    body.tablet-wheel #wheelSection .mastery-wheel { width: min(100%, 93vw, var(--landing-wheel-max, 100%)); }
     body.tablet-wheel #wheelIntroSettled, body.tablet-wheel #wheelDrawerRow { display: none; }
     body.tablet-wheel #wheelResizeWrap .wheel-resize-handle:not([data-wheel-resize="s"]) { display: none; }
     body.tablet-wheel #wheelResizeWrap .wheel-resize-handle[data-wheel-resize="s"] { left: calc(50% - 30px); right: auto; width: 60px; height: 22px; bottom: 0; display: grid; place-items: center; }
