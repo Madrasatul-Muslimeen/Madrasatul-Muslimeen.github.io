@@ -12699,6 +12699,8 @@
           requestAnimationFrame(() => { try { fitLandingFirstScreen(); layoutWheelHub(); } catch { /* not ready */ } });
         };
         panelBtns.forEach((b) => b.addEventListener("click", () => setPanel(b.getAttribute("aria-expanded") === "true" ? "" : b.dataset.wb)));
+        // Read and Play inside "Choose a Unit" leave the wheel, so their panel is shut when the reader comes back to it.
+        ["wheelUnitReadBtn", "wheelUnitPlayBtn"].forEach((id) => document.getElementById(id)?.addEventListener("click", () => setPanel("")));
         // The Owner, 15 Nov 2026 (reversing v15.00's "straight to the Mushaf"): Read opens the Surah list; ← Back returns here; a Surah chosen there opens the Mushaf view.
         document.getElementById("wbRead")?.addEventListener("click", (e) => { setPanel(""); openReadContents(e); });
         const goApproach = () => {
@@ -30254,10 +30256,12 @@
       onReadingTickChanged();
     }
 
+    /** The Read view is on the ONE Ayah view, which shows one āyah whatever unit is chosen. */
+    function oneAyahLocked() { return ONE_AYAH_VIEW && stageView === "read" && !!currentSurahData && readViewNow() === "plain"; }
     function renderStudyScreen() {
       // The Owner, 14 Dec 2026 (QR, "LOCK for one Ayah only"): the ONE Ayah view (Read on off, not the Mushaf) shows one āyah, so a
       // multi-āyah Study Unit becomes the Single Ayah unit at the āyah it starts on (Read on still reads on from there).
-      if (ONE_AYAH_VIEW && stageView === "read" && currentSurahData && currentUnitType !== "ayah" && readViewNow() === "plain") {
+      if (currentUnitType !== "ayah" && oneAyahLocked()) {
         currentUnitType = "ayah"; unitTypeSelect.value = "ayah"; updateUnitControlsVisibility();
       }
       if (currentAyahNum !== 7) currentAyahHalf = null; // issue #606 -- a half is only ever meaningful on internal 1:7
@@ -30699,6 +30703,16 @@
       // The Owner, 13 Nov 2026: the pane carries the Read bar's own Study Unit picker (all seven units).
       unitChoices: () => [...unitTypeSelect.options].map((o) => ({ value: o.value, label: t(o.textContent) })),
       pickUnitType: async (type) => {
+        // The ONE Ayah view stays on its āyah (14 Dec 2026), so there the pane alone moves to the unit holding that āyah (13 Nov 2026).
+        if (type !== "ayah" && oneAyahLocked()) {
+          const was = [currentUnitType, rangeFrom, rangeTo];
+          try {
+            currentUnitType = type;
+            if (type === "range") { rangeFrom = currentAyahNum; rangeTo = Math.min(currentAyahNum + 4, currentSurahData.ayahCount); }
+            const { unitKey, label } = currentUnitInfo();
+            return { unitKey, label };
+          } finally { [currentUnitType, rangeFrom, rangeTo] = was; }
+        }
         unitTypeSelect.value = type;
         unitTypeSelect.dispatchEvent(new Event("change", { bubbles: true }));
         if (type === "ayah") return readNotesUnit();
