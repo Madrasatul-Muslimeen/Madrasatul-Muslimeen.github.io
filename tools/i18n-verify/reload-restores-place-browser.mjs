@@ -38,9 +38,10 @@ await page.reload(); await settle(page, 3500);
 w = await where(page);
 check("a refresh returns to the Read screen at the same sūrah and āyah", w.read && w.surah === "18" && w.ayah === "10", JSON.stringify(w));
 // Read on (the flowing view), scrolled down to āyah 30 of Al-Kahf: a refresh returns to the same view and the same place in it
+// UPDATED IN PLACE, 29 Dec 2026: Read on first, then the sūrah; since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock).
+await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (c && !c.checked) c.click(); }); await page.waitForTimeout(1500);
 await page.evaluate(() => { const set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event("change", { bubbles: true })); }; set("unitTypeSelect", "surah"); });
-await page.waitForTimeout(1200);
-await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (c && !c.checked) c.click(); }); await page.waitForTimeout(2500);
+await page.waitForTimeout(2500);
 await page.evaluate(() => document.querySelector('#pageViewContainer [data-meaning-key="18:30"]')?.scrollIntoView({ block: "center" })); await page.waitForTimeout(1500);
 const flowPos = (p) => p.evaluate(() => { const a = document.querySelector('#pageViewContainer [data-meaning-key="18:30"]'); if (!a) return { onScreen: false }; const r = a.getBoundingClientRect(); return { onScreen: r.bottom > 0 && r.top < innerHeight, view: document.getElementById("readOnCheck")?.checked }; });
 const f0 = await flowPos(page);

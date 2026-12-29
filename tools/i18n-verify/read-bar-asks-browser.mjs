@@ -65,15 +65,21 @@ try {
       console.log(`\n=== Read bar asks (1)(2) ${tag} ===`);
       const { ctx, page, errors } = await start(lang, 390);
       try {
-        // (a) the one-āyah view with a Ruku' unit (wider than one āyah): the bar's sheet draws the unit's bookmark only
+        // (a) UPDATED IN PLACE, 29 Dec 2026: since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock),
+        // so its sheet has the plain Bookmark tile alone; the unit's own tile is proven in Read on, where a longer unit stays.
         await setUnit(page, "ruku"); await page.waitForTimeout(1000);
         await openSheet(page); let t = await tiles(page);
+        check(`${tag} (1) the one-āyah view: ONE bookmark tile (the āyah's), not two`, t.bookmark === 1 && t.unitBookmark === 0, JSON.stringify(t));
+        await closeSheet(page); await page.waitForTimeout(300);
+        await goReadOn(page); await page.waitForTimeout(1500); await setUnit(page, "ruku"); await page.waitForTimeout(1500);
+        await openSheet(page); t = await tiles(page);
         check(`${tag} (1) POSITIVE CONTROL: a Ruku' unit's bar sheet is open and has the unit's bookmark tile`, t.unitBookmark === 1, JSON.stringify(t));
-        check(`${tag} (1) the one-āyah view: ONE bookmark tile (the unit's), not two`, t.unitBookmark === 1 && t.bookmark === 0, JSON.stringify(t));
+        check(`${tag} (1) Read on with a Ruku': ONE bookmark tile (the unit's), not two`, t.unitBookmark === 1 && t.bookmark === 0, JSON.stringify(t));
         await closeSheet(page); await page.waitForTimeout(300);
         // (b) the Mushaf bar with Whole Surah 14: the case of the Owner's screenshot
-        await setUnit(page, "surah"); await page.waitForTimeout(700);
-        await page.evaluate(() => { const m = document.getElementById("mushafToggle"); if (!m.checked) m.click(); }); await page.waitForTimeout(2500);
+        await page.evaluate(() => { const c = document.getElementById("readOnCheck"); if (c?.checked) c.click(); }); await page.waitForTimeout(1200);
+        await page.evaluate(() => { const m = document.getElementById("mushafToggle"); if (!m.checked) m.click(); }); await page.waitForTimeout(1500);
+        await setUnit(page, "surah"); await page.waitForTimeout(2000);
         await openSheet(page); t = await tiles(page);
         check(`${tag} (1) the Mushaf bar, Whole Surah 14 (the screenshot): ONE bookmark tile, "Bookmark · Whole Surah 14", not two`, t.unitBookmark === 1 && t.bookmark === 0 && /14|১৪/.test(t.label ?? ""), JSON.stringify(t));
         await closeSheet(page); await page.waitForTimeout(300);

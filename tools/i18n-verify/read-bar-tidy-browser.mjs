@@ -12,7 +12,7 @@
 //   --mutate=showslot   the Show slot stays on the bar below 900px                 -> "not on the bar" and "← ✕ on line two" FAIL
 //   --mutate=plainbanner  the sūrah start is the old plain heading                 -> the banner checks FAIL
 //   --mutate=nosearchhide the 🔍 stays beside the way back below 380px            -> "🔍 gives way" FAILS
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, goReadOn } from "./harness.mjs";
 import fs from "node:fs";
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const MUT = {
@@ -61,6 +61,8 @@ for (const [lang, width] of [["en", 412], ["en", 1280], ["en", 390], ["en", 360]
   const tag = `[${lang} ${width}]`;
   const { ctx, page } = await start(lang, width);
   // ---- 1. Page inside the 📍 -------------------------------------------------------------------------------------
+  // UPDATED IN PLACE, 29 Dec 2026: Read on first; since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock).
+  await goReadOn(page); await page.waitForTimeout(1500);
   await pickUnit(page, "page");
   const p = await bar(page);
   const inPin = width >= 400 && width < 900;
@@ -81,7 +83,7 @@ for (const [lang, width] of [["en", 412], ["en", 1280], ["en", 390], ["en", 360]
 
   // ---- 2. Show in the ⋮ -----------------------------------------------------------------------------------------
   await pickUnit(page, "ayah"); await setSel(page, "ayahSelect", "2"); await page.waitForTimeout(600);
-  await page.click("#readOnCheck", { force: true }); await page.waitForSelector("#pageViewContainer [data-meaning-key]", { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(800);
+  await goReadOn(page); await page.waitForSelector("#pageViewContainer [data-meaning-key]", { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(800);
   const flowOn = await page.evaluate(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length);
   check(`${tag} POSITIVE CONTROL: Read on shows the flow`, flowOn > 0, String(flowOn));
   const b2 = await bar(page);

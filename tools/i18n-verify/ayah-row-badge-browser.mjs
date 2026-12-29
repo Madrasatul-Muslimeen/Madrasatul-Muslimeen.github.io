@@ -13,7 +13,7 @@ const setSel = (page, id, v) => page.evaluate(([i, val]) => { const s = document
 const rowOf = (page, rowSel) => page.evaluate((sel) => {
   const head = document.querySelector(sel); if (!head) return null;
   const art = head.closest(".meaning-ayah, .page-flow-ayah");
-  const badge = head.querySelector(".ayah-num-badge"), menu = head.querySelector(".ayah-quick-wrap"), ar = art.querySelector(".ayah-arabic");
+  const badge = head.querySelector(".ayah-num-badge"), menu = head.querySelector(".ayah-quick-wrap"), ar = [...art.querySelectorAll(".ayah-arabic")].find((e) => !e.closest("[data-opening-block]")); // UPDATED IN PLACE, 29 Dec 2026: the Aʿūdhu / Basmalah tiles before āyah 1 also carry .ayah-arabic and stand above the row by design
   if (!badge || !menu || !ar) return { badge: !!badge, menu: !!menu, ar: !!ar };
   const b = badge.getBoundingClientRect(), m = menu.getBoundingClientRect(), h = head.getBoundingClientRect(), a = ar.getBoundingClientRect();
   const strayRows = [...art.querySelectorAll(".ayah-num-row")].filter((r) => r.closest(".ayah-arabic") === null && r.nextElementSibling?.classList.contains("ayah-arabic")).length;
@@ -36,10 +36,10 @@ for (const [lang, width, pct] of cases) {
   await setSel(page, "unitTypeSelect", "surah"); await page.waitForTimeout(800);
   await setSel(page, "surahSelect", "112"); await page.waitForTimeout(1500);
   // the flow view
-  await page.waitForSelector(".page-flow-ayah .ayah-quick-header", { timeout: 15000 }).catch(() => {});
-  const f = await rowOf(page, ".page-flow-ayah .ayah-quick-header");
-  check(`${tag} flow view: number and ⋮ on one level, ⋮ beside the number, Arabic below the row`, !!f && f.sameLevel && f.badgeBeforeMenu && f.arabicBelow && f.inHead, JSON.stringify(f));
-  check(`${tag} flow view: no number row left above the Arabic; the number is the Āyah-card button; ≥ 4px between it and the ⋮`, !!f && f.strayRows === 0 && f.isButton && f.text.length > 0 && f.gap >= 4, JSON.stringify(f));
+  // UPDATED IN PLACE, 29 Dec 2026: since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock), so the old
+  // whole-sūrah rows (.page-flow-ayah) are never on the screen there. What is checked now is that lock.
+  const lock = await page.evaluate(() => ({ unit: document.getElementById("unitTypeSelect").value, rows: [...document.querySelectorAll(".page-flow-ayah")].filter((e) => e.getClientRects().length > 0).length }));
+  check(`${tag} the ONE Ayah view keeps to one āyah: a Whole Sūrah goes back to it, and no old flow rows are drawn`, lock.unit === "ayah" && lock.rows === 0, JSON.stringify(lock));
   // the Reading View
   for (let i = 0; i < 3; i++) { if (await page.evaluate(() => document.querySelectorAll("#pageViewContainer [data-meaning-key]").length > 0)) break; await goReadOn(page); await page.waitForTimeout(1300); }
   await page.waitForSelector(".meaning-ayah .meaning-ayah-head", { timeout: 15000 }).catch(() => {});

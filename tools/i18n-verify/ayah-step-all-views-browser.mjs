@@ -71,6 +71,14 @@ for (const width of [360, 600, 768, 1280]) {
     await page.waitForTimeout(1800);
     await page.click("#nextAyahBtn"); await page.waitForTimeout(250);
     const hit2 = await page.evaluate(() => document.querySelector("#pageViewContainer .mushaf-step-hit")?.dataset.ayahMarker ?? null);
+    // 29 Dec 2026: slow taps (more than the 1.2 s a chain lasts) skipped an āyah and then stuck on one. Six more, one āyah each, over the page turn.
+    const seen = [hit?.key, hit2];
+    for (let i = 0; i < 6; i++) {
+      await page.waitForTimeout(1500); await page.click("#nextAyahBtn");
+      await page.waitForFunction(() => !!document.querySelector("#pageViewContainer .mushaf-step-hit"), null, { timeout: 5000 }).catch(() => {});
+      seen.push(await page.evaluate(() => document.querySelector("#pageViewContainer .mushaf-step-hit")?.dataset.ayahMarker ?? null));
+    }
+    check(`${tag} Mushaf: slow ▸ taps go on one āyah at a time, over the end of the page too`, seen.every((k, i) => i === 0 || n(k) === n(seen[i - 1]) + 1), seen.join(" "));
     check(`${tag} Mushaf: a second ▸ moves to a different marker`, !!hit2 && hit2 !== hit?.key, JSON.stringify({ hit, hit2 }));
   }
   check(`${tag} no sideways page scroll`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

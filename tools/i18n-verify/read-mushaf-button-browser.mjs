@@ -51,8 +51,8 @@ const NEXT = {
 };
 
 async function start(lang, width) {
-  // legacyTools: drives the retired ⋯ path (PCF MSA J114 ONE menu; measured against main: loses checks without it)
-  const ctx = await newContext(browser, { legacyTools: true, appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
+  // UPDATED IN PLACE, 29 Dec 2026: legacyTools is gone from here: the retired 🧰 it brings back gave a 412px bar a third row that no reader has.
+  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
   await ctx.route("**/gtaf_bangla_timestamps.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {
@@ -130,7 +130,7 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     if (fs) check(`${t} POSITIVE CONTROL: the bare full-screen state is on`, await bare(page));
     const s0 = await state(page);
     check(`${t} Āyah view: one switch, 📖 tappable, ≥ 40px, and no 📜 beside it`, s0.shown && s0.tappable && s0.h >= 40 && !s0.oldShown && !s0.tick && s0.flow === 0, JSON.stringify(s0));
-    check(`${t} ...it names the next view, Mushaf (${width >= 600 ? "icon and word" : "icon alone below 600px, 40px wide"})`, names(lang, s0, "mushaf", width) && (fs || s0.wordShown === (width >= 600)) && (width >= 600 || s0.w === 40), JSON.stringify({ icon: s0.icon, word: s0.word, label: s0.label, w: s0.w, wordShown: s0.wordShown }));
+    check(`${t} ...it names the next view, Mushaf (${width >= 600 ? "icon and word" : "icon above its name from 360px, the icon alone (40px) at 320px; "+"UPDATED IN PLACE 29 Dec 2026: the Owner's style C, 13 Dec"})`, names(lang, s0, "mushaf", width) && (fs || s0.wordShown === (width >= 360)) && (width >= 360 ? s0.w > 40 : s0.w === 40), JSON.stringify({ icon: s0.icon, word: s0.word, label: s0.label, w: s0.w, wordShown: s0.wordShown }));
     if (!s0.shown) continue; // counted above; nothing to tap
     const r0 = await rows(page);
     check(`${t} ...#readBarEnd is one row and the switch adds no line to the bar (${r0.withIt} vs ${r0.without}), no sideways overflow`, r0.oneRow && r0.withIt === r0.without && r0.over <= 0, JSON.stringify(r0));
@@ -145,7 +145,7 @@ for (const lang of LANGS) for (const width of WIDTHS) {
     // UPDATED IN PLACE (17 Nov 2026, Read bar tidy): below 900px the Layers (Show) switches live in the ⋮ sheet, not on the bar, so
     // there is nothing for 📖 to squeeze beside at 600-899px: it keeps its word there. The icon-alone rule stays below 600px (space)
     // and from 900 to 1023px (the switches are on the bar again).
-    check(`${t} ...📖 is the icon alone (40px) below 600px and at 900-1023px, icon and word at 600-899px and from 1024px; no sideways overflow`, (width < 600 || (width >= 900 && width < 1024) ? s1.w === 40 : s1.w > 40) && r1.over <= 0, JSON.stringify({ w: s1.w, over: r1.over }));
+    check(`${t} ...📖 is the icon alone (40px) at 320px and at 900-1023px, icon and word at the other widths; no sideways overflow`, (width < 360 || (width >= 900 && width < 1024) ? s1.w === 40 : s1.w > 40) && r1.over <= 0, JSON.stringify({ w: s1.w, over: r1.over }));
 
     await page.click("#readMeaningBtn"); await waitMushaf(page, true);
     const s2 = await state(page);

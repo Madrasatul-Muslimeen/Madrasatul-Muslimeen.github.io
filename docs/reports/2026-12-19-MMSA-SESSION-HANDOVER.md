@@ -16,8 +16,8 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, evening Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** is the release PR of branch `release-v18.15`; read `main` for whether it is merged. **Next free version: 18.16** (re-read `main`).
-- **Architect:** `session_01PL2xbKq5TqtNWwYibJsMw4` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **Next free version: 18.16** (re-read `main`).
+- **Architect:** `session_01PL2xbJ7qUAX2KC87hmLcQ6` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`) stopped 29 Dec, about 02:50 UTC; **the Owner starts QR Lead 40 by hand.** Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
@@ -41,8 +41,8 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. The v18.15 release PR. Auto mode has blocked the merge command each time: run it as
-   the last call, and the Owner gets a permission question. Merge pinned to the newest head.
+1. Only #1454 (leave it). Auto mode may block a merge command: finish other work, then make the exact merge
+   command the last call, so the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
 3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.

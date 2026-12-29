@@ -31,8 +31,9 @@ const WIDTHS = arg("width") ? [Number(arg("width"))] : [320, 360, 390, 768, 1280
 const LANGS = arg("lang") ? [arg("lang")] : ["en", "bn"];
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
+// UPDATED IN PLACE, 29 Dec 2026: no legacyTools here. The retired 🧰 it brings back pushed the switch 45px off a 320px bar that no reader has.
 async function start(lang, width) {
-  const ctx = await newContext(browser, { legacyTools: true, appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
+  const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width, height: width >= 768 ? 900 : 844 } });
   await ctx.route("**/gtaf_bangla_timestamps.json", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) {

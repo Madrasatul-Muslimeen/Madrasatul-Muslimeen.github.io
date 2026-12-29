@@ -75,7 +75,7 @@ async function openFatiha(page) {
   await page.evaluate(() => { const t = document.getElementById("mushafToggle"); if (t?.checked) { t.checked = false; t.dispatchEvent(new Event("change", { bubbles: true })); } });
   await page.waitForTimeout(800);
 }
-const view = (page) => page.evaluate(() => document.querySelector("#pageViewContainer [data-meaning-flow]") ? "meaning" : document.querySelector("#pageViewContainer .hifz-page") ? "mushaf" : document.querySelector("#pageViewContainer .page-flow-ayah") ? "plain" : "?");
+const view = (page) => page.evaluate(() => document.querySelector("#pageViewContainer [data-meaning-flow]") ? "meaning" : document.querySelector("#pageViewContainer .hifz-page") ? "mushaf" : document.querySelector("#pageViewContainer .page-flow-ayah") || (document.getElementById("ayahPanels")?.getClientRects().length > 0 && !document.getElementById("readOnCheck")?.checked) ? "plain" : "?");
 const word = (page) => page.evaluate(() => { const b = document.getElementById("readMeaningBtn"); return { word: b?.querySelector(".read-meaning-word")?.textContent.trim() ?? "", label: b?.getAttribute("aria-label") ?? "" }; });
 async function goTo(page, want) {
   // Demo 1 (9 Nov 2026): "plain" = ONE Ayah view with Read on off; "meaning" = Read on on; "mushaf" = 📖 from the ONE Ayah view.
@@ -117,6 +117,10 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 360], ["en", 768],
   const w0 = await word(page), v0 = await view(page), r0 = await ro(page);
   check(`${tag} B: in the ONE Ayah View the switch "${WR}" is shown and off, and the button names the Mushaf next`, v0 === "plain" && r0.shown && !r0.on && r0.word === WR && w0.word === W.mushaf, JSON.stringify({ v0, r0, ...w0 }));
   await goTo(page, "meaning");
+  // UPDATED IN PLACE, 29 Dec 2026: the range is chosen in Read on; since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock).
+  await setSel(page, "unitTypeSelect", "range"); await page.waitForTimeout(900);
+  await setSel(page, "rangeFromSelect", "1"); await page.waitForTimeout(400);
+  await setSel(page, "rangeToSelect", "7"); await page.waitForTimeout(1200);
   const w1 = await word(page), r1 = await ro(page);
   check(`${tag} B: with Read on the flow shows, the switch is on, and the button still names the Mushaf next ("${W.mushaf}")`, (await view(page)) === "meaning" && r1.on && w1.word === W.mushaf, JSON.stringify({ r1, ...w1 }));
 
@@ -172,7 +176,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 360], ["en", 768],
     }, key);
   };
   const m3 = await openMenu("1:3");
-  check(`${tag} C: one tap opens 1:3's ⋮ with Copy, Share, Play, Bookmark, Note and QCR and, since 2 Dec 2026 (the Owner: "Where's WbW in the Ayah menu card?"), Word by Word and Ayah Card tiles; still no Root/Derivatives rows: the view has its own switches. UPDATED IN PLACE`, !!m3 && m3.open && m3.inView && ["data-qm-play", "data-qm-bookmark", "data-qm-note", "data-qm-qcr", "data-qm-wbw", "data-qm-ayahcard"].every((x) => m3.items.includes(x)) && !m3.items.includes("data-qm-roots") && !m3.items.includes("data-qm-derivatives"), JSON.stringify(m3));
+  check(`${tag} C: one tap opens 1:3's ⋮ with Copy, Share, Play, Bookmark, Note and QCR and, since 2 Dec 2026 (the Owner: "Where's WbW in the Ayah menu card?"), Word by Word and Ayah Card tiles; and, since 14 Dec 2026 (the Owner: "Enable read on button menu"), the Root and Derivatives tiles as well. UPDATED IN PLACE`, !!m3 && m3.open && m3.inView && ["data-qm-play", "data-qm-bookmark", "data-qm-note", "data-qm-qcr", "data-qm-wbw", "data-qm-ayahcard"].every((x) => m3.items.includes(x)) && m3.items.includes("data-qm-roots") && m3.items.includes("data-qm-derivatives"), JSON.stringify(m3));
   if (width === 390 && lang === "en") await page.screenshot({ path: `${SHOT_DIR}/j110-qm-${lang}-${width}.png` });
   await page.evaluate(() => document.querySelector('#pageViewContainer [data-meaning-key="1:3"] .meaning-ayah-ref')?.click()); await page.waitForTimeout(200);
 
@@ -222,8 +226,8 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 360], ["en", 768],
 
   // The ONE Ayah View is not changed: back to it, its rows and its own ⋮ as before.
   await goTo(page, "plain");
-  const plain = await page.evaluate(() => ({ rows: document.querySelectorAll("#pageViewContainer .page-flow-ayah").length, qm: document.querySelectorAll("#pageViewContainer .page-flow-ayah .ayah-quick-header [data-qm-toggle]").length, slotHidden: document.getElementById("readMeaningLayersSlot")?.hidden }));
-  check(`${tag} the ONE Ayah View is as it was: its 7 rows, each with its ⋮, and no switches on the bar`, plain.rows === 7 && plain.qm === 7 && plain.slotHidden === true, JSON.stringify(plain));
+  const plain = await page.evaluate(() => ({ unit: document.getElementById("unitTypeSelect").value, one: document.getElementById("ayahPanels")?.getClientRects().length > 0, flow: [...document.querySelectorAll("#pageViewContainer [data-meaning-key]")].filter((e) => e.getClientRects().length > 0).length, slotHidden: document.getElementById("readMeaningLayersSlot")?.hidden }));
+  check(`${tag} the ONE Ayah View shows ONE āyah (UPDATED IN PLACE 29 Dec 2026: the Owner's lock, 14 Dec; it drew the range's 7 rows before), and no switches on the bar`, plain.unit === "ayah" && plain.one && plain.flow === 0 && plain.slotHidden === true, JSON.stringify(plain));
   const w2 = await word(page);
   check(`${tag} B: ...and there (Read on off) the button names "${W.mushaf}"`, w2.word === W.mushaf, JSON.stringify(w2));
   // From the Mushaf the button names the Printed page (the third stop).

@@ -122,6 +122,13 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   const p1 = await page.evaluate(() => ({ real: document.getElementById("ayahSelect").value, bar: document.getElementById("readAyahSelect").value }));
   check(`${tag} a pick in the sheet changes the real picker (āyah 7)`, p1.real === "7" && p1.bar === "7", JSON.stringify(p1));
   check(`${tag} ...and the sheet is open again, showing 7`, (await sheetOpen(page)) && (await page.evaluate(() => document.querySelector('[data-qm-place="readAyahSelect"]').value)) === "7");
+  // UPDATED IN PLACE, 29 Dec 2026: since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock), so Range is proven to
+  // stay locked there, and then chosen in the same sheet with Read on.
+  await page.selectOption('[data-qm-place="readUnitTypeSelect"]', "range"); await page.waitForTimeout(1500);
+  check(`${tag} in the ONE Ayah view a Range goes back to the one āyah (the Owner's lock, 14 Dec 2026)`, await page.evaluate(() => document.getElementById("unitTypeSelect").value === "ayah"));
+  if (await sheetOpen(page)) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); }
+  await goReadOn(page); await page.waitForTimeout(1800);
+  await openSheet(page);
   await page.selectOption('[data-qm-place="readUnitTypeSelect"]', "range"); await page.waitForTimeout(1500);
   const p2 = await page.evaluate(() => ({ unit: document.getElementById("unitTypeSelect").value, shown: [...document.querySelectorAll("[data-qm-place]")].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.dataset.qmPlace) }));
   check(`${tag} choosing Range in the sheet brings From and To (and takes the āyah picker away)`, p2.unit === "range" && JSON.stringify(p2.shown) === JSON.stringify(["readUnitTypeSelect", "readSurahSelect", "readRangeFromSelect", "readRangeToSelect"]), JSON.stringify(p2));
