@@ -48,6 +48,46 @@ function sectionHtml(id, icon, title, body, opts = {}) {
   return `<div class="ayah-status-block ayah-sec-group">${ayahSectionHtml({ id, icon, title, open: unitSec.open === id, body, ...opts })}</div>`;
 }
 
+/* J196 (the Owner's approved demo): "Related and Connected" on a Page, Rukuʿ, Sūrah or range card lists the hadith quoting its
+   āyāt and the āyāt the reader's own Notes and folders connect to them; a Juz or Ḥizb gives counts per sūrah, with a way to
+   open each. Loaded only when the section is opened (I9). `data`: null (loading) | { error } | see the page's loadUnitRelated(). */
+export function unitRelatedHtml(data) {
+  const say = (text) => `<p class="ayah-status-empty">${escapeHtml(text)}</p>`;
+  if (data == null) return say(t("Finding related āyāt and hadith…"));
+  if (data.error) return say(t("Couldn't load related āyāt just now."));
+  const head = (text) => `<p class="ayah-related-sub">${escapeHtml(text)}</p>`;
+  const list = (items) => `<div class="ayah-related-list">${items.join("")}</div>`;
+  const item = (attr, ref, why, extra = "") => `<button type="button" class="ayah-related-item${extra ? " ayah-hadith-item" : ""}" ${attr}>
+      <span class="ayah-related-ref">${escapeHtml(ref)}</span>${extra}<span class="ayah-related-why">${escapeHtml(why)}</span></button>`;
+  const credit = `<p class="ayah-related-sub" data-unit-rel-credit>${escapeHtml(t("Source: OpenITI (CC BY-NC-SA 4.0)"))}</p>`;
+  const restricted = data.connected?.restricted ? say(t("Connections are shown for your own Notes.")) : "";
+  if (data.surahs) {
+    if (!data.surahs.length) return restricted || say(t("No related hadith or connected āyāt found."));
+    return list(data.surahs.map((s) => item(`data-unit-rel-surah="${Number(s.surah)}"`, s.name,
+      [s.hadith ? t("{count} hadith quote its āyāt", { count: num(s.hadith) }) : "",
+        s.connected ? t("{count} connected āyāt", { count: num(s.connected) }) : "", t("Open the sūrah")].filter(Boolean).join(" · ")))) + restricted + (data.anyHadith ? credit : "");
+  }
+  const hadith = data.hadith.items.length
+    ? head(t("Hadith that quote these āyāt")) + list(data.hadith.items.map((h, i) => item(`data-unit-rel-hadith="${i}"`, `${h.label} · ${h.ref}`, t("quotes this āyah"),
+        h.firstLine ? `<span class="ayah-hadith-line" dir="rtl" lang="ar" data-i18n-skip>${escapeHtml(h.firstLine)}</span>` : "")))
+      + (data.hadith.more ? head(t("and {count} more", { count: num(data.hadith.more) })) : "") + credit
+    : "";
+  const connected = data.connected.items?.length
+    ? head(titleText("connected.ayat", t("Connected āyāt"), getAppLang())) + list(data.connected.items.map((c) => item(`data-unit-rel-jump="${Number(c.surah)}:${Number(c.ayah)}"`, c.ref, c.reason)))
+    : "";
+  return hadith + connected + restricted || say(t("No related hadith or connected āyāt found."));
+}
+
+/** The buttons inside "Related and Connected" (filled in after the card is drawn, like the Inside chips). */
+export function wireUnitRelated(root, callbacks) {
+  root.querySelectorAll("[data-unit-rel-jump]").forEach((b) => b.addEventListener("click", () => {
+    const [s, a] = b.dataset.unitRelJump.split(":").map(Number);
+    callbacks.onRelatedJump?.(s, a);
+  }));
+  root.querySelectorAll("[data-unit-rel-hadith]").forEach((b) => b.addEventListener("click", () => callbacks.onRelatedHadith?.(Number(b.dataset.unitRelHadith))));
+  root.querySelectorAll("[data-unit-rel-surah]").forEach((b) => b.addEventListener("click", () => callbacks.onRelatedSurah?.(Number(b.dataset.unitRelSurah))));
+}
+
 /** "Inside this page" and its chips. The page fills it in once the records behind the colours have loaded. */
 export function unitInsideBodyHtml(items) {
   return `<div class="unit-card-inside" data-unit-card-inside-block><div class="unit-card-inside-row">${items.map(insideChipHtml).join("")}</div></div>`;
@@ -130,6 +170,7 @@ export function renderUnitCardHtml({
   approachStatuses = [],
   achievedLine = "", wbwLine = "",
   insideItems = [],
+  relatedHtml = "",
   // J196 stage 3: the Level of Understanding marks row ("" while the marks are not loaded or for someone else's record).
   marksHtml = "",
   fullTextHtml = "",
@@ -150,6 +191,8 @@ export function renderUnitCardHtml({
   const wbwSec = sectionHtml("wbw", "🔤", t("Word by Word"), `<p class="unit-card-count-line" data-unit-card-wbw-line>${escapeHtml(wbwLine)}</p>`);
   const insideSec = sectionHtml("inside", "🧩", t(unitTypeTitles[unitType] ?? "Inside this unit"),
     `<div data-unit-card-inside-body>${insideItems.length ? unitInsideBodyHtml(insideItems) : `<p class="ayah-status-empty" data-unit-card-inside-none>${escapeHtml(selectedApproachId ? t("Loading…") : t("Choose an Approach to see each part's colour."))}</p>`}</div>`);
+  const relatedSec = sectionHtml("related", "🔗", titleText("related.connected", t("Related and Connected"), getAppLang()),
+    `<div data-unit-card-related-body>${relatedHtml || unitRelatedHtml(null)}</div>`);
   // "Study the next page" only when the card is the chosen Study Unit -- the same rule the header's ‹ › follow.
   const nextSec = canStep ? sectionHtml("next", "➡️", t("Study Next"),
     `<button type="button" class="qm-item unit-card-next" data-unit-card-next>${escapeHtml(t(NEXT_LABELS[unitType] ?? "Study the next unit"))} ›</button>`) : "";
@@ -183,7 +226,7 @@ export function renderUnitCardHtml({
         ${pickerHtml}
         ${actionsHtml}
       </div>
-      <div class="ayah-sheet-status ayah-sheet-info" data-unit-card-info>${levelSec}${wbwSec}${insideSec}${nextSec}</div>
+      <div class="ayah-sheet-status ayah-sheet-info" data-unit-card-info>${levelSec}${wbwSec}${insideSec}${relatedSec}${nextSec}</div>
       </div>
       </div>
     </div>`;
@@ -210,7 +253,8 @@ export function unitFullTextHtml(ayahs) {
 /**
  * `callbacks`: onClose(), onRung(unitKey) (ladder), onApproachPicked(approachId),
  * onStageChoice(approachId, statusId), onNote(unitKey), onBookmark(unitKey),
- * onPlay(unitKey), onMarkAsRead(unitKey), onInsideJump(item).
+ * onPlay(unitKey), onMarkAsRead(unitKey), onInsideJump(item), onRelatedOpen(), onRelatedJump(surah, ayah),
+ * onRelatedHadith(i), onRelatedSurah(surah).
  * Same fire-closes-first shape as attachAyahActionSheetHandlers() for every
  * action except the stage picker and the ladder, which redraw the card in
  * place instead of closing it (issue #325's own precedent).
@@ -235,7 +279,9 @@ export function attachUnitCardHandlers(container, callbacks = {}) {
   card.querySelectorAll("[data-unit-card-step]").forEach((b) => b.addEventListener("click", () => callbacks.onStep?.(Number(b.dataset.unitCardStep))));
   wireApproachSquares(card, { onAgain: (approachId) => callbacks.onAgain?.(unitKey, approachId) });
   wireUnitLadder(card, (rungUnitKey) => callbacks.onRung?.(rungUnitKey));
-  const openSection = wireCardSections(card, () => unitSec.open, (id) => { unitSec.open = id; });
+  const openSection = wireCardSections(card, () => unitSec.open, (id) => { unitSec.open = id; if (id === "related") callbacks.onRelatedOpen?.(); });
+  wireUnitRelated(card, callbacks);
+  if (unitSec.open === "related") callbacks.onRelatedOpen?.();
   wireMarksClicks(card, callbacks.onMark);
   card.querySelector("[data-unit-card-next]")?.addEventListener("click", () => callbacks.onStep?.(1));
   wireApproachStagePicker(card, {

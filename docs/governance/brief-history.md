@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.10 on `main`** (29 Dec 2026 Sydney, shown with that date). J198 stage 1d (#2260): Story, Reflect, Derive, Ruling, Share, Live, Numbers and Scholar have their own tools on the ONE Approach Card.
+
 **Previous milestone: v18.09 on `main`** (28 Dec 2026 Sydney, shown with that date). J198 (#2258): the Hifz card's "Revise again" keeps and shows a date; nothing reminds.
 
 **Previous milestone: v18.08 on `main`** (28 Dec 2026 Sydney, shown with that date). J198 stage 1c (#2257): the ONE Approach Card has its own tools for Reading, Meaning, Writing, Grammar and Journaling.
