@@ -17,6 +17,8 @@ const MUT = {
   nopaint: [CARD, "      g.stroke();\n", ""],
   nogword: [CARD, 'if (s && gw && root.contains(gw))', "if (false)"],
   nonote: [PG, 'if (name === "notenew") {', 'if (name === "notenew-off") {'],
+  nowriteover: [PG, 'if (name === "writing" && pcBlocks?.active()) { await openWritingSheetForCurrentUnit(); return; }', 'if (name === "writing" && pcBlocks?.active()) { card.close(); await openWritingSheetForCurrentUnit(); return; }'],
+  nopaneover: [PG, "await openReadNotesPane(readNotesUnit(), {}, over ? () => {} : () => card.show());", "card.close(); await openReadNotesPane(readNotesUnit(), {}, () => {});"],
   notimer: [CARD, 'case "timer": toggleTimer(); return;', 'case "timer": return;'],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -27,17 +29,20 @@ const SEED = `
 DATA.records.push({ _id: TENANT_ID + "__p1__surah_1", tenantId: TENANT_ID, personId: "p1", chunkKey: "surah_1", entries: {} });`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
-async function open(fam, lang, width, pc) {
+async function open(fam, lang, width, pc, servePage = false) {
   const ctx = await newContext(browser, { banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: SEED, pcBlocks: pc });
   const mutated = MUTATE ? MUT[MUTATE] : null;
   const serve = (path, type) => ctx.route(`**/${path}*`, async (r) => {
     let src = fs.readFileSync(path, "utf8");
     if (path === TOOLS) src = src.replace('approach_01: "recite",', `memorise: "${fam}", approach_01: "recite",`);
+    // The fixture has no Writing Approach: its Memorise card gets the button here. (Tapped in the wheel, the real one opens its sheet at once.)
+    if (path === PG) { const c = "if (family.writing && isWritingApproach(id)) tools"; if (!src.includes(c)) throw new Error("writing-button anchor not found"); src = src.replace(c, "if (family.writing) tools"); }
     if (mutated && mutated[0] === path) { const n = src.split(mutated[1]).length - 1; if (n !== 1) throw new Error(`mutation anchor found ${n} times: ${MUTATE}`); src = src.replace(mutated[1], mutated[2]); }
     await r.fulfill({ status: 200, contentType: type, body: src });
   });
   await serve(TOOLS, "application/javascript");
-  if (mutated && mutated[0] !== TOOLS) await serve(mutated[0], mutated[0].endsWith(".html") ? "text/html" : "application/javascript");
+  if (servePage) await serve(PG, "text/html");
+  else if (mutated && mutated[0] !== TOOLS) await serve(mutated[0], mutated[0].endsWith(".html") ? "text/html" : "application/javascript");
   const { page, errors } = await openPage(ctx, "/app/quranrevival.html");
   await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
   await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'), null, { timeout: 20000 });
@@ -70,8 +75,9 @@ for (const lang of ["en", "bn"]) for (const width of [360, 390, 768, 1100, 1366,
 for (const width of [1100, 1366, 1920]) RUNS.push([width === 1920 ? "bn" : "en", width, true]);
 // --part=2/4 runs every 4th width block from the 2nd, so four copies side by side finish in under a minute.
 const [PART, PARTS] = ((process.argv.find((x) => x.startsWith("--part=")) || "--part=1/1").slice(7)).split("/").map(Number);
+const OVER = process.argv.includes("--over");
 if (!(PART >= 1 && PART <= PARTS)) throw new Error("--part=N/M needs 1 <= N <= M");
-for (const [lang, width, pc] of RUNS.filter((_, n) => n % PARTS === PART - 1)) {
+for (const [lang, width, pc] of OVER ? [] : RUNS.filter((_, n) => n % PARTS === PART - 1)) {
   const card = pc ? '[data-pcb="wheel"] [data-approach-card]' : '[data-approach-card="over"]';
   for (const fam of ["recite", "meaning", "write", "grammar", "journal"]) {
     const tag = `[${pc ? "block 3 " : ""}${fam} ${lang} ${width}]`;
@@ -154,6 +160,36 @@ for (const [lang, width, pc] of RUNS.filter((_, n) => n % PARTS === PART - 1)) {
     } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
   }
 }
+// J198 (29 Dec 2026): on the PC blocks the card's own "Open the writing sheet" and "Notes on this āyah" open over the card in block 3;
+// the card stays underneath, and ← in the block's title gives it back. --over runs this part alone.
+if (OVER || PART === 1) await Promise.all([["en", 1366], ["bn", 1100]].flatMap((v) => [
+  [...v, "write", "the writing sheet", "writing", "#writingSheet"], [...v, "journal", "Notes on this āyah", "noteold", "#readNotePane:not([hidden])"]]).map(async ([lang, width, fam, name, button, sel]) => {
+  const tag = `[over ${lang} ${width}]`;
+  try {
+    const { ctx, page, errors } = await open(fam, lang, width, true, true);
+    page.setDefaultTimeout(8000);
+    const state = (sel) => page.evaluate((q) => {
+      const body = document.querySelector('[data-pcb="wheel"] .pcb-body').getBoundingClientRect(), e = document.querySelector(q), k = e?.getBoundingClientRect();
+      const hit = document.elementFromPoint(body.x + body.width / 2, body.y + body.height / 2), card = document.querySelector('[data-pcb="wheel"] .ac');
+      return { front: !!e && e.contains(hit), inside: !!k && k.left >= body.left - 1 && k.right <= body.right + 1 && k.width > body.width - 24, card: !!card && !!card.getClientRects().length && getComputedStyle(card.parentElement).display !== "none", cardFront: !!card && card.contains(hit), back: document.querySelector('[data-pcb="wheel"] [data-pcb-do="back"]').title };
+    }, sel);
+    {
+      const before = await state(sel);
+      check(`${tag} the Approach Card is in front in block 3, and holds the button for ${name}`, before.cardFront && !before.front && await page.locator(`[data-pcb="wheel"] .ac [data-ac-act="${button}"]:visible`).count() === 1, JSON.stringify(before));
+      await page.locator(`[data-pcb="wheel"] .ac [data-ac-act="${button}"]:visible`).click();
+      await page.waitForSelector(sel); await page.waitForTimeout(900);
+      const on = await state(sel);
+      check(`${tag} ${name} opens over the card, filling block 3, and the card stays underneath`, on.front && on.inside && on.card && !on.cardFront, JSON.stringify(on));
+      check(`${tag} ...its ← names the card`, on.back === { en: "Back to the Approach Card", bn: "পদ্ধতি কার্ডে ফিরুন" }[lang], on.back);
+      if (SHOT) await page.screenshot({ path: `${SHOT}/over-${button}-${lang}-${width}.png` });
+      await page.click('[data-pcb="wheel"] [data-pcb-do="back"]'); await page.waitForTimeout(600);
+      const after = await state(sel);
+      check(`${tag} ...and gives it back, in front`, after.cardFront && !after.front, JSON.stringify(after));
+    }
+    check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|archive\.org/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
+    await ctx.close();
+  } catch (e) { check(`${tag} ran`, false, String(e).slice(0, 300)); }
+}));
 await browser.close();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

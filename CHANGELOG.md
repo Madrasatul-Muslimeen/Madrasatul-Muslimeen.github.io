@@ -25736,3 +25736,14 @@ Built by QR Lead 39 (#2263) after the Owner's pick on the demo "Mastery Wheel ba
 ## v18.14 — 29 Dec 2026 (Sydney) — the attempts report, this week and this month (#2268)
 
 PCF MSA J196 (4), built by QR Lead 39 (#2267) to the Owner's approved demo. The Read contents' "Your last reads" gains "Attempts report": This week (seven days from the madrasah's first weekday) or This month (1-7, 8-14, 15-21, 22-end), columns Day or Week, Approaches, Words, and a Total. `attemptReport()` in `js/attempts.js` counts by the reader's own calendar day; words are `qword` attempts, Approaches every other Qur'an unit's, other subjects are left out. New `js/attempt-report-view.js`; `js/records.js` gains the read-only `listAttemptChunksForPerson()` (same query as `listAllRecordsForPerson()`), called only when the report is opened (I9). New suites `attempt-report.mjs` (8) and `attempt-report-browser.mjs` (48). No Rules change.
+
+## v18.15 — 29 Dec 2026 (Sydney) — the end-of-unit question returns in Read on; old red tests traced (#2269)
+
+The job register's row "Red on main", first list, traced one by one, and PCF MSA J198's last check. Four real faults were behind the red tests:
+
+- **End-of-unit prompt** (issue #348, Owner decision 19): since the ONE Ayah view was locked to one āyah (14 Dec 2026) a longer unit is read only in Read on, whose flow never drew it, so its Study Options switch did nothing anywhere. `decorateMeaningUnitEnd()` draws it after the unit's real last āyah (a Juz ending in a later sūrah once that page is loaded), saves to the unit the flow was drawn for, and never for a locked Approach (QR). The "Page 2 ends" / "Ruku' 1 ends" buttons stay in the ONE Ayah view, where they always worked.
+- **First screen, text at 200%, 1024x768**: the Approach list had no height. `checkLandingFit()` now sets `landing-window-tall` from 900px when the list is squeezed under 80px; the window scrolls.
+- **"Take an Approach"** ran 1px past each end of its pill at 320px: the pill takes 92% of a hub under 90px.
+- **QR**: `user-guide.html` joins `QR_PAGES`; its link used to leave QuranRevival.
+
+Not faults, tests updated with the reason in each file: the Notes modules' page lists (offline notes, Hadith, Dua: every new route loads on demand), `qword` / `hadithWord` (never hold a Note), the Āyah card's 36px ← on a computer, the shared Note window, numbered Approach names, and the Page row that lists only the chosen sūrah's pages. J198: `approach-card-study-tools-browser --over` proves the writing sheet and "Notes on this āyah" open over the card in block 3 and give it back. Thirteen other suites, red with the same counts on v18.14, are listed in the handover. No Rules change.

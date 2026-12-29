@@ -21,6 +21,9 @@ import { chromium, newContext, openPage, STUDY_TILES, clickStudyTile } from "./h
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => ok ? (pass++, console.log(`  PASS  ${n}`)) : (fail++, console.log(`  FAIL  ${n} ${d}`));
 
+// --only=bar | en390 | en1100 | bn390 | bn1100 | stages | student-en | student-bn : one part, so the parts can run side by side.
+const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
+const runs = (part) => !ONLY || ONLY === part;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 
 const MUSHAF_JSON_URL = "https://raw.githubusercontent.com/Madrasatul-Muslimeen/Madrasatul-Muslimeen.github.io/main/mushaf/mushaf-madani-v2.json";
@@ -94,12 +97,15 @@ async function openMushafSurah3(page) {
   await page.evaluate(() => { const s = document.getElementById("surahSelect"); s.value = "3"; s.dispatchEvent(new Event("change", { bubbles: true })); });
   await page.waitForTimeout(2000);
   // UPDATED IN PLACE, 9 Oct 2026: this suite tests the PAGE card, which Mushaf view now opens only when the chosen unit is a Page (the Owner: "Range is chosen but the indication shows page. Fix."); a non-Page unit opens its own card (mushaf-chosen-unit-browser.mjs).
-  await page.evaluate(() => { const sel = document.getElementById("unitTypeSelect"); sel.value = "page"; sel.dispatchEvent(new Event("change", { bubbles: true })); });
-  await page.waitForTimeout(1000);
   await page.evaluate(() => {
     const m = document.getElementById("mushafToggle");
     if (m && !m.checked) { m.checked = true; m.dispatchEvent(new Event("change", { bubbles: true })); }
   });
+  await page.waitForTimeout(800);
+  // UPDATED IN PLACE 29 Dec 2026: the Mushaf first, then the Page unit. Since 14 Dec the ONE Ayah view is locked to one āyah, so a Page
+  // chosen there turned back into the āyah, and ✅ opened the āyah's card: this suite then waited for a pull-down that never came.
+  await page.evaluate(() => { const sel = document.getElementById("unitTypeSelect"); sel.value = "page"; sel.dispatchEvent(new Event("change", { bubbles: true })); });
+  await page.waitForTimeout(1000);
   await page.waitForTimeout(500);
 }
 
@@ -163,7 +169,7 @@ async function waitCapsule(page) {
 }
 
 // ---- 1. (updated in place, issue #428) The #370 capsule was REPLACED by the three-button bar; its layout is proven in approach-record-status-bar-browser.mjs. Here: it is gone and the Record button carries its text.
-{
+if (runs("bar")) {
   const ctx = await newContext(browser, { viewport: { width: 390, height: 844 }, extraSeedJs: APPROACH_CARDS_SEED });
   await installSyntheticMushafFixture(ctx);
   const { page } = await openPage(ctx, "/app/quranrevival.html");
@@ -177,6 +183,7 @@ async function waitCapsule(page) {
 // ---- 2-4. The card, the pull-down, a claim, and the capsule after it ---------
 for (const lang of ["en", "bn"]) {
   for (const width of [390, 1100]) {
+    if (!runs(`${lang}${width}`)) continue;
     console.log(`\n=== Global Approach Card, appLang=${lang}, ${width}px ===`);
     const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 844 }, extraSeedJs: APPROACH_CARDS_SEED });
     await installSyntheticMushafFixture(ctx);
@@ -207,7 +214,7 @@ for (const lang of ["en", "bn"]) {
     // approaches names, why? Fix."): an Approach not started on this page
     // shows its name alone; real progress is still written after it (checked
     // after the claim in section 6).
-    check(`[${lang} ${width}] an Approach not started on this page shows its name alone (no "· Not started")`, opt === T[lang].recite, opt);
+    check(`[${lang} ${width}] an Approach not started on this page shows its name alone (no "· Not started")`, opt === `${lang === "bn" ? "২" : "2"}. ${T[lang].recite}`, opt) /* numbered since v17.19: recite is the fixture's second */;
     const summary = await page.evaluate(() => {
       const s = document.querySelector("[data-gac-approach-summary]");
       return s ? { name: s.querySelector(".gac-approach-name")?.textContent.trim(), section: s.querySelector(".gac-approach-section")?.textContent.trim() } : null;
@@ -332,7 +339,7 @@ for (const lang of ["en", "bn"]) {
 // values are typed here by hand from the legend (mastery-wheel.js STATUS_COLORS
 // as approved), NOT read through the code under test, and the text must read
 // on it (>= 4.5:1). N/A wears the legend's stripe.
-{
+if (runs("stages")) {
   const LEGEND = { not_started: "rgb(51, 63, 92)", learning: "rgb(138, 106, 53)", practising: "rgb(201, 162, 75)", achieved: "rgb(91, 132, 196)", mastered: "rgb(63, 174, 116)" };
   const SHOTS = process.env.STAGE_SHOTS || "";
   const ctx = await newContext(browser, { viewport: { width: 390, height: 844 }, extraSeedJs: APPROACH_CARDS_SEED });
@@ -355,8 +362,8 @@ for (const lang of ["en", "bn"]) {
       return { pressed: b.getAttribute("aria-pressed"), bg: cs.backgroundColor, img: cs.backgroundImage, ratio: +(((Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)).toFixed(2)) };
     }, id);
     const optText = await page.evaluate(() => document.querySelector('#pageApproachSelect option[value="recite"]')?.textContent.trim());
-    if (id === "not_started") check(`after pressing Not started the option is the name alone`, optText === "Recite correctly", optText);
-    else check(`after pressing ${id} the option says so ("Recite correctly · …")`, /^Recite correctly · \S/.test(optText || ""), optText);
+    if (id === "not_started") check(`after pressing Not started the option is the name alone`, optText === "2. Recite correctly", optText);
+    else check(`after pressing ${id} the option says so ("Recite correctly · …")`, /^2\. Recite correctly · \S/.test(optText || ""), optText);
     if (id === "not_applicable") check(`pressed N/A wears the legend's stripe`, got.pressed === "true" && /repeating-linear-gradient/.test(got.img), JSON.stringify(got));
     else check(`pressed ${id} wears its legend colour ${LEGEND[id]} with readable text (${got.ratio}:1)`, got.pressed === "true" && got.bg === LEGEND[id] && got.ratio >= 4.5, JSON.stringify(got));
     if (SHOTS) { await page.evaluate(() => document.querySelector(".ayah-sheet .approach-stage-row")?.scrollIntoView({ block: "center" })); await page.screenshot({ path: `${SHOTS}/stage-${id}.png` }); }
@@ -369,6 +376,7 @@ for (const lang of ["en", "bn"]) {
 // Card and the Unit Card. Reached through "View as Student", which is exactly
 // what currentPreview() reads; the positive control is section 2's owner row.
 for (const lang of ["en", "bn"]) {
+  if (!runs(`student-${lang}`)) continue;
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width: 390, height: 844 }, extraSeedJs: APPROACH_CARDS_SEED });
   await installSyntheticMushafFixture(ctx);
   const { page } = await openPage(ctx, "/app/quranrevival.html");

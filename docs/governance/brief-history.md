@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.14 on `main`** (29 Dec 2026, Sydney; #2268, holding #2267). PCF MSA J196, last part: "Your last reads" has an Attempts report, a table of Approaches and words by day for this week or by week for this month. Records are read only when it is opened. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
+
 **Previous milestone: v18.13 on `main`** (29 Dec 2026, Sydney; #2266, holding #2263). The Mastery Wheel marks two groups of Approaches, Critical Reasoning and the Scholars of the eras, in four styles (Soft colour, Outer band, Bracket, Inner ring) switched in its Know Your Status panel. The groups are found by the Approaches' own names. No Rules change.
 
 **Previous milestone: v18.12 on `main`** (29 Dec 2026, Sydney; #2265, holding #2264). Two faults found behind older red suites: in the ONE Ayah view the Notes pane's Study Unit picker did nothing for any unit but āyah (now the pane moves to the unit and the reading screen stays), and the Mastery Wheel's "Choose a Unit" panel stayed open after Read or Play. Older suites brought to today's routes. No Rules change.

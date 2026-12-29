@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.14 on `main`** (29 Dec 2026, Sydney; #2268, holding #2267). PCF MSA J196, last part: "Your last reads" has an Attempts report, a table of Approaches and words by day for this week or by week for this month. Records are read only when it is opened. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
+**Current milestone: v18.15 on `main`** (29 Dec 2026, Sydney; #2269). The first list of old red suites is cleared; four real faults were behind it: the end-of-unit prompt is back (in Read on), the first screen's Approach list can be reached with very large text from 900px, "Take an Approach" fits its button at 320px, and QR's User Guide stays in QR. J198: the check that the writing sheet and "Notes on this āyah" open over the Approach Card in block 3. No Rules change. Next: the second list of old red suites; J195 stage 4 once the Owner has looked at the Approach Cards.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

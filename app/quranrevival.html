@@ -888,6 +888,11 @@
   body.landing-view.landing-tall #wheelSection { flex: 0 0 auto; }
   body.landing-view.landing-tall #wheelSection .wheel-sidebar { height: auto; }
   body.landing-view.landing-tall #wheelSection .ways-list { flex: 0 0 auto; overflow: visible; max-height: none; }
+  /* From 900px (29 Dec 2026): the window scrolls itself, but with very large text its wheel area was squeezed until the Approach
+     list had no height at all (1024x768, text at 200%). While that is so, the parts keep their own height and the window scrolls. */
+  body.landing-view.landing-window-tall #wheelSection { flex: 0 0 auto; }
+  body.landing-view.landing-window-tall #wheelSection .wheel-sidebar { height: auto; }
+  body.landing-view.landing-window-tall #wheelSection .ways-list { flex: 0 0 auto; overflow: visible; max-height: none; }
   /* ...and from 768px the Zab bar (2.75rem since v12.125, fixed at the bottom) is there too: the scrolling page's docked tabs stick above it. */
   @media (min-width: 768px) { body.zab-bar-on.landing-view.landing-tall #dock { bottom: 2.75rem; } }
   /* QR Lead audit, 31 Oct 2026: the Read view is a fixed-height screen too, and with large text (200% on a phone; a phone
@@ -9958,6 +9963,12 @@
         in the fixed layout each time (class off, measure, class on if needed), within one frame, so nothing flickers. */
     function checkLandingFit() {
       const body = document.body, ws = document.getElementById("wheelSection"), stage = document.getElementById("stage");
+      // From 900px: a window. It needs help only when the list is squeezed to less than two rows (measured with the class off).
+      body.classList.remove("landing-window-tall");
+      if (ws && innerWidth >= 900 && body.classList.contains("landing-view")) {
+        const list = ws.querySelector(".ways-list");
+        if (list && list.getClientRects().length && list.clientHeight < 80 && list.scrollHeight > list.clientHeight + 4) body.classList.add("landing-window-tall");
+      }
       // 721-899px only: below, the phone landing scrolls already; from 900px the wheel is a window that scrolls itself.
       if (!ws || !stage || innerWidth <= 720 || innerWidth >= 900 || !body.classList.contains("landing-view")) { body.classList.remove("landing-tall"); return; }
       const had = body.classList.contains("landing-tall");
@@ -9970,7 +9981,7 @@
       let queued = false;
       const later = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; checkLandingFit(); }); };
       const ro = new ResizeObserver(later);
-      for (const id of ["dock", "tabRow", "wheelDrawerRow", "readContentsBtn"]) { const e = document.getElementById(id); if (e) ro.observe(e); }
+      for (const id of ["dock", "tabRow", "wheelDrawerRow", "readContentsBtn", "wheelPopupView"]) { const e = document.getElementById(id); if (e) ro.observe(e); }
       window.addEventListener("resize", later);
       // Only entering or leaving the landing view matters here; this function's own landing-tall changes must not re-wake it.
       let wasLanding = document.body.classList.contains("landing-view");
@@ -13509,7 +13520,7 @@
       // inside the ring), and its first line shrinks -- never below 8px -- only
       // when the words still do not fit on one line (Bangla is the longer).
       if (wheelCtaBtn) {
-        wheelCtaBtn.style.width = hubDiameter < 140 ? "85%" : "80%";
+        wheelCtaBtn.style.width = hubDiameter < 90 ? "92%" : hubDiameter < 140 ? "85%" : "80%"; // under 90px (a 320px phone, a unit with its own row) the 8px words were 1px past each end
         const line1 = wheelCtaBtn.querySelector(".wheel-cta-line1");
         if (line1 && !wheelCtaBtn.hidden) {
           line1.style.fontSize = "";
@@ -24525,6 +24536,7 @@
         </div>`;
         wireMeaningFlow();
         attachAyahQuickMenus(pageViewContainer);
+        decorateMeaningUnitEnd({ fresh: true });
         scheduleStripeData();
         const playingKey = (isPlaying() || isPaused()) ? `${currentSurahNum}:${currentAyahNum}` : null;
         const focus = meaningFocusKey ?? playingKey ?? (pageViewContainer.querySelector(".meaning-ayah:not(.out)")?.dataset.meaningKey ?? null);
@@ -24559,6 +24571,7 @@
         if (dir > 0) flow.append(pageBox); else flow.prepend(pageBox);
         if (dir > 0) meaningPagesShown.push(target); else meaningPagesShown.unshift(target);
         attachAyahQuickMenus(pageBox);
+        decorateMeaningUnitEnd(); // a Juz or a sūrah whose last page is only now on the screen
         if (isPlaying() || isPaused()) markPlayingAyah(currentAyahNum, { scroll: false });
         if (dir < 0 && root) root.scrollTop += root.scrollHeight - before;
         const prevBtn = pageViewContainer.querySelector("[data-meaning-prev]"), nextBtn = pageViewContainer.querySelector("[data-meaning-next]");
@@ -26543,13 +26556,13 @@
 
     /** The end-of-unit prompt's handlers, for whichever container drew it
         (the flow, or the one-āyah view). */
-    function wireEndOfUnitPrompt(container) {
+    function wireEndOfUnitPrompt(container, { info = null, onClosed = null } = {}) {
       const prompt = container.querySelector("[data-end-of-unit-prompt]");
       if (prompt && !prompt.querySelector("[data-claim-for]")) mountClaimForPicker(prompt, prompt.querySelector(".end-of-unit-approach") ? ".end-of-unit-approach" : ".end-of-unit-text");
       attachEndOfUnitPromptHandlers(container, {
-        onClose: () => { container.querySelector("[data-end-of-unit-prompt]")?.remove(); },
+        onClose: () => { container.querySelector("[data-end-of-unit-prompt]")?.remove(); onClosed?.(); },
         onStageChoice: async (statusId) => {
-          const savedOk = await takeApproachForCurrentUnit(endOfUnitApproachId(), statusId);
+          const savedOk = await takeApproachForCurrentUnit(endOfUnitApproachId(), statusId, info ?? undefined);
           if (!savedOk) return;
           const el = container.querySelector("[data-end-of-unit-prompt] .end-of-unit-saved");
           if (el) el.textContent = t("Saved");
@@ -26582,8 +26595,32 @@
       if (prompt) wireEndOfUnitPrompt(ayahPanels);
     }
 
-    async function takeApproachForCurrentUnit(approachId, statusId) {
-      const info = currentUnitInfo();
+    /** Read on (29 Dec 2026): the end-of-unit prompt (Owner decision 19, a Study Options switch that is on by default) after the
+        chosen Study Unit's real last āyah. Since the ONE Ayah view was locked to one āyah (14 Dec 2026) a longer unit is only ever
+        read in Read on, and this flow never drew the prompt, so the switch did nothing anywhere. The unit is the one the flow was
+        drawn for, kept here, so reading on (or reciting) past its end cannot make a tap record another unit. */
+    let meaningUnitEnd = null; // { info, label, closed }
+    async function decorateMeaningUnitEnd({ fresh = false } = {}) {
+      const token = meaningRenderToken;
+      if (fresh) meaningUnitEnd = currentUnitType === "ayah" ? null : { info: currentUnitInfo(), label: unitChipText(currentUnitInfo()), surah: currentSurahNum, last: currentUnitAyahBounds()[1], closed: false };
+      const unit = meaningUnitEnd;
+      if (!unit || unit.closed || !getEndOfUnitPromptOn()) return;
+      let endKey = `${unit.surah}:${unit.last}`;
+      if (["juz", "hizb", "page"].includes(unit.info.unitType)) { // these may end in a later sūrah
+        let tables;
+        try { tables = await unitBoundaryTablesForReadView(); } catch { return; }
+        const span = tables ? resolveUnitInfo(unit.info.unitKey, tables) : null;
+        if (!span || token !== meaningRenderToken || unit !== meaningUnitEnd || unit.closed) return;
+        endKey = `${span.toSurah}:${span.toAyah}`;
+      }
+      const article = pageViewContainer.querySelector(`[data-meaning-key="${endKey}"]`);
+      const approachId = endOfUnitApproachId();
+      if (!article || !approachId || isApproachLocked(approachId) || article.querySelector("[data-end-of-unit-prompt]")) return; // QR: never for an Approach that is not released yet
+      article.insertAdjacentHTML("beforeend", renderEndOfUnitPromptHtml({ unitLabel: unit.label, approachName: endOfUnitApproachName(approachId) }));
+      wireEndOfUnitPrompt(article, { info: unit.info, onClosed: () => { unit.closed = true; } });
+    }
+
+    async function takeApproachForCurrentUnit(approachId, statusId, info = currentUnitInfo()) {
       const outcome = await claimApproachStatus(info.unitKey, approachId, statusId);
       if (!outcome.ok) return false;
       if (outcome.shownUnchanged) return true;
@@ -26592,6 +26629,8 @@
         await ensureQuranSubjectChunk({ force: true });
         if (!quranSubjectChunk) quranSubjectChunk = { entries: {} };
         patchClaimedEntry(quranSubjectChunk, info.unitKey, approachId, statusId);
+      } else if (info.chunkKey !== currentUnitInfo().chunkKey) {
+        await refreshChunkAndWheel(); // Read on has moved to another sūrah: the claim is saved in its own chunk, not patched into this one
       } else {
         await refreshChunkAndWheel();
         if (!currentChunk) currentChunk = { entries: {} };

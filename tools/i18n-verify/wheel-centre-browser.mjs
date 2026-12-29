@@ -15,6 +15,9 @@ import { chromium, newContext, openPage } from "./harness.mjs";
 
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => ok ? (pass++, console.log(`  PASS  ${n}`)) : (fail++, console.log(`  FAIL  ${n} ${d}`));
+// --sec=1|2|2b|3|4 runs one part and --lang=en|bn one language, so the parts can run side by side (the whole takes about 5 minutes).
+const SEC = (process.argv.find((a) => a.startsWith("--sec=")) || "").slice(6), ONLY_LANG = (process.argv.find((a) => a.startsWith("--lang=")) || "").slice(7);
+const sec = (n) => !SEC || SEC === n, LANGS = ["en", "bn"].filter((l) => !ONLY_LANG || l === ONLY_LANG);
 const MUT_IMG = process.argv.includes("--mutate-image-shift");
 const MUT_SELECT = process.argv.includes("--mutate-select");
 
@@ -69,7 +72,7 @@ const wheelNumbers = (page) => page.evaluate(() => {
 
 // ---- 1. the wheel is unchanged -------------------------------------------
 console.log("\n=== wheel unchanged vs the baseline ===");
-for (const vp of WIDTHS) {
+for (const vp of sec("1") ? WIDTHS : []) {
   const a = await open("en", vp, { baseline: true });
   const b = await open("en", vp);
   const [na, nb] = [await wheelNumbers(a.page), await wheelNumbers(b.page)];
@@ -94,7 +97,7 @@ const UNITS = [
   { unit: "page", en: [/^Page 1$/, /^from Surah 1 · /], bn: [/^পৃষ্ঠা ১$/, /সূরা ১ · .* থেকে$/] },
 ];
 
-for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
+for (const lang of sec("2") ? LANGS : []) for (const vp of WIDTHS) {
   const tag = `[${vp[0]} ${lang}]`;
   console.log(`\n=== ${tag} ===`);
   const { ctx, page, errors } = await open(lang, vp);
@@ -182,7 +185,7 @@ const FIRST = {
   juz: { en: /^Juz 1 · \S/, bn: /^জুয.* · \S/ },
   page: { en: /^Page 1 · \S/, bn: /^পৃষ্ঠা ১ · \S/ },
 };
-for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
+for (const lang of sec("2b") ? LANGS : []) for (const vp of WIDTHS) {
   const tag = `[first screen ${vp[0]} ${lang}]`;
   console.log(`\n=== ${tag} ===`);
   const { ctx, page, errors } = await open(lang, vp, { tap: false });
@@ -284,7 +287,7 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
 }
 
 // ---- 3. Choose a Unit ----------------------------------------------------
-for (const lang of ["en", "bn"]) for (const vp of [[320, 640], [390, 844], [1280, 800]]) {
+for (const lang of sec("3") ? LANGS : []) for (const vp of [[320, 640], [390, 844], [1280, 800]]) {
   const tag = `[Choose a Unit ${vp[0]} ${lang}]`;
   console.log(`\n=== ${tag} ===`);
   const { ctx, page, errors } = await open(lang, vp);
@@ -321,23 +324,23 @@ for (const lang of ["en", "bn"]) for (const vp of [[320, 640], [390, 844], [1280
   check(`${tag} Number shows for page (no Āyah, no From–To)`, r.wheelUnitNumRow && !r.wheelUnitAyahRow && !r.wheelUnitRangeRow, JSON.stringify(r));
   // Review of #543: decision 63 / the approved demo put a numbered unit's own
   // number ABOVE the Surah it starts in. Measured on screen, not in the markup.
-  const order = await page.evaluate(() => { const y = (id) => document.getElementById(id).getBoundingClientRect().top; return { num: y("wheelUnitNumRow"), surah: y("wheelUnitSurahRow") }; });
-  check(`${tag} the Page № row sits above the Surah row (the demo's order)`, order.num < order.surah, JSON.stringify(order));
-  await page.selectOption("#wheelUnitNumSelect", "257");
+  const order = await page.evaluate(() => { const y = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return [r.top, r.left]; }; return { num: y("wheelUnitNumRow"), surah: y("wheelUnitSurahRow") }; });
+  check(`${tag} the Page № row comes before the Surah row (above it, or left of it where a computer has two in a line)`, order.num[0] < order.surah[0] || (order.num[0] === order.surah[0] && order.num[1] < order.surah[1]), JSON.stringify(order));
+  // UPDATED IN PLACE 29 Dec 2026: the Page row lists the chosen sūrah's own pages only (Al-Ankaboot, 396 to 404 in the Madani Mushaf),
+  // so page 257 is not there to pick any more; a page of this sūrah keeps the sūrah.
+  const pagesListed = await page.evaluate(() => [...document.getElementById("wheelUnitNumSelect").options].map((o) => o.value));
+  check(`${tag} the Page row lists Surah 29's own pages, 396 to 404`, pagesListed.join() === "396,397,398,399,400,401,402,403,404", pagesListed.join());
+  await page.selectOption("#wheelUnitNumSelect", "400");
   await page.waitForTimeout(400);
   const sur = await page.evaluate(() => ({ surah: document.getElementById("surahSelect").value, label: document.getElementById("wheelHubUnitLine2").textContent }));
-  // The issue says 15; that is the demo's invented data. The app's own page table
-  // puts page 257 in Surah 14 (Ibrahim, pages 255-261; Al-Hijr starts on 262), and
-  // linking stays where it lives (goToUnitNumber), so the surah leaving 29 for 14
-  // is the fact asserted.
-  check(`${tag} choosing Page 257 moves the surah to its own (14, Ibrahim) -- linking unchanged`, sur.surah === "14", JSON.stringify(sur));
-  check(`${tag} ...and the centre says where page 257 starts`, lang === "bn" ? /১৪/.test(sur.label) : /Surah 14/.test(sur.label), sur.label);
+  check(`${tag} choosing Page 400 keeps the surah (29)`, sur.surah === "29", JSON.stringify(sur));
+  check(`${tag} ...and the centre names it`, lang === "bn" ? /২৯/.test(sur.label) : /Surah 29/.test(sur.label), sur.label);
   check(`${tag} no page errors`, real(errors).length === 0, real(errors).slice(0, 3).join(" | "));
   await ctx.close();
 }
 
 // ---- 4. taps, contrast in the three looks --------------------------------
-for (const vp of [[390, 844], [1280, 800]]) {
+for (const vp of sec("4") ? [[390, 844], [1280, 800]] : []) {
   console.log(`\n=== taps, ${vp[0]} ===`);
   const { ctx, page } = await open("en", vp);
   const hit = await page.evaluate(() => {
@@ -364,7 +367,7 @@ for (const vp of [[390, 844], [1280, 800]]) {
 
 console.log("\n=== contrast of the label on the hub disc, three looks ===");
 const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-for (const look of ["dark", "light", "colour"]) {
+for (const look of sec("4") ? ["dark", "light", "colour"] : []) {
   const { ctx, page } = await open("en", [390, 844], { look });
   const c = await page.evaluate(() => ({
     look: document.getElementById("wheelStageWrap").dataset.look,

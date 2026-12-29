@@ -14,19 +14,19 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (29 Dec 2026, about 00:30 UTC)
+## Where things stand (29 Dec 2026, evening Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** is release PR #2268; read `main` for whether it is merged. **Next free version: 18.15** (re-read `main`).
-- **Architect:** `session_01PL2xbKpNZ3HeuCoke7oxht` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** is the release PR of branch `release-v18.15`; read `main` for whether it is merged. **Next free version: 18.16** (re-read `main`).
+- **Architect:** `session_01PL2xbKq5TqtNWwYibJsMw4` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`) stopped 29 Dec, about 02:50 UTC; **the Owner starts QR Lead 40 by hand.** Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
-## Job register (every open job; updated 29 Dec 2026, about 00:30 UTC)
+## Job register (every open job; updated 29 Dec 2026, evening Sydney)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 40 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards; still to add: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
+| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 40 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
 | Mastery Wheel blocks | QR Lead 40 | released v18.13 (#2266) | the Owner checks that they cover 15 to 28 and 31 to 46 in the live list; then, on `main` too: at 390px with 47 Approaches the slice numbers run 7px off both edges |
 | J196 attempt counting | QR Lead 40 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
@@ -36,12 +36,12 @@ Update this file at the end of each job and before you stop.
 | Hadith: English "(peace be upon him)" chapter names | Owner | waiting on the Owner (tick in J106) | none until answered |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | **29 Dec: two real app faults were behind them, both fixed:** in the ONE Ayah view the Notes pane's unit picker did nothing for any unit but āyah (`read-note-pane-units` 38 red), and the wheel's "Choose a Unit" panel stayed open after Read / Play (`wheel-unit-go`). Green now: `read-note-pane-units` 98, `wheel-unit-go` (`--only=en390`), `wheel-fill` 46, `pane-approach-card` 21, `note-opens-in-journey` 44 (the test chose its āyah before the sūrah's āyah list was ready). `wheel-centre` is only slow (146 pass before a 110 s limit). Fixed on 28 Dec: `journey-note-pane`, `ayah-action-sheet-boundary`, `note-view-decoupled`. **Still red:** `popup-home-size` (routes updated; left: the Āyah card's ← is 36px on a PC, not 40, and its Note opens the Note window now, not the Notes pane), `unit-card-browser` (needs Read on, a Range 1-20 then draws only its first āyah: trace), `global-approach-card-browser` (looks for the old pull-down), `study-note-boundary` and `journey-map-boundary` (page lists older than offline notes and Hadith's notes: audit, then re-pin), `study-note-binding` (unit list lacks dua), `qr-landing-large-text` 1, QR links-browser 1 | trace each before calling it old |
+| Red on main, all older than v18 | Architect | **v18.15 cleared the whole first list** (popup-home-size, unit-card, global-approach-card, study-note-boundary, journey-map-boundary, study-note-binding, qr-landing-large-text, QR links-browser, wheel-centre). Four real app faults were behind it: the end-of-unit prompt showed nowhere since 14 Dec; the Approach list had no height at 1024x768 with 200% text; "Take an Approach" ran past its button at 320px; in QR the User Guide link left QR. **A second list, found 29 Dec, same count on main v18.14:** `ayah-menu-sheet` 13, `ayah-row-badge` 39, `ayah-step-all-views` 1, `opening-blocks` 2, `qr-j110-reading-view` 17, `read-bar-asks` 16, `read-bar-tidy` 2, `read-meaning-one-row` 12, `read-meaning` 3, `read-mushaf-button` 26, `read-on-switch` 4, `read-one-bar` 10, `reload-restores-place` 2. A usual cause: a unit is chosen while the ONE Ayah view is on, which locks it back to one āyah (turn Read on or the Mushaf on first) | trace each before calling it old |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
 
-1. #2268 (v18.14; it holds #2267). Auto mode blocks the merge command each time: run it as
+1. The v18.15 release PR. Auto mode has blocked the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
@@ -61,8 +61,7 @@ Update this file at the end of each job and before you stop.
 - Tests: `pc-blocks-browser.mjs --acts` (114) and `--map` (66), each with `--prove [--only=NAME]`, plain (147), `--look`. `QR_PC_BLOCKS=1` runs any other suite in the blocks.
 - The clone in a fresh container is shallow: `programme-ledger` then reports "not an ancestor" falsely; trust GitHub's after-merge run.
 - A fresh container has no `node_modules`: `mkdir -p node_modules && ln -s "$(npm root -g)/playwright" node_modules/playwright` (git-ignored).
-- Red on `main` too, not from v18.04: `read-note-pane-units-browser`, `unit-card-browser`, `ayah-action-sheet-boundary` (1), `journey-note-pane-browser` (12: Move to… and the folder chips),
-  `journey-map-boundary`, `study-note-binding`, `study-note-boundary`, `note-view-decoupled`.
+- `study-note-boundary` needs one old commit in a shallow clone: it prints the `git fetch` line to run.
 
 ## The Owner's one-PCF-write rule (25 Dec 2026), copy word for word into every successor's brief
 
@@ -215,3 +214,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.12** (2026-12-29): the Notes pane unit picker in the ONE Ayah view.
 - **v18.13** (2026-12-29): the Mastery Wheel's two marked blocks.
 - **v18.14** (2026-12-29): the attempts report, this week and this month.
+- **v18.15** (2026-12-29): end-of-unit prompt in Read on, old red tests traced.
