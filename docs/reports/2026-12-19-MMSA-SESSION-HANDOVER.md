@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, about 00:30 UTC)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** is release PR #2265; read `main` for whether it is merged. **Next free version: 18.13** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** is release PR #2266; read `main` for whether it is merged. **Next free version: 18.14** (re-read `main`).
 - **Architect:** `session_01PL2xbKpNZ3HeuCoke7oxht` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** 📌 QR Lead 39 (`session_01PL2xbL14ViGoZhHWnX57q1`). 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -28,7 +28,7 @@ Update this file at the end of each job and before you stop.
 |---|---|---|---|
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 39 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards; still to add: a check that the writing sheet and "Notes on this āyah" open over the card in block 3 |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| Mastery Wheel bands (heading "50 Ways", two marked blocks) | QR Lead 39 | demo https://claude.ai/artifact/Y8Wr6i1y9ZkfJdAUtmQN3A | the Owner chooses on the demo, then build |
+| Mastery Wheel blocks | QR Lead 39 | released v18.13 (#2266) | the Owner checks that they cover 15 to 28 and 31 to 46 in the live list; then, on `main` too: at 390px with 47 Approaches the slice numbers run 7px off both edges |
 | J196 attempt counting | QR Lead 39 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262) | weekly and monthly reports |
 | J195 editable titles | QR Lead 39 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) after J198; never close early |
 | J179 | QR Lead 39 | released v17.65 | the Owner's phone check |
@@ -41,7 +41,7 @@ Update this file at the end of each job and before you stop.
 
 ## Open pull requests and the queue, in order
 
-1. #2265 (v18.12; it holds #2264), then #2263 (Mastery Wheel blocks, reviewed 29 Dec; regenerate the offline files). Auto mode blocks the merge command each time: run it as
+1. #2266 (v18.13; it holds #2263). Auto mode blocks the merge command each time: run it as
    the last call, and the Owner gets a permission question. Merge pinned to the newest head.
 2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
    one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
@@ -213,3 +213,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.10** (2026-12-29): Approach Card tools 1d.
 - **v18.11** (2026-12-29): Related and Connected on the Unit cards.
 - **v18.12** (2026-12-29): the Notes pane unit picker in the ONE Ayah view.
+- **v18.13** (2026-12-29): the Mastery Wheel's two marked blocks.

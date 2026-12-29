@@ -1716,7 +1716,17 @@ export const BN = {
   "The groups the Approaches are organised into. Renaming or adding one here changes it everywhere it appears — the Approach list below, the Approach picker, Explore, and the Mastery Wheel's own list — once you press Save sections.":
     "পদ্ধতিগুলো যে দলগুলোতে সাজানো, সেগুলো। এখানে কোনো একটির নাম বদলালে বা নতুন যোগ করলে, \"বিভাগগুলো সংরক্ষণ করুন\" চাপার পর যেখানেই এটি দেখা যায় সেখানেই বদলে যাবে — নিচের পদ্ধতির তালিকা, পদ্ধতি নির্বাচক, এক্সপ্লোর, এবং মাস্টারি হুইলের নিজস্ব তালিকা।",
   // v08.110 -- the Approach list's editable heading, and empty sections.
+  "Quran Approaches - 50 Ways": "কুরআনের পদ্ধতি - ৫০টি উপায়",
   "Quran Approaches - 40 Ways": "কুরআনের পদ্ধতি - ৪০টি উপায়",
+  "Soft colour": "হালকা রঙ",
+  "Outer band": "বাইরের পট্টি",
+  "Bracket": "বন্ধনী",
+  "Inner ring": "ভেতরের বলয়",
+  "How the blocks are marked": "ব্লক কীভাবে চিহ্নিত হবে",
+  "Critical Reasoning": "বিচার-বিশ্লেষণ",
+  "Qur'an calls for Critical Reasoning": "কুরআন চিন্তার আহ্বান জানায়",
+  "Scholars of the eras": "যুগে যুগে আলেমগণ",
+  "Scholars in different eras": "বিভিন্ন যুগের আলেমদের উপলব্ধি",
   "✎ Edit heading": "✎ শিরোনাম সম্পাদনা",
   "Save heading": "শিরোনাম সংরক্ষণ করুন",
   "The heading needs a name in at least one language.": "শিরোনামের অন্তত একটি ভাষায় নাম থাকা দরকার।",

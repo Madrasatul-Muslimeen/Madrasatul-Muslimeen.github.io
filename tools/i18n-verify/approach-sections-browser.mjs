@@ -41,7 +41,7 @@ DATA.tenants[0].approachSections = [
   { n: 8, name: { en: "Brand New Section", bn: "একদম নতুন বিভাগ" } },
 ];
 `;
-const DEFAULT_TITLE = { en: "Quran Approaches - 40 Ways", bn: "কুরআনের পদ্ধতি - ৪০টি উপায়" };
+const DEFAULT_TITLE = { en: "Quran Approaches - 50 Ways", bn: "কুরআনের পদ্ধতি - ৫০টি উপায়" };
 const EMPTY_NOTE = { en: "No Approaches in this section yet.", bn: "এই বিভাগে এখনো কোনো পদ্ধতি নেই।" };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });

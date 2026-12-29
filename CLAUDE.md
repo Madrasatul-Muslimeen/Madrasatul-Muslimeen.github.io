@@ -336,7 +336,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.12 on `main`** (29 Dec 2026, Sydney; #2265, holding #2264). Two faults found behind older red suites: in the ONE Ayah view the Notes pane's Study Unit picker did nothing for any unit but āyah (now the pane moves to the unit and the reading screen stays), and the Mastery Wheel's "Choose a Unit" panel stayed open after Read or Play. Older suites brought to today's routes. No Rules change.
+**Current milestone: v18.13 on `main`** (29 Dec 2026, Sydney; #2266, holding #2263). The Mastery Wheel marks two groups of Approaches, Critical Reasoning and the Scholars of the eras, in four styles (Soft colour, Outer band, Bracket, Inner ring) switched in its Know Your Status panel. The groups are found by the Approaches' own names. No Rules change.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

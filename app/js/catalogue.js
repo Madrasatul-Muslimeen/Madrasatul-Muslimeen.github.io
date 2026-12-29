@@ -693,7 +693,7 @@ export function tenantOwnsSections(tenantData) {
     editable)". Stored as an additive `approachListTitle` {en, bn} on the
     tenant document (owner/prime-writable, unrestricted on fields -- the same
     home as `approachSections`); absent means the Owner's own wording. */
-export const DEFAULT_APPROACH_LIST_TITLE = Object.freeze({ en: "Quran Approaches - 40 Ways" });
+export const DEFAULT_APPROACH_LIST_TITLE = Object.freeze({ en: "Quran Approaches - 50 Ways" }); // the Owner, 29 Dec 2026 (was 40)
 
 export function approachListTitleFromTenantDoc(tenantData) {
   const stored = tenantData?.approachListTitle;
