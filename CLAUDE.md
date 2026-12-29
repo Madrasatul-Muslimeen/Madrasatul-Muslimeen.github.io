@@ -78,6 +78,7 @@ Read this first, every session. It is the standing brief.
 > ## ⇢ MERGING NEEDS NO PERMISSION (the Owner, 28 Dec 2026) — BINDING ON ARCHITECTS
 >
 > The Owner, in the Architect's chat, asked whether #2249 (v18.03) could be merged: **"No permission required for merging. RULE"**.
+> Said again to the next Architect on 29 Dec 2026, asked about #2266: **"Yes. Rule for sessions forward: Don't required permission to merge"**.
 > - The session Architect merges a reviewed, measured-clean PR to `main` without asking, then checks the live app and reports.
 > - The care stays: the review by measurement, the pin to the head SHA, looking at anything a bot added, and only the three
 >   expected version checks red on a release PR. Anything else red is fixed first.
@@ -336,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.13 on `main`** (29 Dec 2026, Sydney; #2266, holding #2263). The Mastery Wheel marks two groups of Approaches, Critical Reasoning and the Scholars of the eras, in four styles (Soft colour, Outer band, Bracket, Inner ring) switched in its Know Your Status panel. The groups are found by the Approaches' own names. No Rules change.
+**Current milestone: v18.14 on `main`** (29 Dec 2026, Sydney; #2268, holding #2267). PCF MSA J196, last part: "Your last reads" has an Attempts report, a table of Approaches and words by day for this week or by week for this month. Records are read only when it is opened. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
