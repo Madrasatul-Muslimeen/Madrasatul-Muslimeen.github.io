@@ -25,7 +25,7 @@ const state = (page) => page.evaluate(() => {
   const flow = document.querySelector("#pageViewContainer [data-meaning-flow]");
   const keys = [...document.querySelectorAll("#pageViewContainer .meaning-ayah:not(.out)")];
   const top = keys.find((el) => { const r = el.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight; });
-  return { unit: document.getElementById("unitTypeSelect").value, readOn: !!document.getElementById("readOnCheck")?.checked, flow: !!flow,
+  return { unit: document.getElementById("unitTypeSelect").value, readOn: !!document.getElementById("readOnCheck")?.checked, flow: !!flow && flow.getClientRects().length > 0, /* the hidden container keeps its last flow in the page: count one only when it shows */
     ayah: document.getElementById("ayahSelect").value, first: keys[0]?.dataset.meaningKey ?? null, top: top?.dataset.meaningKey ?? null };
 });
 const ends = (page) => page.evaluate(() => {
