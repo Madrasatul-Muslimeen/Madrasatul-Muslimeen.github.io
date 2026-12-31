@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.23", "date": "1 Jan 2027", "lines": ["The Asmaul Husna posters are now all our own: a smaller banner, a wider name block, larger name and meaning, and the Arabic Name in a classical script.", "Name 123 is corrected to Al-'Azizul Ghaffar, The Almighty, the Ever-Forgiving."]},
   {"v": "18.22", "date": "1 Jan 2027", "lines": ["Stumble to Unlock is now in the Study menu. Each Surah shows its own āyāt there, and Knowledge explains how to use it.", "The Mastery Wheel sits evenly on the screen. Study options can fill the whole screen on a phone or tablet. A Note's writing space fills its window.", "On the Word card, tap Form to see all ten forms. Learn next shows a quick count of the words you know."]},
   {"v": "18.21", "date": "1 Jan 2027", "lines": ["In Bangla, the Approach Card's list of Approaches now shows Bangla numbers."]},
   {"v": "18.20", "date": "1 Jan 2027", "lines": ["On the Mastery Wheel, Choose a Unit: Read and Play now keep the Page, Ruku', Sūrah or other unit you chose, and Read on opens it. Before, only its first āyah opened.", "In Mapping My Journey, the Notes tab remembers the Note you left open, even if you write another Note in between."]},

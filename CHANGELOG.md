@@ -25804,3 +25804,10 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **Stumble:** a sūrah with no lesson showed Al-Fātiḥah's āyah buttons. It now shows its own āyāt (ten at a time), its words open the Word card, and one button leads to the lessons. Lessons still exist for Al-Fātiḥah only.
 - **Knowledge:** "Stumble to Unlock: what it is and how to use it" (`features-data.js`, MSA and QR), opened by "How to use" on the Stumble page.
 - Tests: new `wheel-even-browser` and `five-asks-jan1-browser` (seven parts, each with a mutation); `stumble-ayah-picker-browser` updated in place.
+
+## v18.23 — 1 Jan 2027 (Sydney) — the Asmaul Husna posters in our own look (#2282)
+
+- **Only our own MMSA posters show** in the screensaver, MSA and QR (#2280, the Owner's marked screenshots). The "Which posters" setting is gone; a saved photo or both choice shows ours. `asma-posters.js` is kept, unused.
+- **The poster:** the banner 10% smaller, the arch and Name box 15% wider, the transliteration and meaning 15% larger, a wider description box, the Arabic Name in Amiri Bold (`tools/asma-poster/resize-frame.py`).
+- **Name 123** is "Al-'Azizul Ghaffar" (Quran 38:66), "The Almighty, the Ever-Forgiving".
+- **In review:** the Arabic Name is sized and centred by its ink (canvas), so vowel marks stay inside the box; its one-line box never showed them.

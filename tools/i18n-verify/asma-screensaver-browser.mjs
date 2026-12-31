@@ -125,7 +125,7 @@ for (const [lang, width] of [["bn", 390], ["en", 1280]]) {
       return { fits: !!r && r.left >= 0 && r.right <= innerWidth, text: c?.innerText || "", groups: [...document.querySelectorAll("#mmSaverSettings .mmss-seg")].map((s) => s.dataset.k) };
     });
     check(`${tag} 3c the card fits the screen`, st.fits);
-    check(`${tag} 3d every setting is offered`, ["idleMin", "eachSec", "kind", "which", "order", "move", "night", "where"].every((k) => st.groups.includes(k)), st.groups.join(","));
+    check(`${tag} 3d every setting is offered`, ["idleMin", "eachSec", "which", "order", "move", "night", "where"].every((k) => st.groups.includes(k)) && !st.groups.includes("kind"), st.groups.join(","));  // 1 Jan 2027: no photo-poster choice
     if (lang === "bn") check(`${tag} 3e the settings speak Bangla`, /প্রতিটি পোস্টার দেখাবে/.test(st.text) && !/Each poster shows for/.test(st.text), st.text.slice(0, 120));
     await P.evaluate(() => document.querySelector('#mmSaverSettings [data-k="eachSec"] [data-v="30"]')?.click());
     await P.evaluate(() => document.querySelector('#mmSaverSettings [data-k="which"] [data-v="fav"]')?.click());

@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (1 Jan 2027, morning Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** is the release PR of branch `release-v18.22` (the Owner's eight marked screenshots of 1 Jan 2027); read `main` for whether it is merged. **Next free version: 18.23** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** is the release PR of branch `release-v18.23` (the Asmaul Husna posters, #2280); read `main` for whether it is merged. **Next free version: 18.24** (re-read `main`).
 - **Architect:** `session_01PL2xbNNzAUuiJc6jRNNWQR` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 41 is `session_01PL2xbMFoXrPjFQuu1Put7m` (from 31 Dec 2026; Lead 40 has handed over). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -227,3 +227,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.20** (2027-01-01): Wheel Read keeps the unit; notebook kept.
 - **v18.21** (2027-01-01): Bangla numbers in the Approach Card's list.
 - **v18.22** (2027-01-01): the Owner's eight marked asks.
+- **v18.23** (2027-01-01): our own Asmaul Husna posters.
