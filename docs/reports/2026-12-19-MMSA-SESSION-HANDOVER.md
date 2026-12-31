@@ -16,9 +16,9 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, evening Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** is release PR #2275. **Next free version: 18.20** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** is the release PR of branch `release-v18.20`; read `main` for whether it is merged. **Next free version: 18.21** (re-read `main`).
 - **Architect:** `session_01PL2xbJ7qUAX2KC87hmLcQ6` (its link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** QR Lead 40 is `session_01PL2xbMHhtAHK1UDgXto1Z1` (started 29 Dec 2026). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Leads:** QR Lead 40 (`session_01PL2xbMHhtAHK1UDgXto1Z1`) has no open job and is past its handover mark (31 Dec 2026): **the next QR job starts a fresh QR Lead, opened by the Owner by hand.** Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
@@ -29,7 +29,7 @@ Update this file at the end of each job and before you stop.
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 40 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
 | Mastery Wheel blocks | QR Lead 40 | released v18.13 (#2266); numbers off the edges at 390px fixed in v18.17 (#2271) | the Owner checks that they cover 15 to 28 and 31 to 46 in the live list |
-| Read on: end buttons; Range in the ONE Ayah view | Architect reviews | built in v18.19 (#2275; the Owner, 29 Dec: "1.yes. 2.Yes") | the Owner looks at it once live |
+| Read on: end buttons; a chosen longer unit turns Read on on | Owner | released v18.19 (#2276); the wheel's Read and Play follow the same rule in v18.20 | the Owner looks at it, then this row leaves |
 | J196 attempt counting | QR Lead 40 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
 | J195 editable titles | QR Lead 40 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) once the Owner has looked at the Approach Cards (ticks j198n3, j198n4); in the same PR `levelNames` depth becomes `titleT("level.depth")`; never close early |
 | J179 | QR Lead 40 | released v17.65 | the Owner's phone check |
@@ -224,3 +224,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.17** (2026-12-29): Mastery Wheel numbers on the screen.
 - **v18.18** (2026-12-31): the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom.
 - **v18.19** (2026-12-31): Read on's end buttons and a reader's longer unit turning Read on on.
+- **v18.20** (2027-01-01): Wheel Read keeps the unit; notebook kept.

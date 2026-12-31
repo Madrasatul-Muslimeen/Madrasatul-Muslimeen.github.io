@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.19",
+    "version": "18.20",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10211,7 +10211,7 @@
     {
       "version": "18.19",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Owner's two Read on answers (29 Dec 2026, '1.yes. 2.Yes'): Read on carries the ONE Ayah view's end buttons; a reader's pick of a longer unit in the ONE Ayah view turns Read on on at the unit's start.",
       "integration": {
         "authorizedOn": "2026-12-31",
@@ -10219,10 +10219,23 @@
         "method": "MERGE_PR",
         "reference": "CHANGELOG.md"
       }
+    },
+    {
+      "version": "18.20",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The wheel's Read and Play keep a chosen longer unit by turning Read on on; other Note windows no longer overwrite the Notes tab's kept notebook.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
     }
   ],
-  "nextUnallocated": "18.20",
+  "nextUnallocated": "18.21",
   "nextUnallocatedNote": [
+    "v18.20 was allocated to Wheel Read keeps the unit; notebook kept, 2027-01-01.",
     "v18.19 was allocated to Read on's end buttons and a reader's longer unit turning Read on on, 2026-12-31.",
     "v18.18 was allocated to the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom, 2026-12-31.",
     "v18.17 was allocated to Mastery Wheel numbers on the screen, 2026-12-29.",
