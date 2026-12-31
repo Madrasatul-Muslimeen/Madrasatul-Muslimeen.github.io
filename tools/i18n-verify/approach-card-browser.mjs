@@ -12,6 +12,8 @@
 //   --mutate=nodiff     the difficulty buttons write nothing             -> "difficulty is saved" fails
 //   --mutate=norevise   the "Revise again" pull-down writes nothing        -> the revise checks fail
 //   --mutate=nonum      the picker numbers stay in English digits in Bangla -> "the picker numbers are in Bangla digits" fails
+//   --mutate=stepsopen  the question block starts open                   -> "closed at the bottom" fails
+//   --mutate=nolabel    no "Choose a Unit"                               -> the unit row check fails
 //   --mutate=nomount    the pane's Track tab draws no card               -> the pane checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -27,6 +29,8 @@ const MUT = {
   nodiff: [CARD, "const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);", "const ok = true;"],
   norevise: [CARD, "const ok = await host.setRevise(i, s.id, v ? dayAfter(new Date(), REVISE_STEPS[v]) : null).catch(() => false);", "const ok = true;"],
   nonum: [CARD, "escapeHtml(`${num(x.no)}. ${x.name}`)", "escapeHtml(`${x.no}. ${x.name}`)"],
+  stepsopen: [CARD, '${stepsOpen ? " open" : ""}', " open"],
+  nolabel: [CARD, '`<span>${escapeHtml(t("Choose a Unit"))}</span><button', "`<button"],
   nomount: [PG, "      approachCardPane.open(id, { mount: el, flow: true, unit: paneApproachInfo(u) });\n", "\n"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -110,6 +114,24 @@ for (const lang of ["en", "bn"]) {
       check(`${tag} every stage once, each in its own colour as in the demo, and readable`, new Set(st.map((x) => x.id)).size === st.length && new Set(main.map((x) => x.bg)).size === main.length && main.length >= 3 && main.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(st));
       const picks = await page.$$eval(`${card} [data-ac-select] option`, (o) => o.map((x) => x.textContent.replace("🔒", "").split(".")[0].trim()));
       check(`${tag} the picker numbers are in ${lang === "bn" ? "Bangla" : "English"} digits`, picks.length === 10 && picks.every((n) => (lang === "bn" ? /^[০-৯]+$/ : /^[0-9]+$/).test(n)), JSON.stringify(picks));
+      const lay = () => page.evaluate((card) => {
+        const h = document.querySelector(card), q = (x) => h.querySelector(x), r = (x) => q(x).getBoundingClientRect();
+        const block = q("[data-ac-steps-block]"), body = q(".ac-body"), sec = q(".ac-sec"), label = sec.querySelector(":scope > span:not([data-ac-unit])");
+        return { section: q(".ac-secname")?.textContent.trim() ?? "", above: r(".ac-secname").bottom <= r("[data-ac-select]").top + 1,
+          label: label?.textContent ?? "", left: label ? Math.round(label.getBoundingClientRect().left - sec.getBoundingClientRect().left) : -1,
+          sameRow: !!label && Math.abs((label.getBoundingClientRect().top + label.getBoundingClientRect().height / 2) - (r(".ac-sec [data-ac-unit]").top + r(".ac-sec [data-ac-unit]").height / 2)) < 4,
+          last: body.lastElementChild === block, open: block.open, shown: q(".ac-steps").checkVisibility() };
+      }, card);
+      let L = await lay();
+      check(`${tag} the section line is above the Approach picker`, L.section.length > 1 && L.above, JSON.stringify(L));
+      check(`${tag} "Choose a Unit" is on the left of the unit's own row`, L.label === (lang === "bn" ? "একটি একক বাছুন" : "Choose a Unit") && L.left === 0 && L.sameRow, JSON.stringify(L));
+      check(`${tag} the question and steps are closed at the bottom of the card`, L.last && !L.open && !L.shown, JSON.stringify(L));
+      await page.locator(`${card} [data-ac-steps-block] summary`).click();
+      await page.locator(`${card} [data-ac-tick="0"]`).click();
+      await press(page, '[data-ac-act="mark"]');
+      L = await lay();
+      check(`${tag} a tap opens it, and it stays open when the card redraws`, L.open && L.shown && await page.locator(`${card} [data-ac-tick="0"]`).isChecked(), JSON.stringify(L));
+      await press(page, '[data-ac-panel="difficulty"]');
       await press(page, '[data-ac-act="mark"]');
       const df = await paint("[data-ac-diff]");
       check(`${tag} each difficulty in its own colour, and readable`, df.length === 8 && new Set(df.map((x) => x.bg)).size === 8 && df.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(df));
