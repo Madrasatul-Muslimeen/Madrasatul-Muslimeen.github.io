@@ -5,7 +5,7 @@
 // How it stays a true copy: the frame is the template image itself (app/img/asma-poster-frame.webp), with only the
 // six places that change per Name painted over in the template's own cream (tools/asma-poster/README.md). The Name,
 // its meaning, its Arabic, its description and the two references are then set over it, at the template's measured
-// positions, in the template's faces: Tinos (the template's Times-style serif) and Noto Naskh Arabic Bold. Every size
+// positions, in the template's faces: Tinos (the template's Times-style serif) and, since 1 Jan 2027 (Owner), Amiri Bold for the Arabic Name. Every size
 // is in container-width units (cqw), so the poster is the same picture at every width: 100cqw = the template's 1055px.
 //
 // The references: a Qur'an citation opens that Ayah (the caller's onQuran), a Hadith citation opens that narration in
@@ -18,7 +18,7 @@ import { POSTER_ARABIC, POSTER_DESCRIPTIONS, POSTER_MEANINGS, POSTER_SURAH_NAMES
 import { parseAsmaRef } from "./asma-ref-parser.js";
 
 export const POSTER_FRAME_URL = new URL("../img/asma-poster-frame.webp", import.meta.url).href;
-const FONTS_URL = "https://fonts.googleapis.com/css2?family=Tinos&family=Noto+Naskh+Arabic:wght@700&display=swap";
+const FONTS_URL = "https://fonts.googleapis.com/css2?family=Tinos&family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@700&display=swap";
 
 /** The reference parser's collection names (as the Name data writes them) -> the library key and the English title. */
 const COLLECTIONS = {
@@ -110,11 +110,11 @@ const CSS = `
 .asmax-poster-panel .ahp-explore{display:block}
 .ahp-standalone{width:min(94vw,calc(94vh * 1055 / 1491))}
 .ahp-screensaver{width:min(90vw,420px)}
-.ahp-title{position:absolute;left:40%;right:40%;top:22.95%;display:flex;justify-content:center;white-space:nowrap;font-size:4.85cqw;color:#141414}
+.ahp-title{position:absolute;left:35%;right:35%;top:23.9%;display:flex;justify-content:center;white-space:nowrap;font-size:5.58cqw;color:#141414}
 .ahp-title span,.ahp-mean span{display:inline-block;transform-origin:center}
-.ahp-mean{position:absolute;left:36%;right:36%;top:26.4%;display:flex;justify-content:center;white-space:nowrap;font-size:3.13cqw;color:#f4501a}
-.ahp-ar{position:absolute;left:31.5%;right:31.5%;top:31.6%;height:13.4%;display:flex;align-items:center;justify-content:center;direction:rtl;font-family:'Noto Naskh Arabic','Amiri',serif;font-weight:700;color:#0d3b29;font-size:14.3cqw;line-height:1;white-space:nowrap;-webkit-text-stroke:.3cqw #0d3b29;paint-order:stroke fill;text-shadow:0 .25cqw .5cqw rgba(13,59,41,.25)}
-.ahp-desc{position:absolute;left:21.2%;width:57.9%;top:46.95%;height:27%;text-align:justify;text-align-last:left;hyphens:manual;word-spacing:0;font-size:3.28cqw;line-height:1.15;color:#111;overflow:hidden}
+.ahp-mean{position:absolute;left:29%;right:29%;top:27.9%;display:flex;justify-content:center;white-space:nowrap;font-size:3.6cqw;color:#f4501a}
+.ahp-ar{position:absolute;left:27%;right:27%;top:33%;height:15.6%;display:flex;align-items:center;justify-content:center;direction:rtl;font-family:'Amiri','Noto Naskh Arabic',serif;font-weight:700;color:#0d3b29;font-size:14.3cqw;line-height:1;white-space:nowrap;-webkit-text-stroke:.25cqw #0d3b29;paint-order:stroke fill;text-shadow:0 .25cqw .5cqw rgba(13,59,41,.22)}
+.ahp-desc{position:absolute;left:15.5%;width:69%;top:51.4%;height:22.3%;text-align:justify;text-align-last:left;hyphens:manual;word-spacing:0;font-size:3.28cqw;line-height:1.15;color:#111;overflow:hidden}
 .ahp-tag{display:block;font-size:2.3cqw;font-style:italic;color:#8a6116;text-align:center;text-align-last:center;margin-bottom:.6cqw}
 .ahp-desc.ahp-none{color:#8a8473;font-style:italic;text-align:center;text-align-last:center}
 .ahp-ref{position:absolute;top:77.1%;height:4%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3cqw;font-size:3cqw;line-height:1.1;color:#1a1a1a}
@@ -195,11 +195,16 @@ export function renderAsmaPoster(entry, variant = "standalone", { interactive = 
  */
 export function fitAsmaPosters(root = document) {
   const posters = root.matches?.(".ahp") ? [root] : [...root.querySelectorAll(".ahp")];
+  // A poster fitted while its web fonts (Tinos, Amiri) are still loading is measured in the fallback faces, which are
+  // narrower: fit it again once they are in, so a Name never spills out of the arch (1 Jan 2027).
+  const fonts = (root.ownerDocument ?? root).fonts;
+  if (fonts && fonts.status === "loading") fonts.ready.then(() => fitAsmaPosters(root)).catch(() => {});
   for (const p of posters) {
     if (!p.getBoundingClientRect().width) continue;
     // Inside the arch, measured on the template: at the Name's height the arch is 25% of the poster wide, at the
     // meaning's 31%, less the arch's own line. A longer line first gets smaller type (to three quarters), then narrower lettering.
-    for (const [sel, share, base] of [[".ahp-title", 0.22, 4.85], [".ahp-mean", 0.29, 3.13]]) {
+    // Owner, 1 Jan 2027: the name block is 1.15 wider (tools/asma-poster/resize-frame.py) and both lines 15% larger.
+    for (const [sel, share, base] of [[".ahp-title", 0.253, 5.58], [".ahp-mean", 0.334, 3.6]]) {
       const box = p.querySelector(sel), span = box?.firstElementChild;
       if (!span) continue;
       span.style.transform = ""; box.style.fontSize = "";
@@ -214,8 +219,11 @@ export function fitAsmaPosters(root = document) {
     const ar = p.querySelector(".ahp-ar"), arText = ar?.firstElementChild;
     if (arText) {
       ar.style.fontSize = "";
-      const room = ar.clientWidth * 0.96, w = arText.getBoundingClientRect().width;
-      if (w > room) ar.style.fontSize = `${(14.3 * room / w).toFixed(2)}cqw`;
+      const room = ar.clientWidth * 0.94, w = arText.getBoundingClientRect().width;
+      // Amiri's tall letters (and their vowel marks) must also stay inside the cartouche's height
+      const hRoom = ar.clientHeight * 0.98, h = arText.getBoundingClientRect().height;
+      const k = Math.min(room / w, hRoom / h);
+      if (k < 1) ar.style.fontSize = `${(14.3 * k).toFixed(2)}cqw`;
     }
     const d = p.querySelector(".ahp-desc");
     if (d) {
