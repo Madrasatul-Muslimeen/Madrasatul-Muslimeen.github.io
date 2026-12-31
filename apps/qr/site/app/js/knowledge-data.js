@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.21", date: "1 Jan 2027", lines: ["In Bangla, the Approach Card's list of Approaches now shows Bangla numbers."] },
   { v: "18.20", date: "1 Jan 2027", lines: ["On the Mastery Wheel, Choose a Unit: Read and Play now keep the Page, Ruku', Sūrah or other unit you chose, and Read on opens it. Before, only its first āyah opened.", "In Mapping My Journey, the Notes tab remembers the Note you left open, even if you write another Note in between."] },
   { v: "18.19", date: "31 Dec 2026", lines: ["In Read on, the end of each Ruku' and page now has its own button (\"Ruku' 1 ends\", \"Page 2 ends\"), as in the ONE Āyah view. Tap it to open that unit's card.", "In the ONE Āyah view, choosing a Range, Ruku', Page, Sūrah, Juz or Hizb now turns Read on on and opens at the start of that unit. Turn Read on off to go back to one āyah."] },
   { v: "18.18", date: "31 Dec 2026", lines: ["Mapping My Journey has a new Notes tab beside Folders, Timeline and Path: every Note in one list, newest or oldest first, A–Z or Z–A, with a search over each Note's title and text.", "Leave a Note open in the Notes tab and close the window to go back to Quran Study: when you open Mapping My Journey again, the same Note, sort and search are still there (for 30 minutes).", "On the Deriving Dua Approach Card, the \"What can I draw out of this āyah?\" checklist now sits at the bottom of the card."] },

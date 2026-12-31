@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.20 on `main`** (1 Jan 2027, Sydney; #2277). Two small faults: the wheel's Choose a Unit ▸ Read and Play keep a chosen Page, Ruku' or other longer unit by turning Read on on (it opened as one āyah, and Play recited that one alone), the same rule as v18.19; and a new Note, unit or named Note window no longer overwrites the notebook kept by The Map's Notes tab. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (a new QR Lead).
+**Current milestone: v18.21 on `main`** (1 Jan 2027, Sydney; #2279). In Bangla, the numbers in the Approach Card's list of Approaches, and in its squares' and wheel's spoken and hover names, are Bangla digits (QR Lead 41's #2278). No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (ticks j198n3, j198n4; QR Lead 41).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
