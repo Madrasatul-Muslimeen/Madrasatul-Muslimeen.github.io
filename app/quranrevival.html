@@ -2922,6 +2922,9 @@
   .read-loc-list button.is-active { background: #1F3A6E; border-color: #1F3A6E; color: #fff; font-weight: 600; }
   .read-loc-list .read-loc-wide { grid-column: 1 / -1; }
   .read-unit-chip-text { display: block; overflow-wrap: break-word; word-break: break-word; }
+  /* 31 Dec 2026: a phone's chip is 58px, and one line of "Ayahs 9–13" ran past its edge. Two lines there, in the same 40px; a word too long for
+     it (Al-Munaafiqoon) ends in "…" (the whole name is its spoken name and tip). */
+  @media (max-width: 599.98px) { #readBar .read-unit-chip-text { white-space: normal; font-size: 0.7rem; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; word-break: normal; } }
   /* v08.31 -- the Phase 4 ✓ while evidence persistence is NOT ready (E1 closed).
      `aria-disabled`, NOT `disabled`, and the difference is the whole point: a
      `disabled` button cannot be focused or pressed, so a reader gets no way to

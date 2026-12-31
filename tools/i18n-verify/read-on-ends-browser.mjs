@@ -95,6 +95,12 @@ for (const [lang, width, pct] of cases) {
     await page.evaluate(() => document.querySelector("#ayahActionSheetOverlay.open [data-close], #ayahActionSheetOverlay.open .close-btn")?.click());
     await page.waitForTimeout(300);
 
+    // The unit chip holds a range's words (v18.19: on a phone they ran past its edge on one line). The real text goes back after.
+    const chip = await page.evaluate(() => { const c = document.getElementById("readUnitChip"), x = c.querySelector(".read-unit-chip-text"), was = x.textContent; x.textContent = "Ayahs 101–110";
+      const r = document.createRange(); r.selectNodeContents(x); const b = r.getBoundingClientRect(), o = c.getBoundingClientRect(); x.textContent = was;
+      return { shown: o.width > 0, over: Math.round(Math.max(b.right - o.right, o.left - b.left, b.bottom - o.bottom)) }; });
+    check(`${tag} the unit chip holds "Ayahs 101–110" inside its edges`, chip.shown && chip.over <= 0, JSON.stringify(chip));
+
     // B. Read on off still goes back to the one āyah reached
     await page.evaluate(() => document.querySelector('#pageViewContainer [data-meaning-key="2:8"]')?.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.waitForTimeout(400);
