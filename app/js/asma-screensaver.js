@@ -2,9 +2,8 @@
 // Loaded only when the screensaver starts or its settings open (screensaver-idle.js imports it on demand), so none
 // of this is on any page's startup path.
 //
-// What it shows: the Owner's template posters (the true copy, decision 85, drawn by asma-poster.js), the 93 photo
-// posters (asma-posters.js, archive.org, internet only), or both taking turns. With no internet, the photo posters
-// are skipped and the template posters still show.
+// What it shows: the Owner's own MMSA posters (decision 85, drawn by asma-poster.js). Until 1 Jan 2027 it could also
+// show the 93 outside photo posters (asma-posters.js, archive.org); the Owner had them replaced with ours.
 //
 // Closing it changes nothing underneath: it is an overlay over the page the reader was on, so ✕ (or Esc) returns
 // them exactly where they were, with focus back where it was (the way-back law, decision 86).
@@ -18,7 +17,6 @@
 // corrections and added Names) or the bundled 99, and it writes nothing except this device's settings.
 
 import { ASMA_NAMES } from "./asma-data.js";
-import { ASMA_POSTERS } from "./asma-posters.js";
 import { renderAsmaPoster, fitAsmaPosters } from "./asma-poster.js";
 import { renderAsmaScreensaverSlide } from "./asma-renderer.js";
 import { t } from "./i18n.js";
@@ -30,7 +28,6 @@ import { getActiveContext } from "./session-context.js";
 export const SCREENSAVER_OPTIONS = Object.freeze({
   idleMin: [[1, "1 min"], [3, "3 min"], [5, "5 min"], [10, "10 min"], [30, "30 min"]],
   eachSec: [[5, "5 sec"], [10, "10 sec"], [15, "15 sec"], [30, "30 sec"], [60, "1 min"], [300, "5 min"]],
-  kind: [["tpl", "My template posters"], ["photo", "Photo posters"], ["both", "Both"]],
   which: [["all", "All the Names"], ["fav", "Names I choose"], ["studying", "Ones I'm studying"], ["group", "A group or list"]],
   order: [["seq", "In order"], ["rand", "Random"], ["carry", "Carry on"]],
   move: [["fade", "Fade"], ["kb", "Fade and slow zoom"]],
@@ -151,13 +148,9 @@ export function buildScreensaverDeck(settings, { entries = null, online = true, 
     if (chosen.length) names = chosen; // none ticked yet: all the Names, rather than a screensaver that never shows
   }
   const tpl = names.map((entry) => ({ kind: "tpl", entry }));
-  const photo = online ? ASMA_POSTERS.map((poster) => ({ kind: "photo", poster })) : [];
-  let deck;
-  if (settings.kind === "photo") deck = photo.length ? photo : tpl; // offline: the template posters still show
-  else if (settings.kind === "both") {
-    deck = [];
-    for (let i = 0; i < Math.max(tpl.length, photo.length); i++) { if (tpl[i]) deck.push(tpl[i]); if (photo[i]) deck.push(photo[i]); }
-  } else deck = tpl;
+  // Owner, 1 Jan 2027: "Replace these posters with our own (MMSA) posters." The 93 outside photo posters
+  // (asma-posters.js) no longer show; a saved "photo" or "both" choice from before simply shows ours.
+  let deck = tpl;
   if (settings.order === "rand") {
     deck = deck.slice();
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
@@ -315,7 +308,6 @@ export function openAsmaScreensaverSettings({ start = null, onChange = () => {},
     ${row("Turn on", sw("on", "Start by itself when this device is left alone"))}
     ${row("Start after", seg("idleMin"), "How long nothing is touched before it starts.")}
     ${row("Each poster shows for", seg("eachSec"))}
-    ${row("Which posters", seg("kind"), "The photo posters need the internet; without it, your template posters show.")}
     ${row("Which Names", seg("which") + `<div class="mmss-names" data-names ${s.which === "fav" ? "" : "hidden"}>${names.map((n) => `<label><input type="checkbox" value="${esc(n.number)}" ${(s.fav || []).map(Number).includes(Number(n.number)) ? "checked" : ""}>${esc(n.number)}. ${esc(n.transliteration)}</label>`).join("")}</div>
       <select class="mmss-btn" data-group aria-label="${esc(t("A group or list"))}" ${s.which === "group" ? "" : "hidden"}></select>
       <div class="mmss-help" data-which-note hidden></div>`)}

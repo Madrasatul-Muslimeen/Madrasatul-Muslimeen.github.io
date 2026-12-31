@@ -121,9 +121,10 @@ for (const [lang, width, height] of [["en", 390, 844], ["bn", 390, 844], ["en", 
     await openName(page, n);
     const m = await placement(page, "#asmaXPosterPanel .ahp");
     check(`${tag} #${n}: the poster keeps the template's shape (1055 × 1491)`, Math.abs(m.ratio - 1055 / 1491) < 0.01, String(m.ratio));
-    // The template's own rooms, as fractions of the poster: the arch at the Name's and the meaning's height, the cartouche.
+    // The template's own rooms, as fractions of the poster: the arch at the Name's and the meaning's height, the cartouche
+    // (1 Jan 2027: the name block is 1.15 wider about the centre, tools/asma-poster/resize-frame.py).
     check(`${tag} #${n}: Name and meaning stay inside the arch, the Arabic inside its cartouche`,
-      m.title.l >= 0.375 && m.title.r <= 0.625 && m.meaning.l >= 0.35 && m.meaning.r <= 0.65 && m.arabic.l >= 0.31 && m.arabic.r <= 0.69, JSON.stringify({ t: m.title, mn: m.meaning, a: m.arabic }));
+      m.title.l >= 0.356 && m.title.r <= 0.644 && m.meaning.l >= 0.327 && m.meaning.r <= 0.673 && m.arabic.l >= 0.28 && m.arabic.r <= 0.72, JSON.stringify({ t: m.title, mn: m.meaning, a: m.arabic }));
     check(`${tag} #${n}: the description fits its place, each reference box holds one line inside it`, m.descFits && m.refsFit && m.refsOneLine, JSON.stringify(m));
   }
   // Ar-Rahman's Arabic, as the archive poster writes it.
@@ -192,8 +193,8 @@ for (const key of ["bukhari:6410", "muslim:487", "tirmidhi:3507"]) {
     const p = w.firstElementChild.getBoundingClientRect(); const d = w.querySelector(".ahp-desc").getBoundingClientRect();
     return { w: p.width, h: p.height, descL: d.left - p.left, descT: d.top - p.top, descW: d.width };
   });
-  check("Al-Witr at 1055px: the poster is 1055 × 1491 and the description sits at the template's place (x 224, y 700, 610 wide)",
-    Math.abs(box.w - 1055) < 1 && Math.abs(box.h - 1491) < 2 && Math.abs(box.descL - 224) <= 5 && Math.abs(box.descT - 700) <= 5 && Math.abs(box.descW - 610) <= 5, JSON.stringify(box));
+  check("Al-Witr at 1055px: the poster is 1055 × 1491 and the description sits at its place (x 164, y 766, 728 wide: the Owner's wider box, 1 Jan 2027)",
+    Math.abs(box.w - 1055) < 1 && Math.abs(box.h - 1491) < 2 && Math.abs(box.descL - 164) <= 5 && Math.abs(box.descT - 766) <= 5 && Math.abs(box.descW - 728) <= 5, JSON.stringify(box));
   await ctx.close();
 }
 

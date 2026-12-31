@@ -87,7 +87,7 @@ async function run(width, lang, look) {
   await page.waitForSelector("#mmSaverSettings");
   await noSideways(page, `${tag} settings`);
   await tapTargets(page, "#mmSaverSettings", `${tag} settings`);
-  for (const [k, v] of [["eachSec", "5"], ["kind", "tpl"], ["order", "seq"], ["which", "group"]]) await page.click(`#mmSaverSettings [data-k="${k}"] [data-v="${v}"]`);
+  for (const [k, v] of [["eachSec", "5"], ["order", "seq"], ["which", "group"]]) await page.click(`#mmSaverSettings [data-k="${k}"] [data-v="${v}"]`);
   await page.selectOption("#mmSaverSettings [data-group]", GROUP);
   await page.click('#mmSaverSettings [data-mmss="close"]');
   check(await page.locator("#mmSaverSettings").count() === 0, `${tag} Done closes the settings`);
@@ -97,9 +97,9 @@ async function run(width, lang, look) {
   await page.waitForSelector("#mmSaverSettings [data-group] option", { state: "attached" });
   const kept = await page.evaluate(() => {
     const on = (k) => document.querySelector(`#mmSaverSettings [data-k="${k}"] [aria-pressed="true"]`)?.dataset.v;
-    return { eachSec: on("eachSec"), kind: on("kind"), order: on("order"), which: on("which"), group: document.querySelector("#mmSaverSettings [data-group]").value };
+    return { eachSec: on("eachSec"), order: on("order"), which: on("which"), group: document.querySelector("#mmSaverSettings [data-group]").value };
   });
-  check(kept.eachSec === "5" && kept.kind === "tpl" && kept.order === "seq" && kept.which === "group" && kept.group === GROUP, `${tag} the settings are kept after a reload (${JSON.stringify(kept)})`);
+  check(kept.eachSec === "5" && kept.order === "seq" && kept.which === "group" && kept.group === GROUP, `${tag} the settings are kept after a reload (${JSON.stringify(kept)})`);
   if (lang === "bn") check(/[ঀ-৿]/.test(await page.locator("#mmSaverSettings h2").innerText()), `${tag} the settings are in Bangla`);
   await page.keyboard.press("Escape");
 
