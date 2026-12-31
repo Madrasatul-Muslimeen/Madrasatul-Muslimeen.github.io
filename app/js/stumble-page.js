@@ -62,7 +62,7 @@ export async function initStumblePage(root) {
     if (+qs.get("surah") === SURAH && an >= 1 && !(lp >= 1 && lp <= 9)) S.ayahN = an;
     const sn = +qs.get("surah");
     if (sn > 1 && sn <= 114 && an >= 1 && !(lp >= 1 && lp <= 9)) S.other = { surah: sn, ayah: an };
-    if (qs.get("back") === "1") S.back = { kind: "page" }; // with or without a list or an āyah (the Grammar approach's walk opens the lessons): a way back to the page the reader came from
+    if (qs.get("back") === "1" && qs.get("inWindow") !== "1") S.back = { kind: "page" }; // with or without a list or an āyah (the Grammar approach's walk opens the lessons): a way back to the page the reader came from
   } catch { /* a bad query is ignored */ }
   const saveLists = () => write(LISTS_KEY, JSON.stringify(S.listPrefs));
   const listsNow = () => Lm.visibleLists(listsData, { includeDraft: S.review });
@@ -141,7 +141,7 @@ export async function initStumblePage(root) {
     const otherSec = S.other ? otherHtml(L) : "";
     root.innerHTML = `
     <header><div><h1>${esc(t("Stumble to Unlock"))}</h1><p class="sub">${esc(t("Read the āyah first. Tap a word that makes you stumble; the grammar term unlocks only when you meet it."))}</p></div>
-      <div class="tools"><button class="btn" id="tf" aria-pressed="${S.tryFirst !== false}" title="${esc(t("Guess before the answer is shown. A miss still unlocks the term."))}">🎯 ${esc(t("Try first"))}</button><button class="btn" id="rs">${esc(t("Start again"))}</button></div></header>
+      <div class="tools"><button class="btn" id="tf" aria-pressed="${S.tryFirst !== false}" title="${esc(t("Guess before the answer is shown. A miss still unlocks the term."))}">🎯 ${esc(t("Try first"))}</button><button class="btn" id="rs">${esc(t("Start again"))}</button><a class="btn" id="howto" href="./knowledge.html#feature-stumble">${esc(t("How to use"))}</a></div></header>
     ${mayReview ? `<div class="review"><label><input type="checkbox" id="rv" ${S.review ? "checked" : ""}> <span>${esc(t("Owner review: also show the draft āyāt and terms"))}</span></label><p class="note">${esc(t("Drafts were written by Claude and stay hidden from ordinary readers until the Owner ticks them."))}</p></div>` : ""}
     ${M.allPillarsUnlocked(progress) ? `<div class="milestone">★ ${esc(t("All 9 pillars unlocked"))}</div>` : ""}
     ${tabsHtml()}
@@ -198,12 +198,21 @@ export async function initStumblePage(root) {
       return `<section class="card" id="noLesson"><p class="hint">${esc(t("Loading…"))}</p></section>`;
     }
     const qa = data.ayahs.find((a) => a.ayah === an);
-    const arabic = qa ? (qa.words?.length ? qa.words.map((w) => `<span>${esc(w.arabic)}</span>`).join(" ") : esc(qa.uthmaniText ?? "")) : "";
+    const arabic = qa ? (qa.words?.length ? qa.words.map((w) => `<a class="word" data-leave data-other-word="${w.position}" lang="ar" href="./quranrevival.html?word=${surah}:${an}:${w.position}&back=1" aria-label="${esc(w.transliteration ?? "")}">${esc(w.arabic)}</a>`).join(" ") : esc(qa.uthmaniText ?? "")) : "";
     const tr = qa?.translations?.[getAppLang()] ?? qa?.translations?.en ?? "";
+    // The Owner, 1 Jan 2027 ("Whatever Surah is chosen, it always shows Ayat of Fatiha"): the buttons are the CHOSEN sūrah's own āyāt (ten at a
+    // time around the one on screen; the pull-down has them all). Only Al-Fātiḥah has lessons, so one button leads there.
+    const all = data.ayahs.map((a) => a.ayah).filter((n) => n >= 1), at = Math.max(0, all.indexOf(an)), from = Math.max(0, Math.min(at - (at % 10), all.length - 1));
+    const chips = surah === SURAH
+      ? L.ayat.map((a) => `<button class="btn" data-ayah="${a.ayah}" aria-pressed="false">${esc(t("Āyah {surah}:{n}", { surah: num(SURAH), n: num(a.ayah) }))}${a.status !== "live" ? " ✎" : ""}</button>`).join("")
+      : (from > 0 ? `<button class="btn" data-other-ayah="${all[from - 1]}" aria-label="${esc(t("Previous āyāt"))}">‹</button>` : "")
+        + all.slice(from, from + 10).map((n) => `<button class="btn" data-other-ayah="${n}" aria-pressed="${n === an}">${esc(t("Āyah {surah}:{n}", { surah: num(surah), n: num(n) }))}</button>`).join("")
+        + (from + 10 < all.length ? `<button class="btn" data-other-ayah="${all[from + 10]}" aria-label="${esc(t("Next āyāt"))}">›</button>` : "")
+        + (L.ayat.length ? `<button class="btn primary" data-ayah="${L.ayat[0].ayah}">${esc(t("Open the lessons: {surah}", { surah: surahName(SURAH, quran.surahNameEnglish ?? "Al-Faatiha") }))}</button>` : "");
     return `<section class="card" id="noLesson"><h2>${esc(t("Āyah {surah}:{n}", { surah: num(surah), n: num(an) }))}</h2>
         <p class="note" data-no-lesson><b>${esc(t("No lesson for this āyah yet."))}</b></p>
-        <div class="bar">${L.ayat.map((a) => `<button class="btn" data-ayah="${a.ayah}" aria-pressed="false">${esc(t("Āyah {surah}:{n}", { surah: num(SURAH), n: num(a.ayah) }))}${a.status !== "live" ? " ✎" : ""}</button>`).join("")}</div>
-        ${arabic ? `<div class="ayah" dir="rtl" lang="ar">${arabic}</div>` : ""}
+        <div class="bar">${chips}</div>
+        ${arabic ? `<div class="ayah" dir="rtl" lang="ar">${arabic}</div>${qa.words?.length ? `<p class="hint">${esc(t("Tap a word to see its meaning and grammar on the Word card."))}</p>` : ""}` : ""}
         ${tr ? `<details class="peek"><summary>${esc(t("Peek at the meaning"))}</summary><div>${esc(tr)}</div></details>` : ""}
       </section>`;
   }
@@ -222,6 +231,16 @@ export async function initStumblePage(root) {
     if (q("#rs")) { S.state = M.createState(); S.word = null; S.prompt = 0; S.recall = null; save(); render(); return; }
     // An open entry's links out (the Word Card, the Grammar approach card): this page's own address is first set to reopen THIS entry (the way-back law, decision 86).
     if (q("[data-leave]")) {
+      if (new URLSearchParams(location.search).get("inWindow") === "1") q("[data-leave]").target = "_top"; // a page of the app never opens inside the window
+      if (q("[data-other-word]") && S.other) { // ← Back from the Word card returns to this āyah
+        try {
+          const u = new URL(location.href);
+          for (const k of ["list", "form", "entry", "term"]) u.searchParams.delete(k);
+          u.searchParams.set("surah", String(S.other.surah)); u.searchParams.set("ayah", String(S.other.ayah));
+          history.replaceState(history.state, "", u);
+        } catch { /* the link still opens */ }
+        return;
+      }
       try {
         const from = listsNow().find((l) => l.entries.some((en) => en.id === S.openEntry));
         const u = new URL(location.href), keep = u.searchParams.get("back");
@@ -262,6 +281,7 @@ export async function initStumblePage(root) {
     const qo = q("[data-quiz-opt]"); if (qo && S.quiz) { S.quiz.picked = qo.dataset.quizOpt; render(); return; }
     const qn = q("[data-quiz-next]"); if (qn && S.quiz) { S.quiz = { pillar: S.quiz.pillar, seed: S.quiz.seed + 1, picked: null }; render(); return; }
     const retry = q("[data-retry-surah]"); if (retry) { failedSurahs.delete(+retry.dataset.retrySurah); render(); return; }
+    const oa = q("[data-other-ayah]"); if (oa && S.other) { chooseAyah(S.other.surah, +oa.dataset.otherAyah); return; }
     const ay = q("[data-ayah]"); if (ay) { S.other = null; S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
     const wd = q("[data-word]"); if (wd) { S.word = +wd.dataset.word; const w = ayah().words.find((x) => x.position === S.word); const next = w.prompts.findIndex((p) => !S.state.prompts[p.id]); S.prompt = Math.max(0, next); render(); return; }
     const pr = q("[data-prompt]"); if (pr) { S.prompt = +pr.dataset.prompt; render(); return; }

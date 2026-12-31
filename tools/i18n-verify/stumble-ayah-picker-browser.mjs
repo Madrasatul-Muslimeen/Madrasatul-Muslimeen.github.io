@@ -56,7 +56,7 @@ const geo = (P) => P.evaluate(() => {
     aOpts: [...document.querySelectorAll("#pickAyah option")].map((o) => o.value).join(), aText: [...document.querySelectorAll("#pickAyah option")].map((o) => o.textContent).join("|"), aVal: document.querySelector("#pickAyah")?.value, sVal: document.querySelector("#pickSurah")?.value, sCount: document.querySelectorAll("#pickSurah option").length,
     sText: document.querySelector("#pickSurah option")?.textContent ?? "", sLabel: document.querySelector("#pickSurah")?.getAttribute("aria-label"), aLabel: document.querySelector("#pickAyah")?.getAttribute("aria-label") };
 });
-const shown = (P) => P.evaluate(() => ({ noLesson: !!document.querySelector("[data-no-lesson]"), noText: document.querySelector("[data-no-lesson]")?.textContent.trim() ?? "", arabic: document.querySelector("#noLesson .ayah")?.textContent.replace(/\s+/g, " ").trim() ?? "", chip: document.querySelector('[data-ayah][aria-pressed="true"]')?.dataset.ayah, lesson: !!document.querySelector(".ayah .word"), tab: document.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab }));
+const shown = (P) => P.evaluate(() => ({ noLesson: !!document.querySelector("[data-no-lesson]"), noText: document.querySelector("[data-no-lesson]")?.textContent.trim() ?? "", arabic: document.querySelector("#noLesson .ayah")?.textContent.replace(/\s+/g, " ").trim() ?? "", chip: document.querySelector('[data-ayah][aria-pressed="true"]')?.dataset.ayah, lesson: !!document.querySelector(".ayah [data-word]"), tab: document.querySelector('[data-tab][aria-pressed="true"]')?.dataset.tab }));
 for (const [lang, width] of [["en", 320], ["en", 390], ["en", 600], ["en", 800], ["en", 1024], ["en", 1280], ["bn", 320], ["bn", 390], ["bn", 800]]) {
   const tag = `[${lang} ${width}]`;
   let o;
@@ -99,7 +99,10 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 600], ["en", 800],
     g = await geo(P);
     check(`${tag} the pull-downs show 2 and 255`, g.sVal === "2" && g.aVal === "255", JSON.stringify([g.sVal, g.aVal]));
     check(`${tag} with 2:255 open, still no sideways scroll`, g.sw <= g.iw && g.a.r <= g.iw, JSON.stringify(g));
-    await P.click('[data-ayah="5"]'); await P.waitForTimeout(150);
+    // Updated in place 1 Jan 2027 (the Owner: another sūrah shows its OWN āyāt): one button leads back to the lessons, then the chip.
+    check(`${tag} at 2:255 the buttons are sūrah 2's own āyāt`, await P.evaluate(() => { const c = [...document.querySelectorAll("#noLesson [data-other-ayah]")]; return c.length >= 10 && document.querySelectorAll("#noLesson [data-ayah]").length === 1 && !document.querySelector('#noLesson [data-ayah="5"]'); }));
+    await P.evaluate(() => document.querySelector("#noLesson [data-ayah]")?.click()); await P.waitForTimeout(150);
+    await P.evaluate(() => document.querySelector('[data-ayah="5"]')?.click()); await P.waitForTimeout(150);
     s = await shown(P);
     check(`${tag} from 2:255, tapping the chip 1:5 opens its lesson again`, !s.noLesson && s.lesson && s.chip === "5" && (await geo(P)).sVal === "1", JSON.stringify(s));
     if (width === 390) {

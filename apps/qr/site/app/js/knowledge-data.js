@@ -38,7 +38,7 @@ export const HOWTO = [
       { id: "study-menu", title: "The Study menu",
         purpose: "Every tool for the āyah in front of you starts here, so you never leave the āyah to go and find one.", steps: [
         "Tap Study in the bottom bar.",
-        "Choose Read, Notes, Writing sheet, Vocabulary or Options.",
+        "Choose Read, Notes, Writing sheet, Vocabulary, Stumble to Unlock or Options.",
       ] },
       { id: "read", title: "Reading an āyah",
         purpose: "Study one āyah closely, or turn Read on to keep reading from there: one view, two ways of reading.", steps: [

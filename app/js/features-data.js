@@ -5,6 +5,42 @@ export const FEATURES_TITLE = "Feature n Functions";
 
 export const FEATURES = Object.freeze([
   {
+    // The Owner, 1 Jan 2027 (on a picture of the Stumble page): "Explain what it is, how it works. Place in the Knowledge."
+    id: "stumble",
+    title: "Stumble to Unlock: what it is and how to use it",
+    blocks: [
+      { h: "What it is" },
+      { p: "Stumble to Unlock teaches Qur'anic grammar from the āyah itself. You do not begin with a list of rules. You read an āyah, stop at a word that makes you stumble, and the grammar term for it opens at that moment. A rule met inside an āyah is easier to remember." },
+      { h: "Where to find it" },
+      { p: "In Quran Study, tap Study at the bottom, then Stumble to Unlock." },
+      { h: "Take a lesson" },
+      { ul: [
+        "Read the āyah first. If you need help, tap Peek at the meaning.",
+        "Tap a word that has a dot under it. A dot means there is something to discover there.",
+        "Look at the visual clue: the part of the word that matters is coloured.",
+        "Read the question and choose an answer. A wrong guess is fine: the term still opens, with its rule.",
+        "If the word has another clue, tap Next clue. When every word in the āyah is done, read the whole āyah once more.",
+      ] },
+      { h: "The buttons at the top" },
+      { ul: [
+        "🎯 Try first: when it is on, you guess before the answer is shown. When it is off, the term is shown for you to read.",
+        "Start again: clears your progress in the lessons and begins from nothing.",
+        "Lessons and Lists: the āyah lessons, or the nine grammar topics as lists to study.",
+        "The two pull-downs choose the sūrah and the āyah.",
+      ] },
+      { h: "Sūrahs without a lesson yet" },
+      { p: "Lessons are ready for Al-Fātiḥah only. For any other sūrah you see its own āyāt. Tap a word there to open its Word card, with its meaning and grammar, then ← Back to return to the same āyah." },
+      { h: "Watch your progress" },
+      { ul: [
+        "Active Radar and 9-Pillar Mastery show how many terms you have opened in each of the nine topics: parts of speech, person, number, gender, tense, definiteness, case and mood, voice, roots and patterns.",
+        "Terms on your radar lists every term you have opened.",
+        "Let some time pass makes those terms fade, and Quick recall then asks you about them, so you can check what stayed with you.",
+      ] },
+      { h: "Good to know" },
+      { p: "Your progress stays in this browser, on this device only. It is not saved to your account yet." },
+    ],
+  },
+  {
     id: "mark-as-read",
     title: "✓ Mark as read",
     blocks: [
