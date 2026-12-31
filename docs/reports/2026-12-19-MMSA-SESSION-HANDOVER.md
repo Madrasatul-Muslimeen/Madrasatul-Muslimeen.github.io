@@ -41,7 +41,6 @@ Update this file at the end of each job and before you stop.
 | Word card: stronger word-progress mark + single/dual/multiple meaning mark (Owner, 31 Dec 2026) | Owner | three look options made in the qr-building channel (A colour per stage, B progress track, C badge on the word) | build the option the Owner picks, MSA + QR, all screens |
 | Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
 | Deriving Dua: "Choose a unit" and the "?" by "S4 · Critical Reasoning: Applied Threads" (Owner's handwriting, 31 Dec 2026) | Owner | meaning asked | none until answered |
-| Notes tab: a new Note from an āyah clears the kept notebook (ABR on #2274, not blocking) | qr-building builder | journey-map.html in new or unit mode saves qr.journeyNotesTab on pagehide (open: null, fresh time), so the Note left open is dropped and the 30 minutes restart | next batch: skip the pagehide save when newMode or unitMode |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
