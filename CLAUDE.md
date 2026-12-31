@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.17 on `main`** (29 Dec 2026, Sydney; #2272). QR Lead 40's Mastery Wheel fix (#2271): the numbers around the wheel no longer run off the sides of a phone or tablet (4 to 10px off both edges from 390 to 600px wide; the wheel is held to 93% of the screen's width there), and the wheel no longer jumps 20px as the app opens on a phone. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards.
+**Current milestone: v18.18 on `main`** (31 Dec 2026, Sydney). The Owner's 31 Dec jobs (via the main chat, built in the qr-building channel): Mapping My Journey has a fourth view, Notes (`#viewNotes`, `renderNotesView`): every live Note from `allNotes` (no new read), Newest/Oldest by `displayTimestamp` with day headings, A-Z/Z-A, a search over title and text; the sort, search and the Note left open in that tab are kept in sessionStorage (`qr.journeyNotesTab`, 30 minutes) and that Note opens again when the window comes back. On 17. Deriving Dua (approach_16 only, `stepsLastFor`) the question and checklist sit below the tool and the record. Waiting on the Owner: the Word card marking look (three options) and the Qur'an du'ā list for 10. Dua Memorising. No Rules change.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

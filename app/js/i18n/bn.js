@@ -5877,4 +5877,11 @@ export const BN = {
   "Tap a slice to open its Approach Card.": "কার্ড খুলতে একটি অংশে ট্যাপ করুন।",
   "Open the writing sheet": "লেখার পাতা খুলুন",
   "Back to the Approach Card": "পদ্ধতি কার্ডে ফিরুন",
+  // the Owner, 31 Dec 2026: Mapping My Journey's Notes tab
+  "Newest first": "নতুনগুলো আগে",
+  "Oldest first": "পুরোনোগুলো আগে",
+  "Search your Notes…": "আপনার নোট খুঁজুন…",
+  "{n} Notes": "{n}টি নোট",
+  "{n} Notes found": "{n}টি নোট পাওয়া গেছে",
+  "No Note matches your search.": "আপনার খোঁজার সাথে কোনো নোট মেলেনি।",
 };

@@ -1395,3 +1395,4 @@ total). Allocated by the MMSA Architect.
 18.15: end-of-unit prompt in Read on, old red tests traced. Allocated by the MMSA Architect.
 18.16: Mushaf step fix, second red list. Allocated by the MMSA Architect.
 18.17: Mastery Wheel numbers on the screen. Allocated by the MMSA Architect.
+18.18: the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom. Allocated by the MMSA Architect.

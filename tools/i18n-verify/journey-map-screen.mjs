@@ -44,9 +44,10 @@ const page = fs.readFileSync(pagePath, "utf8");
 const navSrc = fs.readFileSync(path.join(root, "app/js/nav.js"), "utf8");
 
 // --- 1. THE TOGGLE ACTUALLY OFFERS ALL THREE OPTIONS ------------------------
-check("the toggle offers exactly the three view buttons the issue asks for: folders, timeline, path", () => {
+// UPDATED 31 Dec 2026: the Owner asked for a fourth, "Enable a NOTE Tab for all notes" (journey-notes-tab.mjs checks it).
+check("the toggle offers exactly the view buttons asked for: folders, timeline, path, and (the Owner, 31 Dec 2026) notes", () => {
   const views = [...page.matchAll(/data-view="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(views, ["folders", "timeline", "path"], `unexpected view button set: ${views.join(", ")}`);
+  assert.deepEqual(views, ["folders", "timeline", "path", "notes"], `unexpected view button set: ${views.join(", ")}`);
 });
 check("the toggle switches between three separate containers, one per view, over the same loaded data", () => {
   for (const id of ["viewFolders", "viewTimeline", "viewPath"]) {
@@ -566,16 +567,18 @@ check("only the three view tokens are accepted from the hash -- anything else is
   assert.ok(!/\.startsWith\(|\.match\(|\.test\(/.test(body),
     "viewFromHash() should not pattern-match the hash -- an exact membership check is what makes an unrecognised token safely ignored rather than partially honoured");
 });
-check("VALID_VIEWS names exactly the three views the toggle itself offers, nowhere retyped as a second literal", () => {
+check("VALID_VIEWS names exactly the views the toggle itself offers, nowhere retyped as a second literal", () => {
   const decl = page.match(/const VALID_VIEWS = (\[[^\]]+\]);/);
   assert.ok(decl, "no VALID_VIEWS constant declaration found");
-  assert.deepEqual(JSON.parse(decl[1].replace(/'/g, '"')), ["folders", "timeline", "path"]);
+  assert.deepEqual(JSON.parse(decl[1].replace(/'/g, '"')), ["folders", "timeline", "path", "notes"]);
 });
 // UPDATED IN PLACE 10 Oct 2026 (Architect): since decision 95 (v10.01) the page embedded in the Read view's Notes pane
 // starts in unit mode, so the initial value is `unitMode ? "unit" : viewFromHash() ?? (...)`. `?:` binds looser than
 // `??`, so outside unit mode the hash-then-remembered fallback is exactly what it was. Both checks accept that one
 // prefix, and a third asserts the prefix is gated on the embed's own unit parameter and nothing else.
-const CURRENT_VIEW_DECL = /let currentView = (?:unitMode \? "unit" : )?(viewFromHash\(\)[\s\S]*?);\s*\n/;
+// UPDATED 31 Dec 2026 (ABR on #2274): the Map window (embed) left on the Notes tab under 30 minutes ago opens on it again,
+// ahead of the #folders it always loads with (keptNotesTabView(); journey-notes-tab.mjs checks it). It is null otherwise.
+const CURRENT_VIEW_DECL = /let currentView = (?:unitMode \? "unit" : )?(?:keptNotesTabView\(\) \?\? )?(viewFromHash\(\)[\s\S]*?);\s*\n/;
 check("an unknown or absent hash falls back to today's default -- the remembered view, or \"folders\"", () => {
   const decl = page.match(CURRENT_VIEW_DECL);
   assert.ok(decl, "no `currentView` initial-value expression found, or it no longer starts from viewFromHash()");
@@ -591,8 +594,8 @@ check("the hash wins over the remembered view ONLY when it is actually present -
     "viewFromHash() must be tried before the remembered localStorage value, via ?? (nullish coalescing), so a present, valid hash wins and an absent/invalid one falls through");
   assert.ok(decl[1].includes("??"), "currentView no longer falls through with ?? -- a present hash must win outright, never be merely preferred");
 });
-check("the only thing that overrides the hash is unit mode, and unit mode means the Notes pane's embed with a valid unit (decision 95)", () => {
-  assert.ok(/let currentView = unitMode \? "unit" : viewFromHash\(\)/.test(page), "currentView no longer starts `unitMode ? \"unit\" : viewFromHash()`");
+check("the only things that override the hash are unit mode (decision 95: the Notes pane's embed with a valid unit) and, in the Map window, the Notes tab left open (31 Dec 2026)", () => {
+  assert.ok(/let currentView = unitMode \? "unit" : keptNotesTabView\(\) \?\? viewFromHash\(\)/.test(page), "currentView no longer starts `unitMode ? \"unit\" : keptNotesTabView() ?? viewFromHash()`");
   assert.ok(/const unitMode = unitKeyParam !== null;/.test(page), "unitMode is no longer derived from unitKeyParam alone");
   // Updated in place 4 Nov 2026 (J112 review): J108 (v13.01, 0cb1e2f7) deliberately added `q.get("new") !== "1"`, so the
   // shared Note opener's new-Note mode (?embed=1&new=1) is NOT unit mode. Stale since then, red on main; the rule is the same.

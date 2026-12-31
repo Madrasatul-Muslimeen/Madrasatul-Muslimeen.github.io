@@ -109,3 +109,8 @@ export const familyFor = (templateId, name = "") => FAMILIES[familyIdFor(templat
 
 /** True when this family studies ONE āyah at a time, so on a bigger unit the card asks which āyah (the Owner, 5 Dec 2026). */
 export const needsAyahChoice = (family, unitType) => !!family?.perAyah && unitType !== "ayah";
+
+/** The Owner, 31 Dec 2026, on "17. Deriving Dua" (approach_16): "Move/keep this block at the bottom for now" -- the card's
+    question and its checklist go below the tool and the record on these Approaches only. */
+const STEPS_LAST = Object.freeze(["approach_16"]);
+export const stepsLastFor = (templateId) => STEPS_LAST.includes(templateId);
