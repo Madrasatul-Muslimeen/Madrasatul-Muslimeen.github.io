@@ -124,8 +124,10 @@ for (const lang of LANGS) for (const width of WIDTHS) {
   check(`${tag} ...and the sheet is open again, showing 7`, (await sheetOpen(page)) && (await page.evaluate(() => document.querySelector('[data-qm-place="readAyahSelect"]').value)) === "7");
   // UPDATED IN PLACE, 29 Dec 2026: since 14 Dec 2026 the ONE Ayah view turns any longer unit back into its one āyah (the Owner's lock), so Range is proven to
   // stay locked there, and then chosen in the same sheet with Read on.
+  // UPDATED IN PLACE, 31 Dec 2026: the Owner ("2.Yes", 29 Dec) -- a READER's own pick of a longer unit now turns Read on on (read-on-ends-browser.mjs).
+  // selectOption() fires a scripted change (not a reader's), which is how a restore or a preset changes the unit; that still keeps the lock.
   await page.selectOption('[data-qm-place="readUnitTypeSelect"]', "range"); await page.waitForTimeout(1500);
-  check(`${tag} in the ONE Ayah view a Range goes back to the one āyah (the Owner's lock, 14 Dec 2026)`, await page.evaluate(() => document.getElementById("unitTypeSelect").value === "ayah"));
+  check(`${tag} in the ONE Ayah view a Range set by the app itself (scripted, as a restore) goes back to the one āyah (the Owner's lock, 14 Dec 2026)`, await page.evaluate(() => document.getElementById("unitTypeSelect").value === "ayah"));
   if (await sheetOpen(page)) { await page.keyboard.press("Escape"); await page.waitForTimeout(300); }
   await goReadOn(page); await page.waitForTimeout(1800);
   await openSheet(page);
