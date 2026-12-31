@@ -15,7 +15,7 @@ import { getAppLang } from "./prefs.js";
 import { escapeHtml } from "./html-escape.js";
 import { STATUS_COLORS } from "./mastery-wheel.js";
 import { LEVEL_IDS, keyName } from "./ayah-keys.js";
-import { familyIdFor, FAMILIES, needsAyahChoice } from "./approach-tools.js";
+import { familyIdFor, FAMILIES, needsAyahChoice, stepsLastFor } from "./approach-tools.js";
 import { dayAfter } from "./attempts.js";
 
 const DIFF_COLOURS = Object.freeze({
@@ -70,6 +70,7 @@ const CSS = `
 .ac-ar.ac-covered { filter: blur(9px); cursor: pointer; user-select: none; }
 .ac-tr { text-align: center; color: var(--card-text-muted, #666); margin: 0; }
 .ac-q { margin: 0; font: 700 23px/1.25 'Cormorant Garamond', Georgia, serif; color: var(--card-heading, #1F3A6E); }
+.ac-stepsblock { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; }
 .ac-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ac-steps label { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--card-line, #ddd); }
 .ac-steps input { width: 22px; height: 22px; accent-color: #c9a24b; margin: 0; }
@@ -509,6 +510,11 @@ export function createApproachCard(host) {
     }
     const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${x.no}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
+    // The Owner, 31 Dec 2026 (17. Deriving Dua): "Move/keep this block at the bottom for now" -- on that Approach the question and its
+    // checklist come after the tool and the record, so the card opens on what the Approach does.
+    const stepsLast = stepsLastFor(a.templateId);
+    const stepsBlock = `<div class="ac-stepsblock" data-ac-steps-block><h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
+        <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol></div>`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
       <div class="ac-top">${!s.canLeave ? "" : `<button type="button" data-ac-act="leave" title="${escapeHtml(s.backLabel)}">← ${escapeHtml(t("Back"))}</button>`}<b>${escapeHtml(t("Approach Card"))}</b><button type="button" data-ac-act="wheel">${escapeHtml(t("Wheel"))}</button></div>
       <div class="ac-pick"><button type="button" data-ac-act="prev" aria-label="${escapeHtml(t("Previous Approach"))}">‹</button><select data-ac-select aria-label="${escapeHtml(t("Choose an Approach"))}">${options}</select><button type="button" data-ac-act="next" aria-label="${escapeHtml(t("Next Approach"))}">›</button>
@@ -516,10 +522,10 @@ export function createApproachCard(host) {
         ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>
       <div class="ac-body">
         ${glance(i, chunk)}${panel(i, chunk)}
-        <h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
-        <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol>
+        ${stepsLast ? "" : stepsBlock}
         ${toolPanel(i, a, family)}
         ${recordPanel(i, chunk, family)}
+        ${stepsLast ? stepsBlock : ""}
         ${allPanel(i, chunk, items)}
       </div>
       <div class="ac-foot"><button type="button" data-ac-act="again">${escapeHtml(t("+1 I did it again"))}</button><button type="button" data-ac-act="mark">${escapeHtml(t("Mark difficulty"))}</button><button type="button" class="ac-go" data-ac-act="nx">${escapeHtml(t("Next: {name}", { name: next?.name ?? a.name }))}</button></div>

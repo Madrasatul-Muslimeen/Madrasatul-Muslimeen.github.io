@@ -38,6 +38,9 @@ Update this file at the end of each job and before you stop.
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
 | Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
+| Word card: stronger word-progress mark + single/dual/multiple meaning mark (Owner, 31 Dec 2026) | Owner | three look options made in the qr-building channel (A colour per stage, B progress track, C badge on the word) | build the option the Owner picks, MSA + QR, all screens |
+| Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
+| Deriving Dua: "Choose a unit" and the "?" by "S4 · Critical Reasoning: Applied Threads" (Owner's handwriting, 31 Dec 2026) | Owner | meaning asked | none until answered |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
@@ -218,3 +221,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.15** (2026-12-29): end-of-unit prompt in Read on, old red tests traced.
 - **v18.16** (2026-12-29): Mushaf step fix, second red list.
 - **v18.17** (2026-12-29): Mastery Wheel numbers on the screen.
+- **v18.18** (2026-12-31): the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom.

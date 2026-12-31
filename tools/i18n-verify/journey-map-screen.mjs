@@ -44,9 +44,10 @@ const page = fs.readFileSync(pagePath, "utf8");
 const navSrc = fs.readFileSync(path.join(root, "app/js/nav.js"), "utf8");
 
 // --- 1. THE TOGGLE ACTUALLY OFFERS ALL THREE OPTIONS ------------------------
-check("the toggle offers exactly the three view buttons the issue asks for: folders, timeline, path", () => {
+// UPDATED 31 Dec 2026: the Owner asked for a fourth, "Enable a NOTE Tab for all notes" (journey-notes-tab.mjs checks it).
+check("the toggle offers exactly the view buttons asked for: folders, timeline, path, and (the Owner, 31 Dec 2026) notes", () => {
   const views = [...page.matchAll(/data-view="([a-z]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(views, ["folders", "timeline", "path"], `unexpected view button set: ${views.join(", ")}`);
+  assert.deepEqual(views, ["folders", "timeline", "path", "notes"], `unexpected view button set: ${views.join(", ")}`);
 });
 check("the toggle switches between three separate containers, one per view, over the same loaded data", () => {
   for (const id of ["viewFolders", "viewTimeline", "viewPath"]) {
@@ -566,10 +567,10 @@ check("only the three view tokens are accepted from the hash -- anything else is
   assert.ok(!/\.startsWith\(|\.match\(|\.test\(/.test(body),
     "viewFromHash() should not pattern-match the hash -- an exact membership check is what makes an unrecognised token safely ignored rather than partially honoured");
 });
-check("VALID_VIEWS names exactly the three views the toggle itself offers, nowhere retyped as a second literal", () => {
+check("VALID_VIEWS names exactly the views the toggle itself offers, nowhere retyped as a second literal", () => {
   const decl = page.match(/const VALID_VIEWS = (\[[^\]]+\]);/);
   assert.ok(decl, "no VALID_VIEWS constant declaration found");
-  assert.deepEqual(JSON.parse(decl[1].replace(/'/g, '"')), ["folders", "timeline", "path"]);
+  assert.deepEqual(JSON.parse(decl[1].replace(/'/g, '"')), ["folders", "timeline", "path", "notes"]);
 });
 // UPDATED IN PLACE 10 Oct 2026 (Architect): since decision 95 (v10.01) the page embedded in the Read view's Notes pane
 // starts in unit mode, so the initial value is `unitMode ? "unit" : viewFromHash() ?? (...)`. `?:` binds looser than
