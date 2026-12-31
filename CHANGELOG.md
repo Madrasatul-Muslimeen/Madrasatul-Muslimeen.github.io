@@ -25787,3 +25787,8 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **Choose a Unit on the wheel** (seen by QR Lead 40): Read opened a chosen Page, Ruku', Sūrah, Juz, Ḥizb or Range as one āyah, because the ONE Ayah view's lock (14 Dec 2026) took it back, and Play recited that āyah alone. v18.19's rule (the Owner, 29 Dec 2026: "2.Yes") covered picks made inside the ONE Ayah view only. Both buttons now turn Read on on for a longer unit (`readOnForWheelUnit()`, sharing `turnReadOnForUnit()`); not over the Mushaf, which shows the unit itself.
 - **Mapping My Journey, Notes tab** (ABR's follow-up on #2274): a page opened for one thing (a new Note, a unit, a named Note) saved over the kept notebook when it closed, so the Note left open was forgotten and its 30 minutes began again. It now leaves it alone unless the reader went to the Notes tab in it.
 - Tests: `wheel-unit-go-browser` (the unit stays, Read on on, after Read and after Play); new `journey-notes-kept-browser` (four of its five checks fail with `--mutate`).
+
+## v18.21 — 1 Jan 2027 (Sydney) — the Approach Card's picker numbers follow the language (#2279)
+
+- **In Bangla, the Approach Card's list of Approaches shows Bangla numbers** (QR Lead 41, #2278). The squares and the wheel already did; the pull-down, and the names read out or shown on hover for the squares and the wheel, still said 1, 2, 3. All now go through the card's own `num()`.
+- Tests: `approach-card-browser` checks the pull-down's digits in English and Bangla; `--mutate=nonum` makes it fail.
