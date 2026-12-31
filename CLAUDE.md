@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.22 on `main`** (1 Jan 2027, Sydney; #2281). The Owner's eight marked screenshots: the Mastery Wheel sits evenly above and below (`evenWheel()`, measured on what is drawn); Stumble to Unlock moved from Modules to the Study menu; Study options full screen on a phone or tablet and tablet-sized on a PC; the Word card's Form block opens the list of all ten forms; a Note's writing box fills its window; the vocabulary counter in Learn next's top bar and list; Stumble shows the chosen sūrah's own āyāt; Stumble's guide in Knowledge. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards; whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
+**Current milestone: v18.23 on `main`** (1 Jan 2027, Sydney; #2282). The Asmaul Husna posters in our own look (#2280, from the main chat): only MMSA posters in the screensaver, a smaller banner, a wider name block, the Arabic Name in Amiri and kept inside its box by its ink, Name 123 corrected to Al-'Azizul Ghaffar. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards; whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

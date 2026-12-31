@@ -1400,3 +1400,4 @@ total). Allocated by the MMSA Architect.
 18.20: Wheel Read keeps the unit; notebook kept. Allocated by the MMSA Architect.
 18.21: Bangla numbers in the Approach Card's list. Allocated by the MMSA Architect.
 18.22: the Owner's eight marked asks. Allocated by the MMSA Architect.
+18.23: our own Asmaul Husna posters. Allocated by the MMSA Architect.
