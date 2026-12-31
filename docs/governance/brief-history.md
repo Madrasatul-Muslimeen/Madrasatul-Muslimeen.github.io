@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.21 on `main`** (1 Jan 2027, Sydney; #2279). In Bangla, the numbers in the Approach Card's list of Approaches, and in its squares' and wheel's spoken and hover names, are Bangla digits (QR Lead 41's #2278). No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (ticks j198n3, j198n4; QR Lead 41).
+
 **Previous milestone: v18.20 on `main`** (1 Jan 2027, Sydney; #2277). Two small faults: the wheel's Choose a Unit ▸ Read and Play keep a chosen Page, Ruku' or other longer unit by turning Read on on (it opened as one āyah, and Play recited that one alone), the same rule as v18.19; and a new Note, unit or named Note window no longer overwrites the notebook kept by The Map's Notes tab. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (a new QR Lead).
 
 **Previous milestone: v18.19 on `main`** (31 Dec 2026, Sydney). The Owner's two Read on answers to the MMSA Architect (29 Dec 2026, "1.yes. 2.Yes"), built in the qr-building channel: (A) Read on carries the ONE Ayah view's end buttons ("Ruku' 1 ends", "Page 2 ends", `meaningPageHtml` with `unitBoundaryMarkersInWindow` "after" markers in `[data-meaning-unit-ends]`, once per āyah drawn, the same Unit Card); where the v18.15 "How did it go?" prompt names the same unit it takes that button's place. (B) In the ONE Ayah view a reader's own pick of a longer Study Unit (a trusted change, or `byReader` forwarded by the read-bar, ⋮ sheet and wheel-hub mirrors) turns Read on on at the unit's start; the app's own changes (restore, bookmark, preset, Notes pane) keep the 14 Dec lock; Read on off still returns to the one āyah. No Rules change.

@@ -131,6 +131,13 @@ body.jt-dragging .note-win { user-select: none; -webkit-user-select: none; }
 .nw-ver-btn { display: block; min-height: 40px; max-width: 100%; margin: 0 0 0.2rem; text-align: start; white-space: normal; }
 .nw-ver-btn[hidden] { display: none; }
 .pane-edit-body { min-height: 8rem; padding: 0.5rem; border: 1px solid #aab; border-radius: 0.4rem; outline: none; }
+/* The Owner, 1 Jan 2027 ("Enable the note body full space"): while editing, the writing box takes all the room left under the toolbar,
+   in the Note's window, the pop-up Notes and the pane alike; a long Note grows past it as before. */
+.note-win .nw-scroll { display: flex; flex-direction: column; }
+.note-win .nw-scroll > * { flex: 0 0 auto; }
+.note-win .nw-scroll > [data-pane-body]:has(.pane-edit-body), #notePane.pane-editing > [data-pane-body] { flex: 1 0 auto; display: flex; flex-direction: column; }
+[data-pane-body] > .ed-wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
+[data-pane-body] > .ed-wrap > .pane-edit-body { flex: 1 0 auto; box-sizing: border-box; }
 .pane-edit-body:focus { border-color: #1F3A6E; box-shadow: 0 0 0 2px rgba(31,58,110,0.15); }
 .pane-edit-status { margin: 0.3rem 0; font-size: 0.8rem; color: #555; }
 .pane-edit-status.problem { color: #8a1c1c; font-weight: 600; }

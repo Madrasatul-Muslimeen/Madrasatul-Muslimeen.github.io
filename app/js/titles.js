@@ -54,6 +54,7 @@ export const TITLES = Object.freeze({
   "menu.notes": { en: "Notes", where: ["Quran Study: Study menu, quick buttons and the Note pane beside the Read view"] },
   "menu.writing": { en: "Writing sheet", where: ["Quran Study: Study menu", AYAH] },
   "menu.vocabulary": { en: "Vocabulary", where: ["Quran Study: Study menu, the Vocabulary window and Learn next"] },
+  "menu.stumble": { en: "Stumble to Unlock", where: ["Quran Study: Study menu"] },
   "menu.options": { en: "Options", where: ["Quran Study: the last item in the Study menu"] },
   "level.root": { en: "Root", bn: "মূল", alsoWord: true, where: [`${CARD}: the second level tab`, "Learn next: the level buttons"] },
   "level.family": { en: "Family", alsoWord: true, where: [`${CARD}: the third level tab`, "Learn next: the level buttons"] },

@@ -51,6 +51,7 @@ button, select { font: inherit; color: inherit; }
 .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .ayah { direction: rtl; font-family: var(--ar); font-size: clamp(2rem, 7vw, 3rem); line-height: 2.1; display: flex; flex-wrap: wrap; gap: 0.2em 0.5em; padding: 6px 2px; }
 .word { background: none; border: 1px solid transparent; border-radius: 12px; padding: 0 10px 8px; cursor: pointer; font: inherit; color: inherit; position: relative; min-height: 44px; }
+a.word { text-decoration: none; } a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
 .word:hover { border-color: var(--line); background: var(--soft); }
 .word.sel { border-color: var(--accent); background: var(--soft); }
 .word .dot { position: absolute; bottom: 4px; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--line); transform: translateX(-50%); }

@@ -280,7 +280,7 @@
   #studyPillarWrap { position: relative; flex: 1 1 0; display: flex; }
   #studyPillarWrap > .qr-tab { width: 100%; }
   #studyPillarMenu {
-    position: absolute; left: 0; right: 0; bottom: calc(100% + 0.35rem); z-index: 2;
+    position: absolute; left: 0; min-width: 100%; width: max-content; max-width: max(100%, min(16rem, 48vw)); box-sizing: border-box; bottom: calc(100% + 0.35rem); z-index: 2;
     display: grid; gap: 0.25rem; padding: 0.35rem; background: white;
     border: 1px solid #ddd; border-radius: 0.55rem;
     box-shadow: 0 -8px 24px rgba(20,30,55,0.16);
@@ -294,6 +294,7 @@
   .study-pillar-action .spa-ico { flex: 0 0 1.5em; width: 1.5em; display: inline-flex; align-items: center; justify-content: center; color: #B8862F; line-height: 1; }
   .study-pillar-action .spa-ico svg { width: 1.15em; height: 1.15em; display: block; }
   .study-pillar-action[hidden] { display: none; }
+  a.study-pillar-action { text-decoration: none; font: 700 0.88rem Arial, sans-serif; } /* the buttons beside it use the browser's own button face */
   /* Same border/radius/weight/caret language as the nav bar's own category
      buttons and shell round 5's disclosure -- one collapsible idiom on this
      page, not a third novelty. */
@@ -349,6 +350,16 @@
      above the dock into --qr-panel-room. */
   .qr-panel { max-height: min(74dvh, var(--qr-panel-room, 74dvh)); }
   .qr-panel[hidden] { display: none; }
+  /* The Owner, 1 Jan 2027 (Study options): "Enable option to full screen in Mob, Tab. In PC, Tab size." Below 900px ⛶ makes the panel the
+     whole screen and ⧉ puts it back; from 900px it is a tablet's size, in the middle, and there is no ⛶. */
+  .qr-panel-full-btn { background: #f2f5fa; color: #1F3A6E; border: none; border-radius: 50%; width: 2.5rem; height: 2.5rem; font-size: 1.1rem; line-height: 1; padding: 0; flex: 0 0 auto; }
+  @media (max-width: 899.98px) {
+    #panelStudyOptions.qr-panel-full { position: fixed; inset: 0; z-index: 3; padding-bottom: 5rem; max-height: none; border: 0; border-radius: 0; box-shadow: none; overscroll-behavior: contain; }
+  }
+  @media (min-width: 900px) {
+    .qr-panel-full-btn { display: none; }
+    #panelStudyOptions { width: calc(min(820px, 100%) - 1.8rem - 2px); margin-inline: auto; max-height: min(1100px, var(--qr-panel-room, 74dvh)); }
+  }
   .qr-panel-head {
     position: sticky; top: 0; background: white; z-index: 1;
     display: flex; align-items: center; justify-content: space-between;
@@ -373,7 +384,9 @@
   .qr-panel-head.qr-panel-head-tight .qr-panel-head-actions { flex: 1 1 auto; margin-left: 0; }
   .qr-panel-head.qr-panel-head-tight .preset-save-btn { flex: 1 1 auto; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; }
   .qr-panel-head.qr-panel-head-stacked .qr-panel-head-actions { display: contents; }
-  .qr-panel-head.qr-panel-head-stacked .qr-panel-x { order: 1; margin-left: auto; }
+  .qr-panel-head.qr-panel-head-stacked .qr-panel-x { order: 1; }
+  .qr-panel-head.qr-panel-head-stacked .qr-panel-full-btn { order: 1; margin-left: auto; margin-right: 0.5rem; }
+  @media (min-width: 900px) { .qr-panel-head.qr-panel-head-stacked .qr-panel-x { margin-left: auto; } }
   .qr-panel-head.qr-panel-head-stacked .preset-save-btn { order: 2; flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; }
   /* Below 390px the title line cannot hold the whole label on one line (measured:
      it needs 169px, 131px is left at 320px), so it wraps to two short lines
@@ -1957,6 +1970,9 @@
      only unlocks it (max-width:100% is the safety net against a stored
      size wider than a since-narrowed screen). */
   .wheel-resize-wrap { position: relative; }
+  /* The Owner, 1 Jan 2027 ("Fix the alignment of this view"): evenWheel() writes how far the wheel moves so that what is DRAWN (its
+     numbers and the marked blocks' bands and names too, which hang past the drawing on one side only) has even space above and below. */
+  body.landing-view #wheelSection .wheel-stage-wrap { top: var(--wheel-even, 0px); }
   /* Owner, 2 Oct 2026 (a PC photo, the window maximised and the wheel dragged
      large: the Read · Choose a Unit · Know Your Status bar over 20-22): "In
      pc, the numbers gets cut. Fix it." The slice numbers overhang the wheel by
@@ -4350,6 +4366,9 @@
      build used the dark inset colour and the pale segment palette, which
      measured fine and did not look like the demo the Owner approved. */
   .word-card-fact { flex: 1 1 0; direction: ltr; background: #f3f5f4; color: #13241f; border-radius: 0.6rem; padding: 0.45rem 0.6rem; overflow-wrap: break-word; }
+  button.word-card-fact { appearance: none; border: 0; margin: 0; font: inherit; text-align: left; cursor: pointer; min-height: 44px; box-shadow: inset 0 0 0 1.5px #c9a24a; display: block; }
+  button.word-card-fact:hover { background: #fdf6e3; color: #13241f; }
+  button.word-card-fact:focus-visible { outline: 3px solid #c9a24a; outline-offset: 2px; }
   .word-card-fact small { display: block; font-size: 0.74rem; font-weight: 600; color: #4f6159; }
   .word-card-fact b { display: block; font-size: 1rem; font-weight: 800; }
   .word-card-fact b.word-card-fact-ar { font-family: var(--quran-font); font-size: 1.3rem; text-align: left; }
@@ -4825,6 +4844,11 @@
   .ln-hide { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.9rem; }
   .ln-hide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; }
   /* The Owner, 17 Nov 2026: beside "Hide words I know", how many words of the chosen range are still to learn. */
+  .ln-counter { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; background: #e4d6f7; color: #4b2a85; font-weight: 700; font-size: 0.95rem; line-height: 1.5; font-variant-numeric: tabular-nums; text-align: center; }
+  .ln-counter-list { margin-inline-start: auto; }
+  .ln-counter-list + .ln-left { margin-inline-start: 0; }
+  #learnNextSheet .ln-head .ln-counter-head { flex: 0 1 auto; margin-inline-end: auto; }
+  @container (max-width: 34rem) { #learnNextSheet .ln-head .ln-counter-head { order: 8; flex: 0 1 auto; } } /* no room beside the title: its own place under the bar */
   .ln-left { margin-inline-start: auto; font-weight: 700; color: #4b2a85; font-variant-numeric: tabular-nums; }
   .ln-hide input { width: 22px; height: 22px; flex: 0 0 auto; }
   /* The Owner, 15 Nov 2026: "Words you already know" -- the sheet's first step; six groups, every word ticked by the reader. */
@@ -7268,6 +7292,7 @@
                   el.innerHTML = c.html;
                   el.hidden = false;
                   document.getElementById("wheelResizeWrap").classList.add("has-paint-copy");
+                  if (c.even && c.even[0] === innerWidth && c.even[1] === innerHeight) document.getElementById("wheelStageWrap").style.setProperty("--wheel-even", (Number(c.even[2]) || 0) + "px");
                 } catch (e) { /* no copy: the page shows "Loading…" as before */ }
               })();
             </script>
@@ -8286,7 +8311,7 @@
          the tabs stay reachable to switch or close. -->
     <div id="dock">
       <div id="panelStudyOptions" class="qr-panel" hidden>
-        <div class="qr-panel-head">Study options <span class="qr-panel-head-actions"><button type="button" class="opt-btn preset-save-btn" id="presetSaveBtn"></button><button type="button" class="qr-panel-x" data-close-panel aria-label="Close">&times;</button></span></div>
+        <div class="qr-panel-head">Study options <span class="qr-panel-head-actions"><button type="button" class="opt-btn preset-save-btn" id="presetSaveBtn"></button><button type="button" class="qr-panel-full-btn" id="studyOptionsFullBtn" aria-pressed="false" aria-label="Full screen" title="Full screen">⛶</button><button type="button" class="qr-panel-x" data-close-panel aria-label="Close">&times;</button></span></div>
         <div class="study-options-body">
         <!-- Shell round 11 (13 Aug 2026) -- the owner's own three-bar layout,
              from their mockup. The controls are grouped by WHAT KIND of choice
@@ -8666,6 +8691,8 @@
                  (fitBarButton() below). -->
             <button type="button" class="study-pillar-action" id="tabWritingBtn" data-study-action="writing" role="menuitem"><span class="spa-ico spa-ico-emoji" aria-hidden="true">✍ </span><span data-title-id="menu.writing">Writing sheet</span></button>
             <button type="button" class="study-pillar-action" id="tabVocabularyBtn" data-study-action="vocabulary" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span><span data-title-id="menu.vocabulary">Vocabulary</span></button>
+            <!-- The Owner, 1 Jan 2027: "Move stumble to Study" (it was in Modules). back=1: the page shows its own ← Back; on a computer it opens as a window, as it did from Modules. -->
+            <a class="study-pillar-action nav-link" id="tabStumbleLink" href="stumble.html?back=1" role="menuitem"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8 11v-5a4 4 0 0 1 8 0"/></svg></span><span data-title-id="menu.stumble">Stumble to Unlock</span></a>
             <button type="button" class="study-pillar-action" id="tabStudyOptionsBtn" data-study-action="options" data-panel="panelStudyOptions" role="menuitem" aria-controls="panelStudyOptions" aria-expanded="false"><span class="spa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg></span><span data-title-id="menu.options">Options</span></button>
           </div>
         </div>
@@ -9362,7 +9389,7 @@
       lastRenderedRoles = roles;
       lastRenderedViewAsRole = viewAsRole;
       navBar.innerHTML = renderNavBar(roles, viewAsRole);
-      if (!navBar.__pageWindows) { navBar.__pageWindows = true; import("./js/page-window.js").then((m) => m.wirePageWindowLinks(navBar.closest(".app-nav") ?? navBar)).catch(() => {}); } // PCF MSA J74: menu pages as windows on a computer
+      if (!navBar.__pageWindows) { navBar.__pageWindows = true; import("./js/page-window.js").then((m) => { m.wirePageWindowLinks(navBar.closest(".app-nav") ?? navBar); m.wirePageWindowLinks(document.getElementById("studyPillarMenu")); }).catch(() => {}); } // PCF MSA J74: menu pages as windows on a computer
       relocatePreviewNotice();
       // The banner Search button's spoken name (its visible word is translated
       // with the rest of the static markup; below 360px only the icon shows).
@@ -9519,7 +9546,7 @@
       const html = wheelContainer.innerHTML;
       const uid = auth.currentUser?.uid;
       if (!uid || !html.startsWith('<svg class="mastery-wheel') || html.length > 400000) return;
-      try { localStorage.setItem(WHEEL_PAINT_KEY, JSON.stringify({ uid, lang: getAppLang(), html })); } catch { /* full or private: the next load shows "Loading…" */ }
+      try { localStorage.setItem(WHEEL_PAINT_KEY, JSON.stringify({ uid, lang: getAppLang(), html, even: [innerWidth, innerHeight, parseFloat(wheelStageWrapEl?.style.getPropertyValue("--wheel-even")) || 0] })); } catch { /* full or private: the next load shows "Loading…" */ }
     }
     function wheelPaintCopyUid() {
       try { return JSON.parse(localStorage.getItem(WHEEL_PAINT_KEY) || "null")?.uid ?? null; } catch { return null; }
@@ -10012,7 +10039,38 @@
       new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
       later();
     }
+    /** The Owner, 1 Jan 2027 (a tablet screenshot: a wide gap above the wheel while "Critical Reasoning" touched the dock): even space
+        above and below what is drawn. The numbers and the marked blocks' bands and names hang past the wheel's own box, and the blocks
+        do so at the bottom and the left only, so centring the box never centred the picture. Measured, and only the wheel moves: nothing
+        around it is laid out again. An open panel of the wheel bar sits above the wheel, so the wheel stays as it was until it closes. */
+    function evenWheel() {
+      const stageWrap = document.getElementById("wheelStageWrap"), sec = document.getElementById("wheelSection"), svg = wheelContainer.querySelector("svg.mastery-wheel");
+      if (!stageWrap || !sec || !svg || !document.body.classList.contains("landing-view")) return;
+      if (document.getElementById("wheelBarPanels")?.getBoundingClientRect().height > 0) return;
+      const secBox = sec.getBoundingClientRect();
+      let top = Infinity, bottom = -Infinity; // the slices, not the svg's box: the outer band and bracket draw a smaller wheel in the same box
+      for (const el of svg.querySelectorAll(".wheel-seg, .wheel-seg-num, .wheel-block-band, .wheel-block-bracket, .wheel-block-name")) {
+        const r = el.getBoundingClientRect();
+        if (r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); }
+      }
+      if (!secBox.height || !Number.isFinite(top)) return;
+      const now = parseFloat(stageWrap.style.getPropertyValue("--wheel-even")) || 0;
+      // The room ends at the drawer row under the wheel, or at the dock (pinned, so judged with the page unscrolled), or at the card.
+      const row = document.getElementById("wheelDrawerRow")?.getBoundingClientRect();
+      const dockTop = document.getElementById("dock")?.getBoundingClientRect().top ?? innerHeight;
+      const floor = row?.height ? row.top : Math.min(dockTop - scrollY, secBox.bottom);
+      const above = top - now - secBox.top, below = floor - (bottom - now);
+      const move = Math.round(Math.max((below - above) / 2, Math.min(0, 8 - above)));
+      if (move !== now) stageWrap.style.setProperty("--wheel-even", move + "px");
+    }
+    if (typeof MutationObserver === "function") new MutationObserver(evenWheel).observe(wheelContainer, { childList: true }); // before the redrawn wheel is painted
+    if (typeof ResizeObserver === "function") { const evenRO = new ResizeObserver(evenWheel); ["wheelSection", "wheelContainer", "wheelBarPanels", "dock"].forEach((id) => { const el = document.getElementById(id); if (el) evenRO.observe(el); }); }
     function fitLandingFirstScreen() {
+      document.getElementById("wheelStageWrap")?.style.removeProperty("--wheel-even"); // the room is judged with the wheel where the layout puts it
+      fitLandingRoom();
+      evenWheel();
+    }
+    function fitLandingRoom() {
       const col = document.querySelector("#wheelSection .wheel-col");
       const wheel = document.querySelector("#wheelSection .mastery-wheel");
       // On a tablet the drawer row is gone (tabletWheelLayout()): the wheel's
@@ -10308,6 +10366,7 @@
     let wordCardConjView = null;
     let wordCardConjBasic = null; // PCF MSA J69: the occurrence whose Taṣrīf is showing the basic form فَعَلَ (null: none)
     let wordCardFormsOpen = null; // PCF MSA J101: the occurrence whose Forms card is open (null: none)
+    let wordCardFormsAll = false; // opened from the card's Form block: the list of all ten forms is unfolded
     let wordCardFormsFocus = false; // ...and its ← Back keeps the focus until the card's data has drawn (it redraws once loaded)
     let lemmaFormsLoading = false;
     function ensureLemmaForms() {
@@ -13710,6 +13769,20 @@
         }
       });
     }
+    // The Owner, 1 Jan 2027: Study options full screen on a phone or tablet. The choice is kept on this device.
+    const STUDY_OPTIONS_FULL_KEY = "mm_study_options_full";
+    const studyOptionsFullBtn = document.getElementById("studyOptionsFullBtn");
+    function setStudyOptionsFull(on, keep = true) {
+      document.getElementById("panelStudyOptions").classList.toggle("qr-panel-full", on);
+      const label = on ? t("Exit full screen") : t("Full screen");
+      studyOptionsFullBtn.textContent = on ? "⧉" : "⛶";
+      studyOptionsFullBtn.setAttribute("aria-pressed", String(on));
+      studyOptionsFullBtn.setAttribute("aria-label", label); studyOptionsFullBtn.title = label;
+      if (keep) { try { localStorage.setItem(STUDY_OPTIONS_FULL_KEY, on ? "1" : "0"); } catch { /* private mode: for this visit only */ } }
+      fitPanelRoom();
+    }
+    studyOptionsFullBtn.addEventListener("click", () => setStudyOptionsFull(studyOptionsFullBtn.getAttribute("aria-pressed") !== "true"));
+    { let kept = null; try { kept = localStorage.getItem(STUDY_OPTIONS_FULL_KEY); } catch { /* private mode */ } setStudyOptionsFull(kept === "1", false); }
     addEventListener("resize", fitPanelRoom);
     addEventListener("scroll", () => { if (dockTabs.some((t) => t.getAttribute("aria-expanded") === "true")) fitPanelRoom(); }, { passive: true });
     if (typeof ResizeObserver === "function") new ResizeObserver(() => fitPanelRoom()).observe(document.getElementById("dock"));
@@ -22504,7 +22577,7 @@
       // Round 6 -- what was typed in the Search row stays, however often the card is redrawn.
       const typed = content.querySelector("[data-word-card-search-input]");
       if (typed) wordCardSearch.value = typed.value;
-      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, titleT("mark.word", t("Mark the Word"))), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
+      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, titleT("mark.word", t("Mark the Word"))), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, formsAll: wordCardFormsAll, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
       wireMarksRow(content, onMarkToggle); // PCF MSA J03 K2
       wireWordMarksRow(content, onWordMarkTap); // MSA · QR J136
       wireBanglaFor(content); // PCF MSA J119
@@ -23265,7 +23338,7 @@
       }).join("");
       const more = view.total > view.rows.length ? `<button type="button" class="ln-more" data-ln-more>${escapeHtml(t("Show 100 more"))}</button>` : "";
       el.setAttribute("aria-label", titleT("learn.list", t("Learn next")));
-      el.innerHTML = `<div class="ln-head"><button type="button" class="ln-back" data-ln-back>←<span class="ln-back-w"> ${escapeHtml(t("Back"))}</span></button><h2 class="ln-title">${escapeHtml(titleT("learn.list", t("Learn next")))}</h2>${isWbw ? `<div class="ln-review" data-ln-review>${learnNextReviewHtml()}</div>` : ""}<button type="button" class="ln-close" data-ln-back aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>
+      el.innerHTML = `<div class="ln-head"><button type="button" class="ln-back" data-ln-back>←<span class="ln-back-w"> ${escapeHtml(t("Back"))}</span></button><h2 class="ln-title">${escapeHtml(titleT("learn.list", t("Learn next")))}</h2>${isWbw ? vocabCounterHtml("head") : ""}${isWbw ? `<div class="ln-review" data-ln-review>${learnNextReviewHtml()}</div>` : ""}<button type="button" class="ln-close" data-ln-back aria-label="${escapeHtml(t("Close"))}" title="${escapeHtml(t("Close"))}">✕</button></div>
         <div class="ln-body" data-ln-scroll>
           ${levelSwitch}
           ${isWbw
@@ -23280,7 +23353,7 @@
             : `<p class="ln-note">${escapeHtml(t("The words that occur most often come first. Learn these and you will meet them everywhere in the Qur'an."))}</p>
           <div class="ln-tiles" role="group" aria-label="${escapeHtml(t("Steps"))}">${tiles}</div>`}
           ${groupsOn ? knownPanelHtml() : showing}
-          ${groupsOn ? "" : `<div class="ln-hide-row"><label class="ln-hide"><input type="checkbox" data-ln-hide${learnNextHide ? " checked" : ""}> <span>${escapeHtml(unit === "word" ? t("Hide words I know ({n} known)", { n: grouped(knownTotal) }) : unit === "root" ? t("Hide roots I have studied ({n} studied)", { n: grouped(knownTotal) }) : t("Hide families I know ({n} known)", { n: grouped(knownTotal) }))}</span></label>${range ? (() => { const left = rows.reduce((n, r) => n + (r.r >= range.from && r.r <= range.to && !lnIsKnown(r) ? 1 : 0), 0); return `<span class="ln-left" data-ln-left>${escapeHtml(unit === "root" ? t("{n} roots left to learn in this range", { n: grouped(left) }) : unit === "family" ? t("{n} families left to learn in this range", { n: grouped(left) }) : t("{n} words left to learn in this range", { n: grouped(left) }))}</span>`; })() : ""}</div>`}
+          ${groupsOn ? "" : `<div class="ln-hide-row"><label class="ln-hide"><input type="checkbox" data-ln-hide${learnNextHide ? " checked" : ""}> <span>${escapeHtml(unit === "word" ? t("Hide words I know ({n} known)", { n: grouped(knownTotal) }) : unit === "root" ? t("Hide roots I have studied ({n} studied)", { n: grouped(knownTotal) }) : t("Hide families I know ({n} known)", { n: grouped(knownTotal) }))}</span></label>${isWbw ? vocabCounterHtml("list") : ""}${range ? (() => { const left = rows.reduce((n, r) => n + (r.r >= range.from && r.r <= range.to && !lnIsKnown(r) ? 1 : 0), 0); return `<span class="ln-left" data-ln-left>${escapeHtml(unit === "root" ? t("{n} roots left to learn in this range", { n: grouped(left) }) : unit === "family" ? t("{n} families left to learn in this range", { n: grouped(left) }) : t("{n} words left to learn in this range", { n: grouped(left) }))}</span>`; })() : ""}</div>`}
           ${groupsOn ? "" : `<div class="ln-list" data-ln-list>${list}</div>${more}`}
         </div>`;
       const next = el.querySelector("[data-ln-scroll]");
@@ -23629,6 +23702,15 @@
         <div class="vb-steps">${chips}</div>
         <p class="vb-sum" data-vb-sum>${escapeHtml(sum)}</p>
       </div>`;
+    }
+    /** The Owner, 1 Jan 2027 (Learn next): "Place this here as a quick counter for every word achievement": the badge's own figures in a few
+        words, in the top bar and beside "Hide words I know". Drawn with the sheet, so it moves on with every word marked. */
+    function vocabCounterHtml(place) {
+      const c = learnNextCtx;
+      if (!c) return "";
+      const b = vocabBadgeFigures(stepRowsNow(), c.data.total, learnNextIsKnown, c.data.rows);
+      const vars = { n: num(b.words.toLocaleString("en-US")), p: num(b.share.toFixed(1)) };
+      return `<span class="ln-counter ln-counter-${place}" data-ln-counter="${place}" data-words="${b.words}" title="${escapeHtml(t("You know {n} words = {p}% of the Qur'an's words", vars))}">${escapeHtml(t("{n} words = {p}%", vars))}</span>`;
     }
     function learnNextReviewHtml() {
       const r = vocabReview, c = learnNextCtx;
@@ -24053,10 +24135,13 @@
         const opening = wordCardFormsOpen !== quranWordCardState.occurrenceId;
         wordCardFormsOpen = opening ? quranWordCardState.occurrenceId : null;
         wordCardFormsFocus = opening;
+        // The Owner, 1 Jan 2027: the Form block opens the same card with the list of all the forms unfolded; closing gives the focus back to the block.
+        const fromBlock = opening ? formsBtn.dataset.wordCardForms === "all" : wordCardFormsAll;
+        wordCardFormsAll = opening && fromBlock;
         renderPersistentWordCard();
         const mount = activeWordCardMount();
         const shownForms = [...(mount?.querySelectorAll(".word-card-forms-btn") ?? [])].find((b) => b.getClientRects().length > 0);
-        (opening ? mount?.querySelector(".word-card-forms-back") : shownForms)?.focus({ preventScroll: true });
+        (opening ? mount?.querySelector(".word-card-forms-back") : (fromBlock && mount?.querySelector('[data-word-card-forms="all"]')) || shownForms)?.focus({ preventScroll: true });
         return;
       }
       const conjBasicBtn = event.target.closest("[data-word-card-conj-basic]");

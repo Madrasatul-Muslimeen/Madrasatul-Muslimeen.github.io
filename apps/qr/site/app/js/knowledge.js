@@ -54,7 +54,7 @@ function drawReleases(root) {
 }
 
 function show() {
-  const part = location.hash === "#whats-new" ? "whatsnew" : location.hash === "#features" ? "features" : "howto";
+  const part = location.hash === "#whats-new" ? "whatsnew" : /^#feature/.test(location.hash) ? "features" : "howto";
   document.querySelectorAll("[data-k-part]").forEach((p) => { p.hidden = p.dataset.kPart !== part; });
   document.querySelectorAll("[data-k-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kTab === part)));
 }
@@ -89,3 +89,4 @@ document.querySelector("[data-k-back]").addEventListener("click", (e) => {
 
 paint();
 show();
+if (/^#feature-[a-z-]+$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView(); // one section: Stumble's "How to use"

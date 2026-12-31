@@ -1284,7 +1284,7 @@ export function wordGrammarLinkHtml(surah, ayah, text) {
   const label = text.formMeaningLang === "bn" ? "এই আয়াতের ব্যাকরণ পড়ুন →" : "Study this āyah's grammar →";
   return `<p class="word-card-forms-note"><a class="word-card-study-grammar" data-word-card-study-grammar href="${stumbleLessonHref(Number(surah), Number(ayah))}">${escapeHtml(label)}</a></p>`;
 }
-export function wordFactsHtml(word, layers, features, text, formatNumber = String) {
+export function wordFactsHtml(word, layers, features, text, formatNumber = String, forms = null) {
   const bn = text.formMeaningLang === "bn";
   const lang = bn ? "bn" : "en";
   const formLabel = (n) => String(text.formNumber).replace("{n}", bn ? formatNumber(n) : (FORM_NAMES[n]?.roman ?? String(n)));
@@ -1302,8 +1302,11 @@ export function wordFactsHtml(word, layers, features, text, formatNumber = Strin
     }
   }
   if (!boxes.length) return "";
+  // The Owner, 1 Jan 2027 ("Enable this form block to open all the form list"): the Form block is a button that opens the Forms card
+  // (as Forms ▸ does) with the list of all the forms unfolded. Only for a word with a root: the forms are the root's.
+  const tapsForms = (b) => b.key === "form" && !!forms && !!layers.root; // `forms`: { open }, given by the level the Forms card opens on
   return `<div class="word-card-facts" style="--n:${boxes.length}" data-word-card-facts>${boxes.map((b) =>
-    `<div class="word-card-fact" data-word-card-fact="${b.key}"><small>${escapeHtml(b.label)}</small><b${b.ar ? ' class="word-card-fact-ar" dir="rtl" lang="ar"' : ""}>${escapeHtml(b.value)}</b>${b.sub ? `<span class="word-card-fact-sub" dir="rtl" lang="ar">${escapeHtml(b.sub)}</span>` : ""}</div>`).join("")}</div>`;
+    `<${tapsForms(b) ? `button type="button" data-word-card-forms="all" aria-haspopup="dialog" aria-expanded="${forms.open ? "true" : "false"}"` : "div"} class="word-card-fact" data-word-card-fact="${b.key}"><small>${escapeHtml(b.label)}${tapsForms(b) ? ' <span aria-hidden="true">▸</span>' : ""}</small><b${b.ar ? ' class="word-card-fact-ar" dir="rtl" lang="ar"' : ""}>${escapeHtml(b.value)}</b>${b.sub ? `<span class="word-card-fact-sub" dir="rtl" lang="ar">${escapeHtml(b.sub)}</span>` : ""}</${tapsForms(b) ? "button" : "div"}>`).join("")}</div>`;
 }
 
 /**
@@ -1445,7 +1448,7 @@ function levelPanel(level, word, layers, context, text, formatNumber) {
     // stays plain regardless.
     // J23 layout B: the meaning bar now sits ABOVE the tabs (meaningBarHtml, called by renderQuranWordCard).
     return `<div role="tabpanel" data-word-card-panel="wbw"><div class="word-card-main">
-      ${wordFactsHtml(word, layers, context.wordFeatures ?? null, text, formatNumber)}
+      ${wordFactsHtml(word, layers, context.wordFeatures ?? null, text, formatNumber, { open: context.formsOpen })}
       ${wordGrammarLinkHtml(context.surahNumber, context.ayahNumber, text)}
       ${wordPartsHtml(word, layers, context.wordFeatures ?? null, context.wordSegments, context, text)}
       </div><div class="word-card-side">
@@ -1729,13 +1732,14 @@ function formsBodyHtml(word, forms, lf, vf, context, ft, lang, formatNumber) {
   // Stumble to Unlock's verb-form list (its Roots & Patterns list reads FORM_NAMES, so it can never drift from this table). back=1: the way-back law.
   const hereVerb = verbs.find((f) => f.lemma === myLemma);
   const studyHref = `./stumble.html?list=9${hereVerb ? `&form=${vf[hereVerb.lemma].f}` : ""}&back=1`;
-  const allForms = `<details class="word-card-allforms" data-word-card-allforms><summary>${escapeHtml(ft.allForms)}</summary>` +
+  const allForms = `<details class="word-card-allforms" data-word-card-allforms${context.formsAll ? " open" : ""}><summary>${escapeHtml(ft.allForms)}</summary>` +
     `<p class="word-card-forms-note">${escapeHtml(ft.allFormsHint)}</p><ol class="word-card-pat-list">${patternRows}</ol>` +
     (isStumblePublic() ? `<p class="word-card-forms-note"><a class="word-card-study-forms" data-word-card-study-forms href="${studyHref}">${escapeHtml(ft.studyForms)}</a></p>` : "") + `</details>`;
-  return (verbItems ? `<h4>${escapeHtml(ft.verbs)}</h4><ol class="word-card-fv-list">${verbItems}</ol>` : "") +
+  // Opened from the Form block, the list of all the forms comes first: that is what was asked for.
+  return (context.formsAll ? allForms : "") + (verbItems ? `<h4>${escapeHtml(ft.verbs)}</h4><ol class="word-card-fv-list">${verbItems}</ol>` : "") +
     (nounItems ? `<h4>${escapeHtml(ft.nouns)}</h4><ul class="word-card-fn-list">${nounItems}</ul>` : "") +
     (weakShown ? `<p class="word-card-forms-note" data-word-card-forms-weak>${escapeHtml(ft.weak)}</p>` : "") +
-    `<p class="word-card-forms-note">${escapeHtml(ft.note)}</p>` + allForms;
+    `<p class="word-card-forms-note">${escapeHtml(ft.note)}</p>` + (context.formsAll ? "" : allForms);
 }
 
 /**

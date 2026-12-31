@@ -25792,3 +25792,15 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 
 - **In Bangla, the Approach Card's list of Approaches shows Bangla numbers** (QR Lead 41, #2278). The squares and the wheel already did; the pull-down, and the names read out or shown on hover for the squares and the wheel, still said 1, 2, 3. All now go through the card's own `num()`.
 - Tests: `approach-card-browser` checks the pull-down's digits in English and Bangla; `--mutate=nonum` makes it fail.
+
+## v18.22 — 1 Jan 2027 (Sydney) — the Owner's eight marked screenshots (#2281)
+
+- **The Mastery Wheel is centred.** The numbers and the two marked blocks hang past the wheel's box, the blocks at the bottom and left only, so the picture sat low (390px: 96px above, 35px below). `evenWheel()` measures what is drawn and moves only the wheel; the startup copy keeps the same place, so nothing jumps.
+- **Stumble to Unlock** left Modules for the Study menu (`#tabStumbleLink`, title `menu.stumble`), with ← Back; on a PC it opens as a window as before. The Study menu is as wide as its words.
+- **Study options:** ⛶ full screen below 900px (kept on the device), a tablet's size in the middle from 900px.
+- **Word card:** the Form block is a button: the Forms card opens with "All 10 form patterns" first and unfolded; closing gives the focus back.
+- **Notes:** while editing, the writing box takes all the room left in the window (new Note, pop-up Notes, the pane).
+- **Learn next:** "N words = P%" in the top bar and beside "Hide words I know", the Vocabulary badge's own figures.
+- **Stumble:** a sūrah with no lesson showed Al-Fātiḥah's āyah buttons. It now shows its own āyāt (ten at a time), its words open the Word card, and one button leads to the lessons. Lessons still exist for Al-Fātiḥah only.
+- **Knowledge:** "Stumble to Unlock: what it is and how to use it" (`features-data.js`, MSA and QR), opened by "How to use" on the Stumble page.
+- Tests: new `wheel-even-browser` and `five-asks-jan1-browser` (seven parts, each with a mutation); `stumble-ayah-picker-browser` updated in place.

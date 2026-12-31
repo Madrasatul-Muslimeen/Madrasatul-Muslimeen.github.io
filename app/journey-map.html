@@ -487,6 +487,12 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
   /* ...and the formatting row moves up: right under that one row, its group tabs and the group's buttons on ONE line,
      so the title and the note start two rows higher. */
   html.pane-tabs-hosted #notePane.pane-editing { display: flex; flex-direction: column; }
+  /* The Owner, 1 Jan 2027: the writing box fills the window (css/note-window.css does the filling; this gives the pane its height). */
+  #notePane.pane-editing:not([hidden]) { display: flex; flex-direction: column; min-height: calc(100vh - 1rem); min-height: calc(100dvh - 1rem); }
+  #notePane.pane-editing > * { flex: 0 0 auto; }
+  #notePane.pane-editing > button { align-self: flex-start; }
+  html.new-mode #notePane.pane-editing:not([hidden]) { margin-top: 0; min-height: calc(100vh - 0.8rem); min-height: calc(100dvh - 0.8rem); }
+  html.new-mode #noteLayout.pane-open.tier-wide:has(#notePane.pane-editing) { min-height: 0; }
   html.pane-tabs-hosted #notePane.pane-editing > .note-pane-bar { order: -3; }
   html.pane-tabs-hosted #notePane.pane-editing > .note-find-bar { order: -2; }
   html.pane-tabs-hosted #notePane.pane-editing > .pane-edit-toolbar { order: -1; margin: 0 0 0.5rem; }

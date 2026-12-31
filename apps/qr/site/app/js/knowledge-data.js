@@ -38,7 +38,7 @@ export const HOWTO = [
       { id: "study-menu", title: "The Study menu",
         purpose: "Every tool for the āyah in front of you starts here, so you never leave the āyah to go and find one.", steps: [
         "Tap Study in the bottom bar.",
-        "Choose Read, Notes, Writing sheet, Vocabulary or Options.",
+        "Choose Read, Notes, Writing sheet, Vocabulary, Stumble to Unlock or Options.",
       ] },
       { id: "read", title: "Reading an āyah",
         purpose: "Study one āyah closely, or turn Read on to keep reading from there: one view, two ways of reading.", steps: [
@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.22", date: "1 Jan 2027", lines: ["Stumble to Unlock is now in the Study menu. Each Surah shows its own āyāt there, and Knowledge explains how to use it.", "The Mastery Wheel sits evenly on the screen. Study options can fill the whole screen on a phone or tablet. A Note's writing space fills its window.", "On the Word card, tap Form to see all ten forms. Learn next shows a quick count of the words you know."] },
   { v: "18.21", date: "1 Jan 2027", lines: ["In Bangla, the Approach Card's list of Approaches now shows Bangla numbers."] },
   { v: "18.20", date: "1 Jan 2027", lines: ["On the Mastery Wheel, Choose a Unit: Read and Play now keep the Page, Ruku', Sūrah or other unit you chose, and Read on opens it. Before, only its first āyah opened.", "In Mapping My Journey, the Notes tab remembers the Note you left open, even if you write another Note in between."] },
   { v: "18.19", date: "31 Dec 2026", lines: ["In Read on, the end of each Ruku' and page now has its own button (\"Ruku' 1 ends\", \"Page 2 ends\"), as in the ONE Āyah view. Tap it to open that unit's card.", "In the ONE Āyah view, choosing a Range, Ruku', Page, Sūrah, Juz or Hizb now turns Read on on and opens at the start of that unit. Turn Read on off to go back to one āyah."] },
