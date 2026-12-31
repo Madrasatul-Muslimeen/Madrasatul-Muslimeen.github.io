@@ -11,6 +11,7 @@
 //   --mutate=norecord   the stage buttons write nothing                  -> "Learning is saved" fails
 //   --mutate=nodiff     the difficulty buttons write nothing             -> "difficulty is saved" fails
 //   --mutate=norevise   the "Revise again" pull-down writes nothing        -> the revise checks fail
+//   --mutate=nonum      the picker numbers stay in English digits in Bangla -> "the picker numbers are in Bangla digits" fails
 //   --mutate=nomount    the pane's Track tab draws no card               -> the pane checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
@@ -25,6 +26,7 @@ const MUT = {
   norecord: [CARD, "const ok = await host.claim(info(), s.id, d.acStage).catch(() => false);", "const ok = true;"],
   nodiff: [CARD, "const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);", "const ok = true;"],
   norevise: [CARD, "const ok = await host.setRevise(i, s.id, v ? dayAfter(new Date(), REVISE_STEPS[v]) : null).catch(() => false);", "const ok = true;"],
+  nonum: [CARD, "escapeHtml(`${num(x.no)}. ${x.name}`)", "escapeHtml(`${x.no}. ${x.name}`)"],
   nomount: [PG, "      approachCardPane.open(id, { mount: el, flow: true, unit: paneApproachInfo(u) });\n", "\n"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
@@ -106,6 +108,8 @@ for (const lang of ["en", "bn"]) {
         return [...document.querySelectorAll(q)].map((e) => { const s = getComputedStyle(e), a = lum(s.color), b = lum(s.backgroundColor); return { id: e.dataset.acStage ?? e.dataset.acDiff, bg: s.backgroundColor, img: s.backgroundImage, contrast: Math.round((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) * 10) / 10 }; }); }, `${card} ${sel}`);
       const st = await paint("[data-ac-stage]"), main = st.filter((x) => ["learning", "practising", "achieved", "mastered"].includes(x.id));
       check(`${tag} every stage once, each in its own colour as in the demo, and readable`, new Set(st.map((x) => x.id)).size === st.length && new Set(main.map((x) => x.bg)).size === main.length && main.length >= 3 && main.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(st));
+      const picks = await page.$$eval(`${card} [data-ac-select] option`, (o) => o.map((x) => x.textContent.replace("🔒", "").split(".")[0].trim()));
+      check(`${tag} the picker numbers are in ${lang === "bn" ? "Bangla" : "English"} digits`, picks.length === 10 && picks.every((n) => (lang === "bn" ? /^[০-৯]+$/ : /^[0-9]+$/).test(n)), JSON.stringify(picks));
       await press(page, '[data-ac-act="mark"]');
       const df = await paint("[data-ac-diff]");
       check(`${tag} each difficulty in its own colour, and readable`, df.length === 8 && new Set(df.map((x) => x.bg)).size === 8 && df.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(df));

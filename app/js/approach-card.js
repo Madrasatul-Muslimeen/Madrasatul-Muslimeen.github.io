@@ -472,7 +472,7 @@ export function createApproachCard(host) {
     const squares = items.map((a) => {
       const n = loading || a.locked ? 0 : host.attempts(i, chunk, a.id).length;
       const value = loading ? "…" : valueFor(s.mode, chunk, i, a.id);
-      return `<button type="button" data-ac-go="${escapeHtml(a.id)}" style="background:${loading || a.locked ? NONE_COLOUR : colourFor(s.mode, chunk, i, a.id)}" aria-current="${a.id === s.id}" title="${escapeHtml(`${a.name}: ${value}`)}" aria-label="${escapeHtml(`${a.no}. ${a.name}: ${value}`)}">${a.locked ? "🔒" : escapeHtml(num(a.no))}${s.mode === "attempts" && n ? `<sup>${num(n)}</sup>` : ""}</button>`;
+      return `<button type="button" data-ac-go="${escapeHtml(a.id)}" style="background:${loading || a.locked ? NONE_COLOUR : colourFor(s.mode, chunk, i, a.id)}" aria-current="${a.id === s.id}" title="${escapeHtml(`${a.name}: ${value}`)}" aria-label="${escapeHtml(`${num(a.no)}. ${a.name}: ${value}`)}">${a.locked ? "🔒" : escapeHtml(num(a.no))}${s.mode === "attempts" && n ? `<sup>${num(n)}</sup>` : ""}</button>`;
     }).join("");
     const legend = s.mode === "attempts"
       ? escapeHtml(t("Darker blue to green: 1, 2, 3, then 4 or more. The small number is the count."))
@@ -508,7 +508,7 @@ export function createApproachCard(host) {
       if (!g) optgroups.push(g = { key: x.sectionKey, name: x.sectionName, items: [] });
       g.items.push(x);
     }
-    const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${x.no}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
+    const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${num(x.no)}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
     // The Owner, 31 Dec 2026 (17. Deriving Dua): "Move/keep this block at the bottom for now" -- on that Approach the question and its
     // checklist come after the tool and the record, so the card opens on what the Approach does.
@@ -587,7 +587,7 @@ export function createApproachCard(host) {
       const colour = chunk === undefined || a.locked ? NONE_COLOUR : colourFor(s.mode, chunk, i, a.id);
       const fill = String(colour).startsWith("repeating") ? "#5a6685" : colour;
       const name = a.name.length > 21 ? `${a.name.slice(0, 20)}…` : a.name;
-      return `<path data-ac-go="${escapeHtml(a.id)}" d="M${q(p, 95)}L${q(p, 228)}A228 228 0 0 1 ${q(z, 228)}L${q(z, 95)}A95 95 0 0 0 ${q(p, 95)}Z" fill="${fill}" stroke="${a.id === s.id ? "#e0bd6b" : "#121b2c"}" stroke-width="${a.id === s.id ? 3 : 1.5}"><title>${escapeHtml(`${a.no}. ${a.name}: ${chunk === undefined ? "…" : valueFor(s.mode, chunk, i, a.id)}`)}</title></path><text transform="translate(${q(m, 162)}) rotate(${deg.toFixed(1)})" text-anchor="middle" dy="3">${escapeHtml(name)}</text><text transform="translate(${q(m, 239)})" text-anchor="middle" dy="3">${escapeHtml(num(a.no))}</text>`;
+      return `<path data-ac-go="${escapeHtml(a.id)}" d="M${q(p, 95)}L${q(p, 228)}A228 228 0 0 1 ${q(z, 228)}L${q(z, 95)}A95 95 0 0 0 ${q(p, 95)}Z" fill="${fill}" stroke="${a.id === s.id ? "#e0bd6b" : "#121b2c"}" stroke-width="${a.id === s.id ? 3 : 1.5}"><title>${escapeHtml(`${num(a.no)}. ${a.name}: ${chunk === undefined ? "…" : valueFor(s.mode, chunk, i, a.id)}`)}</title></path><text transform="translate(${q(m, 162)}) rotate(${deg.toFixed(1)})" text-anchor="middle" dy="3">${escapeHtml(name)}</text><text transform="translate(${q(m, 239)})" text-anchor="middle" dy="3">${escapeHtml(num(a.no))}</text>`;
     }).join("");
     const started = chunk === undefined ? 0 : items.filter((a) => host.status(i, chunk, a.id) !== "not_started").length;
     const attempts = chunk === undefined ? 0 : items.reduce((sum, a) => sum + host.attempts(i, chunk, a.id).length, 0);
