@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.21",
+    "version": "18.22",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10235,8 +10235,20 @@
     {
       "version": "18.21",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "In Bangla, the Approach Card's list of Approaches shows Bangla numbers (#2278).",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.22",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Wheel centred, Stumble in Study, options full screen, Form block, Note body, vocabulary counter, Stumble's own ayat and guide.",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10245,8 +10257,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.22",
+  "nextUnallocated": "18.23",
   "nextUnallocatedNote": [
+    "v18.22 was allocated to the Owner's eight marked asks, 2027-01-01.",
     "v18.21 was allocated to Bangla numbers in the Approach Card's list, 2027-01-01.",
     "v18.20 was allocated to Wheel Read keeps the unit; notebook kept, 2027-01-01.",
     "v18.19 was allocated to Read on's end buttons and a reader's longer unit turning Read on on, 2026-12-31.",

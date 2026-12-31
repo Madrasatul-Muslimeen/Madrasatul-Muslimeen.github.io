@@ -1399,3 +1399,4 @@ total). Allocated by the MMSA Architect.
 18.19: Read on's end buttons and a reader's longer unit turning Read on on. Allocated by the MMSA Architect.
 18.20: Wheel Read keeps the unit; notebook kept. Allocated by the MMSA Architect.
 18.21: Bangla numbers in the Approach Card's list. Allocated by the MMSA Architect.
+18.22: the Owner's eight marked asks. Allocated by the MMSA Architect.
