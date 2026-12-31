@@ -24538,7 +24538,10 @@
       const top = Math.max(root ? root.getBoundingClientRect().top : 0, 0);
       const items = [...pageViewContainer.querySelectorAll("[data-meaning-key]")];
       // strict (Read on off, ABR on #2219): only an āyah actually on the screen, never the flow's first āyah as a guess.
-      const hit = items.find((el) => { const r = el.getBoundingClientRect(); return r.bottom > top + 60 && (!strict || r.top < innerHeight); });
+      // 60px at normal text, and as much more as the text is larger: the āyah opened at rests 3.4rem down (scroll-margin-top), so at 200%
+      // 83px of the one above still showed, and that one was taken for the reader's place (31 Dec 2026).
+      const edge = top + 60 * Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16);
+      const hit = items.find((el) => { const r = el.getBoundingClientRect(); return r.bottom > edge && (!strict || r.top < innerHeight); });
       return (hit ?? (strict ? null : items[0]))?.dataset.meaningKey ?? null;
     }
 
