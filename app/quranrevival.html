@@ -11568,19 +11568,21 @@
     // and fires that control's own "change", so every rule about loading a
     // surah, remembering a range's width or jumping to a unit number keeps
     // living in exactly one place.
+    // byReader: the reader's own pick (a trusted event on the mirror) rides on to the control it copies, so the Study Unit's own
+    // handler can tell it from the app's own changes (restore, bookmarks, presets), which stay as they were (31 Dec 2026, below).
+    const forwardPick = (mirror, source) => mirror.addEventListener("change", (e) => {
+      source.value = mirror.value;
+      const ev = new Event("change");
+      if (e.isTrusted || e.byReader) ev.byReader = true;
+      source.dispatchEvent(ev);
+    });
     for (const { mirror, source } of READ_PICKER_MIRRORS) {
       if (!mirror || !source) continue;
-      mirror.addEventListener("change", () => {
-        source.value = mirror.value;
-        source.dispatchEvent(new Event("change"));
-      });
+      forwardPick(mirror, source);
     }
     for (const { mirror, source } of WHEEL_HUB_MIRRORS) {
       if (!mirror || !source) continue;
-      mirror.addEventListener("change", () => {
-        source.value = mirror.value;
-        source.dispatchEvent(new Event("change"));
-      });
+      forwardPick(mirror, source);
     }
 
     // Decision 64 (4 Oct 2026) replaced the old "choosing is done -- put the
@@ -11616,7 +11618,20 @@
     // 6 Sep 2026: all three of these now redraw the wheel as well. They never
     // needed to before -- the wheel was hardcoded to the current ayah, so a
     // change of unit could not change a single slice. It can now.
-    unitTypeSelect.addEventListener("change", () => {
+    unitTypeSelect.addEventListener("change", (e) => {
+      // The Owner, 29 Dec 2026 (to the MMSA Architect, "2.Yes"): in the ONE Ayah view, the reader's OWN pick of a longer Study Unit
+      // (Range, Ruku', Page, Sūrah, Juz, Hizb) turns Read on on and opens the flow at the unit's start, instead of the lock
+      // (14 Dec 2026) turning it back into one āyah. Only a pick: a restore, a deep link, a bookmark, a preset, a refresh or the
+      // Notes pane (13 Nov 2026) change the unit by themselves and stay as they were. Read on off still goes back to the one āyah
+      // reached (setReadOn, 27 Dec 2026); the Mushaf is untouched (oneAyahLocked() is false there).
+      const picked = (e.isTrusted || e.byReader) && unitTypeSelect.value !== "ayah" && oneAyahLocked();
+      if (picked) {
+        readMeaningOn = true;
+        meaningFocusKey = null; // the flow opens at the unit's first āyah (renderMeaningFlow)
+        try { localStorage.setItem(READ_MEANING_KEY, "1"); } catch { /* per device only */ }
+        paintReadMeaningBtn();
+        paintReadOnSwitch();
+      }
       currentUnitType = unitTypeSelect.value;
       if (currentUnitType === "range") { rangeFrom = currentAyahNum; rangeTo = Math.min(currentAyahNum + 4, currentSurahData?.ayahCount ?? currentAyahNum); rememberRangeSpan(); }
       updateUnitControlsVisibility();
@@ -24475,6 +24490,17 @@
       const groups = mushafPageAyahGroups(pageNum);
       const panels = ["text", ...(readMeaningLayers.wbw ? ["wordByWord"] : []), ...(rootsToggle.checked ? ["root"] : []), ...(derivativesToggle.checked ? ["derivatives"] : [])]; // J "Add WbW, Root, Derivatives choices": Root and Derivatives are drawn in Read on too
       const langs = [...(readMeaningLayers.en ? ["en"] : []), ...(readMeaningLayers.bn ? ["bn"] : [])];
+      // The Owner, 29 Dec 2026 (to the MMSA Architect, "1.yes"): Read on carries the ONE Ayah view's end buttons ("Ruku' 1 ends",
+      // "Page 2 ends"), the same words and the same Unit Card, after the unit's real last āyah. Each page's āyāt are drawn once,
+      // so a page joining as the reader scrolls brings its own ends and none repeats. Tables load on first use (I9).
+      let endTables = null;
+      try { endTables = await unitBoundaryTablesForReadView(); } catch { endTables = null; }
+      const endMarkersBySurah = new Map();
+      const endMarkersFor = (surah, ayahNum) => {
+        if (!endTables) return [];
+        if (!endMarkersBySurah.has(surah)) endMarkersBySurah.set(surah, unitBoundaryMarkersInWindow(surah, 1, 286, endTables).filter((m) => m.position === "after"));
+        return endMarkersBySurah.get(surah).filter((m) => m.ayahNum === ayahNum);
+      };
       let html = `<div class="meaning-page-rule" data-meaning-page-rule="${pageNum}">${escapeHtml(t("Page {page}", { page: num(pageNum) }))}</div>`;
       for (const g of groups) {
         const surah = await getSurah(g.surah);
@@ -24492,7 +24518,7 @@
           const introHtml = `${surahFlowHeadingHtml(g.surah, a.ayah)}${bismillahHtmlFor(g.surah, a.ayah, { panels, langs: aLangs, wbwLangs: langs.length ? langs : ["en"], tajweedOn: tajweedToggle.checked })}`;
           html += `<article class="meaning-ayah${out ? " out" : ""}" data-meaning-key="${key}" data-meaning-page="${pageNum}">
             ${introHtml}<div class="meaning-ayah-head"><span class="meaning-ayah-ref">${escapeHtml(surahName(g.surah, meta?.nameEnglish))} ${isUnnumberedBismillah(g.surah, a.ayah) ? "· " + escapeHtml(t("Bismillah")) : `${num(g.surah)}:${escapeHtml(ayahLabelFor(g.surah, a.ayah, null))}`}</span>${ayahStripeHtml(g.surah, a.ayah)}${trSwitchHtml(g.surah, a.ayah)}<span class="ayah-head-end">${lifted.badge}${meaningQuickMenuHtml(g.surah, a.ayah)}</span></div>
-            <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div></article>`;
+            <div class="meaning-ayah-body" data-ayah-collapsible-for="${buildUnitKey.ayah(g.surah, a.ayah)}">${lifted.parts}</div>${unitMarkerRowHtml(endMarkersFor(g.surah, a.ayah).map(unitFlowMarkerHtml).join("")).replace('<div class="unit-marker-row">', '<div class="unit-marker-row" data-meaning-unit-ends>')}</article>`;
         }
       }
       return html;
@@ -26183,7 +26209,10 @@
     readQuickMenuSlot.addEventListener("change", (e) => {
       const m = e.target.closest?.("[data-qm-place]"); const src = m && document.getElementById(m.dataset.qmPlace); if (!src) return;
       studySheetKeepOpenAt = Date.now();
-      src.value = m.value; src.dispatchEvent(new Event("change", { bubbles: true }));
+      src.value = m.value;
+      const ev = new Event("change", { bubbles: true });
+      if (e.isTrusted || e.byReader) ev.byReader = true; // the reader's own pick (the Study Unit's handler, 31 Dec 2026)
+      src.dispatchEvent(ev);
     });
     /** An open ⋮ sheet is taller now (every button is a tile). Held on screen: it opens on the side of ⋮ with more room, above the tabs and
         the Zab bar, and scrolls inside itself when that side is still short (the same rule ⋯ More tools had, placeReadTools). */
@@ -26635,6 +26664,10 @@
       const article = pageViewContainer.querySelector(`[data-meaning-key="${endKey}"]`);
       const approachId = endOfUnitApproachId();
       if (!article || !approachId || isApproachLocked(approachId) || article.querySelector("[data-end-of-unit-prompt]")) return; // QR: never for an Approach that is not released yet
+      // Not the same thing twice: the prompt says "End of Ruku' 2. How did it go?", so it takes the place of that unit's own end
+      // button ("Ruku' 2 ends") on this āyah; any other end there (a page) stays.
+      const own = [...article.querySelectorAll("[data-meaning-unit-ends] [data-unit-marker]")].find((b) => b.dataset.unitMarker === unit.info.unitKey);
+      if (own) { const row = own.parentElement; own.remove(); if (!row.children.length) row.remove(); }
       article.insertAdjacentHTML("beforeend", renderEndOfUnitPromptHtml({ unitLabel: unit.label, approachName: endOfUnitApproachName(approachId) }));
       wireEndOfUnitPrompt(article, { info: unit.info, onClosed: () => { unit.closed = true; } });
     }
@@ -27265,7 +27298,9 @@
         if (!btn) return;
         const unitKey = btn.dataset.unitMarker;
         if (!unitKey) return;
-        openUnitCard(unitKey, { surah: currentSurahNum, ayah: currentAyahNum });
+        // In Read on the button sits on its own āyah, which may be in the next sūrah: the card opens from there.
+        const [ks, ka] = (btn.closest("[data-meaning-key]")?.dataset.meaningKey ?? "").split(":").map(Number);
+        openUnitCard(unitKey, ks && ka ? { surah: ks, ayah: ka } : { surah: currentSurahNum, ayah: currentAyahNum });
       });
     }
 

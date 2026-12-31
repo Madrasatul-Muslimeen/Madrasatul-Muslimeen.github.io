@@ -29,7 +29,7 @@ Update this file at the end of each job and before you stop.
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 40 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
 | Mastery Wheel blocks | QR Lead 40 | released v18.13 (#2266); numbers off the edges at 390px fixed in v18.17 (#2271) | the Owner checks that they cover 15 to 28 and 31 to 46 in the live list |
-| Read on: end buttons; Range in the ONE Ayah view | Owner | asked 29 Dec 2026 in the Architect's chat: (1) should choosing a Range or Page in the ONE Ayah view turn Read on on (today it goes straight back to one āyah); (2) should Read on have the "Ruku' 1 ends" / "Page 2 ends" buttons | build once answered |
+| Read on: end buttons; Range in the ONE Ayah view | qr-building builder | built in v18.19 (the Owner, 29 Dec: "1.yes. 2.Yes") | ABR review, merge, then the Owner looks |
 | J196 attempt counting | QR Lead 40 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
 | J195 editable titles | QR Lead 40 | stages 1 to 3 released; the Owner has ticked stage 3 (j195n3) | stage 4 (other modules, the top bar) once the Owner has looked at the Approach Cards (ticks j198n3, j198n4); in the same PR `levelNames` depth becomes `titleT("level.depth")`; never close early |
 | J179 | QR Lead 40 | released v17.65 | the Owner's phone check |
@@ -41,6 +41,7 @@ Update this file at the end of each job and before you stop.
 | Word card: stronger word-progress mark + single/dual/multiple meaning mark (Owner, 31 Dec 2026) | Owner | three look options made in the qr-building channel (A colour per stage, B progress track, C badge on the word) | build the option the Owner picks, MSA + QR, all screens |
 | Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
 | Deriving Dua: "Choose a unit" and the "?" by "S4 · Critical Reasoning: Applied Threads" (Owner's handwriting, 31 Dec 2026) | Owner | meaning asked | none until answered |
+| Notes tab: a new Note from an āyah clears the kept notebook (ABR on #2274, not blocking) | qr-building builder | journey-map.html in new or unit mode saves qr.journeyNotesTab on pagehide (open: null, fresh time), so the Note left open is dropped and the 30 minutes restart | next batch: skip the pagehide save when newMode or unitMode |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
@@ -222,3 +223,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.16** (2026-12-29): Mushaf step fix, second red list.
 - **v18.17** (2026-12-29): Mastery Wheel numbers on the screen.
 - **v18.18** (2026-12-31): the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom.
+- **v18.19** (2026-12-31): Read on's end buttons and a reader's longer unit turning Read on on.
