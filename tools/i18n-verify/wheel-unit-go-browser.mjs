@@ -111,9 +111,13 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
   await page.waitForTimeout(500);
   const rd = await page.evaluate(() => ({ surah: document.getElementById("surahSelect").value, unit: document.getElementById("unitTypeSelect").value, num: document.getElementById("unitNumSelect").value, plays: window.__plays, text: document.getElementById("readView").innerText.slice(0, 400) }));
   check(`${tag} Read opens the rendered reading view`, await readViewShown(page));
-  check(`${tag} it is Page 257 and #surahSelect is 14`, rd.unit === "ayah" && rd.num === "257" && rd.surah === "14" && /\b(11|১১)\b|১১/.test(rd.text) /* UPDATED IN PLACE 29 Dec 2026: the ONE Ayah view (14 Dec 2026) opens a Page at its first āyah, 14:11 */, JSON.stringify(rd));
+  check(`${tag} it is Page 257 and #surahSelect is 14`, rd.unit === "page" && rd.num === "257" && rd.surah === "14" && /\b(11|১১)\b|১১/.test(rd.text) /* UPDATED IN PLACE, v18.20: the Page stays chosen, in Read on (from 14 Dec to v18.19 the ONE Ayah view turned it into 14:11 alone) */, JSON.stringify(rd));
   check(`${tag} the reading view has content`, rd.text.trim().length > 20, rd.text);
   check(`${tag} Read starts no audio`, rd.plays === 0, String(rd.plays));
+  // v18.20 (the Owner, 29 Dec 2026, "2.Yes", carried to the wheel's own buttons): the chosen unit stays, with Read on on; it used to open as one āyah.
+  await page.waitForFunction(() => [...document.querySelectorAll("#pageViewContainer [data-meaning-key]")].some((e) => e.getClientRects().length), null, { timeout: 8000 }).catch(() => {});
+  const kept = await page.evaluate(() => ({ unit: document.getElementById("unitTypeSelect").value, on: document.getElementById("readOnCheck").checked, first: [...document.querySelectorAll("#pageViewContainer [data-meaning-key]:not(.out)")].find((e) => e.getClientRects().length)?.dataset.meaningKey ?? null, flow: [...document.querySelectorAll("#pageViewContainer [data-meaning-key]")].filter((e) => e.getClientRects().length).length }));
+  check(`${tag} Read keeps the chosen Page and turns Read on on, opening at the page's first āyah`, kept.unit === "page" && kept.on && kept.flow > 1 && /^14:/.test(kept.first ?? ""), JSON.stringify(kept));
   const ps = await paletteState(page);
   check(`${tag} after Read the palette is hidden and aria-expanded=false`, !ps.shown && ps.expanded === "false", JSON.stringify(ps));
   check(`${tag} no page errors (Read)`, real(errors).length === 0, real(errors).slice(0, 3).join(" | "));
@@ -160,6 +164,8 @@ for (const lang of ["en", "bn"]) for (const vp of WIDTHS) {
   check(`${tag} Play starts playback in the same click`, plays >= 1, String(plays));
   await page.waitForTimeout(500);
   check(`${tag} Play opens the reading screen`, await readViewShown(page));
+  const kept2 = await page.evaluate(() => ({ unit: document.getElementById("unitTypeSelect").value, on: document.getElementById("readOnCheck").checked }));
+  check(`${tag} Play keeps the chosen Range and turns Read on on (it used to recite one āyah alone)`, kept2.unit === "range" && kept2.on, JSON.stringify(kept2));
   const ps2 = await paletteState(page);
   check(`${tag} after Play the palette is hidden and aria-expanded=false`, !ps2.shown && ps2.expanded === "false", JSON.stringify(ps2));
   check(`${tag} no page errors (Play)`, real(errors).length === 0, real(errors).slice(0, 3).join(" | "));

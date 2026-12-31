@@ -25781,3 +25781,9 @@ The Owner answered the MMSA Architect's two questions on 29 Dec 2026: "1.yes. 2.
 - Tests: new `read-on-ends-browser` (en and bn, 390/800/1280 and 390 at 200%; mutations `noends`, `nopick`), not run here (no browser in this container). `read-one-bar`'s lock check now says it is a scripted change (a restore), which keeps the lock.
 
 Added in the Architect's review (#2276): on a phone the gold unit chip shows its text on two lines ("Ayahs 9–13" needed 72px of a 58px chip and was cut; now that a Range is one tap away it is seen more). `read-on-ends-browser` counted the hidden container's last flow; it counts a flow only when it shows, and also checks the chip. At 200% text, Read on off went back to the āyah above the one being read: `meaningTopKey()` used a fixed 60px where the resting place grows with the text.
+
+## v18.20 — 1 Jan 2027 (Sydney) — the wheel's Read and Play keep the chosen unit; the Notes tab's notebook is kept (#2277)
+
+- **Choose a Unit on the wheel** (seen by QR Lead 40): Read opened a chosen Page, Ruku', Sūrah, Juz, Ḥizb or Range as one āyah, because the ONE Ayah view's lock (14 Dec 2026) took it back, and Play recited that āyah alone. v18.19's rule (the Owner, 29 Dec 2026: "2.Yes") covered picks made inside the ONE Ayah view only. Both buttons now turn Read on on for a longer unit (`readOnForWheelUnit()`, sharing `turnReadOnForUnit()`); not over the Mushaf, which shows the unit itself.
+- **Mapping My Journey, Notes tab** (ABR's follow-up on #2274): a page opened for one thing (a new Note, a unit, a named Note) saved over the kept notebook when it closed, so the Note left open was forgotten and its 30 minutes began again. It now leaves it alone unless the reader went to the Notes tab in it.
+- Tests: `wheel-unit-go-browser` (the unit stays, Read on on, after Read and after Play); new `journey-notes-kept-browser` (four of its five checks fail with `--mutate`).

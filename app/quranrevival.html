@@ -11596,12 +11596,27 @@
     // Decision 64: the next step after choosing. Exactly Study options' own
     // drillReadBtn / drillPlayBtn; Play must start inside this click (the
     // audio gesture rule at playCurrentSelection()), so nothing is awaited.
+    /** Read on goes on for a longer Study Unit the reader chose, opening at the unit's first āyah. */
+    function turnReadOnForUnit() {
+      readMeaningOn = true;
+      meaningFocusKey = null; // the flow opens at the unit's first āyah (renderMeaningFlow)
+      try { localStorage.setItem(READ_MEANING_KEY, "1"); } catch { /* per device only */ }
+      paintReadMeaningBtn();
+      paintReadOnSwitch();
+    }
+    // 1 Jan 2027: the same rule (the Owner, 29 Dec 2026, "2.Yes") for the wheel's Choose a Unit: its Read and Play opened a chosen
+    // Page or Ruku' as one āyah, and Play recited that one alone. Not over the Mushaf, which shows the unit itself.
+    function readOnForWheelUnit() {
+      if (ONE_AYAH_VIEW && currentUnitType !== "ayah" && !mushafToggle.checked && !readMeaningOn) turnReadOnForUnit();
+    }
     document.getElementById("wheelUnitReadBtn")?.addEventListener("click", () => {
       closeAllBarPalettes(null);
+      readOnForWheelUnit();
       openReadingScreen();
     });
     document.getElementById("wheelUnitPlayBtn")?.addEventListener("click", () => {
       closeAllBarPalettes(null);
+      readOnForWheelUnit();
       openReadingScreen();
       playCurrentSelection({ fresh: true });
     });
@@ -11628,13 +11643,7 @@
       // Notes pane (13 Nov 2026) change the unit by themselves and stay as they were. Read on off still goes back to the one āyah
       // reached (setReadOn, 27 Dec 2026); the Mushaf is untouched (oneAyahLocked() is false there).
       const picked = (e.isTrusted || e.byReader) && unitTypeSelect.value !== "ayah" && oneAyahLocked();
-      if (picked) {
-        readMeaningOn = true;
-        meaningFocusKey = null; // the flow opens at the unit's first āyah (renderMeaningFlow)
-        try { localStorage.setItem(READ_MEANING_KEY, "1"); } catch { /* per device only */ }
-        paintReadMeaningBtn();
-        paintReadOnSwitch();
-      }
+      if (picked) turnReadOnForUnit();
       currentUnitType = unitTypeSelect.value;
       if (currentUnitType === "range") { rangeFrom = currentAyahNum; rangeTo = Math.min(currentAyahNum + 4, currentSurahData?.ayahCount ?? currentAyahNum); rememberRangeSpan(); }
       updateUnitControlsVisibility();
