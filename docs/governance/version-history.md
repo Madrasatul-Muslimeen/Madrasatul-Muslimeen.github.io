@@ -1396,3 +1396,4 @@ total). Allocated by the MMSA Architect.
 18.16: Mushaf step fix, second red list. Allocated by the MMSA Architect.
 18.17: Mastery Wheel numbers on the screen. Allocated by the MMSA Architect.
 18.18: the Notes tab in Mapping My Journey and Deriving Dua's checklist at the bottom. Allocated by the MMSA Architect.
+18.19: Read on's end buttons and a reader's longer unit turning Read on on. Allocated by the MMSA Architect.
