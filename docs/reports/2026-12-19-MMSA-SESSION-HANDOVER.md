@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (29 Dec 2026, evening Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** is the release PR of branch `release-v18.17` (QR Lead 40's #2271); read `main` for whether it is merged. **Next free version: 18.18** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **Next free version: 18.18** (re-read `main`).
 - **Architect:** `session_01PL2xbJ7qUAX2KC87hmLcQ6` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 40 is `session_01PL2xbMHhtAHK1UDgXto1Z1` (started 29 Dec 2026). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
