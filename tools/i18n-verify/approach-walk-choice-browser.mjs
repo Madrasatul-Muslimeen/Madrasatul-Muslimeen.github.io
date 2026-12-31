@@ -58,6 +58,8 @@ for (const [width] of [[1024], [390]]) {
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(700);
   const txt = () => page.evaluate((C) => { const h = document.querySelector(C); return h && h.style.display !== "none" ? h.innerText : ""; }, C);
+  // The Owner, 1 Jan 2027: the steps sit in a closed block at the bottom, so innerText no longer holds them; read the block itself.
+  const steps = () => page.evaluate((C) => document.querySelector(`${C} [data-ac-steps-block]`)?.textContent ?? "", C);
   await press('[data-ac-act="units"]');
   const pickers = await page.evaluate((C) => { const h = document.querySelector(C); const a = h.querySelector("[data-ac-select]"), u = h.querySelector('[data-ac-src="unitTypeSelect"]'); const vis = (e) => !!e && e.getBoundingClientRect().height > 0; return { a: vis(a), u: vis(u), au: u?.value, ao: a?.options.length }; }, C);
   check(`A ${tag}: the card has an Approach pull-down, and the unit button opens a Unit pull-down`, pickers.a && pickers.u && pickers.ao >= 1, JSON.stringify(pickers));
@@ -68,12 +70,12 @@ for (const [width] of [[1024], [390]]) {
   const after = await page.evaluate((C) => ({ chooser: !!document.querySelector(`${C} [data-ac-ayah]`), unit: document.getElementById("unitTypeSelect").value, label: document.querySelector(`${C} [data-ac-unit]`)?.textContent }), C);
   check(`B ${tag}: choosing an āyah makes the unit that one āyah, with no chooser left`, !after.chooser && after.unit === "ayah" && /, Ayah 1\b|, Ayah 2\b/.test(after.label), JSON.stringify(after));
   const btn = await page.evaluate((C) => !!document.querySelector(`${C} [data-ac-act="wordcard"]`), C);
-  check(`C ${tag}: the card offers "Open the Word Card"`, btn && /Learn each word/.test(await txt()));
+  check(`C ${tag}: the card offers "Open the Word Card"`, btn && /Learn each word/.test(await steps()));
   await press('[data-ac-act="wordcard"]'); await page.waitForTimeout(800);
   const wc = await page.evaluate((C) => ({ cardGone: document.querySelector(C)?.style.display === "none", word: !!document.querySelector("[data-word-card-close]"), back: [...document.querySelectorAll("button, a")].some((b) => /Back to the Approach Card/.test(b.textContent) && b.getBoundingClientRect().height > 0) }), C);
   check(`C ${tag}: the real Word Card opens, with a visible "Back to the Approach Card"`, wc.cardGone && wc.word && wc.back, JSON.stringify(wc));
   await page.evaluate(() => [...document.querySelectorAll("button")].find((b) => /Back to the Approach Card/.test(b.textContent) && b.getBoundingClientRect().height > 0)?.click()); await page.waitForTimeout(500);
-  check(`C ${tag}: the way back returns to the card, the Word Card closed`, /Learn each word/.test(await txt()) && !(await page.evaluate(() => !!document.querySelector("[data-word-card-close]") && document.querySelector("[data-word-card-close]").getBoundingClientRect().height > 0)));
+  check(`C ${tag}: the way back returns to the card, the Word Card closed`, (await txt()).length > 0 && /Learn each word/.test(await steps()) && !(await page.evaluate(() => !!document.querySelector("[data-word-card-close]") && document.querySelector("[data-word-card-close]").getBoundingClientRect().height > 0)));
   await page.close();
 }
 await browser.close();

@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.23 on `main`** (1 Jan 2027, Sydney; #2282). The Asmaul Husna posters in our own look (#2280, from the main chat): only MMSA posters in the screensaver, a smaller banner, a wider name block, the Arabic Name in Amiri and kept inside its box by its ink, Name 123 corrected to Al-'Azizul Ghaffar. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards; whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
+
 **Previous milestone: v18.22 on `main`** (1 Jan 2027, Sydney; #2281). The Owner's eight marked screenshots: the Mastery Wheel sits evenly above and below (`evenWheel()`, measured on what is drawn); Stumble to Unlock moved from Modules to the Study menu; Study options full screen on a phone or tablet and tablet-sized on a PC; the Word card's Form block opens the list of all ten forms; a Note's writing box fills its window; the vocabulary counter in Learn next's top bar and list; Stumble shows the chosen sūrah's own āyāt; Stumble's guide in Knowledge. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards; whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
 
 **Previous milestone: v18.21 on `main`** (1 Jan 2027, Sydney; #2279). In Bangla, the numbers in the Approach Card's list of Approaches, and in its squares' and wheel's spoken and hover names, are Bangla digits (QR Lead 41's #2278). No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (ticks j198n3, j198n4; QR Lead 41).
