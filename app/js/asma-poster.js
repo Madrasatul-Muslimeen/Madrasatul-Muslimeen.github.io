@@ -220,10 +220,17 @@ export function fitAsmaPosters(root = document) {
     if (arText) {
       ar.style.fontSize = "";
       const room = ar.clientWidth * 0.94, w = arText.getBoundingClientRect().width;
-      // Amiri's tall letters (and their vowel marks) must also stay inside the cartouche's height
-      const hRoom = ar.clientHeight * 0.98, h = arText.getBoundingClientRect().height;
-      const k = Math.min(room / w, hRoom / h);
+      // Amiri's tall letters and their vowel marks must stay inside the cartouche too. The span's own box is one line high whatever is
+      // drawn, so the INK is measured (canvas), sized to the room and centred in it (Architect's review of #2280: Ar-Rahman's marks lay on the top line).
+      const size = parseFloat(getComputedStyle(arText).fontSize);
+      const pen = document.createElement("canvas").getContext("2d");
+      pen.font = `700 ${size}px Amiri, "Noto Naskh Arabic", serif`; pen.direction = "rtl";
+      const ink = pen.measureText(arText.textContent), up = ink.actualBoundingBoxAscent, down = ink.actualBoundingBoxDescent;
+      const k = Math.min(1, room / w, (ar.clientHeight * 0.84) / (up + down));
       if (k < 1) ar.style.fontSize = `${(14.3 * k).toFixed(2)}cqw`;
+      // the baseline of a line-height:1 box sits (content area centred) at half the line plus half of (ascent - descent)
+      const base = size / 2 + (ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2;
+      arText.style.position = "relative"; arText.style.top = `${(((size / 2 - (base - up + (up + down) / 2)) / size)).toFixed(3)}em`;
     }
     const d = p.querySelector(".ahp-desc");
     if (d) {
