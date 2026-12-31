@@ -4569,7 +4569,9 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     function saveNotesTab() { try { sessionStorage.setItem(NOTES_TAB_KEY, JSON.stringify({ ...notesTab, at: Date.now() })); } catch { /* private mode: not kept */ } }
     // Closing the window (✕) or leaving the page unloads it: the Note open in the Notes tab then is the one kept; a Note
     // closed first, or another tab, keeps none (an exception to "a fresh visit never opens a Note", for this tab only).
-    window.addEventListener("pagehide", () => { notesTab.open = currentView === "notes" && !unitMode && !newMode ? paneView.noteId : null; notesTab.view = currentView; saveNotesTab(); });
+    // 1 Jan 2027: a page opened for one thing (a new Note, a unit, a named Note) is not the notebook. Closing it used to save over the kept
+    // state: the Note left open was forgotten and the 30 minutes began again. It saves only if the reader went to the Notes tab in it.
+    window.addEventListener("pagehide", () => { const openedForOneThing = unitMode || newMode || !!new URLSearchParams(location.search).get("note"); if (openedForOneThing && currentView !== "notes") return; notesTab.open = currentView === "notes" && !unitMode && !newMode ? paneView.noteId : null; notesTab.view = currentView; saveNotesTab(); });
     function notesFold(str) { return String(str || "").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "").toLowerCase(); }
     const notesPlain = new Map(); // noteId -> { at, text }: a Note's text, read from its HTML once per version
     function notesTextOf(n) {
