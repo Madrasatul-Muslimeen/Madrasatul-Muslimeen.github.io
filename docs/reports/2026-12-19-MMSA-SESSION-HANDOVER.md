@@ -16,7 +16,7 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (1 Jan 2027, morning Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** is the release PR of branch `release-v18.23` (the Asmaul Husna posters, #2280); read `main` for whether it is merged. **Next free version: 18.24** (re-read `main`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** merged (#2282, 1188d05ea; the Asmaul Husna posters, #2280). **v18.24** is the release PR of branch `release-v18.24` (QR Lead 41's #2283); read `main` for whether it is merged. **Next free version: 18.25** (re-read `main`).
 - **Architect:** `session_01PL2xbNNzAUuiJc6jRNNWQR` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 41 is `session_01PL2xbMFoXrPjFQuu1Put7m` (from 31 Dec 2026; Lead 40 has handed over). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
@@ -39,7 +39,6 @@ Update this file at the end of each job and before you stop.
 | Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
 | Word card: stronger word-progress mark + single/dual/multiple meaning mark (Owner, 31 Dec 2026) | Owner | three look options made in the qr-building channel (A colour per stage, B progress track, C badge on the word) | build the option the Owner picks, MSA + QR, all screens |
 | Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
-| Deriving Dua: "Choose a unit" and the "?" by "S4 · Critical Reasoning: Applied Threads" (Owner's handwriting, 31 Dec 2026) | Owner | meaning asked | none until answered |
 | v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
 | Stumble lessons beyond Al-Fātiḥah | Owner | asked 1 Jan 2027: only Al-Fātiḥah has written lessons | none until answered; new lessons ship as drafts for the Owner's tick |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
@@ -228,3 +227,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.21** (2027-01-01): Bangla numbers in the Approach Card's list.
 - **v18.22** (2027-01-01): the Owner's eight marked asks.
 - **v18.23** (2027-01-01): our own Asmaul Husna posters.
+- **v18.24** (2027-01-01): the Approach Card's section line, unit label and closed question.

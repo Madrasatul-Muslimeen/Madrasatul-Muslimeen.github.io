@@ -25811,3 +25811,8 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **The poster:** the banner 10% smaller, the arch and Name box 15% wider, the transliteration and meaning 15% larger, a wider description box, the Arabic Name in Amiri Bold (`tools/asma-poster/resize-frame.py`).
 - **Name 123** is "Al-'Azizul Ghaffar" (Quran 38:66), "The Almighty, the Ever-Forgiving".
 - **In review:** the Arabic Name is sized and centred by its ink (canvas), so vowel marks stay inside the box; its one-line box never showed them.
+
+## v18.24 — 1 Jan 2027 (Sydney) — the Approach Card's section line, unit label and closed question (#2284)
+
+- **Every Approach Card** (QR Lead 41, #2283; the Owner's marked screenshot): the section line is above the Approach picker; "Choose a Unit" sits left on the unit's row where the unit is a button; the question and its checklist are last on the card, closed until tapped, and stay open across a redraw of the same Approach and unit. This replaces v18.18's Deriving-Dua-only rule (`stepsLastFor` removed).
+- Tests: `approach-card-browser` (`--mutate=stepsopen`, `--mutate=nolabel`); `approach-tools` and `approach-walk-choice-browser` updated in place.
