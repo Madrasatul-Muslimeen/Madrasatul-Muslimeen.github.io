@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.36 on `main`** (2 Jan 2027, Sydney). Asmaul Husna: a researched draft description for every Name; the Admin saves drafts and publishes when ready, readers see today's description until then, QR gets the published ones copied in at each release; Al-Akram, Ash-Shafi and Ash-Shakir (133-135) back in our frame (the Owner, #2313). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; pick a word-mark look; Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
+
 **Previous milestone: v18.35 on `main`** (2 Jan 2027, Sydney). The āyah header's 🔖 and ★ open their own page, ⋮ has Edit bookmark, a new āyah number, the tablet wheel, and the false "bookmark could not be found" (the Owner, #2311). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; pick a word-mark look; Stumble: automatic drafts or hand-written.
 
 **Previous milestone: v18.34 on `main`** (2 Jan 2027, Sydney). Hadith titles that say themselves take the full Rasulullah wording (the Owner: "change, yes"). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules` (guide: `docs/governance/2027-01-02-rules-publish-guide.md`); then wire the Stumble account save.

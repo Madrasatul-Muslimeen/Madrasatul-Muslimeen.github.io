@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.36 on `main`** (2 Jan 2027, Sydney). Asmaul Husna: a researched draft description for every Name; the Admin saves drafts and publishes when ready, readers see today's description until then, QR gets the published ones copied in at each release; Al-Akram, Ash-Shafi and Ash-Shakir (133-135) back in our frame (the Owner, #2313). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; pick a word-mark look; Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
+**Current milestone: v18.37 on `main`** (2 Jan 2027, Sydney). Word card: the four progress buttons have their own colour and sign, the word wears a ring in its stage's colour, and each word can be marked as having one, two or many meanings (the Owner, #2318). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; say whether to release the editable top-bar titles (#2315); Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
