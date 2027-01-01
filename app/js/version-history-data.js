@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.34", "date": "2 Jan 2027", "lines": ["In Hadith, more places now read Rasulullah Sallallahu A'laihi Wa Sallam in the English translations, for example where the book wrote \"the Prophet (ﷺ)\". The As sourced switch still shows the book's own words."]},
   {"v": "18.33", "date": "2 Jan 2027", "lines": ["On a phone, Mapping My Journey shows your folders a little sooner the first time you open it."]},
   {"v": "18.32", "date": "2 Jan 2027", "lines": ["The Writing Sheet now has one small floating bar: Home, Unit, Menu, Tools, Edit and Close. Drag its title to move it, and tap the title to fold it.", "On a phone, the words on a Note's writing tabs no longer break in the middle."]},
   {"v": "18.31", "date": "1 Jan 2027", "lines": ["On a computer, every block now has a ✕. Press Windows at the top to bring any block or window back.","Several windows can be open at once, and the one you press comes to the front. Windows also tiles, stacks or cascades them, or puts them back to standard size.","On a computer, one press on a window's top bar folds it to the top of the screen."]},

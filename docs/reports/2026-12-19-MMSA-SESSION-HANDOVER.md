@@ -47,9 +47,9 @@ Update this file at the end of each job and before you stop.
 | Owner, 2 Jan 2027: "That bookmark could not be found" notice on the Approach tab (v18.32) | QR Lead 48 | not built | trace and fix |
 | Owner, 2 Jan 2027: Mastery Wheel alignment still not done (empty band above the wheel on a tablet) | QR Lead 48 | not built | build, measured on a tablet |
 | Bangla version date shows an English month ("1.Jan.2027"); `bangla-sweep-v09146` fails on it | Architect 161 | reported by QR Lead 47 | `js/version.js` builds the label with English months on the Owner's rule (J141): check before changing it |
-| Rules still unpublished (Stumble unlocks account save; v16.78 / v16.79) (Owner, 2 Jan: "Check n Send me rules to publish") | Architect 162 | not started | check, test, send one publish guide |
+| Rules: user guide read + Stumble unlock save | Owner, then Architect | tested file and guide sent 2 Jan (#2309) | Owner publishes; Architect syncs `firestore.rules` ([already-deployed-manually]) and wires the Stumble page |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
-| Older Hadith books to the Rasulullah form (Owner, 2 Jan: "change, yes") | Architect 162 | not started | change the wording, keep data paths |
+| Older Hadith books to the Rasulullah form | Architect 162 | released v18.34 (display-time fold) | leaves once the Owner has seen it |
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
 | Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
@@ -258,3 +258,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.31** (2027-01-01): windows on a PC: close, several at once, arrange, fold.
 - **v18.32** (2027-01-01): Writing Sheet one-line bar; Note tab words.
 - **v18.33** (2027-01-01): Mapping My Journey folder tree read sooner.
+- **v18.34** (2027-01-01): Hadith full title in more places.

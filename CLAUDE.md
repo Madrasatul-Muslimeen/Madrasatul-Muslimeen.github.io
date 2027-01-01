@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.33 on `main`** (2 Jan 2027, Sydney). Mapping My Journey asks for the folder tree beside the roster, not after it: its first open on a slow phone is about 0.16 s sooner (English within its limit; Bangla still about 0.37 s over, `heavy-account-speed`). No Rules change. Next: a keep-alive for QuranRevival's rebuild; the Owner's look at the windows and the Writing Sheet bar; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.34 on `main`** (2 Jan 2027, Sydney). Hadith titles that say themselves take the full Rasulullah wording (the Owner: "change, yes"). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules` (guide: `docs/governance/2027-01-02-rules-publish-guide.md`); then wire the Stumble account save.
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.33",
+    "version": "18.34",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10379,8 +10379,20 @@
     {
       "version": "18.33",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "journey-map reads the folder tree beside the roster.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.34",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Hadith: titles that say themselves take the full Rasulullah wording at display time.",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10389,8 +10401,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.34",
+  "nextUnallocated": "18.35",
   "nextUnallocatedNote": [
+    "v18.34 was allocated to Hadith full title in more places, 2027-01-01.",
     "v18.33 was allocated to Mapping My Journey folder tree read sooner, 2027-01-01.",
     "v18.32 was allocated to Writing Sheet one-line bar; Note tab words, 2027-01-01.",
     "v18.31 was allocated to windows on a PC: close, several at once, arrange, fold, 2027-01-01.",
