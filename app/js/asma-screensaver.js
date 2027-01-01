@@ -17,7 +17,7 @@
 // corrections and added Names) or the bundled 99, and it writes nothing except this device's settings.
 
 import { ASMA_NAMES } from "./asma-data.js";
-import { renderAsmaPoster, fitAsmaPosters } from "./asma-poster.js";
+import { renderAsmaPoster, fitAsmaPosters, setPublishedAsmaDescriptions } from "./asma-poster.js";
 import { renderAsmaScreensaverSlide } from "./asma-renderer.js";
 import { t } from "./i18n.js";
 import { getScreensaverSettings, setScreensaverSettings } from "./screensaver-idle.js";
@@ -107,6 +107,7 @@ export function loadScreensaverData() {
       const extraNames = C.extraNamesFrom(docData), overrides = C.overridesFrom(docData), overridesEn = C.overridesEnFrom(docData), refOverrides = C.refOverridesFrom(docData);
       const resolve = (n) => C.resolveAsmaEntry(n, { extraNames, overrides, overridesEn, refOverrides });
       out.entries = [...ASMA_NAMES.map((n) => resolve(n.number)), ...C.activeExtraNames(extraNames).map((x) => resolve(x.number))].filter(Boolean);
+      setPublishedAsmaDescriptions(C.asmaDescriptionsFrom(docData)); // 2 Jan 2027: a published description shows on the posters
       out.groups = C.activeCollections(C.collectionsFrom(docData)).map((c) => ({
         id: c.id, title: langText(c.title, getAppLang(), c.id),
         numbers: c.items.map((k) => /^name:(\d+)$/.exec(k)?.[1]).filter(Boolean).map(Number),

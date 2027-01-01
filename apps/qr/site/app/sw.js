@@ -225,6 +225,8 @@ const PRECACHE = [
   "js/asma-descriptions.js",
   "js/asma-local.js",
   "js/asma-poster-data.js",
+  "js/asma-published-descriptions.js",
+  "js/asma-own-descriptions.js",
   "js/asma-poster.js",
   "js/asma-ref-parser.js",
   "js/asma-renderer.js",

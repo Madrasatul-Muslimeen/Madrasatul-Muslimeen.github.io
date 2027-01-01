@@ -131,6 +131,10 @@ export const DEFAULT_EXTRA_ASMA_NAMES = Object.freeze([
   { number: 130, arabic: "شديد العقاب", transliteration: "Shadidul 'Iqab", bnName: "শাদীদুল ই'কাব", bn: "কঠোর শাস্তিদাতা", ref: "কুরআন ২:১৯৬; ৫:২; ১৩:৬", weak: false, isPhrase: true, status: "active" },
   { number: 131, arabic: "عزيز ذو انتقام", transliteration: "'Azizun Dhuntiqam", bnName: "আজীজুন যুন্তিক্বাম", bn: "পরাক্রমশালী প্রতিশোধ গ্রহণকারী", ref: "কুরআন ১৪:৪৭", weak: false, isPhrase: true, status: "active" },
   { number: 132, arabic: "الله", transliteration: "Allah", bnName: "আল্লাহ", bn: "আল্লাহ", ref: "কুরআন ১:১ (সর্বত্র)", weak: false, isPhrase: false, status: "active" },
+  // Owner, 2 Jan 2027: these three had a poster among the 93 outside posters but no Name here; they now show in our frame.
+  { number: 133, arabic: "الأكرم", transliteration: "Al-Akram", bnName: "আল-আকরাম", meaningEn: "The Most Generous", bn: "সর্বাধিক মহানুভব", ref: "কুরআন ৯৬:৩", weak: false, isPhrase: false, status: "active" },
+  { number: 134, arabic: "الشافي", transliteration: "Ash-Shafi", bnName: "আশ-শাফী", meaningEn: "The One Who Cures", bn: "আরোগ্যদাতা", ref: "সহীহ বুখারী ৫৬৭৫ — সহীহ", weak: false, isPhrase: false, status: "active" },
+  { number: 135, arabic: "الشاكر", transliteration: "Ash-Shakir", bnName: "আশ-শাকির", meaningEn: "The Recognizer & Rewarder of Good", bn: "কৃতজ্ঞতার প্রতিদানদাতা", ref: "কুরআন ২:১৫৮; ৪:১৪৭", weak: false, isPhrase: false, status: "active" },
 ]);
 
 // Classifications round -- 23 Sep 2026. The owner's own ask: an OPEN,

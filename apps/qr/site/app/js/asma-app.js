@@ -15,7 +15,9 @@
 import { ASMA_NAMES } from "./asma-data.js";
 import { collectionsFrom, extraNamesFrom, classificationsFrom, activeCollections, membershipsOfName, asmaPositionLabels, resolveAsmaEntry } from "./asma-local.js";
 import { asmaEntryDisplayName, asmaEntryMeaningText, renderAsmaXrefBlock, renderAsmaPosterHtml, renderAsmaBelongsToHtml } from "./asma-renderer.js";
-import { ensureAsmaPosterStyles, fitAsmaPosters, wireAsmaPosterRefs, asmaCitedHadith, posterHadithHref } from "./asma-poster.js";
+import { ensureAsmaPosterStyles, fitAsmaPosters, wireAsmaPosterRefs, asmaCitedHadith, posterHadithHref, setPublishedAsmaDescriptions } from "./asma-poster.js";
+import { PUBLISHED_ASMA_DESCRIPTIONS } from "./asma-published-descriptions.js";
+setPublishedAsmaDescriptions(PUBLISHED_ASMA_DESCRIPTIONS); // 2 Jan 2027: copied in from MSA at each release
 import { POSTER_SURAH_NAMES } from "./asma-poster-data.js";
 import { mountPosterWithDescriptions } from "./asma-descriptions.js";
 import { nameRootsInAyat, renderCitedAyatHtml } from "./asma-cited-ayat.js";
@@ -521,7 +523,7 @@ function openPoster(n, groupId) {
   overlayEl.scrollTop = 0;
   mountPosterWithDescriptions(overlayMount, {
     entry: e,
-    madrasahDescriptions: {}, // a madrasah's own descriptions need sign-in (QR J02)
+    madrasahDescriptions: PUBLISHED_ASMA_DESCRIPTIONS, // the madrasah's published ones, copied in at each release (2 Jan 2027)
     canEdit: false,
     renderPoster: (description) => renderAsmaPosterHtml(e, "standalone", { interactive: true, description }),
     afterRender: () => {

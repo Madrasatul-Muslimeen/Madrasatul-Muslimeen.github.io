@@ -38,7 +38,7 @@ import { mountBookmarkMenu } from "./bookmark-nav.js";
 import { ASMA_NAMES } from "./asma-data.js";
 import { startScreensaver } from "./screensaver-idle.js";
 import { renderAsmaGrid, renderAsmaDetail, renderAsmaCollectionListHtml, renderAsmaPosterHtml, asmaEntryDisplayName } from "./asma-renderer.js";
-import { fitAsmaPosters, wireAsmaPosterRefs } from "./asma-poster.js";
+import { fitAsmaPosters, wireAsmaPosterRefs, setPublishedAsmaDescriptions } from "./asma-poster.js";
 import { mountPosterWithDescriptions } from "./asma-descriptions.js";
 import { placeDialogAtHome } from "./home-window.js";
 import { renderScopedWheel, renderWheelLegend, attachScopedWheelClickHandler } from "./mastery-wheel.js";
@@ -47,7 +47,7 @@ import {
   addCollection, renameCollection, setCollectionStatus,
   addItem as asmaAddItemLocal, removeItem as asmaRemoveItemLocal, moveItem as asmaMoveItemLocal,
   updateExtraName, setExtraNameStatus, setNameOverrideBn,
-  getAsmaCollectionsDoc, saveAsmaCollections, resolveAsmaEntry, asmaDescriptionsFrom, saveAsmaDescription,
+  getAsmaCollectionsDoc, saveAsmaCollections, resolveAsmaEntry, asmaDescriptionsFrom, saveAsmaDescription, asmaDescriptionDraftsFrom, saveAsmaDescriptionDraft,
 } from "./asma-collections.js";
 import {
   renderGuideTab, renderTrackTab, renderBreakdownTab, renderWayModalShell, attachWayModalHandlers,
@@ -154,6 +154,7 @@ export function initAsmaStudyPage() {
   let asmaExtraNames = null;
   let asmaOverrides = {};
   let asmaDescriptions = {}; // 8 Oct 2026 (decision 87): the madrasah's own description per Name (nameDescriptions)
+  let asmaDescriptionDrafts = {}; // 2 Jan 2027: the Admin's unpublished drafts (nameDescriptionDrafts)
   let asmaCollectionsDocExists = false;
   let asmaCollectionsTenantId = null; // which tenant the above was loaded for
   let asmaCatCurrentId = null;
@@ -216,6 +217,8 @@ export function initAsmaStudyPage() {
       asmaExtraNames = extraNamesFrom(docData);
       asmaOverrides = overridesFrom(docData);
       asmaDescriptions = asmaDescriptionsFrom(docData);
+      asmaDescriptionDrafts = asmaDescriptionDraftsFrom(docData);
+      setPublishedAsmaDescriptions(asmaDescriptions);
     } catch (err) {
       console.warn("Couldn't read this tenant's saved Asma collections yet (showing the built-in defaults instead):", err.message);
       asmaCollectionsDocExists = false;
@@ -860,6 +863,15 @@ export function initAsmaStudyPage() {
     mountPosterWithDescriptions(posterMount, {
       entry,
       madrasahDescriptions: asmaDescriptions,
+      drafts: asmaDescriptionDrafts,
+      onSaveDraft: async (text) => {
+        const res = await safeWrite(
+          () => saveAsmaDescriptionDraft(db, { tenantId: activeTenantId, number: entry.number, text, docExists: asmaCollectionsDocExists, uid: auth.currentUser.uid }),
+          { collection: TENANT.ASMA_COLLECTIONS, docId: activeTenantId, action: "save a Name's draft description" }
+        );
+        if (res.ok) { asmaCollectionsDocExists = true; asmaDescriptionDrafts = { ...asmaDescriptionDrafts, [entry.number]: text }; }
+        return res.ok;
+      },
       canEdit: canManageAsmaCollections(),
       renderPoster: (description) => renderAsmaPosterHtml(entry, "standalone", { interactive: true, description }),
       afterRender: () => {
@@ -872,7 +884,7 @@ export function initAsmaStudyPage() {
           () => saveAsmaDescription(db, { tenantId: activeTenantId, number: entry.number, text, docExists: asmaCollectionsDocExists, uid: auth.currentUser.uid }),
           { collection: TENANT.ASMA_COLLECTIONS, docId: activeTenantId, action: "save a Name's description" }
         );
-        if (res.ok) { asmaCollectionsDocExists = true; asmaDescriptions = { ...asmaDescriptions, [entry.number]: text }; }
+        if (res.ok) { asmaCollectionsDocExists = true; asmaDescriptions = { ...asmaDescriptions, [entry.number]: text }; setPublishedAsmaDescriptions(asmaDescriptions); }
         return res.ok;
       },
     });

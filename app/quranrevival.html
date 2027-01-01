@@ -8992,11 +8992,11 @@
       reorderCollections as asmaReorderCollectionsLocal, reorderItems as asmaReorderItemsLocal, asmaPositionLabels,
       membershipsOfName as asmaMembershipsOfNameLocal,
       resolveAsmaEntry, getAsmaCollectionsDoc, saveAsmaCollections,
-      asmaDescriptionsFrom, saveAsmaDescription,
+      asmaDescriptionsFrom, saveAsmaDescription, asmaDescriptionDraftsFrom, saveAsmaDescriptionDraft,
     } from "./js/asma-collections.js";
     import { mountPosterWithDescriptions } from "./js/asma-descriptions.js";
     import { asmaEntryDisplayName, asmaEntryMeaningText, renderAsmaCollectionListHtml, renderAsmaXrefBlock, renderAsmaPosterHtml, renderAsmaBelongsToHtml } from "./js/asma-renderer.js";
-    import { fitAsmaPosters, wireAsmaPosterRefs, asmaCitedHadith } from "./js/asma-poster.js";
+    import { fitAsmaPosters, wireAsmaPosterRefs, asmaCitedHadith, setPublishedAsmaDescriptions } from "./js/asma-poster.js";
     import { wireDragReorder } from "./js/drag-reorder.js";
     import { parseAsmaRef } from "./js/asma-ref-parser.js";
     import { listEnrollmentsForPerson, programSubjectMapFromEnrollments } from "./js/course-offers.js";
@@ -10738,6 +10738,7 @@
     let asmaXCollections = null; // null until ensureAsmaXDataLoaded() runs once
     let asmaXExtraNames = null;
     let asmaXOverrides = {};
+    let asmaXDescriptionDrafts = {}; // 2 Jan 2027: the Admin's unpublished drafts (nameDescriptionDrafts)
     let asmaXDescriptions = {}; // 8 Oct 2026 (decision 87): the madrasah's own description per Name, nameDescriptions on the same document
     let asmaXOverridesEn = {}; // 30 Aug 2026: the owner's own English correction to a canonical Name's meaning
     let asmaXRefOverrides = {}; // 30 Aug 2026: the owner's own replacement/appended reference for a canonical Name
@@ -18577,6 +18578,8 @@
         asmaXOverrides = asmaOverridesFrom(docData);
         asmaXOverridesEn = asmaOverridesEnFrom(docData);
         asmaXDescriptions = asmaDescriptionsFrom(docData);
+        asmaXDescriptionDrafts = asmaDescriptionDraftsFrom(docData);
+        setPublishedAsmaDescriptions(asmaXDescriptions);
         asmaXRefOverrides = asmaRefOverridesFrom(docData);
         asmaXClassifications = asmaClassificationsFrom(docData);
       } catch (err) {
@@ -18587,6 +18590,7 @@
         asmaXOverrides = {};
         asmaXOverridesEn = {};
         asmaXDescriptions = {};
+        asmaXDescriptionDrafts = {};
         asmaXRefOverrides = {};
         asmaXClassifications = asmaClassificationsFrom(null);
       }
@@ -19315,6 +19319,15 @@
       mountPosterWithDescriptions(asmaXPosterMountEl, {
         entry,
         madrasahDescriptions: asmaXDescriptions,
+        drafts: asmaXDescriptionDrafts,
+        onSaveDraft: async (text) => {
+          const res = await safeWrite(
+            () => saveAsmaDescriptionDraft(db, { tenantId: activeTenantId, number: entry.number, text, docExists: asmaXDocExists, uid: auth.currentUser.uid }),
+            { collection: TENANT.ASMA_COLLECTIONS, docId: activeTenantId, action: "save a Name's draft description" }
+          );
+          if (res.ok) { asmaXDocExists = true; asmaXDescriptionDrafts = { ...asmaXDescriptionDrafts, [entry.number]: text }; }
+          return res.ok;
+        },
         canEdit: asmaXCanManage(),
         renderPoster: (description) => renderAsmaPosterHtml(entry, "standalone", { interactive: true, description }),
         afterRender: () => {
@@ -19328,7 +19341,7 @@
             () => saveAsmaDescription(db, { tenantId: activeTenantId, number: entry.number, text, docExists: asmaXDocExists, uid: auth.currentUser.uid }),
             { collection: TENANT.ASMA_COLLECTIONS, docId: activeTenantId, action: "save a Name's description" }
           );
-          if (res.ok) { asmaXDocExists = true; asmaXDescriptions = { ...asmaXDescriptions, [entry.number]: text }; }
+          if (res.ok) { asmaXDocExists = true; asmaXDescriptions = { ...asmaXDescriptions, [entry.number]: text }; setPublishedAsmaDescriptions(asmaXDescriptions); }
           return res.ok;
         },
       });

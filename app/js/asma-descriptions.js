@@ -10,7 +10,7 @@
 // Which source a reader sees is their own choice on this device (a convenience; nothing is lost if it is forgotten).
 // The demo the Owner saw first: https://claude.ai/artifact/EWMhkBo9rNKqCFXndmFGfy
 
-import { asmaPosterModel } from "./asma-poster.js";
+import { asmaPosterModel, fitAsmaPosters } from "./asma-poster.js";
 import { t } from "./i18n.js";
 
 export const DESCRIPTION_SOURCES = Object.freeze(["poster", "suggested", "madrasah"]);
@@ -32,6 +32,7 @@ const CSS = `
 .asma-desc-row button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #d8d2bf;background:#fff;color:#1b2a41;font:inherit;cursor:pointer}
 .asma-desc-row .asma-desc-save{background:#1b2a41;color:#fff;border-color:#1b2a41;font-weight:600}
 .asma-desc-strip ~ .ahp-standalone{width:min(94vw,calc((94vh - 230px) * 1055 / 1491))}
+.asma-desc-sources{font-size:.78rem}
 .asma-desc-strip button:focus-visible,.asma-desc-strip textarea:focus-visible{outline:2px solid #B8862F;outline-offset:2px}
 `;
 let cssDone = false;
@@ -93,7 +94,7 @@ const SOURCE_NOTES = () => ({
 });
 
 /** The strip's HTML: the three-way choice, a line saying whose words these are, and (owner/prime) ✎ Edit. */
-export function renderDescriptionStrip(choices, current, { canEdit = false } = {}) {
+export function renderDescriptionStrip(choices, current, { canEdit = false, canDraft = false } = {}) {
   const labels = SOURCE_LABELS();
   const buttons = DESCRIPTION_SOURCES.map((s) => `<button type="button" data-asma-desc-src="${s}" aria-pressed="${s === current}"${choices[s] ? "" : " disabled"}>${esc(labels[s])}</button>`).join("");
   return `<section class="asma-desc-strip" data-asma-desc-strip aria-label="${esc(t("Description"))}">
@@ -102,10 +103,13 @@ export function renderDescriptionStrip(choices, current, { canEdit = false } = {
     <p class="asma-desc-note" data-asma-desc-note>${esc(SOURCE_NOTES()[current])}</p>
     ${canEdit ? `<button type="button" class="asma-desc-edit" data-asma-desc-edit>✎ ${esc(t("Edit the madrasah's description"))}</button>
     <div class="asma-desc-editor" data-asma-desc-editor hidden>
-      <label class="asma-desc-note" for="asmaDescText">${esc(t("Start from the text shown, change it, then save. Everyone in the madrasah will see it."))}</label>
-      <textarea id="asmaDescText" data-asma-desc-text rows="6"></textarea>
-      <div class="asma-desc-row"><button type="button" class="asma-desc-save" data-asma-desc-save>${esc(t("Save for the madrasah"))}</button><button type="button" data-asma-desc-cancel>${esc(t("Cancel"))}</button></div>
+      <p class="asma-desc-note" data-asma-desc-state></p>
+      <label class="asma-desc-note" for="asmaDescText">${esc(t("Change the text, then save it as a draft or publish it. Until you publish, readers see today's description."))}</label>
+      <textarea id="asmaDescText" data-asma-desc-text rows="7"></textarea>
+      <p class="asma-desc-note asma-desc-sources" data-asma-desc-sources hidden></p>
+      <div class="asma-desc-row">${canDraft ? `<button type="button" data-asma-desc-draft>${esc(t("Save draft"))}</button>` : ""}<button type="button" class="asma-desc-save" data-asma-desc-save>${esc(t("Publish for everyone"))}</button><button type="button" data-asma-desc-cancel>${esc(t("Cancel"))}</button></div>
       <p class="asma-desc-note" data-asma-desc-status role="status"></p>
+      ${canDraft ? `<div class="asma-desc-row"><button type="button" data-asma-desc-copyqr>${esc(t("Copy published descriptions for QR"))}</button></div>` : ""}
     </div>` : ""}
   </section>`;
 }
@@ -115,12 +119,14 @@ export function renderDescriptionStrip(choices, current, { canEdit = false } = {
  * { text, source }; `afterRender()` re-fits and re-wires the poster each time it is drawn. `onSave(text)` resolves
  * true once the madrasah's description is written (I15: a failure must reach the reader, said under the box).
  */
-export function mountPosterWithDescriptions(mount, { entry, madrasahDescriptions, canEdit, renderPoster, afterRender, onSave }) {
+export function mountPosterWithDescriptions(mount, { entry, madrasahDescriptions, canEdit, renderPoster, afterRender, onSave, drafts = null, onSaveDraft = null }) {
   ensureStyles();
   let choices = descriptionChoices(entry, madrasahDescriptions);
   let current = pickDescriptionSource(choices, readDescriptionPref());
+  const canDraft = !!(canEdit && onSaveDraft);
+  let draft = String(drafts?.[entry?.number] ?? "").trim();
   function draw() {
-    mount.innerHTML = renderDescriptionStrip(choices, current, { canEdit })
+    mount.innerHTML = renderDescriptionStrip(choices, current, { canEdit, canDraft })
       + renderPoster({ text: choices[current], source: current });
     afterRender?.();
     mount.querySelectorAll("[data-asma-desc-src]").forEach((b) => b.addEventListener("click", () => {
@@ -129,13 +135,58 @@ export function mountPosterWithDescriptions(mount, { entry, madrasahDescriptions
       draw();
     }));
     const editor = mount.querySelector("[data-asma-desc-editor]");
-    mount.querySelector("[data-asma-desc-edit]")?.addEventListener("click", () => {
+    const box = mount.querySelector("[data-asma-desc-text]");
+    const stateLine = () => {
+      const el = mount.querySelector("[data-asma-desc-state]");
+      if (!el) return;
+      el.textContent = draft && draft !== choices.madrasah ? t("A draft is saved. Only you see it; readers still see today's description.")
+        : choices.madrasah ? t("Published: readers see this description.")
+        : t("Not published yet: readers see today's description.");
+    };
+    // While the Admin edits, the poster shows the text being written, marked as a draft.
+    const preview = () => {
+      const d = mount.querySelector("[data-poster-desc]");
+      if (!d || !box) return;
+      d.classList.toggle("ahp-none", !box.value.trim());
+      d.innerHTML = `<span class="ahp-tag" data-poster-desc-tag>${esc(t("Draft: only you see this"))}</span>${esc(box.value.trim() || t("Description to come."))}`;
+      fitAsmaPosters(mount);
+    };
+    mount.querySelector("[data-asma-desc-edit]")?.addEventListener("click", async () => {
       editor.hidden = false;
-      const box = mount.querySelector("[data-asma-desc-text]");
-      box.value = choices[current];
+      // Start from: the saved draft, else the published text, else the researched draft (asma-own-descriptions.js,
+      // loaded only now), else the text shown.
+      let text = draft || choices.madrasah;
+      let own = null;
+      if (canDraft) { try { own = (await import("./asma-own-descriptions.js")).OWN_DESCRIPTION_DRAFTS?.[entry?.number] ?? null; } catch { own = null; } }
+      if (!text) text = own?.text || choices[current];
+      box.value = text;
+      const src = mount.querySelector("[data-asma-desc-sources]");
+      if (src && own?.sources?.length) { src.hidden = false; src.textContent = `${t("Sources")}: ${own.sources.join("; ")}`; }
+      stateLine();
+      if (canDraft) preview();
       box.focus();
     });
-    mount.querySelector("[data-asma-desc-cancel]")?.addEventListener("click", () => { editor.hidden = true; });
+    box?.addEventListener("input", () => { if (canDraft) preview(); });
+    mount.querySelector("[data-asma-desc-cancel]")?.addEventListener("click", () => { editor.hidden = true; draw(); });
+    mount.querySelector("[data-asma-desc-draft]")?.addEventListener("click", async () => {
+      const text = box.value.trim();
+      const status = mount.querySelector("[data-asma-desc-status]");
+      status.textContent = t("Saving…");
+      const ok = await onSaveDraft(text);
+      if (!ok) { status.textContent = t("Not saved. Check the connection and try again."); return; }
+      draft = text;
+      stateLine();
+      status.textContent = t("Draft saved. Only you see it.");
+    });
+    mount.querySelector("[data-asma-desc-copyqr]")?.addEventListener("click", async () => {
+      // "Copy at each release" (Owner, 1 Jan 2027): QR has no sign-in, so the published descriptions go into QR's own
+      // file at the next release. This copies them as one block to send in the chat.
+      const status = mount.querySelector("[data-asma-desc-status]");
+      const all = Object.fromEntries(Object.entries(madrasahDescriptions ?? {}).filter(([, v]) => String(v ?? "").trim()));
+      if (choices.madrasah) all[entry.number] = choices.madrasah;
+      try { await navigator.clipboard.writeText(JSON.stringify({ qrPublishedAsmaDescriptions: all }, null, 1)); status.textContent = t("Copied. Send it in the chat; QR gets it at the next release."); }
+      catch { status.textContent = t("Could not copy here. Try again from a browser tab."); }
+    });
     mount.querySelector("[data-asma-desc-save]")?.addEventListener("click", async () => {
       const text = mount.querySelector("[data-asma-desc-text]").value.trim();
       const status = mount.querySelector("[data-asma-desc-status]");
@@ -143,6 +194,7 @@ export function mountPosterWithDescriptions(mount, { entry, madrasahDescriptions
       const ok = await onSave(text);
       if (!ok) { status.textContent = t("Not saved. Check the connection and try again."); return; }
       choices = { ...choices, madrasah: text };
+      madrasahDescriptions = { ...(madrasahDescriptions ?? {}), [entry.number]: text };
       current = text ? "madrasah" : pickDescriptionSource(choices, null);
       writeDescriptionPref(current);
       draw();
