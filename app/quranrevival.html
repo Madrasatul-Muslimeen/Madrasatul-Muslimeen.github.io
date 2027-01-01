@@ -14646,6 +14646,7 @@
           if (moved && was.stage === "wheel") renderWheel();
         }
         card.show();
+        pcBlocks?.split(false); // after show(), which redraws the card and would drop the focus
       };
       if (go === "card") {
         openAyahActionSheet(`${s}:${a}`);
@@ -14666,6 +14667,7 @@
         await navigateToAyah(s, a, "read");
         if (go === "mushaf") await scrollMushafToKey(`${s}:${a}`);
       }
+      if (go !== "card") pcBlocks?.split(); // J199 (the Owner, 1 Jan 2027): on a PC the card takes block 2's place, the reading opens on its right
       setAppReturn(t("Back to the Approach Card"), "", backToCard);
     }
     // Issue #419 -- the Read contents list's three quick buttons, same routes.
@@ -18272,7 +18274,7 @@
         { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
-      view: pcBlockView, back: pcBlockBack, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
+      view: pcBlockView, back: pcBlockBack, toList: openApproachWheel, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
       titles: { surah: () => t("Surah list"), approaches: () => ({ page: t("Read"), word: t("Word Card"), ayah: t("Ayah Card") })[pcBlockView()] ?? t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },

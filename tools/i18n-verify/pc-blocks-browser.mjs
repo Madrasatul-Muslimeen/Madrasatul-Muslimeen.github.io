@@ -65,7 +65,7 @@ async function behaviour(code, check = record) {
   check("keyboard: Enter again brings it back", (await look(page)).approaches.mode === "dock");
 
   // something above the blocks appears late (the madrasah's banner): the blocks move down, the strip stays pressable
-  const pressable = () => page.evaluate(() => [...document.querySelectorAll(".pcb-tool")].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
+  const pressable = () => page.evaluate(() => [...document.querySelectorAll(".pcb-tool:not([hidden])")].every((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }));
   const before = await pressable();
   await page.evaluate(() => { const host = document.getElementById("pcBlocks"); const d = document.createElement("div"); d.id = "lateBanner"; d.style.cssText = "height:48px;flex:0 0 auto"; host.parentElement.insertBefore(d, host); });
   await page.waitForTimeout(200);
@@ -254,6 +254,117 @@ async function approachCard(edits = null, check = record) {
     await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(300); await slice(1); await page.waitForTimeout(400); c = await card();
     check(`${at}: narrower than 1100 it opens over the page`, c.over && !c.on, c);
     await ctx.close();
+  }
+}
+
+// The Owner, 1 Jan 2027 (QR Lead 42's chat): a reading view chosen on the Approach Card folds the Approaches list to its bar at the top left,
+// the card takes the second block and the reading opens on the right of it.
+async function reading(edits = null, check = record) {
+  for (const [w, h, lang] of edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1920, 1080, "bn"], [1100, 700, "en"]]) {
+    const at = `reading ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+    page.setDefaultTimeout(6000);
+    const see = () => page.evaluate(() => {
+      const R = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), w: Math.round(r.width), r: Math.round(r.right) }; };
+      const b = (id) => document.querySelector(`[data-pcb="${id}"]`), list = document.querySelector("[data-pcb-list]"), num = (id) => b(id).querySelector(".pcb-num").textContent.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
+      const c = b("wheel").querySelector(".ac");
+      return { surah: R(b("surah")), card: R(b("wheel")), read: R(b("approaches")), nums: [num("surah"), num("wheel"), num("approaches")].join(""), chip: list && !list.hidden && list.getBoundingClientRect().height > 30 ? list.textContent : "", chipX: list ? Math.round(list.getBoundingClientRect().x) : -1,
+        cardOn: !!c && c.getBoundingClientRect().height > 200, page: !!b("approaches").querySelector("#readView:not([hidden])"), ways: !!b("approaches").querySelector(".ways-list")?.getBoundingClientRect().height, vw: innerWidth, sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const press = async (sel) => { await page.evaluate((q) => document.querySelector(q)?.click(), sel); await page.waitForTimeout(900); };
+    const openCard = async () => { await page.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(600); };
+    const view = async (name) => { await press('.ac [data-ac-panel="action"][aria-expanded="false"]'); await press(`.ac [data-ac-act="go:${name}"]`); await page.waitForTimeout(600); };
+    await openCard();
+    const before = await see();
+    check(`${at}: with the card open the places are the usual ones`, before.nums === "132" && !before.chip && before.read.r < before.card.x, before);
+    for (const name of ["read", "mushaf", "printed"]) {
+      await view(name);
+      const s = await see();
+      if (process.env.SHOT_DIR && !edits) await page.screenshot({ path: `${process.env.SHOT_DIR}/split-${name}-${lang}-${w}.png` });
+      check(`${at} ${name}: card in place 2, reading on its right in place 3`, s.cardOn && s.page && s.nums === "123" && s.surah.r < s.card.x && s.card.r < s.read.x && s.read.r <= s.vw && s.sideways <= 0, s);
+      check(`${at} ${name}: the Approaches list is a bar at the top left`, !!s.chip && s.chipX <= 24 && !s.ways, s);
+      check(`${at} ${name}: the reading has more room than the card`, s.read.w > s.card.w, [s.card.w, s.read.w]);
+      await press("#ayahCardBackPill [data-ayah-card-back]");
+      const n = await see();
+      check(`${at} ${name}: Back to the Approach Card gives the usual places`, n.cardOn && n.nums === "132" && !n.chip && n.read.r < n.card.x, n);
+    }
+    await view("read"); await press("[data-pcb-list]");
+    let s = await see();
+    check(`${at}: the Approaches bar brings the list back, the card staying`, s.cardOn && s.ways && !s.chip && s.nums === "132" && s.read.r < s.card.x, s);
+    await view("read"); await press(act("approaches", "back"));
+    s = await see();
+    check(`${at}: the reading's ← brings the list back too`, s.cardOn && s.ways && !s.chip && s.nums === "132", s);
+    await view("read"); await press('.ac [data-ac-act="leave"]');
+    s = await see();
+    check(`${at}: closing the card ends it: the usual places`, !s.cardOn && !s.chip && s.nums === "132" && s.read.r < s.card.x, s);
+    // the chip's state, and the keyboard back on the card
+    await openCard(); await view("read");
+    const chip = await page.evaluate(() => document.querySelector("[data-pcb-list]").getAttribute("aria-expanded"));
+    await press("[data-pcb-list]");
+    check(`${at}: the bar says it is folded, and pressing it puts the keyboard on the card`, chip === "false" && await page.evaluate(() => !!document.activeElement?.closest('[data-pcb="wheel"] .ac')), chip);
+    await view("read"); await press("#ayahCardBackPill [data-ayah-card-back]");
+    check(`${at}: Back puts the keyboard on the card`, await page.evaluate(() => !!document.activeElement?.closest('[data-pcb="wheel"] .ac')));
+    // its own widths: dragging them here leaves the usual ones as they were
+    const kept = () => page.evaluate(() => [localStorage.getItem("mmsa-pc-blocks-v1"), localStorage.getItem("mmsa-pc-blocks-split-v1")]);
+    await view("read");
+    const k0 = await kept(), q = await see();
+    await drag(page, q.card.r - 3, 500, 50, 0);
+    const k1 = await kept(), q1 = await see();
+    const cols = (k) => JSON.stringify(JSON.parse(k || "null")?.cols);
+    check(`${at}: a width dragged beside the card is kept apart, the usual widths untouched`, q1.card.w > q.card.w + 30 && k1[1] !== k0[1] && cols(k1[0]) === '{"surah":0.25,"approaches":0.25,"wheel":0.5}' && !k1[0]?.includes("splitCols"), [q.card.w, q1.card.w, k0, k1]);
+    // narrower than the blocks ends it, and widening again does not bring it back
+    await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(500);
+    await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(900);
+    s = await see();
+    check(`${at}: a window under 1100 ends it`, !s.chip && s.nums === "132", s);
+    await ctx.close();
+    // opened while already reading: the page stays after Back, and the places still go back
+    {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(6000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await tap('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="2"]'); await p.waitForTimeout(900);
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(900);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap('.ac [data-ac-act="go:mushaf"]');
+      await p.waitForSelector("#ayahCardBackPill [data-ayah-card-back]", { timeout: 20000 }); await p.waitForTimeout(500); // the view has opened, then its way back
+      await tap("#ayahCardBackPill [data-ayah-card-back]");
+      const n = await p.evaluate(() => ({ card: !!document.querySelector('[data-pcb="wheel"] .ac'), page: !!document.querySelector('[data-pcb="approaches"] #readView:not([hidden])'), chip: !document.querySelector("[data-pcb-list]").hidden, left: document.querySelector('[data-pcb="approaches"]').getBoundingClientRect().x < document.querySelector('[data-pcb="wheel"]').getBoundingClientRect().x }));
+      check(`${at}: over a page already open, Back still gives the usual places`, n.card && n.page && !n.chip && n.left, n);
+      await b.ctx.close();
+    }
+    // a longer unit comes back as it was, by each way out
+    for (const [way, go] of [["Back to the Approach Card", "#ayahCardBackPill [data-ayah-card-back]"], ["the reading's ←", act("approaches", "back")], ["the Approaches bar", "[data-pcb-list]"]]) {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(6000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await p.evaluate(() => { const e = document.getElementById("unitTypeSelect"); e.value = "surah"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await p.waitForTimeout(700);
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(700);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap('.ac [data-ac-act="go:mushaf"]'); await p.waitForTimeout(700);
+      await tap(go);
+      const unit = await p.evaluate(() => document.getElementById("unitTypeSelect").value);
+      check(`${at}: a whole sūrah is still chosen after the way out by ${way}`, unit === "surah", unit);
+      await b.ctx.close();
+    }
+    // a Note already open in block 3 keeps its words and its place
+    {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(8000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(700);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap("#tabNoteBtn");
+      await p.waitForSelector("#noteOpener:not([hidden])");
+      await p.waitForFunction(() => document.querySelector("#noteOpener iframe").contentDocument?.querySelector("[data-edit-body]"), null, { timeout: 20000 }).catch(() => {});
+      await p.evaluate(() => { const d = document.querySelector("#noteOpener iframe").contentWindow; d.__mark = 7; const t = d.document.querySelector("[data-edit-body]"); t.focus(); d.document.execCommand("insertText", false, "Bismillah typed"); });
+      const note = () => p.evaluate(() => { const n = document.getElementById("noteOpener"), d = n.querySelector("iframe").contentWindow, r = n.getBoundingClientRect(), c = document.querySelector('[data-pcb="wheel"] .pcb-body').getBoundingClientRect();
+        return { open: !n.hidden && r.width > 0, mark: d.__mark ?? 0, text: !!d.document.querySelector("[data-edit-body]")?.textContent.includes("Bismillah typed"), over: Math.abs(r.x - c.x) <= 10 && Math.abs(r.right - c.right) <= 10, x: Math.round(r.x), place: document.querySelector('[data-pcb="wheel"] .pcb-num').textContent.replace(/[০-৯]/g, (z) => "০১২৩৪৫৬৭৮৯".indexOf(z)) }; });
+      await tap('.ac [data-ac-act="go:read"]'); await p.waitForTimeout(700);
+      const during = await note();
+      check(`${at}: an open Note keeps its words and moves with block 3 to place 2`, during.open && during.mark === 7 && during.text && during.over && during.place === "2", during);
+      await tap("[data-pcb-list]");
+      const after = await note();
+      check(`${at}: and again when the places go back`, after.open && after.mark === 7 && after.text && after.over && after.place === "3", after);
+      await b.ctx.close();
+    }
   }
 }
 
@@ -579,6 +690,7 @@ async function map(edits = null, check = record) {
 
 if (process.argv.includes("--map") && !process.argv.includes("--prove")) { await map(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--acts") && !process.argv.includes("--prove")) { await actions(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
+if (process.argv.includes("--reading")) { await reading(); console.log(`\n${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--look")) { await pages(); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--prove") && process.argv.includes("--map")) { // one break at a time, in the served copy only
   const F = (f) => fs.readFileSync(f, "utf8"), jm = F("app/journey-map.html"), html = F("app/quranrevival.html"), tray = F("app/js/journey-tray.js");
@@ -647,13 +759,13 @@ if (process.argv.includes("--prove") && process.argv.includes("--acts")) { // on
 if (process.argv.includes("--prove")) {
   const M = [
     ["a drag counts as a click", "if (far) save(); else if (!cancelled) toggleMin(id);", "toggleMin(id);", "bar drag:"],
-    ["the others keep their width on a collapse", 'docked = IDS.filter((id) => state.blocks[id].mode === "dock");\n    const w', 'docked = [...IDS];\n    const w', "collapse: the other two"],
+    ["the others keep their width on a collapse", 'docked = ids.filter((id) => state.blocks[id].mode === "dock");\n    strip', 'docked = [...ids];\n    strip', "collapse: the other two"],
     ["scroll is not kept", "function giveScroll(id) {", "function giveScroll(id) { return;", "way back:"],
     ["elements are not moved back", "for (const id of IDS) homes[id].replaceWith(els[id]);", "", "narrower than 1100"],
     ["the shared side pops the block out", "if (!other) {", "if (true) {", "side:"],
-    ["nothing is remembered", "localStorage.setItem(KEY, JSON.stringify(state))", "void 0", "kept:"],
+    ["nothing is remembered", "localStorage.setItem(KEY, JSON.stringify(rest));", "", "kept:"],
     ["a late banner is not noticed", "seen.observe(strip); seen.observe(host);\n", "seen.observe(strip); return;\n", "late banner:"],
-    ["reset leaves the modes", "function reset() { state = freshState();", "function reset() { state.cols = { ...DEFAULT_COLS };", "Reset layout"],
+    ["reset leaves the modes", "function reset() { state = { ...freshState(), splitCols: { ...SPLIT_COLS } };", "function reset() { state.cols = { ...DEFAULT_COLS };", "Reset layout"],
   ];
   let bad = 0;
   const run = async ([name, from, to, want]) => {
@@ -667,7 +779,7 @@ if (process.argv.includes("--prove")) {
     for (const [name, key, src, from, to, want] of [
       ["the card is not put in the block", "page", PAGE, 'pcBlocks?.cover("wheel") ?? null', "null", "card en 1366: a slice"],
       ["the list keeps the old language", "page", PAGE, "pcBlocks.relayout(); renderReadContents();", "", "card en 1366: a language change"],
-      ["the wheel is not given back", "blocks", SRC, "    c.remove(); if (on)", "    if (on)", "card en 1366: Back gives"],
+      ["the wheel is not given back", "blocks", SRC, "c.remove(); if (id", "if (id", "card en 1366: Back gives"],
     ]) {
       const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await approachCard({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
       const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
@@ -692,11 +804,23 @@ if (process.argv.includes("--prove")) {
       const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 3).join(" | ")}`); if (!hit) bad++;
     } }));
   }
+  { // J199, 1 Jan 2027: the card in place 2, the reading in place 3
+    const PAGE = fs.readFileSync("app/quranrevival.html", "utf8");
+    for (const [name, key, src, from, to, want] of [
+      ["a reading view does not move the card", "page", PAGE, 'if (go !== "card") pcBlocks?.split();', "", "card in place 2"],
+      ["the way back keeps the card in place 2", "page", PAGE, "pcBlocks?.split(false);", "", "Back to the Approach Card gives"],
+      ["the list bar does nothing", "blocks", SRC, "splitOn = false; toList(); label(); layout();", "", "the Approaches bar brings"],
+    ]) {
+      const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await reading({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
+      const hit = failed.some((f) => f.includes(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
+    }
+  }
   if (process.argv.includes("--pages")) { await browser.close(); process.exit(bad ? 1 : 0); }
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < M.length; i += 3) await run(M[i]); })); // three at a time
   await browser.close(); process.exit(bad ? 1 : 0);
 }
 await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes(), approachCard().catch((e) => record("the card ran to its end", false, String(e).split("\n")[0])), pages().catch((e) => record("the pages ran to their end", false, String(e).split("\n")[0]))]);
+await reading().catch((e) => record("the reading places ran to their end", false, String(e).split("\n")[0]));
 await browser.close();
 console.log(`\n==== PC blocks: ${passed} passed, ${failed.length} failed ====`);
 process.exit(failed.length ? 1 : 0);
