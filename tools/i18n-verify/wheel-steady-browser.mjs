@@ -38,6 +38,7 @@ async function beside(w, from, to) {
   await page.waitForSelector('[data-pcb="wheel"] #wheelContainer .wheel-seg[data-key]', { timeout: 25000 }); await page.waitForTimeout(700);
   const press = async (sel) => { await page.evaluate((q) => document.querySelector(q).click(), sel); await page.waitForTimeout(700); };
   await page.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(700);
+  if (await page.evaluate(() => !document.querySelector(".ac") && !!document.querySelector("#approachLockHost .al-veil"))) { console.log("  (QuranRevival keeps this Approach locked: no card to open a reading beside)"); await ctx.close(); return; }
   await press('.ac [data-ac-panel="action"][aria-expanded="false"]'); await press('.ac [data-ac-act="go:read"]');
   check(`${w}px wide, the reading beside the card: it is there`, await page.evaluate(() => !document.querySelector("[data-pcb-list]").hidden));
   const steady = async (what, sels) => {
