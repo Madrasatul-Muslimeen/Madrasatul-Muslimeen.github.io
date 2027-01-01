@@ -28,7 +28,9 @@ const brief = read("CLAUDE.md");
 // name is still checked: the path, held-branch, wiring-commit and CHANGELOG
 // checks read BOTH files. Only the milestone-line check reads CLAUDE.md alone,
 // because the current milestone lives there.
-const briefAndHistory = brief + "\n" + read("docs/governance/brief-history.md");
+// 2 Jan 2027: the standing lessons, the file table and the recorded decisions moved out too; they are still the brief.
+const briefAndHistory = [brief, ...["brief-history", "standing-lessons", "repository-files", "recorded-decisions"]
+  .map((n) => read(`docs/governance/${n}.md`))].join("\n");
 const changelog = read("CHANGELOG.md");
 
 let passed = 0, failed = 0;
