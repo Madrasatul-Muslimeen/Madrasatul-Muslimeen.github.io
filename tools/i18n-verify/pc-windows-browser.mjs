@@ -1,4 +1,4 @@
-// PCF MSA J199 W1 -- a ✕ on every block and the strip's Windows menu (js/pc-blocks.js). Run from the repository root with serve.js on :8080.
+// PCF MSA J199 W1 and W2 -- a ✕ on every block, the strip's Windows menu, and several windows at once (js/pc-blocks.js). Run from the repository root with serve.js on :8080.
 // Expected values are written by hand from the Owner's words of 1 Jan 2027 ("Enable a cross button in all blocks").
 //   node tools/i18n-verify/pc-windows-browser.mjs [--shots DIR] [--prove]
 import fs from "node:fs";
@@ -86,7 +86,7 @@ async function run(code = null, check = record) {
     // a Note: ✕ presses the Note's own close
     await page.evaluate(() => document.getElementById("tabNoteBtn").click()); await page.waitForSelector("#noteOpener:not([hidden])"); await page.waitForTimeout(1200);
     await page.evaluate(() => document.querySelector("#noteOpener .no-close").addEventListener("click", () => { window.__ownClose = (window.__ownClose ?? 0) + 1; }, true));
-    await press(X("wheel"));
+    await press('.pcb-block[data-win] [data-pcb-do="close"]'); // W2: with the card in block 3 the Note is in a window of its own
     const note = await page.evaluate(() => ({ own: window.__ownClose ?? 0, open: !!document.querySelector("#noteOpener")?.getClientRects().length }));
     s = await see(page);
     check(`${at}: ✕ over a Note is the Note's own close, and the block stays`, note.own === 1 && !note.open && s.wheel.shown && s.card, [note, s]);
@@ -101,8 +101,86 @@ async function run(code = null, check = record) {
   }
 }
 
-if (!process.argv.includes("--prove")) await run();
+// W2: several acts at once. "Enable opening multiple blocks ... and enable the selected one to appear on top."
+async function several(code = null, check = record) {
+  for (const [w, h, lang] of code ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"], [1920, 1080, "en"]]) {
+    const at = `W2 ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code });
+    page.setDefaultTimeout(8000);
+    const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+    const state = () => page.evaluate(() => {
+      const one = (sel) => { const e = document.querySelector(sel); if (!e || !e.getClientRects().length || getComputedStyle(e).visibility === "hidden") return null;
+        const r = e.getBoundingClientRect(), f = [...document.querySelectorAll(".pcb-block[data-win]")].find((x) => { const k = x.querySelector(".pcb-body").getBoundingClientRect(); return Math.abs(k.y - r.y) <= 2 && Math.abs(k.x + 8 - r.x) <= 3; });
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { win: f?.dataset.pcb ?? "", z: Number(getComputedStyle(e).zIndex), front: !!hit && e.contains(hit), x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) }; };
+      const frames = [...document.querySelectorAll(".pcb-block[data-win]")].map((f) => { const r = f.getBoundingClientRect(); return { id: f.dataset.pcb, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), mode: f.dataset.mode }; });
+      return { note: one("#noteOpener"), sheet: one("#writingSheet"), pane: one("#readNotePane"), card: !!document.querySelector('[data-pcb="wheel"] .ac')?.getClientRects().length, frames, mark: document.querySelector("#noteOpener iframe")?.contentWindow.__mark ?? 0, focus: document.activeElement?.closest?.(".pcb-block")?.dataset.pcb ?? "" };
+    });
+    const press = async (sel) => { await page.evaluate((q) => document.querySelector(q).click(), sel); await page.waitForTimeout(700); };
+    await press("#tabNoteBtn"); await page.waitForSelector("#noteOpener:not([hidden])"); await page.waitForTimeout(1500);
+    await page.evaluate(() => { document.querySelector("#noteOpener iframe").contentWindow.__mark = 5; });
+    await press("#tabWritingBtn"); await page.waitForSelector("#writingSheet"); await page.waitForTimeout(900);
+    let s = await state();
+    check(`${at}: a second thing opens in a window, the first stays where it was and in sight`, !!s.note && !!s.sheet && !s.note.win && !!s.sheet.win && s.frames.length === 1 && s.sheet.front, s);
+    await page.evaluate(() => document.querySelector('[data-pcb="approaches"] .ways-list [data-key]').click()); await page.waitForTimeout(900); s = await state();
+    check(`${at}: the card takes block 3 and both acts are windows in sight, the note's frame not reloaded`, s.card && !!s.note?.win && !!s.sheet?.win && s.frames.length === 2 && s.mark === 5, s);
+    // pressing one brings it to the front
+    const frame = (id) => s.frames.find((f) => f.id === id);
+    const n = s.note.win, sh = s.sheet.win;
+    // a side of each that the other window does not cover (the windows open a step apart)
+    const side = (id) => { const f = frame(id), o = s.frames.find((x) => x.id !== id); return [f.x < o.x ? f.x + 2 : f.x + f.w - 2, f.y + f.h / 2]; };
+    await page.mouse.click(...side(n)); await page.waitForTimeout(300); s = await state();
+    check(`${at}: the pressed window is on top`, !!s.note && !!s.sheet && s.note.z > s.sheet.z, s);
+    await page.mouse.click(...side(sh)); await page.waitForTimeout(300); s = await state();
+    check(`${at}: and then the other one`, s.sheet.z > s.note.z && s.sheet.front, s);
+    // resize by a corner, full screen, fold, back
+    const f0 = s.frames.find((f) => f.id === sh);
+    await page.mouse.move(f0.x + f0.w - 6, f0.y + f0.h - 6); await page.mouse.down(); await page.mouse.move(f0.x + f0.w - 66, f0.y + f0.h - 46, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(400); s = await state();
+    const f1 = s.frames.find((f) => f.id === sh);
+    check(`${at}: a window is resized from its corner, the act with it`, f1.w < f0.w - 30 && Math.abs(s.sheet.w - (f1.w - 16)) <= 3, [f0, f1, s.sheet]);
+    await page.click(`[data-pcb="${sh}"] [data-pcb-do="full"]`); await page.waitForTimeout(500); s = await state();
+    check(`${at}: ⛶ gives a window the screen`, s.frames.find((f) => f.id === sh).w >= w - 2 && s.sheet.front, s);
+    await page.click(`[data-pcb="${sh}"] [data-pcb-do="full"]`); await page.waitForTimeout(400);
+    await page.click(`[data-pcb="${sh}"] [data-pcb-do="min"]`); await page.waitForTimeout(500); s = await state();
+    check(`${at}: – folds a window to its name at the top`, !s.sheet && s.frames.find((f) => f.id === sh).mode === "min" && s.frames.find((f) => f.id === sh).y < 200 && !!s.note, s);
+    await page.click(`[data-pcb="${sh}"] .pcb-title`); await page.waitForTimeout(500); s = await state();
+    check(`${at}: pressing the name brings it back`, !!s.sheet && s.frames.find((f) => f.id === sh).mode === "float", s);
+    // the Windows menu lists each open window; Enter on one brings it forward
+    await page.focus("[data-pcb-windows]"); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
+    const items = await page.evaluate(() => [...document.querySelectorAll(".pcb-menu button")].map((b) => b.textContent));
+    check(`${at}: Windows lists the blocks and both open windows`, items.length === 5, items);
+    await page.keyboard.press("End"); await page.keyboard.press("Enter"); await page.waitForTimeout(500); s = await state();
+    check(`${at}: and an entry gives that window the focus`, !!s.focus && s.frames.some((f) => f.id === s.focus), s.focus);
+    // an unsaved note: ✕ on its window is the note's own close
+    await page.evaluate(() => document.querySelector("#noteOpener .no-close").addEventListener("click", () => { window.__ownClose = (window.__ownClose ?? 0) + 1; }, true));
+    // narrower and wide again
+    await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(700); const narrow = await state();
+    await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(900); s = await state();
+    check(`${at}: a narrower window gives each act its own window, and wide again nothing is lost`, narrow.frames.length === 0 && s.mark === 5 && !!s.note && !!s.sheet, [narrow, s]);
+    // Esc takes one at a time, the front one first
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press("Escape"); await page.waitForTimeout(800); const one = await state();
+    await page.evaluate(() => document.activeElement?.blur()); await page.keyboard.press("Escape"); await page.waitForTimeout(800); const two = await state();
+    check(`${at}: Esc closes the acts one at a time`, [one.note, one.sheet].filter(Boolean).length === 1 && !two.note && !two.sheet && two.frames.length === 0, [one, two]);
+    check(`${at}: no page errors`, errors.length === 0, errors);
+    await ctx.close();
+  }
+}
+
+if (!process.argv.includes("--prove")) { await run(); await several(); }
 else {
+  const edits2 = [
+    ["the second act covers the first", "if (!spec.block && (piles.wheel.length || winIds.length)) openWin(el); else", "", "a second thing opens in a window"],
+    ["the card covers the act", "stepOut(); piles.wheel = [CARD];", "piles.wheel = [...piles.wheel.filter((x) => x !== CARD), CARD];", "both acts are windows in sight"],
+    ["a press does not raise a window", "el.addEventListener(\"pointerdown\", () => raise(id), true);", "", "and then the other one"],
+  ];
+  for (const [name, a, b, want] of edits2) {
+    if (!SRC.includes(a)) { record(`prove: ${name} anchor`, false, a); continue; }
+    const saved = [passed, failed]; passed = 0; failed = [];
+    await several(SRC.replace(a, b), record).catch((e) => failed.push(`threw: ${e.message.slice(0, 80)}`));
+    const got = [...failed]; [passed, failed] = saved;
+    record(`prove: ${name} is caught`, got.some((n) => n.includes(want) || n.startsWith("threw")), got);
+  }
   const edits = [
     ["closed is not kept", 'm === "min" || m === "closed" || ok(m)', 'm === "min" || ok(m)', "closed is kept after a reload"],
     ["a closed block is not opened again by a page", 'if (seenView) reopen("approaches");', "", "a surah pressed brings block 2 back"],
