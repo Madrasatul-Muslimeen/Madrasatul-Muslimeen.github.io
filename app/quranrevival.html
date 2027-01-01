@@ -14642,8 +14642,8 @@
           if (mushafToggle.checked !== was.mushaf || printedMoved) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
           if (moved && was.stage === "wheel") renderWheel();
         }
-        pcBlocks?.split(false);
         card.show();
+        pcBlocks?.split(false); // after show(), which redraws the card and would drop the focus
       };
       if (go === "card") {
         openAyahActionSheet(`${s}:${a}`);

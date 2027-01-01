@@ -297,7 +297,60 @@ async function reading(edits = null, check = record) {
     await view("read"); await press('.ac [data-ac-act="leave"]');
     s = await see();
     check(`${at}: closing the card ends it: the usual places`, !s.cardOn && !s.chip && s.nums === "132" && s.read.r < s.card.x, s);
+    // the chip's state, and the keyboard back on the card
+    await openCard(); await view("read");
+    const chip = await page.evaluate(() => document.querySelector("[data-pcb-list]").getAttribute("aria-expanded"));
+    await press("[data-pcb-list]");
+    check(`${at}: the bar says it is folded, and pressing it puts the keyboard on the card`, chip === "false" && await page.evaluate(() => !!document.activeElement?.closest('[data-pcb="wheel"] .ac')), chip);
+    await view("read"); await press("#ayahCardBackPill [data-ayah-card-back]");
+    check(`${at}: Back puts the keyboard on the card`, await page.evaluate(() => !!document.activeElement?.closest('[data-pcb="wheel"] .ac')));
+    // its own widths: dragging them here leaves the usual ones as they were
+    const kept = () => page.evaluate(() => [localStorage.getItem("mmsa-pc-blocks-v1"), localStorage.getItem("mmsa-pc-blocks-split-v1")]);
+    await view("read");
+    const k0 = await kept(), q = await see();
+    await drag(page, q.card.r - 3, 500, 50, 0);
+    const k1 = await kept(), q1 = await see();
+    const cols = (k) => JSON.stringify(JSON.parse(k || "null")?.cols);
+    check(`${at}: a width dragged beside the card is kept apart, the usual widths untouched`, q1.card.w > q.card.w + 30 && k1[1] !== k0[1] && cols(k1[0]) === '{"surah":0.25,"approaches":0.25,"wheel":0.5}' && !k1[0]?.includes("splitCols"), [q.card.w, q1.card.w, k0, k1]);
+    // narrower than the blocks ends it, and widening again does not bring it back
+    await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(500);
+    await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(900);
+    s = await see();
+    check(`${at}: a window under 1100 ends it`, !s.chip && s.nums === "132", s);
     await ctx.close();
+    // a longer unit comes back as it was, by each way out
+    for (const [way, go] of [["Back to the Approach Card", "#ayahCardBackPill [data-ayah-card-back]"], ["the reading's ←", act("approaches", "back")], ["the Approaches bar", "[data-pcb-list]"]]) {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(6000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await p.evaluate(() => { const e = document.getElementById("unitTypeSelect"); e.value = "surah"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await p.waitForTimeout(700);
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(700);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap('.ac [data-ac-act="go:mushaf"]'); await p.waitForTimeout(700);
+      await tap(go);
+      const unit = await p.evaluate(() => document.getElementById("unitTypeSelect").value);
+      check(`${at}: a whole sūrah is still chosen after the way out by ${way}`, unit === "surah", unit);
+      await b.ctx.close();
+    }
+    // a Note already open in block 3 keeps its words and its place
+    {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(8000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(700);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap("#tabNoteBtn");
+      await p.waitForSelector("#noteOpener:not([hidden])");
+      await p.waitForFunction(() => document.querySelector("#noteOpener iframe").contentDocument?.querySelector("[data-edit-body]"), null, { timeout: 20000 }).catch(() => {});
+      await p.evaluate(() => { const d = document.querySelector("#noteOpener iframe").contentWindow; d.__mark = 7; const t = d.document.querySelector("[data-edit-body]"); t.focus(); d.document.execCommand("insertText", false, "Bismillah typed"); });
+      const note = () => p.evaluate(() => { const n = document.getElementById("noteOpener"), d = n.querySelector("iframe").contentWindow, r = n.getBoundingClientRect(), c = document.querySelector('[data-pcb="wheel"] .pcb-body').getBoundingClientRect();
+        return { open: !n.hidden && r.width > 0, mark: d.__mark ?? 0, text: !!d.document.querySelector("[data-edit-body]")?.textContent.includes("Bismillah typed"), over: Math.abs(r.x - c.x) <= 10 && Math.abs(r.right - c.right) <= 10, x: Math.round(r.x), place: document.querySelector('[data-pcb="wheel"] .pcb-num').textContent.replace(/[০-৯]/g, (z) => "০১২৩৪৫৬৭৮৯".indexOf(z)) }; });
+      await tap('.ac [data-ac-act="go:read"]'); await p.waitForTimeout(700);
+      const during = await note();
+      check(`${at}: an open Note keeps its words and moves with block 3 to place 2`, during.open && during.mark === 7 && during.text && during.over && during.place === "2", during);
+      await tap("[data-pcb-list]");
+      const after = await note();
+      check(`${at}: and again when the places go back`, after.open && after.mark === 7 && after.text && after.over && after.place === "3", after);
+      await b.ctx.close();
+    }
   }
 }
 

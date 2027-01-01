@@ -28,6 +28,7 @@ import { inPageWindow } from "./home-window.js";
 import { collapseWindow, restoreWindow } from "./minimise.js";
 
 const KEY = "mmsa-pc-blocks-v1";
+const SPLIT_KEY = "mmsa-pc-blocks-split-v1"; // the widths while a reading is open beside the card: their own, so the usual ones are not touched
 export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
 const IDS = ["surah", "approaches", "wheel"];
 const DEFAULT_COLS = { surah: 0.25, approaches: 0.25, wheel: 0.5 };
@@ -151,14 +152,14 @@ ${handleCss("pcb-h")}
 `;
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, mapCols: { ...MAP_COLS }, splitCols: { ...SPLIT_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
+const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, mapCols: { ...MAP_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
 
 /** The kept layout, checked field by field: anything missing or damaged falls back to the opening layout. */
 export function readLayout(raw) {
   const s = freshState();
   let k; try { k = JSON.parse(raw || "null"); } catch { return s; }
   if (!k || typeof k !== "object") return s;
-  for (const c of ["cols", "pageCols", "mapCols", "splitCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
+  for (const c of ["cols", "pageCols", "mapCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
   for (const id of IDS) {
     const b = k.blocks?.[id]; if (!b) continue;
     const rect = b.rect && [b.rect.x, b.rect.y, b.rect.w, b.rect.h].every(Number.isFinite) ? { x: b.rect.x, y: b.rect.y, w: b.rect.w, h: b.rect.h } : null;
@@ -166,6 +167,12 @@ export function readLayout(raw) {
     s.blocks[id] = { rect, back: ok(b.back) ? b.back : "dock", mode: b.mode === "min" || ok(b.mode) ? b.mode : "dock" };
   }
   return s;
+}
+
+/** The kept widths beside the card, or the opening ones when missing or damaged. */
+export function readSplitCols(raw) {
+  let k; try { k = JSON.parse(raw || "null"); } catch { k = null; }
+  return IDS.every((id) => Number.isFinite(k?.[id]) && k[id] > 0) ? Object.fromEntries(IDS.map((id) => [id, k[id]])) : { ...SPLIT_COLS };
 }
 
 /** Widths of the blocks in their places: `room` shared by their fractions, none below its minimum while there is room. */
@@ -201,13 +208,18 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   const places = () => (splitOn && view() && !top("approaches") ? SPLIT_ORDER : IDS);
   const colsKey = () => (top("approaches") ? "mapCols" : places() === SPLIT_ORDER ? "splitCols" : view() ? "pageCols" : "cols");
   const mins = () => (places() === SPLIT_ORDER ? SPLIT_MIN : MIN_W);
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
+  const save = () => {
+    try { const { splitCols, ...rest } = state; localStorage.setItem(KEY, JSON.stringify(rest)); localStorage.setItem(SPLIT_KEY, JSON.stringify(splitCols)); } catch { /* not remembered */ }
+  };
+  const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  /** The keyboard lands on the card again once the places go back. */
+  const focusCard = () => parts.wheel.body.querySelector(".pcb-cover [data-ac-select]")?.focus({ preventScroll: true });
 
   function build() {
     const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
     host = document.createElement("div"); host.id = "pcBlocks";
     strip = document.createElement("div"); strip.className = "pcb-strip";
-    strip.innerHTML = `<button type="button" class="pcb-tool pcb-list" data-pcb-list hidden></button><button type="button" class="pcb-tool" data-pcb-screen></button><button type="button" class="pcb-tool" data-pcb-reset></button>`;
+    strip.innerHTML = `<button type="button" class="pcb-tool pcb-list" data-pcb-list aria-expanded="false" hidden></button><button type="button" class="pcb-tool" data-pcb-screen></button><button type="button" class="pcb-tool" data-pcb-reset></button>`;
     host.appendChild(strip);
     IDS.forEach((id, i) => {
       const el = document.createElement("section");
@@ -227,7 +239,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       host.appendChild(el);
     });
     strip.querySelector("[data-pcb-reset]").addEventListener("click", reset);
-    strip.querySelector("[data-pcb-list]").addEventListener("click", () => { splitOn = false; toList(); label(); layout(); });
+    strip.querySelector("[data-pcb-list]").addEventListener("click", () => { splitOn = false; toList(); label(); layout(); focusCard(); });
     strip.querySelector("[data-pcb-screen]").addEventListener("click", () => {
       // A page may not fill the screen without a press, so this button does it (the blocks already fill the window).
       const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
@@ -262,7 +274,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
 
   function enter() {
     if (!host) build();
-    state ??= readLayout((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
+    state ??= { ...readLayout(load(KEY)), splitCols: readSplitCols(load(SPLIT_KEY)) };
     on = true;
     for (const id of IDS) {
       homes[id] ??= document.createComment(`pc-blocks: ${id}`);
@@ -319,7 +331,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     raise(id); setMode(id, "float"); save();
   }
   function toggleFull(id) { full = full === id ? null : id; label(); layout(); }
-  function reset() { state = freshState(); full = null; order = [...IDS]; label(); layout(); save(); }
+  function reset() { state = { ...freshState(), splitCols: { ...SPLIT_COLS } }; full = null; order = [...IDS]; label(); layout(); save(); }
 
   /** A press on the title bar: moved = pop out and move; not moved = collapse, or back to where it was. */
   function pressBar(e, id) {
@@ -549,8 +561,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
 
   /** The places while a reading view chosen on the card is open; only over a lent card in block 3. */
   function split(want = true) {
+    const was = splitOn;
     splitOn = !!want && on && !!parts.wheel.body.querySelector(":scope > .pcb-cover");
-    if (on) { label(); layout(); }
+    if (on) { label(); layout(); if (was && !splitOn) focusCard(); }
   }
 
   mq.addEventListener("change", sync);
