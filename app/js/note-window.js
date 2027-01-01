@@ -270,6 +270,7 @@ export function createNoteViews(host) {
       else if (ev.target.matches?.("[data-panel-url]") && ev.key === "Enter") { ev.preventDefault(); applyLink(v); }
       else if (ev.target.matches?.("[data-panel-ann-text]") && ev.key === "Enter") { ev.preventDefault(); applyAnnotation(v); }
       else if (ev.target.closest?.("[data-edit-panel]") && ev.key === "Escape") { ev.stopPropagation(); closePanel(v); editBodyEl(v)?.focus(); }
+      else if (ev.key === "Escape" && v.ed && v.tbDropOpen && v.editToolbarEl.classList.contains("tb-drop")) { ev.preventDefault(); ev.stopPropagation(); closeDrop(v); v.editToolbarEl.querySelector(`[data-tb-tab="${v.tbOpen}"]`)?.focus(); }
       // Note-pane round 2 (item 20): Esc in the text, the title or the toolbar ends editing, the same as ✓ Done.
       else if (ev.key === "Escape" && v.ed && ev.target.closest?.("[data-edit-body], [data-edit-title], [data-edit-toolbar]")) { ev.preventDefault(); ev.stopPropagation(); finishEdit(v); }
       // PCF MSA J68: the title wraps but is still one line of text -- Enter goes on to the note's body.
@@ -278,6 +279,7 @@ export function createNoteViews(host) {
     if (kind === "pane") wirePress(v, el); // a window wires its whole frame instead (its title is on the bar)
     el.addEventListener("pointerdown", (ev) => { const g = ev.target.closest("[data-sec-grip]"); if (g && v.ed) startGripDrag(v, g, ev); });
     el.addEventListener("click", (ev) => onViewClick(v, ev));
+    el.addEventListener("pointerdown", (ev) => { if (!ev.target.closest("[data-edit-toolbar]")) closeDrop(v); });
     // S11: Find -- typing re-marks the body; Enter / Shift+Enter step; Esc closes the find bar (and only it).
     v.find = { marks: [], idx: -1 };
     const findInput = el.querySelector("[data-find-input]");
@@ -478,13 +480,38 @@ export function createNoteViews(host) {
     document.execCommand("insertHTML", false, `<h3>${escapeHtml(text)}</h3><p><br></p>`);
     onEditInput(v);
   }
+  /** A page that asks for menus (host.toolbarMenus): the groups are one row, and a group's tools drop under its button. */
+  function placeDrop(v, drop) {
+    const tb = v.editToolbarEl, tabs = tb.querySelector("[data-tb-tabs]");
+    let pop = tb.querySelector(".tb-pop");
+    if (drop && !pop) { pop = document.createElement("div"); pop.className = "tb-pop"; pop.append(...tb.querySelectorAll("[data-tb-g], .tb-sep")); tb.appendChild(pop); }
+    else if (!drop && pop) { tb.append(...pop.children); pop.remove(); pop = null; }
+    tb.classList.toggle("tb-drop", drop);
+    tabs.setAttribute("role", drop ? "group" : "tablist");
+    for (const b of tabs.children) {
+      const here = Number(b.dataset.tbTab) === v.tbOpen;
+      if (drop) { b.removeAttribute("role"); b.removeAttribute("aria-selected"); b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", String(here && !!v.tbDropOpen)); }
+      else { b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(here)); b.removeAttribute("aria-haspopup"); b.removeAttribute("aria-expanded"); }
+    }
+    if (!pop) return;
+    pop.hidden = !v.tbDropOpen;
+    const tab = tabs.querySelector(`[data-tb-tab="${v.tbOpen}"]`);
+    if (pop.hidden || !tab) return;
+    pop.style.top = `${tab.getBoundingClientRect().bottom - tb.getBoundingClientRect().top + 4}px`;
+    pop.style.left = "0px";
+    const room = tb.clientWidth - pop.offsetWidth;
+    pop.style.left = `${Math.max(0, Math.min(tab.getBoundingClientRect().left - tb.getBoundingClientRect().left, room))}px`;
+  }
+  function closeDrop(v) { if (v.tbDropOpen) { v.tbDropOpen = false; fitToolbar(v); } }
   function fitToolbar(v) {
     const tb = v.editToolbarEl;
     if (!tb || tb.hidden || !v.ed) return;
     const width = (v.bodyEl.clientWidth || v.el.clientWidth);
     tb.classList.add("tb-grouped");
     for (const b of tb.querySelectorAll("[data-tb-g]")) b.classList.toggle("tb-on", Number(b.dataset.tbG) === v.tbOpen);
-    for (const b of tb.querySelectorAll("[data-tb-tab]")) b.setAttribute("aria-selected", String(Number(b.dataset.tbTab) === v.tbOpen));
+    const drop = !!host.toolbarMenus?.();
+    placeDrop(v, drop);
+    if (drop) { tb.classList.remove("tb-inline"); return; }
     tb.classList.toggle("tb-inline", width >= TOOLBAR_INLINE_FROM);
     // PCF MSA J82 part 3: when the tabs and the chosen group do not fit one line (the Text group in an ~850px Mapping My
     // Journey window), the tools go under the tabs as on a narrow Note, never one stray tool (⌫) wrapped alone on a line.
@@ -1156,6 +1183,7 @@ export function createNoteViews(host) {
   const timeLine = (ts) => { const loc = host.dateLocale?.(); const ms = tsMillis(ts); return loc && /^bn/i.test(loc) ? (ms ? formatNoteTime(ms, loc) : "") : host.when(ts); };
   function paneMetaText(note) {
     const created = timeLine(note.originalCreatedAt ?? note.createdAt), changed = timeLine(note.updatedAt);
+    if (host.compactMeta?.() && created) return t("Created {date}", { date: created }); // the version chip beside it says when it was last saved
     return [
       created ? t("Created {date}", { date: created }) : "",
       changed ? t("Last changed {date}", { date: changed }) : "",
@@ -2691,11 +2719,11 @@ export function createNoteViews(host) {
     const tagChip = on("[data-tag-chip]");
     if (tagChip && host.tagging) { openTagNotes(v, tagChip.dataset.tagChip); return; }
     const tbTab = on("[data-edit-toolbar] [data-tb-tab]");
-    if (tbTab && v.ed) { v.tbOpen = Number(tbTab.dataset.tbTab); fitToolbar(v); return; }
+    if (tbTab && v.ed) { const k = Number(tbTab.dataset.tbTab); v.tbDropOpen = !(v.tbDropOpen && v.tbOpen === k); v.tbOpen = k; fitToolbar(v); return; }
     const qBtn = on("[data-question-id]");
     if (qBtn && v.ed) { insertQuestion(v, qBtn.dataset.questionText); return; }
     const cmdBtn = on("[data-edit-toolbar] [data-cmd]");
-    if (cmdBtn) { closeAllBarPalettes(null); runEditCommand(v, cmdBtn.dataset.cmd); return; }
+    if (cmdBtn) { closeAllBarPalettes(null); closeDrop(v); runEditCommand(v, cmdBtn.dataset.cmd); return; }
     if (v.ed) { // S12: the editor's panel and heading controls
       if (on("[data-panel-close]")) { closePanel(v); editBodyEl(v)?.focus(); return; }
       if (on("[data-panel-apply]")) { applyLink(v); return; }
@@ -3269,5 +3297,5 @@ export function createNoteViews(host) {
     openWindow(note.noteId, { order, folderId });
   }
 
-  return { paneView, windowViews, allViews, viewShowing, openPane, closePane, closeView, openWindow, openFolderWindow, endEdit, flushActiveEdit, sync, renderView, focusView, windowTier, mountTags, insertRef };
+  return { paneView, windowViews, allViews, viewShowing, openPane, closePane, closeView, openWindow, openFolderWindow, endEdit, flushActiveEdit, sync, renderView, focusView, windowTier, mountTags, insertRef, refitToolbar: (v) => { v.tbDropOpen = false; fitToolbar(v); } };
 }

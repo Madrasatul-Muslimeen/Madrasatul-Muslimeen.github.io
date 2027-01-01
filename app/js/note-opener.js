@@ -103,6 +103,56 @@ const dragCtx = { getRect: () => rect, setRect: (r) => { rect = r; apply(); }, l
 
 function toFrame(m) { try { frame?.contentWindow?.postMessage(m, location.origin); } catch { /* not loaded */ } }
 
+// The PC blocks (pc-blocks.js): while the window lies over block 3, its tools are buttons in the block's own title bar
+// (`win.noteTools`), and the page inside drops its own row of them. Each press is passed to that page.
+const BLOCK_TOOLS = [["folders", "🗂", "Folders", "Folders: file this Note"], ["attach", "📎", "Attach", "Attach an Āyah or Hadith"], ["search", "🔍", "Search", "Search this Note"], ["edit", "✓", "Done", "Done"], ["more", "⋯", "", "More"]];
+let tools = null, hosted = false, editing = true;
+function buildTools() {
+  const style = document.createElement("style");
+  style.textContent = `.no-tools { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem; margin-inline-start: auto; }
+.no-tools[hidden] { display: none; }
+.no-tool { min-width: 40px; min-height: 40px; padding: 0 0.5rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; background: transparent; color: #fff; font: 600 0.86rem 'Inter', system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.no-tool[data-no-tool="edit"][aria-pressed="true"] { background: #ecd49a; border-color: #ecd49a; color: #14264a; }
+.no-tool[aria-expanded="true"] { background: #fff; color: #14264a; }
+.no-tool:hover { border-color: #fff; }
+.no-tool:focus-visible { outline: 3px solid #ecd49a; outline-offset: 1px; }
+.no-tool .no-lbl { display: none; }
+@container pcbbar (min-width: 46em) { .no-tool:not([data-no-tool="more"]) .no-lbl { display: inline; } }`;
+  document.head.appendChild(style);
+  tools = document.createElement("div");
+  tools.className = "no-tools";
+  tools.setAttribute("role", "toolbar");
+  for (const [key, icon] of BLOCK_TOOLS) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "no-tool"; b.dataset.noTool = key;
+    b.innerHTML = `<span aria-hidden="true">${icon}</span><span class="no-lbl"></span>`;
+    if (key === "more") { b.setAttribute("aria-haspopup", "true"); b.setAttribute("aria-expanded", "false"); }
+    b.addEventListener("click", (e) => {
+      try { if (key !== "edit") frame.contentWindow.focus(); } catch { /* not loaded */ }
+      toFrame({ type: "mmsa-new-note-tool", tool: key, keyboard: e.detail === 0 });
+    });
+    tools.appendChild(b);
+  }
+  tools.addEventListener("keydown", (e) => { if (e.key === "Escape" && toolBtn("more").getAttribute("aria-expanded") === "true") { e.preventDefault(); e.stopPropagation(); toFrame({ type: "mmsa-new-note-tool", tool: "more", close: true }); } });
+  win.noteTools = tools;
+  win.setNoteHosted = (on) => { hosted = !!on; toFrame({ type: "mmsa-new-note-hosted", on: hosted }); };
+  paintTools();
+}
+const toolBtn = (key) => tools.querySelector(`[data-no-tool="${key}"]`);
+function paintTools() {
+  if (!tools) return;
+  tools.hidden = !cur?.noteId || !!cur.blank || !!cur.opening;
+  tools.setAttribute("aria-label", t("Note tools"));
+  for (const [key, icon, word, name] of BLOCK_TOOLS) {
+    const b = toolBtn(key), edit = key === "edit";
+    const w = edit && !editing ? "Edit" : word;
+    b.firstElementChild.textContent = edit && !editing ? "✏️" : icon;
+    b.querySelector(".no-lbl").textContent = w ? t(w) : "";
+    b.setAttribute("aria-label", t(edit ? w : name)); b.title = b.getAttribute("aria-label");
+    if (edit) b.setAttribute("aria-pressed", String(editing));
+  }
+}
+
 function build() {
   const style = document.createElement("style");
   style.id = "noteOpenerStyle";
@@ -150,6 +200,7 @@ function build() {
     win.appendChild(d);
   }
   document.body.appendChild(win);
+  buildTools();
   window.addEventListener("resize", apply);
   new MutationObserver(syncHold).observe(win, { attributes: true, attributeFilter: ["hidden", "data-mm-min"] }); // minimise / bring back
   document.addEventListener("keydown", (e) => {
@@ -172,6 +223,7 @@ function paint() {
   const name = cur.backLabel || t("Close");
   close.setAttribute("aria-label", name); close.title = name;
   paintCount();
+  paintTools();
 }
 function paintCount() {
   const n = cur?.count ?? 0;
@@ -203,13 +255,21 @@ function onMessage(ev) {
   if (m.type === "mmsa-new-note-hello") {
     toFrame({ type: "mmsa-new-note-refs", refs: cur.refs, noteId: cur.opening ? null : cur.noteId ?? null, backLabel: cur.backLabel || "" });
     if (cur.opening) toFrame({ ...cur.opening, type: "mmsa-new-note-open" }); // J199 2d: a Note that exists already
+    toFrame({ type: "mmsa-new-note-hosted", on: hosted });
   } else if (m.type === "mmsa-new-note-ready") {
     if (m.ok) { cur.noteId = m.noteId; cur.blank = false; if (cur.opening) { cur = { ...cur, refs: [], unitKey: null, unitLabel: "", count: 0, opening: null, shownTitle: m.title ?? "" }; paint(); } say(""); }
     else say(cur.opening ? t("That Note could not be opened just now. Please try again.") : t("A new Note could not be made just now. Please try again."));
+    paintTools();
+  } else if (m.type === "mmsa-new-note-state") {
+    if (typeof m.editing === "boolean") editing = m.editing;
+    if (typeof m.menu === "boolean") toolBtn("more").setAttribute("aria-expanded", String(m.menu));
+    paintTools();
+    if (typeof m.focus === "string" && hosted) toolBtn(m.focus)?.focus();
   } else if (m.type === "mmsa-new-note-count" && m.unit === cur.unitKey && Number.isFinite(m.count)) {
     cur.count = m.count; paintCount();
   } else if (m.type === "mmsa-new-note-started") {
     cur.blank = false; // the blank sheet is being written on
+    paintTools();
   } else if (m.type === "mmsa-new-note-title") {
     if (cur.shownTitle != null && typeof m.title === "string") { cur.shownTitle = m.title; paint(); }
   } else if (m.type === "mmsa-new-note-back") {
@@ -217,7 +277,7 @@ function onMessage(ev) {
   } else if (m.type === "mmsa-new-note-attach") {
     openAttach();
   } else if (m.type === "mmsa-new-note-ref-added") {
-    if (!m.ok) say(t("Open the Note for editing to attach an Āyah or Hadith."));
+    if (!m.ok) say(m.full ? t("This Note is too full for that. Add a shorter range, or start another Note.") : t("Open the Note for editing to attach an Āyah or Hadith."));
   } else if (m.type === "mmsa-new-note-closed") {
     closing?.(!!m.ok);
   }
@@ -347,19 +407,27 @@ function openAttach() {
     const input = q("[data-no-attach-input]");
     // v13.10 (audit part 145 D2): the whole wording is a visible label now, which wraps; the box keeps only the short
     // example. As a placeholder it was cut at 150-200% text on a phone ("সূরা:আয়াত, যেমন ২:২" -- a wrong example).
-    q("[data-no-attach-label]").textContent = attachKind === "ayah" ? t("Surah:Āyah, e.g. 2:255") : t("The hadith's number, e.g. 3062");
+    q("[data-no-attach-label]").textContent = attachKind === "ayah" ? t("Āyah 2:255, range 2:1-5, or sūrah 2") : t("The hadith's number, e.g. 3062");
     input.placeholder = attachKind === "ayah" ? `${num(2)}:${num(255)}` : num(3062);
     q("[data-no-attach-hint]").textContent = attachKind === "ayah" ? t("The Arabic, English and Bangla of the āyah are added; you can hide any of them.") : t("A hadith from the HadeethEnc collection, by its number on the Hadith page.");
     q("[data-no-attach-err]").textContent = "";
   };
   attachEl.querySelectorAll("[data-no-attach-kind]").forEach((b) => b.addEventListener("click", () => { attachKind = b.dataset.noAttachKind; paintKind(); q("[data-no-attach-input]").focus(); }));
   q("[data-no-attach-cancel]").addEventListener("click", () => closeAttach({ restore: true }));
+  // A range or a whole sūrah adds one block per āyah; a long one is said first and added on the second press.
+  let confirmed = "";
+  q("[data-no-attach-input]").addEventListener("input", () => { confirmed = ""; q("[data-no-attach-err]").textContent = ""; });
   const go = async () => {
     const btn = q("[data-no-attach-go]"), err = q("[data-no-attach-err]");
     btn.disabled = true; err.textContent = "";
     try {
-      const ref = await loadRefFor(attachKind, q("[data-no-attach-input]").value);
-      toFrame({ type: "mmsa-new-note-add-ref", ref });
+      const typed = q("[data-no-attach-input]").value, refs = await loadRefsFor(attachKind, typed);
+      if (refs.length > ASK_ABOVE && confirmed !== typed) {
+        confirmed = typed;
+        err.textContent = t("This adds {n} āyāt to the Note. Press Attach again to add them.", { n: num(refs.length) });
+        btn.disabled = false; return;
+      }
+      toFrame({ type: "mmsa-new-note-add-ref", refs });
       closeAttach({ restore: true });
     } catch (e) {
       err.textContent = e?.userMessage || t("That could not be found. Please check it and try again.");
@@ -389,6 +457,7 @@ function closeAttach({ restore = false } = {}) {
   attachEl.hidden = true; attachEl.replaceChildren();
   if (frame) frame.inert = false;
   if (restore && wasOpen && win && !win.hidden) {
+    if (hosted) { toolBtn("attach").focus(); return; }
     try { frame.contentWindow?.focus(); } catch { /* not loaded */ }
     toFrame({ type: "mmsa-new-note-focus-tool", tool: "attach" });
   }
@@ -397,12 +466,33 @@ function closeAttach({ restore = false } = {}) {
 const westernDigits = (s) => String(s ?? "").replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const userError = (key, vars) => Object.assign(new Error(key), { userMessage: t(key, vars) });
 
+/** Above this many āyāt the box says so first; and the blocks may not be more than this many bytes (a Note is one
+    Firestore document, 1 MB at most, and it keeps room for the reader's own words). */
+const ASK_ABOVE = 10, REFS_MAX_BYTES = 600000;
+/** What the Attach box adds: one block for an āyah or a hadith, one per āyah for "2:1-5" or a whole sūrah "2". */
+export async function loadRefsFor(kind, input) {
+  const raw = westernDigits(input).trim();
+  const m = kind === "ayah" ? /^(\d{1,3})(?:\s*[:.]\s*(\d{1,3})\s*[-–—]\s*(\d{1,3}))?$/.exec(raw) : null;
+  if (!m) return [await loadRefFor(kind, input)];
+  const s = Number(m[1]);
+  if (s < 1 || s > 114) throw userError("There is no sūrah {n}.", { n: num(s) });
+  const { getSurah } = await import("./quran-data.js");
+  const data = await getSurah(s), all = data?.ayahs ?? [];
+  const from = m[2] ? Number(m[2]) : 1, to = m[3] ? Number(m[3]) : all.length;
+  for (const a of [from, to]) if (!all.some((x) => Number(x.ayah) === a)) throw userError("Sūrah {s} has no āyah {a}.", { s: num(s), a: num(a) });
+  if (to < from) throw userError("Write the range from the smaller āyah to the larger, like 2:1-5.");
+  const refs = all.filter((x) => x.ayah >= from && x.ayah <= to).map((x) => ayahRef(s, Number(x.ayah), data, x));
+  const { refBlockHtml } = await import("./note-ref-block.js");
+  if (new Blob([refs.map(refBlockHtml).join("")]).size > REFS_MAX_BYTES) throw userError("{n} āyāt are too long for one Note. Choose a shorter range.", { n: num(refs.length) });
+  return refs;
+}
+
 /** The block for an Āyah ("2:255") or a HadeethEnc hadith ("3062"), its text read from the app's own data files. */
 export async function loadRefFor(kind, input) {
   const raw = westernDigits(input).trim();
   if (kind === "ayah") {
     const m = /^(\d{1,3})\s*[:.]\s*(\d{1,3})$/.exec(raw);
-    if (!m) throw userError("Write the sūrah and āyah like 2:255.");
+    if (!m) throw userError("Write an āyah like 2:255, a range like 2:1-5, or a sūrah's number.");
     const s = Number(m[1]), a = Number(m[2]);
     if (s < 1 || s > 114) throw userError("There is no sūrah {n}.", { n: num(s) });
     const { getSurah } = await import("./quran-data.js");

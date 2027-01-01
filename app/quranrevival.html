@@ -18263,7 +18263,7 @@
       lent: { approaches: [readView, ayahActionSheetOverlayEl] },
       // J199 stage 2c: "Clicking any other action opens the act in the 3rd Block. (Example, note, Writing, Poster etc.)"
       acts: [
-        { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close" },
+        { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close", tools: (el) => el.noteTools, onPlace: (el, on) => el.setNoteHosted?.(on) },
         { sel: "#readNotePane", titleEl: ".rnp-title", title: (el) => el.querySelector(".rnp-title").textContent, close: ".rnp-close" },
         { sel: "#journeyTray", block: "approaches", title: () => titleT("tab.map", t("The Map")), close: ".jt-close", onPlace: (el, on) => trayMod?.setJourneySide(on) }, // stage 2d: the folder tree in block 2; its Notes open in block 3
         { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },

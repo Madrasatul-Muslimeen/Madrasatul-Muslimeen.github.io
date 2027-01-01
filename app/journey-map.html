@@ -529,6 +529,20 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     html.new-mode .nn-tb { padding: 0 12px; }
     html.new-mode #notePane [data-pane-menu-wrap] > [data-pane-menu-btn] { width: 44px; }
   }
+  /* In a PC block (html.nn-block): the title bar holds the tools, so the pane's own bar goes (its ⋯ menu opens at the top
+     right of the window); the formatting groups are one row of menus; Created · Version · folders · tags share one line. */
+  html.new-mode.nn-block #notePane [data-pane-bar] { min-height: 0; height: 0; margin: 0; padding: 0; border: 0; container-type: normal; position: relative; z-index: 40; }
+  html.new-mode.nn-block #notePane [data-pane-bar] > .nn-tb, html.new-mode.nn-block #notePane [data-pane-menu-wrap] > [data-pane-menu-btn] { display: none; }
+  html.new-mode.nn-block #notePane [data-pane-bar] > [data-pane-menu-wrap] { position: static; }
+  html.new-mode.nn-block #notePane .bar-palette.pane-menu { position: fixed; top: 4px; right: 4px; left: auto; bottom: auto; max-height: calc(100vh - 8px); max-height: calc(100dvh - 8px); z-index: 60; }
+  html.nn-block .nn-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; margin: 0.2rem 0 0.4rem; }
+  html.nn-block .nn-meta > * { margin: 0; }
+  html.nn-block .nn-meta .nw-ver-btn { min-height: 40px; }
+  html.nn-block .nn-meta .note-pane-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  html.nn-block #notePane { margin-top: 0; padding-top: 0.4rem; }
+  html.nn-block #notePane.pane-editing > .pane-edit-toolbar { order: -2; margin: 0 0 0.4rem; position: relative; top: 0; z-index: 20; box-shadow: none; }
+  html.nn-block #notePane.pane-editing > .pane-edit-panel { order: -1; }
+  html.nn-block #notePane.pane-editing .note-pane-title, html.nn-block #notePane.pane-editing > .pane-edit-title { margin-top: 0; }
   /* 🗂 Folders: the Map's own picker (folder tree, search, ＋ New folder, ticks for several) fills the opener's window. */
   html.new-mode .folder-picker-overlay, html.new-mode .folder-picker-overlay.fp-sheet, html.new-mode .folder-picker-overlay.fp-pop { display: flex; align-items: stretch; justify-content: stretch; background: #fff; }
   html.new-mode .folder-picker-overlay .folder-picker { position: static; width: 100%; height: 100%; max-width: none; max-height: none; border-radius: 0; border: 0; box-shadow: none; }
@@ -1902,6 +1916,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     let noteSettingsStore = null;
     const noteSettings = () => (auth.currentUser ? (noteSettingsStore ??= createFirestoreSettingsStore({ db, uid: auth.currentUser.uid })) : null);
     const noteViews = createNoteViews({
+      toolbarMenus: () => document.documentElement.classList.contains("nn-block"), compactMeta: () => document.documentElement.classList.contains("nn-block"),
       paneEl: notePaneEl,
       winKey: "mmsa-journey-note-window",
       notes: () => allNotes,
@@ -5120,6 +5135,40 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       }
       const more = bar.querySelector("[data-pane-menu-btn]");
       if (more) { more.setAttribute("aria-label", t("More")); more.title = t("More"); }
+      toOpener({ type: "mmsa-new-note-state", editing });
+    }
+    // The PC blocks (the Owner, 1 Jan 2027): the block's title bar holds the tools, one line holds Created · Version ·
+    // folders · tags, and the formatting groups open as menus (note-window.js, host.toolbarMenus).
+    let hostedInBlock = false, menuWatch = null;
+    function setHostedInBlock(on) {
+      hostedInBlock = !!on;
+      document.documentElement.classList.toggle("nn-block", hostedInBlock);
+      const meta = notePaneEl.querySelector("[data-pane-meta]"), ver = notePaneEl.querySelector("[data-win-ver]"), chips = notePaneEl.querySelector("[data-pane-chips]");
+      let row = notePaneEl.querySelector(".nn-meta");
+      if (hostedInBlock && !row) { row = document.createElement("div"); row.className = "nn-meta"; meta.before(row); row.append(meta, ver, chips); }
+      else if (!hostedInBlock && row) { row.before(meta, ver, chips); row.remove(); }
+      const menu = notePaneEl.querySelector("[data-pane-menu]");
+      if (menu && !menuWatch) { menuWatch = new MutationObserver(() => toOpener({ type: "mmsa-new-note-state", menu: menu.classList.contains("open") })); menuWatch.observe(menu, { attributes: true, attributeFilter: ["class"] }); }
+      noteViews.renderView?.(paneView, { keepScroll: true });
+      noteViews.refitToolbar?.(paneView);
+    }
+    // Esc closes the ⋯ menu opened from the block's title bar, and the focus goes back to that button.
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !hostedInBlock || !notePaneEl.querySelector("[data-pane-menu].open")) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      notePaneEl.querySelector("[data-pane-menu-btn]")?.click();
+      toOpener({ type: "mmsa-new-note-state", menu: false, focus: "more" });
+    }, true);
+    function onBlockTool(m) {
+      if (m.tool === "more") {
+        const menu = notePaneEl.querySelector("[data-pane-menu]");
+        if (m.close && !menu?.classList.contains("open")) return;
+        notePaneEl.querySelector("[data-pane-menu-btn]")?.click();
+        if (m.keyboard && menu?.classList.contains("open")) requestAnimationFrame(() => [...menu.querySelectorAll("button:not([disabled])")].find((b) => b.getClientRects().length)?.focus());
+        return;
+      }
+      const btn = notePaneEl.querySelector(`[data-nn-tool="${CSS.escape(m.tool)}"]`);
+      if (btn) onNewTool(m.tool, btn).then(() => { if (m.tool === "folders") toOpener({ type: "mmsa-new-note-state", focus: "folders" }); });
     }
     async function onNewTool(key, btn) {
       const note = paneView.noteId ? allNotes.find((n) => n.noteId === paneView.noteId) : null;
@@ -5155,11 +5204,20 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           const w = newRefsWaiters; newRefsWaiters = []; for (const f of w) f();
         } else if (m.type === "mmsa-new-note-open" && typeof m.noteId === "string") {
           openGivenNote(m).catch((error) => { console.error("[open Note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
-        } else if (m.type === "mmsa-new-note-add-ref" && m.ref) {
+        } else if (m.type === "mmsa-new-note-add-ref" && (m.ref || Array.isArray(m.refs))) {
           if (!paneView.ed && paneView.noteId) notePaneEl.querySelector("[data-pane-edit-toggle]")?.click();
-          const ok = !!paneView.ed && noteViews.insertRef(paneView, m.ref);
-          if (!ok) showPageStatus(t("Open the Note for editing to attach an Āyah or Hadith."));
-          toOpener({ type: "mmsa-new-note-ref-added", ok });
+          const refs = (Array.isArray(m.refs) ? m.refs : [m.ref]).slice(0, 300); // the longest sūrah is 286
+          // A Note is one document (1 MB at most): what is there and what is added stay well under it.
+          const body = notePaneEl.querySelector("[data-edit-body]");
+          const full = !!body && new Blob([body.innerHTML, ...refs.map((r) => refBlockHtml(r))]).size > 800000;
+          let ok = !!paneView.ed && !full;
+          for (const r of ok ? refs : []) ok = noteViews.insertRef(paneView, r) && ok;
+          if (!ok) showPageStatus(full ? t("This Note is too full for that. Add a shorter range, or start another Note.") : t("Open the Note for editing to attach an Āyah or Hadith."));
+          toOpener({ type: "mmsa-new-note-ref-added", ok, full });
+        } else if (m.type === "mmsa-new-note-hosted") {
+          setHostedInBlock(m.on);
+        } else if (m.type === "mmsa-new-note-tool" && typeof m.tool === "string") {
+          onBlockTool(m);
         } else if (m.type === "mmsa-new-note-focus-tool" && typeof m.tool === "string") {
           // audit 143 D4: the opener's 📎 sheet closed -- the focus comes back to the tool that opened it
           notePaneEl.querySelector(`[data-nn-tool="${CSS.escape(m.tool)}"]`)?.focus();
