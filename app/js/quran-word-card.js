@@ -586,6 +586,15 @@ function notApplicableHtml(progress, authority, text) {
 let markLearnRowHtml = "";
 // The Owner, 13 Nov 2026: the third marking ("Quranic/ Arabic word in Bangla Language:"), drawn by the page, sits right below Mark the Word.
 let banglaMarkHtml = "";
+// The Owner, 2 Jan 2027 ("Title, with ring"): on WbW the Arabic word wears a ring in its stage's colour, and its
+// meaning count ("Dual meaning", js/word-sense.js) is a small tag beside the reference.
+function headWordHtml(arabicHtml, reference, level, context) {
+  const p = level === "wbw" ? context.progress : null;
+  const stage = p && p.loaded !== false ? (p.knownElsewhere ? "achieved" : p.state) : null;
+  const ring = stage && stage !== "not_started" ? stageColourStyle(stage) : "";
+  const arabic = `<div class="word-card-arabic" dir="rtl" lang="ar">${arabicHtml}</div>`;
+  return `${ring ? `<div class="word-card-ring" data-word-ring="${stage}" style="${ring}">${arabic}</div>` : arabic}<div class="word-card-reference">${escapeHtml(reference)}</div>${context.senseTag ? `<span class="word-card-sense-chip" data-word-sense-tag>${escapeHtml(context.senseTag)}</span>` : ""}`;
+}
 // The Owner, 15 Nov 2026: the "How hard was it, in this sūrah" table sits BELOW the Bangla marking (it used to be inside Mark the Word).
 let effortDetailsHtml = "";
 function markLearnRow(word, context, text) {
@@ -1848,7 +1857,7 @@ export function renderQuranWordCard({ state, chapter, ayah, word, context = {}, 
       <button type="button" data-word-card-move="next" aria-label="${escapeHtml(text.next)}"${context.hasNext ? "" : " disabled"}>›</button>
       <button type="button" class="word-card-search-btn" data-word-card-search-toggle aria-pressed="${searchOpen}" aria-label="${escapeHtml(text.searchButton)}">🔍</button>
       <button type="button" class="word-card-ayah-action-btn" data-word-card-ayah-action="${chapter.surahNumber}:${ayah.ayah}">${escapeHtml(text.ayahActionsButton)}</button>
-      <div class="word-card-head-word"><div class="word-card-arabic" dir="rtl" lang="ar">${arabicHtml}</div><div class="word-card-reference">${escapeHtml(refText(chapter.surahNumber, ayah.ayah, word.position))}</div></div>
+      <div class="word-card-head-word">${headWordHtml(arabicHtml, refText(chapter.surahNumber, ayah.ayah, word.position), state.level, context)}</div>
       ${state.level === "wbw" ? headGlossHtml(word, context, text) + formsButtonHtml(layers, context, "head") : ""}
       ${legendButtonHtml(text)}
       <button type="button" data-word-card-close aria-label="${escapeHtml(text.close)}">×</button>${context.banglaHtml ? menuButtonHtml(context, text) : ""}</header>

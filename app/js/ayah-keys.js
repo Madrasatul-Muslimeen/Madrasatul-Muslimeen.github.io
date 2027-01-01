@@ -15,6 +15,10 @@
 // permanent id `hard` (only its NAME changed, from "Hard for me"; I5 keeps every mark already written under it);
 // `practice` and `done` are new and permanent from today.
 
+/** The three meaning counts a word can be marked with (js/word-sense.js holds their names; the same three ids, checked by
+ *  tools/i18n-verify/word-sense-browser.mjs). PERMANENT (I5). */
+export const SENSE_IDS = Object.freeze(["sense-one", "sense-two", "sense-many"]);
+
 export const KEY_IDS = Object.freeze([
   { id: "hard", names: { en: "Difficult", bn: "কঠিন" } },
   { id: "gharib", names: { en: "The dictionary (Gharīb)", bn: "অভিধান (গারীব)" } },
@@ -66,9 +70,10 @@ export function marksIn(keyIds) {
 /** The scope word that marks the madrasah's own keys (a personId marks a person's). */
 export const MADRASAH_SCOPE = "madrasah";
 
-/** True when `keyId` is one of the permanent ids above. */
+/** True when `keyId` is one of the permanent ids above, or one of word-sense.js's three meaning counts (the Owner, 2 Jan
+ * 2027). Those three are not "keys to understanding": they are not in KEY_IDS, so no key list, level or wheel shows them. */
 export function isKeyId(keyId) {
-  return typeof keyId === "string" && KEY_IDS.some((k) => k.id === keyId);
+  return typeof keyId === "string" && (SENSE_IDS.includes(keyId) || KEY_IDS.some((k) => k.id === keyId));
 }
 
 /** A key's name in `lang` ("en" | "bn"), falling back to English; null for an unknown id. */
