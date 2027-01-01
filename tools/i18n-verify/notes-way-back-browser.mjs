@@ -60,6 +60,7 @@ async function toAyah255(P) {
   await P.click("#tabReadBtn"); await P.waitForTimeout(400);
   await P.evaluate(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]'), null, { timeout: 15000 });
+  await P.waitForFunction(() => document.querySelector('#ayahSelect option[value="255"]'), null, { timeout: 15000 }); // 1 Jan 2027: on a busy machine 255 was chosen while Sūrah 1's list still stood, and the late load put āyah 1 back
   await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "255"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await P.waitForTimeout(900);
   await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
