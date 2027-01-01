@@ -6942,6 +6942,9 @@
     #wheelPopupView {
       position: fixed; z-index: 55;
       background: var(--card-bg); border-radius: 0.6rem; overflow-y: auto;
+      /* The Owner, 1 Jan 2027 ("the wheel block started shaking"): the wheel is sized to this box's width, and its scroll bar took
+         15px of that width, so at some heights the bar and the wheel's size switched each other on and off for ever. Its room is kept. */
+      scrollbar-gutter: stable;
       box-shadow: var(--card-shadow); border: 1px solid var(--card-line);
     }
     /* The title bar replaces the plain heading once this is a real window --
