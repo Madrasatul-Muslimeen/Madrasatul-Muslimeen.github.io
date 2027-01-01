@@ -49,6 +49,7 @@ Update this file at the end of each job and before you stop.
 | Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
 | v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
 | Stumble lessons beyond Al-Fātiḥah | Owner | asked 1 Jan 2027: only Al-Fātiḥah has written lessons | none until answered; new lessons ship as drafts for the Owner's tick |
+| Old red checks QR Lead 47 reports on main too (not re-checked by 160): `writing-sheet` 2, `writing-sheet-popout` 8, `ayah-card-row` 2, Bangla sweep v09146 8 (the version-and-date label stays English) | Architect 161 | reported 1 Jan | trace each before calling it old; the date label may be a real Bangla fault |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
