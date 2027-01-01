@@ -26,13 +26,13 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| QuranRevival's live site stuck on v18.24 | Architect 160 | MMSA is on v18.31 | read its build runs (step 1 of the brief) |
+| QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 160 | switched on again 1 Jan 19:00 UTC; QR reached v18.31 | add a keep-alive step to its workflow (ask the Owner: it is a push to the QR repository) |
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 46 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260); the Owner's order v18.25 (#2286); the computer layout v18.27 (#2288) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
 | **The tidier Note block on a PC**, Attach takes a range or whole sūrah, "ONE AYAH View" in the middle of block 2's bar | QR Lead 46 | released v18.29 (#2293) | leaves once the Owner has seen it |
 | **Windows that stay on the screen, PC** (Owner, 1 Jan 2027) | Architect | W1 to W4 released v18.31 (blank block 2 fix v18.30) | leaves once the Owner has seen them |
-| Writing Sheet: a one-line floating bar (Owner approved the demo, 1 Jan 2027: "Build this bar") | QR Lead 47 | being built | one PR to the Architect |
-| The Note's Paragraph button breaks mid-word on a phone | QR Lead 47 | branch `claude/note-paragraph-button`, not yet browser-checked | PR to the Architect |
+| Writing Sheet: a one-line floating bar | Architect 160 | released v18.32 (#2302) | leaves once the Owner has seen it |
+| The Note's tab words on a phone | Architect 160 | released v18.32 (#2303) | send the PCA its change notice, then the row leaves |
 | The slow Note and the shaking wheel (Owner, 1 Jan 2027) | Architect | released: v18.28 (a page kept ready, `warmNewNote()`), v18.26 (`scrollbar-gutter`) | leaves once the Owner has seen them |
 | Mapping My Journey's first open on a slow phone is over its limit (`heavy-account-speed` 2: 3,536 ms en, 4,217 ms bn; limits 3,400 and 3,700) | Architect | not recent: v14, v16 and v17 miss it too; the time is download weight, chiefly `bn.js` (157 KB zipped), then `note-window.js` | after the Note block is merged (same files): load less before the folder tree; never raise the limit |
 | Mastery Wheel blocks | QR Lead 46 | released v18.13 (#2266); the Owner's own screenshots of 1 Jan 2027 show 15 to 28 and 31 to 46 marked, as asked; centred in v18.22 | leaves once the Owner has seen v18.22 |
@@ -249,3 +249,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.29** (2027-01-01): the Note tidied on a computer; Attach takes a range or a surah.
 - **v18.30** (2027-01-01): a folded card never leaves block 2 blank on a PC.
 - **v18.31** (2027-01-01): windows on a PC: close, several at once, arrange, fold.
+- **v18.32** (2027-01-01): Writing Sheet one-line bar; Note tab words.

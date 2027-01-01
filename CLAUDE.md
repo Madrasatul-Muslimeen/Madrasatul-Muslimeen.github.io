@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.31 on `main`** (1 Jan 2027, Sydney). Windows on a PC, as the Owner asked: every block has a ✕ and a Windows menu brings it back; several windows open at once, the pressed one on top; Tile, Side by side, Stacked, Cascade and Standard size; one press on a top bar folds a window to the top (#2294, #2296, #2297, #2299). No Rules change. Next: the Owner looks at the windows; the Writing Sheet's one-line bar and the Note's Paragraph button (QR Lead 47); Mapping My Journey's slow first open on a phone (`heavy-account-speed`); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.32 on `main`** (2 Jan 2027, Sydney). The Writing Sheet has one floating bar on one line (the Owner: "Build this bar"), and the Note's tab words no longer break on a phone (#2302, #2303). No Rules change. Next: the Owner looks at the windows and the new bar; a keep-alive for QuranRevival's rebuild; Mapping My Journey's slow first open on a phone (`heavy-account-speed`); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
