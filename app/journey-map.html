@@ -1206,7 +1206,19 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       if (candidate) personSelect.value = candidate;
     }
 
+    // The folder tree asked for beside the roster, not after it (one round trip less on a slow line), for the person the
+    // picker is about to choose. refreshAll() takes it only for that same tenant and person; a wrong guess is dropped.
+    let earlyTree = null;
+    function startEarlyTree() {
+      const personId = getSelectedPersonId() || myPersonIdInActiveTenant();
+      if (!activeTenantId || !personId || newLazy || newMode) { earlyTree = null; return; }
+      const promise = ownerFolderTreePagedSharded(db, { tenantId: activeTenantId, ownerPersonId: personId });
+      promise.catch(() => {}); // refreshAll reports the failure when it takes it
+      earlyTree = { key: `${activeTenantId} ${personId}`, promise };
+    }
+
     async function loadContextData() {
+      startEarlyTree();
       const rosterSnap = await getTenantRosterSnap(db, activeTenantId);
       roster = rosterSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       renderNav(myMemberships.find((m) => m.tenantId === activeTenantId)?.roles ?? [], null);
@@ -1337,8 +1349,10 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           .then((r) => r.rows, (err) => { console.error("[note links load]", err); return []; })
         : Promise.resolve([]);
       let tree;
+      const early = earlyTree?.key === `${activeTenantId} ${selectedPersonId}` ? earlyTree.promise : null;
+      earlyTree = null; // used once: a later refresh must read what is there now
       try {
-        tree = await ownerFolderTreePagedSharded(db, { tenantId: activeTenantId, ownerPersonId: selectedPersonId });
+        tree = await (early ?? ownerFolderTreePagedSharded(db, { tenantId: activeTenantId, ownerPersonId: selectedPersonId }));
       } catch (error) {
         if (myRefresh !== refreshToken) return;
         reportWriteFailure(error, { collection: TENANT.NOTE_FOLDERS, action: "ownerFolderTree" });
