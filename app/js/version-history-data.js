@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.35", "date": "2 Jan 2027", "lines": ["In Quran Study, the bookmark and star marks on an āyah now open that bookmark or marked word, and the āyah's ⋮ menu has Edit bookmark.", "The Arabic āyah number has a new gold look, the wheel fits a tablet better, and a saved bookmark is no longer reported as not found while the page is still loading."]},
   {"v": "18.34", "date": "2 Jan 2027", "lines": ["In Hadith, more places now read Rasulullah Sallallahu A'laihi Wa Sallam in the English translations, for example where the book wrote \"the Prophet (ﷺ)\". The As sourced switch still shows the book's own words."]},
   {"v": "18.33", "date": "2 Jan 2027", "lines": ["On a phone, Mapping My Journey shows your folders a little sooner the first time you open it."]},
   {"v": "18.32", "date": "2 Jan 2027", "lines": ["The Writing Sheet now has one small floating bar: Home, Unit, Menu, Tools, Edit and Close. Drag its title to move it, and tap the title to fold it.", "On a phone, the words on a Note's writing tabs no longer break in the middle."]},

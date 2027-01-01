@@ -774,6 +774,7 @@ export const BN = {
   "Recording a Ruku' or Page as read is not switched on yet.": "রুকু' বা পৃষ্ঠা পড়া হয়েছে বলে রেকর্ড করা এখনও চালু হয়নি।",
   "Recording a Ruku' or Page as read is not switched on yet. It is built and waiting on a small Rules update from the Owner. Nothing was saved and nothing was lost.": "রুকু' বা পৃষ্ঠা পড়া হয়েছে বলে রেকর্ড করা এখনও চালু হয়নি। এটি তৈরি হয়ে গেছে এবং মালিকের একটি ছোট Rules আপডেটের অপেক্ষায় আছে। কিছুই সংরক্ষণ করা হয়নি এবং কিছুই হারায়নি।",
   "Remove bookmark": "বুকমার্ক সরান",
+  "Edit bookmark": "বুকমার্ক সম্পাদনা",
   // Bookmark creation/update round -- the ⋯ menu's own action, only shown
   // once a bookmark opened this session is the one still open here.
   "Update bookmark": "বুকমার্ক আপডেট করুন", // ?
@@ -4618,6 +4619,7 @@ export const BN = {
   "See {name}'s bookmarks": "{name}-এর বুকমার্ক দেখুন",
   "Already bookmarked": "আগেই বুকমার্ক করা আছে",
   "Remove my bookmark": "আমার বুকমার্ক সরান",
+  "Edit my bookmark": "আমার বুকমার্ক সম্পাদনা করুন",
   "Add a bookmark…": "বুকমার্ক যোগ করুন…",
   "{name}'s bookmarks": "{name}-এর বুকমার্ক",
   // Zab round Z2 (PCF J25): the Zab bar and pockets.
