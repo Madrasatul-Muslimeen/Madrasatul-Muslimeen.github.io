@@ -54,6 +54,19 @@ const CSS = `
 .ac-units label { display: grid; gap: 2px; font-size: 12px; color: var(--card-text-muted, #666); }
 .ac-units select { width: 100% !important; font-size: 15px; }
 .ac-body { overflow-y: auto; overflow-x: hidden; padding: 12px 12px 24px; display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-content: start; }
+.ac-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+.ac-fold > summary::-webkit-details-marker { display: none; }
+.ac-fold > summary::before { content: "▸"; color: var(--card-heading, #1F3A6E); font-size: 18px; }
+.ac-fold[open] > summary::before { content: "▾"; }
+.ac-fold > div { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+.ac-fold > div [data-ac-record] { display: grid; gap: 10px; }
+.ac-fold:not([open]) { padding-block: 4px; }
+.ac-unitrow { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
+[data-ac-who]:not(:has([data-claim-for])) { display: none; }
+.ac-bars { display: flex; align-items: stretch; gap: 1px; height: 110px; width: 100%; direction: ltr; }
+.ac-bars span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column-reverse; cursor: pointer; }
+.ac-bars span[data-on] { outline: 2px solid #fff; }
+.ac-bars i { display: block; width: 100%; flex: none; }
 .ac-glance { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
 .ac .ac-glance button { display: grid; gap: 2px; text-align: start; padding: 8px 10px; align-content: start; }
 .ac-glance small { font-size: 12px; color: var(--card-text-muted, #666); overflow-wrap: anywhere; }
@@ -71,11 +84,6 @@ const CSS = `
 .ac-ar.ac-covered { filter: blur(9px); cursor: pointer; user-select: none; }
 .ac-tr { text-align: center; color: var(--card-text-muted, #666); margin: 0; }
 .ac-q { margin: 0; font: 700 23px/1.25 'Cormorant Garamond', Georgia, serif; color: var(--card-heading, #1F3A6E); }
-.ac-stepsblock summary { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
-.ac-stepsblock summary::-webkit-details-marker { display: none; }
-.ac-stepsblock summary::before { content: "▸"; color: var(--card-heading, #1F3A6E); font-size: 18px; }
-.ac-stepsblock[open] summary::before { content: "▾"; }
-.ac-stepsblock[open] .ac-steps { margin-top: 10px; }
 .ac-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ac-steps label { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--card-line, #ddd); }
 .ac-steps input { width: 22px; height: 22px; accent-color: #c9a24b; margin: 0; }
@@ -99,7 +107,7 @@ const CSS = `
 .ac-all button span:last-child { font-size: 12px; color: var(--card-text-muted, #666); text-align: end; }
 .ac-all h4 { margin: 12px 0 2px; color: var(--card-heading, #1F3A6E); font-size: 14px; }
 .ac-note { font-size: 13px; color: var(--card-text-muted, #666); margin: 0; }
-.ac-foot { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--card-line, #ddd); background: var(--card-bg-inset, #fff); }
+.ac-foot { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--card-line, #ddd); background: var(--card-bg-inset, #fff); }
 .ac .ac-foot button { padding: 4px 6px; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
 .ac-play { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ac .ac-play button[data-ac-act="play"] { width: 56px; height: 56px; border-radius: 50%; padding: 0; font-size: 20px; }
@@ -153,6 +161,8 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   reviseOn(info, chunk, id) -> "YYYY-MM-DD" | null; setRevise(info, id, on) -> Promise<boolean>
  *   claim(info, id, statusId) -> Promise<boolean>; again(info, id) -> Promise; setDifficulty(info, id, level) -> Promise<boolean>
  *   mountClaimFor(root, selector)
+ *   wholeUnitsOnly(id) -> true when marks on single āyāt do not fill a bigger unit for this Approach
+ *   quranShares(id, "surah"|"juz"|"hizb") -> Promise<[{ label, parts: [[statusId, share]] }]>
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
  *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter, pauseBetween }, playToggle(info, set), playStop(), setRate(n), setPauseBetween(mode), setStopAfter(min)
@@ -196,7 +206,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    s = { id: approachId, about: true, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     resetTools();
     host.chosen(approachId);
     render();
@@ -235,12 +245,12 @@ export function createApproachCard(host) {
     return `<div class="ac-glance">
       ${tile("status", t("Status"), loading ? null : colourFor("status", chunk, i, s.id), loading ? "…" : valueFor("status", chunk, i, s.id))}
       ${tile("attempts", t("Attempts"), loading ? null : colourFor("attempts", chunk, i, s.id), loading ? "…" : num(host.attempts(i, chunk, s.id).length))}
-      ${tile("difficulty", t("Difficulty"), loading ? null : colourFor("difficulty", chunk, i, s.id), loading ? "…" : valueFor("difficulty", chunk, i, s.id))}
+      ${tile("action", t("Action"), null, t("Take it up"))}
     </div>`;
   }
 
   function panel(i, chunk) {
-    if (!s.panel) return "";
+    if (!s.panel || s.panel === "action") return "";
     if (chunk === undefined && (s.panel !== "status" || s.sub !== "guide")) return ""; // the guide needs no records
     if (s.panel === "status") {
       const entry = chunk === undefined ? null : host.entry(i, chunk, s.id);
@@ -256,12 +266,10 @@ export function createApproachCard(host) {
       const at = host.attempts(i, chunk, s.id);
       return `<div class="ac-panel" data-ac-open="attempts"><h3>${escapeHtml(t("Attempts"))}</h3>
         <p>${at.length ? at.slice().reverse().map((d) => escapeHtml(host.dateLabel(d))).join(", ") : escapeHtml(t("None yet. Recording a stage counts as the first."))}</p>
+        <div class="ac-row"><button type="button" class="ac-go" data-ac-act="again">${escapeHtml(t("+1 I did it again"))}</button></div>
         <p class="ac-note">${escapeHtml(t("Many attempts never change your stage by themselves."))}</p></div>`;
     }
-    const level = host.difficulty(i, chunk, s.id);
-    return `<div class="ac-panel" data-ac-open="difficulty"><h3>${escapeHtml(t("How hard is it for you?"))}</h3>
-      <div class="ac-stages">${LEVEL_IDS.map((k) => `<button type="button" data-ac-diff="${k}" style="--diff-bg:${DIFF_COLOURS[k]}" aria-pressed="${level === k}">${escapeHtml(keyName(k, getAppLang()))}</button>`).join("")}</div>
-      <div data-ac-claimfor="difficulty"></div></div>`;
+    return "";
   }
 
   /** What a tool hid or showed starts afresh on another Approach, unit or āyah. */
@@ -450,6 +458,39 @@ export function createApproachCard(host) {
     return parts.length ? `<section class="ac-panel" data-ac-toolpanel><h3>${escapeHtml(pick(family.tool))}</h3>${parts.join("")}</section>` : "";
   }
 
+  function difficultyButtons(i, chunk) {
+    const level = chunk === undefined ? null : host.difficulty(i, chunk, s.id);
+    return `<div class="ac-stages">${LEVEL_IDS.map((k) => `<button type="button" data-ac-diff="${k}" style="--diff-bg:${DIFF_COLOURS[k]}" aria-pressed="${level === k}">${escapeHtml(keyName(k, getAppLang()))}</button>`).join("")}</div>`;
+  }
+
+  /** The Owner, 1 Jan 2027: a section that opens and closes; a redraw keeps the reader's choice. */
+  const fold = (key, open, title, body) => `<details class="ac-panel ac-fold" data-ac-fold="${key}"${open ? " open" : ""}><summary><h3>${escapeHtml(title)}</h3></summary><div>${body}</div></details>`;
+
+  /** "This Approach across the whole Quran": one bar per Surah, Juz or Hizb, the share of its āyāt at each stage (Status only). */
+  function chartPanel(a) {
+    if (!host.quranShares || s.flow) return "";
+    const key = `${s.id}|${s.level}`;
+    const bars = s.bars.get(key);
+    if (bars === undefined) {
+      const want = s;
+      s.bars.set(key, null);
+      Promise.resolve(host.quranShares(s.id, s.level)).then((rows) => { if (s === want) { s.bars.set(key, rows ?? []); render(); } })
+        .catch(() => { if (s === want) { s.bars.set(key, "failed"); render(); } });
+    }
+    const tabs = [["surah", t("Surahs")], ["juz", t("Juz")], ["hizb", t("Hizb")]]
+      .map(([k, l]) => `<button type="button" data-ac-level="${k}" aria-pressed="${s.level === k}">${escapeHtml(l)}</button>`).join("");
+    const rows = s.bars.get(key);
+    const colour = (id) => (STATUS_COLORS[id] === "url(#naHatch)" ? "#5a6685" : STATUS_COLORS[id] ?? STATUS_COLORS.not_started);
+    const describe = (r) => `${r.label}: ${r.parts.map(([id, share]) => `${host.statusLabel(id)} ${num(Math.round(share * 100))}%`).join(", ")}`;
+    const chart = rows === "failed" ? `<p class="ac-note" role="status">${escapeHtml(t("The chart could not load. Check your connection."))}</p><div class="ac-row"><button type="button" data-ac-act="chartagain">${escapeHtml(t("Try again"))}</button></div>`
+      : !rows ? `<p class="ac-note">${escapeHtml(t("Loading…"))}</p>`
+      : !rows.length ? `<p class="ac-note">${escapeHtml(t("Nothing to show here yet."))}</p>`
+        : `<div class="ac-bars" data-ac-bars>${rows.map((r, k) => `<span title="${escapeHtml(describe(r))}" data-ac-bar="${k}"${s.bar === k ? ' data-on="1"' : ""}>${r.parts.map(([id, share]) => `<i style="height:${(share * 100).toFixed(2)}%;background:${colour(id)}"></i>`).join("")}</span>`).join("")}</div>
+          <p class="ac-note" data-ac-barnote>${escapeHtml(rows[s.bar] ? describe(rows[s.bar]) : t("Tap a bar to see that one."))}</p>${host.wholeUnitsOnly?.(s.id) ? `<p class="ac-note" data-ac-wholeonly>${escapeHtml(t("This Approach counts whole units only: a bar fills when you record that Surah, Juz or Hizb as a whole."))}</p>` : ""}`;
+    return `<section class="ac-panel" data-ac-chart><h3>${escapeHtml(t("{name} across the whole Quran", { name: a.name }))}</h3><div class="ac-row">${tabs}</div>${chart}
+      <div class="ac-row"><button type="button" data-ac-act="explore">${escapeHtml(t("Explore it in the wheel"))} ›</button></div></section>`;
+  }
+
   function recordPanel(i, chunk, family) {
     const cur = chunk === undefined ? null : host.status(i, chunk, s.id);
     if (s.saved) {
@@ -459,8 +500,7 @@ export function createApproachCard(host) {
     }
     const stages = host.stages();
     const btn = (st, extra = "") => `<button type="button" data-ac-stage="${st.id}" style="${st.style}" aria-pressed="${cur === st.id}"${extra}>${escapeHtml(st.label)}</button>`;
-    return `<section class="ac-panel" data-ac-record><h3 data-ac-record-title>${escapeHtml(t("Check, then record your stage"))}</h3>
-      <p>${escapeHtml(pick(family.check))}</p>
+    return `<section data-ac-record><p>${escapeHtml(pick(family.check))}</p>
       <div class="ac-stages">${stages.filter((x) => !x.extra).map((x) => btn(x)).join("")}</div>
       <div class="ac-stages ac-small">${stages.filter((x) => x.extra).map((x) => btn(x)).join("")}</div>
       <p class="ac-result" role="alert" data-ac-result>${escapeHtml(s.result)}</p></section>`;
@@ -515,26 +555,23 @@ export function createApproachCard(host) {
     }
     const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${num(x.no)}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
-    // The Owner, 1 Jan 2027: the question and its checklist sit at the bottom of every card for now, closed until tapped. A redraw
-    // keeps them open only on the same Approach and unit.
-    const stepsKey = `${i.unitKey}|${s.id}`;
-    const stepsWas = holder.querySelector("[data-ac-steps-block]");
-    const stepsOpen = !!stepsWas?.open && stepsWas.dataset.acStepsBlock === stepsKey;
-    const stepsBlock = `<details class="ac-stepsblock" data-ac-steps-block="${escapeHtml(stepsKey)}"${stepsOpen ? " open" : ""}><summary><h2 class="ac-q">${escapeHtml(pick(family.question))}</h2></summary>
-        <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol></details>`;
+    const unitRow = `<div class="ac-unitrow"><div class="ac-sec">${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<span>${escapeHtml(t("Choose a Unit"))}</span><button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}</div>
+        ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>`;
+    const about = fold("about", s.about, t("What is this Approach about?"), `${host.guideHtml(s.id)}<h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
+        <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol>`);
+    let panelHtml = "";
+    if (s.panel === "status") panelHtml = `${chartPanel(a)}${panel(i, chunk)}${allPanel(i, chunk, items)}`;
+    else if (s.panel === "attempts") panelHtml = panel(i, chunk);
+    else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
+    const bodyHtml = `${about}${unitRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
+        ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
+        ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
       <div class="ac-top">${!s.canLeave ? "" : `<button type="button" data-ac-act="leave" title="${escapeHtml(s.backLabel)}">← ${escapeHtml(t("Back"))}</button>`}<b>${escapeHtml(t("Approach Card"))}</b><button type="button" data-ac-act="wheel">${escapeHtml(t("Wheel"))}</button></div>
       <div class="ac-pick"><div class="ac-secname">${escapeHtml(a.sectionName)}</div><button type="button" data-ac-act="prev" aria-label="${escapeHtml(t("Previous Approach"))}">‹</button><select data-ac-select aria-label="${escapeHtml(t("Choose an Approach"))}">${options}</select><button type="button" data-ac-act="next" aria-label="${escapeHtml(t("Next Approach"))}">›</button>
-        <div class="ac-sec">${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<span>${escapeHtml(t("Choose a Unit"))}</span><button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}</div>
-        ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>
-      <div class="ac-body">
-        ${glance(i, chunk)}${panel(i, chunk)}
-        ${toolPanel(i, a, family)}
-        ${recordPanel(i, chunk, family)}
-        ${allPanel(i, chunk, items)}
-        ${stepsBlock}
       </div>
-      <div class="ac-foot"><button type="button" data-ac-act="again">${escapeHtml(t("+1 I did it again"))}</button><button type="button" data-ac-act="mark">${escapeHtml(t("Mark difficulty"))}</button><button type="button" class="ac-go" data-ac-act="nx">${escapeHtml(t("Next: {name}", { name: next?.name ?? a.name }))}</button></div>
+      <div class="ac-body">${bodyHtml}</div>
+      <div class="ac-foot"><button type="button" class="ac-go" data-ac-act="nx">${escapeHtml(t("Next: {name}", { name: next?.name ?? a.name }))}</button></div>
     </article>`;
     const liveFocus = holder.contains(document.activeElement) && !focusKey ? document.activeElement : null; // a live listening control keeps the focus
     host.releaseListening(); // the live controls go home before this redraw, or it would destroy them
@@ -546,14 +583,14 @@ export function createApproachCard(host) {
     paintPad();
     if (liveFocus?.isConnected) liveFocus.focus({ preventScroll: true });
     holder.querySelector(".ac-body").scrollTop = scroll;
-    if (!s.saved) host.mountClaimFor(holder, "[data-ac-record-title]");
+    host.mountClaimFor(holder, "[data-ac-who-anchor]");
     if (focusKey) holder.querySelector(focusKey)?.focus({ preventScroll: true });
     if (dialog?.open) drawWheel();
   }
 
   /** A selector that finds the same control again after a redraw. */
   function keyOf(el) {
-    for (const name of ["data-ac-act", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-select", "data-ac-ayah", "data-ac-revise"]) {
+    for (const name of ["data-ac-act", "data-ac-level", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-select", "data-ac-ayah", "data-ac-revise"]) {
       if (el?.hasAttribute?.(name)) { const v = el.getAttribute(name); return v === "" ? `[${name}]` : `[${name}="${CSS_ESC(v)}"]`; }
     }
     return null;
@@ -574,7 +611,7 @@ export function createApproachCard(host) {
     const a = list().find((x) => x.id === id);
     if (!a) return;
     if (a.locked) { host.showLocked(); render(); return; }
-    s.id = id; s.saved = null; resetTools(); s.result = ""; s.sub = null; s.panel = null;
+    s.id = id; s.saved = null; resetTools(); s.result = ""; s.difResult = ""; s.sub = null; s.bar = null; // the open panel (Status, Attempts, Action) stays open
     host.chosen(id);
     render();
     holder.querySelector(".ac-body").scrollTop = 0;
@@ -702,12 +739,17 @@ export function createApproachCard(host) {
       const b = root.querySelector('button[data-ac-act="uncover"]');
       if (b) { b.textContent = s.coverN > 0 ? t("Show the text") : t("Cover the text"); b.setAttribute("aria-pressed", String(s.coverN > 0)); }
     });
-    root.addEventListener("toggle", (e) => { if (s && e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open; }, true);
+    root.addEventListener("toggle", (e) => {
+      if (!s) return;
+      if (e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open;
+      const f = e.target.dataset?.acFold;
+      if (f === "about") s.about = e.target.open; else if (f === "record") s.rec = e.target.open; else if (f === "difficulty") s.dif = e.target.open;
+    }, true);
     root.addEventListener("click", async (e) => {
       if (!s) return;
       const gw = e.target.closest("[data-ac-gword]");
       if (s && gw && root.contains(gw)) { await host.act("wordcard", { info: info(), approachId: s.id, value: Number(gw.dataset.acGword) }); return; }
-      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word],[data-ac-gword]");
+      const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word],[data-ac-gword],[data-ac-level],[data-ac-bar]");
       if (!el || !root.contains(el)) return;
       const d = el.dataset;
       if (d.acWord) {
@@ -721,7 +763,7 @@ export function createApproachCard(host) {
         const want = s;
         const ok = await host.claim(info(), s.id, d.acStage).catch(() => false);
         if (s !== want) return;
-        if (ok) { s.saved = d.acStage; s.result = ""; } else s.result = t("That save did not go through.");
+        if (ok) { s.saved = d.acStage; s.result = ""; s.bars.clear(); /* the whole-Quran chart is read afresh with this stage in it */ } else s.result = t("That save did not go through.");
         render();
         return;
       }
@@ -732,11 +774,13 @@ export function createApproachCard(host) {
         const now = host.difficulty(i, host.chunk(i), s.id);
         const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);
         if (s !== want) return;
-        if (!ok) s.result = t("That save did not go through.");
+        s.difResult = ok ? "" : t("That save did not go through.");
         render();
         return;
       }
       if (d.acPanel) { s.panel = s.panel === d.acPanel ? null : d.acPanel; s.sub = null; render(); return; }
+      if (d.acLevel) { s.level = d.acLevel; s.bar = null; render(); return; }
+      if (d.acBar !== undefined) { s.bar = Number(d.acBar); render(); return; }
       if (d.acSub) { s.sub = s.sub === d.acSub ? null : d.acSub; render(); return; }
       if (d.acMode) { s.mode = d.acMode; render(); return; }
       if (d.acGo) { choose(d.acGo); return; }
@@ -760,11 +804,7 @@ export function createApproachCard(host) {
         case "play": await host.playToggle(info(), s.playSet); return;
         case "stopplay": host.playStop(); return;
         case "change": s.saved = null; render(); return;
-        case "mark":
-          s.panel = "difficulty"; s.sub = null; render();
-          holder.querySelector('[data-ac-open="difficulty"]')?.scrollIntoView({ block: "nearest" });
-          holder.querySelector("[data-ac-diff]")?.focus({ preventScroll: true });
-          return;
+        case "chartagain": s.bars.delete(`${s.id}|${s.level}`); render(); return;
         case "again": {
           el.disabled = true;
           const want = s;

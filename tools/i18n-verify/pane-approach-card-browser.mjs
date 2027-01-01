@@ -67,6 +67,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.click(`${C} [data-assign-list] input[value="p2"]`);
     await page.click(`${C} [data-assign-trigger]`); await page.waitForTimeout(100);
     const n0 = await ev(page, () => (window.__stubWriteData || []).length);
+    await page.click(`${C} [data-ac-fold="record"] > summary`); // a closed section since 1 Jan 2027
     await page.click(`${C} [data-ac-stage="learning"]`); await page.waitForTimeout(1200);
     const w = await ev(page, (k) => (window.__stubWriteData || []).slice(k).filter((x) => x.col === "records").map((x) => [x.id, Object.entries(x.data || {}).filter(([key]) => /::memorise/.test(key)).map(([, v]) => v?.claimedStatus ?? null)]), n0);
     check(`${tag} "Learning" with 👥 p1+p2 writes records for both`, w.some(([id, s]) => id === "t1__p1__surah_1" && s.includes("learning")) && w.some(([id, s]) => id === "t1__p2__surah_1" && s.includes("learning")), JSON.stringify(w));

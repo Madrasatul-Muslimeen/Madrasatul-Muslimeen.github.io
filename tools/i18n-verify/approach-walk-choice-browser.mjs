@@ -57,9 +57,10 @@ for (const [width] of [[1024], [390]]) {
   const press = async (sel) => { await page.evaluate((s) => document.querySelector(s)?.click(), `${C} ${sel}`); await page.waitForTimeout(350); };
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await page.waitForTimeout(700);
+  await press('[data-ac-panel="action"][aria-expanded="false"]'); // the Owner, 1 Jan 2027: the tools are under Action
   const txt = () => page.evaluate((C) => { const h = document.querySelector(C); return h && h.style.display !== "none" ? h.innerText : ""; }, C);
   // The Owner, 1 Jan 2027: the steps sit in a closed block at the bottom, so innerText no longer holds them; read the block itself.
-  const steps = () => page.evaluate((C) => document.querySelector(`${C} [data-ac-steps-block]`)?.textContent ?? "", C);
+  const steps = () => page.evaluate((C) => document.querySelector(`${C} [data-ac-fold="about"]`)?.textContent ?? "", C);
   await press('[data-ac-act="units"]');
   const pickers = await page.evaluate((C) => { const h = document.querySelector(C); const a = h.querySelector("[data-ac-select]"), u = h.querySelector('[data-ac-src="unitTypeSelect"]'); const vis = (e) => !!e && e.getBoundingClientRect().height > 0; return { a: vis(a), u: vis(u), au: u?.value, ao: a?.options.length }; }, C);
   check(`A ${tag}: the card has an Approach pull-down, and the unit button opens a Unit pull-down`, pickers.a && pickers.u && pickers.ao >= 1, JSON.stringify(pickers));

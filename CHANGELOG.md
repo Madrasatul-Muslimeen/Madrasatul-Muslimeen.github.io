@@ -25816,3 +25816,11 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 
 - **Every Approach Card** (QR Lead 41, #2283; the Owner's marked screenshot): the section line is above the Approach picker; "Choose a Unit" sits left on the unit's row where the unit is a button; the question and its checklist are last on the card, closed until tapped, and stay open across a redraw of the same Approach and unit. This replaces v18.18's Deriving-Dua-only rule (`stepsLastFor` removed).
 - Tests: `approach-card-browser` (`--mutate=stepsopen`, `--mutate=nolabel`); `approach-tools` and `approach-walk-choice-browser` updated in place.
+
+## v18.25 — 1 Jan 2027 (Sydney) — the Approach Card in the Owner's order (#2285)
+
+- **The order** (QR Lead 42, #2286; the Owner: "Build demo 4"): What is this Approach about? (open) · unit · person · Status / Attempts / Action, each opening below · Record Your Progress · Assess Your Difficulty Level (both closed) · only Next at the foot. An open box stays open when the Approach changes.
+- **Status** has a chart of the whole Quran: one bar per Surah, Juz or Hizb, the share of its āyāt at each stage, pooled as Explore does, and "Explore it in the wheel" with a way back. **Attempts** holds "+1 I did it again". **Action** holds the tools, with Mushaf View, Printed View (new), Ayah View and Ayah Card; longer units get Mushaf and Printed.
+- **In review:** coming back from the Mushaf on a Page or other longer unit left the card on one āyah (the ONE Ayah lock ran while the reading was still on screen); the chart read all 114 records again for every tab and Approach, now once in five minutes; a chart that could not load said "That save did not go through", now it says so and offers Try again; a stage just recorded shows in the chart; an Approach that counts whole units only says so.
+- **The wheel on a computer** came back 5 to 14px smaller after a page was closed (since v18.22): its fit was measured with the centring already applied. It is now sized first and centred after (`fitApproachWheelToWindow()`).
+- Tests: new `approach-card-order-browser` (`--mutate=stale`); `approach-walk-choice`, `approach-wbw-page` and `approach-tools` updated in place (the tools are under Action).

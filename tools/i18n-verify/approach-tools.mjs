@@ -31,10 +31,10 @@ check("Numbers in the Quran (no catalogue id) is found by name, in either langua
 const has = (o) => !!o && /\S/.test(o.en) && /[ঀ-৿]/.test(o.bn);
 check("both languages: every family's title, question, three ways and check", Object.values(FAMILIES).every((f) => has(f.tool) && has(f.question) && has(f.check) && f.steps.length === 3 && f.steps.every(has)));
 check("Word by Word asks which āyah on a bigger unit, and not on one āyah", needsAyahChoice(FAMILIES.wbw, "surah") === true && needsAyahChoice(FAMILIES.wbw, "ayah") === false && needsAyahChoice(FAMILIES.meaning, "surah") === false);
-// the Owner, 1 Jan 2027: the question and steps go to the bottom of EVERY card, closed (this replaced the 31 Dec rule that did it
-// for Deriving Dua only, so that check is updated in place). What the reader sees is measured in approach-card-browser.mjs.
+// the Owner, 1 Jan 2027 (demo 4): the question and its steps open the card, inside "What is this Approach about?" (this replaced the
+// "last on every card" rule of v18.24, so that check is updated in place). What the reader sees is measured in approach-card-browser.mjs.
 const card = fs.readFileSync("app/js/approach-card.js", "utf8");
-check("the question and steps come last on every card, after all the Approaches",
-  /\$\{allPanel\(i, chunk, items\)\}\s*\$\{stepsBlock\}\s*<\/div>/.test(card) && !/stepsLast/.test(card));
+check("the question and steps are in the card's first section, above the unit, the three boxes and the two records",
+  /const about = fold\("about",[^\n]*family\.question[^\n]*\n[^\n]*family\.steps/.test(card) && /const bodyHtml = `\$\{about\}\$\{unitRow\}[\s\S]{0,200}\$\{fold\("record"[\s\S]{0,200}\$\{fold\("difficulty"/.test(card));
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

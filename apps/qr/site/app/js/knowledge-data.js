@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.25", date: "1 Jan 2027", lines: ["The Approach Card has a new order: what the Approach is about, your unit, then Status, Attempts and Action, and below them Record Your Progress and Assess Your Difficulty Level.", "Tap Status to see this Approach across the whole Quran, by Surah, Juz or Hizb. Tap Action for its tools, with Mushaf View and the new Printed View.", "On a computer, the Mastery Wheel keeps its size when you come back from a page."] },
   { v: "18.24", date: "1 Jan 2027", lines: ["On the Approach Card, the section line is at the top, 'Choose a Unit' sits beside the unit button, and the question and its checklist are at the bottom, closed until you tap them."] },
   { v: "18.23", date: "1 Jan 2027", lines: ["The Asmaul Husna posters are now all our own: a smaller banner, a wider name block, larger name and meaning, and the Arabic Name in a classical script.", "Name 123 is corrected to Al-'Azizul Ghaffar, The Almighty, the Ever-Forgiving."] },
   { v: "18.22", date: "1 Jan 2027", lines: ["Stumble to Unlock is now in the Study menu. Each Surah shows its own āyāt there, and Knowledge explains how to use it.", "The Mastery Wheel sits evenly on the screen. Study options can fill the whole screen on a phone or tablet. A Note's writing space fills its window.", "On the Word card, tap Form to see all ten forms. Learn next shows a quick count of the words you know."] },
