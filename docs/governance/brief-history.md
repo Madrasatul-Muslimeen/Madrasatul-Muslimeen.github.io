@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.25 on `main`** (1 Jan 2027, Sydney; #2285). The Approach Card in the Owner's order (QR Lead 42's #2286, demo 4): About, unit, person, Status / Attempts / Action, Record Your Progress, Assess Your Difficulty Level; under Status a chart of the whole Quran by Surah, Juz or Hizb; Mushaf and Printed View under Action, longer units too. No Rules change. Next: the computer layout for the card (the PC blocks; QR Lead 43 sends a plan first); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+
 **Previous milestone: v18.24 on `main`** (1 Jan 2027, Sydney; #2284). Every Approach Card (QR Lead 41's #2283, the Owner's marked screenshot): the section line above the picker, "Choose a Unit" left of the unit button, the question and its checklist last and closed. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (ticks j198n3, j198n4); whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
 
 **Previous milestone: v18.23 on `main`** (1 Jan 2027, Sydney; #2282). The Asmaul Husna posters in our own look (#2280, from the main chat): only MMSA posters in the screensaver, a smaller banner, a wider name block, the Arabic Name in Amiri and kept inside its box by its ink, Name 123 corrected to Al-'Azizul Ghaffar. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards; whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.

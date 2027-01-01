@@ -1403,3 +1403,4 @@ total). Allocated by the MMSA Architect.
 18.23: our own Asmaul Husna posters. Allocated by the MMSA Architect.
 18.24: the Approach Card's section line, unit label and closed question. Allocated by the MMSA Architect.
 18.25: the Approach Card in the Owner's order. Allocated by the MMSA Architect.
+18.26: The wheel block no longer shakes on a computer. Allocated by the MMSA Architect.
