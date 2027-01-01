@@ -5093,7 +5093,7 @@
   .quran-word-card .word-card-morph .word-card-ar { font-size: var(--wc-ar-80); }
   /* the Owner, 15 Nov 2026 ("make all titles look similar, elegant, tiny but noticeable"): Word Progress, Mark the Word, the Bangla marking
      title and Learn the Next Word share ONE title look: small capitals, spaced, in the card's muted heading colour, never bold-loud. */
-  .quran-word-card .word-progress-heading-phone, .quran-word-card .we-row > .we-label, .quran-word-card .bnk-row > .we-label, .quran-word-card .word-card-learnnext-title {
+  .quran-word-card .word-progress-heading-phone, .quran-word-card .we-row > .we-label, .quran-word-card .we-sense > .we-label, .quran-word-card .bnk-row > .we-label, .quran-word-card .word-card-learnnext-title {
     margin: 0 0 0.25rem; font-size: 0.66rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase;
     color: var(--card-text-muted); opacity: 1;
   }
@@ -5129,7 +5129,7 @@
   .quran-word-card .we-details-title, .quran-word-card .word-progress-data-title {
     margin: 0; font-size: 0.66rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.09em; text-transform: uppercase; color: var(--card-text-muted); text-align: start;
   }
-  .quran-word-card .word-progress-heading-phone, .quran-word-card .we-row > .we-label, .quran-word-card .bnk-row > .we-label,
+  .quran-word-card .word-progress-heading-phone, .quran-word-card .we-row > .we-label, .quran-word-card .we-sense > .we-label, .quran-word-card .bnk-row > .we-label,
   .quran-word-card .we-details-title, .quran-word-card .word-progress-data-title { border-inline-start: 3px solid #B8862F; padding-inline-start: 0.45rem; border-radius: 1px; }
   @media (min-width: 560px) {
     .quran-word-card [data-word-marks-row] .we-buttons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
@@ -5250,6 +5250,21 @@
   /* Owner, 3 Oct 2026: a pressed stage wears its wheel-legend colour (stageColourStyle() sets the variables). */
   .word-progress-states button[aria-pressed="true"] { background: var(--stage-bg, var(--card-button-pressed-bg)); color: var(--stage-fg, var(--card-button-pressed-text)); border-color: var(--stage-edge, var(--card-button-pressed-bg)); }
   .word-card-progress button:disabled { opacity: 0.45; cursor: default; }
+  /* The Owner, 2 Jan 2027 ("Progress A, Meaning C, Title B", "Title, with ring"): each stage keeps its own colour and sign;
+     the word wears a ring in its stage's colour, with its meaning count as a small tag; ● ●● ●●● on the meaning buttons. */
+  .word-progress-states button[data-word-progress-state] { border: 2px solid var(--stage-edge, var(--card-line)); }
+  .word-progress-states button[data-word-progress-state="learning"]::before { content: "🌱 "; content: "🌱 " / ""; }
+  .word-progress-states button[data-word-progress-state="practising"]::before { content: "🔁 "; content: "🔁 " / ""; }
+  .word-progress-states button[data-word-progress-state="achieved"]::before { content: "✓ "; content: "✓ " / ""; }
+  .word-progress-states button[data-word-progress-state="mastered"]::before { content: "★ "; content: "★ " / ""; }
+  .word-card-ring { display: inline-block; max-width: 100%; padding: 0 0.6rem; border: 3px solid var(--stage-edge); border-radius: 14px; }
+  .word-card-sense-chip { display: inline-block; margin: 0.15rem 0 0; padding: 0.1rem 0.55rem; border: 1px solid #B8862F; border-radius: 999px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .we-sense { margin: 0.4rem 0; }
+  .we-sense-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; }
+  .quran-word-card .we-sense-btn { min-height: 44px; min-width: 0; padding: 0.25rem 0.15rem; border: 1px solid var(--card-line); border-radius: 10px; background: var(--card-bg-inset); color: var(--card-text); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .quran-word-card .we-sense-btn[aria-pressed="true"] { background: var(--card-button-pressed-bg); color: var(--card-button-pressed-text); border-color: var(--card-button-pressed-bg); }
+  .we-sense-btn:disabled { opacity: 0.45; cursor: default; }
+  .we-sense-line { margin: 0.25rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--card-text-muted); }
   .word-progress-decide button { background: var(--card-button-pressed-bg); color: var(--card-button-pressed-text); border-color: var(--card-button-pressed-bg); }
   .word-progress-decide button[data-word-progress-decide="returned"] { background: var(--card-bg-inset); color: #8a3b16; border-color: #d8a98a; }
   .word-progress-state, .word-progress-coverage { margin: 0.4rem 0 0; font-size: 0.85rem; }
@@ -9089,6 +9104,7 @@
     // The Note's question card toggle (PCF MSA J05, T15 A): the card itself is placed on the Note by the shared Note window.
     import { QUESTION_CARD_CSS, getQuestionCardMode, setQuestionCardMode, questionCardSettingHtml } from "./js/critical-reasoning-guides.js";
     // PCF MSA J03 K2 -- the three marks (Difficult / Need practice / Done) on the Āyah card, the Word card and the Marks wheel.
+    import { senseRowHtml, senseTag, tapSense, wireSenseRow, SENSE_IDS } from "./js/word-sense.js";
     import { loadSurahKeys, loadPersonSurahKeys, setAyahKey, setWordKey, setWordMarks, setUnitKeyMark } from "./js/ayah-keys-data.js";
     import { wordMarksRowHtml, wireWordMarksRow, tapMark, tallyDegrees, effortTableHtml, WORD_EFFORT_CSS } from "./js/word-effort.js"; // MSA · QR J136
     // PCF MSA J119 -- words the Qur'an shares with Bangla (Word Card button + list; marks stay on this device until the Rules are published).
@@ -22684,9 +22700,10 @@
       // Round 6 -- what was typed in the Search row stays, however often the card is redrawn.
       const typed = content.querySelector("[data-word-card-search-input]");
       if (typed) wordCardSearch.value = typed.value;
-      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, titleT("mark.word", t("Mark the Word"))), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, formsAll: wordCardFormsAll, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
+      content.innerHTML = renderQuranWordCard({ state: quranWordCardState, chapter: currentSurahData, ayah, word, context: { ...quranWordCardContext, marksHtml: wordMarksRowFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`, currentSurahData.surahNumber, titleT("mark.word", t("Mark the Word"))), banglaHtml: banglaHtmlFor(word), banglaMarkHtml: banglaMarkHtmlFor(word), effortDetailsHtml: wordEffortDetailsFor(currentSurahData.surahNumber), senseTag: wordSenseTagFor(`qword:${currentSurahData.surahNumber}:${ayah.ayah}:${word.position}`), menuOpen: wordCardMenuOpen, search: wordCardSearch, lemmaForms: lemmaFormsTable, verbForms: verbFormsTable, verbFormsFailed, nounForms: nounFormsTable, nounFormsFailed, formTexts: nounFormTexts, nounBox: wordCardNounBox?.id === quranWordCardState.occurrenceId ? wordCardNounBox.key : null, formsAll: wordCardFormsAll, depthOpen: wordCardDepthOpen, conjView: wordCardConjView, conjBasic: wordCardConjBasic === quranWordCardState.occurrenceId, formsOpen, meaningLang: getAppLang() === "bn" ? "bn" : "en", conjNarrow: window.matchMedia("(max-width: 640px)").matches, needsSource: needsSourceContext(word, currentSurahData.surahNumber), ...wordCardDictionaryContext(word), ...intermediateContext(word), ...wordProgressContext(ref), ...quranWordCardLemmaContext, hasPrevious: at > 0, hasNext: at >= 0 && at < ids.length - 1, rootOccurrenceCount: quranWordCardContext.rootOccurrenceCount ?? word.morphology?.rootCount ?? 0, colourWordPartsEnabled: true, translitScript: getTransliterationScript(), displayRef: wordRefFor }, labels: { ...wordCardLabels(), ...wordProgressLabels() }, formatNumber: num });
       wireMarksRow(content, onMarkToggle); // PCF MSA J03 K2
       wireWordMarksRow(content, onWordMarkTap); // MSA · QR J136
+      wireSenseRow(content, onWordSenseTap);
       wireBanglaFor(content); // PCF MSA J119
       // J03 K3 "Study Next" (was "Read next"): Qur'an (this word's places), Dictionary, Scholars and Tafsīr under the card. The box is kept per
       // word, so the card's many redraws (data arriving) do not close a tab the reader opened. Wired AFTER the innerHTML above.
@@ -24638,7 +24655,7 @@
     /** The words of this āyah the reader has marked, in order (only marks already in memory). */
     function markedWordPositions(surahNum, ayahNum) {
       if (!marksReadyFor(surahNum)) return [];
-      return Object.keys(marksStore.mine).filter((k) => k.startsWith(`qword:${surahNum}:${ayahNum}:`) && (marksStore.mine[k] ?? []).length)
+      return Object.keys(marksStore.mine).filter((k) => k.startsWith(`qword:${surahNum}:${ayahNum}:`) && (marksStore.mine[k] ?? []).some((id) => !SENSE_IDS.includes(id)))
         .map((k) => Number(k.split(":")[3])).sort((x, y) => x - y);
     }
     function ayahStripeHtml(surahNum, ayahNum) {
@@ -27925,7 +27942,7 @@
       ensureSurahMarks(surah);
       if (!marksReadyFor(surah)) return "";
       const lang = marksLang();
-      return wordMarksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], effort: marksStore.mineEffort[unitKey] ?? null, lang, heading, busy: marksBusy.has(unitKey), note: wordEffortNote.unitKey === unitKey ? wordEffortNote.text : "", detailsHtml: "" }) + wordAttemptsLine(unitKey);
+      return senseRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], lang, busy: marksBusy.has(unitKey) }) + wordMarksRowHtml({ unitKey, keys: marksStore.mine[unitKey] ?? [], effort: marksStore.mineEffort[unitKey] ?? null, lang, heading, busy: marksBusy.has(unitKey), note: wordEffortNote.unitKey === unitKey ? wordEffortNote.text : "", detailsHtml: "" }) + wordAttemptsLine(unitKey);
     }
     /** PCF MSA J196: "Attempts: 3 · last 27 Dec" under a word's marks, once it has any. */
     function wordAttemptsLine(unitKey) {
@@ -27968,6 +27985,22 @@
         }
         // any other failure is already reported to the reader (I15); the marks simply stay as they were
       } finally { marksBusy.delete(unitKey); repaintMarks(); }
+    }
+    /** The Owner, 2 Jan 2027: one meaning, two or many -- saved with the word's other marks (no attempt is counted). */
+    async function onWordSenseTap(unitKey, senseId) {
+      const c = marksCtx();
+      if (!c || marksBusy.has(unitKey)) return;
+      const [, s, a, w] = unitKey.split(":");
+      const surah = Number(s);
+      marksBusy.add(unitKey); repaintMarks();
+      try {
+        const res = await setWordMarks(db, c, { scope: c.personId, surah, ayah: Number(a), position: Number(w), keys: tapSense(marksStore.mine[unitKey] ?? [], senseId), effort: marksStore.mineEffort[unitKey] ?? null });
+        if (res?.ok && marksStore.id === marksStoreId(c, surah)) marksStore.mine = { ...marksStore.mine, [unitKey]: res.keys };
+      } finally { marksBusy.delete(unitKey); repaintMarks(); }
+    }
+    /** The tag under the Arabic word ("Dual meaning"), or null. */
+    function wordSenseTagFor(unitKey) {
+      return marksCtx() ? senseTag(marksStore.mine[unitKey] ?? [], marksLang()) : null;
     }
     async function onMarkToggle(unitKey, keyId, on) {
       const c = marksCtx();
