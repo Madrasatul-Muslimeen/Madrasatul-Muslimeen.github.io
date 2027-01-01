@@ -98,6 +98,8 @@ for (const [lang, width] of [["en", 390], ["en", 1280], ["bn", 390]]) {
   const g = await openPage(ctx, "/app/quranrevival.html"); const gp = g.page;
   await gp.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]')); await gp.waitForTimeout(800);
   await gp.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))); await gp.waitForTimeout(700);
+  await gp.waitForTimeout(700); // the Owner, 1 Jan 2027: the tools are under Action
+  await gp.evaluate(() => document.querySelector('[data-approach-card] [data-ac-panel="action"][aria-expanded="false"]')?.click());
   const gl = await gp.evaluate(() => !!document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-stumble]'));
   if (GATE_OFF) check(`${tag} gate OFF: the Grammar card has no link into Stumble`, !gl);
   else check(`${tag} POSITIVE CONTROL: the Grammar card offers the Stumble link (gate on)`, gl);

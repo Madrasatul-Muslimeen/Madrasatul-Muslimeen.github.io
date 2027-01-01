@@ -12,7 +12,7 @@
 //   --mutate=nodiff     the difficulty buttons write nothing             -> "difficulty is saved" fails
 //   --mutate=norevise   the "Revise again" pull-down writes nothing        -> the revise checks fail
 //   --mutate=nonum      the picker numbers stay in English digits in Bangla -> "the picker numbers are in Bangla digits" fails
-//   --mutate=stepsopen  the question block starts open                   -> "closed at the bottom" fails
+//   --mutate=recopen    "Record Your Progress" starts open               -> "record and difficulty are closed" fails
 //   --mutate=nolabel    no "Choose a Unit"                               -> the unit row check fails
 //   --mutate=nomount    the pane's Track tab draws no card               -> the pane checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
@@ -29,7 +29,7 @@ const MUT = {
   nodiff: [CARD, "const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);", "const ok = true;"],
   norevise: [CARD, "const ok = await host.setRevise(i, s.id, v ? dayAfter(new Date(), REVISE_STEPS[v]) : null).catch(() => false);", "const ok = true;"],
   nonum: [CARD, "escapeHtml(`${num(x.no)}. ${x.name}`)", "escapeHtml(`${x.no}. ${x.name}`)"],
-  stepsopen: [CARD, '${stepsOpen ? " open" : ""}', " open"],
+  recopen: [CARD, 'fold("record", s.rec || !!s.saved,', 'fold("record", true,'],
   nolabel: [CARD, '`<span>${escapeHtml(t("Choose a Unit"))}</span><button', "`<button"],
   nomount: [PG, "      approachCardPane.open(id, { mount: el, flow: true, unit: paneApproachInfo(u) });\n", "\n"],
 };
@@ -66,6 +66,9 @@ async function open(lang, width) {
 }
 const slice = (page) => page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
 const card = '[data-approach-card="over"]';
+// The Owner's order (1 Jan 2027): Status, Attempts and Action open below their buttons; record and difficulty are closed sections.
+const openPanel = async (page, k) => { if (!(await page.evaluate((k) => document.querySelector(`[data-approach-card="over"] [data-ac-panel="${k}"]`)?.getAttribute("aria-expanded") === "true", k))) await press(page, `[data-ac-panel="${k}"]`); };
+const openFold = async (page, k) => { await page.evaluate((k) => { const d = document.querySelector(`[data-approach-card="over"] [data-ac-fold="${k}"]`); if (d && !d.open) d.querySelector("summary").click(); }, k); await page.waitForTimeout(350); };
 const press = async (page, sel) => { await page.evaluate((s) => document.querySelector(s)?.click(), `${card} ${sel}`); await page.waitForTimeout(350); };
 const state = (page) => page.evaluate((card) => {
   const h = document.querySelector(card), c = h?.querySelector(".ac");
@@ -102,6 +105,7 @@ for (const lang of ["en", "bn"]) {
       const { ctx, page, errors } = await open(lang, width);
       await slice(page); await page.waitForTimeout(700);
       let s = await state(page);
+      await openPanel(page, "status"); s = await state(page);
       check(`${tag} a slice opens the card on that Approach`, s.open && s.chosen === "memorise", JSON.stringify({ open: s.open, chosen: s.chosen }));
       if (!s.open) { await ctx.close(); continue; }
       check(`${tag} full screen on a phone and tablet; a right-hand column on a computer`, width < 1100 ? s.w === Math.min(width, 780) && s.h === s.ih : s.w === 500 && s.x + s.w === s.iw && s.h === s.ih, JSON.stringify({ w: s.w, h: s.h, x: s.x }));
@@ -114,28 +118,28 @@ for (const lang of ["en", "bn"]) {
       check(`${tag} every stage once, each in its own colour as in the demo, and readable`, new Set(st.map((x) => x.id)).size === st.length && new Set(main.map((x) => x.bg)).size === main.length && main.length >= 3 && main.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(st));
       const picks = await page.$$eval(`${card} [data-ac-select] option`, (o) => o.map((x) => x.textContent.replace("🔒", "").split(".")[0].trim()));
       check(`${tag} the picker numbers are in ${lang === "bn" ? "Bangla" : "English"} digits`, picks.length === 10 && picks.every((n) => (lang === "bn" ? /^[০-৯]+$/ : /^[0-9]+$/).test(n)), JSON.stringify(picks));
-      const lay = () => page.evaluate((card) => {
+      const L = await page.evaluate((card) => {
         const h = document.querySelector(card), q = (x) => h.querySelector(x), r = (x) => q(x).getBoundingClientRect();
-        const block = q("[data-ac-steps-block]"), body = q(".ac-body"), sec = q(".ac-sec"), label = sec.querySelector(":scope > span:not([data-ac-unit])");
+        const body = q(".ac-body"), sec = q(".ac-sec"), label = sec.querySelector(":scope > span:not([data-ac-unit])"), kids = [...body.children];
+        const at = (sel) => kids.findIndex((k) => k.matches(sel) || k.querySelector(sel));
         return { section: q(".ac-secname")?.textContent.trim() ?? "", above: r(".ac-secname").bottom <= r("[data-ac-select]").top + 1,
           label: label?.textContent ?? "", left: label ? Math.round(label.getBoundingClientRect().left - sec.getBoundingClientRect().left) : -1,
           sameRow: !!label && Math.abs((label.getBoundingClientRect().top + label.getBoundingClientRect().height / 2) - (r(".ac-sec [data-ac-unit]").top + r(".ac-sec [data-ac-unit]").height / 2)) < 4,
-          last: body.lastElementChild === block, open: block.open, shown: q(".ac-steps").checkVisibility() };
+          order: [at('[data-ac-fold="about"]'), at(".ac-unitrow"), at("[data-ac-who]"), at(".ac-glance"), at('[data-ac-fold="record"]'), at('[data-ac-fold="difficulty"]')],
+          open: [q('[data-ac-fold="about"]').open, q('[data-ac-fold="record"]').open, q('[data-ac-fold="difficulty"]').open],
+          who: !!q("[data-ac-who] [data-claim-for]"), foot: [...h.querySelectorAll(".ac-foot button")].map((b) => b.dataset.acAct).join(","), bars: h.querySelectorAll("[data-ac-bar]").length };
       }, card);
-      let L = await lay();
       check(`${tag} the section line is above the Approach picker`, L.section.length > 1 && L.above, JSON.stringify(L));
       check(`${tag} "Choose a Unit" is on the left of the unit's own row`, L.label === (lang === "bn" ? "একটি একক বাছুন" : "Choose a Unit") && L.left === 0 && L.sameRow, JSON.stringify(L));
-      check(`${tag} the question and steps are closed at the bottom of the card`, L.last && !L.open && !L.shown, JSON.stringify(L));
-      await page.locator(`${card} [data-ac-steps-block] summary`).click();
+      check(`${tag} the order: About, unit, person, Status/Attempts/Action, record, difficulty`, L.order.every((v, k) => v >= 0 && (!k || v > L.order[k - 1])) && L.who, JSON.stringify(L));
+      check(`${tag} About is open, record and difficulty are closed, and only Next is at the foot`, L.open[0] && !L.open[1] && !L.open[2] && L.foot === "nx", JSON.stringify(L));
+      check(`${tag} Status draws a bar for each of the 114 Surahs`, L.bars === 114, String(L.bars));
       await page.locator(`${card} [data-ac-tick="0"]`).click();
-      await press(page, '[data-ac-act="mark"]');
-      L = await lay();
-      check(`${tag} a tap opens it, and it stays open when the card redraws`, L.open && L.shown && await page.locator(`${card} [data-ac-tick="0"]`).isChecked(), JSON.stringify(L));
-      await press(page, '[data-ac-panel="difficulty"]');
-      await press(page, '[data-ac-act="mark"]');
+      await openFold(page, "difficulty");
+      check(`${tag} a section stays open, and a tick stays, when the card redraws`, await page.locator(`${card} [data-ac-tick="0"]`).isChecked() && await page.evaluate((c) => document.querySelector(`${c} [data-ac-fold="difficulty"]`).open, card));
+      await openFold(page, "record");
       const df = await paint("[data-ac-diff]");
       check(`${tag} each difficulty in its own colour, and readable`, df.length === 8 && new Set(df.map((x) => x.bg)).size === 8 && df.every((x) => x.img === "none" && x.contrast >= 4.5), JSON.stringify(df));
-      await press(page, '[data-ac-panel="difficulty"]');
       if (lang === "bn") check(`${tag} the card's own words are Bangla`, !AR_BN.test(s.question + s.glance.join(" ")), s.question + s.glance.join(" "));
       if (SHOT) await page.screenshot({ path: `${SHOT}/ac-${lang}-${width}.png` });
       await ctx.close();
@@ -151,8 +155,9 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
   try {
     const { ctx, page, errors } = await open(lang, width);
     await slice(page); await page.waitForTimeout(700);
-    let s = await state(page);
-    check(`${tag} the Hifz family hides and shows the text`, s.ar.length > 0 && !s.covered, JSON.stringify({ ar: s.ar.length }));
+    let s;
+    await openPanel(page, "action"); s = await state(page);
+    check(`${tag} Action shows the Hifz tools`, s.ar.length > 0, "");
     await press(page, '[data-ac-act="uncover"]'); s = await state(page);
     check(`${tag} "Cover the text" covers it`, s.covered);
     await press(page, '[data-ac-act="uncover"]');
@@ -167,6 +172,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     check(`${tag} breakdown is drawn`, (await page.evaluate(() => !!document.querySelector('[data-ac-open="status"] .way-breakdown'))));
 
     // record a stage
+    await openFold(page, "record");
     const n0 = (await writes(page)).length;
     await press(page, '[data-ac-stage="learning"]'); await page.waitForTimeout(700); s = await state(page);
     const w1 = await writes(page);
@@ -175,13 +181,15 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     check(`${tag} the glance shows Learning and 1 attempt`, /1|১/.test(s.glance[1] ?? "") && s.glance[0].length > 3, JSON.stringify(s.glance));
 
     // difficulty
-    await press(page, '[data-ac-act="mark"]');
+    await openFold(page, "difficulty");
     const d0 = (await writes(page)).length;
     await press(page, '[data-ac-diff="hard"]'); await page.waitForTimeout(700); s = await state(page);
     const d1 = await writes(page);
     check(`${tag} difficulty is saved per Approach, as the level's permanent id`, d1.length > d0 && /difficulty\.[^"]*::memorise/.test(JSON.stringify(d1.slice(d0))) && /"level":"hard"/.test(JSON.stringify(d1.slice(d0))), JSON.stringify(d1.slice(d0)).slice(0, 300));
-    check(`${tag} the glance shows the difficulty`, !/Not marked|চিহ্নিত নয়/.test(s.glance[2]), s.glance[2]);
+    // The stub keeps no write, so what is shown pressed is proved by the card's own in-memory patch.
+    check(`${tag} the chosen difficulty is shown pressed`, await page.evaluate((c) => document.querySelector(`${c} [data-ac-diff="hard"]`)?.getAttribute("aria-pressed") === "true", card));
 
+    await openPanel(page, "action");
     // Revise again (the Hifz card's date; kept with the claim, never a reminder)
     const pick = async (v) => { await page.selectOption(`${card} [data-ac-revise]`, v); await page.waitForTimeout(700); };
     const revise = () => page.evaluate((card) => ({ line: document.querySelector(`${card} [data-ac-revise] option[value="keep"]:checked`)?.textContent ?? "", sel: document.querySelector(`${card} [data-ac-revise]`)?.value ?? "none", text: document.querySelector(`${card} [data-ac-reviserow]`)?.textContent ?? "" }), card);
@@ -206,6 +214,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     check(`${tag} a new stage leaves the date alone`, /entries\./.test(sw) && !sw.includes("revise"), sw.slice(0, 300));
 
     // +1
+    await openPanel(page, "attempts");
     await press(page, '[data-ac-act="again"]'); await page.waitForTimeout(700); s = await state(page);
     check(`${tag} "+1 I did it again" counts a second attempt`, /2|২/.test(s.glance[1]), s.glance[1]);
 
@@ -214,6 +223,7 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     await press(page, '[data-ac-act="next"]'); const n1 = (await state(page)).chosen;
     await press(page, '[data-ac-act="prev"]'); const p1 = (await state(page)).chosen;
     check(`${tag} › and ‹ move to the next Approach and back`, n1 !== "memorise" && p1 === "memorise", `${n1} ${p1}`);
+    await openPanel(page, "status");
     await press(page, '[data-ac-act="full"]');
     check(`${tag} "Show names and details" lists every Approach`, (await page.evaluate(() => document.querySelectorAll('[data-approach-card="over"] .ac-all button').length)) === 10);
 
@@ -233,8 +243,9 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     const to = await page.evaluate(() => { const sel = document.querySelector('[data-ac-src="ayahSelect"]'); return [...sel.options].at(-1)?.value; });
     await page.selectOption(`${card} [data-ac-src="ayahSelect"]`, to); await page.waitForTimeout(700); s = await state(page);
     check(`${tag} choosing an āyah there changes the unit on the card`, /7|৭/.test(s.unitText), s.unitText);
+    await openPanel(page, "action");
     await page.selectOption(`${card} [data-ac-src="unitTypeSelect"]`, "surah"); await page.waitForTimeout(700); s = await state(page);
-    check(`${tag} on a whole Surah the card shows no single āyah, and no go buttons`, s.ar === "" && s.go === "" && !s.choose, JSON.stringify({ ar: s.ar, go: s.go }));
+    check(`${tag} on a whole Surah the card shows no single āyah, and offers the Mushaf and Printed views only`, s.ar === "" && s.go === "go:mushaf,go:printed" && !s.choose, JSON.stringify({ ar: s.ar, go: s.go }));
     await page.selectOption(`${card} [data-ac-src="unitTypeSelect"]`, "ayah"); await page.waitForTimeout(700);
     // a Juz: its number pull-down fills once the boundary table arrives, and focus stays on the pull-down just changed
     await page.selectOption(`${card} [data-ac-src="unitTypeSelect"]`, "juz"); await page.waitForTimeout(1500);
@@ -243,18 +254,25 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     await page.selectOption(`${card} [data-ac-src="unitTypeSelect"]`, "ayah"); await page.waitForTimeout(700);
     await press(page, '[data-ac-act="units"]');
 
-    // Ayah Card / Read / Mushaf, and the way back
-    s = await state(page);
-    check(`${tag} one āyah: Ayah Card, Read, Mushaf`, s.go === "go:card,go:read,go:mushaf", s.go);
-    for (const go of ["card", "read", "mushaf"]) {
+    // the views, Explore, and the way back
+    await openPanel(page, "action"); s = await state(page);
+    check(`${tag} one āyah: Mushaf, Printed, Ayah View, Ayah Card`, s.go === "go:mushaf,go:printed,go:read,go:card", s.go);
+    for (const go of ["card", "read", "mushaf", "printed"]) {
       const before = await page.evaluate(() => ({ m: document.getElementById("mushafToggle").checked }));
+      await openPanel(page, "action");
       await press(page, `[data-ac-act="go:${go}"]`); await page.waitForTimeout(900);
       const away = await page.evaluate(() => ({ pill: document.querySelector("#ayahCardBackPill:not([hidden])")?.textContent.trim() ?? "", hidden: document.querySelector('[data-approach-card="over"]')?.style.display === "none", sheet: !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open"), mushaf: document.getElementById("mushafToggle").checked, read: document.getElementById("readView").getBoundingClientRect().height > 0 }));
-      check(`${tag} ${go}: leaves the card for it, with a way back to the Approach Card`, away.hidden && away.pill.length > 3 && (go === "card" ? away.sheet : away.read) && (go !== "mushaf" || away.mushaf), JSON.stringify(away));
+      check(`${tag} ${go}: leaves the card for it, with a way back to the Approach Card`, away.hidden && away.pill.length > 3 && (go === "card" ? away.sheet : away.read) && (!["mushaf", "printed"].includes(go) || away.mushaf) && (go !== "printed" || await page.evaluate(() => !!document.querySelector(".mushaf-printed-page"))), JSON.stringify(away));
       await back(page); s = await state(page);
       const after = await page.evaluate(() => ({ m: document.getElementById("mushafToggle").checked, sheet: !!document.getElementById("ayahActionSheetOverlay")?.classList.contains("open") }));
+      if (go === "printed") check(`${tag} the way back forgets the Printed view the card chose`, await page.evaluate(() => localStorage.getItem("qr.readPrinted") !== "1"));
       check(`${tag} ${go}: the way back reopens the card and puts the view back`, s.open && s.chosen === "memorise" && after.m === before.m && !after.sheet, JSON.stringify({ open: s.open, after }));
     }
+    await openPanel(page, "status");
+    await press(page, '[data-ac-act="explore"]'); await page.waitForTimeout(1500);
+    check(`${tag} "Explore it in the wheel" opens Explore, with a way back`, await page.evaluate(() => !!document.querySelector("#ayahCardBackPill:not([hidden])") && document.querySelector('[data-approach-card="over"]').style.display === "none" && !!document.querySelector("#exploreWheelContainer svg")));
+    await back(page); s = await state(page);
+    check(`${tag} and the way back reopens the card`, s.open && s.chosen === "memorise");
     await press(page, '[data-ac-act="leave"]');
     check(`${tag} ← Back closes the card`, (await page.evaluate(() => !document.querySelector("[data-approach-card]"))));
 

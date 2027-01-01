@@ -48,6 +48,8 @@ async function open(fam, lang, width, pc, servePage = false) {
   await page.waitForFunction(() => document.querySelector('#wheelContainer .wheel-seg[data-key="memorise"]'), null, { timeout: 20000 });
   await page.waitForTimeout(500);
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  await page.waitForTimeout(700); // the Owner, 1 Jan 2027: the tools are under Action
+  await page.evaluate(() => document.querySelector('[data-approach-card] [data-ac-panel="action"][aria-expanded="false"]')?.click());
   await page.waitForTimeout(800);
   return { ctx, page, errors };
 }
