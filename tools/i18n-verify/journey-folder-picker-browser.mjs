@@ -121,7 +121,7 @@ async function run(lang, width, embedFrame = false) {
   const reach = await P.evaluate(() => {
     const menu = document.querySelector("[data-pane-menu].open"); if (!menu) return null;
     const items = [...menu.querySelectorAll("button")].filter((b) => b.getBoundingClientRect().width > 0 && getComputedStyle(b).visibility !== "hidden");
-    const bad = items.filter((b) => { const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 10)); return !(e && (e === b || b.contains(e))); }).map((b) => b.textContent.trim().slice(0, 24));
+    const bad = items.filter((b) => { b.scrollIntoView({ block: "nearest" }); /* 1 Jan 2027: the phone sheet scrolls inside itself (21 items); each item is brought on screen as a reader does */ const r = b.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 10)); return !(e && (e === b || b.contains(e))); }).map((b) => b.textContent.trim().slice(0, 24));
     return { n: items.length, bad };
   });
   check(`${tag}: the open ⋯ menu has its items (positive control)`, !!reach && reach.n >= 10, JSON.stringify(reach));
