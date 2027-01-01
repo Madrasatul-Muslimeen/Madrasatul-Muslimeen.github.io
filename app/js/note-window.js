@@ -2936,7 +2936,7 @@ export function createNoteViews(host) {
         const rows = (await host.versions.list(note)).slice().sort((a, b) => tsMillis(a.createdAt) - tsMillis(b.createdAt));
         const i = rows.findIndex((r) => (r.revisionId ?? r.id) === note.currentRevisionId);
         info = i < 0 ? { none: true } : { n: i + 1, m: rows.length, at: rows[i].createdAt };
-        verCache.set(key, info);
+        if (!info.none) verCache.set(key, info); // a Note still being made has none yet
       } catch (err) {
         console.error("[note version line]", err);
         btn.hidden = false; btn.textContent = t("Could not load the versions. Try again in a moment.");

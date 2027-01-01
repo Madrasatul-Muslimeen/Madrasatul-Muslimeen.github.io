@@ -20,7 +20,7 @@ const MUT = {
   readonly: ["      editableEarly: (n) => newMode && !!newNoteId && n.noteId === newNoteId,", "      editableEarly: () => false,"],
   nosave: ["    if (!mayEdit(getNote(e.noteId) ?? { noteId: e.noteId })) return;", "    if (!host.ready()) return;", WIN],
   drop: ["      allNotes = unitMadeHere.filter(madeHereNow); allPlacements = placementsMadeHere.filter(madeHereNow); folderCounts = {};", "      allNotes = []; allPlacements = []; folderCounts = {};"],
-  late: ["      if (newMode && !newStarted) startNewNote()", "      if (false) startNewNote()"],
+  late: ["        const making = startNewNote()", "        const making = folderTreeReady.then(() => startNewNote())"],
   filed: ["      const fileNow = offlineNow();", "      const fileNow = true;"],
   lose: ["      for (const p of placementsMadeHere) if (", "      for (const p of []) if ("],
   close: ["      if (newFilingP) await Promise.race([newFilingP, new Promise((r) => setTimeout(r, 4000))]);\n      let ok = true;", "      let ok = true;"],
@@ -38,8 +38,10 @@ let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => { if (ok) { pass++; console.log(`  PASS  ${name}`); } else { fail++; console.log(`  FAIL  ${name} ${detail}`); } };
 const body = (name) => { const i = src.indexOf(`async function ${name}(`); if (i < 0) return ""; let d = 0, j = src.indexOf("{", i); for (let k = j; k < src.length; k++) { if (src[k] === "{") d++; else if (src[k] === "}" && --d === 0) return src.slice(i, k + 1); } return ""; };
 const refresh = body("refreshAll"), start = body("startNewNote"), file = body("fileNewNoteWhenTreeIn");
-const iStart = refresh.search(/if \(newMode && !newStarted\) startNewNote\(\)/), iTree = refresh.indexOf("ownerFolderTreePagedSharded("), iAll = refresh.indexOf("await notesAndPlacementsPromise");
+const iStart = refresh.search(/if \(newMode && !newStarted\) \{\s*const making = startNewNote\(\)/), iTree = refresh.indexOf("ownerFolderTreePagedSharded("), iAll = refresh.indexOf("await notesAndPlacementsPromise");
 check("the new Note is made before anything is read (before the folder tree and every Note and filing)", iStart > 0 && iStart < iTree && iTree < iAll, JSON.stringify({ iStart, iTree, iAll }));
+check("online, the other Notes are asked for only once it is open (8 s at most)", /if \(!offlineNow\(\)\) \{ await Promise\.race\(\[making, new Promise\(\(r\) => setTimeout\(r, 8000\)\)\]\);/.test(refresh) && refresh.indexOf("[making, ") < refresh.indexOf("loadAllOwnerNotesSharded("));
+check("its text is saved only once the Note itself is there, and a Note not made is tried again by itself", /revise: async \(\{ note, [^}]*\}\) => \{\s*await newNoteThere\(note\.noteId\);/.test(src) && /do \{ await new Promise\(\(r\) => setTimeout\(r, 10000\)\); newMade = make\(\); \} while \(!\(await newMade\)\)/.test(src));
 check("made unfiled online, filed once the tree is in", /const fileNow = offlineNow\(\);/.test(start) && /filings: folderId \? \[\{ folderId, order \}\] : \[\]/.test(start)
   && /if \(!placementId\) newFilingP = fileNewNoteWhenTreeIn\(made, ownerArgs\)/.test(start) && /await folderTreeReady;/.test(file) && /createNotePlacement\(db, /.test(file) && /folderTreeIn\?\.\(\);/.test(refresh));
 check("the filing's order comes from that folder's own filings while the full load is not in", /folderContents\(db, \{ tenantId: activeTenantId, ownerPersonId: selectedPersonId, folderId \}\)/.test(file) && /const order = nextOrder\(siblings\);/.test(file));
@@ -48,7 +50,7 @@ check("its filing survives the full load", iRows > 0 && iKeep > iRows && /placem
 check("closing waits for the filing, by ✕ and by the Note's own ← Back (the opener waits 6s at most)", (() => {
   const i = src.indexOf("async function closeNewNote() {"), body = i < 0 ? "" : src.slice(i, src.indexOf("\n    }\n", i));
   return /^\s*if \(newFilingP\) await Promise\.race\(\[newFilingP, new Promise\(\(r\) => setTimeout\(r, 4000\)\)\]\);\s*let ok = true;/m.test(body)
-    && /if \(key === "back"\) \{ await closeNewNote\(\);/.test(src) && /m\.type === "mmsa-new-note-close"\) \{\s*const ok = await closeNewNote\(\);/.test(src);
+    && /if \(key === "back"\) \{[^}]*if \(!\(await closeNewNote\(\)\) && !backAnyway\)/.test(src) && /m\.type === "mmsa-new-note-close"\) \{\s*const ok = await closeNewNote\(\);/.test(src);
 })());
 check("a search result's name shows its whole tree (parents up to the top, the folder, every folder inside); the tick box still files",
   /if \(mode !== "move" && !treeOf && searchEl\.value\.trim\(\) && !e\.target\.closest\("\.fp-tickwrap"\)\) \{\s*treeOf = row\.dataset\.pick;/.test(src)
