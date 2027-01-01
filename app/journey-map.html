@@ -5199,6 +5199,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // folders · tags, and the formatting groups open as menus (note-window.js, host.toolbarMenus).
     let hostedInBlock = false, menuWatch = null;
     function setHostedInBlock(on) {
+      if (!!on === hostedInBlock) return; // said again (a Note opened): nothing is redrawn, so nothing typed is touched
       hostedInBlock = !!on;
       document.documentElement.classList.toggle("nn-block", hostedInBlock);
       const meta = notePaneEl.querySelector("[data-pane-meta]"), ver = notePaneEl.querySelector("[data-win-ver]"), chips = notePaneEl.querySelector("[data-pane-chips]");
