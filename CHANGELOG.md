@@ -25887,3 +25887,11 @@ The Owner, 2 Jan 2027: older books change "the Prophet" / "Messenger of Allah" t
 - Measured on the eight books' English: 58,000+ titles; 1,350 left as sourced (mostly "Allah and His Messenger").
 - HadeethEnc is covered by the same switch; its files are not edited.
 - No Rules change.
+
+## v18.35 — 2 Jan 2027 (Sydney) — āyah chips, Edit bookmark, āyah number, wheel, bookmark notice (#2311)
+
+Built by QR Lead 48; reviewed and released by the Architect. The Owner's five asks of 2 Jan.
+- The āyah header's 🔖 opens that bookmark on Manage bookmarks (row marked); ★ opens the marked word's card. ⋮ has ✎ Edit bookmark.
+- The Arabic āyah number is a gold medallion. The wheel is a little larger on a tablet.
+- "That bookmark could not be found" while loading is fixed; a dead bookmark address says it once.
+- No Rules change.
