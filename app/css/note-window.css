@@ -460,3 +460,14 @@ span.note-status { min-height: 0; min-width: 0; padding: 0.15rem 0.6rem; cursor:
 .mm-ref-lang[aria-pressed="false"] { background: transparent; border-style: dashed; border-color: #9aa3b2; color: #4f5868; text-decoration: line-through; }
 .mm-ref-x { margin-inline-start: auto; min-width: 40px; min-height: 40px; border: 1px solid #c9d0dc; border-radius: 10px; background: #fff; color: #1d2433; font: inherit; cursor: pointer; }
 .mm-ref-allbar { display: flex; align-items: center; gap: 0.6rem; color: #4f5868; font-size: 0.9rem; margin: 0 0 0.3rem; }
+
+/* host.toolbarMenus: one row of group buttons; the open group's tools drop under its button. */
+.pane-edit-toolbar.tb-grouped.tb-drop { position: relative; display: flex; flex-wrap: wrap; overflow: visible; }
+.pane-edit-toolbar.tb-grouped.tb-drop .tb-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1 1 100%; }
+.pane-edit-toolbar.tb-grouped.tb-drop .tb-tab { flex: 0 0 auto; min-height: 40px; padding: 0 0.7rem; white-space: nowrap; }
+.pane-edit-toolbar.tb-grouped.tb-drop .tb-tab::after { content: " ▾"; }
+.pane-edit-toolbar.tb-grouped.tb-drop .tb-tab:last-child { margin-inline-start: auto; }
+.pane-edit-toolbar.tb-grouped.tb-drop .tb-tab[aria-expanded="true"] { background: #1F3A6E; color: #fff; }
+.tb-pop { position: absolute; z-index: 30; display: flex; flex-wrap: wrap; gap: 0.3rem; width: max-content; max-width: 100%; box-sizing: border-box; padding: 0.4rem; background: #fff; border: 1px solid #c9a24b; border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+.tb-pop[hidden] { display: none; }
+.tb-pop > .tb-sep { display: none; }
