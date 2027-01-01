@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.29 on `main`** (1 Jan 2027, Sydney). The Note on a PC, tidied as the Owner approved: in block 3 its tools (Folders, Attach, Search, Done, ⋯) are in the block's own title bar, the formatting is one row of menus, and Created, Version, folders and tags share one line. Attach takes a range (2:1-5) or a whole sūrah (2) on every screen. "ONE AYAH View" stands in the middle of block 2's bar. Nine of the ten suites that were red on `main` are green again (#2292), with one fault fixed: the Āyah card on a PC lost the keyboard's place after Copy. No Rules change. Next: the Owner sees ONE drawing of the windows that stay on the screen (W1 to W4, v18.30 on); Mapping My Journey's slow first open on a phone (`heavy-account-speed`); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.30 on `main`** (1 Jan 2027, Sydney). On a PC, folding the Āyah Card or Word card (the Approach tab or a top-bar menu) no longer leaves block 2 blank (#2298). No Rules change. Next: release the windows that stay on the screen, W1 to W4 (#2294, #2296, #2297, #2299); Mapping My Journey's slow first open on a phone (`heavy-account-speed`); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

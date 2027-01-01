@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.30", "date": "1 Jan 2027", "lines": ["On a computer, if you fold away the Āyah Card or Word card with the Approach tab or a top menu, the middle block now shows what was under it instead of going blank."]},
   {"v": "18.29", "date": "1 Jan 2027", "lines": ["On a computer, a Note's tools now sit in its title bar, and the writing tools open as small menus, so there is more room to write.", "Attach can now bring in a range of āyāt (2:1-5) or a whole Sūrah (type its number), on every device. A very long one is refused, because one Note cannot hold it."]},
   {"v": "18.28", "date": "1 Jan 2027", "lines": ["A new Note opens at once. It is ready to write in while your other Notes load after it, and if a save fails the Note says so and tries again by itself."]},
   {"v": "18.27", "date": "1 Jan 2027", "lines": ["On a computer, when you choose a reading view on the Approach Card, the reading opens beside the card. The Approaches list folds to a button at the top left; press it to bring the list back."]},
