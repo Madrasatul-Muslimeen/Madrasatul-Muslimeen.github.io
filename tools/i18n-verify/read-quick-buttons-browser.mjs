@@ -90,7 +90,7 @@ for (const lang of ["en", "bn"]) {
     const tag = `[${lang} ${width}]`;
     check(`${tag} bare state (positive control: full-screen cycle is on)`, await page.evaluate(() => ["immersive-read", "fs-hide-readbar", "fs-hide-transport"].every((c) => document.body.classList.contains(c))));
     check(`${tag} the old row of three pills and Study ▾ are not on screen`, await rowGone(page));
-    check(`${tag} the bar's ⋮ is on the bare bar, a finger's size`, await page.evaluate(() => { const r = document.querySelector("#readQuickMenuSlot .ayah-quick-btn")?.getBoundingClientRect(); return !!r && r.width >= 36 && r.height >= 36; }));
+    check(`${tag} the bar's ⋮ is on the bare bar, a finger's size`, await page.evaluate(() => { const r = document.querySelector("#readQuickMenuSlot .ayah-quick-btn")?.getBoundingClientRect(); return !!r && r.width >= (innerWidth < 380 ? 34 : 36) && r.height >= 36; })); // UPDATED IN PLACE 1 Jan 2027 (red on main, traced): under 380px the bare Mushaf bar holds nine 34px tiles on one line (its own CSS rule)
     await openSheet(page);
     const m = await measure(page);
     if (lang === "en") check(`${tag} the sheet carries Notes (Take Note) / Record / Approach`, JSON.stringify(m.labels) === JSON.stringify(EN), JSON.stringify(m.labels));

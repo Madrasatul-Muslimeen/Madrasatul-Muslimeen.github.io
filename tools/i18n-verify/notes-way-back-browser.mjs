@@ -60,6 +60,7 @@ async function toAyah255(P) {
   await P.click("#tabReadBtn"); await P.waitForTimeout(400);
   await P.evaluate(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
   await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]'), null, { timeout: 15000 });
+  await P.waitForFunction(() => document.querySelector('#ayahSelect option[value="255"]'), null, { timeout: 15000 }); // 1 Jan 2027: on a busy machine 255 was chosen while Sūrah 1's list still stood, and the late load put āyah 1 back
   await P.evaluate(() => { const el = document.getElementById("ayahSelect"); el.value = "255"; el.dispatchEvent(new Event("change", { bubbles: true })); });
   await P.waitForTimeout(900);
   await P.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
@@ -84,11 +85,20 @@ for (const [lang, width, look] of [["en", 390, "light"], ["bn", 390, "night"], [
     await P.evaluate(() => { document.getElementById("tabStudyBtn")?.click(); });
     await P.waitForTimeout(200);
     await P.evaluate(() => document.getElementById("tabNoteBtn")?.click());
-    await P.waitForFunction(() => document.getElementById("readNotePane")?.hidden === false, null, { timeout: 15000 }).catch(() => {});
+    // UPDATED IN PLACE 1 Jan 2027 (red on main, traced): since J108 (v13.01) Study ▸ Notes opens a NEW Note over the page; its own ← Back
+    // returns to the same āyah. The Notes pane itself is covered by notes-pane-loading-browser.
+    await P.waitForFunction(() => { const o = document.getElementById("noteOpener"); return o && !o.hidden && /new=1/.test(o.querySelector("iframe")?.contentWindow.location.href ?? ""); }, null, { timeout: 15000 }).catch(() => {});
+    const opened = await P.evaluate(() => document.getElementById("noteOpener")?.hidden === false);
+    const nf = P.frames().find((f) => /journey-map\.html\?.*new=1/.test(f.url()));
+    await nf?.waitForSelector('[data-nn-tool="back"]', { state: "visible", timeout: 20000 }).catch(() => {});
+    await nf?.click('[data-nn-tool="back"]').catch(() => {});
+    await P.waitForFunction(() => document.getElementById("noteOpener")?.hidden, null, { timeout: 8000 }).catch(() => {});
     const after = await place(P);
-    const paneOn = await P.evaluate(() => document.getElementById("readNotePane")?.hidden === false);
-    check(`${tag} (1) the Study menu's Notes opens the Notes pane on 2:255 in the Read view (no Note view)`, after.surah === "2" && after.ayah === "255" && after.readOpen && !after.noteOpen && paneOn, JSON.stringify({ ...after, noteText: "" }));
-    check(`${tag} (1) no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
+    const shut = await P.evaluate(() => document.getElementById("noteOpener")?.hidden === true);
+    check(`${tag} (1) the Study menu's Notes opens a new Note over the page (no Note view)`, opened && !after.noteOpen, JSON.stringify({ opened }));
+    check(`${tag} (1) ...and its ← Back returns to 2:255 in the Read view`, shut && after.surah === "2" && after.ayah === "255" && after.readOpen, JSON.stringify({ shut, ...after, noteText: "" }));
+    // The stub never stores the new Note, so its filing logs "Note and Folder must exist", which real Firestore never does.
+    check(`${tag} (1) no page errors`, errors.filter((e) => !/ERR_CERT|net::|archive\.org|api\.quran|Failed to load resource|createNotePlacement.*Note and Folder must exist/i.test(e)).length === 0, errors.slice(0, 2).join(" | "));
     await P.close();
   }
 

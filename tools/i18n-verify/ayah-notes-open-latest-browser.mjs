@@ -4,7 +4,7 @@
 //   C: on a unit wider than one āyah the sheet keeps a "Bookmark · <unit>" row for the whole unit; an āyah unit has none (the tile is it).
 // Seeds: 2:255 has two Notes (n-old 1 Jan, n-new 5 Jan), 2:256 none. At 320/390/768/1280, en and bn.
 //   --mutate=pane  the tile goes back to the Notes pane -> the tray checks fail.   --mutate=nounit  no unit row -> the C checks fail.   --mutate=nosync  the ⋮ never learns the āyah has Notes -> the F checks fail.
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, goReadOn } from "./harness.mjs";
 let pass = 0, fail = 0;
 const check = (n, ok, d = "") => { if (ok && typeof ok.then === "function") throw new Error("promise"); if (ok) { pass++; console.log(`  PASS  ${n}`); } else { fail++; console.log(`  FAIL  ${n} ${d}`); } };
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
@@ -19,7 +19,7 @@ const mkNote = (id, d) => ({ _id: `t1__${id}`, noteId: id, tenantId: "t1", owner
 const mkSource = (id, noteId, key, d) => ({ _id: `t1__${id}`, sourceLinkId: id, tenantId: "t1", ownerPersonId: "p1", ownerUid: "test-uid", noteId, sourceKey: key, sourceKind: "quran-unit", relationshipKind: "origin", approachId: null, provenanceKind: "study-note", status: "active", schemaVersion: 1, createdAt: T(d), updatedAt: T(d), createdBy: "test-uid" });
 const SEED = `
 DATA.notes = [...(DATA.notes ?? []), ${JSON.stringify([mkNote("n-old", 1), mkNote("n-new", 5)])}].flat();
-DATA.noteSources = [...(DATA.noteSources ?? []), ${JSON.stringify([mkSource("s-old", "n-old", "ayah:2:255", 1), mkSource("s-new", "n-new", "ayah:2:255", 5)])}].flat();`;
+DATA.noteSources = [...(DATA.noteSources ?? []), ${JSON.stringify([mkSource("s-old", "n-old", "ayah:2:255", 1), mkSource("s-new", "n-new", "ayah:2:255", 5), mkSource("s-page", "n-old", "page:madani:42", 1)])}].flat();`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const setSel = (page, id, v) => page.evaluate(([i, val]) => { const s = document.getElementById(i); s.value = val; s.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
 for (const [lang, width] of [["en", 320], ["en", 390], ["bn", 390], ["en", 768], ["en", 1280]]) {
@@ -29,7 +29,7 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["bn", 390], ["en", 768],
   if (MUTATE) await ctx.route("**/app/quranrevival.html*", async (r) => { const res = await r.fetch(); const b = await res.text(); const [from, to] = MUTS[MUTATE]; if (b.split(from).length !== 2) throw new Error("anchor " + MUTATE); r.fulfill({ response: res, body: b.replace(from, to) }); });
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
-  await page.click("#tabReadBtn"); await page.waitForTimeout(500);
+  await page.click("#tabReadBtn"); await page.waitForTimeout(500); await goReadOn(page); await page.waitForTimeout(700); // 1 Jan 2027: a longer unit is read with Read on (without it the ONE Ayah View shows one āyah)
   // Whole sūrah 2 in the ONE-flow view: a ⋮ on every āyah, and the unit is wider than one āyah (C).
   await setSel(page, "unitTypeSelect", "surah"); await page.waitForTimeout(600);
   await setSel(page, "surahSelect", "2"); await page.waitForTimeout(1800);
@@ -87,7 +87,7 @@ for (const [lang, width, pct] of [["en", 390, 150], ["en", 390, 200], ["bn", 390
   const { page } = await openPage(ctx, "/app/quranrevival.html");
   await page.evaluate((p) => { document.documentElement.style.fontSize = p + "%"; }, pct);
   if (!(await page.evaluate(() => (document.getElementById("tabReadBtn")?.getBoundingClientRect().width ?? 0) > 0))) { await page.click("#tabStudyBtn"); await page.waitForTimeout(150); }
-  await page.click("#tabReadBtn"); await page.waitForTimeout(500);
+  await page.click("#tabReadBtn"); await page.waitForTimeout(500); await goReadOn(page); await page.waitForTimeout(700); // 1 Jan 2027: a longer unit is read with Read on (without it the ONE Ayah View shows one āyah)
   // The ONE-Ayah-View bar ⋮ with Page as the unit: a unit wider than one āyah (so the whole-unit row is there) and the āyah 2:255 (so the Note rows are).
   await setSel(page, "unitTypeSelect", "page"); await page.waitForTimeout(700);
   await setSel(page, "surahSelect", "2"); await page.waitForTimeout(1500);

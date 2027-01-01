@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.29", date: "1 Jan 2027", lines: ["On a computer, a Note's tools now sit in its title bar, and the writing tools open as small menus, so there is more room to write.", "Attach can now bring in a range of āyāt (2:1-5) or a whole Sūrah (type its number), on every device. A very long one is refused, because one Note cannot hold it."] },
   { v: "18.28", date: "1 Jan 2027", lines: ["A new Note opens at once. It is ready to write in while your other Notes load after it, and if a save fails the Note says so and tries again by itself."] },
   { v: "18.27", date: "1 Jan 2027", lines: ["On a computer, when you choose a reading view on the Approach Card, the reading opens beside the card. The Approaches list folds to a button at the top left; press it to bring the list back."] },
   { v: "18.26", date: "1 Jan 2027", lines: ["On a computer, the Mastery Wheel no longer shakes beside the page you are reading."] },
