@@ -130,7 +130,11 @@ export function collectionsFrom(docData) {
  *  wins, else the seed" fallback as collectionsFrom() above. */
 export function extraNamesFrom(docData) {
   const stored = docData?.extraNames;
-  if (Array.isArray(stored) && stored.length) return stored.map(normalizeExtraName);
+  if (Array.isArray(stored) && stored.length) {
+    // 2 Jan 2027: a seed Name added after this copy was saved (133-135) joins it; the copy's own Names are untouched.
+    const have = new Set(stored.map((x) => Number(x?.number)));
+    return [...stored, ...DEFAULT_EXTRA_ASMA_NAMES.filter((x) => !have.has(Number(x.number)))].map(normalizeExtraName);
+  }
   return DEFAULT_EXTRA_ASMA_NAMES.map(normalizeExtraName);
 }
 
@@ -558,6 +562,23 @@ export async function saveAsmaCollections(db, { tenantId, collections, extraName
 export function asmaDescriptionsFrom(docData) {
   const d = docData?.nameDescriptions;
   return d && typeof d === "object" ? { ...d } : {};
+}
+
+/** 2 Jan 2027 (Owner): the Admin's unpublished drafts, nameDescriptionDrafts.<number> on the same document. Only the
+ *  Admin's editor shows them; every reader sees the published description (nameDescriptions) or today's. */
+export function asmaDescriptionDraftsFrom(docData) {
+  const d = docData?.nameDescriptionDrafts;
+  return d && typeof d === "object" ? { ...d } : {};
+}
+
+export async function saveAsmaDescriptionDraft(db, { tenantId, number, text, docExists, uid }) {
+  const n = String(number);
+  if (!/^\d{1,4}$/.test(n)) throw new Error(`Invalid Name number "${number}".`);
+  if (docExists) {
+    await updateDocument(db, TENANT.ASMA_COLLECTIONS, tenantId, { [`nameDescriptionDrafts.${n}`]: String(text ?? "") });
+  } else {
+    await createDocument(db, TENANT.ASMA_COLLECTIONS, tenantId, { tenantId, nameDescriptionDrafts: { [n]: String(text ?? "") } }, uid);
+  }
 }
 
 export async function saveAsmaDescription(db, { tenantId, number, text, docExists, uid }) {

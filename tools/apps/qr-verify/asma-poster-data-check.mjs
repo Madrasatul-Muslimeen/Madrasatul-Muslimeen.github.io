@@ -39,7 +39,7 @@ const names = [...ASMA_NAMES, ...DEFAULT_EXTRA_ASMA_NAMES].map((n) => ({ ...n, r
 const models = names.map((n) => asmaPosterModel(n));
 const noMarks = (s) => String(s ?? "").replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "").trim();
 
-check(models.length === 132 && models.every((m) => m.title && m.arabic), "every one of the 132 Names has a poster with its Name and its Arabic");
+check(models.length === 135 && models.every((m) => m.title && m.arabic), "every one of the 135 Names has a poster with its Name and its Arabic (133-135 added 2 Jan 2027)");
 const NO_ENGLISH_MEANING = [103, 106, 107, 112, 123, 125, 126, 129, 130, 131];
 const noMeaning = models.filter((m) => !m.meaning).map((m) => m.number);
 check(JSON.stringify(noMeaning) === JSON.stringify(NO_ENGLISH_MEANING), "every Name has its English meaning line, except the ten the Owner has not given one for yet", JSON.stringify(noMeaning));

@@ -178,7 +178,7 @@ async function runWidth(width) {
   await btn.click();
   await page.waitForFunction(() => /✓/.test(document.querySelector("[data-qa-offline-note]")?.textContent ?? ""), null, { timeout: 120000 });
   const caches2 = await cacheReport(page);
-  check(caches2["qr-quran-v1"] === 51, `${tag} all 51 surah files the Names cite are saved (${caches2["qr-quran-v1"]})`);
+  check(caches2["qr-quran-v1"] === 52, `${tag} all 52 surah files the Names cite are saved (96 joined with Al-Akram, 2 Jan 2027) (${caches2["qr-quran-v1"]})`);
   check(await btn.isHidden(), `${tag} once saved, the button goes and "Ready for offline use ✓" stays`);
   const { sw2, cw } = await page.evaluate(() => ({ sw2: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   check(sw2 <= cw, `${tag} no sideways scroll with the offline strip (${sw2} <= ${cw})`);

@@ -16,7 +16,7 @@ function check(name, ok, detail = "") { if (ok) { passed++; console.log(`  PASS 
 console.log("\n===== Asma descriptions: model =====");
 const all = [...A.ASMA_NAMES, ...C.DEFAULT_EXTRA_ASMA_NAMES];
 const sugg = all.map((e) => ({ n: e.number, s: D.suggestedDescription(e), m: P.asmaPosterModel(e) }));
-check("all 132 Names have a suggested description", all.length === 132 && sugg.every((x) => x.s.length > 40), `${all.length}`);
+check("all 135 Names have a suggested description", all.length === 135 && sugg.every((x) => x.s.length > 40), `${all.length}`);
 check("decision 49: no suggestion says Lord or God", sugg.every((x) => !/\b(Lord|God)\b/.test(x.s)), JSON.stringify(sugg.filter((x) => /\b(Lord|God)\b/.test(x.s)).map((x) => x.n)));
 check("a suggestion cites only the Name's own references: every Ayah and Hadith it names is on the Name's poster", sugg.every((x) => x.m.quran.every((c) => x.s.includes(c.full || c.text)) && x.m.hadith.every((c) => x.s.includes(c.text))));
 check("a Name with no reference says so, never invents one", sugg.filter((x) => !x.m.quran.length && !x.m.hadith.length).every((x) => x.s.includes("No Qur'an or Hadith reference is recorded")));
@@ -64,7 +64,22 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
   check(`${tag} Suggested: the poster says "Suggested description" and cites Sahih al-Bukhari - 6410`, s2.tag && s2.src === "suggested" && s2.text.includes("Sahih al-Bukhari - 6410"), JSON.stringify(s2).slice(0, 200));
   await page.click("#asmaXPosterOverlay [data-asma-desc-edit]");
   const pre = await page.$eval("#asmaXPosterOverlay [data-asma-desc-text]", (t) => t.value);
-  check(`${tag} ✎ Edit starts from the text shown`, pre.includes("Sahih al-Bukhari - 6410"), pre.slice(0, 80));
+  // 2 Jan 2027 (Owner): with no draft or published text, ✎ Edit starts from the researched draft, with its sources,
+  // and the poster shows the text being written as a draft.
+  await page.waitForFunction(() => !document.querySelector("#asmaXPosterOverlay [data-asma-desc-sources]")?.hidden, null, { timeout: 5000 }).catch(() => {});
+  const src = await page.$eval("#asmaXPosterOverlay [data-asma-desc-sources]", (e) => (e.hidden ? "" : e.textContent));
+  const pre2 = await page.$eval("#asmaXPosterOverlay [data-asma-desc-text]", (t) => t.value);
+  check(`${tag} ✎ Edit starts from the researched draft, its sources listed`, pre2.startsWith("Al-Witr is the One") && /al-Ghazali/.test(src), pre2.slice(0, 80) + " | " + src.slice(0, 60));
+  await page.evaluate(() => { window.__stubWriteData = []; });
+  await page.fill("#asmaXPosterOverlay [data-asma-desc-text]", "Al-Witr: a draft.");
+  const pv = await page.evaluate(() => { const d = document.querySelector("#asmaXPosterOverlay.open [data-poster-desc]"); return (d?.querySelector("[data-poster-desc-tag]") ? "[draft tag] " : "") + (d?.textContent ?? ""); });
+  await page.click("#asmaXPosterOverlay [data-asma-desc-draft]");
+  await page.waitForFunction(() => (window.__stubWriteData || []).some((w) => w.col === "asmaCollections"), null, { timeout: 5000 }).catch(() => {});
+  const dw = await page.evaluate(() => (window.__stubWriteData || []).filter((w) => w.col === "asmaCollections"));
+  const d0 = dw[0];
+  const wroteOnlyDraft = !!d0 && (d0.kind === "update" ? Object.keys(d0.data).filter((k) => k !== "updatedAt").join() === "nameDescriptionDrafts.102" && d0.data["nameDescriptionDrafts.102"] === "Al-Witr: a draft."
+    : d0.data.nameDescriptionDrafts?.["102"] === "Al-Witr: a draft.");
+  check(`${tag} Save draft writes ONLY this Name's draft; the poster shows it marked as a draft`, dw.length === 1 && wroteOnlyDraft && pv.startsWith("[draft tag] ") && pv.includes("Al-Witr: a draft."), JSON.stringify({ dw, pv }).slice(0, 300));
   await page.evaluate(() => { window.__stubWriteData = []; });
   await page.fill("#asmaXPosterOverlay [data-asma-desc-text]", "Al-Witr: our madrasah's own words.");
   await page.click("#asmaXPosterOverlay [data-asma-desc-save]");

@@ -4392,6 +4392,20 @@ export const BN = {
   "Edit the madrasah's description": "মাদরাসার বর্ণনা সম্পাদনা করুন", // ?
   "Start from the text shown, change it, then save. Everyone in the madrasah will see it.": "দেখানো লেখা থেকে শুরু করুন, বদলান, তারপর সংরক্ষণ করুন। মাদরাসার সবাই এটি দেখবে।", // ?
   "Save for the madrasah": "মাদরাসার জন্য সংরক্ষণ করুন", // ?
+  // 2 Jan 2027 (Owner): drafts and publishing of a Name's description
+  "Change the text, then save it as a draft or publish it. Until you publish, readers see today's description.": "লেখাটি বদলান, তারপর খসড়া হিসেবে সংরক্ষণ করুন বা প্রকাশ করুন। প্রকাশ না করা পর্যন্ত পাঠকেরা আজকের বর্ণনাই দেখবেন।", // ?
+  "Save draft": "খসড়া সংরক্ষণ করুন", // ?
+  "Publish for everyone": "সবার জন্য প্রকাশ করুন", // ?
+  "Copy published descriptions for QR": "QR-এর জন্য প্রকাশিত বর্ণনাগুলো কপি করুন", // ?
+  "A draft is saved. Only you see it; readers still see today's description.": "একটি খসড়া সংরক্ষিত আছে। শুধু আপনি এটি দেখেন; পাঠকেরা এখনও আজকের বর্ণনা দেখেন।", // ?
+  "Published: readers see this description.": "প্রকাশিত: পাঠকেরা এই বর্ণনা দেখেন।", // ?
+  "Not published yet: readers see today's description.": "এখনও প্রকাশিত নয়: পাঠকেরা আজকের বর্ণনা দেখেন।", // ?
+  "Draft: only you see this": "খসড়া: শুধু আপনি এটি দেখেন", // ?
+  "Draft saved. Only you see it.": "খসড়া সংরক্ষিত হয়েছে। শুধু আপনি এটি দেখেন।", // ?
+  "Copied. Send it in the chat; QR gets it at the next release.": "কপি হয়েছে। চ্যাটে পাঠান; পরের রিলিজে QR এটি পাবে।", // ?
+  "Could not copy here. Try again from a browser tab.": "এখানে কপি করা গেল না। ব্রাউজারের একটি ট্যাব থেকে আবার চেষ্টা করুন।", // ?
+  "Sources": "সূত্র", // ?
+  "Description to come.": "বর্ণনা আসছে।", // ?
   "Not saved. Check the connection and try again.": "সংরক্ষিত হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।", // ?
   "English: Wiktionary (CC BY-SA 4.0)": "ইংরেজি: উইকশনারি (CC BY-SA 4.0)", // ?
   "Bangla: Quraniyo Obhidhan": "বাংলা: কুরআনীয় অভিধান", // ?

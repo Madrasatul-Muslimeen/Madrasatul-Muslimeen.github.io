@@ -256,3 +256,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.33** (2027-01-01): Mapping My Journey folder tree read sooner.
 - **v18.34** (2027-01-01): Hadith full title in more places.
 - **v18.35** (2027-01-01): Ayah chips, Edit bookmark, ayah number, wheel.
+- **v18.36** (2027-01-01): Asmaul Husna descriptions, drafts and publishing; Names 133-135.

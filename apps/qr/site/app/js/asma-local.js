@@ -87,7 +87,11 @@ export function collectionsFrom(docData) {
  *  wins, else the seed" fallback as collectionsFrom() above. */
 export function extraNamesFrom(docData) {
   const stored = docData?.extraNames;
-  if (Array.isArray(stored) && stored.length) return stored.map(normalizeExtraName);
+  if (Array.isArray(stored) && stored.length) {
+    // 2 Jan 2027: a seed Name added after this copy was saved (133-135) joins it; the copy's own Names are untouched.
+    const have = new Set(stored.map((x) => Number(x?.number)));
+    return [...stored, ...DEFAULT_EXTRA_ASMA_NAMES.filter((x) => !have.has(Number(x.number)))].map(normalizeExtraName);
+  }
   return DEFAULT_EXTRA_ASMA_NAMES.map(normalizeExtraName);
 }
 

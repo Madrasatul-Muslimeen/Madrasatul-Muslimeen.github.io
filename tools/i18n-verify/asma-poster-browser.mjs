@@ -33,7 +33,7 @@ for (const m of tableSrc.matchAll(/"([a-z]+:\d+)": \{ openiti: \{ versionUri: "(
   POSTER_HADITH[m[1]] = { versionUri: m[2], n: Number(m[3]), words: m[4] };
 }
 const norm = (s) => String(s).replace(/[ً-ٰٟـ]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^ء-ي ]/g, " ").replace(/\s+/g, " ").trim();
-check("POSITIVE CONTROL: the table parses to the 14 Hadith the posters cite that the library holds", Object.keys(POSTER_HADITH).length === 14, Object.keys(POSTER_HADITH).join(","));
+check("POSITIVE CONTROL: the table parses to the 15 Hadith the posters cite that the library holds", Object.keys(POSTER_HADITH).length === 15, Object.keys(POSTER_HADITH).join(","));
 const base = "tools/hadith-data-pull/output/openiti-release/split";
 for (const [key, h] of Object.entries(POSTER_HADITH)) {
   const index = JSON.parse(fs.readFileSync(`${base}/${h.versionUri}/index.json`, "utf8"));
@@ -54,7 +54,7 @@ const { ASMA_NAMES } = await import("../../app/js/asma-data.js");
 const { DEFAULT_EXTRA_ASMA_NAMES, DEFAULT_CANONICAL_REFS } = await import("../../app/js/asma-collections-data.js");
 const names = [...ASMA_NAMES, ...DEFAULT_EXTRA_ASMA_NAMES].map((n) => ({ ...n, ref: n.ref ?? DEFAULT_CANONICAL_REFS[n.number] }));
 const models = names.map((n) => asmaPosterModel(n));
-check("every one of the 132 Names has a poster with its Name and its Arabic", models.length === 132 && models.every((m) => m.title && m.arabic), JSON.stringify(models.filter((m) => !(m.title && m.arabic)).map((m) => m.number)));
+check("every one of the 135 Names has a poster with its Name and its Arabic (133-135 added 2 Jan 2027)", models.length === 135 && models.every((m) => m.title && m.arabic), JSON.stringify(models.filter((m) => !(m.title && m.arabic)).map((m) => m.number)));
 // Nine of the Owner's added Names carry only a Bangla meaning, and no archive poster gives an English one: they show
 // no meaning line until the Owner supplies one (nothing is invented). Any OTHER Name without one is a defect.
 // UPDATED IN PLACE (16 Oct 2026, PCA): 112 Al-Maalik joins them. Its old line, "The Omnipotent Sovereign", was Al-Maleek's (113),
@@ -195,6 +195,25 @@ for (const key of ["bukhari:6410", "muslim:487", "tirmidhi:3507"]) {
   });
   check("Al-Witr at 1055px: the poster is 1055 × 1491 and the description sits at its place (x 164, y 766, 728 wide: the Owner's wider box, 1 Jan 2027)",
     Math.abs(box.w - 1055) < 1 && Math.abs(box.h - 1491) < 2 && Math.abs(box.descL - 164) <= 5 && Math.abs(box.descT - 766) <= 5 && Math.abs(box.descW - 728) <= 5, JSON.stringify(box));
+  await ctx.close();
+}
+
+// 2 Jan 2027 (Owner): a published description shows on a poster drawn with none handed in (the screensaver, a card);
+// with none published, today's description stays.
+{
+  const ctx = await newContext(browser, { appLang: "en", viewport: { width: 800, height: 900 } });
+  const { page } = await openPage(ctx, "/app/quranrevival.html");
+  const r = await page.evaluate(async () => {
+    const P = await import("/app/js/asma-poster.js");
+    const e = { number: 102, transliteration: "Al-Witr", arabic: "الوتر", ref: "" };
+    P.setPublishedAsmaDescriptions({});
+    const before = P.renderAsmaPoster(e, "screensaver");
+    P.setPublishedAsmaDescriptions({ 102: "Published words for Al-Witr." });
+    const after = P.renderAsmaPoster(e, "screensaver");
+    P.setPublishedAsmaDescriptions({});
+    return { before: before.includes("The One, the Only"), after: after.includes("Published words for Al-Witr.") && !after.includes("The One, the Only") };
+  });
+  check("a published description replaces today's on the poster; without one, today's stays", r.before && r.after, JSON.stringify(r));
   await ctx.close();
 }
 

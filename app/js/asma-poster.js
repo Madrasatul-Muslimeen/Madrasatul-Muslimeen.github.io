@@ -48,6 +48,7 @@ export const POSTER_HADITH = Object.freeze({
   "bukhari:3116": { openiti: { versionUri: "0256Bukhari.Sahih.JK000110-ara1", n: 3267 }, edition: 2948, words: "والله المعطي وأنا القاسم" },
   "bukhari:6382": { openiti: { versionUri: "0256Bukhari.Sahih.JK000110-ara1", n: 6653 }, edition: 6019, words: "وأنت علام الغيوب" },
   "bukhari:6410": { openiti: { versionUri: "0256Bukhari.Sahih.JK000110-ara1", n: 6682 }, edition: 6047, words: "وهو وتر يحب الوتر" },
+  "bukhari:5675": { openiti: { versionUri: "0256Bukhari.Sahih.JK000110-ara1", n: 5960 }, edition: 5351, words: "اشف وأنت الشافي لا شفاء إلا شفاؤك" }, // 2 Jan 2027: Ash-Shafi (134)
   "bukhari:6927": { openiti: { versionUri: "0256Bukhari.Sahih.JK000110-ara1", n: 7214 }, edition: 6528, words: "إن الله رفيق يحب الرفق" },
   "muslim:91": { openiti: { versionUri: "0261Muslim.Sahih.Shamela0001727-ara1", n: 374 }, edition: null, words: "إن الله جميل يحب الجمال" },
   "muslim:487": { openiti: { versionUri: "0261Muslim.Sahih.Shamela0001727-ara1", n: 1913 }, edition: null, words: "سبوح قدوس رب الملائكة والروح" },
@@ -157,12 +158,24 @@ export function ensureAsmaPosterStyles(doc = document) {
  * Hadith library; leave it off where the whole poster is itself one button (Explore's panel), since a button cannot
  * hold another.
  */
+/** 2 Jan 2027 (Owner): the madrasah's PUBLISHED descriptions, { [number]: text } (nameDescriptions in MSA; QR's copy is
+ *  apps/qr/site/app/js/asma-published-descriptions.js, copied in at each release). A poster drawn with no description
+ *  handed in (the screensaver, a card) shows the published one, else today's description; drafts never come here. */
+let PUBLISHED = {};
+export function setPublishedAsmaDescriptions(map) {
+  PUBLISHED = {};
+  for (const [k, v] of Object.entries(map ?? {})) if (String(v ?? "").trim()) PUBLISHED[String(k)] = String(v).trim();
+}
+export function publishedAsmaDescription(number) { return PUBLISHED[String(number)] ?? ""; }
+
 export function renderAsmaPoster(entry, variant = "standalone", { interactive = false, description = null } = {}) {
+  if (!description && PUBLISHED[String(entry?.number)]) description = { text: PUBLISHED[String(entry.number)], source: "madrasah" };
   ensureAsmaPosterStyles();
   const m = asmaPosterModel(entry);
   // 8 Oct 2026 (decision 87): asma-descriptions.js may hand in whose description to show; a suggestion says so.
   if (description) m.description = description.text ?? "";
-  const tag = description?.source === "suggested" && m.description ? `<span class="ahp-tag" data-poster-desc-tag>Suggested description</span>` : "";
+  const tag = description?.source === "suggested" && m.description ? `<span class="ahp-tag" data-poster-desc-tag>Suggested description</span>`
+    : description?.source === "draft" && m.description ? `<span class="ahp-tag" data-poster-desc-tag>Draft: only you see this</span>` : "";
   const q = m.quran.length
     ? m.quran.map((c) => (interactive
       ? `<button type="button" data-poster-quran="${c.surah}:${c.ayah}" aria-label="Open ${esc(c.full)}">${esc(c.text)}</button>`

@@ -20,7 +20,9 @@
 // corrections and added Names) or the bundled 99, and it writes nothing except this device's settings.
 
 import { ASMA_NAMES } from "./asma-data.js";
-import { renderAsmaPoster, fitAsmaPosters } from "./asma-poster.js";
+import { renderAsmaPoster, fitAsmaPosters, setPublishedAsmaDescriptions } from "./asma-poster.js";
+import { PUBLISHED_ASMA_DESCRIPTIONS } from "./asma-published-descriptions.js";
+setPublishedAsmaDescriptions(PUBLISHED_ASMA_DESCRIPTIONS); // 2 Jan 2027: copied in from MSA at each release
 import { renderAsmaScreensaverSlide } from "./asma-renderer.js";
 import { t } from "./i18n.js";
 import { getScreensaverSettings, setScreensaverSettings } from "./screensaver-idle.js";
