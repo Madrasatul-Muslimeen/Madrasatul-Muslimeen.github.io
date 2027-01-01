@@ -25830,3 +25830,9 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **The Owner's report** (Surah list, Read, Mastery Wheel side by side): the wheel block shook without stopping. The wheel is fitted to its window's width; the window's scroll bar took 15px of that width, so at some heights (955 to 965px at 1908 wide, 835 to 845px at 1526 wide) the bar and the wheel's size switched each other on and off on every frame. The bar's room is now always kept. QuranRevival scrolls the wheel one box further in (`apps/qr/edits.json`), so it needed the same there.
 - Tests: new `wheel-steady-browser` (`--mutate`), with real scroll bars, which Playwright hides by default and which every earlier wheel check therefore never saw.
 - The handover names the numbered Architect sessions ("Master Architect 157").
+
+## v18.27 — 1 Jan 2027 (Sydney) — the Approach Card beside the reading on a computer (#2288)
+
+- **On a computer (three blocks)**, choosing Ayah View, Mushaf or Printed View under Action folds the Approaches list to a button at the top left, moves the card to the middle and opens the reading on its right. Back to the Approach Card, the reading's ←, the Approaches button, closing the card or a narrow window gives the usual places back; a longer unit stays chosen.
+- Only the blocks' places change (`js/pc-blocks.js`, `split()`); no element is moved, and the widths beside the card are kept apart (`mmsa-pc-blocks-split-v1`).
+- Tests: `pc-blocks-browser --reading`.

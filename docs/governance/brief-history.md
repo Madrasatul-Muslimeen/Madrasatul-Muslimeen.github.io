@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.26 on `main`** (1 Jan 2027, Sydney; #2287). The Owner's report: on a computer the Mastery Wheel block shook beside the Read page. The room of its window's scroll bar is now always kept (`scrollbar-gutter: stable` on `#wheelPopupView`), so the bar and the wheel's size no longer switch each other. No Rules change. Next: v18.27, the Approach Card's computer layout (QR Lead 43), then the tidier Note block once the Owner has chosen its drawing; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+
 **Previous milestone: v18.25 on `main`** (1 Jan 2027, Sydney; #2285). The Approach Card in the Owner's order (QR Lead 42's #2286, demo 4): About, unit, person, Status / Attempts / Action, Record Your Progress, Assess Your Difficulty Level; under Status a chart of the whole Quran by Surah, Juz or Hizb; Mushaf and Printed View under Action, longer units too. No Rules change. Next: the computer layout for the card (the PC blocks; QR Lead 43 sends a plan first); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Previous milestone: v18.24 on `main`** (1 Jan 2027, Sydney; #2284). Every Approach Card (QR Lead 41's #2283, the Owner's marked screenshot): the section line above the picker, "Choose a Unit" left of the unit button, the question and its checklist last and closed. No Rules change. Next: J195 stage 4 once the Owner has looked at the Approach Cards (ticks j198n3, j198n4); whether Stumble gets lessons beyond Al-Fātiḥah is the Owner's choice.
