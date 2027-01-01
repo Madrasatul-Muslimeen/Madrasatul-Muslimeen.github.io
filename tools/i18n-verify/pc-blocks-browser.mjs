@@ -242,6 +242,7 @@ async function approachCard(edits = null, check = record) {
     await page.click(bar("wheel")); await page.waitForTimeout(120); await page.click(bar("wheel")); await page.waitForTimeout(150); c = await card();
     check(`${at}: collapsed and brought back, the card is still there`, c.open && c.chosen === other && c.fills, c);
     // away to the reading view and back
+    await page.evaluate(() => document.querySelector('.ac [data-ac-panel="action"][aria-expanded="false"]')?.click()); await page.waitForTimeout(400); // views are under Action
     await page.evaluate(() => document.querySelector('.ac [data-ac-act="go:read"]')?.click()); await page.waitForTimeout(900);
     const away = await page.evaluate(() => !!document.querySelector('[data-pcb="approaches"] #readView:not([hidden])'));
     await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click()); await page.waitForTimeout(900); c = await card();

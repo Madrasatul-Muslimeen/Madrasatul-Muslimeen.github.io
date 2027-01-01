@@ -14474,6 +14474,26 @@
           }
           if (approachStudyNext.box) slot.appendChild(approachStudyNext.box);
         },
+        // Status: the whole Quran by Surah, Juz or Hizb for this Approach, read the way Explore reads it, only when the reader opens Status.
+        quranShares: async (id, level) => {
+          await ensureExploreChunksLoaded();
+          const trackable = quranTrackables.find((x) => x.id === id);
+          if (!trackable) return [];
+          if (level === "hizb") await ensureHizbIndexData();
+          const units = level === "surah" ? surahIndex.map((x) => ({ label: surahName(x.surahNumber, x.nameEnglish), coverage: [{ surah: x.surahNumber, from: 1, to: x.ayahCount }], key: buildUnitKey.surah(x.surahNumber), chunk: exploreChunksBySurah.get(x.surahNumber) }))
+            : (level === "juz" ? juzIndexData : hizbIndexData).map((u) => ({ label: level === "juz" ? t("Juz {juz}", { juz: num(u.juz) }) : t("Hizb {hizb}", { hizb: num(u.hizb) }), coverage: ayahCoverage(u.startSurah, u.startAyah, u.endSurah, u.endAyah), key: level === "juz" ? buildUnitKey.juz(u.juz) : buildUnitKey.hizb(u.hizb), chunk: exploreSubjectChunk }));
+          return units.map(({ label, coverage, key, chunk }) => {
+            // As Explore does: an Approach that does not pool āyāt shows the claim made on the unit itself.
+            if (poolCoverageStatus(coverage, id) === null) return { label, parts: [[chunk?.entries?.[`${key}::${id}`]?.claimedStatus ?? "not_started", 1]] };
+            const counts = new Map(); let all = 0;
+            for (const c of coverage) for (let ayah = c.from; ayah <= c.to; ayah++) {
+              const st = poolCoverageStatus([{ surah: c.surah, from: ayah, to: ayah }], id) ?? "not_applicable";
+              counts.set(st, (counts.get(st) ?? 0) + 1); all++;
+            }
+            const order = ["mastered", "achieved", "practising", "learning", "not_applicable", "not_started"];
+            return { label, parts: [...counts.keys()].sort((x, y) => order.indexOf(x) - order.indexOf(y)).map((k) => [k, counts.get(k) / all]) };
+          });
+        },
         guideHtml: (id) => { const tr = quranTrackables.find((x) => x.id === id); return tr ? renderGuideTab(tr, getAppLang()) : ""; },
         breakdownHtml: (info, chunk, id) => renderBreakdownTab(Object.values(chunk?.entries ?? {}).filter((e) => e.trackableId === id).map((e) => e.claimedStatus)),
         // Ayah-by-ayah coverage is drawn from the Surah on screen; any other unit says so in words.
@@ -14486,9 +14506,14 @@
           const ay = ayahOf(info);
           const ruling = familyIdFor(quranTrackables.find((x) => x.id === id)?.sourceTemplateId || id) === "ruling";
           if (ay) tools.push(
-            { act: "go:card", icon: "🎴", label: ruling ? t("Related āyāt and hadith") : t("Ayah Card"), title: t("Open this āyah's card") },
-            { act: "go:read", icon: "📖", label: titleT("menu.read", t("Read")), title: t("ONE Ayah View") },
-            { act: "go:mushaf", icon: "📜", label: t("Mushaf"), title: t("Mushaf view") });
+            { act: "go:mushaf", icon: "📜", label: t("Mushaf View"), title: t("Mushaf view") },
+            { act: "go:printed", icon: "📄", label: t("Printed View"), title: t("Printed page: the Madinah Mushaf as printed") },
+            { act: "go:read", icon: "📖", label: t("Ayah View"), title: t("ONE Ayah View") },
+            { act: "go:card", icon: "🎴", label: ruling ? t("Related āyāt and hadith") : t("Ayah Card"), title: t("Open this āyah's card") });
+          // The Owner, 1 Jan 2027: a longer unit is read in the Mushaf or the printed page too (the Ayah view is for one āyah).
+          else if (info.unitKey === currentUnitInfo().unitKey) tools.push(
+            { act: "go:mushaf", icon: "📜", label: t("Mushaf View"), title: t("Mushaf view") },
+            { act: "go:printed", icon: "📄", label: t("Printed View"), title: t("Printed page: the Madinah Mushaf as printed") });
           if (pageStudy) tools.push({ act: "studypage", icon: "📖", label: t("Study this page") });
           if (family.wordCard && ay?.words?.length) tools.push({ act: "wordcard", label: t("Open the Word Card") });
           if (family.writing && isWritingApproach(id)) tools.push({ act: "writing", icon: "✍", label: t("Open the writing sheet") });
@@ -14582,17 +14607,27 @@
         setAppReturn(t("Back to the Approach Card"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); card.show(); });
         return;
       }
+      if (name === "explore") {
+        const was = stageView;
+        currentTrackableId = approachId; trackableSelect.value = approachId;
+        card.hide();
+        setAppReturn(t("Back to the Approach Card"), "", () => { closeAllPanels(); setStageView(was); if (was === "wheel") renderWheel(); card.show(); });
+        await openExploreOnQuranLevel();
+        return;
+      }
       const go = name === "studypage" ? "page" : name.startsWith("go:") ? name.slice(3) : null;
       if (!go) return;
-      const s = currentSurahNum, a = currentAyahNum;
-      const was = { stage: stageView, mushaf: mushafToggle.checked, meaning: readMeaningOn, wbw: !!readMeaningLayers.wbw };
+      const s = currentSurahNum, a = info.unitType === "ayah" ? currentAyahNum : currentUnitAyahBounds()[0];
+      const was = { stage: stageView, mushaf: mushafToggle.checked, meaning: readMeaningOn, wbw: !!readMeaningLayers.wbw, printed: printedOn };
       card.hide();
       const backToCard = async () => {
         if (go === "card") closeAyahActionSheet();
         else {
           if (readMeaningOn !== was.meaning) { readMeaningOn = was.meaning; try { localStorage.setItem(READ_MEANING_KEY, was.meaning ? "1" : "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
           if (!!readMeaningLayers.wbw !== was.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: was.wbw }; // J167: the page's words were shown for the card only
-          if (mushafToggle.checked !== was.mushaf) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
+          const printedMoved = printedOn !== was.printed;
+          if (printedMoved) { printedOn = was.printed; savePrintedOn(was.printed); }
+          if (mushafToggle.checked !== was.mushaf || printedMoved) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
           if (stageView !== was.stage) { closeAllPanels(); setStageView(was.stage); if (was.stage === "wheel") renderWheel(); }
         }
         card.show();
@@ -14609,10 +14644,12 @@
       } else {
         closeAllPanels();
         if (readMeaningOn) { readMeaningOn = false; try { localStorage.setItem(READ_MEANING_KEY, "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
-        const wantMushaf = go === "mushaf";
-        if (mushafToggle.checked !== wantMushaf) { mushafToggle.checked = wantMushaf; mushafToggle.dispatchEvent(new Event("change")); }
+        const wantMushaf = go === "mushaf" || go === "printed";
+        const wantPrinted = go === "printed", swapped = wantMushaf && printedOn !== wantPrinted;
+        if (swapped) { printedOn = wantPrinted; savePrintedOn(wantPrinted); }
+        if (mushafToggle.checked !== wantMushaf || swapped) { mushafToggle.checked = wantMushaf; mushafToggle.dispatchEvent(new Event("change")); }
         await navigateToAyah(s, a, "read");
-        if (wantMushaf) await scrollMushafToKey(`${s}:${a}`);
+        if (go === "mushaf") await scrollMushafToKey(`${s}:${a}`);
       }
       setAppReturn(t("Back to the Approach Card"), "", backToCard);
     }
@@ -30453,7 +30490,7 @@
       if (walkKey) {
         try { const u = new URL(location.href); u.searchParams.delete("qpWalk"); history.replaceState(history.state, "", u); } catch { /* opens once anyway */ }
         const hit = quranTrackables.find((x) => x.id === walkKey[1] || x.sourceTemplateId === walkKey[1]); // the link names a catalogue id
-        if (hit) openApproachCard(hit.id, t("Back"), openApproachWheel);
+        if (hit) openApproachCard(hit.id, t("Back"), openApproachWheel, { panel: "action" }); // the link they left from is under Action
       }
       const unit = params.get("qpUnit");
       if (params.get("qpView") === "note" && unit) {

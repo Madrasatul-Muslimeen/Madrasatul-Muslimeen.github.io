@@ -45,6 +45,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["en", 1280], ["bn", 390]
   await page.waitForTimeout(800);
   const state = () => page.evaluate(() => { const h = document.querySelector('[data-approach-card]:not(.ac-flow)'), a = h?.querySelector("[data-ac-stumble]"), sh = h?.querySelector(".ac"), r = a?.getBoundingClientRect(), sr = sh?.getBoundingClientRect(); return { open: !!sh, text: sh?.innerText ?? "", link: !!a, href: a?.getAttribute("href"), label: a?.textContent.trim(), h: r?.height ?? 0, inside: !!r && !!sr && r.left >= sr.left - 1 && r.right <= sr.right + 1 && r.right <= innerWidth + 1, scrollX: document.documentElement.scrollWidth > innerWidth + 1 }; });
   await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+  await page.waitForTimeout(700); // the Owner, 1 Jan 2027: the tools are under Action
+  await page.evaluate(() => document.querySelector('[data-approach-card] [data-ac-panel="action"][aria-expanded="false"]')?.click());
   await page.waitForTimeout(700);
   let s = await state();
   check(`${tag} the card opens on the Grammar question`, s.open && (lang === "en" ? /grammar point in this āyah/.test(s.text) : /ব্যাকরণ/.test(s.text)), s.text);
