@@ -56,8 +56,9 @@ const CSS = `
 .ac-body { overflow-y: auto; overflow-x: hidden; padding: 12px 12px 24px; display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-content: start; }
 .ac-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
 .ac-fold > summary::-webkit-details-marker { display: none; }
-.ac-fold > summary::before { content: "▸"; color: var(--card-heading, #1F3A6E); font-size: 18px; }
-.ac-fold[open] > summary::before { content: "▾"; }
+.ac-fold > summary h3 { flex: 1 1 auto; min-width: 0; }
+.ac-fold > summary::after { content: ""; flex: 0 0 auto; width: 34px; height: 18px; border-radius: 9px; background: radial-gradient(circle at 9px 9px, #fff 7px, transparent 7.5px) #6b7a73; }
+.ac-fold[open] > summary::after { background: radial-gradient(circle at 25px 9px, #fff 7px, transparent 7.5px) #1F7A4D; }
 .ac-fold > div { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
 .ac-fold > div [data-ac-record] { display: grid; gap: 10px; }
 .ac-fold:not([open]) { padding-block: 4px; }
@@ -168,6 +169,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   isUnitOnScreen(info), player() -> { playing, paused, rate, stopAfter, pauseBetween }, playToggle(info, set), playStop(), setRate(n), setPauseBetween(mode), setStopAfter(min)
  *   listened() -> how much of the unit has been listened to, in words ("" when not known)
  *   mountListening(slot) / releaseListening() -> the live reciter, repeat, mode, loop and offline controls move in and back
+ *   why (optional, approach-why.js): the "Why this approach?" section, first on the card
  *   act(name, { info, approachId }) -> the page's own actions; showLocked(); chosen(id) (the page's selected Approach)
  */
 export function createApproachCard(host) {
@@ -206,7 +208,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, about: true, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    s = { id: approachId, why: false, about: false, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     resetTools();
     host.chosen(approachId);
     render();
@@ -563,7 +565,8 @@ export function createApproachCard(host) {
     if (s.panel === "status") panelHtml = `${chartPanel(a)}${panel(i, chunk)}${allPanel(i, chunk, items)}`;
     else if (s.panel === "attempts") panelHtml = panel(i, chunk);
     else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
-    const bodyHtml = `${about}${unitRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
+    const why = !host.why ? "" : fold("why", s.why, t("Why this approach?"), s.why ? host.why.html(a.templateId) : "");
+    const bodyHtml = `${why}${about}${unitRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
         ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
         ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
@@ -576,6 +579,7 @@ export function createApproachCard(host) {
     const liveFocus = holder.contains(document.activeElement) && !focusKey ? document.activeElement : null; // a live listening control keeps the focus
     host.releaseListening(); // the live controls go home before this redraw, or it would destroy them
     holder.innerHTML = s.mounted ? card : `<div class="ac-veil">${card}</div>`;
+    if (s.why) host.why?.load(a.templateId, () => { if (s && s.id === a.id) render(); });
     const slot = holder.querySelector("[data-ac-listen-slot]");
     if (slot) host.mountListening(slot);
     const studyBox = holder.querySelector("[data-ac-studynext]");
@@ -611,7 +615,7 @@ export function createApproachCard(host) {
     const a = list().find((x) => x.id === id);
     if (!a) return;
     if (a.locked) { host.showLocked(); render(); return; }
-    s.id = id; s.saved = null; resetTools(); s.result = ""; s.difResult = ""; s.sub = null; s.bar = null; // the open panel (Status, Attempts, Action) stays open
+    host.why?.reset(); s.id = id; s.saved = null; resetTools(); s.result = ""; s.difResult = ""; s.sub = null; s.bar = null; // the open panel (Status, Attempts, Action) stays open
     host.chosen(id);
     render();
     holder.querySelector(".ac-body").scrollTop = 0;
@@ -743,10 +747,14 @@ export function createApproachCard(host) {
       if (!s) return;
       if (e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open;
       const f = e.target.dataset?.acFold;
+      if (f === "why") { if (s.why !== e.target.open) { s.why = e.target.open; render(); } return; } // the text loads when the section is first opened
       if (f === "about") s.about = e.target.open; else if (f === "record") s.rec = e.target.open; else if (f === "difficulty") s.dif = e.target.open;
     }, true);
+    root.addEventListener("input", (e) => { host.why?.input(e); });
+    root.addEventListener("change", (e) => { if (host.why?.input(e) && e.target.dataset.whyF === "t") render(); });
     root.addEventListener("click", async (e) => {
       if (!s) return;
+      if (e.target.closest("[data-why]")) { const a = list().find((x) => x.id === s.id); await host.why?.click(e, a?.templateId, () => { if (s) render(); }); return; }
       const gw = e.target.closest("[data-ac-gword]");
       if (s && gw && root.contains(gw)) { await host.act("wordcard", { info: info(), approachId: s.id, value: Number(gw.dataset.acGword) }); return; }
       const el = e.target.closest("[data-ac-act],[data-ac-panel],[data-ac-stage],[data-ac-diff],[data-ac-mode],[data-ac-sub],[data-ac-go],[data-ac-word],[data-ac-gword],[data-ac-level],[data-ac-bar]");
