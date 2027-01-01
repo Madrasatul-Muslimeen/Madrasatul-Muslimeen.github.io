@@ -5906,4 +5906,10 @@ export const BN = {
   "{n} Notes": "{n}টি নোট",
   "{n} Notes found": "{n}টি নোট পাওয়া গেছে",
   "No Note matches your search.": "আপনার খোঁজার সাথে কোনো নোট মেলেনি।",
+  // the Owner, 1 Jan 2027: the Writing Sheet's one-line floating bar
+  "Writing Sheet": "লিখন অনুশীলনের পাতা",
+  "Drag to move, tap to fold": "সরাতে টানুন, গুটাতে ট্যাপ করুন",
+  "Keep this one": "এটিই রাখুন",
+  "Account holders": "অ্যাকাউন্টের সদস্যরা",
+  "This sheet": "এই পাতা",
 };

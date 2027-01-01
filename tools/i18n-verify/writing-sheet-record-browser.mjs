@@ -63,15 +63,15 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
   await P.waitForFunction(() => !!document.querySelector("#writingSheet .ws-page[data-painted]"), null, { timeout: 15000 });
   await P.waitForTimeout(300);
 
-  // 1. Where ✅ sits.
+  // 1. Where ✅ sits. Updated in place, 1 Jan 2027 (the one-line bar): Record progress and Bookmark are in the Menu.
+  await P.click('#writingSheet [data-ws="menu"]');
   const geo = await ev(() => {
     const r = (s) => { const e = document.querySelector(s); const b = e?.getBoundingClientRect(); return b ? { l: b.left, r: b.right, t: b.top, h: b.height, w: b.width } : null; };
-    return { rec: r('#writingSheet [data-ws="record"]'), bm: r('#writingSheet [data-ws="bookmark"]'), row2: r("#writingSheet .ws-row2"), vw: innerWidth };
+    return { rec: r('#writingSheet [data-ws-holder="menu"] [data-ws="record"]'), bm: r('#writingSheet [data-ws="bookmark"]'), vw: innerWidth };
   });
-  check(`${tag} ✅ is on row 2, inside the screen, 40px or more`, !!geo.rec && geo.rec.l >= 0 && geo.rec.r <= geo.vw && geo.rec.h >= 40 && geo.rec.t >= geo.row2.t - 1 && geo.rec.t + geo.rec.h <= geo.row2.t + geo.row2.h + 1, JSON.stringify(geo));
-  check(`${tag} ✅ is the same height as 🔖`, !!geo.bm && Math.abs(geo.rec.h - geo.bm.h) < 1, JSON.stringify(geo));
-  // Row 2 holds one line of buttons: its height is one button plus its padding (hand-written: under 2 x 40 + padding).
-  check(`${tag} row 2 is still ONE line (height under 64px)`, geo.row2.h < 64, JSON.stringify(geo.row2));
+  check(`${tag} Record progress is in the Menu, inside the screen, 40px or more`, !!geo.rec && geo.rec.w > 0 && geo.rec.l >= 0 && geo.rec.r <= geo.vw && geo.rec.h >= 40, JSON.stringify(geo));
+  check(`${tag} Record progress is the same height as Bookmark`, !!geo.bm && Math.abs(geo.rec.h - geo.bm.h) < 1, JSON.stringify(geo));
+  await P.click('#writingSheet [data-ws="menu"]');
 
   // 2. Draw a stroke.
   await clickWs(P, '[data-ws="write"]');

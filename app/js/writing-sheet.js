@@ -5,8 +5,9 @@
 // I2: a renderer. Pages in, DOM out. It reads no records, writes no activity
 // and NEVER stores the writing: no Firestore, no localStorage, no IndexedDB.
 // The two things it may remember are view choices, never the writing: the
-// letter style (`writingSheetShade`) and whether the toolbar is hidden
-// (`writingSheetTools`, the Owner's "hide n appear", 30 Sep 2026).
+// letter style (`writingSheetShade`) and whether the floating bar is folded
+// (`writingSheetTools`, the Owner's "hide n appear", 30 Sep 2026; since the
+// one-line bar of 1 Jan 2027 a tap on the bar's title folds and opens it).
 // I9: nothing here is fetched or loaded until openWritingSheet() is called --
 // the caller imports this file dynamically, on the button press.
 //
@@ -71,10 +72,10 @@ function readShade() {
   } catch { /* storage may be blocked */ }
   return "light";
 }
-function readToolsHidden() {
+function readFolded() {
   try { return localStorage.getItem(TOOLS_KEY) === "hidden"; } catch { return false; }
 }
-function saveToolsHidden(hidden) {
+function saveFolded(hidden) {
   try { localStorage.setItem(TOOLS_KEY, hidden ? "hidden" : "shown"); } catch { /* this visit only */ }
 }
 function saveShade(v) {
@@ -222,83 +223,64 @@ function measurer() {
 const CSS = `
 #writingSheet{position:fixed;inset:0;z-index:9500;background:#e9e4d6;display:flex;flex-direction:column;font-family:'Inter',system-ui,sans-serif;color:#1b1b16}
 #writingSheet[hidden]{display:none}
-#writingSheet .ws-chrome{position:sticky;top:0;z-index:5;flex:0 0 auto}
-#writingSheet.ws-zoomed .ws-chrome{position:fixed;top:0;left:0;transform-origin:0 0}
-#writingSheet .ws-end{margin-left:auto;display:flex;gap:6px;align-items:center;flex:0 0 auto}
-#writingSheet.ws-tools-hidden .ws-toolbar{background:transparent;pointer-events:none;padding:6px 8px}
-#writingSheet.ws-tools-hidden .ws-row2,#writingSheet.ws-tools-hidden .ws-menu,#writingSheet.ws-tools-hidden .ws-row1 > :not(.ws-end),#writingSheet.ws-tools-hidden .ws-end > :not(.ws-toggle){display:none}
-#writingSheet.ws-tools-hidden .ws-toggle{pointer-events:auto;background:#1F3A6E !important;border-color:#1F3A6E !important;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
-#writingSheet.ws-tools-hidden .ws-chrome{position:fixed;top:0;right:0;left:auto}
-#writingSheet.ws-tools-hidden.ws-zoomed .ws-chrome{right:auto}
-/* The toolbar is exactly two rows at every width (Owner, 6 Oct 2026): row 1 the drawing tools and Close/Hide, row 2 the unit, the letter style and the ⋯ menu. */
-#writingSheet .ws-toolbar{position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;padding:8px 8px;background:#1F3A6E;color:#fff;flex:0 0 auto}
-#writingSheet .ws-row{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:nowrap}
-#writingSheet .ws-group{display:flex;gap:6px;align-items:center;min-width:0}
-#writingSheet .ws-toolbar button{min-height:40px;min-width:40px;padding:0.3rem 0.7rem;border:1px solid rgba(255,255,255,0.35);border-radius:8px;background:rgba(255,255,255,0.12);color:#fff;font:inherit;font-size:0.9rem;line-height:1.1;white-space:nowrap;flex:0 0 auto;cursor:pointer}
-#writingSheet .ws-toolbar .ws-unit{flex:1 1 0;min-width:0;white-space:normal;text-align:start;overflow-wrap:anywhere;font-size:0.85rem}
-#writingSheet .ws-toolbar .ws-shade{min-height:40px;padding:0.3rem 1.6rem 0.3rem 0.7rem;border:1px solid rgba(255,255,255,0.35);border-radius:8px;background:rgba(255,255,255,0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 0.55rem center;color:#fff;font:inherit;font-size:0.9rem;-webkit-appearance:none;appearance:none;cursor:pointer;flex:0 0 auto;max-width:42%}
-#writingSheet .ws-toolbar .ws-shade option{color:#1b1b16;background:#fff}
-/* Architect review of #720 (✅ Record joined row 2): below 360px the unit's name keeps 64px and the letter-style picker
-   gives way instead -- measured at 320px English the unit fell to 27px ("Yaseen 8" cut) while the picker held 110px. */
-@media (max-width:359px){#writingSheet .ws-toolbar .ws-unit{min-width:64px}#writingSheet .ws-toolbar .ws-shade{flex:0 1 auto;min-width:0}}
-#writingSheet .ws-ic-narrow{display:none}
-#writingSheet .ws-menu{position:absolute;right:8px;top:100%;margin-top:2px;z-index:6;display:flex;flex-direction:column;gap:4px;padding:6px;background:#1F3A6E;border:1px solid rgba(255,255,255,0.35);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
-#writingSheet .ws-menu[hidden]{display:none}
-#writingSheet .ws-unitpanel{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;padding:10px 12px;background:#fff8e6;color:#2b2410;border-bottom:2px solid #B8862F}
+/* The Owner, 1 Jan 2027 ("Build this bar"): ONE floating bar on ONE line -- Home, Unit, Menu, the title (drag to move, tap to
+   fold), Tools, Edit, Close -- and the chosen holder drops under the line. It floats over the page; the scroller keeps room above. */
+#writingSheet .ws-chrome{box-sizing:border-box;position:absolute;z-index:5;left:8px;right:8px;top:8px;max-width:560px;margin:0 auto;max-height:calc(100% - 16px);overflow:auto;background:#1F3A6E;color:#fff;border:1px solid #C9A24B;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.35);padding:5px}
+#writingSheet.ws-zoomed .ws-chrome{position:fixed;left:0;right:auto;margin:0;max-width:none;transform-origin:0 0}
+#writingSheet .ws-toolbar{display:flex;flex-direction:column;gap:8px}
+#writingSheet .ws-line{display:flex;align-items:stretch;gap:2px;min-width:0}
+#writingSheet .ws-chrome button{min-height:44px;min-width:40px;padding:0 6px;border:1px solid #6d85b6;border-radius:10px;background:#35507f;color:#fff;font:600 0.88rem/1.15 'Inter',system-ui,sans-serif;cursor:pointer}
+#writingSheet .ws-chrome button:focus-visible{outline:3px solid #ecd49a;outline-offset:1px}
+#writingSheet .ws-chrome button:disabled{opacity:0.4;cursor:default}
+#writingSheet .ws-chrome button[aria-pressed="true"],#writingSheet .ws-chrome button[aria-expanded="true"]:not(.ws-grip){background:#8a6420;border-color:#ecd49a}
+#writingSheet .ws-chrome .ws-ib{flex:1 1 0;max-width:72px;min-height:50px;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0.69rem}
+#writingSheet .ws-ib svg{flex:0 0 auto}
+#writingSheet .ws-title{flex:1.6 1 0;min-width:0;display:flex;margin:0;font-size:inherit}
+#writingSheet .ws-chrome .ws-grip{flex:1;min-width:0;border:0;background:none;font-size:clamp(0.8rem,3.8vw,1.05rem);font-weight:700;line-height:1.2;padding:0 2px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+@media (max-width:339.98px){#writingSheet .ws-chrome{left:3px;right:3px;padding:3px}#writingSheet .ws-line{gap:1px}#writingSheet .ws-chrome .ws-grip{font-size:0.8rem;padding:0}}
+@media (max-width:499.98px){html:lang(bn) #writingSheet .ws-chrome .ws-grip{font-size:0.8rem}html:lang(bn) #writingSheet .ws-title{flex-grow:1.9}}
+/* Larger text (200%) on a narrow phone: the words leave and the icons stay (each button keeps its aria-label); still too wide, the title takes its own line. */
+#writingSheet.ws-fit1 .ws-chrome .ws-ib span{display:none}
+#writingSheet.ws-fit2 .ws-line{flex-wrap:wrap}
+#writingSheet.ws-fit2 .ws-title{flex:1 0 100%;order:-1}
+#writingSheet.ws-fit2 .ws-chrome .ws-grip{min-height:40px}
+#writingSheet .ws-holder{display:flex;flex-direction:column;gap:8px;border-top:1px solid #C9A24B;padding:8px 1px 1px}
+#writingSheet .ws-holder[hidden]{display:none}
+#writingSheet .ws-h{margin:2px 0 0;font-size:0.75rem;letter-spacing:.04em;text-transform:uppercase;color:#ecd49a;overflow-wrap:anywhere}
+#writingSheet .ws-grid{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.4em),1fr))}
+#writingSheet .ws-grid.ws-g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr))}
+#writingSheet .ws-chrome .ws-who{text-align:start;padding:0 12px;overflow-wrap:anywhere}
+#writingSheet.ws-folded .ws-chrome:not(.ws-asking){left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);margin:0}
+#writingSheet.ws-folded .ws-ib,#writingSheet.ws-folded .ws-holder{display:none}
+#writingSheet.ws-folded .ws-title{flex:0 0 auto}
+#writingSheet.ws-folded .ws-chrome .ws-grip{padding:0 20px;font-size:1.05rem}
+#writingSheet.ws-folded.ws-zoomed .ws-chrome{left:0}
+#writingSheet .ws-unitpanel{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:flex-end;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff8e6;color:#2b2410}
 #writingSheet .ws-unitpanel[hidden]{display:none}
 #writingSheet .ws-unitpanel label{display:flex;flex-direction:column;gap:2px;font-size:0.8rem;min-width:0}
 #writingSheet .ws-unitpanel label[hidden]{display:none}
 #writingSheet .ws-unitpanel select{min-height:40px;font:inherit;font-size:0.9rem;max-width:100%;min-width:0}
-#writingSheet .ws-unitpanel button{min-height:40px;min-width:40px;padding:0.3rem 0.9rem;border-radius:8px;border:1px solid #B8862F;background:#fff;color:#4a3a10;font:inherit;cursor:pointer}
-#writingSheet .ws-unitpanel [data-ws="unit-show"]{background:#B8862F;color:#fff}
-@media (max-width:599.98px){
-  #writingSheet .ws-title,#writingSheet .ws-tx{display:none}
-  #writingSheet .ws-ic-narrow{display:inline}
-  #writingSheet .ws-toolbar{padding:6px 4px;gap:4px}
-  #writingSheet .ws-row,#writingSheet .ws-group,#writingSheet .ws-end{gap:3px}
-  #writingSheet .ws-toolbar button{padding:0.3rem 0.2rem;font-size:1rem}
-  #writingSheet .ws-toolbar .ws-unit{font-size:0.8rem;padding:0.2rem 0.4rem}
-  #writingSheet .ws-toolbar .ws-shade{font-size:0.8rem;padding:0.3rem 1.2rem 0.3rem 0.4rem;background-position:right 0.4rem center}
-}
-/* The Owner's phone photo, 13 Dec 2026: on a screen 600-700px wide, row 1's buttons with words did not fit and Close
-   sat on top of Clear. Row 1 is measured now (fitRow1): when it does not fit, the title goes first (.ws-fit1), then
-   row 1's buttons drop to their icons, as on a phone (.ws-fit2). A longer translation is caught the same way. */
-#writingSheet.ws-fit1 .ws-title,#writingSheet.ws-fit2 .ws-title,#writingSheet.ws-fit2 .ws-row1 .ws-tx{display:none}
-#writingSheet.ws-fit2 .ws-row1 .ws-ic-narrow{display:inline}
-#writingSheet.ws-fit2 .ws-row1,#writingSheet.ws-fit2 .ws-row1 .ws-group,#writingSheet.ws-fit2 .ws-row1 .ws-end{gap:3px}
-#writingSheet.ws-fit2 .ws-row1 button{padding:0.3rem 0.2rem;font-size:1rem}
-/* J171 audit (J173): on a 320px phone row 1 still needed 333px of 312 at normal text (Close sat on Clear), and more with
-   larger text. Third step: the Tools switch keeps its switch and drops its word (its name stays in aria-label). Row 2 had
-   no step at all, so with larger text on a 600-700px screen the letter style and ⋯ ran off the screen: it is measured the
-   same way now -- first its words go (icons, as on a phone, .ws-r2fit), then the letter style gives way and the unit keeps at least 4em (.ws-r2fit2). */
-#writingSheet.ws-fit3 .ws-toggle .ws-tw{display:none}
-#writingSheet.ws-r2fit .ws-row2 .ws-tx{display:none}
-#writingSheet.ws-r2fit .ws-row2{gap:3px}
-#writingSheet.ws-r2fit .ws-row2 button:not(.ws-unit){padding:0.3rem 0.2rem;font-size:1rem}
-#writingSheet.ws-r2fit2 .ws-row2 .ws-shade{flex:0 1 auto;min-width:0}
-#writingSheet.ws-r2fit2 .ws-row2 .ws-unit{min-width:max(64px,4em)}
-#writingSheet .ws-toolbar button:disabled{opacity:0.4;cursor:default}
-#writingSheet .ws-toolbar button[aria-pressed="true"],#writingSheet .ws-toolbar button[aria-checked="true"]{background:#B8862F;border-color:#B8862F}
-#writingSheet .ws-title{font-weight:600;font-size:0.95rem;margin-right:4px}
-#writingSheet .ws-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:12px 8px 40px;-webkit-overflow-scrolling:touch}
+#writingSheet .ws-chrome .ws-unitpanel button{min-height:40px;padding:0.3rem 0.9rem;border-color:#B8862F;background:#fff;color:#4a3a10}
+#writingSheet .ws-chrome .ws-unitpanel [data-ws="unit-show"]{background:#8a6420;color:#fff}
+#writingSheet .ws-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:76px 8px 40px;-webkit-overflow-scrolling:touch}
 #writingSheet .ws-page{position:relative;margin:0 auto 14px;box-shadow:0 4px 16px rgba(0,0,0,0.22);background:${PAPER};max-width:820px}
 #writingSheet .ws-page canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #writingSheet .ws-ink{touch-action:pan-x pan-y pinch-zoom}
 #writingSheet.ws-writing .ws-ink{touch-action:none;cursor:crosshair}
 #writingSheet .ws-msg{position:absolute;inset:auto 0 50% 0;text-align:center;font-size:13px;color:#a33;padding:0 12px}
-#writingSheet .ws-pick{position:relative;z-index:4;padding:8px 12px;background:#fff3cf;color:#4a3a10;border-bottom:2px solid #B8862F;font-size:0.9rem}
+#writingSheet .ws-pick{margin-top:8px;padding:8px 12px;border-radius:10px;background:#fff3cf;color:#4a3a10;font-size:0.9rem}
 #writingSheet .ws-pick[hidden]{display:none}
 #writingSheet.ws-picking .ws-ink{cursor:zoom-in}
-#writingSheet .ws-confirm{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 12px;background:#fff3cf;color:#4a3a10;border-bottom:2px solid #B8862F}
+#writingSheet .ws-confirm{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff3cf;color:#4a3a10}
 #writingSheet .ws-confirm[hidden]{display:none}
-#writingSheet .ws-confirm button{min-height:40px;padding:0.3rem 0.9rem;border-radius:8px;border:1px solid #B8862F;background:#fff;color:#4a3a10;font:inherit;cursor:pointer}
+#writingSheet .ws-chrome .ws-confirm button{min-height:40px;padding:0.3rem 0.9rem;border-color:#B8862F;background:#fff;color:#4a3a10}
 #writingSheet .ws-print{display:none}
 @media print{
   @page{size:A4;margin:10mm}
   html,body{height:auto !important;overflow:visible !important;background:#fff !important;margin:0 !important;padding:0 !important}
   body > *:not(#writingSheet){display:none !important}
   #writingSheet{position:static !important;display:block !important;background:#fff}
-  #writingSheet .ws-toolbar,#writingSheet .ws-scroll,#writingSheet .ws-confirm{display:none !important}
+  #writingSheet .ws-chrome,#writingSheet .ws-scroll{display:none !important}
   #writingSheet .ws-print{display:block !important}
   #writingSheet .ws-print-page{height:277mm;overflow:hidden;break-after:page;page-break-after:always;text-align:center}
   #writingSheet .ws-print-page:last-child{break-after:auto;page-break-after:auto}
@@ -319,8 +301,12 @@ const CSS = `
  *   surahs        [{ n, name, ayahCount }], names in the reader's language
  *   initial       { type, surah, from, to, page } of the current unit
  *   unitLabel     what the sheet holds now, in words
+ *   unitId        the unit's short id, e.g. "114:1" (shown after the name)
+ *   people        [{ id, name }] the account's people, names in the reader's language
+ *   personId      who is chosen now; onPerson(id) chooses another (the caller sets the app's Student)
+ *   onHome()      optional; goes Home after the sheet has closed
  */
-export async function openWritingSheet({ fatihaCount = false, pages, range = null, surahArabicName = null, onClose = null, onChooseUnit = null, surahs = [], initial = null, unitLabel = "", onBookmark = null, onRecord = null, onSaved = null } = {}) {
+export async function openWritingSheet({ fatihaCount = false, pages, range = null, surahArabicName = null, onClose = null, onChooseUnit = null, surahs = [], initial = null, unitLabel = "", unitId = "", people = [], personId = null, onPerson = null, onHome = null, onBookmark = null, onRecord = null, onSaved = null } = {}) {
   if (openSheet) openSheet.destroy();
   const inUnit = (s, a) => {
     if (!range) return true;
@@ -333,36 +319,28 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   root.setAttribute("aria-label", t("Writing sheet"));
   let shade = readShade();
   root.dataset.shade = shade;
+  const svg = (d) => `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const barBtn = (ws, word, d, extra = "") => `<button type="button" class="ws-ib" data-ws="${ws}" aria-label="${t(word)}" title="${t(word)}"${extra}>${svg(d)}<span>${t(word)}</span></button>`;
+  const opensHolder = (ws) => ` aria-expanded="false" aria-controls="wsHolder-${ws}"`;
+  const holder = (name, inner) => `<div class="ws-holder" id="wsHolder-${name}" data-ws-holder="${name}" hidden>${inner}</div>`;
+  const heading = (text) => `<p class="ws-h">${text}</p>`;
+  const plain = (ws, word, extra = "") => `<button type="button" data-ws="${ws}"${extra}>${t(word)}</button>`;
   root.innerHTML = `<style>${CSS}</style>
     <div class="ws-chrome" data-ws-chrome>
     <div class="ws-toolbar">
-      <div class="ws-row ws-row1">
-        <span class="ws-title">${t("Writing sheet")}</span>
-        <div class="ws-group">
-          <button type="button" data-ws="write" aria-pressed="false" aria-label="${t("Write")}" title="${t("Write")}">✏<span class="ws-tx"> ${t("Write")}</span></button>
-          <button type="button" data-ws-tool="pen" aria-pressed="true" aria-label="${t("Pen")}" title="${t("Pen")}"><span class="ws-ic-narrow">🖊</span><span class="ws-tx">${t("Pen")}</span></button>
-          <button type="button" data-ws-tool="eraser" aria-pressed="false" aria-label="${t("Eraser")}" title="${t("Eraser")}"><span class="ws-ic-narrow">🧽</span><span class="ws-tx">${t("Eraser")}</span></button>
-          <button type="button" data-ws="undo" aria-label="${t("Undo")}" title="${t("Undo")}"><span class="ws-ic-narrow">↶</span><span class="ws-tx">${t("Undo")}</span></button>
-          <button type="button" data-ws="clear" aria-label="${t("Clear")}" title="${t("Clear")}"><span class="ws-ic-narrow">🗑</span><span class="ws-tx">${t("Clear")}</span></button>
-        </div>
-        <span class="ws-end" data-ws-end><button type="button" data-ws="close" aria-label="${t("Close")}" title="${t("Close")}">✕<span class="ws-tx"> ${t("Close")}</span></button><button type="button" class="ws-toggle" data-ws="tools" aria-expanded="true"></button></span>
+      <div class="ws-line">
+        ${barBtn("home", "Home", "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10")}
+        ${barBtn("unit", "Unit", "M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16", opensHolder("unit"))}
+        ${barBtn("menu", "Menu", "M4 6h16M4 12h16M4 18h16", opensHolder("menu"))}
+        <h2 class="ws-title"><button type="button" class="ws-grip" data-ws="fold" aria-expanded="true" title="${t("Drag to move, tap to fold")}">${t("Writing Sheet")}</button></h2>
+        ${barBtn("tools", "Tools", "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3", opensHolder("tools"))}
+        ${barBtn("edit", "Edit", "M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3", opensHolder("edit"))}
+        ${barBtn("close", "Close", "M6 6l12 12M18 6L6 18")}
       </div>
-      <div class="ws-row ws-row2">
-        <button type="button" class="ws-unit" data-ws="unit" aria-expanded="false"${onChooseUnit ? "" : " disabled"}></button>
-        <button type="button" data-ws="popout" aria-pressed="false" aria-label="${t("Pop out")}" title="${t("Pop out")}">🔍<span class="ws-tx"> ${t("Pop out")}</span></button>
-        ${onRecord ? `<button type="button" data-ws="record" aria-label="${t("Record progress")}" title="${t("Record progress")}">✅<span class="ws-tx"> ${t("Record")}</span></button>` : ""}
-        ${onBookmark ? `<button type="button" data-ws="bookmark" aria-pressed="false" aria-label="${t("Bookmark this")}" title="${t("Bookmark this")}">🔖<span class="ws-tx"> ${t("Bookmark")}</span></button>` : ""}
-        <select class="ws-shade" data-ws-shade-select aria-label="${t("Letter style")}" title="${t("Letter style")}">
-          <option value="light">${t("Light")}</option>
-          <option value="lighter">${t("Lighter")}</option>
-          <option value="book">${t("Like the book")}</option>
-        </select>
-        <button type="button" data-ws="more" aria-haspopup="true" aria-expanded="false" aria-label="${t("More")}" title="${t("More")}">⋯</button>
-      </div>
-      <div class="ws-menu" data-ws-menu hidden>
-        <button type="button" data-ws="save">${t("Save picture")}</button>
-        <button type="button" data-ws="print">${t("Print A4")}</button>
-      </div>
+      ${holder("unit", `<p class="ws-h" data-ws-unitname></p><div class="ws-grid ws-g2">${plain("unit-open", "Change unit", onChooseUnit ? ' aria-expanded="false"' : " disabled")}${plain("unit-same", "Keep this one")}</div>`)}
+      ${holder("menu", `${people.length ? `${heading(t("Account holders"))}<div class="ws-grid ws-g2" data-ws-people></div>` : ""}${heading(t("This sheet"))}<div class="ws-grid ws-g2">${onRecord ? plain("record", "Record progress") : ""}${onBookmark ? plain("bookmark", "Bookmark", ' aria-pressed="false"') : ""}${plain("save", "Save picture")}${plain("print", "Print A4")}</div>`)}
+      ${holder("tools", `<div class="ws-grid">${plain("write", "Write", ' aria-pressed="false"')}<button type="button" data-ws-tool="pen" aria-pressed="true">${t("Pen")}</button><button type="button" data-ws-tool="eraser" aria-pressed="false">${t("Eraser")}</button>${plain("popout", "Pop out", ' aria-pressed="false"')}</div>${heading(t("Letter style"))}<div class="ws-grid">${[["light", "Light"], ["lighter", "Lighter"], ["book", "Like the book"]].map(([v, k]) => `<button type="button" data-ws-shade="${v}" aria-pressed="false">${t(k)}</button>`).join("")}</div>`)}
+      ${holder("edit", `<div class="ws-grid ws-g2"><button type="button" data-ws="undo">↶ ${t("Undo")}</button>${plain("clear", "Clear")}</div>`)}
     </div>
     <div class="ws-pick" data-ws-pick role="status" hidden>${t("Tap a word to pop it out")}</div>
     <div class="ws-unitpanel" data-ws-unitpanel hidden></div>
@@ -390,78 +368,118 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   const confirmEl = $("[data-ws-confirm]");
   const unitConfirmEl = $("[data-ws-confirm-unit]");
   const panelEl = $("[data-ws-unitpanel]");
-  const menuEl = $("[data-ws-menu]");
+  const gripEl = $(".ws-grip");
 
   const chromeEl = $("[data-ws-chrome]");
-  let toolsHidden = readToolsHidden();
+  let folded = readFolded();
+  let openHolder = null; // "unit" | "menu" | "tools" | "edit"
+  let barTop = null; // where the reader dragged the bar to; null = the top
   const st = { pick: false, popout: null, write: false, tool: "pen", pages: [], current: null, dirty: new Set(), drawing: null, destroyed: false };
   const measure = measurer();
 
+  const showHolder = (name) => {
+    openHolder = name;
+    root.querySelectorAll("[data-ws-holder]").forEach((h) => { h.hidden = h.dataset.wsHolder !== name; });
+    for (const n of ["unit", "menu", "tools", "edit"]) $(`[data-ws="${n}"]`).setAttribute("aria-expanded", String(n === name));
+    if (name) { closePanel(); confirmEl.hidden = true; chromeEl.classList.remove("ws-asking"); }
+    clampBar();
+  };
+  const paintPeople = () => {
+    const box = $("[data-ws-people]");
+    if (!box) return;
+    box.replaceChildren(...people.map((p) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ws-who"; b.dataset.wsPerson = p.id;
+      b.setAttribute("aria-pressed", String(p.id === personId));
+      b.textContent = (p.id === personId ? "✓ " : "") + p.name;
+      return b;
+    }));
+  };
   const paintToolbar = () => {
     root.classList.toggle("ws-writing", st.write);
     root.classList.toggle("ws-picking", st.pick);
+    root.classList.toggle("ws-folded", folded);
     $('[data-ws="popout"]').setAttribute("aria-pressed", String(st.pick));
     $("[data-ws-pick]").hidden = !st.pick;
     $('[data-ws="write"]').setAttribute("aria-pressed", String(st.write));
     root.querySelectorAll("[data-ws-tool]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wsTool === st.tool)));
-    $("[data-ws-shade-select]").value = shade;
+    root.querySelectorAll("[data-ws-shade]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.wsShade === shade)));
+    $("[data-ws-unitname]").textContent = `${t("Unit")}: ${unitLabel}${unitId ? ` (${unitId})` : ""}`;
     const ub = $('[data-ws="unit"]');
-    ub.textContent = `📖 ${unitLabel}`;
     ub.title = unitLabel;
-    ub.setAttribute("aria-label", `${t("Choose what to practise")}: ${unitLabel}`);
+    ub.setAttribute("aria-label", `${t("Unit")}: ${unitLabel}${unitId ? ` (${unitId})` : ""}`);
     root.dataset.shade = shade;
-    root.classList.toggle("ws-tools-hidden", toolsHidden);
-    const tg = $('[data-ws="tools"]');
-    tg.innerHTML = `<span class="mm-sw" aria-hidden="true"></span><span class="ws-tw"> ${t("Tools")}</span>`; // PCF MSA J109: an ON/OFF switch, not ▾/▴ (css/shell.css)
-    tg.setAttribute("aria-expanded", String(!toolsHidden));
-    tg.setAttribute("aria-label", toolsHidden ? t("Show the tools") : t("Hide the tools"));
-    tg.title = tg.getAttribute("aria-label");
+    gripEl.setAttribute("aria-expanded", String(!folded));
+    fitBar();
     placeChrome();
-    fitRow1();
-    fitRow2();
   };
 
-  // Close sat on top of Clear when row 1's words did not fit (the Owner, 13 Dec 2026): measure, then step down.
-  function fitRow1() {
-    const row = $(".ws-row1"), grp = row?.querySelector(".ws-group");
-    root.classList.remove("ws-fit1", "ws-fit2", "ws-fit3");
-    if (!grp || toolsHidden || !row.clientWidth) return;
-    const over = () => grp.scrollWidth > grp.clientWidth + 1 || row.scrollWidth > row.clientWidth + 1;
+  // Words under the icons leave first, then the title takes its own line: measured, so larger text and longer translations are caught.
+  function fitBar() {
+    const line = $(".ws-line");
+    root.classList.remove("ws-fit1", "ws-fit2");
+    if (!line || folded || !line.clientWidth) return;
+    const over = () => line.scrollWidth > line.clientWidth + 1
+      || [...line.querySelectorAll("button")].some((b) => b.scrollWidth > b.clientWidth + 1);
     if (!over()) return;
     root.classList.add("ws-fit1");
     if (over()) root.classList.add("ws-fit2");
-    if (over()) root.classList.add("ws-fit3");
   }
-  // J173: row 2 the same way. Its unit name shrinks first (flex 1 1 0), so "does not fit" also means the name is under
-  // 4em wide (the 64px the phone rule keeps for it).
-  function fitRow2() {
-    const row = $(".ws-row2"), unit = row?.querySelector(".ws-unit");
-    root.classList.remove("ws-r2fit", "ws-r2fit2");
-    if (!unit || toolsHidden || !row.clientWidth) return;
-    const over = () => row.scrollWidth > row.clientWidth + 1 || unit.getBoundingClientRect().width < 4 * parseFloat(getComputedStyle(unit).fontSize) - 0.5;
-    if (!over()) return;
-    root.classList.add("ws-r2fit");
-    if (over()) root.classList.add("ws-r2fit2");
+  document.fonts?.ready.then(() => { if (!st.destroyed) fitBar(); });
+
+  /** The dragged bar stays inside the sheet, whatever opens under it or however the screen turns. */
+  function clampBar() {
+    if (barTop === null || root.classList.contains("ws-zoomed")) return;
+    const max = Math.max(4, root.clientHeight - chromeEl.offsetHeight - 4);
+    chromeEl.style.top = `${Math.max(4, Math.min(max, barTop))}px`;
   }
-  document.fonts?.ready.then(() => { if (!st.destroyed) { fitRow1(); fitRow2(); } });
 
   // The Owner, 30 Sep 2026: "enable them to be accessible when zoom in". A
-  // pinch-zoom enlarges the whole page, so a toolbar pinned to the page slides
-  // off screen and grows. While zoomed, pin the toolbar to the VISUAL viewport
+  // pinch-zoom enlarges the whole page, so a bar pinned to the page slides
+  // off screen and grows. While zoomed, pin it to the VISUAL viewport
   // instead: move it to where the reader is looking and scale it back to its
   // normal size, so every button stays on screen and finger-sized.
   function placeChrome() {
     const vv = window.visualViewport;
     const zoomed = !!vv && vv.scale > 1.01;
     root.classList.toggle("ws-zoomed", zoomed);
-    if (!zoomed) { chromeEl.style.transform = ""; chromeEl.style.width = ""; return; }
-    const w = toolsHidden ? "" : `${vv.width * vv.scale}px`;
-    const x = toolsHidden ? vv.offsetLeft + vv.width - (chromeEl.offsetWidth / vv.scale) : vv.offsetLeft;
-    chromeEl.style.width = w;
-    chromeEl.style.transform = `translate(${x}px, ${vv.offsetTop}px) scale(${1 / vv.scale})`;
+    if (!zoomed) {
+      chromeEl.style.transform = ""; chromeEl.style.width = ""; chromeEl.style.top = "";
+      clampBar();
+      return;
+    }
+    const full = vv.width * vv.scale;
+    chromeEl.style.width = folded ? "" : `${Math.min(560, full - 16)}px`;
+    chromeEl.style.top = "0px";
+    const w = (folded ? chromeEl.offsetWidth : Math.min(560, full - 16)) / vv.scale;
+    const x = vv.offsetLeft + (vv.width - w) / 2;
+    chromeEl.style.transform = `translate(${x}px, ${vv.offsetTop + (barTop ?? 8) / vv.scale}px) scale(${1 / vv.scale})`;
   }
 
-  // Close and Hide have a fixed place now (row 1, right-hand end), so nothing needs measuring.
+  // Drag the title to move the bar up and down; a tap (no drag) folds or opens it.
+  let drag = null, dragged = false;
+  gripEl.addEventListener("pointerdown", (e) => {
+    drag = { y: e.clientY, top: barTop ?? chromeEl.offsetTop };
+    dragged = false;
+    try { gripEl.setPointerCapture(e.pointerId); } catch { /* not all engines */ }
+  });
+  gripEl.addEventListener("pointermove", (e) => {
+    if (!drag || (!dragged && Math.abs(e.clientY - drag.y) <= 5)) return;
+    dragged = true;
+    barTop = drag.top + e.clientY - drag.y;
+    placeChrome();
+    barTop = Math.max(4, Math.min(barTop, root.clientHeight - chromeEl.offsetHeight - 4));
+  });
+  const endDrag = () => { drag = null; };
+  gripEl.addEventListener("pointerup", endDrag);
+  gripEl.addEventListener("pointercancel", () => { drag = null; dragged = false; });
+  const setFolded = (v) => {
+    folded = v;
+    showHolder(null);
+    closePanel();
+    paintToolbar();
+  };
+
   let chromeFrame = 0;
   const onViewport = () => { cancelAnimationFrame(chromeFrame); chromeFrame = requestAnimationFrame(placeChrome); };
   window.visualViewport?.addEventListener("resize", onViewport);
@@ -479,10 +497,13 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     root.remove();
     if (openSheet && openSheet.root === root) openSheet = null;
   }
-  function requestClose() {
-    if (st.dirty.size) { unitConfirmEl.hidden = true; confirmEl.hidden = false; return; }
-    destroy();
-    onClose?.();
+  // Close and Home leave the same way: unsaved writing is asked about first (the way-back law).
+  let leaveTo = onClose;
+  function leave() { destroy(); leaveTo?.(); }
+  function requestClose(then = onClose) {
+    leaveTo = then;
+    if (st.dirty.size) { showHolder(null); unitConfirmEl.hidden = true; panelEl.hidden = true; confirmEl.hidden = false; chromeEl.classList.add("ws-asking"); clampBar(); return; }
+    leave();
   }
   function onKey(e) { if (root.hidden || root.matches(".pcb-act, .pcb-act-under")) return; /* J199: in the PC blocks block 3 answers Esc */ if (e.key === "Escape") { e.preventDefault(); requestClose(); } }
   document.addEventListener("keydown", onKey);
@@ -622,8 +643,8 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
   function onResize() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      fitRow1();
-      fitRow2();
+      fitBar();
+      clampBar();
       sizeAll();
       st.pages.forEach((p) => { paintInk(p); if (p.drawn) paintPage(p); });
     }, 120);
@@ -829,8 +850,7 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
 
   // ---- choosing what to practise (W1). The sheet only asks; the caller changes the Study Unit and re-opens it.
   const TYPES = [["ayah", "Ayah"], ["range", "Range"], ["surah", "Surah"], ["page", "Page"]];
-  const closeMenu = () => { menuEl.hidden = true; $('[data-ws="more"]').setAttribute("aria-expanded", "false"); };
-  const closePanel = () => { panelEl.hidden = true; unitConfirmEl.hidden = true; $('[data-ws="unit"]').setAttribute("aria-expanded", "false"); };
+  const closePanel = () => { panelEl.hidden = true; unitConfirmEl.hidden = true; $('[data-ws="unit-open"]').setAttribute("aria-expanded", "false"); };
   const seq = (n) => Array.from({ length: n }, (_, i) => i + 1);
   const opts = (list, sel) => list.map((o) => `<option value="${o.v}"${String(o.v) === String(sel) ? " selected" : ""}>${o.text}</option>`).join("");
   function openPanel() {
@@ -864,7 +884,8 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
     f("type").addEventListener("change", showFor);
     f("surah").addEventListener("change", () => fillAyahs(false));
     panelEl.hidden = false;
-    $('[data-ws="unit"]').setAttribute("aria-expanded", "true");
+    $('[data-ws="unit-open"]').setAttribute("aria-expanded", "true");
+    clampBar();
   }
   function readChoice() {
     const f = (k) => panelEl.querySelector(`[data-ws-u="${k}"]`);
@@ -885,21 +906,34 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
 
   // ---- toolbar
   function wireToolbar() {
-    $("[data-ws-shade-select]").addEventListener("change", (e) => {
-      shade = e.target.value;
-      saveShade(shade);
-      paintToolbar();
-      st.pages.forEach((p) => { if (p.drawn) paintPage(p); });
-    });
     root.addEventListener("click", (e) => {
-      if (!menuEl.hidden && !e.target.closest("[data-ws-menu],[data-ws=more]")) closeMenu();
       const b = e.target.closest("button");
       if (!b || !root.contains(b)) return;
       if (b.dataset.wsTool) { st.tool = b.dataset.wsTool; paintToolbar(); return; }
+      if (b.dataset.wsShade) {
+        shade = b.dataset.wsShade;
+        saveShade(shade);
+        paintToolbar();
+        st.pages.forEach((p) => { if (p.drawn) paintPage(p); });
+        return;
+      }
+      if (b.dataset.wsPerson) {
+        personId = b.dataset.wsPerson;
+        paintPeople();
+        const bm = $('[data-ws="bookmark"]');
+        if (bm) { bm.setAttribute("aria-pressed", "false"); bm.textContent = t("Bookmark"); } // a bookmark is per person
+        showHolder(null);
+        onPerson?.(personId);
+        return;
+      }
       switch (b.dataset.ws) {
+        case "unit": case "menu": case "tools": case "edit":
+          showHolder(openHolder === b.dataset.ws ? null : b.dataset.ws);
+          break;
+        case "fold": if (dragged) { dragged = false; break; } setFolded(!folded); saveFolded(folded); break;
+        case "home": requestClose(() => onHome?.()); break;
         case "popout": st.pick = !st.pick; paintToolbar(); break;
         case "write": st.write = !st.write; paintToolbar(); break;
-        case "tools": toolsHidden = !toolsHidden; saveToolsHidden(toolsHidden); paintToolbar(); break;
         case "undo": {
           const p = st.current;
           if (p && p.strokes.length) { p.strokes.pop(); paintInk(p); if (!p.strokes.length) st.dirty.delete(p.n); }
@@ -914,26 +948,28 @@ export async function openWritingSheet({ fatihaCount = false, pages, range = nul
         // a saved one shows pressed, so the reader can see it worked.
         case "record": {
           // Hide, never destroy: the writing on the canvases is stored nowhere. display:none resets a scroller, so the scroll is put back on show.
+          showHolder(null);
           const top = scrollEl.scrollTop;
           root.hidden = true;
           onRecord?.(() => { root.hidden = false; scrollEl.scrollTop = top; });
           break;
         }
-        case "bookmark": Promise.resolve(onBookmark?.()).then((saved) => { if (saved) { b.setAttribute("aria-pressed", "true"); b.title = t("Bookmarked"); b.setAttribute("aria-label", t("Bookmarked")); } }); break;
-        case "save": closeMenu(); savePicture(); break;
-        case "print": closeMenu(); printA4(); break;
-        case "more": { const open = menuEl.hidden; menuEl.hidden = !open; b.setAttribute("aria-expanded", String(open)); break; }
-        case "unit": if (panelEl.hidden) { closeMenu(); confirmEl.hidden = true; openPanel(); } else closePanel(); break;
+        case "bookmark": showHolder(null); Promise.resolve(onBookmark?.()).then((saved) => { if (saved) { b.setAttribute("aria-pressed", "true"); b.textContent = t("Bookmarked"); } }); break;
+        case "save": showHolder(null); savePicture(); break;
+        case "print": showHolder(null); printA4(); break;
+        case "unit-open": showHolder(null); openPanel(); break;
+        case "unit-same": showHolder(null); break;
         case "unit-cancel": closePanel(); break;
-        case "unit-show": if (st.dirty.size) { confirmEl.hidden = true; unitConfirmEl.hidden = false; } else applyChoice(); break;
+        case "unit-show": if (st.dirty.size) { confirmEl.hidden = true; unitConfirmEl.hidden = false; clampBar(); } else applyChoice(); break;
         case "unit-change": applyChoice(); break;
         case "unit-keep": unitConfirmEl.hidden = true; break;
         case "close": requestClose(); break;
-        case "close-anyway": destroy(); onClose?.(); break;
-        case "keep": confirmEl.hidden = true; break;
+        case "close-anyway": leave(); break;
+        case "keep": confirmEl.hidden = true; chromeEl.classList.remove("ws-asking"); break;
         default: break;
       }
     });
+    paintPeople();
     paintToolbar();
   }
   wireToolbar();

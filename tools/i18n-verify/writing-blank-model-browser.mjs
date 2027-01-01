@@ -1,7 +1,7 @@
 // PCF MSA J34 (17 Oct 2026) -- Blank lines: the word or Ayah above the paper looks like Trace over (same size, Letter style),
 // with a choice A "As traced" (default) or B "Dark ink". Run from the repository root with serve.js on :8080.
 //   node tools/i18n-verify/writing-blank-model-browser.mjs [--width=390] [--lang=en|bn] [--mutate=<name>] [--shot]
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 import fs from "fs";
 
 const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
@@ -85,7 +85,7 @@ const wordPoint = (page, n, loc) => page.evaluate(async ({ n, loc }) => {
 }, { n, loc });
 const waitOpen = (page) => page.waitForFunction(() => { const s = document.querySelector("#writingSheet .wp [data-wp-stage]"); return s && s.dataset.fs; }, null, { timeout: 8000 });
 async function popFromWord(page, n, loc) {
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const pt = await wordPoint(page, n, loc);
   await page.mouse.click(pt.x, pt.y);
   await waitOpen(page);
@@ -97,7 +97,7 @@ async function reopen(page, n, loc) {
   const pt = await wordPoint(page, n, loc);
   await page.mouse.click(pt.x, pt.y);
   const ok = await page.waitForSelector("#writingSheet .wp", { timeout: 1500 }).then(() => true, () => false);
-  if (!ok) { await page.click('#writingSheet [data-ws="popout"]'); const p2 = await wordPoint(page, n, loc); await page.mouse.click(p2.x, p2.y); }
+  if (!ok) { await wsPress(page, '[data-ws="popout"]'); const p2 = await wordPoint(page, n, loc); await page.mouse.click(p2.x, p2.y); }
   await waitOpen(page);
   await page.waitForTimeout(300);
 }

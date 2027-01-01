@@ -4,7 +4,7 @@
 // Run from the repository root, with serve.js on :8080. Expected values are written BY HAND from
 // the issue (pages: 2:255 on 42, Yaseen 36:1 on 440, Surah 112 on 604), never computed by the code
 // under test. The two-row toolbar at every width is measured in writing-sheet-browser.mjs.
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 import fs from "fs";
 const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
 const MUSHAF_FONT_BASE = "https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/";
@@ -59,7 +59,8 @@ const openSheet = async (page) => {
   await page.waitForFunction(() => !!document.querySelector("#writingSheet .ws-page[data-painted]"), null, { timeout: 15000 });
   await page.waitForTimeout(250);
 };
-const label = (page) => page.evaluate(() => document.querySelector('#writingSheet [data-ws="unit"]').textContent.trim());
+// Updated in place, 1 Jan 2027 (the one-line bar): the unit's name is in the Unit holder; "Change unit" opens the panel.
+const label = (page) => page.evaluate(() => document.querySelector('#writingSheet [data-ws-unitname]').textContent.trim());
 const sheet = (page) => page.evaluate(() => {
   const pgs = [...document.querySelectorAll("#writingSheet .ws-page")];
   return { pages: pgs.map((e) => Number(e.dataset.page)), dimmed: pgs.map((e) => Number(e.dataset.dimmed)), undimmed: pgs.map((e) => Number(e.dataset.undimmed)) };
@@ -73,6 +74,7 @@ const appUnit = (page) => page.evaluate(() => ({
 async function choose(page, c) {
   const before = await label(page);
   await page.click('#writingSheet [data-ws="unit"]');
+  await page.click('#writingSheet [data-ws="unit-open"]');
   await page.waitForSelector("#writingSheet [data-ws-unitpanel]:not([hidden])");
   const sel = (k) => `#writingSheet [data-ws-u="${k}"]`;
   await page.selectOption(sel("type"), c.type);
@@ -85,7 +87,7 @@ async function choose(page, c) {
 }
 const reopened = async (page, before) => {
   await page.waitForFunction((b) => {
-    const u = document.querySelector('#writingSheet [data-ws="unit"]');
+    const u = document.querySelector('#writingSheet [data-ws-unitname]');
     return u && u.textContent.trim() !== b && !!document.querySelector("#writingSheet .ws-page[data-painted]");
   }, before, { timeout: 8000 }).catch(() => check("the sheet re-opened on the chosen unit (its label changed)", false, `still "${before}"`));
   await page.waitForTimeout(300);
@@ -103,8 +105,9 @@ for (const lang of ["en", "bn"]) {
   // ---- the label and the panel
   const l0 = await label(page);
   // Updated in place, Architect review (#603): the label names the Surah ("Al-Faatiha"), not "Whole Surah 1".
-  check(`${tag} the 📖 control shows what the sheet holds now (the Surah's name, in the reader's language)`, l0.includes("📖") && (lang === "bn" ? /আল-ফাতিহা/.test(l0) : /Al-Faatiha/.test(l0)) && !/Whole Surah|সম্পূর্ণ সূরা/.test(l0), l0);
+  check(`${tag} the Unit holder names what the sheet holds now (the Surah's name, in the reader's language)`, (lang === "bn" || l0.startsWith("Unit: ")) && (lang === "bn" ? /আল-ফাতিহা/.test(l0) : /Al-Faatiha/.test(l0)) && !/Whole Surah|সম্পূর্ণ সূরা/.test(l0), l0);
   await page.click('#writingSheet [data-ws="unit"]');
+  await page.click('#writingSheet [data-ws="unit-open"]');
   const panel = await page.evaluate(() => {
     const p = document.querySelector("#writingSheet [data-ws-unitpanel]");
     // Updated in place, Architect review (#603): the RENDERED box, not the [hidden] attribute -- the label's
@@ -170,7 +173,7 @@ for (const lang of ["en", "bn"]) {
 
   // ---- with writing on the sheet, Show asks first
   await openSheet(page);
-  await page.click('#writingSheet [data-ws="write"]');
+  await wsPress(page, '[data-ws="write"]');
   const box = await page.evaluate(() => { const r = document.querySelector("#writingSheet .ws-ink").getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
   await page.mouse.move(box.x + box.w * 0.3, box.y + box.h * 0.3);
   await page.mouse.down(); await page.mouse.move(box.x + box.w * 0.6, box.y + box.h * 0.4, { steps: 5 }); await page.mouse.up();
@@ -189,29 +192,22 @@ for (const lang of ["en", "bn"]) {
   au = await appUnit(page);
   check(`${tag} Change clears the writing and applies the unit`, au.type === "surah" && au.surah === "112" && (await sheet(page)).pages[0] === 604, JSON.stringify(au));
 
-  // ---- Save + Print under ⋯
-  await page.click('#writingSheet [data-ws="more"]');
+  // ---- Save + Print in the Menu (1 Jan 2027: the ⋯ menu is gone; the show/hide of the bar is checked in writing-sheet-browser)
+  await page.click('#writingSheet [data-ws="menu"]');
   const menu = await page.evaluate(() => {
-    const m = document.querySelector("#writingSheet [data-ws-menu]");
+    const m = document.querySelector('#writingSheet [data-ws-holder="menu"]');
     const r = (s) => m.querySelector(s).getBoundingClientRect();
-    return { open: !m.hidden, save: r('[data-ws="save"]').width > 0, print: r('[data-ws="print"]').width > 0, h: Math.min(r('[data-ws="save"]').height, r('[data-ws="print"]').height), inside: m.getBoundingClientRect().right <= innerWidth + 0.5 && m.getBoundingClientRect().left >= -0.5 };
+    return { open: !m.hidden, save: r('[data-ws="save"]').width > 0, print: r('[data-ws="print"]').width > 0, h: Math.min(r('[data-ws="save"]').height, r('[data-ws="print"]').height), inside: m.getBoundingClientRect().right <= innerWidth + 0.5 };
   });
-  check(`${tag} ⋯ opens Save picture and Print A4 (>= 40px, on screen)`, menu.open && menu.save && menu.print && menu.h >= 40 && menu.inside, JSON.stringify(menu));
+  check(`${tag} Menu holds Save picture and Print A4 (>= 40px, on screen)`, menu.open && menu.save && menu.print && menu.h >= 40 && menu.inside, JSON.stringify(menu));
   await page.click('#writingSheet [data-ws="print"]');
   await page.waitForFunction(() => window.__printed > 0, null, { timeout: 30000 });
-  check(`${tag} Print A4 works through ⋯ (and the menu closes)`, await page.evaluate(() => document.querySelector("#writingSheet [data-ws-menu]").hidden));
-  await page.click('#writingSheet [data-ws="more"]');
+  check(`${tag} Print A4 works from the Menu (and the Menu closes)`, await page.evaluate(() => document.querySelector('#writingSheet [data-ws-holder="menu"]').hidden));
+  await page.click('#writingSheet [data-ws="menu"]');
   const dl = page.waitForEvent("download", { timeout: 15000 }).catch(() => null);
   await page.click('#writingSheet [data-ws="save"]');
   const d = await dl;
-  check(`${tag} Save picture works through ⋯ (a PNG download)`, !!d && /\.png$/.test(d.suggestedFilename()), d ? d.suggestedFilename() : "no download");
-
-  // ---- Hide and show the tools
-  await page.click('#writingSheet [data-ws="tools"]'); await page.waitForTimeout(150);
-  const hid = await page.evaluate(() => ({ unit: document.querySelector('#writingSheet [data-ws="unit"]').getBoundingClientRect().width, tg: document.querySelector('#writingSheet [data-ws="tools"]').getBoundingClientRect() }));
-  check(`${tag} Hide hides the tools and leaves one button to bring them back`, hid.unit === 0 && hid.tg.width >= 40 && hid.tg.right <= 390.5 && hid.tg.left >= 0);
-  await page.click('#writingSheet [data-ws="tools"]'); await page.waitForTimeout(150);
-  check(`${tag} ...and it brings them back`, (await page.evaluate(() => document.querySelector('#writingSheet [data-ws="unit"]').getBoundingClientRect().width)) > 40);
+  check(`${tag} Save picture works from the Menu (a PNG download)`, !!d && /\.png$/.test(d.suggestedFilename()), d ? d.suggestedFilename() : "no download");
 
   check(`${tag} no page errors`, errors.filter((e) => !/ERR_CERT|net::|Failed to load resource/.test(e)).length === 0, errors.join(" | ").slice(0, 300));
   await ctx.close();
