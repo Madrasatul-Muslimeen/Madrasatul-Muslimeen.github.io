@@ -125,16 +125,17 @@ const stroke = async (page, pts) => {
   await page.mouse.up();
   await page.waitForTimeout(80);
 };
-// Updated in place, W1 (6 Oct 2026): Save picture and Print A4 moved under the ⋯ menu, so a press on either
-// opens ⋯ first -- the way the reader reaches them.
+// Updated in place, 1 Jan 2027 (the Owner's one-line floating bar): the controls sit in holders under Menu, Tools and
+// Edit. A press opens the holder first, the way the reader does, and closes it again so the page is free to write on.
 const clickWs = (page, sel) => page.evaluate((s) => {
-  if (/data-ws="(save|print)"/.test(s)) document.querySelector('#writingSheet [data-ws="more"]').click();
-  document.querySelector(`#writingSheet ${s}`).click();
+  const el = document.querySelector(`#writingSheet ${s}`);
+  const h = el.closest("[data-ws-holder]");
+  const opener = h && document.querySelector(`#writingSheet [data-ws="${h.dataset.wsHolder}"]`);
+  if (h?.hidden) opener.click();
+  el.click();
+  if (h && !h.hidden) opener.click();
 }, sel);
-// Updated in place, Architect, 1 Oct 2026: the three letter-style buttons became one
-// pick-list so the phone toolbar takes two rows ("Button needs to organise, make it 2 rows").
-// A real choice through the real control, as the reader makes it.
-const pickShade = (page, sh) => page.selectOption("#writingSheet [data-ws-shade-select]", sh);
+const pickShade = (page, sh) => clickWs(page, `[data-ws-shade="${sh}"]`);
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
 
 // ================= pages per unit (hand-written expectations)
@@ -448,10 +449,12 @@ for (const [lang, width] of [["bn", 320], ["en", 390], ["en", 1280]]) {
   await stroke(page, [[0.2, 0.6], [0.8, 0.62]]);
   const tb = await page.evaluate(() => {
     const t = document.querySelector("#writingSheet .ws-toolbar"), r = t.getBoundingClientRect();
-    // Updated in place, W1 (6 Oct 2026): the closed ⋯ menu's Save/Print are display:none (0x0); measure the buttons that are on screen.
+    // The closed holders' buttons are display:none (0x0); measure what is on screen (Tools is opened to read its words).
+    document.querySelector('#writingSheet [data-ws="tools"]').click();
     const btns = [...t.querySelectorAll("button")].map((b) => b.getBoundingClientRect()).filter((b) => b.width > 0);
     return { h: r.height, cut: [...t.querySelectorAll("button")].some((b) => b.scrollWidth > b.clientWidth + 1), inside: btns.every((b) => b.left >= -0.5 && b.right <= innerWidth + 0.5), minH: Math.min(...btns.map((b) => b.height)), lines: new Set(btns.map((b) => Math.round(b.top))).size, text: t.textContent.replace(/\s+/g, " ").trim() };
   });
+  await page.click('#writingSheet [data-ws="tools"]');
   check(`[${lang} ${width}] toolbar: no button cut, all on screen, each >= 40px tall`, !tb.cut && tb.inside && tb.minH >= 39.5, JSON.stringify(tb));
   console.log(`  INFO  [${lang} ${width}] toolbar height ${Math.round(tb.h)}px over ${tb.lines} line(s): ${tb.text}`);
   if (lang === "bn") check("[bn 320] toolbar wording is Bangla", /লিখুন/.test(tb.text) && /বইয়ের মতো/.test(tb.text), tb.text);
@@ -474,9 +477,9 @@ for (const [lang, width] of [["bn", 320], ["en", 390], ["en", 1280]]) {
   await ctx.close();
 }
 
-// ================= the toolbar hides and comes back; it stays usable when zoomed
-// Architect, 30 Sep 2026. The Owner: "Can you enable the button plate to hide n
-// appear. Also enable them to be accessible when zoom in." Expected values by hand.
+// ================= the bar folds and opens; it stays usable when zoomed
+// Architect, 30 Sep 2026 ("hide n appear", "accessible when zoom in"), re-written 1 Jan 2027: a tap on the title folds
+// the bar to a small centred pill and opens it again. Expected values by hand.
 for (const lang of ["en", "bn"]) {
   const { ctx, page } = await start({ lang, width: 390, height: 844 });
   await pick(page, "surah", 67);
@@ -484,46 +487,36 @@ for (const lang of ["en", "bn"]) {
   await openSheet(page);
   const tb = () => page.evaluate(() => {
     const vv = visualViewport, c = document.querySelector("#writingSheet .ws-chrome").getBoundingClientRect();
-    // Controls, not just buttons (1 Oct 2026: the three letter-style buttons became one list, so 12 -> 10).
-    const btns = [...document.querySelectorAll("#writingSheet .ws-toolbar button, #writingSheet .ws-toolbar select")].filter((b) => b.getBoundingClientRect().width > 0);
-    const tg = document.querySelector('#writingSheet [data-ws="tools"]');
-    return { shown: btns.length, toggle: tg.textContent.trim(), expanded: tg.getAttribute("aria-expanded"),
+    const btns = [...document.querySelectorAll("#writingSheet .ws-toolbar button")].filter((b) => b.getBoundingClientRect().width > 0);
+    const grip = document.querySelector("#writingSheet .ws-grip");
+    return { shown: btns.length, expanded: grip.getAttribute("aria-expanded"), width: Math.round(c.width), centre: Math.round(c.left + c.width / 2),
       inView: c.left >= vv.offsetLeft - 0.5 && c.top >= vv.offsetTop - 0.5 && c.right <= vv.offsetLeft + vv.width + 0.5 && c.bottom <= vv.offsetTop + vv.height + 0.5,
       minH: Math.min(...btns.map((b) => b.getBoundingClientRect().height * vv.scale)), scale: vv.scale };
   });
   const a = await tb();
-  // Updated in place (W2): 🔍 Pop out joined row 2, so the toolbar held 11 controls. Updated again 9 Oct 2026: the
-  // Owner asked "Need a bookmark button here", so 🔖 Bookmark joined row 2 and the toolbar holds 12.
-  // UPDATED IN PLACE (the Owner, 9 Oct 2026, "a progress record button for All family"; #719/#720): ✅ Record joined
-  // row 2, so 13 controls now. Reason recorded rather than the count loosened.
-  // UPDATED IN PLACE (PCF MSA J109, the Owner 1 Nov 2026: "Instead arrow to on/off, i want the toggle way"): the toggle is the
-  // shared ON/OFF switch (.mm-sw) beside the word "Tools"; its state is aria-expanded, no longer "▴ Hide" / "▾ Tools".
-  check(`[${lang}] toolbar shown by default: 13 controls, toggle reads ${lang === "bn" ? "সরঞ্জাম" : "Tools"} with its switch ON`, a.shown === 13 && a.toggle === (lang === "bn" ? "সরঞ্জাম" : "Tools") && a.expanded === "true", JSON.stringify(a));
-  await page.click('#writingSheet [data-ws="tools"]'); await page.waitForTimeout(150);
+  check(`[${lang}] the bar is open by default: Home, Unit, Menu, title, Tools, Edit, Close`, a.shown === 7 && a.expanded === "true", JSON.stringify(a));
+  await page.click("#writingSheet .ws-grip"); await page.waitForTimeout(150);
   const b = await tb();
-  check(`[${lang}] Hide leaves only the Tools button, on screen`, b.shown === 1 && b.toggle === (lang === "bn" ? "সরঞ্জাম" : "Tools") && b.expanded === "false" && b.inView, JSON.stringify(b));
+  check(`[${lang}] a tap on the title folds to one small centred pill`, b.shown === 1 && b.expanded === "false" && b.inView && b.width < 260 && Math.abs(b.centre - 195) <= 2, JSON.stringify(b));
   await closeSheet(page); await openSheet(page);
   const c = await tb();
-  check(`[${lang}] the hidden choice is remembered when the sheet opens again`, c.shown === 1, JSON.stringify(c));
-  await page.click('#writingSheet [data-ws="tools"]'); await page.waitForTimeout(150);
-  check(`[${lang}] Tools brings all 13 controls back`, (await tb()).shown === 13);
+  check(`[${lang}] the folded choice is remembered when the sheet opens again`, c.shown === 1, JSON.stringify(c));
+  await page.click("#writingSheet .ws-grip"); await page.waitForTimeout(150);
+  check(`[${lang}] a second tap opens the bar again`, (await tb()).shown === 7);
   // Zoom the page 2.5x the way a pinch does, then move the view down the page.
   const cdp = await page.context().newCDPSession(page);
   await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2.5 });
   await page.mouse.wheel(0, 300); await page.waitForTimeout(400);
   const z = await tb();
-  check(`[${lang}] zoomed 2.5x: the toolbar is inside the visible area`, z.scale > 2 && z.inView, JSON.stringify(z));
-  check(`[${lang}] zoomed 2.5x: every button still >= 39px tall on screen (not blown up, not shrunk)`, z.minH >= 39 && z.minH <= 48, JSON.stringify(z));
+  check(`[${lang}] zoomed 2.5x: the bar is inside the visible area`, z.scale > 2 && z.inView, JSON.stringify(z));
+  check(`[${lang}] zoomed 2.5x: every button still >= 39px tall on screen (not blown up, not shrunk)`, z.minH >= 39 && z.minH <= 70, JSON.stringify(z));
   await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 1 });
   await ctx.close();
 }
 
-// ================= the toolbar: exactly TWO rows at every width
-// Updated in place, W1 (6 Oct 2026). The Owner (a phone photo): "Organise the existing buttons. Fit in 2 rows.
-// Save, print not an urgent task, can hide under one button." This replaces the 1 Oct three-line phone check
-// (title line + two rows) and the 30 Sep "Hide on the title's line" check: Close and Hide now have a fixed place
-// at the right-hand end of row 1, and Save + Print sit under ⋯. Expected by hand: row 1 = Write Pen Eraser Undo
-// Clear ... Close Hide; row 2 = unit control, letter style, ⋯.
+// ================= the bar: ONE line at every width
+// Re-written 1 Jan 2027, the Owner's approved demo ("Build this bar"). Expected by hand: Home Unit Menu, the title in the
+// middle, Tools Edit Close -- each at least 40px wide and 50px tall; every control else sits in a holder.
 for (const lang of ["en", "bn"]) {
   for (const width of [320, 360, 390, 412, 600, 768, 1280]) {
     const { ctx, page } = await start({ lang, width, height: 800 });
@@ -532,35 +525,70 @@ for (const lang of ["en", "bn"]) {
     await openSheet(page);
     const m = await page.evaluate(() => {
       const bar = document.querySelector("#writingSheet .ws-toolbar");
-      const els = [...bar.querySelectorAll("button, select")].filter((e) => e.getBoundingClientRect().width > 0);
-      const mid = (e) => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.bottom) / 2); };
-      const rows = [...new Set(els.map((e) => Math.round(mid(e) / 20)))];
-      const lineOf = (sel) => mid(bar.querySelector(sel));
-      const tg = bar.querySelector('[data-ws="tools"]').getBoundingClientRect();
+      const els = [...bar.querySelectorAll("button")].filter((e) => e.getBoundingClientRect().width > 0);
+      const mids = els.map((e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+      const ib = els.filter((e) => e.classList.contains("ws-ib"));
       return {
-        rows: rows.length,
-        sameRow1: ['[data-ws="write"]', '[data-ws="clear"]', '[data-ws="close"]', '[data-ws="tools"]'].every((q) => Math.abs(lineOf(q) - lineOf('[data-ws="write"]')) < 8),
-        sameRow2: ['[data-ws="unit"]', "[data-ws-shade-select]", '[data-ws="more"]'].every((q) => Math.abs(lineOf(q) - lineOf('[data-ws="unit"]')) < 8),
-        rowsDiffer: Math.abs(lineOf('[data-ws="write"]') - lineOf('[data-ws="unit"]')) > 20,
-        hideAtEnd: Math.round(bar.getBoundingClientRect().right - tg.right) <= 10,
-        saveHidden: bar.querySelector('[data-ws="save"]').getBoundingClientRect().width === 0,
+        order: els.map((e) => e.dataset.ws).join(" "),
+        oneLine: Math.max(...mids) - Math.min(...mids) < 10,
         inside: els.every((e) => { const r = e.getBoundingClientRect(); return r.left >= -0.5 && r.right <= innerWidth + 0.5; }),
-        noSideways: document.documentElement.scrollWidth <= innerWidth && document.querySelector("#writingSheet").scrollWidth <= innerWidth,
-        minH: Math.round(Math.min(...els.map((e) => e.getBoundingClientRect().height))),
-        minW: Math.round(Math.min(...els.filter((e) => e.tagName === "BUTTON").map((e) => e.getBoundingClientRect().width))),
-        unlabelled: els.filter((e) => e.tagName === "BUTTON" && !(e.getAttribute("aria-label") || e.textContent.trim())).length,
-        untitled: els.filter((e) => e.tagName === "BUTTON" && !e.title).map((e) => e.dataset.ws || e.dataset.wsTool),
+        cut: els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.dataset.ws),
+        noSideways: document.querySelector("#writingSheet").scrollWidth <= innerWidth,
+        minH: Math.round(Math.min(...ib.map((e) => e.getBoundingClientRect().height))),
+        minW: Math.round(Math.min(...ib.map((e) => e.getBoundingClientRect().width))),
+        words: ib.every((e) => e.querySelector("span").getBoundingClientRect().width > 0),
+        untitled: els.filter((e) => !e.title).map((e) => e.dataset.ws),
       };
     });
     const tag = `[${lang} ${width}]`;
-    check(`${tag} the toolbar is exactly two rows`, m.rows === 2 && m.rowsDiffer, JSON.stringify(m));
-    check(`${tag} ...Write to Close and Hide on row 1; unit, letter style and ⋯ on row 2`, m.sameRow1 && m.sameRow2, JSON.stringify(m));
-    check(`${tag} ...Hide at the right-hand end; Save and Print not on the bar`, m.hideAtEnd && m.saveHidden, JSON.stringify(m));
-    check(`${tag} ...all on screen, no sideways scroll, each >= 40px`, m.inside && m.noSideways && m.minH >= 40 && m.minW >= 40, JSON.stringify(m));
-    check(`${tag} ...every button has an accessible name and a title`, m.unlabelled === 0 && m.untitled.length === 0, JSON.stringify(m));
-    if (width === 390) await shot(page, `toolbar-two-rows-${lang}-${width}`);
+    check(`${tag} one line: Home Unit Menu title Tools Edit Close`, m.oneLine && m.order === "home unit menu fold tools edit close", JSON.stringify(m));
+    check(`${tag} ...each icon button >= 40x50 with its word, nothing cut, no sideways scroll`, m.inside && m.noSideways && !m.cut.length && m.words && m.minH >= 49.5 && m.minW >= 40, JSON.stringify(m));
+    check(`${tag} ...every button has a title`, m.untitled.length === 0, JSON.stringify(m));
+    const h = {};
+    for (const k of ["unit", "menu", "tools", "edit"]) {
+      await page.click(`#writingSheet [data-ws="${k}"]`);
+      h[k] = await page.evaluate((k) => {
+        const box = document.querySelector(`#writingSheet [data-ws-holder="${k}"]`), c = document.querySelector("#writingSheet .ws-chrome").getBoundingClientRect();
+        const btns = [...box.querySelectorAll("button")];
+        return { open: !box.hidden && [...document.querySelectorAll("#writingSheet [data-ws-holder]")].filter((x) => !x.hidden).length === 1, n: btns.length,
+          ok: btns.every((b) => { const r = b.getBoundingClientRect(); return r.height >= 40 && r.left >= -0.5 && r.right <= innerWidth + 0.5 && b.scrollWidth <= b.clientWidth + 1; }) && c.bottom <= innerHeight };
+      }, k);
+    }
+    check(`${tag} ...Unit, Menu, Tools and Edit each open their own holder, on screen, each button >= 40px`, Object.values(h).every((x) => x.open && x.ok) && h.unit.n === 2 && h.tools.n === 7 && h.edit.n === 2 && h.menu.n >= 5, JSON.stringify(h));
     await ctx.close();
   }
+}
+
+// ================= drag, Unit, people, Home
+{
+  const { ctx, page } = await start({ width: 390 });
+  await pick(page, "surah", 67);
+  await unbare(page);
+  await openSheet(page);
+  const top = () => page.evaluate(() => Math.round(document.querySelector("#writingSheet .ws-chrome").getBoundingClientRect().top));
+  const g = await page.locator("#writingSheet .ws-grip").boundingBox();
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2); await page.mouse.down();
+  await page.mouse.move(g.x + g.width / 2, g.y + 300, { steps: 6 }); await page.mouse.up();
+  const t1 = await top();
+  check("dragging the title moves the bar, and does not fold it", t1 > 200 && (await page.locator("#writingSheet .ws-ib:visible").count()) === 6, String(t1));
+  await page.click('#writingSheet [data-ws="menu"]');
+  const who = await page.evaluate(() => [...document.querySelectorAll("#writingSheet [data-ws-person]")].map((b) => b.textContent));
+  check("the Menu lists the account's people, the chosen one ticked", who.length >= 1 && who.filter((w) => w.startsWith("✓ ")).length === 1, JSON.stringify(who));
+  if (who.length > 1) {
+    const id = await page.evaluate(() => document.querySelector('#writingSheet [data-ws-person][aria-pressed="false"]').dataset.wsPerson);
+    await page.click(`#writingSheet [data-ws-person="${id}"]`);
+    check("choosing another person changes the app's Student and closes the Menu", await page.evaluate((id) => document.getElementById("personSelect").value === id && document.querySelector('#writingSheet [data-ws-holder="menu"]').hidden, id));
+  }
+  const unit = await page.evaluate(() => document.querySelector("#writingSheet [data-ws-unitname]").textContent);
+  check("the Unit holder names the unit and its id", /^Unit: .*\(67\)$/.test(unit), unit);
+  await clickWs(page, '[data-ws="write"]');
+  await page.mouse.click(195, 560); // a dot, clear of the bar
+  await page.click('#writingSheet [data-ws="home"]');
+  const asks = await page.evaluate(() => { const c = document.querySelector("#writingSheet [data-ws-confirm]"); return !!c && !c.hidden; });
+  check("Home with unsaved writing asks first", asks);
+  await page.click('#writingSheet [data-ws="close-anyway"]'); await page.waitForTimeout(300);
+  check("...and then closes the sheet", await page.evaluate(() => !document.getElementById("writingSheet")));
+  await ctx.close();
 }
 
 console.log(`\nwriting-sheet-browser: ${pass} passed, ${fail} failed`);

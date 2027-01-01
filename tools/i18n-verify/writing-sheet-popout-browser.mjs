@@ -9,7 +9,7 @@
 // Updated in place 6 Oct 2026 (decision 76): the sheet now follows the reader's Al-Fatiha count, which is ON by
 // default and renumbers page 1's markers. This suite proves the pop-out's MECHANICS against the stored text, so it
 // runs with the count switched OFF; writing-sheet-fatiha-count-browser.mjs proves the count itself.
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 import fs from "fs";
 const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
 const DATA = JSON.parse(REAL);
@@ -143,7 +143,7 @@ async function stroke(page, pts) {
 const wp = (page, sel) => page.click(`#writingSheet .wp ${sel}`);
 
 async function popFromWord(page, n, loc) {
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const pt = await wordPoint(page, n, loc);
   await page.mouse.click(pt.x, pt.y);
   await page.waitForFunction(() => { const s = document.querySelector("#writingSheet .wp [data-wp-stage]"); return s && s.dataset.fs; }, null, { timeout: 8000 });
@@ -158,18 +158,14 @@ for (const [width, height] of ONLY ? [] : [[390, 800], [820, 1000], [1280, 800]]
 
   // ---- picking the word
   const noInk0 = await sheetInk(page);
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const hint = await page.evaluate(() => { const h = document.querySelector("#writingSheet [data-ws-pick]"); return { shown: !h.hidden && h.getBoundingClientRect().height > 0, text: h.textContent.trim() }; });
   check(`${tag} Pop out turns pick mode on and the toolbar says so in words`, hint.shown && (lang === "bn" ? hint.text === "আলাদা করে দেখতে একটি শব্দে ট্যাপ করুন" : hint.text === "Tap a word to pop it out"), JSON.stringify(hint));
-  const tb = await page.evaluate(() => {
-    const cy = [...document.querySelectorAll("#writingSheet .ws-toolbar button,#writingSheet .ws-toolbar select")].filter((e) => e.getBoundingClientRect().width > 0 && !e.closest("[data-ws-menu]")).map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; });
-    const tops = new Set(cy.map((y) => Math.round(y / 30)));
-    const b = document.querySelector('#writingSheet [data-ws="popout"]');
-    const r2 = document.querySelector("#writingSheet .ws-row2").getBoundingClientRect();
-    const r = b.getBoundingClientRect();
-    return { rows: tops.size, inRow2: r.top >= r2.top - 1 && r.bottom <= r2.bottom + 1, w: r.width, h: r.height };
-  });
-  check(`${tag} the 🔍 button is in row 2, >= 40px, and the toolbar is still two rows`, tb.rows === 2 && tb.inRow2 && tb.w >= 39.5 && tb.h >= 39.5, JSON.stringify(tb));
+  // Updated in place, 1 Jan 2027 (the one-line bar): Pop out sits in the Tools holder, and shows pressed there.
+  await page.click('#writingSheet [data-ws="tools"]');
+  const tb = await page.evaluate(() => { const b = document.querySelector('#writingSheet [data-ws="popout"]'), r = b.getBoundingClientRect(); return { in: !!b.closest('[data-ws-holder="tools"]'), pressed: b.getAttribute("aria-pressed"), w: r.width, h: r.height }; });
+  check(`${tag} Pop out is in the Tools holder, >= 40px, shown pressed`, tb.in && tb.pressed === "true" && tb.w >= 39.5 && tb.h >= 39.5, JSON.stringify(tb));
+  await page.click('#writingSheet [data-ws="tools"]');
   const pt = await wordPoint(page, 1, "1:2:1");
   await page.mouse.click(pt.x, pt.y);
   await page.waitForSelector("#writingSheet .wp [data-wp-stage][data-fs]", { timeout: 3000 }).catch(() => {});
@@ -293,7 +289,7 @@ for (const [width, height] of ONLY ? [] : [[390, 800], [820, 1000], [1280, 800]]
     const labels = await page.evaluate(() => [...document.querySelectorAll("#writingSheet .wp-bar [aria-label]")].map((e) => e.getAttribute("aria-label")));
     const modes = await page.evaluate(() => [...document.querySelectorAll("#writingSheet .wp [data-wp-mode]")].map((e) => e.textContent.trim()));
     check(`${tag} the pop-out's labels are in Bangla`, labels.every((l) => /[ঀ-৿]/.test(l) || /^A[+−]$/.test(l)) && modes.join() === "শব্দ,আয়াত,হরফ", JSON.stringify({ labels, modes }));
-    const lab = await page.evaluate(() => document.querySelector('#writingSheet [data-ws="unit"]').textContent);
+    const lab = await page.evaluate(() => document.querySelector('#writingSheet [data-ws-unitname]').textContent);
     check(`${tag} digits stay in Bangla on the sheet`, /[০-৯]|আল-ফাতিহা/.test(lab) && !/[0-9]/.test(lab), lab);
   } else {
     check(`${tag} English labels`, (await page.evaluate(() => [...document.querySelectorAll("#writingSheet .wp [data-wp-mode]")].map((e) => e.textContent.trim()).join())) === "Word,Ayah,Letters");
@@ -333,7 +329,7 @@ for (const [width, height] of ONLY ? [] : [[390, 800], [820, 1000], [1280, 800]]
 if (!ONLY) {
   const { ctx, page } = await start({ lang: "en", width: 390, height: 800, body: SPLIT_BODY });
   await pickSurah1(page);
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const w17 = SPLIT["1"].flatMap((l) => l.words || []).filter((w) => w.loc.startsWith("1:7:"))[0];
   const pt = await wordPoint(page, 1, w17.loc);
   await page.mouse.click(pt.x, pt.y);

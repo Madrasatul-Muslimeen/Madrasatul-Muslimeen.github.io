@@ -1409,3 +1409,4 @@ total). Allocated by the MMSA Architect.
 18.29: the Note tidied on a computer; Attach takes a range or a surah. Allocated by the MMSA Architect.
 18.30: a folded card never leaves block 2 blank on a PC. Allocated by the MMSA Architect.
 18.31: windows on a PC: close, several at once, arrange, fold. Allocated by the MMSA Architect.
+18.32: Writing Sheet one-line bar; Note tab words. Allocated by the MMSA Architect.

@@ -25867,3 +25867,9 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **Arrange:** Tile, Side by side, Stacked, Cascade, Standard size.
 - **A press on a pop-up's title bar** folds it to the top, in one row (`js/minimise.js`; phones and tablets unchanged).
 - Tests: new `pc-windows-browser`, `popup-titlebar-press-browser`.
+
+## v18.32 — 2 Jan 2027 (Sydney) — the Writing Sheet's one-line bar; whole words on the Note's tabs (#2302, #2303)
+
+- **Writing Sheet:** one floating bar, Home · Unit · Menu · Writing Sheet · Tools · Edit · Close; drag the title to move it, tap it to fold (`js/writing-sheet.js`).
+- **Note tabs:** a tab is never narrower than its longest word; five take a second row where they must (`css/note-window.css`). New `note-tab-words-browser`.
+- No Rules change.

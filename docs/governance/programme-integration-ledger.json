@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.31",
+    "version": "18.32",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10355,8 +10355,20 @@
     {
       "version": "18.31",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "On a PC: a close button on every block, a Windows menu, several windows at once, arranging, and folding by the title bar.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.32",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Writing Sheet's one-line floating bar and whole words on the Note's tabs (#2302, #2303); no Rules change.",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10365,8 +10377,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.32",
+  "nextUnallocated": "18.33",
   "nextUnallocatedNote": [
+    "v18.32 was allocated to Writing Sheet one-line bar; Note tab words, 2027-01-01.",
     "v18.31 was allocated to windows on a PC: close, several at once, arrange, fold, 2027-01-01.",
     "v18.30 was allocated to a folded card never leaves block 2 blank on a PC, 2027-01-01.",
     "v18.29 was allocated to the Note tidied on a computer; Attach takes a range or a surah, 2027-01-01.",

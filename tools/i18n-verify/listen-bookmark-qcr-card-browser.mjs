@@ -17,7 +17,7 @@
 // (3) The Owner, 9 Oct 2026, on the writing sheet: "Need a bookmark button here." 🔖 saves a bookmark (the usual naming
 //     box, shown ON TOP of the sheet) with view "writing", and opening such a bookmark reopens the writing sheet.
 import fs from "node:fs";
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => {
@@ -235,11 +235,14 @@ const quiet = (errors) => errors.filter((e) => !/ERR_CERT|net::|archive\.org|api
     if (!(await P.evaluate(() => document.getElementById("tabWritingBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn").catch(() => {}); await P.waitForTimeout(200); }
     await P.evaluate(() => document.getElementById("tabWritingBtn")?.click());
     await P.waitForFunction(() => !!document.querySelector("#writingSheet .ws-page"), null, { timeout: 15000 }).catch(() => {});
-    const b = await P.evaluate(() => { const x = document.querySelector('#writingSheet [data-ws="bookmark"]'); if (!x) return null; const r = x.getBoundingClientRect(); const row2 = document.querySelector("#writingSheet .ws-row2").getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), inRow2: r.top >= row2.top - 1 && r.bottom <= row2.bottom + 1, inside: r.right <= innerWidth + 0.5 && r.left >= -0.5, ox: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
-    check(`${tag} the writing sheet has a 🔖, in its second row, at least 40px, on screen`, !!b && b.inRow2 && b.w >= 39.5 && b.h >= 39.5 && b.inside && b.ox <= 0, JSON.stringify(b));
+    // Updated in place, 1 Jan 2027 (the one-line bar): 🔖 Bookmark is in the Menu.
+    await P.click('#writingSheet [data-ws="menu"]');
+    const b = await P.evaluate(() => { const x = document.querySelector('#writingSheet [data-ws-holder="menu"] [data-ws="bookmark"]'); if (!x) return null; const r = x.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), inside: r.left >= 0 && r.right <= innerWidth, ox: document.documentElement.scrollWidth - innerWidth }; });
+    await P.click('#writingSheet [data-ws="menu"]');
+    check(`${tag} the writing sheet has a Bookmark in its Menu, at least 40px, on screen`, !!b && b.w >= 39.5 && b.h >= 39.5 && b.inside && b.ox <= 0, JSON.stringify(b));
     if (b) {
       await P.evaluate(() => { window.__stubWriteData = []; });
-      await P.click('#writingSheet [data-ws="bookmark"]');
+      await wsPress(P, '[data-ws="bookmark"]');
       await P.waitForFunction(() => !!document.querySelector(".bm-popover [data-bm-pop-save]"), null, { timeout: 8000 }).catch(() => {});
       const onTop = await P.evaluate(() => { const s = document.querySelector(".bm-popover [data-bm-pop-save]"); if (!s) return false; const r = s.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return el === s || s.contains(el); });
       check(`${tag} 🔖 opens the naming box ON TOP of the sheet`, onTop);
@@ -262,7 +265,7 @@ DATA.bookmarks = [{ _id: TENANT_ID + "__p1", tenantId: TENANT_ID, personId: "p1"
   await mushafRoutes(ctx); await mut(ctx);
   const { page: P } = await openPage(ctx, "/app/quranrevival.html?bookmark=bw");
   await P.waitForFunction(() => !!document.querySelector("#writingSheet .ws-page"), null, { timeout: 15000 }).catch(() => {});
-  const reopened = await P.evaluate(() => ({ sheet: !!document.querySelector("#writingSheet .ws-page"), unit: document.querySelector('#writingSheet [data-ws="unit"]')?.textContent ?? "" }));
+  const reopened = await P.evaluate(() => ({ sheet: !!document.querySelector("#writingSheet .ws-page"), unit: document.querySelector('#writingSheet [data-ws-unitname]')?.textContent ?? "" }));
   check("[writing sheet] opening a writing bookmark reopens the writing sheet on Al-Mutaffifin", reopened.sheet && /Mutaffifin/.test(reopened.unit), JSON.stringify(reopened));
   await ctx.close();
   await browser.close();

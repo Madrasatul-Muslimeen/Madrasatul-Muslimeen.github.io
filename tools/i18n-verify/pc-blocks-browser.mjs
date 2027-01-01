@@ -3,7 +3,7 @@
 //   node tools/i18n-verify/pc-blocks-browser.mjs [--shots DIR] [--prove]
 // --prove breaks the module one way at a time (served copy only) and expects the named check to fail.
 import fs from "node:fs";
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 
 const SHOTS = process.argv.includes("--shots") ? process.argv[process.argv.indexOf("--shots") + 1] : null;
 const SRC = fs.readFileSync("app/js/pc-blocks.js", "utf8");
@@ -477,7 +477,7 @@ async function actions(edits = null, check = record) {
       const vis = (n) => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden";
       const front = (n) => { const k = n?.getBoundingClientRect(); const hit = k && document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2); return !!hit && n.contains(hit); };
       const cut = vis(e) ? [...e.querySelectorAll("button, select, input")].filter((x) => { const k = x.getBoundingClientRect(); return k.width > 0 && getComputedStyle(x).visibility !== "hidden" && (k.left < r.left - 1 || k.right > r.right + 1); }).map((x) => x.textContent.slice(0, 20)) : [];
-      const kids = vis(e) ? [...e.querySelectorAll(".ws-row1 button, .ws-row2 button, .ws-row2 select, .rnp-bar > *")].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()) : [];
+      const kids = vis(e) ? [...e.querySelectorAll(".ws-line button, .rnp-bar > *")].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()) : [];
       const lap = kids.some((a, i) => kids.some((c, j) => j > i && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1));
       return { on: document.body.classList.contains("pc-blocks"), shown: vis(e), front: front(e), fits: !!r && r.left >= b.left && r.right <= b.right && r.left - b.left <= 10 && b.right - r.right <= 10 && Math.abs(r.top - b.top) <= 1 && b.bottom - r.bottom <= 10 && r.bottom <= b.bottom,
         rect: r && [r.x, r.y, r.width, r.height].map(Math.round), body: [b.x, b.y, b.width, b.height].map(Math.round), title: frame.querySelector(".pcb-title").textContent, frame: frame.dataset.pcb, win: frame.hasAttribute("data-win"), wins: document.querySelectorAll(".pcb-block[data-win]").length, back: vis(back) && front(back) ? back.title : "", ownBar: [...(e?.querySelectorAll(".no-bar, .no-close, .rnp-close, .rnp-back, [data-ws='close'], .mm-min-btn, .mm-full-btn, .no-h, .rnp-win-h") ?? [])].filter(vis).length,
@@ -548,7 +548,7 @@ async function actions(edits = null, check = record) {
     // Writing from the Ayah card, unsaved ink
     await press("#ayahActionSheetMount [data-ayah-sheet-writing]"); await page.waitForSelector(SHEET); await page.waitForFunction(() => document.querySelector("#writingSheet .ws-ink")); await page.waitForTimeout(900); s = await see(SHEET);
     check(`${at}: the Āyah card's Writing opens in block 3 and the card stays`, s.shown && s.front && s.fits && s.view === "ayah", s);
-    await page.click(`${SHEET} [data-ws="write"]`); const ink = await page.locator(`${SHEET} .ws-ink`).first().boundingBox();
+    await wsPress(page, '[data-ws="write"]'); const ink = await page.locator(`${SHEET} .ws-ink`).first().boundingBox();
     await drag(page, ink.x + ink.width / 2, ink.y + 60, 50, 30);
     const px = () => page.evaluate(() => { const c = document.querySelector("#writingSheet .ws-ink"); if (!c?.width) return 0; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
     const inked = await px();
