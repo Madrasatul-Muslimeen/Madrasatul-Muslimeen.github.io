@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.27 on `main`** (1 Jan 2027, Sydney). On a computer a reading view chosen on the Approach Card opens beside it (QR Lead 43's #2288): the Approaches list folds to a bar at the top left, the card takes the middle and the reading opens on its right; only the blocks' places move, with their own kept widths. No Rules change. Next: the Owner's tidier Note block with a range or whole sūrah in Attach (QR Lead 44); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+
 **Previous milestone: v18.26 on `main`** (1 Jan 2027, Sydney; #2287). The Owner's report: on a computer the Mastery Wheel block shook beside the Read page. The room of its window's scroll bar is now always kept (`scrollbar-gutter: stable` on `#wheelPopupView`), so the bar and the wheel's size no longer switch each other. No Rules change. Next: v18.27, the Approach Card's computer layout (QR Lead 43), then the tidier Note block once the Owner has chosen its drawing; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Previous milestone: v18.25 on `main`** (1 Jan 2027, Sydney; #2285). The Approach Card in the Owner's order (QR Lead 42's #2286, demo 4): About, unit, person, Status / Attempts / Action, Record Your Progress, Assess Your Difficulty Level; under Status a chart of the whole Quran by Surah, Juz or Hizb; Mushaf and Printed View under Action, longer units too. No Rules change. Next: the computer layout for the card (the PC blocks; QR Lead 43 sends a plan first); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).

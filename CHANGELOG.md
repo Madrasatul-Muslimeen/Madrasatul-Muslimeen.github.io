@@ -25836,3 +25836,11 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **On a computer (three blocks)**, choosing Ayah View, Mushaf or Printed View under Action folds the Approaches list to a button at the top left, moves the card to the middle and opens the reading on its right. Back to the Approach Card, the reading's ←, the Approaches button, closing the card or a narrow window gives the usual places back; a longer unit stays chosen.
 - Only the blocks' places change (`js/pc-blocks.js`, `split()`); no element is moved, and the widths beside the card are kept apart (`mmsa-pc-blocks-split-v1`).
 - Tests: `pc-blocks-browser --reading`.
+
+## v18.28 — 1 Jan 2027 (Sydney) — a new Note opens at once
+
+- **The Owner's report** ("It takes ages to open the note when clicking from the ONE AYAH View"): each press loaded the whole Mapping My Journey page, signed in again, and read every Note and folder beside the new Note. Measured in the test app with each answer 250 ms: 1,513 ms from the press to writing, now 110 ms.
+- **A page kept ready** (`js/note-opener.js` `warmNewNote()`, `journey-map.html?…&warm=1`): signed in, no Note read, nothing made. Got ready 3 s after Read opens on a PC, and when an āyah's ⋮ menu or card opens on any device; never at start-up, offline or with data saving on. Another person, madrasah or language since: a fresh page is loaded.
+- **The Note opens while it is being made.** What is typed is kept on the device first, and goes up only once the Note is there. A Note the server refuses is tried again by itself every 10 s, and neither ✕ nor ← Back closes it without a word.
+- **The other Notes, folders and tags are read after it** (8 s at most).
+- Tests: new `new-note-ready-browser` (`--time`, `--mutate=nowarm|stale|greedy`); `new-note-fast`, `notes-offline` and `ayah-notes-open-latest` updated in place.

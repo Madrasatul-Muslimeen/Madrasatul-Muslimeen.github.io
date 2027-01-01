@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.28", date: "1 Jan 2027", lines: ["A new Note opens at once. It is ready to write in while your other Notes load after it, and if a save fails the Note says so and tries again by itself."] },
   { v: "18.27", date: "1 Jan 2027", lines: ["On a computer, when you choose a reading view on the Approach Card, the reading opens beside the card. The Approaches list folds to a button at the top left; press it to bring the list back."] },
   { v: "18.26", date: "1 Jan 2027", lines: ["On a computer, the Mastery Wheel no longer shakes beside the page you are reading."] },
   { v: "18.25", date: "1 Jan 2027", lines: ["The Approach Card has a new order: what the Approach is about, your unit, then Status, Attempts and Action, and below them Record Your Progress and Assess Your Difficulty Level.", "Tap Status to see this Approach across the whole Quran, by Surah, Juz or Hizb. Tap Action for its tools, with Mushaf View and the new Printed View.", "On a computer, the Mastery Wheel keeps its size when you come back from a page."] },
