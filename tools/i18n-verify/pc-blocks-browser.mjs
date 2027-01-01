@@ -257,6 +257,50 @@ async function approachCard(edits = null, check = record) {
   }
 }
 
+// The Owner, 1 Jan 2027 (QR Lead 42's chat): a reading view chosen on the Approach Card folds the Approaches list to its bar at the top left,
+// the card takes the second block and the reading opens on the right of it.
+async function reading(edits = null, check = record) {
+  for (const [w, h, lang] of edits ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1920, 1080, "bn"], [1100, 700, "en"]]) {
+    const at = `reading ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+    page.setDefaultTimeout(6000);
+    const see = () => page.evaluate(() => {
+      const R = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), w: Math.round(r.width), r: Math.round(r.right) }; };
+      const b = (id) => document.querySelector(`[data-pcb="${id}"]`), list = document.querySelector("[data-pcb-list]"), num = (id) => b(id).querySelector(".pcb-num").textContent.replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
+      const c = b("wheel").querySelector(".ac");
+      return { surah: R(b("surah")), card: R(b("wheel")), read: R(b("approaches")), nums: [num("surah"), num("wheel"), num("approaches")].join(""), chip: list && !list.hidden && list.getBoundingClientRect().height > 30 ? list.textContent : "", chipX: list ? Math.round(list.getBoundingClientRect().x) : -1,
+        cardOn: !!c && c.getBoundingClientRect().height > 200, page: !!b("approaches").querySelector("#readView:not([hidden])"), ways: !!b("approaches").querySelector(".ways-list")?.getBoundingClientRect().height, vw: innerWidth, sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const press = async (sel) => { await page.evaluate((q) => document.querySelector(q)?.click(), sel); await page.waitForTimeout(900); };
+    const openCard = async () => { await page.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(600); };
+    const view = async (name) => { await press('.ac [data-ac-panel="action"][aria-expanded="false"]'); await press(`.ac [data-ac-act="go:${name}"]`); await page.waitForTimeout(600); };
+    await openCard();
+    const before = await see();
+    check(`${at}: with the card open the places are the usual ones`, before.nums === "132" && !before.chip && before.read.r < before.card.x, before);
+    for (const name of ["read", "mushaf", "printed"]) {
+      await view(name);
+      const s = await see();
+      if (process.env.SHOT_DIR && !edits) await page.screenshot({ path: `${process.env.SHOT_DIR}/split-${name}-${lang}-${w}.png` });
+      check(`${at} ${name}: card in place 2, reading on its right in place 3`, s.cardOn && s.page && s.nums === "123" && s.surah.r < s.card.x && s.card.r < s.read.x && s.read.r <= s.vw && s.sideways <= 0, s);
+      check(`${at} ${name}: the Approaches list is a bar at the top left`, !!s.chip && s.chipX <= 24 && !s.ways, s);
+      check(`${at} ${name}: the reading has more room than the card`, s.read.w > s.card.w, [s.card.w, s.read.w]);
+      await press("#ayahCardBackPill [data-ayah-card-back]");
+      const n = await see();
+      check(`${at} ${name}: Back to the Approach Card gives the usual places`, n.cardOn && n.nums === "132" && !n.chip && n.read.r < n.card.x, n);
+    }
+    await view("read"); await press("[data-pcb-list]");
+    let s = await see();
+    check(`${at}: the Approaches bar brings the list back, the card staying`, s.cardOn && s.ways && !s.chip && s.nums === "132" && s.read.r < s.card.x, s);
+    await view("read"); await press(act("approaches", "back"));
+    s = await see();
+    check(`${at}: the reading's ← brings the list back too`, s.cardOn && s.ways && !s.chip && s.nums === "132", s);
+    await view("read"); await press('.ac [data-ac-act="leave"]');
+    s = await see();
+    check(`${at}: closing the card ends it: the usual places`, !s.cardOn && !s.chip && s.nums === "132" && s.read.r < s.card.x, s);
+    await ctx.close();
+  }
+}
+
 // Stage 2b: "Clicking a Surah ... will open the mushaf page in the 2nd Block ... Clicking a word/Ayah opens the Word/Ayah card in the 2nd block; the
 // 1st block remains; the 3rd block (wheel) remains but instantly shows the selected Word/ Ayah status in the wheel".
 async function pages(edits = null, check = record, only = null) {
@@ -579,6 +623,7 @@ async function map(edits = null, check = record) {
 
 if (process.argv.includes("--map") && !process.argv.includes("--prove")) { await map(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--acts") && !process.argv.includes("--prove")) { await actions(); console.log(`${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
+if (process.argv.includes("--reading")) { await reading(); console.log(`\n${passed} passed, ${failed.length} failed`); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--look")) { await pages(); await browser.close(); process.exit(failed.length ? 1 : 0); }
 if (process.argv.includes("--prove") && process.argv.includes("--map")) { // one break at a time, in the served copy only
   const F = (f) => fs.readFileSync(f, "utf8"), jm = F("app/journey-map.html"), html = F("app/quranrevival.html"), tray = F("app/js/journey-tray.js");
@@ -647,7 +692,7 @@ if (process.argv.includes("--prove") && process.argv.includes("--acts")) { // on
 if (process.argv.includes("--prove")) {
   const M = [
     ["a drag counts as a click", "if (far) save(); else if (!cancelled) toggleMin(id);", "toggleMin(id);", "bar drag:"],
-    ["the others keep their width on a collapse", 'docked = IDS.filter((id) => state.blocks[id].mode === "dock");\n    const w', 'docked = [...IDS];\n    const w', "collapse: the other two"],
+    ["the others keep their width on a collapse", 'docked = ids.filter((id) => state.blocks[id].mode === "dock");\n    strip', 'docked = [...ids];\n    strip', "collapse: the other two"],
     ["scroll is not kept", "function giveScroll(id) {", "function giveScroll(id) { return;", "way back:"],
     ["elements are not moved back", "for (const id of IDS) homes[id].replaceWith(els[id]);", "", "narrower than 1100"],
     ["the shared side pops the block out", "if (!other) {", "if (true) {", "side:"],
@@ -692,11 +737,23 @@ if (process.argv.includes("--prove")) {
       const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 3).join(" | ")}`); if (!hit) bad++;
     } }));
   }
+  { // J199, 1 Jan 2027: the card in place 2, the reading in place 3
+    const PAGE = fs.readFileSync("app/quranrevival.html", "utf8");
+    for (const [name, key, src, from, to, want] of [
+      ["a reading view does not move the card", "page", PAGE, 'if (go !== "card") pcBlocks?.split();', "", "card in place 2"],
+      ["the way back keeps the card in place 2", "page", PAGE, "pcBlocks?.split(false);", "", "Back to the Approach Card gives"],
+      ["the list bar does nothing", "blocks", SRC, "splitOn = false; toList(); label(); layout();", "", "the Approaches bar brings"],
+    ]) {
+      const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await reading({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
+      const hit = failed.some((f) => f.includes(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
+    }
+  }
   if (process.argv.includes("--pages")) { await browser.close(); process.exit(bad ? 1 : 0); }
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < M.length; i += 3) await run(M[i]); })); // three at a time
   await browser.close(); process.exit(bad ? 1 : 0);
 }
 await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes(), approachCard().catch((e) => record("the card ran to its end", false, String(e).split("\n")[0])), pages().catch((e) => record("the pages ran to their end", false, String(e).split("\n")[0]))]);
+await reading().catch((e) => record("the reading places ran to their end", false, String(e).split("\n")[0]));
 await browser.close();
 console.log(`\n==== PC blocks: ${passed} passed, ${failed.length} failed ====`);
 process.exit(failed.length ? 1 : 0);
