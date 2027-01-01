@@ -6,7 +6,7 @@
 // ⑥ after 1:7's 4th word (stored 1:6's glyph), and no marker on the Bismillah.
 //   --mutate=no-count    the sheet ignores the count (fatihaCount: false)     -> the count-on checks fail
 //   --mutate=no-half     the Ayah view shows all of stored 1:7               -> the 6/7 checks fail
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 import fs from "fs";
 const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
 const DATA = JSON.parse(REAL);
@@ -92,7 +92,7 @@ const pop = (page) => page.evaluate(() => {
   return s ? { mode: s.dataset.mode, glyphs: s.dataset.glyphs.split("|"), locs: s.dataset.locs.split(",") } : null;
 });
 async function popAyahAt(page, loc, counted) {
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const pt = await sheetLayout(page, loc, counted);
   await page.mouse.click(pt.x, pt.y);
   await page.waitForFunction(() => { const s = document.querySelector("#writingSheet .wp [data-wp-stage]"); return s && s.dataset.fs; }, null, { timeout: 8000 });

@@ -4,7 +4,7 @@
 //
 // Expected values (the alphabet, the form names, the Bangla words) are written here by hand, never read from the code
 // under test. The data check also runs on a seeded 27-letter list as a POSITIVE CONTROL: it must fail.
-import { chromium, newContext, openPage, BASE } from "./harness.mjs";
+import { chromium, newContext, openPage, BASE, wsPress } from "./harness.mjs";
 import fs from "fs";
 import { ARABIC_LETTERS } from "../../app/js/arabic-letters.js";
 
@@ -135,7 +135,7 @@ const wordPoint = (page, n, loc) => page.evaluate(async ({ n, loc }) => {
   return null;
 }, { n, loc });
 async function popFromWord(page, n, loc) {
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   const pt = await wordPoint(page, n, loc);
   await page.mouse.click(pt.x, pt.y);
   await page.waitForFunction(() => { const s = document.querySelector("#writingSheet .wp [data-wp-stage]"); return s && s.dataset.fs; }, null, { timeout: 8000 });

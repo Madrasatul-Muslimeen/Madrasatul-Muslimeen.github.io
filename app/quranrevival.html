@@ -14888,7 +14888,17 @@
         const [uFrom, uTo] = info.unitType === "juz" || info.unitType === "hizb" ? [1, currentSurahData.ayahCount] : currentUnitAyahBounds();
         const sheetType = ["ayah", "range", "surah", "page"].includes(info.unitType) ? info.unitType : "surah";
         writingSheetUnit = info.unitKey;
+        const unitId = info.unitType === "ayah" ? `${num(currentSurahNum)}:${num(uFrom)}`
+          : info.unitType === "range" ? `${num(currentSurahNum)}:${num(uFrom)}–${num(uTo)}`
+          : info.unitType === "surah" ? num(currentSurahNum)
+          : info.unitType === "page" ? num(currentUnitNumber()) : "";
         await openWritingSheet({
+          unitId,
+          // The Owner, 1 Jan 2027: the sheet's Menu lists the account's people; whoever is chosen records.
+          people: [...personSelect.options].map((o) => ({ id: o.value, name: o.textContent })),
+          personId: personSelect.value || null,
+          onPerson: (id) => { if (personSelect.value === id) return; personSelect.value = id; personSelect.dispatchEvent(new Event("change")); },
+          onHome: () => openApproachWheel(),
           pages, range, fatihaCount: fatihaOn(),
           onClose: opts.onClose ?? null, // the Approach Card comes back when the sheet closes
           surahArabicName: (n) => surahIndex.find((s) => s.surahNumber === n)?.nameArabic ?? null,

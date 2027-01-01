@@ -197,3 +197,16 @@ export async function ensureGoto(page) {
   if (!(await page.$('[data-tool-panel="actions"]'))) await page.$eval('[data-reader-tool="actions"]', (e) => { e.scrollIntoView({ block: "center" }); e.click(); });
   await page.waitForSelector("[data-openiti-goto-input]", { state: "attached", timeout: 15000 }).catch(() => {});
 }
+
+// The Writing Sheet's one-line bar (the Owner, 1 Jan 2027): most controls sit in holders under Unit, Menu, Tools and Edit.
+// Press one the way a reader does: open its holder, press, close the holder again. A no-op if the sheet or control is absent.
+export const wsPress = (page, sel) => page.evaluate((s) => {
+  const el = document.querySelector(`#writingSheet ${s}`);
+  if (!el) return false;
+  const h = el.closest("[data-ws-holder]");
+  const opener = h && document.querySelector(`#writingSheet [data-ws="${h.dataset.wsHolder}"]`);
+  if (h?.hidden) opener.click();
+  el.click();
+  if (h && !h.hidden) opener.click();
+  return true;
+}, sel);

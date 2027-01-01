@@ -10,7 +10,7 @@
 //   --mutate=small    buttons 30px high/wide              -> "(b) 40px targets" fails
 //   --mutate=wide     a 500px-wide Close button           -> "(a) inside the window" fails
 // Run from the repository root with serve.js on :8080:  node tools/i18n-verify/writing-popout-larger-text-browser.mjs [--mutate=<name>]
-import { chromium, newContext, openPage } from "./harness.mjs";
+import { chromium, newContext, openPage, wsPress } from "./harness.mjs";
 import fs from "fs";
 const REAL = fs.readFileSync("mushaf/mushaf-madani-v2.json");
 const DATA = JSON.parse(REAL);
@@ -134,7 +134,7 @@ async function stroke(page, pts) {
 const wp = (page, sel) => page.click(`#writingSheet .wp ${sel}`);
 
 async function popFromWord(page, n, loc) {
-  await page.click('#writingSheet [data-ws="popout"]');
+  await wsPress(page, '[data-ws="popout"]');
   let pt = await wordPoint(page, n, loc);
   if (pt.y > page.viewportSize().height - 30) {
     const dy = pt.y - 200;

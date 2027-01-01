@@ -175,11 +175,9 @@ ${handleCss("pcb-h")}
   .pcb-act { position: fixed !important; inset: auto !important; left: var(--pcb-x) !important; top: var(--pcb-y) !important; width: var(--pcb-w) !important; height: var(--pcb-h) !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; z-index: var(--pcb-z) !important; }
   .pcb-act-under { visibility: hidden !important; }
   .pcb-act-under * { visibility: hidden !important; }
-  .pcb-act > :is(.no-bar, .no-h, .rnp-win-h, .jt-bar, .jt-h, .mm-h), .pcb-act :is(.rnp-back, .rnp-title, .rnp-close, .mm-min-btn, .mm-full-btn, .ws-title), .pcb-act [data-ws="close"] { display: none !important; }
+  .pcb-act > :is(.no-bar, .no-h, .rnp-win-h, .jt-bar, .jt-h, .mm-h), .pcb-act :is(.rnp-back, .rnp-title, .rnp-close, .mm-min-btn, .mm-full-btn), .pcb-act [data-ws="close"] { display: none !important; }
   .pcb-act .rnp-bar { cursor: default !important; padding-inline: 0.5rem; }
   .pcb-act .rnp-find { max-width: none; }
-  .pcb-act .ws-chrome { position: relative !important; }
-  .pcb-act.ws-tools-hidden .ws-chrome { position: absolute !important; }
   .pcb-act:has(> .wp) { z-index: 9500 !important; } /* a letter popped out of the Writing sheet still has the whole window */
   .pcb-acting > * { visibility: hidden !important; opacity: 0 !important; }
   .pcb-dragging .pcb-act iframe { pointer-events: none; }
