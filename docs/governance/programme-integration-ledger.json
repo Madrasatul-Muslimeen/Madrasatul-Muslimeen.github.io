@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.35",
+    "version": "18.36",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10403,8 +10403,20 @@
     {
       "version": "18.35",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Owner's five asks of 2 Jan (#2311).",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.36",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Asmaul Husna: the madrasah's own descriptions as Admin drafts, published when ready; Al-Akram, Ash-Shafi and Ash-Shakir back (#2313).",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10413,8 +10425,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.36",
+  "nextUnallocated": "18.37",
   "nextUnallocatedNote": [
+    "v18.36 was allocated to Asmaul Husna descriptions, drafts and publishing; Names 133-135, 2027-01-01.",
     "v18.35 was allocated to Ayah chips, Edit bookmark, ayah number, wheel, 2027-01-01.",
     "v18.34 was allocated to Hadith full title in more places, 2027-01-01.",
     "v18.33 was allocated to Mapping My Journey folder tree read sooner, 2027-01-01.",

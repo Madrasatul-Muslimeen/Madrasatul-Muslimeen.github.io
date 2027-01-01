@@ -25895,3 +25895,11 @@ Built by QR Lead 48; reviewed and released by the Architect. The Owner's five as
 - The Arabic āyah number is a gold medallion. The wheel is a little larger on a tablet.
 - "That bookmark could not be found" while loading is fixed; a dead bookmark address says it once.
 - No Rules change.
+
+## v18.36 — 2 Jan 2027 (Sydney) — Asmaul Husna: the madrasah's own descriptions; three Names back (#2313)
+
+The Owner, 1-2 Jan 2027: "replace frame only, keep the description which set in our frame", "copy at each release", and "Today's description" until a new one is published.
+- `asma-own-descriptions.js` (new): a researched draft for each of the 135 Names, with its sources; only the Admin's editor loads it.
+- Editor: Save draft (`nameDescriptionDrafts.<n>`), Publish for everyone (`nameDescriptions.<n>`), the poster marks a draft; a published description shows on every poster and in the screensaver. QR: `asma-published-descriptions.js`, filled at each release from the editor's copy button.
+- Names 133-135 (Al-Akram, Ash-Shafi, Ash-Shakir) added with the outside posters' text; a stored Names list gains seed Names it lacks. Bukhari 5675 linked in the Hadith library.
+- No Rules change.
