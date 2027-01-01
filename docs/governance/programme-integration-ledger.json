@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.24",
+    "version": "18.25",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10271,8 +10271,20 @@
     {
       "version": "18.24",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "Approach Card: section line on top, Choose a Unit on the left, the question closed at the bottom (#2283).",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.25",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Approach Card in the Owner's order (demo 4), with a whole-Quran chart under Status (#2286).",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10281,8 +10293,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.25",
+  "nextUnallocated": "18.26",
   "nextUnallocatedNote": [
+    "v18.25 was allocated to the Approach Card in the Owner's order, 2027-01-01.",
     "v18.24 was allocated to the Approach Card's section line, unit label and closed question, 2027-01-01.",
     "v18.23 was allocated to our own Asmaul Husna posters, 2027-01-01.",
     "v18.22 was allocated to the Owner's eight marked asks, 2027-01-01.",
