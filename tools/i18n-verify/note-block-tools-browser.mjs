@@ -77,7 +77,25 @@ async function run(w, h, lang) {
   await ctx.close();
 }
 
-for (const [w, h, lang] of [[1366, 768, "en"], [1100, 700, "bn"]]) await run(w, h, lang);
+// "Move the ONE AYAH view title to the middle of the Bar": in block 2's title bar, between "Read" and the buttons.
+async function title(w, h, lang) {
+  const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width: w, height: h }, pcBlocks: true });
+  const { page } = await openPage(ctx, "/app/quranrevival.html");
+  await page.waitForSelector('[data-pcb="surah"]', { timeout: 25000 }); await page.waitForTimeout(700);
+  await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"]'); await page.waitForTimeout(1500);
+  for (let i = 0; i < 3 && !(await page.evaluate(() => document.body.classList.contains("one-ayah-plain"))); i++) { await page.evaluate(() => document.getElementById("readMushafBtn").click()); await page.waitForTimeout(900); }
+  const see = () => page.evaluate(() => {
+    const bar = document.querySelector('[data-pcb="approaches"] .pcb-bar'), c = bar.querySelector(".pcb-centre"), r = bar.getBoundingClientRect(), q = c.getBoundingClientRect();
+    return { text: c.textContent, h: r.height, off: Math.abs((q.left + q.right) / 2 - (r.left + r.right) / 2), clear: q.right <= bar.querySelector('[data-pcb-do="pop"]').getBoundingClientRect().left + 0.5 && q.left >= bar.querySelector(".pcb-title").getBoundingClientRect().right - 0.5, inPage: [...document.querySelectorAll(".oav-label")].some((e) => e.getClientRects().length && getComputedStyle(e).visibility !== "hidden") };
+  });
+  const s = await see(), want = await page.evaluate(() => document.getElementById("oneAyahLabel").textContent);
+  check(`${lang} ${w}: "ONE AYAH View" stands in the middle of block 2's title bar, clear of the buttons, not in the page`, s.text === want && !!want && s.off <= 24 && s.clear && s.h <= 46 && !s.inPage, s);
+  await page.click('[data-pcb="approaches"] [data-pcb-do="back"]'); await page.waitForTimeout(700);
+  check(`${lang} ${w}: another view of block 2 shows no such title`, (await see()).text === "");
+  await ctx.close();
+}
+
+for (const [w, h, lang] of [[1366, 768, "en"], [1100, 700, "bn"]]) { await run(w, h, lang); await title(w, h, lang); }
 await browser.close();
 console.log(`note-block-tools-browser: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -2876,6 +2876,7 @@
   body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack .oav-title { grid-area: title; }
   body.one-ayah-plain :is(#singleAyahNavRow, #singleAyahBottomRow).oav-stack .oav-nav { grid-area: nav; }
   body.one-ayah-plain .oav-label { display: block; justify-self: start; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; color: #B8862F; line-height: 1.2; min-width: 0; }
+  body.pc-blocks.one-ayah-plain [data-pcb="approaches"] .oav-label { visibility: hidden; } /* it stands in the block's title bar */
   body.one-ayah-plain .oav-nav { display: inline-flex; justify-self: end; gap: 0.375rem; }
   body.one-ayah-plain .oav-nav button { width: 2.5rem; height: 2.5rem; min-width: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; line-height: 1; }
   /* J184 (the Owner, 26 Dec 2026): the foot note is a quiet tinted box with a gold edge -- noticeable, not loud -- and, under its first line, three short
@@ -18269,6 +18270,8 @@
         { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
+      // The Owner, 1 Jan 2027: "Move the ONE AYAH view title to the middle of the Bar" (the words leave the page, CSS below).
+      centre: (id) => (id === "approaches" && pcBlockView() === "page" && document.body.classList.contains("one-ayah-plain") ? document.getElementById("oneAyahLabel").textContent : ""),
       view: pcBlockView, back: pcBlockBack, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },

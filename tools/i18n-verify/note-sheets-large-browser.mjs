@@ -153,7 +153,7 @@ for (const lang of LANGS) for (const [w, h] of WIDTHS) for (const scale of SCALE
     await P.waitForSelector("#noteOpener [data-no-attach-input]", { timeout: 8000 }).catch(() => {});
     await P.waitForTimeout(300);
     const at = await P.evaluate(() => { const box = document.querySelector("#noteOpener .no-attach-box"), lb = box?.querySelector("[data-no-attach-label]"), inp = box?.querySelector("[data-no-attach-input]"); if (!lb) return null; const br = box.getBoundingClientRect(), r = lb.getBoundingClientRect(); return { label: lb.textContent, inside: r.left >= br.left - 1 && r.right <= br.right + 1, whole: lb.scrollWidth <= lb.clientWidth + 1, named: inp?.labels?.[0] === lb }; });
-    const want = lang === "bn" ? /২:২৫৫/ : /Surah:Āyah, e\.g\. 2:255/;
+    const want = lang === "bn" ? /২:২৫৫/ : /Āyah 2:255, range 2:1-5, or sūrah 2/;
     check(`${tag} D2: 📎 Attach: the wording is a whole, visible label inside the box, naming the field`, !!at && want.test(at.label) && at.inside && at.whole && at.named, JSON.stringify(at));
     const ap = await P.evaluate(PH, "#noteOpener [data-no-attach-input]");
     check(`${tag} D2: 📎 Attach: the field's placeholder fits its box`, !!ap && !!ap.ph && ap.need <= ap.have + 1, JSON.stringify(ap));

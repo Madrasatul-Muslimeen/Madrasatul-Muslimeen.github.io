@@ -56,6 +56,9 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; align-items: center; gap: 0.1rem; padding: 0 0.5rem 0 0.65rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .pcb-bar:active { cursor: grabbing; }
 .pcb-tools { display: contents; }
+.pcb-centre { flex: 1 1 0; min-width: 0; text-align: center; font: 700 0.82rem 'Inter', system-ui, sans-serif; line-height: 1.15; color: #ecd49a; overflow-wrap: anywhere; }
+.pcb-centre:empty { display: none; }
+.pcb-bar:has(.pcb-centre:not(:empty)) .pcb-title { flex: 0 0 auto; }
 .pcb-bar[data-pcb-tools] { container: pcbbar / inline-size; }
 .pcb-bar[data-pcb-tools] .pcb-title { flex: 1 1 0; min-width: 3.2em; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
@@ -188,7 +191,7 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
  * windows that open in block 3 (or in `block`); `onPlace` hears when one is laid over a block and when it is its own window again: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
  * Returns { sync, active, show, cover, uncover, front, isUnder, holds, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {}, acts = [] }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {}, acts = [], centre = () => "" }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
@@ -207,7 +210,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       const el = document.createElement("section");
       el.className = "pcb-block"; el.dataset.pcb = id;
       el.innerHTML = `<div class="pcb-bar">${id === "surah" ? "" : '<button type="button" class="pcb-btn" data-pcb-do="back" hidden></button>'}<span class="pcb-num" aria-hidden="true"></span><button type="button" class="pcb-title"></button>` +
-        `<span class="pcb-tools"></span><button type="button" class="pcb-btn" data-pcb-do="pop"></button><button type="button" class="pcb-btn" data-pcb-do="full"></button><button type="button" class="pcb-btn" data-pcb-do="min"></button></div>` +
+        `<span class="pcb-centre"></span><span class="pcb-tools"></span><button type="button" class="pcb-btn" data-pcb-do="pop"></button><button type="button" class="pcb-btn" data-pcb-do="full"></button><button type="button" class="pcb-btn" data-pcb-do="min"></button></div>` +
         `<div class="pcb-body"></div>` + HANDLES.map((h) => `<div class="pcb-h" data-h="${h}"></div>`).join("");
       el.querySelector(".pcb-num").textContent = num(i + 1);
       const bar = el.querySelector(".pcb-bar"), title = el.querySelector(".pcb-title");
@@ -231,6 +234,8 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && on && full && !e.defaultPrevented && parts[full].el.contains(document.activeElement)) toggleFull(full); });
     stageEl.appendChild(host);
     watchActs();
+    let seenBody = document.body.classList.contains("one-ayah-plain");
+    new MutationObserver(() => { const now = document.body.classList.contains("one-ayah-plain"); if (now !== seenBody) { seenBody = now; if (on) label(); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     // Cards open and close from many places; whatever shows, hides or redraws a lent element is noticed here, once per frame.
     let due = 0;
     const lentSeen = new MutationObserver(() => { due ||= requestAnimationFrame(() => { due = 0; if (on) { label(); layout(); onChange(); } }); });
@@ -499,6 +504,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       const { el, title } = parts[id], b = state.blocks[id], name = topAct(id) ? actTitle(topAct(id)) : titles[id]();
       (title.firstElementChild ?? title.appendChild(document.createElement("span"))).textContent = name; title.title = b.mode === "min" ? t("Open") : t("Collapse");
       title.classList.toggle("pcb-act-name", !!topAct(id));
+      el.querySelector(".pcb-centre").textContent = b.mode === "min" ? "" : centre(id); // words standing in the middle of the bar
       // An act may bring its own buttons into its block's title bar (spec.tools); they leave with it.
       const slot = el.querySelector(".pcb-tools"), tools = (topAct(id) && specOf.get(topAct(id)).tools?.(topAct(id))) || null;
       if (slot.firstChild !== tools) slot.replaceChildren(...(tools ? [tools] : []));

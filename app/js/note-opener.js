@@ -261,6 +261,7 @@ function onMessage(ev) {
   } else if (m.type === "mmsa-new-note-ready") {
     if (m.ok) { cur.noteId = m.noteId; cur.blank = false; if (cur.opening) { cur = { ...cur, refs: [], unitKey: null, unitLabel: "", count: 0, opening: null, shownTitle: m.title ?? "" }; paint(); } say(""); }
     else say(cur.opening ? t("That Note could not be opened just now. Please try again.") : t("A new Note could not be made just now. Please try again."));
+    toFrame({ type: "mmsa-new-note-hosted", on: hosted }); // again once the Note is there (a page loaded before its window opened)
     paintTools();
   } else if (m.type === "mmsa-new-note-state") {
     if (typeof m.editing === "boolean") editing = m.editing;
