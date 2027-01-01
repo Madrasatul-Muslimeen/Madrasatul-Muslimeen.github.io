@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.25 on `main`** (1 Jan 2027, Sydney; #2285). The Approach Card in the Owner's order (QR Lead 42's #2286, demo 4): About, unit, person, Status / Attempts / Action, Record Your Progress, Assess Your Difficulty Level; under Status a chart of the whole Quran by Surah, Juz or Hizb; Mushaf and Printed View under Action, longer units too. No Rules change. Next: the computer layout for the card (the PC blocks; QR Lead 43 sends a plan first); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.26 on `main`** (1 Jan 2027, Sydney; #2287). The Owner's report: on a computer the Mastery Wheel block shook beside the Read page. The room of its window's scroll bar is now always kept (`scrollbar-gutter: stable` on `#wheelPopupView`), so the bar and the wheel's size no longer switch each other. No Rules change. Next: v18.27, the Approach Card's computer layout (QR Lead 43), then the tidier Note block once the Owner has chosen its drawing; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

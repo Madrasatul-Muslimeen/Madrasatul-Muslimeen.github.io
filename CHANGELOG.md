@@ -25824,3 +25824,9 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **In review:** coming back from the Mushaf on a Page or other longer unit left the card on one āyah (the ONE Ayah lock ran while the reading was still on screen); the chart read all 114 records again for every tab and Approach, now once in five minutes; a chart that could not load said "That save did not go through", now it says so and offers Try again; a stage just recorded shows in the chart; an Approach that counts whole units only says so.
 - **The wheel on a computer** came back 5 to 14px smaller after a page was closed (since v18.22): its fit was measured with the centring already applied. It is now sized first and centred after (`fitApproachWheelToWindow()`).
 - Tests: new `approach-card-order-browser` (`--mutate=stale`); `approach-walk-choice`, `approach-wbw-page` and `approach-tools` updated in place (the tools are under Action).
+
+## v18.26 — 1 Jan 2027 (Sydney) — the wheel block no longer shakes on a computer (#2287)
+
+- **The Owner's report** (Surah list, Read, Mastery Wheel side by side): the wheel block shook without stopping. The wheel is fitted to its window's width; the window's scroll bar took 15px of that width, so at some heights (955 to 965px at 1908 wide, 835 to 845px at 1526 wide) the bar and the wheel's size switched each other on and off on every frame. The bar's room is now always kept. QuranRevival scrolls the wheel one box further in (`apps/qr/edits.json`), so it needed the same there.
+- Tests: new `wheel-steady-browser` (`--mutate`), with real scroll bars, which Playwright hides by default and which every earlier wheel check therefore never saw.
+- The handover names the numbered Architect sessions ("Master Architect 157").
