@@ -248,6 +248,7 @@ export function initAyahCardWindow(mountEl) {
     if (!header || !text || !head) return;
     const up = active() && sheet.hasAttribute("data-wide") && !text.hidden && panes.mode !== "info";
     const loc = sheet.querySelector("[data-ayah-sheet-location]"), menu = sheet.querySelector(".ayah-sheet-tilebar");
+    const focused = sheet.contains(document.activeElement) ? document.activeElement : null; // moving an element drops its focus
     let slot = head.querySelector(":scope > .ayah-sheet-pane-tools");
     if (up) {
       if (!slot) { slot = document.createElement("div"); slot.className = "ayah-sheet-pane-tools"; head.insertBefore(slot, head.querySelector("[data-ayah-sheet-textfull]")); }
@@ -262,6 +263,7 @@ export function initAyahCardWindow(mountEl) {
       for (const p of [loc, menu]) { if (p && p.parentElement === text) after.after(p); if (p) after = p; }
       sheet.removeAttribute("data-tools-up");
     }
+    if (focused && focused !== document.activeElement) focused.focus({ preventScroll: true });
   }
 
   let panes = loadPanes();

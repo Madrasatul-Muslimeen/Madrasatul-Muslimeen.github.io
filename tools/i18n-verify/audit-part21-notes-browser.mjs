@@ -399,7 +399,13 @@ for (const lang of LANGS) for (const width of WIDTHS.filter((w) => w !== 320 || 
     await page.waitForSelector(`${ROW} [data-dua-note-link]`, { timeout: 20000 });
     check(`${t}: POSITIVE CONTROL Dua 20's card has 📝 My Notes`, (await ev(page, (s) => document.querySelector(s)?.textContent, `${ROW} [data-dua-note-link]`)) === (bn ? "📝 আমার নোট" : "📝 My Notes"));
     await ev(page, (s) => document.querySelector(s).scrollIntoView({ block: "center" }), ROW);
-    await Promise.all([page.waitForURL(/notes\.html\?/, { timeout: 15000 }), page.click(`${ROW} [data-dua-note-link]`)]);
+    // UPDATED IN PLACE 1 Jan 2027 (red on main, traced): a plain press opens a NEW Note over the page (J108, v13.01); the link's own address
+    // is the My Notes page, still checked below. A real click leaves the card in the address, so the page is opened from it.
+    const href = await ev(page, (s) => document.querySelector(s).getAttribute("href"), `${ROW} [data-dua-note-link]`);
+    await page.click(`${ROW} [data-dua-note-link]`);
+    await page.waitForFunction(() => { const o = document.getElementById("noteOpener"); return o && !o.hidden && /new=1/.test(o.querySelector("iframe")?.contentWindow.location.href ?? ""); }, null, { timeout: 15000 }).catch(() => {});
+    check(`${t}: 📝 My Notes opens a new Note over the page`, await ev(page, () => document.getElementById("noteOpener")?.hidden === false));
+    await page.goto(new URL(href, page.url()).href, { waitUntil: "load" });
     await page.waitForSelector('#notesContainer [data-note-id="nd20"]', { timeout: 15000 });
     check(`${t}: the My Notes page lists the Note bound to this Dua`, (await count(page, "#notesContainer .note-card")) === 1 && /Dua twenty note/.test(await page.textContent("#notesContainer")));
     check(`${t}: ...and says what unit it is about`, (await page.textContent("#unitBanner")).includes(bn ? "দুআ ২০" : "Dua 20"));
@@ -450,7 +456,7 @@ for (const lang of LANGS) for (const width of WIDTHS.filter((w) => w !== 320 || 
     check(`${t}: ← Back is on screen and 40px or more`, !!bk && bk.h >= 39.5 && bk.l >= -1 && bk.r <= bk.vw + 1, JSON.stringify(bk));
     await Promise.all([page.waitForURL(/hadith-collections\.html/, { timeout: 15000 }), page.click("#notesBackBtn")]);
     await page.waitForFunction(() => { const r = document.querySelector('[data-dua-card="20"]')?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight; }, null, { timeout: 40000 }).catch(() => {});
-    check(`${t}: ← Back returns to the Duas page with Dua 20's card on screen`, /view=dua/.test(page.url()) && (await ev(page, () => { const r = document.querySelector('[data-dua-card="20"]')?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight; })), page.url());
+    check(`${t}: ← Back returns to the Duas page with Dua 20's card on screen`, /dua-study\.html\?.*\bopen=20\b/.test(page.url()) /* 1 Jan 2027: Dua Study has its own page now */ && (await ev(page, () => { const r = document.querySelector('[data-dua-card="20"]')?.getBoundingClientRect(); return !!r && r.bottom > 0 && r.top < innerHeight; })), page.url());
     check(`${t}: no sideways scroll, no page errors`, (await wide(page)) <= 0 && noErr(errors).length === 0, noErr(errors).slice(0, 2).join(" | "));
   }, SEED_UNIT);
 }

@@ -10,7 +10,7 @@
 //   --mutate=noearly     the pane waits for the folder tree again   -> tree-slow fails
 //   --mutate=nocatch     a failed folder tree is not caught         -> tree-fails fails
 //   --mutate=nomessage   no person: back to returning silently      -> no-person fails
-import { chromium, newContext, openPage, clickReadTool } from "./harness.mjs";
+import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
 
 let pass = 0, fail = 0;
@@ -48,19 +48,11 @@ for (const [lang, width] of [["bn", 390], ["en", 1280]]) {
       const inj = variant === "tree-fails" ? `\n  throw Object.assign(new Error("permission-denied (test)"), { code: "permission-denied" });` : `\n  await new Promise((r) => setTimeout(r, 20000));`;
       await r.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: swap(fs.readFileSync("app/js/journey-map-service.js", "utf8"), TREE, TREE + inj, "tree") });
     });
-    const { page: P, errors } = await openPage(ctx, "/app/quranrevival.html");
+    const { page: P, errors } = await openPage(ctx, "/app/quranrevival.html?qpSurah=2&qpAyah=256&qpView=note&qpUnit=ayah:2:256"); // UPDATED IN PLACE 1 Jan 2027 (red on main, traced): 📝 opens a NEW Note when the āyah has none (J108), so the pane is opened by its own way-back address
     const ev = (f, a) => P.evaluate(f, a);
     await ev(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
-    if (!(await ev(() => document.getElementById("tabReadBtn")?.getBoundingClientRect().width > 0))) { await P.click("#tabStudyBtn"); await P.waitForTimeout(150); }
-    await P.click("#tabReadBtn"); await P.waitForTimeout(400);
-    await ev(() => { const s = document.getElementById("surahSelect"); if (s.value !== "2") { s.value = "2"; s.dispatchEvent(new Event("change", { bubbles: true })); } });
-    await P.waitForFunction(() => document.querySelector('#readView [data-word-occurrence^="quran-word-occurrence:v1:2:"]'), null, { timeout: 15000 });
-    await ev(() => { const el = document.getElementById("ayahSelect"); el.value = "256"; el.dispatchEvent(new Event("change", { bubbles: true })); });
-    await P.waitForTimeout(900);
-    await ev(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
-    await clickReadTool(P, "#readNotesBtn");
     let F = null;
-    for (let i = 0; i < 60 && !F; i++) { F = P.frames().find((x) => /journey-map\.html\?embed=1/.test(x.url())); if (!F) await P.waitForTimeout(100); }
+    for (let i = 0; i < 60 && !F; i++) { F = P.frames().find((x) => /journey-map\.html\?embed=1/.test(x.url()) && !/[?&]new=1/.test(x.url())); if (!F) await P.waitForTimeout(100); }
     if (!F) { check(`${tag} the pane opens its page`, false); await ctx.close(); continue; }
     await P.waitForTimeout(4000); // well inside tree-slow's 20 s
     const s = await F.evaluate(() => {

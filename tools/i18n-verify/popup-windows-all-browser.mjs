@@ -11,7 +11,7 @@
 //   part 4 (J140, #1762), each -> "<pop-up> has – ⛶ ✕":
 //   nodword (Dua word pop-up entry), nomapx (journey-map.html dialog loses its ✕), nomapent (dialog entry),
 //   noexpx (Take an Approach loses its ✕), noexpent (Take an Approach entry)
-//   part 5 (J140, this round): nofilx nofilent nocopyent nonvx nonvent noqcrent nowcent nozabent nofullsize (see MUT below)
+//   part 5 (J140, this round): nofilx nofilent nocopyent noqcrent nowcent nozabent nofullsize (see MUT below)
 //   nocollapse a module bar no longer collapses pop-ups              -> "a click on a module bar collapses it"
 import fs from "node:fs";
 import { chromium, newContext, openPage, hadithGo } from "./harness.mjs";
@@ -51,8 +51,6 @@ const MUT = {
   nofilx: [["app/quranrevival.html", [['class="ayah-folder-filing-x" id=', 'class="ayah-folder-filing-xq" id=']]]],     // the filing dialog loses its ✕   -> "File in folders has – ⛶ ✕"
   nofilent: [[MIN, [['close: ".ayah-folder-filing-x"', 'close: ".ayah-folder-filing-xX"']]]],                              // -> "File in folders has – ⛶ ✕"
   nocopyent: [[MIN, [['close: ".ayah-copy-x"', 'close: ".ayah-copy-xX"']]]],                                                // -> "Copy āyāt has – ⛶ ✕"
-  nonvx: [["app/quranrevival.html", [['class="ayah-nv-x" data-ayah-nv-back', 'class="ayah-nv-xq" data-ayah-nv-back']]]],     // the Āyah view loses its ✕        -> "Āyah view has – ⛶ ✕"
-  nonvent: [[MIN, [['close: ".ayah-nv-x"', 'close: ".ayah-nv-xX"']]]],                                                      // -> "Āyah view has – ⛶ ✕"
   noqcrent: [[MIN, [['close: ".qcr-pop-x"', 'close: ".qcr-pop-xX"']]]],                                                     // -> "QCR pop-up has – ⛶ ✕"
   nowcent: [[MIN, [['close: "[data-word-card-close]", title', 'close: "[data-word-card-closeX]", title']]]],                // -> "Quran Word Card has – ⛶ ✕"
   nozabent: [[MIN, [['close: ".zab-head [data-zab-close]"', 'close: ".zab-head [data-zab-closeX]"']]]],                      // -> "Zab panel has – ⛶ ✕"
@@ -278,14 +276,14 @@ for (const [lang, width, height] of [["en", 1280, 900], ["bn", 1280, 900], ["en"
     await ctx.close();
   }
 
+  // UPDATED IN PLACE 1 Jan 2027 (red on main, traced): the "Āyah view" pop-up row left this list. 📖 on the Āyah card opens the ONE Ayah View now,
+  // not a pop-up; word-card-ayah-card-ways-back-browser checks that and its way back.
   // ---- part 5 (Quran Study, FROZEN: entries and ✕ only): the pop-ups the Āyah card opens
   for (const [key, tag, root, x, tile, ready] of [
     ["copy", "Copy āyāt", ".ayah-copy-dlg > .ayah-copy-box", ".ayah-copy-x", "[data-ayah-sheet-copy]", ".ayah-copy-dlg > .ayah-copy-box .ayah-copy-x"],
-    ["nv", "Āyah view", "#ayahNoteViewPopup > .ayah-nv-box", ".ayah-nv-x", "[data-ayah-sheet-noteview]", "#ayahNoteViewPopup > .ayah-nv-box .ayah-nv-x"],
     ["qcr", "QCR pop-up", ".qcr-pop > .qcr-pop-box", ".qcr-pop-x", "[data-ayah-sheet-qcr]", ".qcr-pop > .qcr-pop-box .qcr-pop-x"],
     ["filing", "File in folders", "#ayahFolderFilingOverlay > #ayahFolderFilingCard", ".ayah-folder-filing-x", "[data-ayah-sheet-file-folder]", "#ayahFolderFilingOverlay.open #ayahFolderFilingCard .ayah-folder-filing-x"],
   ]) {
-    if (key === "nv" && width >= 1000) { console.log(`  SKIP  ${tagB} ${tag}: on a computer 📖 widens the Āyah card's own pane (J70) and opens no pop-up`); continue; }
     const ctx = await context(lang, width, height);
     const { page } = await openPage(ctx, "/app/quranrevival.html");
     await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay').forEach((e) => e.remove()));
