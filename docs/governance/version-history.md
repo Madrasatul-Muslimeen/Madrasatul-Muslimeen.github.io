@@ -1406,3 +1406,4 @@ total). Allocated by the MMSA Architect.
 18.26: The wheel block no longer shakes on a computer. Allocated by the MMSA Architect.
 18.27: the Approach Card beside the reading on a computer. Allocated by the MMSA Architect.
 18.28: a new Note opens at once. Allocated by the MMSA Architect.
+18.29: the Note tidied on a computer; Attach takes a range or a surah. Allocated by the MMSA Architect.

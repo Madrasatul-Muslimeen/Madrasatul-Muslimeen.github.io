@@ -25844,3 +25844,13 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **The Note opens while it is being made.** What is typed is kept on the device first, and goes up only once the Note is there. A Note the server refuses is tried again by itself every 10 s, and neither ✕ nor ← Back closes it without a word.
 - **The other Notes, folders and tags are read after it** (8 s at most).
 - Tests: new `new-note-ready-browser` (`--time`, `--mutate=nowarm|stale|greedy`); `new-note-fast`, `notes-offline` and `ayah-notes-open-latest` updated in place.
+
+## v18.29 — 1 Jan 2027 (Sydney) — the Note tidied on a computer; Attach takes a range or a sūrah (#2293, #2292)
+
+- **The Note in block 3** (the Owner's approved drawing): Folders, Attach, Search, ✓ Done / ✏️ Edit and ⋯ are in the block's navy title bar, with their words when it is wide. Text, Headings, Paragraph, Insert and Undo are one row; each opens its tools under its button and closes after use. Created, Version, folders and tags share one line under the title. The Note's second ← Back is gone: the title bar's ← saves and closes as it did. On a narrower window the Note goes back to its own row of tools, and what is being typed stays.
+- **📎 Attach** (all screens): an āyah (`2:255`), a range (`2:1-5`) or a whole sūrah (`2`), one block per āyah. Above 10 āyāt it says how many first and adds them on the second press; above 600 KB, or a Note that would pass 800 KB, it says so and adds nothing.
+- **"ONE AYAH View"** stands in the middle of block 2's title bar (`js/pc-blocks.js`, `centre`); an act may bring its own buttons into its block's bar (`tools`).
+- **Fixed:** on a computer, closing the Āyah card's Copy box lost the keyboard's place; `placeTools()` gives it back.
+- **Ten red suites traced:** eight described screens that have since changed and are updated in place; one was the fault above; `heavy-account-speed` is still red (the first open of Mapping My Journey on a slow phone, slow since at least v14) and its limits are not raised.
+- Note scripts changed: `js/note-window.js`, `js/note-opener.js`, `css/note-window.css`, `journey-map.html`.
+- Tests: new `note-block-tools-browser`.
