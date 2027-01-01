@@ -25859,3 +25859,11 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 
 - **Fixed (PC, three blocks):** with the Āyah Card or Word card open in block 2, pressing the Approach tab or a top-bar menu folded the card to its bar and left block 2 blank. Block 2 now shows what lies under it, and the bar brings the card back (`pcBlockView`, `js/pc-blocks.js` hears `data-mm-min`).
 - Tests: new `pc-blocks-fold-browser`.
+
+## v18.31 — 1 Jan 2027 (Sydney) — windows that stay on the screen, on a computer (#2294, #2296, #2297, #2299)
+
+- **Every block has a ✕**; the strip's **Windows ▾** menu lists blocks and open windows and brings any back (`js/pc-blocks.js`).
+- **Several windows at once:** nothing opened hides the one before; the pressed one is on top; ← ⛶ – ✕ and eight resize handles.
+- **Arrange:** Tile, Side by side, Stacked, Cascade, Standard size.
+- **A press on a pop-up's title bar** folds it to the top, in one row (`js/minimise.js`; phones and tablets unchanged).
+- Tests: new `pc-windows-browser`, `popup-titlebar-press-browser`.

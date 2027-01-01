@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.31", date: "1 Jan 2027", lines: ["On a computer, every block now has a ✕. Press Windows at the top to bring any block or window back.","Several windows can be open at once, and the one you press comes to the front. Windows also tiles, stacks or cascades them, or puts them back to standard size.","On a computer, one press on a window's top bar folds it to the top of the screen."] },
   { v: "18.30", date: "1 Jan 2027", lines: ["On a computer, if you fold away the Āyah Card or Word card with the Approach tab or a top menu, the middle block now shows what was under it instead of going blank."] },
   { v: "18.29", date: "1 Jan 2027", lines: ["On a computer, a Note's tools now sit in its title bar, and the writing tools open as small menus, so there is more room to write.", "Attach can now bring in a range of āyāt (2:1-5) or a whole Sūrah (type its number), on every device. A very long one is refused, because one Note cannot hold it."] },
   { v: "18.28", date: "1 Jan 2027", lines: ["A new Note opens at once. It is ready to write in while your other Notes load after it, and if a save fails the Note says so and tries again by itself."] },
