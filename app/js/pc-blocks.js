@@ -56,8 +56,8 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; align-items: center; gap: 0.1rem; padding: 0 0.5rem 0 0.65rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .pcb-bar:active { cursor: grabbing; }
 .pcb-tools { display: contents; }
-.pcb-bar[data-pcb-tools] { flex-wrap: wrap; container: pcbbar / inline-size; }
-.pcb-bar[data-pcb-tools] .pcb-title { min-width: 5.5em; }
+.pcb-bar[data-pcb-tools] { container: pcbbar / inline-size; }
+.pcb-bar[data-pcb-tools] .pcb-title { flex: 1 1 0; min-width: 3.2em; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
 .pcb-title { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; line-height: 1.15; text-align: start; overflow-wrap: anywhere; cursor: inherit; }
 .pcb-title.pcb-act-name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } /* a Note's long title: two lines; the Note shows it whole */

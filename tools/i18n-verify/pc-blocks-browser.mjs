@@ -522,18 +522,18 @@ async function map(edits = null, check = record) {
     check(`${at}: the Note's block is the widest, and its long title keeps to the bar's own height`, await page.evaluate(() => { const r = (i, q = "") => document.querySelector(`[data-pcb="${i}"]${q}`).getBoundingClientRect(); return r("wheel").width > r("approaches").width && r("wheel", " .pcb-bar").height <= 46; }));
     // written there, seen in the tree
     await note.waitForFunction(() => { const e = document.querySelector("[data-pane-edit-toggle]"); return e && !e.disabled; }).catch(() => {}); await page.waitForTimeout(600);
-    await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-title], [data-edit-body]"); 
+    await page.click('#pcBlocks [data-no-tool="edit"]'); await note.waitForSelector("[data-edit-title], [data-edit-body]"); 
     const titled = await note.evaluate(() => { const i = document.querySelector("#notePane input[data-edit-title], #notePane [data-edit-title]"); if (!i) return false; i.focus(); if ("value" in i) i.value = "Renamed beside the tree"; else i.textContent = "Renamed beside the tree"; i.dispatchEvent(new Event("input", { bubbles: true })); return true; });
-    await note.click('[data-nn-tool="edit"]'); await tree.waitForFunction(() => document.getElementById("folderNotes").textContent.includes("Renamed beside the tree"), null, { timeout: 6000 }).catch(() => {});
+    await page.click('#pcBlocks [data-no-tool="edit"]'); await tree.waitForFunction(() => document.getElementById("folderNotes").textContent.includes("Renamed beside the tree"), null, { timeout: 6000 }).catch(() => {});
     check(`${at}: a title changed in block 3 is in the tree's list at once, and in the block's title`, titled && await tree.evaluate(() => document.getElementById("folderNotes").textContent.includes("Renamed beside the tree")) && await page.waitForFunction(() => /Renamed/.test(document.querySelector('[data-pcb="wheel"] .pcb-title').textContent), null, { timeout: 3000 }).then(() => true, () => false), [titled, (await see()).note.title]);
     // another Note while one is being written
-    await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-body]"); await note.evaluate(() => { const e = document.querySelector("[data-edit-body]"); e.focus(); document.execCommand("insertText", false, "Kept words "); });
+    await page.click('#pcBlocks [data-no-tool="edit"]'); await note.waitForSelector("[data-edit-body]"); await note.evaluate(() => { const e = document.querySelector("[data-edit-body]"); e.focus(); document.execCommand("insertText", false, "Kept words "); });
     await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await note.waitForFunction(() => document.getElementById("notePane").textContent.includes("FOCUSed")).catch(() => {}); await page.waitForTimeout(500);
     b = await body(note); check(`${at}: another Note takes its place in the same window`, b.open && b.text2 && !b.text, b);
     await tree.click('#folderNotes [data-note-id="n1"] [data-note-open]'); await page.waitForTimeout(900);
     check(`${at}: and what was being written in the first one was saved`, await note.evaluate(() => document.getElementById("notePane").textContent.includes("Kept words")));
     // a save that fails keeps the Note, its words and the editor where they are
-    await note.waitForFunction(() => { const e = document.querySelector("[data-pane-edit-toggle]"); return e && !e.disabled; }).catch(() => {}); await note.click('[data-nn-tool="edit"]'); await note.waitForSelector("[data-edit-body]");
+    await note.waitForFunction(() => { const e = document.querySelector("[data-pane-edit-toggle]"); return e && !e.disabled; }).catch(() => {}); await page.click('#pcBlocks [data-no-tool="edit"]'); await note.waitForSelector("[data-edit-body]");
     await note.evaluate(() => { window.__stubFailTx = true; const e = document.querySelector("[data-edit-body]"); e.focus(); document.execCommand("insertText", false, "Not saved words "); });
     await tree.click('#folderNotes [data-note-id="n2"] [data-note-open]'); await page.waitForTimeout(1500);
     const held = await note.evaluate(() => document.getElementById("notePane").textContent.includes("Not saved words")), told = await page.evaluate(() => { const m = document.querySelector("#noteOpener .no-msg"); return !m.hidden && m.textContent.length > 5; });

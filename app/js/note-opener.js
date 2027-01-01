@@ -117,6 +117,8 @@ function buildTools() {
 .no-tool:hover { border-color: #fff; }
 .no-tool:focus-visible { outline: 3px solid #ecd49a; outline-offset: 1px; }
 .no-tool .no-lbl { display: none; }
+@container pcbbar (max-width: 34em) { .no-tools { gap: 2px; } .no-tool { min-width: 36px; padding: 0; } }
+@container pcbbar (max-width: 25em) { .no-tools { flex: 0 1 auto; min-width: 2.5rem; } }
 @container pcbbar (min-width: 46em) { .no-tool:not([data-no-tool="more"]) .no-lbl { display: inline; } }`;
   document.head.appendChild(style);
   tools = document.createElement("div");
