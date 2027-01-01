@@ -19,7 +19,7 @@ Update this file at the end of each job and before you stop.
 - **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** merged (#2282, 1188d05ea; the Asmaul Husna posters, #2280). **v18.24** merged (#2284, a101f28ec; the Approach Card marks, #2283). **v18.25** merged (#2285, b0eac7973; the Approach Card in the Owner's order, #2286). **v18.26** merged (#2287, b74c494cf; the wheel block shaking on a PC: its scroll bar's room is kept; `wheel-steady-browser`, which shows real scroll bars). **v18.27** merged (#2289, 71eb89c3d): the Approach Card beside the reading on a PC (#2288). **v18.28** merged (#2290, ac05c8de2): a new Note opens at once (a page kept ready). **v18.29** merged (#2291, 73e288178; the tidier Note block, #2293, and the red suites, #2292). **Next free version: 18.30**, for W1 of the windows asks (#2294, QR Lead 45). The Owner approved the drawing ("Build the windows", 1 Jan 2027, 09:55 UTC, in Lead 45's chat). Still red on `main`: only `heavy-account-speed` 2 (its own row below).
 - **v18.32** merged (#2301, 84ce9788a; Writing Sheet one-line bar #2302, Note tab words #2303). Next free version: 18.33, on branch `release-v18.33`.
 - **Architect:** Master Architect 162 (161 opened it; brief: `docs/reports/2027-01-02-ARCHITECT-162-BRIEF.md`; the current link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** QR Lead 48 is `session_01PL2xbJp4BSss29dELb1KfC` (Lead 47 handed over 2 Jan 2027). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
+- **Leads:** QR Lead 49 is `session_01PL2xbKXMMwJAZdAgY4h7gP` (Lead 48 handed over 2 Jan 2027; 49 is at the session depth limit, so the Architect opens QR Lead 50). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Successors:** a session opens its own successor with `create_session` (the Owner, 2 Jan 2027); never ask the Owner.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
 
@@ -40,12 +40,8 @@ Update this file at the end of each job and before you stop.
 | Mastery Wheel blocks | QR Lead 46 | released v18.13 (#2266); the Owner's own screenshots of 1 Jan 2027 show 15 to 28 and 31 to 46 marked, as asked; centred in v18.22 | leaves once the Owner has seen v18.22 |
 | Read on: end buttons; a chosen longer unit turns Read on on | Owner | released v18.19 (#2276); the wheel's Read and Play follow the same rule in v18.20 | the Owner looks at it, then this row leaves |
 | J196 attempt counting | QR Lead 46 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
-| J195 editable titles | QR Lead 48 | stages 1 to 3 released and ticked; the Owner, 2 Jan: "Start stage 4 now" | build stage 4 (top bar, other modules); `levelNames` depth becomes `titleT("level.depth")` |
-| Owner, 2 Jan 2027 (screenshots): āyah header bookmark and ★ chips open their own page, not the Āyah Card | QR Lead 48 | not built | build; Architect reviews and releases |
-| Owner, 2 Jan 2027: an Edit button for that bookmark in the āyah's ⋮ menu | QR Lead 48 | not built | build |
-| Owner, 2 Jan 2027: a more elegant Arabic āyah number | QR Lead 48 | not built | build |
-| Owner, 2 Jan 2027: "That bookmark could not be found" notice on the Approach tab (v18.32) | QR Lead 48 | not built | trace and fix |
-| Owner, 2 Jan 2027: Mastery Wheel alignment still not done (empty band above the wheel on a tablet) | QR Lead 48 | not built | build, measured on a tablet |
+| J195 editable titles | QR Lead 49 | stages 1 to 3 released and ticked; stage 4 GO given 2 Jan | build stage 4 (top bar, other modules); `levelNames` depth becomes `titleT("level.depth")` |
+| Owner, 2 Jan 2027: five asks (chips, Edit bookmark, āyah number, notice, tablet wheel) | Architect 162 | released v18.35 (#2311); at 800px the wheel still has space around it | leaves once the Owner has seen them |
 | Bangla version date shows an English month ("1.Jan.2027"); `bangla-sweep-v09146` fails on it | Architect 161 | reported by QR Lead 47 | `js/version.js` builds the label with English months on the Owner's rule (J141): check before changing it |
 | Rules: user guide read + Stumble unlock save | Owner, then Architect | tested file and guide sent 2 Jan (#2309) | Owner publishes; Architect syncs `firestore.rules` ([already-deployed-manually]) and wires the Stumble page |
 | J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
@@ -53,7 +49,7 @@ Update this file at the end of each job and before you stop.
 | Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
 | Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
-| Word card: word-progress and meaning marks | Architect 162 | the Owner, 2 Jan: "Show me" | show the three looks, then build the one picked |
+| Word card: word-progress and meaning marks | Owner | three looks shown 2 Jan: https://claude.ai/artifact/81vpiwPZM5ACtU1wdGG3qi | the Owner picks A, B or C, then build |
 | Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
 | v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
 | Stumble lessons for all sūrahs, āyah by āyah (Owner, 2 Jan) | Architect 162 | only Al-Fātiḥah written | plan batches; drafts for the Owner's tick |
@@ -259,3 +255,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.32** (2027-01-01): Writing Sheet one-line bar; Note tab words.
 - **v18.33** (2027-01-01): Mapping My Journey folder tree read sooner.
 - **v18.34** (2027-01-01): Hadith full title in more places.
+- **v18.35** (2027-01-01): Ayah chips, Edit bookmark, ayah number, wheel.

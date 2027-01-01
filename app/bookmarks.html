@@ -35,6 +35,7 @@
     padding: 0.4rem 0.3rem; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem;
   }
   .bm-row.retired { opacity: 0.55; }
+  .bm-row.bm-focus { outline: 2px solid #B8862F; background: #fdf6e3; border-radius: 0.5rem; }
   .bm-row-name { flex: 1 1 auto; min-width: 8rem; font-weight: 600; }
   .bm-row-module { color: #666; font-size: 0.78rem; }
   #newFolderRow { margin: 0.8rem 0; }
@@ -247,6 +248,15 @@ import { mountBookmarkMenu, noteBookmarkOpened, getBookmarkTimesShown, bookmarkT
     // changing the app-wide choice; back=1 shows ← Back to where the reader came from (decision 86).
     const urlParams = new URLSearchParams(location.search);
     let askedPersonId = urlParams.get("person");
+    // The Owner, 2 Jan 2027: the āyah header's 🔖 and the ⋮ menu's Edit arrive here as ?focus=<id,id>: those rows are marked and brought into view once.
+    const focusIds = new Set((urlParams.get("focus") ?? "").split(",").filter(Boolean));
+    let focusPending = focusIds.size > 0;
+    function showFocused() {
+      if (!focusIds.size) return;
+      const rows = [...document.querySelectorAll(".bm-row")].filter((r) => focusIds.has(r.dataset.bmId));
+      rows.forEach((r) => r.classList.add("bm-focus"));
+      if (focusPending && rows.length) { focusPending = false; rows[0].scrollIntoView({ block: "center" }); rows[0].querySelector("[data-bm-rename]")?.focus({ preventScroll: true }); }
+    }
     if (urlParams.get("back") === "1") {
       const backBtn = document.getElementById("bmBackBtn");
       backBtn.textContent = `← ${t("Back")}`;
@@ -691,6 +701,7 @@ import { mountBookmarkMenu, noteBookmarkOpened, getBookmarkTimesShown, bookmarkT
     document.addEventListener("change", (e) => { if (e.target?.matches?.("select[data-bm-move], select[data-folder-move]")) syncMoveSelectTitles(); });
 
     function wireRowHandlers() {
+      showFocused();
       syncMoveSelectTitles();
       document.querySelectorAll(".bm-row").forEach((row) => {
         const id = row.dataset.bmId;

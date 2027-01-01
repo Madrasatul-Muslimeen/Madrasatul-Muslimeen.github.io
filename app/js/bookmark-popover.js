@@ -506,7 +506,7 @@ export function announceBookmarkSaved({ savedFor = [], selectedPersonId = null, 
  * silently. This asks instead. Resolves "remove", "add", or null (✕ / Escape /
  * a tap outside): null writes nothing.
  */
-export function openBookmarkExistsChoice() {
+export function openBookmarkExistsChoice({ canEdit = false } = {}) {
   ensureStyles();
   return new Promise((resolve) => {
     const overlay = document.createElement("div");
@@ -518,6 +518,7 @@ export function openBookmarkExistsChoice() {
           <button type="button" data-bm-exists-close aria-label="${t("Close")}" style="min-width:40px;min-height:40px;border:1px solid #ccc;border-radius:.4rem;background:white;color:#1F3A6E;font-size:1.1rem;cursor:pointer">✕</button>
         </div>
         <div style="display:flex;flex-direction:column;gap:.5rem">
+          ${canEdit ? `<button type="button" data-bm-exists-edit style="min-height:44px;font-size:.92rem;border:1px solid #c9d0e0;border-radius:.4rem;background:white;color:#1F3A6E;cursor:pointer">✎ ${t("Edit my bookmark")}</button>` : ""}
           <button type="button" data-bm-exists-remove style="min-height:44px;font-size:.92rem;border:1px solid #c9d0e0;border-radius:.4rem;background:white;color:#1F3A6E;cursor:pointer">${t("Remove my bookmark")}</button>
           <button type="button" data-bm-exists-add style="min-height:44px;font-size:.92rem;border:1px solid #1F3A6E;border-radius:.4rem;background:#1F3A6E;color:white;cursor:pointer">${t("Add a bookmark…")}</button>
         </div>
@@ -537,6 +538,7 @@ export function openBookmarkExistsChoice() {
     document.addEventListener("keydown", onKeydown);
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(null); });
     overlay.querySelector("[data-bm-exists-close]").addEventListener("click", () => close(null));
+    overlay.querySelector("[data-bm-exists-edit]")?.addEventListener("click", () => close("edit"));
     overlay.querySelector("[data-bm-exists-remove]").addEventListener("click", () => close("remove"));
     overlay.querySelector("[data-bm-exists-add]").addEventListener("click", () => close("add"));
     overlay.querySelector("[data-bm-exists-add]").focus();
