@@ -25854,3 +25854,8 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **Ten red suites traced:** eight described screens that have since changed and are updated in place; one was the fault above; `heavy-account-speed` is still red (the first open of Mapping My Journey on a slow phone, slow since at least v14) and its limits are not raised.
 - Note scripts changed: `js/note-window.js`, `js/note-opener.js`, `css/note-window.css`, `journey-map.html`.
 - Tests: new `note-block-tools-browser`.
+
+## v18.30 — 1 Jan 2027 (Sydney) — on a computer, a folded card never leaves block 2 blank (#2298)
+
+- **Fixed (PC, three blocks):** with the Āyah Card or Word card open in block 2, pressing the Approach tab or a top-bar menu folded the card to its bar and left block 2 blank. Block 2 now shows what lies under it, and the bar brings the card back (`pcBlockView`, `js/pc-blocks.js` hears `data-mm-min`).
+- Tests: new `pc-blocks-fold-browser`.

@@ -12576,9 +12576,11 @@
     // status in the wheel of whatever is chosen from the Word/Ayah Card"). What is open in block 2 is read off the cards themselves,
     // never kept in a second place that could go stale.
     function pcBlockView() {
-      if (ayahActionSheetOverlayEl.classList.contains("open")) return "ayah";
+      // A card folded to its bar at the top of the screen (js/minimise.js) is not in block 2: what lies under it shows, never a blank block.
+      if (ayahActionSheetOverlayEl.classList.contains("open") && !ayahActionSheetOverlayEl.hasAttribute("data-mm-min")) return "ayah";
       if (stageView !== "read") return "";
-      return document.getElementById("quranWordCardMount")?.hidden === false ? "word" : "page";
+      const word = document.getElementById("quranWordCardMount");
+      return word?.hidden === false && !word.hasAttribute("data-mm-min") ? "word" : "page";
     }
     /** Block 2's ← : a card gives back the page (or the list) under it, the page gives back the Approaches. */
     function pcBlockBack() {
