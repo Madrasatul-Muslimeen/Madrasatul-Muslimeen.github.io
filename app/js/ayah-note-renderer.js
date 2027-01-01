@@ -140,7 +140,7 @@ export function renderQuickMenu(unitKey, {
   hasNote = false, isBookmarked = false, showBookmark = true,
   showTextTools = false, isWbwOn = false, isRootsOn = false, isDerivativesOn = false,
   sheet = false, showWriting = false, showAsma = false, unitBookmark = null, extraTiles = "",
-  studyBlock = "", studyOnly = false, trTools = null, wbwTile = null, ayahCardTile = false, cardLabel = null,
+  studyBlock = "", studyOnly = false, trTools = null, wbwTile = null, ayahCardTile = false, cardLabel = null, bookmarkEdit = false,
 } = {}) {
   // PCF MSA J114 (the Owner, 6 Nov 2026, option B): Quran Study's ONE ⋮ beside the āyah. Four round tiles for what is done most
   // (Play, Notes, Bookmark, QCR), then a tidy list (Copy, Share, Writing sheet, Attach to Asma), then the reading chips. Every
@@ -166,6 +166,7 @@ export function renderQuickMenu(unitKey, {
           ${tile(`data-qm-note${hasNote ? "" : " data-qm-note-new"}`, "📝", hasNote ? t("Notes") : t("Take Note"))}
           ${hasNote ? tile("data-qm-note-add", "＋", t("New Note")) : ""}
           ${showBookmark ? tile("data-qm-bookmark", isBookmarked ? "★" : "🔖", isBookmarked ? t("Remove bookmark") : t("Bookmark"), { on: isBookmarked }) : ""}
+          ${showBookmark && isBookmarked && bookmarkEdit ? tile("data-qm-bookmark-edit", "✎", t("Edit bookmark")) : ""}
           ${unitBookmark ? tile("data-qm-unit-bookmark", unitBookmark.on ? "★" : "🔖", `${unitBookmark.on ? t("Remove bookmark") : t("Bookmark")} · ${escapeHtml(unitBookmark.label)}`, { on: !!unitBookmark.on }) : ""}
           ${ayahCardTile ? tile("data-qm-ayahcard", "🎴", cardLabel?.label ?? t("Ayah Card"), { title: cardLabel?.title ?? t("Open this āyah's card") }) : ""}
           ${tile("data-qm-qcr", "📚", t("QCR"))}
@@ -238,7 +239,7 @@ function closeAllQuickMenus(container) {
  * listeners below are cheap to re-attach to fresh nodes; only the outside-
  * click listener is guarded against being bound twice on the same container.
  */
-export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra, onSubToggle, onCopied, onCollapse }) {
+export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNote, onTakeNote, onToggleBookmark, onToggleWbw, onToggleRoots, onToggleDerivatives, onToggleTranslation, onAyahCard, onQcr, onTextMenuOpen, onWriting, onAsma, onUnitBookmark, onMenuOpen, onExtra, onSubToggle, onCopied, onCollapse, onEditBookmark }) {
   container.querySelectorAll(".ayah-quick-wrap").forEach((wrap) => {
     const unitKey = wrap.dataset.unitKey;
     const btn = wrap.querySelector("[data-qm-toggle]");
@@ -318,6 +319,7 @@ export function attachQuickMenuHandlers(container, { buildText, onPlay, onOpenNo
     wrap.addEventListener("click", (e) => { const b = e.target.closest?.("[data-qm-act]"); if (!b || b.disabled) return; closeAllQuickMenus(container); onExtra?.(b.dataset.qmAct, unitKey, b); });
     wrap.querySelector("[data-qm-writing]")?.addEventListener("click", () => { closeAllQuickMenus(container); onWriting?.(unitKey); });
     wrap.querySelector("[data-qm-asma]")?.addEventListener("click", () => { closeAllQuickMenus(container); onAsma?.(unitKey); });
+    wrap.querySelector("[data-qm-bookmark-edit]")?.addEventListener("click", () => { closeAllQuickMenus(container); onEditBookmark?.(unitKey); });
     wrap.querySelector("[data-qm-bookmark]")?.addEventListener("click", () => {
       closeAllQuickMenus(container);
       onToggleBookmark?.(unitKey);

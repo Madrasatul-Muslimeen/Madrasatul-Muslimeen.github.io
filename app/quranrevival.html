@@ -1983,6 +1983,8 @@
   @media (min-width: 721px) {
     #wheelSection #wheelContainer, #wheelSection #wheelPaintCopy { padding-bottom: max(0px, calc(3.2% - 2px)); }
   }
+  /* The Owner, 2 Jan 2027: 721-899px left a 320px wheel in a tall card, with a wide empty band above and below it. */
+  @media (min-width: 721px) and (max-width: 899px) { #wheelSection .mastery-wheel { max-width: min(100%, 460px); width: 460px; } }
   .wheel-resize-wrap.wheel-resized { max-width: 100% !important; margin: 0 auto !important; }
   /* The wheel's own container div, not only the SVG inside it, needs the
      override -- an ordinary (non-replaced) div's own explicit width always
@@ -2066,7 +2068,7 @@
      under the wheel replaces the four corner arrows. Measured at 600px: the
      wheel goes from 533 to 587px, every button clear of the ring. */
   @media (min-width: 581px) and (max-width: 720px) {
-    body.tablet-wheel #wheelSection .mastery-wheel { width: min(100%, 93vw, var(--landing-wheel-max, 100%)); }
+    body.tablet-wheel #wheelSection .mastery-wheel { width: min(100%, var(--landing-wheel-max, 93vw)); }
     body.tablet-wheel #wheelIntroSettled, body.tablet-wheel #wheelDrawerRow { display: none; }
     body.tablet-wheel #wheelResizeWrap .wheel-resize-handle:not([data-wheel-resize="s"]) { display: none; }
     body.tablet-wheel #wheelResizeWrap .wheel-resize-handle[data-wheel-resize="s"] { left: calc(50% - 30px); right: auto; width: 60px; height: 22px; bottom: 0; display: grid; place-items: center; }
@@ -3606,7 +3608,13 @@
   button.ayah-num-badge { font: inherit; cursor: pointer; position: relative; }
   button.ayah-num-badge::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2.5rem; height: 2.5rem; transform: translate(-50%, -50%); }
   button.ayah-num-badge:hover, button.ayah-num-badge:focus-visible { background: #e7dcb8; outline: none; }
-  button.ayah-num-badge:focus-visible { box-shadow: 0 0 0 2px #1F3A6E; }
+  /* The Owner, 2 Jan 2027 ("make the Arabic ayah number more elegant"): the āyah-end medallion of a muṣḥaf -- a gold disc with a cream band and a fine
+     inner ring, the figure in the Qur'an's own typeface. Only the Arabic badge (a button); same 40px invisible target as before. */
+  button.ayah-num-badge { min-width: 2.1rem; height: 2.1rem; padding: 0 0.35rem; font-family: var(--quran-font); font-size: 1.12rem; font-weight: 400; line-height: 1; color: #1F3A6E;
+    border: 1px solid #a67a24; background: radial-gradient(circle at 50% 38%, #fffdf6 0%, #fbf1d3 62%, #ecd79c 100%);
+    box-shadow: inset 0 0 0 2px #fdf6e0, inset 0 0 0 3px #c89b3c, 0 1px 2px rgba(122, 86, 20, 0.25); }
+  button.ayah-num-badge:hover, button.ayah-num-badge:focus-visible { background: radial-gradient(circle at 50% 38%, #fffef9 0%, #f8eac0 62%, #e2c678 100%); }
+  button.ayah-num-badge:focus-visible { box-shadow: inset 0 0 0 2px #fdf6e0, inset 0 0 0 3px #c89b3c, 0 0 0 2px #1F3A6E; }
   /* Issue #189 -- word-tap in the normal flowing Arabic (`.ayah-arabic` in
      Read view, `.note-arabic` in Note view). Every button property that
      would change how the text LOOKS or WRAPS is reset to nothing, so a word
@@ -10043,6 +10051,28 @@
       new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
       later();
     }
+    /** The box of what is DRAWN (slices, numbers, the marked blocks' bands and names), not the svg's square: a band or bracket draws a smaller wheel in it. */
+    function wheelInk(svg) {
+      let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+      for (const el of svg.querySelectorAll(".wheel-seg, .wheel-seg-num, .wheel-block-band, .wheel-block-bracket, .wheel-block-name")) {
+        const r = el.getBoundingClientRect();
+        if (r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); left = Math.min(left, r.left); right = Math.max(right, r.right); }
+      }
+      return Number.isFinite(top) ? { top, bottom, left, right } : null;
+    }
+    /** The Owner, 2 Jan 2027 ("Fix the alignment, not done yet": the dark band between the bar and the wheel on a tablet). On a tablet (581-720px) the wheel is
+        sized by what is DRAWN, as large as the room between the card's top and the dock, and the screen's width, allow -- not by its square box. A size
+        the reader dragged this visit stands. */
+    function fitTabletWheelToRoom(wheel, capEls) {
+      const sec = document.getElementById("wheelSection"), dock = document.getElementById("dock");
+      const ink = wheelInk(wheel), box = wheel.getBoundingClientRect();
+      if (!ink || !box.width || !sec || !dock) return;
+      const cx = box.left + box.width / 2;
+      const wide = 2 * Math.max(cx - ink.left, ink.right - cx), tall = ink.bottom - ink.top; // the ink may hang more on one side
+      const roomH = innerHeight - dock.offsetHeight - (sec.getBoundingClientRect().top + scrollY) - 70; // 70: a breath above and below, and the wheel's box (with the resize grip) ends above the dock
+      const size = Math.floor(box.width * Math.min((innerWidth - 12) / wide, roomH / tall));
+      if (size >= 160) capEls.forEach((el) => el.style.setProperty("--landing-wheel-max", size + "px"));
+    }
     /** The Owner, 1 Jan 2027 (a tablet screenshot: a wide gap above the wheel while "Critical Reasoning" touched the dock): even space
         above and below what is drawn. The numbers and the marked blocks' bands and names hang past the wheel's own box, and the blocks
         do so at the bottom and the left only, so centring the box never centred the picture. Measured, and only the wheel moves: nothing
@@ -10052,12 +10082,9 @@
       if (!stageWrap || !sec || !svg || !document.body.classList.contains("landing-view")) return;
       if (document.getElementById("wheelBarPanels")?.getBoundingClientRect().height > 0) return;
       const secBox = sec.getBoundingClientRect();
-      let top = Infinity, bottom = -Infinity; // the slices, not the svg's box: the outer band and bracket draw a smaller wheel in the same box
-      for (const el of svg.querySelectorAll(".wheel-seg, .wheel-seg-num, .wheel-block-band, .wheel-block-bracket, .wheel-block-name")) {
-        const r = el.getBoundingClientRect();
-        if (r.width) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); }
-      }
-      if (!secBox.height || !Number.isFinite(top)) return;
+      const ink = wheelInk(svg);
+      if (!secBox.height || !ink) return;
+      const { top, bottom } = ink;
       const now = parseFloat(stageWrap.style.getPropertyValue("--wheel-even")) || 0;
       // The room ends at the drawer row under the wheel, or at the dock (pinned, so judged with the page unscrolled), or at the card.
       const row = document.getElementById("wheelDrawerRow")?.getBoundingClientRect();
@@ -10067,7 +10094,8 @@
       const move = Math.round(Math.max((below - above) / 2, Math.min(0, 8 - above)));
       if (move !== now) stageWrap.style.setProperty("--wheel-even", move + "px");
     }
-    if (typeof MutationObserver === "function") new MutationObserver(evenWheel).observe(wheelContainer, { childList: true }); // before the redrawn wheel is painted
+    const refitOrEven = () => (document.body.classList.contains("tablet-wheel") ? fitLandingFirstScreen() : evenWheel()); // a tablet's size depends on what is drawn
+    if (typeof MutationObserver === "function") new MutationObserver(refitOrEven).observe(wheelContainer, { childList: true }); // before the redrawn wheel is painted
     if (typeof ResizeObserver === "function") { const evenRO = new ResizeObserver(evenWheel); ["wheelSection", "wheelContainer", "wheelBarPanels", "dock"].forEach((id) => { const el = document.getElementById(id); if (el) evenRO.observe(el); }); }
     function fitLandingFirstScreen() {
       document.getElementById("wheelStageWrap")?.style.removeProperty("--wheel-even"); // the room is judged with the wheel where the layout puts it
@@ -10112,7 +10140,11 @@
       const panelsH = (panels && panels.getBoundingClientRect().height > 0 ? panels.getBoundingClientRect().height + parseFloat(getComputedStyle(col).rowGap || "0") : 0) + barPanelsH;
       // Measured again after each step: the wheel's height does not shrink
       // exactly one-for-one with its width, so up to three passes settle it.
-      for (let pass = 0; pass < 3 && !readerSized; pass++) {
+      if (document.body.classList.contains("tablet-wheel") && !readerSized && !barPanelsH) {
+        // The first pass sizes by the drawing's shape at the box's own size; the second settles it (paddings and numbers do not scale exactly).
+        fitTabletWheelToRoom(wheel, capEls); fitTabletWheelToRoom(wheel, capEls);
+      }
+      for (let pass = 0; pass < 3 && !readerSized && !document.body.classList.contains("tablet-wheel"); pass++) {
         const over = row.getBoundingClientRect().bottom + scrollY - panelsH + 6 - fold;
         if (over <= 1) break;
         // Audit part 131: with large text the header and the docked tabs leave almost no room, and an unbounded cap shrank the
@@ -24176,7 +24208,11 @@
       const ayahStripeBtn = event.target.closest("[data-ayah-stripe]");
       if (ayahStripeBtn) {
         const [ss, aa] = ayahStripeBtn.dataset.ayahStripeKey.split(":").map(Number);
-        if (ayahStripeBtn.dataset.ayahStripe === "note") openLatestNoteFromMenu(buildUnitKey.ayah(ss, aa)); else openAyahActionSheet(ayahStripeBtn.dataset.ayahStripeKey);
+        const kind = ayahStripeBtn.dataset.ayahStripe, ids = kind === "bm" ? bookmarkIdsStartingAt(ss, aa) : [];
+        if (kind === "note") openLatestNoteFromMenu(buildUnitKey.ayah(ss, aa));
+        else if (ids.length) openBookmarksAt(ids, buildUnitKey.ayah(ss, aa)); // 🔖 opens that bookmark, ★ the first marked word
+        else if (kind === "wmark" && markedWordPositions(ss, aa).length) void openWordOccurrenceAt(ss, aa, markedWordPositions(ss, aa)[0], "read");
+        else openAyahActionSheet(ayahStripeBtn.dataset.ayahStripeKey);
         return;
       }
       const ayahNumBadge = event.target.closest("[data-ayah-num-badge]");
@@ -24569,22 +24605,41 @@
         memory are read. A page / rukūʿ / juz / hizb needs the four boundary tables (loaded once, lazily, the same ones the Read view's markers use); until they arrive such a
         bookmark draws nothing, and the stripes are refreshed the moment they do. */
     let bookmarkStripeTablesAsked = false;
+    /** The Manage bookmarks page with these rows brought into view (the Owner, 2 Jan 2027: the āyah header's 🔖 and the ⋮ menu's Edit open
+        THAT bookmark, not the Āyah card). The reading place is written first, so ← Back returns to the same āyah with no card over it. */
+    function openBookmarksAt(ids, unitKey) {
+      rememberQuranPlace(unitKey, { openCard: false });
+      location.href = `./bookmarks.html?person=${encodeURIComponent(selectedPersonId)}&focus=${ids.map(encodeURIComponent).join(",")}&back=1`;
+    }
+    /** The ids behind the header's 🔖: every saved bookmark that starts at this āyah (as bookmarkStartingAt() counts them). */
+    const bookmarkIdsStartingAt = (surahNum, ayahNum) => bookmarksStartingAt(surahNum, ayahNum).map((x) => x.id);
     function bookmarkStartingAt(surahNum, ayahNum) {
+      return bookmarksStartingAt(surahNum, ayahNum)[0]?.kind ?? null;
+    }
+    function bookmarksStartingAt(surahNum, ayahNum) {
       const saved = (bookmarksDoc?.saved ?? []).filter((b) => !b.removed && b.moduleId === "quranrevival" && b.subjectId === "quran" && typeof b.position === "string");
+      const hits = [];
       for (const b of saved) {
         const { unitType, parts } = parseUnitKey(b.position);
-        if (unitType === "ayah") { if (Number(parts[0]) === surahNum && Number(parts[1]) === ayahNum) return "ayah"; continue; }
-        if (unitType === "surah") { if (Number(parts[0]) === surahNum && ayahNum === 1) return "surah"; continue; }
-        if (unitType === "range") { if (Number(parts[0]) === surahNum && Number(String(parts[1]).split("-")[0]) === ayahNum) return "range"; continue; }
+        const hit = (kind) => hits.push({ id: b.id, kind });
+        if (unitType === "ayah") { if (Number(parts[0]) === surahNum && Number(parts[1]) === ayahNum) hit("ayah"); continue; }
+        if (unitType === "surah") { if (Number(parts[0]) === surahNum && ayahNum === 1) hit("surah"); continue; }
+        if (unitType === "range") { if (Number(parts[0]) === surahNum && Number(String(parts[1]).split("-")[0]) === ayahNum) hit("range"); continue; }
         if (!["page", "ruku", "juz", "hizb"].includes(unitType)) continue;
         if (!unitCardTablesCache) {
           if (!bookmarkStripeTablesAsked) { bookmarkStripeTablesAsked = true; unitCardBoundaryTables().then(() => refreshAyahStripes()).catch(() => { bookmarkStripeTablesAsked = false; }); }
           continue;
         }
         let info = null; try { info = resolveUnitInfo(b.position, unitCardTablesCache); } catch { info = null; }
-        if (info && info.fromSurah === surahNum && info.fromAyah === ayahNum) return unitType;
+        if (info && info.fromSurah === surahNum && info.fromAyah === ayahNum) hit(unitType);
       }
-      return null;
+      return hits;
+    }
+    /** The words of this āyah the reader has marked, in order (only marks already in memory). */
+    function markedWordPositions(surahNum, ayahNum) {
+      if (!marksReadyFor(surahNum)) return [];
+      return Object.keys(marksStore.mine).filter((k) => k.startsWith(`qword:${surahNum}:${ayahNum}:`) && (marksStore.mine[k] ?? []).length)
+        .map((k) => Number(k.split(":")[3])).sort((x, y) => x - y);
     }
     function ayahStripeHtml(surahNum, ayahNum) {
       const chips = [];
@@ -24597,7 +24652,7 @@
       if (bmHere) chips.push(chip("bm", "🔖", bmHere === "ayah" ? t("This āyah is bookmarked") : t("A bookmark starts at this āyah"), `${surahNum}:${ayahNum}`));
       // Round 2 (97L approved): three more statuses, each ONLY from data already in memory (no new read, I9). A status whose data is not
       // loaded yet draws nothing, exactly as a status the āyah lacks does.
-      const wordMarked = marksReadyFor(surahNum) ? Object.keys(marksStore.mine).filter((k) => k.startsWith(`qword:${surahNum}:${ayahNum}:`) && (marksStore.mine[k] ?? []).length).length : 0;
+      const wordMarked = markedWordPositions(surahNum, ayahNum).length;
       if (wordMarked > 0) chips.push(chip("wmark", `★${escapeHtml(num(wordMarked))}`, t("Words marked on this āyah: {n}", { n: num(wordMarked) }), `${surahNum}:${ayahNum}`));
       const inQcr = (qcrCollections ?? []).filter((c) => c?.status !== "archived" && Array.isArray(c?.items) && c.items.includes(buildUnitKey.ayah(surahNum, ayahNum))).length;
       if (inQcr > 0) chips.push(chip("qcr", "QCR", t("In {n} of your QCR collections", { n: num(inQcr) }), `${surahNum}:${ayahNum}`));
@@ -24646,7 +24701,7 @@
       // The Owner, 14 Dec 2026 (two screenshots: an āyah's ⋮ in Read on, 12 buttons; the ONE Ayah view's ⋮, 20): "Enable read on button menu
       // should have same buttons too." So Root, Derivatives, Collapse, Text size, Mark complete, Approach, Record and Status join it; on a
       // phone it is the same five-across grid, in the same order (CSS with #readQuickMenuSlot). The study tiles act for THIS āyah (onExtra).
-      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum), ayahCardTile: true,
+      return renderQuickMenu(unitKey, { hasNote: ayahHasAnyNote(unitKey), isBookmarked, sheet: true, bookmarkEdit: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), trTools: ayahTrState(surahNum, ayahNum), ayahCardTile: true,
         showTextTools: true, isWbwOn: !!readMeaningLayers.wbw, isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked, extraTiles: ayahMenuTilesHtml(surahNum, ayahNum) });
     }
     /** The ONE Ayah menu's own tiles for an āyah's ⋮ in Read on: Text size, Mark complete, Approach, Record, Status (each presses the bar's button). */
@@ -25159,7 +25214,7 @@
           }));
           return `<div class="page-flow-ayah" data-ayah="${ayah.ayah}">${beforeHtml}<div class="ayah-quick-header">${ayahStripeHtml(currentSurahNum, ayah.ayah)}${trSwitchHtml(currentSurahNum, ayah.ayah)}${liftedFlow.badge}${renderQuickMenu(unitKey, {
             hasNote: ayahHasAnyNote(unitKey), isBookmarked,
-            sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
+            sheet: true, bookmarkEdit: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(),
             showTextTools: true, trTools: ayahTrState(currentSurahNum, ayah.ayah), ayahCardTile: true,
             isWbwOn: wbwTileOn(), isRootsOn: rootsToggle.checked, isDerivativesOn: derivativesToggle.checked,
           })}</div><div class="ayah-flow-body" data-ayah-collapsible-for="${unitKey}">${bismillahHtmlFor(currentSurahNum, ayah.ayah, { panels, langs: translationLangsFor(currentSurahNum, ayah.ayah), wbwLangs: wbwLangs(), tajweedOn: tajweedToggle.checked })}${liftedFlow.parts}</div>${afterHtml}</div>`;
@@ -25769,15 +25824,24 @@
     }
 
     /** Both docs are one small document each -- loaded once per acting person, not per ayah. Re-renders the reading screen when the fetch lands so quick-menu badges/checkboxes pick up real hasNote/isBookmarked state instead of staying at their empty defaults. */
-    async function ensureAyahNoteDataLoaded() {
-      if (ayahNoteDataLoadedFor === selectedPersonId) return;
+    /** One load per person, and EVERY caller waits for it (the Owner, 2 Jan 2027: "That bookmark could not be found" over the wheel). The flag used to be
+        set before the read, so a second caller returned at once and looked in the empty placeholder list: a saved bookmark opened then was "not found". */
+    let ayahNoteDataLoading = null;
+    function ensureAyahNoteDataLoaded() {
+      if (ayahNoteDataLoadedFor === selectedPersonId) return ayahNoteDataLoading ?? Promise.resolve();
       ayahNoteDataLoadedFor = selectedPersonId;
+      return (ayahNoteDataLoading = loadAyahNoteData());
+    }
+    async function loadAyahNoteData() {
       if (!selectedPersonId) { ayahNotesDoc = { notes: {} }; bookmarksDoc = { resume: {}, saved: [] }; return; }
+      const forPerson = selectedPersonId;
       try {
-        [ayahNotesDoc, bookmarksDoc] = await Promise.all([
-          getAyahNotes(db, activeTenantId, selectedPersonId),
-          getBookmarks(db, activeTenantId, selectedPersonId),
+        const [notes, marks] = await Promise.all([
+          getAyahNotes(db, activeTenantId, forPerson),
+          getBookmarks(db, activeTenantId, forPerson),
         ]);
+        if (forPerson !== selectedPersonId) return; // another person was chosen meanwhile: their own load answers
+        ayahNotesDoc = notes; bookmarksDoc = marks;
         // A Last read / Last played noted before this load landed is newer
         // than what was just read back; keep it (its write is still pending).
         if (Object.keys(pendingLastPlaces).length) bookmarksDoc.lastPlaces = { ...(bookmarksDoc.lastPlaces ?? {}), ...pendingLastPlaces };
@@ -26046,6 +26110,7 @@
           }
           if (key === "location" || key === "search") { setTimeout(() => document.getElementById(key === "search" ? "readSearchBtn" : "readLocBtn")?.click(), 0); return; } /* after this tile's own click has reached the page, so the palette's outside-click close does not shut it at once */ document.getElementById({ complete: "readCompleteBtn", approach: "readBarTakeBtn", record: "readBarRecordBtn", status: "readBarStatusBtn", stepprevunit: "prevUnitBtn", stepprevayah: "prevAyahBtn", stepnextayah: "nextAyahBtn", stepnextunit: "nextUnitBtn", location: "readLocBtn" }[key])?.click(); },
         onTakeNote: (unitKey) => { openNewNoteFromAyahCard(unitKey, { fromQuickMenu: true }); }, // the Owner, 3 Nov 2026: no Note yet, so a new Note
+        onEditBookmark: (unitKey) => { const b = findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: unitKey }); if (b) openBookmarksAt([b.id], unitKey); },
         onToggleBookmark: async (unitKey) => { await toggleAyahBookmark(unitKey, undefined, undefined, { unitChoices: await quickMenuBookmarkChoices(unitKey) }); },
         // The Owner, 9 Oct 2026 (Read view): "there's no button for attaching this Ayah to QCR." The same route as the
         // Āyah card's 📚 QCR: the QCR pop-up (decision 95) opened on Attach, over the view the reader is on. ← Back
@@ -26075,7 +26140,7 @@
       const single = !info || info.unitType === "ayah";
       const key = single ? ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf()) : info.unitKey;
       const marked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: key });
-      return renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true,
+      return renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true, bookmarkEdit: true,
         showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), ayahCardTile: true,
         cardLabel: single ? null : { label: t("Unit Card"), title: t("Open the card of {unit}", { unit: info.label }) },
         extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(), showTextTools: true, trTools: trGlobal(),
@@ -27532,13 +27597,13 @@
     // instead it takes to the App Home page"): the place written is the CARD's āyah (the reader's own position can be
     // something else, and a bad one made openPlaceFromQueryString() give up and leave the reader on the landing page),
     // and qpCard asks for the Āyah card to be opened again on the way back.
-    function rememberQuranPlace(unitKey) {
+    function rememberQuranPlace(unitKey, { openCard = true } = {}) {
       try {
         const u = new URL(location.href);
         const card = unitKey && unitKey.startsWith("ayah:") ? parseAyahUnitKey(unitKey) : null;
         const okCard = card && Number.isInteger(card.surah) && Number.isInteger(card.ayah) && card.ayah >= 1;
         u.searchParams.set("qpSurah", String(okCard ? card.surah : currentSurahNum)); u.searchParams.set("qpAyah", String(okCard ? card.ayah : currentAyahNum));
-        if (okCard) u.searchParams.set("qpCard", unitKey); else u.searchParams.delete("qpCard");
+        if (okCard && openCard) u.searchParams.set("qpCard", unitKey); else u.searchParams.delete("qpCard");
         u.searchParams.set("qpView", "read"); u.searchParams.delete("qpUnit");
         history.replaceState(history.state, "", u);
       } catch { /* the link still opens the Notes page */ }
@@ -27797,6 +27862,7 @@
       if (ayahSheetUnitKey) renderAyahActionSheetNow();
       if (quranWordCardState?.open) renderPersistentWordCard();
       if (wheelKind === "marks") renderWheel();
+      if (stageView === "read") refreshAyahStripes(); // the ★ chip on an āyah follows the marks as they load and change
     }
     function ensureSurahMarks(surah) {
       const c = marksCtx();
@@ -29685,7 +29751,8 @@
       // everyone / This āyah / This page). Nothing is written until a button is pressed.
       let wantRemove = false;
       if (existing && toggle) {
-        const pick = await openBookmarkExistsChoice();
+        const pick = await openBookmarkExistsChoice({ canEdit: true });
+        if (pick === "edit") { openBookmarksAt([existing.id], unitKey); return false; }
         if (pick !== "remove" && pick !== "add") return false;
         wantRemove = pick === "remove";
       }
@@ -30425,6 +30492,11 @@
      * bookmarked spot must never silently switch who this page is acting
      * as.
      */
+    let bookmarkAddressFailed = false; // the dead ?bookmark= leaves the address once the app has opened, so a reload does not say it again
+    function dropDeadBookmarkAddress() {
+      if (!bookmarkAddressFailed) return;
+      try { const u = new URL(location.href); u.searchParams.delete("bookmark"); u.searchParams.delete("ownerPersonId"); history.replaceState(history.state, "", u); } catch { /* it only repeats the notice */ }
+    }
     /** Issue #468 -- the bookmark could not be opened: drop the cover, leave the normal landing page, and say so. */
     function bookmarkNotFound() {
       window.__bmShowNotFound = () => {
@@ -30433,9 +30505,12 @@
         note.id = "bmNotFound";
         note.setAttribute("role", "status");
         note.textContent = t("That bookmark could not be found.");
+        note.addEventListener("click", () => note.remove()); // a passing notice, not a fixture: a tap or 8 seconds takes it away
+        setTimeout(() => note.remove(), 8000);
         const stage = document.getElementById("stage");
         stage?.parentNode?.insertBefore(note, stage);
       };
+      bookmarkAddressFailed = true;
       if (window.__bmCoverDone) window.__bmCoverDone(true); else window.__bmShowNotFound();
     }
 
@@ -30515,6 +30590,7 @@
       const surahMeta = surahIndex.find((s) => s.surahNumber === surah);
       if (!surahMeta || !Number.isInteger(ayah) || ayah < 1 || ayah > surahMeta.ayahCount) return;
       await goToReference(surah, ayah, null);
+      ensureAyahNoteDataLoaded(); // 🔖 and the ⋮ menu's Remove / Edit follow the reader's bookmarks; coming back must show them (it redraws when they arrive)
       // ...and the Āyah card the reader left from (a poster's ← Back), once: the key leaves the address as it is used.
       reopenAyahCardFromQuery();
       // ...and the Word Card the reader left from (the ten-forms link into Stumble), once, on the tab it was on.
@@ -30971,7 +31047,7 @@
           // The Owner, 11 Nov 2026 ("Why two BM?", the bar's global ⋮ with a Whole Surah unit): when the unit is wider than one āyah the bar's
           // sheet carries ONE bookmark, the unit's ("Bookmark · Whole Surah 14"); the "this āyah" tile stays for a one-āyah unit and on each
           // āyah's own ⋮ badge, which is about one āyah.
-          showBookmark: !unitBookmarkOpt(),
+          showBookmark: !unitBookmarkOpt(), bookmarkEdit: true,
           sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(),
           // Text-tools round -- Word by Word / Root / Derivatives / Collapse,
           // the same group the Note view's own ⋮ carries. Not offered in
@@ -32100,7 +32176,7 @@
       if (!mushafToggle.checked || !currentSurahData) { return; }
       const key = ayahRecordKey(currentSurahNum, currentAyahNum, currentHalf());
       const marked = !!findSavedBookmark(bookmarksDoc, { moduleId: "quranrevival", subjectId: "quran", position: key });
-      readQuickMenuSlot.innerHTML = renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(),
+      readQuickMenuSlot.innerHTML = renderQuickMenu(key, { hasNote: ayahHasAnyNote(key), isBookmarked: marked, showBookmark: !unitBookmarkOpt(), sheet: true, bookmarkEdit: true, showWriting: true, showAsma: canAdminCatalogueClientSide(), unitBookmark: unitBookmarkOpt(), extraTiles: barUnitTilesHtml(), studyBlock: studyGroupHtml(),
         // The Owner, 3 Dec 2026 ("Why the WbW, Eng n Bang translations are missing in this menu card in this view?" -> "A"): the bar's ⋮ carries English, Bangla and Word by Word in the Mushaf view too, the same global choices as everywhere else (the Study-options ticks).
         trTools: { en: trEnToggle.checked, bn: trBnToggle.checked }, wbwTile: { on: wbwShowToggle.checked } });
       attachAyahQuickMenus(readQuickMenuSlot);
@@ -32575,6 +32651,7 @@
         // only once everything above has settled, so the restore's own
         // renders can never overwrite what it just read back.
         await step("restore last session", restoreLastSession);
+        dropDeadBookmarkAddress();
         lastSessionReady = true;
       } catch (err) {
         whoEl.textContent += ` — failed at "${err.stepName ?? "unknown step"}": ${err.code ?? ""} ${err.message}`;
