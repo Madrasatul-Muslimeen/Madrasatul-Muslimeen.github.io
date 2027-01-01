@@ -10665,6 +10665,7 @@
     // actually opened (I9), since Juz stays the default and most opens never
     // touch it. getHizbIndex() itself caches, so the two never fetch twice.
     let hizbIndexData = null;
+    let quranSharesRead = null; // the Approach Card's whole-Quran chart: { who, at, done } of its last full read
     let exploreChunksBySurah = null; // Map surahNum -> chunk, shared across every Explore level for one "open" -- loading it once at the Quran-wheel level covers every deeper level too (every surah belongs to some Juz), so drilling down never costs an extra Firestore read
     // Wider-unit claims (Whole Surah / Range / Ruku' / Juz / Page), flattened
     // to the ayah ranges they cover -- see effectiveAyahStatus() for the rule
@@ -14476,7 +14477,13 @@
         },
         // Status: the whole Quran by Surah, Juz or Hizb for this Approach, read the way Explore reads it, only when the reader opens Status.
         quranShares: async (id, level) => {
-          await ensureExploreChunksLoaded();
+          // One read of the person's records serves every Approach and all three tabs for five minutes; a stage recorded meanwhile is already in them (refreshChunkAndWheel()).
+          const who = `${activeTenantId}|${selectedPersonId}`;
+          if (!exploreChunksBySurah || quranSharesRead?.who !== who || Date.now() - quranSharesRead.at > 300000) {
+            quranSharesRead = { who, at: Date.now(), done: ensureExploreChunksLoaded() };
+            quranSharesRead.done.catch(() => { quranSharesRead = null; });
+          }
+          await quranSharesRead.done;
           const trackable = quranTrackables.find((x) => x.id === id);
           if (!trackable) return [];
           if (level === "hizb") await ensureHizbIndexData();
@@ -14494,6 +14501,7 @@
             return { label, parts: [...counts.keys()].sort((x, y) => order.indexOf(x) - order.indexOf(y)).map((k) => [k, counts.get(k) / all]) };
           });
         },
+        wholeUnitsOnly: (id) => { const tr = quranTrackables.find((x) => x.id === id); return !!tr && !countsForEachAyah(tr); },
         guideHtml: (id) => { const tr = quranTrackables.find((x) => x.id === id); return tr ? renderGuideTab(tr, getAppLang()) : ""; },
         breakdownHtml: (info, chunk, id) => renderBreakdownTab(Object.values(chunk?.entries ?? {}).filter((e) => e.trackableId === id).map((e) => e.claimedStatus)),
         // Ayah-by-ayah coverage is drawn from the Surah on screen; any other unit says so in words.
@@ -14623,12 +14631,16 @@
       const backToCard = async () => {
         if (go === "card") closeAyahActionSheet();
         else {
+          // The stage first: with the reading still on screen, putting the Mushaf away is the ONE Ayah view, whose lock takes a chosen Page or
+          // Surah back to one āyah, so the card came back on another unit (Architect's review of #2286, 1 Jan 2027).
+          const moved = stageView !== was.stage;
+          if (moved) { closeAllPanels(); setStageView(was.stage); }
           if (readMeaningOn !== was.meaning) { readMeaningOn = was.meaning; try { localStorage.setItem(READ_MEANING_KEY, was.meaning ? "1" : "0"); } catch { /* per device only */ } paintReadMeaningBtn(); }
           if (!!readMeaningLayers.wbw !== was.wbw) readMeaningLayers = { ...readMeaningLayers, wbw: was.wbw }; // J167: the page's words were shown for the card only
           const printedMoved = printedOn !== was.printed;
           if (printedMoved) { printedOn = was.printed; savePrintedOn(was.printed); }
           if (mushafToggle.checked !== was.mushaf || printedMoved) { mushafToggle.checked = was.mushaf; mushafToggle.dispatchEvent(new Event("change")); }
-          if (stageView !== was.stage) { closeAllPanels(); setStageView(was.stage); if (was.stage === "wheel") renderWheel(); }
+          if (moved && was.stage === "wheel") renderWheel();
         }
         card.show();
       };

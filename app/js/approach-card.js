@@ -84,11 +84,6 @@ const CSS = `
 .ac-ar.ac-covered { filter: blur(9px); cursor: pointer; user-select: none; }
 .ac-tr { text-align: center; color: var(--card-text-muted, #666); margin: 0; }
 .ac-q { margin: 0; font: 700 23px/1.25 'Cormorant Garamond', Georgia, serif; color: var(--card-heading, #1F3A6E); }
-.ac-stepsblock summary { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; list-style: none; }
-.ac-stepsblock summary::-webkit-details-marker { display: none; }
-.ac-stepsblock summary::before { content: "▸"; color: var(--card-heading, #1F3A6E); font-size: 18px; }
-.ac-stepsblock[open] summary::before { content: "▾"; }
-.ac-stepsblock[open] .ac-steps { margin-top: 10px; }
 .ac-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ac-steps label { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--card-line, #ddd); }
 .ac-steps input { width: 22px; height: 22px; accent-color: #c9a24b; margin: 0; }
@@ -166,6 +161,7 @@ const pick = (o) => (getAppLang() === "bn" ? (o.bn || o.en) : o.en);
  *   reviseOn(info, chunk, id) -> "YYYY-MM-DD" | null; setRevise(info, id, on) -> Promise<boolean>
  *   claim(info, id, statusId) -> Promise<boolean>; again(info, id) -> Promise; setDifficulty(info, id, level) -> Promise<boolean>
  *   mountClaimFor(root, selector)
+ *   wholeUnitsOnly(id) -> true when marks on single āyāt do not fill a bigger unit for this Approach
  *   quranShares(id, "surah"|"juz"|"hizb") -> Promise<[{ label, parts: [[statusId, share]] }]>
  *   guideHtml(id), breakdownHtml(info, chunk, id), coverageHtml(info, chunk, id)
  *   tools(info, id, family)      -> extra tool buttons [{ act, label, href }]
@@ -479,17 +475,18 @@ export function createApproachCard(host) {
       const want = s;
       s.bars.set(key, null);
       Promise.resolve(host.quranShares(s.id, s.level)).then((rows) => { if (s === want) { s.bars.set(key, rows ?? []); render(); } })
-        .catch(() => { if (s === want) { s.bars.set(key, []); render(); } });
+        .catch(() => { if (s === want) { s.bars.set(key, "failed"); render(); } });
     }
     const tabs = [["surah", t("Surahs")], ["juz", t("Juz")], ["hizb", t("Hizb")]]
       .map(([k, l]) => `<button type="button" data-ac-level="${k}" aria-pressed="${s.level === k}">${escapeHtml(l)}</button>`).join("");
     const rows = s.bars.get(key);
     const colour = (id) => (STATUS_COLORS[id] === "url(#naHatch)" ? "#5a6685" : STATUS_COLORS[id] ?? STATUS_COLORS.not_started);
     const describe = (r) => `${r.label}: ${r.parts.map(([id, share]) => `${host.statusLabel(id)} ${num(Math.round(share * 100))}%`).join(", ")}`;
-    const chart = !rows ? `<p class="ac-note">${escapeHtml(t("Loading…"))}</p>`
-      : !rows.length ? `<p class="ac-note">${escapeHtml(t("That save did not go through."))}</p>`
+    const chart = rows === "failed" ? `<p class="ac-note" role="status">${escapeHtml(t("The chart could not load. Check your connection."))}</p><div class="ac-row"><button type="button" data-ac-act="chartagain">${escapeHtml(t("Try again"))}</button></div>`
+      : !rows ? `<p class="ac-note">${escapeHtml(t("Loading…"))}</p>`
+      : !rows.length ? `<p class="ac-note">${escapeHtml(t("Nothing to show here yet."))}</p>`
         : `<div class="ac-bars" data-ac-bars>${rows.map((r, k) => `<span title="${escapeHtml(describe(r))}" data-ac-bar="${k}"${s.bar === k ? ' data-on="1"' : ""}>${r.parts.map(([id, share]) => `<i style="height:${(share * 100).toFixed(2)}%;background:${colour(id)}"></i>`).join("")}</span>`).join("")}</div>
-          <p class="ac-note" data-ac-barnote>${escapeHtml(rows[s.bar] ? describe(rows[s.bar]) : t("Tap a bar to see that one."))}</p>`;
+          <p class="ac-note" data-ac-barnote>${escapeHtml(rows[s.bar] ? describe(rows[s.bar]) : t("Tap a bar to see that one."))}</p>${host.wholeUnitsOnly?.(s.id) ? `<p class="ac-note" data-ac-wholeonly>${escapeHtml(t("This Approach counts whole units only: a bar fills when you record that Surah, Juz or Hizb as a whole."))}</p>` : ""}`;
     return `<section class="ac-panel" data-ac-chart><h3>${escapeHtml(t("{name} across the whole Quran", { name: a.name }))}</h3><div class="ac-row">${tabs}</div>${chart}
       <div class="ac-row"><button type="button" data-ac-act="explore">${escapeHtml(t("Explore it in the wheel"))} ›</button></div></section>`;
   }
@@ -568,7 +565,7 @@ export function createApproachCard(host) {
     else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
     const bodyHtml = `${about}${unitRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
         ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
-        ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.result)}</p>`)}`;
+        ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
       <div class="ac-top">${!s.canLeave ? "" : `<button type="button" data-ac-act="leave" title="${escapeHtml(s.backLabel)}">← ${escapeHtml(t("Back"))}</button>`}<b>${escapeHtml(t("Approach Card"))}</b><button type="button" data-ac-act="wheel">${escapeHtml(t("Wheel"))}</button></div>
       <div class="ac-pick"><div class="ac-secname">${escapeHtml(a.sectionName)}</div><button type="button" data-ac-act="prev" aria-label="${escapeHtml(t("Previous Approach"))}">‹</button><select data-ac-select aria-label="${escapeHtml(t("Choose an Approach"))}">${options}</select><button type="button" data-ac-act="next" aria-label="${escapeHtml(t("Next Approach"))}">›</button>
@@ -614,7 +611,7 @@ export function createApproachCard(host) {
     const a = list().find((x) => x.id === id);
     if (!a) return;
     if (a.locked) { host.showLocked(); render(); return; }
-    s.id = id; s.saved = null; resetTools(); s.result = ""; s.sub = null; s.bar = null; // the open panel (Status, Attempts, Action) stays open
+    s.id = id; s.saved = null; resetTools(); s.result = ""; s.difResult = ""; s.sub = null; s.bar = null; // the open panel (Status, Attempts, Action) stays open
     host.chosen(id);
     render();
     holder.querySelector(".ac-body").scrollTop = 0;
@@ -766,7 +763,7 @@ export function createApproachCard(host) {
         const want = s;
         const ok = await host.claim(info(), s.id, d.acStage).catch(() => false);
         if (s !== want) return;
-        if (ok) { s.saved = d.acStage; s.result = ""; } else s.result = t("That save did not go through.");
+        if (ok) { s.saved = d.acStage; s.result = ""; s.bars.clear(); /* the whole-Quran chart is read afresh with this stage in it */ } else s.result = t("That save did not go through.");
         render();
         return;
       }
@@ -777,7 +774,7 @@ export function createApproachCard(host) {
         const now = host.difficulty(i, host.chunk(i), s.id);
         const ok = await host.setDifficulty(i, s.id, now === d.acDiff ? null : d.acDiff).catch(() => false);
         if (s !== want) return;
-        if (!ok) s.result = t("That save did not go through.");
+        s.difResult = ok ? "" : t("That save did not go through.");
         render();
         return;
       }
@@ -807,11 +804,7 @@ export function createApproachCard(host) {
         case "play": await host.playToggle(info(), s.playSet); return;
         case "stopplay": host.playStop(); return;
         case "change": s.saved = null; render(); return;
-        case "mark":
-          s.panel = "difficulty"; s.sub = null; render();
-          holder.querySelector('[data-ac-open="difficulty"]')?.scrollIntoView({ block: "nearest" });
-          holder.querySelector("[data-ac-diff]")?.focus({ preventScroll: true });
-          return;
+        case "chartagain": s.bars.delete(`${s.id}|${s.level}`); render(); return;
         case "again": {
           el.disabled = true;
           const want = s;

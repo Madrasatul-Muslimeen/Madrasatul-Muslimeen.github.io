@@ -61,7 +61,8 @@ const setUnit = async (page, type, n) => {
   }
   await page.waitForTimeout(600);
 };
-const openWalk = async (page) => { await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) .ac-q'), null, { timeout: 5000 }); };
+const openWalk = async (page) => { await page.$eval('#wheelContainer .wheel-seg[data-key="memorise"]', (e) => e.dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForFunction(() => document.querySelector('[data-approach-card]:not(.ac-flow) .ac-q'), null, { timeout: 5000 });
+  await page.evaluate(() => document.querySelector('[data-approach-card]:not(.ac-flow) [data-ac-panel="action"][aria-expanded="false"]')?.click()); await page.waitForTimeout(300); }; // the Owner, 1 Jan 2027: the tools are under Action
 const walk = (page) => page.evaluate(() => { const h = document.querySelector('[data-approach-card]:not(.ac-flow)'), shown = !!h && h.style.display !== "none" && !!h.querySelector(".ac-q");
   return { open: shown, text: shown ? h.innerText : "", studyPage: !!h?.querySelector('[data-ac-choose]') && !!h?.querySelector('button.ac-go[data-ac-act="studypage"]'), ayahChoice: !!h?.querySelector("[data-ac-ayah]"), pageGo: !!h?.querySelector('[data-ac-tools] [data-ac-act="studypage"]'),
     unit: document.getElementById("unitTypeSelect").value, pageNum: document.getElementById("unitNumSelect").value, btnH: h?.querySelector('button.ac-go[data-ac-act="studypage"]')?.getBoundingClientRect().height ?? 0 }; });

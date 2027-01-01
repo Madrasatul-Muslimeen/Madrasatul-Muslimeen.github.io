@@ -5876,6 +5876,8 @@ export const BN = {
   "Assess Your Difficulty Level": "কতটা কঠিন লাগল, জানান",
   "{name} across the whole Quran": "পুরো কুরআনে {name}",
   "Explore it in the wheel": "চাকায় ঘুরে দেখুন",
+  "The chart could not load. Check your connection.": "চার্টটি লোড করা যায়নি। ইন্টারনেট সংযোগ দেখুন।",
+  "This Approach counts whole units only: a bar fills when you record that Surah, Juz or Hizb as a whole.": "এই পদ্ধতিতে শুধু পুরো একক গোনা হয়: কোনো সূরা, জুয বা হিযব পুরোটা রেকর্ড করলে তার দণ্ড ভরে।",
   "Tap a bar to see that one.": "কোনো দণ্ডে চাপ দিলে তার হিসাব দেখা যাবে।",
   "No tools for this Approach yet.": "এই পদ্ধতির জন্য এখনো কোনো উপকরণ নেই।",
   "Mushaf View": "মুসহাফ",
