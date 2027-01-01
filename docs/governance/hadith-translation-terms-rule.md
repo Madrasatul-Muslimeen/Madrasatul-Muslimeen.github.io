@@ -40,6 +40,10 @@ Built in the same display-time fold (`app/js/hadith-terms.js`), still never an e
 - Left as sourced: "a/an messenger of Allah", the title said to another prophet ("O Moses! You are Allah's Messenger", the intercession hadith), and about 20 source typos whose bracket never closes.
 - "lord" in small letters is folded like "Lord" (same Arabic test). A lord that is a person stays, checked by hand over the eight books: "our lord (sayyid)" and "the lord is Allah" (Abu Dawud 4806), the hadith that forbid a slave calling his master "my lord" (Abu Dawud 4975, Bukhari 2552, Muslim 5875-5877), "I am Thine Lord" (Muslim 6960) and "Jesus is her Lord" (Bukhari 5285). Plural "lords" stays.
 
+## 2 Jan 2027: titles that say themselves (v18.34)
+
+The Owner, asked whether older Hadith books should use the full title: "change, yes". The fold no longer needs the Arabic where the English itself says whom it means: a salutation after the title ((ﷺ), [SAW], "may peace be upon him"), "the Holy Prophet", or "Messenger / Apostle / Prophet of Allah". "Allaah" is read as "Allah". Still left as sourced: another prophet, "a Prophet", "Allah and His Messenger", a bare "the Prophet" with no salutation and no Prophet word in the Arabic. On the eight books: 58,000+ titles, 1,350 left.
+
 ## Companions' honorific (the Owner, 19 Dec 2026)
 
 When a translation names a Companion, write **(RA)** after the name in English and **(র.আ)** in Bangla. And the Arabic النبي is written **Nabi Sallallahu A'laihi Wa Sallam** (confirmed in the Musnad translation pilot, `docs/reports/2026-12-19-musnad-translation-pilot.md`). These bind the translations the Hadith module writes (drafts and pilots); sourced translations stay as sourced.
