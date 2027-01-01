@@ -261,8 +261,8 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     // Cards open and close from many places; whatever shows, hides or redraws a lent element is noticed here, once per frame.
     let due = 0;
     const lentSeen = new MutationObserver(() => { due ||= requestAnimationFrame(() => { due = 0; if (on) { label(); layout(); onChange(); } }); });
-    for (const el of Object.values(lent).flat()) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden", "class"] });
-    for (const el of Object.values(lent).flatMap((els) => els.flatMap((e) => [...e.querySelectorAll("[data-pcb-watch]")]))) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true });
+    for (const el of Object.values(lent).flat()) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden", "class", "data-mm-min"] });
+    for (const el of Object.values(lent).flatMap((els) => els.flatMap((e) => [...e.querySelectorAll("[data-pcb-watch]")]))) lentSeen.observe(el, { attributes: true, attributeFilter: ["hidden", "data-mm-min"], childList: true, subtree: true });
     // The strip moves without changing size when something above it appears late or grows (the madrasah's banner, a longer
     // header), so everything above it is watched too, or the blocks would stay where they were and cover the strip.
     const seen = new ResizeObserver(() => { if (on) layout(); });
