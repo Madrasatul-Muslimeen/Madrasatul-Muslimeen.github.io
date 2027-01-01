@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.27 on `main`** (1 Jan 2027, Sydney). On a computer a reading view chosen on the Approach Card opens beside it (QR Lead 43's #2288): the Approaches list folds to a bar at the top left, the card takes the middle and the reading opens on its right; only the blocks' places move, with their own kept widths. No Rules change. Next: the Owner's tidier Note block with a range or whole sūrah in Attach (QR Lead 44); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.28 on `main`** (1 Jan 2027, Sydney). A new Note opens at once (the Owner: "It takes ages to open the note"): one Note page is kept ready out of sight (`warmNewNote()`, got ready in Read on a PC and when an āyah's menu or card opens elsewhere), the Note opens for writing while it is being made, and the other Notes are read after it. No Rules change. Next: the tidier Note block with a range or whole sūrah in Attach, and ONE AYAH View in the middle of the bar (QR Lead 44); then the windows on a PC, W1 to W4, after the Owner approves the drawing; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

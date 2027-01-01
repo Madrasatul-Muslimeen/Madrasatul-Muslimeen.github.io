@@ -132,7 +132,7 @@ const SEED = `
   const used = ["updatePermanentNoteContent(", "createPermanentNote(", "createNoteSource(", "createNotePlacement(", "createNoteFolder(", "recordJournalEvidence("].filter((f) => src.includes(f));
   check("static: its writes are updatePermanentNoteContent, createPermanentNote, createNoteSource, createNotePlacement, createNoteFolder (and recordJournalEvidence)", used.length === 6, used.join(", "));
   const jm = fs.readFileSync("app/journey-map.html", "utf8");
-  check("static: Mapping My Journey's edit save goes through the outbox (online it is updatePermanentNoteContent as before)", /revise: \(\{ note, expectedRevisionId, title, bodyHtml \}\) => reviseKeepingOffline\(db, \{/.test(source("app/journey-map.html")) && jm.includes("reviseKeepingOffline"));
+  check("static: Mapping My Journey's edit save goes through the outbox (online it is updatePermanentNoteContent as before)", /revise: async \(\{ note, expectedRevisionId, title, bodyHtml \}\) => \{\s*await newNoteThere\(note\.noteId\);\s*return reviseKeepingOffline\(db, \{/.test(source("app/journey-map.html")) && jm.includes("reviseKeepingOffline"));
 }
 
 const browser = await chromium.launch();

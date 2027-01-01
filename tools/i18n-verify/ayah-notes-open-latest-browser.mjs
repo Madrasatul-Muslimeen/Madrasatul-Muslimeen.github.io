@@ -52,8 +52,8 @@ for (const [lang, width] of [["en", 320], ["en", 390], ["bn", 390], ["en", 768],
   // + New Note
   await openMenu(255);
   await page.evaluate(() => document.querySelector('#pageViewContainer .ayah-quick-wrap[data-unit-key="ayah:2:255"] [data-qm-note-add]')?.click());
-  await page.waitForFunction(() => { const w = document.getElementById("noteOpener"); return w && !w.hidden; }, null, { timeout: 8000 }).catch(() => {});
-  const nn = await page.evaluate(() => ({ opener: !!document.getElementById("noteOpener") && !document.getElementById("noteOpener").hidden, src: document.querySelector("#noteOpener iframe")?.getAttribute("src") ?? "" }));
+  await page.waitForFunction(() => { const w = document.getElementById("noteOpener"); return w && !w.hidden && /unit=/.test(w.querySelector("iframe")?.contentWindow.location.href ?? ""); }, null, { timeout: 8000 }).catch(() => {});
+  const nn = await page.evaluate(() => ({ opener: !!document.getElementById("noteOpener") && !document.getElementById("noteOpener").hidden, src: document.querySelector("#noteOpener iframe")?.contentWindow.location.href ?? "" })); // the page kept ready takes this address when it is used
   check(`${tag} "+ New Note" opens a blank Note on 2:255 through the shared Note opener`, nn.opener && /new=1/.test(nn.src) && /unit=ayah(%3A|:)2(%3A|:)255/.test(nn.src), JSON.stringify(nn));
   await page.evaluate(() => document.querySelector("#noteOpener .no-close")?.click());
   await page.waitForFunction(() => document.getElementById("noteOpener")?.hidden, null, { timeout: 8000 }).catch(() => {});

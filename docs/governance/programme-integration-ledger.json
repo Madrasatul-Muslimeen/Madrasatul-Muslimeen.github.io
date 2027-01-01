@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.27",
+    "version": "18.28",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10307,8 +10307,20 @@
     {
       "version": "18.27",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR Lead 43's #2288 (J199), the Owner's ask of 1 Jan 2027: on a computer, a reading view chosen on the Approach Card folds the Approaches list to a bar, puts the card in the middle and opens the reading on its right.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.28",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Owner's report of 1 Jan 2027: a Note took ages to open from the ONE AYAH View. Each press loaded a whole page, signed in again and read every Note beside the new one. A page is now kept ready and the other Notes are read after the new one is open.",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10317,8 +10329,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.28",
+  "nextUnallocated": "18.29",
   "nextUnallocatedNote": [
+    "v18.28 was allocated to a new Note opens at once, 2027-01-01.",
     "v18.27 was allocated to the Approach Card beside the reading on a computer, 2027-01-01.",
     "v18.26 was allocated to The wheel block no longer shakes on a computer, 2027-01-01.",
     "v18.25 was allocated to the Approach Card in the Owner's order, 2027-01-01.",

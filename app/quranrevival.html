@@ -10692,6 +10692,7 @@
     // (today's view); exploreAyahIdx is the Ayah level's position among the Surah's drawn units.
     let exploreSurahMode = "all"; // "all" | "one"
     let trayMod = null; // js/journey-tray.js, already on the page through account-card.js (J199 2d)
+    let noteWarmTimer = 0; // readyNotePage()
     let pcBlocks = null; // PCF MSA J199 (initPcBlocks, js/pc-blocks.js)
     let wheelPopupWin = null, explorePopupWin = null; // initPopupWindow() handles (audit14: refit() once the dock can be measured)
     let exploreAyahIdx = null;
@@ -13844,6 +13845,7 @@
       }
       if (view !== stageView) readNavPrevStage = stageView;
       stageView = view;
+      if (view === "read" && pcBlocks?.active()) readyNotePage(3000);
       if (view !== "explore") document.getElementById("kysBackRow")?.remove(); // "← Back to Know Your Status" belongs to Explore only
       const reading = view === "read";
       const exploring = view === "explore";
@@ -28455,6 +28457,7 @@
     }
 
     function openAyahActionSheet(ayahKey, half = null, intro = null) {
+      readyNotePage();
       closePageApproachCard(); // issue #325 -- mutually exclusive: same shared mount
       prefetchAyahFolderTree(); // "File in folder(s)" then usually opens with the folders already there
       ayahSheetIntro = intro; // PCF J26
@@ -31170,6 +31173,17 @@
     // over the page, which is never moved -- so closing it leaves the reader exactly where they were (decision 86).
     // -----------------------------------------------------------------------
     let noteOpenerMod = null;
+    /** The Owner, 1 Jan 2027 ("It takes ages to open the note when clicking from the ONE AYAH View"): a Note page is got ready, out of sight, when a Note
+        is likely: an āyah's ⋮ menu or card opened, or (on a PC) the reader settled in Read. Never at start-up (I9); it reads no Note. */
+    function readyNotePage(wait = 0) {
+      clearTimeout(noteWarmTimer);
+      noteWarmTimer = setTimeout(async () => {
+        if (!selectedPersonId || !activeTenantId) return;
+        try { noteOpenerMod ??= await import("./js/note-opener.js"); } catch { return; } // the press itself reports a failure
+        if (!noteOpenerMod.isNewNoteOpen()) noteOpenerMod.setNotePair(pcBlocks?.active() ? mapPair : "");
+        noteOpenerMod.warmNewNote();
+      }, wait);
+    }
     /** J199 2d: a Note that exists already, in block 3. */
     async function openNoteInBlock(note) {
       try { noteOpenerMod ??= await import("./js/note-opener.js"); }
@@ -31214,6 +31228,7 @@
     }
     async function syncMenuNoteState(unitKey, wrap) {
       if (!selectedPersonId) return;
+      readyNotePage();
       try {
         const { rows } = await lookupAyahNotes(unitKey).promise;
         const live = rows.filter((row) => row.note.status !== NOTE_STATUS.RETIRED);
