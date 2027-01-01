@@ -27,14 +27,14 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | done: `CLAUDE.md` 97,500 to 40,400 characters; lessons, file table and decisions moved to `docs/governance/` | tell the Owner, then the row leaves |
-| QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 161 | switched on again 1 Jan 19:00 UTC; QR reached v18.31 | add a keep-alive step to its workflow (ask the Owner: it is a push to the QR repository) |
+| Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | done (#2304): `CLAUDE.md` 97,500 to 40,400 characters | leaves once the Owner has seen the answer |
+| QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 161 | keep-alive added 2 Jan (the Owner: "Add the keep-alive"; QR PR 2); QR serves v18.33 | check once that a scheduled run shows `keep-alive` green, then the row leaves |
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 46 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260); the Owner's order v18.25 (#2286); the computer layout v18.27 (#2288) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
 | **The tidier Note block on a PC**, Attach takes a range or whole sūrah, "ONE AYAH View" in the middle of block 2's bar | QR Lead 46 | released v18.29 (#2293) | leaves once the Owner has seen it |
 | **Windows that stay on the screen, PC** (Owner, 1 Jan 2027) | Architect | W1 to W4 released v18.31 (blank block 2 fix v18.30) | leaves once the Owner has seen them |
 | Writing Sheet: a one-line floating bar | Architect 161 | released v18.32 (#2302) | leaves once the Owner has seen it |
-| The Note's tab words on a phone | Architect 161 | released v18.32 (#2303) | send the PCA its change notice, then the row leaves |
+| The Note's tab words on a phone | Architect 161 | released v18.32 (#2303); PCA change notice sent | leaves once the Owner has seen it |
 | The slow Note and the shaking wheel (Owner, 1 Jan 2027) | Architect | released: v18.28 (a page kept ready, `warmNewNote()`), v18.26 (`scrollbar-gutter`) | leaves once the Owner has seen them |
 | Mapping My Journey's first open on a slow phone (`heavy-account-speed` 2) | Architect 161 | v18.33: folder tree read beside the roster; English passes (3,380 ms), Bangla 4,075 ms against 3,700 | what is left is weight: Bangla catalogue 158 KB gzipped, `note-window.js` and friends 86 KB (would need to load after the tree); never raise the limit |
 | Mastery Wheel blocks | QR Lead 46 | released v18.13 (#2266); the Owner's own screenshots of 1 Jan 2027 show 15 to 28 and 31 to 46 marked, as asked; centred in v18.22 | leaves once the Owner has seen v18.22 |
