@@ -318,6 +318,20 @@ async function reading(edits = null, check = record) {
     s = await see();
     check(`${at}: a window under 1100 ends it`, !s.chip && s.nums === "132", s);
     await ctx.close();
+    // opened while already reading: the page stays after Back, and the places still go back
+    {
+      const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
+      const p = b.page; p.setDefaultTimeout(6000);
+      const tap = async (sel) => { await p.evaluate((x) => document.querySelector(x)?.click(), sel); await p.waitForTimeout(900); };
+      await tap('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="2"]'); await p.waitForTimeout(900);
+      await p.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await p.waitForTimeout(900);
+      await tap('.ac [data-ac-panel="action"][aria-expanded="false"]'); await tap('.ac [data-ac-act="go:mushaf"]');
+      await p.waitForSelector("#ayahCardBackPill [data-ayah-card-back]", { timeout: 20000 }); await p.waitForTimeout(500); // the view has opened, then its way back
+      await tap("#ayahCardBackPill [data-ayah-card-back]");
+      const n = await p.evaluate(() => ({ card: !!document.querySelector('[data-pcb="wheel"] .ac'), page: !!document.querySelector('[data-pcb="approaches"] #readView:not([hidden])'), chip: !document.querySelector("[data-pcb-list]").hidden, left: document.querySelector('[data-pcb="approaches"]').getBoundingClientRect().x < document.querySelector('[data-pcb="wheel"]').getBoundingClientRect().x }));
+      check(`${at}: over a page already open, Back still gives the usual places`, n.card && n.page && !n.chip && n.left, n);
+      await b.ctx.close();
+    }
     // a longer unit comes back as it was, by each way out
     for (const [way, go] of [["Back to the Approach Card", "#ayahCardBackPill [data-ayah-card-back]"], ["the reading's ←", act("approaches", "back")], ["the Approaches bar", "[data-pcb-list]"]]) {
       const b = await start({ w, h, lang, code: edits?.blocks ?? null, page: edits?.page ?? null });
@@ -765,7 +779,7 @@ if (process.argv.includes("--prove")) {
     for (const [name, key, src, from, to, want] of [
       ["the card is not put in the block", "page", PAGE, 'pcBlocks?.cover("wheel") ?? null', "null", "card en 1366: a slice"],
       ["the list keeps the old language", "page", PAGE, "pcBlocks.relayout(); renderReadContents();", "", "card en 1366: a language change"],
-      ["the wheel is not given back", "blocks", SRC, "    c.remove(); if (on)", "    if (on)", "card en 1366: Back gives"],
+      ["the wheel is not given back", "blocks", SRC, "c.remove(); if (id", "if (id", "card en 1366: Back gives"],
     ]) {
       const failed = []; if (src.split(from).length !== 2) failed.push("ANCHOR"); else await approachCard({ [key]: src.replace(from, () => to) }, (n, ok) => { if (!ok) failed.push(n); }).catch(() => failed.push("stopped early"));
       const hit = failed.some((f) => f.startsWith(want)); console.log(`  ${hit ? "PROVEN  " : "UNPROVEN"}  ${name} -> ${failed.slice(0, 2).join(" | ")}`); if (!hit) bad++;
