@@ -24,6 +24,11 @@
 // own window (`winOf`) -- the same frame as a block (title bar, ← ⛶ – ✕, eight handles) with the act laid on it, so no act (or its
 // frame) is ever moved in the page. The Approach Card coming into block 3 sends the act there into a window too.
 //
+// W3 (the Owner, 1 Jan 2027: "Enable all opened blocks/windows for organised views (cascade, tiled, etc.)" and "a button for all
+// opened windows to go back to their original standard size"): the Windows menu tiles, sets side by side, stacks or cascades every
+// block and window that is open and unfolded (`arrangeRects`); a folded or closed one is left as it is. "Standard size" puts all open
+// ones back in their opening sizes and places; it opens nothing that was closed (↺ Reset layout does that).
+//
 // A block is in its place ("dock"), popped out ("float"), collapsed ("min") or closed ("closed", the Owner, 1 Jan 2027:
 // "Enable a cross button in all blocks"; the Windows menu of the strip brings it back); any one may also fill the window
 // (`full`, for this visit only). Blocks in their places share the room of those that are not. Sizes and places are kept per device.
@@ -71,6 +76,7 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-menu button { display: flex; align-items: center; gap: 0.5rem; width: 100%; min-height: 40px; padding: 0.25rem 0.9rem; border: 0; background: transparent; color: inherit; font: 600 0.9rem 'Inter', system-ui, sans-serif; text-align: start; cursor: pointer; overflow-wrap: anywhere; }
 .pcb-menu button:hover, .pcb-menu button:focus-visible { background: rgba(201,162,75,0.22); outline: 2px solid #b8892b; outline-offset: -2px; }
 .pcb-menu button > .pcb-tick { flex: 0 0 1rem; }
+.pcb-menu hr { margin: 0.3rem 0; border: 0; border-top: 1px solid #C9A24B; }
 .pcb-none { margin: 2rem 1rem; text-align: center; color: var(--card-text-muted); font: 0.95rem 'Inter', system-ui, sans-serif; }
 .pcb-none[hidden] { display: none; }
 .pcb-block[data-mode="closed"] { display: none; }
@@ -217,6 +223,32 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
     left = left.filter((id) => !short.includes(id));
     if (!left.length) return out;
   }
+}
+
+/**
+ * Where the n windows of an arrangement go inside `area` ({ left, top, w, h }), none narrower than its own `minW`. Where they cannot
+ * all fit side by side (or one above the other), they are spread evenly and lie over each other, never off the area.
+ */
+export function arrangeRects(kind, minW, area) {
+  const n = minW.length, idx = minW.map((_, i) => i);
+  const along = (total, mins) => {
+    const room = total - GAP * (mins.length - 1), keys = mins.map((_, i) => i);
+    const share = shareRoom(keys, Object.fromEntries(keys.map((i) => [i, 1])), room, Object.fromEntries(keys.map((i) => [i, mins[i]])));
+    const size = keys.map((i) => Math.min(total, Math.max(mins[i], share[i])));
+    const fits = size.reduce((a, b) => a + b, 0) <= room + 1;
+    let at = 0;
+    return size.map((z, i) => { const p = fits ? at : mins.length > 1 ? (i * (total - z)) / (mins.length - 1) : 0; at += z + GAP; return [p, z]; });
+  };
+  const box = (x, w, y, h) => ({ x: Math.round(area.left + x), y: Math.round(area.top + y), w: Math.round(w), h: Math.round(h) });
+  if (kind === "side") return along(area.w, minW).map(([x, w]) => box(x, w, 0, area.h));
+  if (kind === "stack") return along(area.h, minW.map(() => MIN_H)).map(([y, h]) => box(0, area.w, y, h));
+  if (kind === "cascade") {
+    const h = Math.max(MIN_H, Math.min(area.h * 0.8, area.h - BAR * (n - 1)));
+    return idx.map((i) => { const w = Math.min(area.w, Math.max(minW[i], area.w * 0.55)); return box(Math.min(32 * i, area.w - w), w, Math.min(BAR * i, Math.max(0, area.h - h)), h); });
+  }
+  const cols = Math.min(Math.ceil(Math.sqrt(n)), Math.max(1, Math.floor((area.w + GAP) / (Math.max(...minW) + GAP))));
+  const rows = along(area.h, Array(Math.ceil(n / cols)).fill(MIN_H));
+  return idx.map((i) => { const r = Math.floor(i / cols), first = r * cols, [x, w] = along(area.w, minW.slice(first, first + cols))[i - first]; return box(x, w, rows[r][0], rows[r][1]); });
 }
 
 /**
@@ -410,7 +442,27 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   /** Puts a closed block back where it was. The caller draws. */
   function reopen(id) { const b = state.blocks[id]; if (b.mode !== "closed") return false; b.mode = b.back === "float" && b.rect ? "float" : "dock"; save(); return true; }
 
-  // ---- the strip's Windows menu: every block and open act, to bring one back or to the front ----
+  // ---- W3: every open window arranged at once, or put back ----
+  function arrange(kind) {
+    full = null;
+    const ids = allIds().filter((id) => !["min", "closed"].includes(state.blocks[id].mode));
+    if (!ids.length) return label(), layout();
+    if (kind === "cascade") ids.sort((a, b) => order.indexOf(a) - order.indexOf(b)); // the one in front ends the cascade, on top
+    const a = room(), rects = arrangeRects(kind, ids.map((id) => MIN_W[id] ?? WIN_W), { left: a.left, top: a.top, w: a.right - a.left, h: a.bottom - a.top });
+    ids.forEach((id, i) => { Object.assign(state.blocks[id], { mode: "float", back: "float", rect: rects[i] }); });
+    // Where they cannot all fit, each later one lies over the one before it, so every title bar stays in sight.
+    order = [...order.filter((x) => !ids.includes(x)), ...ids];
+    label(); layout(); save();
+  }
+  function standard() {
+    const fresh = freshState(), folded = IDS.filter((id) => state.blocks[id].mode === "min");
+    Object.assign(state, { cols: fresh.cols, pageCols: fresh.pageCols, mapCols: fresh.mapCols, splitCols: { ...SPLIT_COLS } });
+    for (const id of IDS) Object.assign(state.blocks[id], { mode: state.blocks[id].mode === "closed" ? "closed" : "dock", back: "dock", rect: null });
+    winIds.forEach((id, i) => Object.assign(state.blocks[id], { mode: "float", back: "float", rect: winRect(i) }));
+    full = null; label(); layout(); folded.forEach(giveScroll); save();
+  }
+
+  // ---- the strip's Windows menu: every block and open act, to bring one back or to the front; then the arrangements ----
   function watchMenu(button, menu) {
     const shut = (focus) => { if (menu.hidden) return; menu.hidden = true; button.setAttribute("aria-expanded", "false"); if (focus) button.focus({ preventScroll: true }); };
     const open = () => {
@@ -421,13 +473,19 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
         parts[id].title.focus({ preventScroll: true });
       } }));
       for (const el of actEls()) items.push({ text: actTitle(el), on: true, go: () => { const id = blockOf(el); reopen(id); if (state.blocks[id].mode === "min") toggleMin(id); front(el); parts[blockOf(el)].el.querySelector('[data-pcb-do="back"]').focus({ preventScroll: true }); } });
-      menu.replaceChildren(...items.map((item) => {
-        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitemcheckbox"); b.setAttribute("aria-checked", String(item.on)); b.tabIndex = -1;
+      const entry = (item) => {
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", item.on === undefined ? "menuitem" : "menuitemcheckbox"); b.tabIndex = -1;
+        if (item.on !== undefined) b.setAttribute("aria-checked", String(item.on));
+        if (item.act) b.dataset.pcbArrange = item.act;
         const tick = document.createElement("span"); tick.className = "pcb-tick"; tick.setAttribute("aria-hidden", "true"); tick.textContent = item.on ? "✓" : "";
         const name = document.createElement("span"); name.textContent = item.text;
         b.append(tick, name); b.addEventListener("click", () => { shut(false); item.go(); });
         return b;
-      }));
+      };
+      const line = document.createElement("hr"); line.setAttribute("role", "separator");
+      const views = [["tile", t("Tile")], ["side", t("Side by side")], ["stack", t("Stacked")], ["cascade", t("Cascade")], ["standard", t("Standard size")]]
+        .map(([act, text]) => ({ act, text, go: () => { if (act === "standard") standard(); else arrange(act); button.focus({ preventScroll: true }); } }));
+      menu.replaceChildren(...items.map(entry), line, ...views.map(entry));
       menu.hidden = false; button.setAttribute("aria-expanded", "true");
       const r = button.getBoundingClientRect();
       menu.style.top = `${Math.round(r.bottom + 4)}px`; menu.style.left = `${Math.round(Math.max(8, Math.min(r.left, innerWidth - menu.offsetWidth - 8)))}px`;
@@ -435,7 +493,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     };
     button.addEventListener("click", () => (menu.hidden ? open() : shut(true)));
     menu.addEventListener("keydown", (e) => {
-      const list = [...menu.children], at = list.indexOf(document.activeElement);
+      const list = [...menu.querySelectorAll("button")], at = list.indexOf(document.activeElement);
       const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: list.length - 1 }[e.key];
       if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(true); }
       else if (e.key === "Tab") shut(true);

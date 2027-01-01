@@ -147,9 +147,9 @@ async function several(code = null, check = record) {
     check(`${at}: pressing the name brings it back`, !!s.sheet && s.frames.find((f) => f.id === sh).mode === "float", s);
     // the Windows menu lists each open window; Enter on one brings it forward
     await page.focus("[data-pcb-windows]"); await page.keyboard.press("Enter"); await page.waitForTimeout(300);
-    const items = await page.evaluate(() => [...document.querySelectorAll(".pcb-menu button")].map((b) => b.textContent));
+    const items = await page.evaluate(() => [...document.querySelectorAll(".pcb-menu [role=menuitemcheckbox]")].map((b) => b.textContent));
     check(`${at}: Windows lists the blocks and both open windows`, items.length === 5, items);
-    await page.keyboard.press("End"); await page.keyboard.press("Enter"); await page.waitForTimeout(500); s = await state();
+    await page.keyboard.press("End"); for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowUp"); await page.keyboard.press("Enter"); // W3: five arrangements follow the list await page.waitForTimeout(500); s = await state();
     check(`${at}: and an entry gives that window the focus`, !!s.focus && s.frames.some((f) => f.id === s.focus), s.focus);
     // an unsaved note: ✕ on its window is the note's own close
     await page.evaluate(() => document.querySelector("#noteOpener .no-close").addEventListener("click", () => { window.__ownClose = (window.__ownClose ?? 0) + 1; }, true));
@@ -167,7 +167,77 @@ async function several(code = null, check = record) {
   }
 }
 
-if (!process.argv.includes("--prove")) { await run(); await several(); }
+// W3: "Enable all opened blocks/windows for organised views (cascade, tiled, etc.)" and "a button for all opened windows to go back
+// to their original standard size".
+async function views(code = null, check = record) {
+  for (const [w, h, lang] of code ? [[1366, 768, "en"]] : [[1366, 768, "en"], [1100, 700, "bn"], [1920, 1080, "en"]]) {
+    const at = `W3 ${lang} ${w}`;
+    const { ctx, page } = await start({ w, h, lang, code });
+    page.setDefaultTimeout(8000);
+    const errors = []; page.on("pageerror", (e) => errors.push(e.message));
+    const press = async (sel) => { await page.evaluate((q) => document.querySelector(q).click(), sel); await page.waitForTimeout(700); };
+    const pick = async (act) => { await page.click("[data-pcb-windows]"); await page.click(`[data-pcb-arrange="${act}"]`); await page.waitForTimeout(700); };
+    const state = () => page.evaluate(() => {
+      const rect = (e) => { const r = e.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), r: Math.round(r.right), b: Math.round(r.bottom) }; };
+      const all = [...document.querySelectorAll(".pcb-block")].map((e) => ({ id: e.dataset.pcb, mode: e.dataset.mode, shown: e.getClientRects().length > 0, ...rect(e),
+        z: Number(getComputedStyle(e).zIndex), bar: (() => { const b = e.querySelector(".pcb-bar").getBoundingClientRect(), hit = document.elementFromPoint(b.x + 12, b.y + 4); return !!hit && e.contains(hit); })() }));
+      // each act lies inside the body of one block or window
+      const acts = ["#noteOpener", "#writingSheet"].map((q) => document.querySelector(q)).filter((e) => e && e.getClientRects().length).map((e) => { const r = rect(e); return [...document.querySelectorAll(".pcb-block")].some((b) => { const k = rect(b.querySelector(".pcb-body")); return Math.abs(k.x + 8 - r.x) <= 2 && Math.abs(k.y - r.y) <= 2 && Math.abs(k.w - 16 - r.w) <= 3; }); });
+      return { all, acts, top: document.querySelector(".pcb-strip").getBoundingClientRect().bottom, floor: document.getElementById("dock").getBoundingClientRect().top, vw: innerWidth, mark: document.querySelector("#noteOpener iframe")?.contentWindow.__mark ?? 0, sideways: document.documentElement.scrollWidth - innerWidth };
+    });
+    const first = await state();
+    // two splitters moved, so "standard" has something to put back
+    const edge = first.all.find((b) => b.id === "surah");
+    await page.mouse.move(edge.r - 3, edge.y + 200); await page.mouse.down(); await page.mouse.move(edge.r + 57, edge.y + 200, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(300);
+    await press("#tabNoteBtn"); await page.waitForSelector("#noteOpener:not([hidden])"); await page.waitForTimeout(1500);
+    await page.evaluate(() => { document.querySelector("#noteOpener iframe").contentWindow.__mark = 5; });
+    await press("#tabWritingBtn"); await page.waitForSelector("#writingSheet"); await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelector('[data-pcb="approaches"] .ways-list [data-key]').click()); await page.waitForTimeout(900);
+    await page.click("[data-pcb-windows]"); await page.waitForTimeout(250);
+    const entries = await page.evaluate(() => [...document.querySelectorAll(".pcb-menu [role=menuitem]")].map((b) => { const r = b.getBoundingClientRect(), m = b.parentElement; return { t: b.textContent, h: Math.round(r.height), in: r.right <= innerWidth && r.left >= 0 && m.getBoundingClientRect().bottom <= innerHeight }; }));
+    if (SHOTS && !code) await page.screenshot({ path: `${SHOTS}/w3-menu-${lang}-${w}.png` });
+    check(`${at}: Windows offers Tile, Side by side, Stacked, Cascade and Standard size, 40px rows on screen`, entries.length === 5 && entries.every((e) => e.h >= 40 && e.in && e.t.length > 2) && (lang === "bn" ? entries.every((e) => /[ঀ-৿]/.test(e.t)) : entries.map((e) => e.t).join("|") === "Tile|Side by side|Stacked|Cascade|Standard size"), entries);
+    await page.keyboard.press("Escape");
+    const inArea = (s) => s.all.every((b) => b.x >= 0 && b.r <= s.vw && b.y >= s.top - 1 && b.b <= s.floor + 1);
+    const over = (a, b) => Math.min(a.r, b.r) - Math.max(a.x, b.x) > 1 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 1;
+    const clear = (list) => list.every((a, i) => list.slice(i + 1).every((b) => !over(a, b)));
+    const shot = async (n) => { if (SHOTS && !code) await page.screenshot({ path: `${SHOTS}/w3-${n}-${lang}-${w}.png` }); };
+    await pick("tile"); let s = await state(); await shot("tile");
+    check(`${at}: Tile lays all five out on the screen`, s.all.length === 5 && inArea(s) && s.all.every((b) => b.shown && b.mode === "float") && s.sideways <= 0, s);
+    // 1100x700 has room for two columns of 180px-high windows, not for three rows of them: there they may overlap, bars in sight.
+    check(`${at}: tiled windows ${w < 1200 ? "keep every title bar in reach" : "do not cover one another"}`, w < 1200 ? s.all.every((b) => b.bar) : clear(s.all), s.all);
+    check(`${at}: the acts go with their windows and the note is not loaded again`, s.acts.length === 2 && s.acts.every(Boolean) && s.mark === 5, [s.acts, s.mark]);
+    await pick("side"); s = await state(); await shot("side");
+    const xs = s.all.map((b) => b.x);
+    check(`${at}: Side by side: one height, one top, left to right`, inArea(s) && new Set(s.all.map((b) => b.y)).size === 1 && new Set(s.all.map((b) => b.h)).size === 1 && new Set(xs).size === 5 && s.all.every((b) => b.bar), s.all);
+    await pick("stack"); s = await state(); await shot("stack");
+    check(`${at}: Stacked: full width, one above another`, inArea(s) && s.all.every((b) => b.w === s.all[0].w && b.x === s.all[0].x) && s.all[0].w > w - 60 && new Set(s.all.map((b) => b.y)).size === 5 && s.all.every((b) => b.bar), s.all);
+    await pick("cascade"); s = await state(); await shot("cascade");
+    const by = [...s.all].sort((a, b) => a.z - b.z);
+    check(`${at}: Cascade: each a step down and right of the one under it, every title bar in reach`, inArea(s) && by.every((b, i) => !i || (b.x > by[i - 1].x && b.y > by[i - 1].y)) && s.all.every((b) => b.bar), by);
+    check(`${at}: the acts still lie in their windows`, s.acts.every(Boolean) && s.mark === 5, [s.acts, s.mark]);
+    // folded and closed ones are left as they are
+    await page.click('[data-pcb="surah"] [data-pcb-do="min"]'); await page.waitForTimeout(400);
+    await pick("tile"); s = await state();
+    check(`${at}: a folded one stays folded`, s.all.find((b) => b.id === "surah").mode === "min" && s.all.filter((b) => b.mode === "float").length === 4 && clear(s.all.filter((b) => b.mode === "float")), s.all);
+    await pick("standard"); s = await state(); await shot("standard");
+    const blocks = s.all.filter((b) => !b.id.startsWith("win")), wins = s.all.filter((b) => b.id.startsWith("win"));
+    check(`${at}: Standard size puts the three blocks back where and as wide as they opened`, blocks.every((b) => { const f = first.all.find((x) => x.id === b.id); return b.mode === "dock" && Math.abs(b.x - f.x) <= 1 && Math.abs(b.w - f.w) <= 1 && Math.abs(b.y - f.y) <= 1 && Math.abs(b.h - f.h) <= 1; }), [first.all, blocks]);
+    check(`${at}: and the two windows their opening size, on screen`, wins.length === 2 && wins.every((b) => b.mode === "float" && b.w === wins[0].w && b.h === wins[0].h) && inArea(s) && s.acts.every(Boolean) && s.mark === 5, wins);
+    // a closed block is not opened by either
+    await press('[data-pcb="surah"] [data-pcb-do="close"]'); await pick("tile"); await pick("standard"); s = await state();
+    check(`${at}: a closed block stays closed`, !s.all.find((b) => b.id === "surah").shown, s.all);
+    // the arrangement of the blocks is kept over a reload
+    await pick("stack"); const before = (await state()).all.filter((b) => b.id === "approaches" || b.id === "wheel");
+    await page.reload(); await page.waitForSelector('[data-pcb="wheel"]', { timeout: 20000 }); await page.waitForTimeout(1500);
+    const after = (await state()).all.filter((b) => b.id === "approaches" || b.id === "wheel");
+    check(`${at}: an arrangement of the blocks is kept after a reload`, after.length === 2 && after.every((b, i) => b.mode === "float" && Math.abs(b.y - before[i].y) <= 2 && Math.abs(b.w - before[i].w) <= 2), [before, after]);
+    check(`${at}: no page errors`, errors.length === 0, errors);
+    await ctx.close();
+  }
+}
+
+if (!process.argv.includes("--prove")) { await run(); await several(); await views(); }
 else {
   const edits2 = [
     ["the second act covers the first", "if (!spec.block && (piles.wheel.length || winIds.length)) openWin(el); else", "", "a second thing opens in a window"],
@@ -178,6 +248,21 @@ else {
     if (!SRC.includes(a)) { record(`prove: ${name} anchor`, false, a); continue; }
     const saved = [passed, failed]; passed = 0; failed = [];
     await several(SRC.replace(a, b), record).catch((e) => failed.push(`threw: ${e.message.slice(0, 80)}`));
+    const got = [...failed]; [passed, failed] = saved;
+    record(`prove: ${name} is caught`, got.some((n) => n.includes(want) || n.startsWith("threw")), got);
+  }
+  const edits3 = [
+    ["windows are left out of an arrangement", "const ids = allIds().filter(", "const ids = [...IDS].filter(", "tiled windows do not cover"],
+    ["a folded one is opened by Tile", '!["min", "closed"].includes', '!["closed"].includes', "a folded one stays folded"],
+    ["Side by side stacks", 'if (kind === "side") return', 'if (kind === "nothing") return', "Side by side"],
+    ["Standard size keeps the moved widths", "Object.assign(state, { cols: fresh.cols, ", "Object.assign(state, { ", "Standard size puts the three blocks back"],
+    ["a press order is kept, so an overlapped bar hides", "order = [...order.filter((x) => !ids.includes(x)), ...ids];", "", "Side by side"],
+    ["Standard size opens a closed block", 'mode: state.blocks[id].mode === "closed" ? "closed" : "dock"', 'mode: "dock"', "a closed block stays closed"],
+  ];
+  for (const [name, a, b, want] of edits3) {
+    if (!SRC.includes(a)) { record(`prove: ${name} anchor`, false, a); continue; }
+    const saved = [passed, failed]; passed = 0; failed = [];
+    await views(SRC.replace(a, b), record).catch((e) => failed.push(`threw: ${e.message.slice(0, 80)}`));
     const got = [...failed]; [passed, failed] = saved;
     record(`prove: ${name} is caught`, got.some((n) => n.includes(want) || n.startsWith("threw")), got);
   }
