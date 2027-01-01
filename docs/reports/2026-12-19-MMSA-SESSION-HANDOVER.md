@@ -27,6 +27,10 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
+| Approach Card "Why this approach?" (Owner, 2 Jan; verbatim in `docs/reports/2027-01-02-ac-why-this-approach-owner-brief.md`) | QR Lead 49 | relayed by Architect 163 | build; Architect reviews and releases; stop if saving the Admin's edits needs a Rules change |
+| Asmaul Husna description drafts | Owner | released v18.36 (#2316), live on MSA and QR | leaves once seen; ABR: members can read the raw draft text (a Rules choice); Owner's draft questions are in #2313's ABR comment |
+| J195 stage 4 (#2315) | Architect 163 | measured clean on v18.36 | release as v18.37 once the Owner agrees to the one extra settings read on each signed-in page |
+| `behaviour.mjs` red on main (9 lines and a timeout at line 1627), seen 2 Jan | Architect | not traced | trace before calling it old |
 | Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | done (#2304): `CLAUDE.md` 97,500 to 40,400 characters | leaves once the Owner has seen the answer |
 | QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 161 | keep-alive added 2 Jan (the Owner: "Add the keep-alive"; QR PR 2); QR serves v18.33 | check once that a scheduled run shows `keep-alive` green, then the row leaves |
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 46 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260); the Owner's order v18.25 (#2286); the computer layout v18.27 (#2288) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
