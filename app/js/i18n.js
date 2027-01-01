@@ -35,6 +35,10 @@
 // I2: no Firebase, no DOM ownership beyond the one explicit call.
 
 import { getAppLang } from "./prefs.js";
+import { TITLES_CACHE_KEY, setTitleSettings, applyTitles, restoreTitles } from "./titles.js";
+
+// J195: the Owner's titles as this device last read them, before anything draws (titles-refresh.js reads the newest).
+try { setTitleSettings(JSON.parse(localStorage.getItem(TITLES_CACHE_KEY) || "null")); } catch { /* storage off: the app's words */ }
 
 // LOAD SPEED (25 Sep 2026, issue #272) -- bn.js is ~63KB compressed (the
 // Bangla catalogue plus its two name tables) and used to be a plain static
@@ -238,6 +242,7 @@ let documentTitleOriginal = "";
 export function translateStatic(root = document.body) {
   if (!root) return 0;
   let changed = 0;
+  restoreTitles(root);
 
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
@@ -296,5 +301,6 @@ export function translateStatic(root = document.body) {
   // Lets CSS pick a Bengali-capable font stack for the whole document, and
   // tells the browser (and any screen reader) what language it is reading.
   document.documentElement.lang = getAppLang();
+  applyTitles(root, getAppLang());
   return changed;
 }
