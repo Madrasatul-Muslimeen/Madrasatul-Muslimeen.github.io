@@ -355,14 +355,15 @@ async function reading(edits = null, check = record) {
       await p.waitForSelector("#noteOpener:not([hidden])");
       await p.waitForFunction(() => document.querySelector("#noteOpener iframe").contentDocument?.querySelector("[data-edit-body]"), null, { timeout: 20000 }).catch(() => {});
       await p.evaluate(() => { const d = document.querySelector("#noteOpener iframe").contentWindow; d.__mark = 7; const t = d.document.querySelector("[data-edit-body]"); t.focus(); d.document.execCommand("insertText", false, "Bismillah typed"); });
-      const note = () => p.evaluate(() => { const n = document.getElementById("noteOpener"), d = n.querySelector("iframe").contentWindow, r = n.getBoundingClientRect(), c = document.querySelector('[data-pcb="wheel"] .pcb-body').getBoundingClientRect();
+      const note = () => p.evaluate(() => { const n = document.getElementById("noteOpener"), d = n.querySelector("iframe").contentWindow, r = n.getBoundingClientRect(), c = (document.querySelector('.pcb-block[data-win] .pcb-body') ?? document.querySelector('[data-pcb="wheel"] .pcb-body')).getBoundingClientRect();
         return { open: !n.hidden && r.width > 0, mark: d.__mark ?? 0, text: !!d.document.querySelector("[data-edit-body]")?.textContent.includes("Bismillah typed"), over: Math.abs(r.x - c.x) <= 10 && Math.abs(r.right - c.right) <= 10, x: Math.round(r.x), place: document.querySelector('[data-pcb="wheel"] .pcb-num').textContent.replace(/[০-৯]/g, (z) => "০১২৩৪৫৬৭৮৯".indexOf(z)) }; });
       await tap('.ac [data-ac-act="go:read"]'); await p.waitForTimeout(700);
       const during = await note();
-      check(`${at}: an open Note keeps its words and moves with block 3 to place 2`, during.open && during.mark === 7 && during.text && during.over && during.place === "2", during);
+      // W2 (the Owner, 1 Jan 2027): with the card in block 3 the Note is in a window of its own, so it stays put while block 3 changes place.
+      check(`${at}: an open Note keeps its words in its own window while block 3 moves to place 2`, during.open && during.mark === 7 && during.text && during.over && during.place === "2", during);
       await tap("[data-pcb-list]");
       const after = await note();
-      check(`${at}: and again when the places go back`, after.open && after.mark === 7 && after.text && after.over && after.place === "3", after);
+      check(`${at}: and again when the places go back`, after.open && after.mark === 7 && after.text && after.over && after.x === during.x && after.place === "3", after);
       await b.ctx.close();
     }
   }
@@ -469,18 +470,21 @@ async function actions(edits = null, check = record) {
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     const shot = async (n) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/pcb3-${n}-${lang}-${w}.png` }); };
     const see = (sel) => page.evaluate((q) => {
-      const B = (id) => document.querySelector(`[data-pcb="${id}"]`), e = document.querySelector(q), r = e?.getBoundingClientRect(), b = B("wheel").querySelector(".pcb-body").getBoundingClientRect(), back = B("wheel").querySelector('[data-pcb-do="back"]');
+      // W2: an act lies in block 3 or in a window of its own; `frame` is whichever holds it, and every measure below is against it.
+      const B = (id) => document.querySelector(`[data-pcb="${id}"]`), e = document.querySelector(q), r = e?.getBoundingClientRect();
+      const frame = [...document.querySelectorAll(".pcb-block[data-win]")].find((w) => { const k = w.querySelector(".pcb-body").getBoundingClientRect(); return !!r && Math.abs(k.y - r.y) <= 2 && Math.abs(k.x + 8 - r.x) <= 3; }) ?? B("wheel");
+      const b = frame.querySelector(".pcb-body").getBoundingClientRect(), back = frame.querySelector('[data-pcb-do="back"]');
       const vis = (n) => !!n && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden";
       const front = (n) => { const k = n?.getBoundingClientRect(); const hit = k && document.elementFromPoint(k.x + k.width / 2, k.y + k.height / 2); return !!hit && n.contains(hit); };
       const cut = vis(e) ? [...e.querySelectorAll("button, select, input")].filter((x) => { const k = x.getBoundingClientRect(); return k.width > 0 && getComputedStyle(x).visibility !== "hidden" && (k.left < r.left - 1 || k.right > r.right + 1); }).map((x) => x.textContent.slice(0, 20)) : [];
       const kids = vis(e) ? [...e.querySelectorAll(".ws-row1 button, .ws-row2 button, .ws-row2 select, .rnp-bar > *")].filter((x) => x.getClientRects().length).map((x) => x.getBoundingClientRect()) : [];
       const lap = kids.some((a, i) => kids.some((c, j) => j > i && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1));
       return { on: document.body.classList.contains("pc-blocks"), shown: vis(e), front: front(e), fits: !!r && r.left >= b.left && r.right <= b.right && r.left - b.left <= 10 && b.right - r.right <= 10 && Math.abs(r.top - b.top) <= 1 && b.bottom - r.bottom <= 10 && r.bottom <= b.bottom,
-        rect: r && [r.x, r.y, r.width, r.height].map(Math.round), body: [b.x, b.y, b.width, b.height].map(Math.round), title: B("wheel").querySelector(".pcb-title").textContent, back: vis(back) && front(back) ? back.title : "", ownBar: [...(e?.querySelectorAll(".no-bar, .no-close, .rnp-close, .rnp-back, [data-ws='close'], .mm-min-btn, .mm-full-btn, .no-h, .rnp-win-h") ?? [])].filter(vis).length,
+        rect: r && [r.x, r.y, r.width, r.height].map(Math.round), body: [b.x, b.y, b.width, b.height].map(Math.round), title: frame.querySelector(".pcb-title").textContent, frame: frame.dataset.pcb, win: frame.hasAttribute("data-win"), wins: document.querySelectorAll(".pcb-block[data-win]").length, back: vis(back) && front(back) ? back.title : "", ownBar: [...(e?.querySelectorAll(".no-bar, .no-close, .rnp-close, .rnp-back, [data-ws='close'], .mm-min-btn, .mm-full-btn, .no-h, .rnp-win-h") ?? [])].filter(vis).length,
         cut, lap, wheel: Math.round(document.querySelector("#wheelContainer svg")?.getBoundingClientRect().width ?? 0), wheelSeen: vis(document.querySelector("#wheelContainer svg")), list: vis(B("surah").querySelector(".rc-row")), view: B("approaches").dataset.view, blocks: ["surah", "approaches"].every((i) => B(i).dataset.mode === "dock"), sideways: document.documentElement.scrollWidth - innerWidth };
     }, sel);
     const press = (sel) => page.evaluate((q) => document.querySelector(q).click(), sel);
-    const back = async () => { await page.click(act("wheel", "back")); await page.waitForTimeout(500); };
+    const back = async (of = null) => { await page.click(act(of?.frame ?? "wheel", "back")); await page.waitForTimeout(500); };
     const W = { en: { wheel: "Back to the wheel", card: "Back to the Approach Card" }, bn: { wheel: "চাকায় ফিরে যান", card: "পদ্ধতি কার্ডে ফিরুন" } }[lang];
     const NOTE = "#noteOpener", SHEET = "#writingSheet", PANE = "#readNotePane", POSTER = "#pcPoster";
     const first = await see(NOTE);
@@ -505,28 +509,29 @@ async function actions(edits = null, check = record) {
     await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]'); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"] #readView:not([hidden]) [data-ayah-marker]')); await page.waitForTimeout(500);
     s = await see(NOTE); check(`${at}: a surah opens in block 2 and the Note stays`, s.view === "page" && s.shown && s.fits, s); await kept("a surah opened");
     await page.click(act("approaches", "back")); await page.waitForTimeout(400);
-    // the Approach Card over the Note, and back
+    // the Approach Card takes block 3 and the Note steps out to a window of its own, both in sight (W2, the Owner, 1 Jan 2027)
     await page.evaluate(() => document.querySelector('[data-pcb="approaches"] .ways-list [data-key]').click()); await page.waitForTimeout(500);
-    s = await see('[data-pcb="wheel"] .ac'); check(`${at}: an Approach chosen now opens its card over the Note`, s.shown && s.front && s.back === "" && !(await see(NOTE)).shown, s);
+    s = await see('[data-pcb="wheel"] .ac'); const aside = await see(NOTE);
+    check(`${at}: an Approach chosen now opens its card in block 3 and the Note moves to its own window`, s.shown && s.front && s.back === "" && aside.shown && aside.front && aside.win && aside.fits && aside.wins === 1, [s, aside]);
     await press('.ac [data-ac-act="leave"]'); await page.waitForTimeout(500); await kept("the card's Back");
-    // the Writing sheet over the Note
+    // the Writing sheet opens beside the Note's window, in a window of its own
     await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForFunction(() => document.querySelector("#writingSheet .ws-page canvas")); await page.waitForTimeout(700);
     s = await see(SHEET); await shot("writing");
-    check(`${at}: Writing opens in block 3, over the Note, nothing cut or overlapping`, s.shown && s.front && s.fits && s.cut.length === 0 && !s.lap && s.ownBar === 0 && s.list && s.back.length > 3 && s.back !== W.wheel && !(await see(NOTE)).shown, s);
-    await back(); await kept("← from the Writing sheet");
+    check(`${at}: Writing opens in a window of its own, in front, nothing cut or overlapping`, s.shown && s.front && s.win && s.wins === 2 && s.fits && s.cut.length === 0 && !s.lap && s.ownBar === 0 && s.list && !!s.back && (await see(NOTE)).shown, s);
+    await back(s); await kept("← from the Writing sheet");
     // Explore and back: the Note steps aside, and returns
     await press("#tabExploreBtn"); await page.waitForTimeout(500);
     const ex = await page.evaluate(() => ({ on: document.body.classList.contains("pc-blocks"), note: document.getElementById("noteOpener").getClientRects().length }));
     await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(700);
     check(`${at}: on another screen the Note steps aside`, !ex.on && ex.note === 0, ex); await kept("back from Explore");
     // Esc in block 3
-    await page.focus(act("wheel", "back")); await page.keyboard.press("Escape"); await page.waitForTimeout(700); s = await see(NOTE);
-    check(`${at}: Esc in block 3 closes the Note and the wheel is there, whole`, !s.shown && s.wheelSeen && s.wheel <= first.wheel + 3 && s.wheel >= first.wheel - 26 /* the "Tracking: …" line, there once a surah was opened, takes 22px */ && s.title === first.title && s.back === "", [first, s]);
+    await page.focus(act((await see(NOTE)).frame, "back")); await page.keyboard.press("Escape"); await page.waitForTimeout(700); s = await see(NOTE);
+    check(`${at}: Esc in the Note's window closes it and the wheel is there, whole`, !s.shown && s.wheelSeen && s.wheel <= first.wheel + 3 && s.wheel >= first.wheel - 26 /* the "Tracking: …" line, there once a surah was opened, takes 22px */ && s.title === first.title && s.back === "", [first, s]);
     // Writing from the Approach Card
     await page.evaluate(() => document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[1].dispatchEvent(new MouseEvent("click", { bubbles: true }))); await page.waitForTimeout(400);
-    await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForTimeout(600); s = await see(SHEET);
-    check(`${at}: over an open Approach Card the ← names the card`, s.front && s.back === W.card, s);
-    await back(); s = await see('[data-pcb="wheel"] .ac'); check(`${at}: and gives the card back`, s.shown && s.front, s);
+    await press("#tabWritingBtn"); await page.waitForSelector(SHEET); await page.waitForTimeout(600); s = await see(SHEET); const card = await see('[data-pcb="wheel"] .ac');
+    check(`${at}: with the Approach Card open Writing takes a window of its own and the card stays in sight`, s.front && s.win && !!s.back && card.shown && card.front, [s, card]);
+    await back(s); s = await see('[data-pcb="wheel"] .ac'); check(`${at}: closing it leaves the card`, s.shown && s.front, s);
     await press('.ac [data-ac-act="leave"]'); await page.waitForTimeout(400);
     // the Ayah card: Note, Notes pane, Poster; the card stays
     await page.click('[data-pcb="surah"] .rc-row[data-rc-kind="surah"][data-rc-n="112"]'); await page.waitForFunction(() => document.querySelector('[data-pcb="approaches"] #readView:not([hidden]) [data-ayah-marker]')); await page.waitForTimeout(400);
@@ -555,7 +560,7 @@ async function actions(edits = null, check = record) {
     await page.keyboard.press("Escape"); await page.waitForTimeout(150);
     await page.evaluate(() => document.getElementById("tabApproachBtn").click()); await page.waitForTimeout(700); s = await see(SHEET);
     check(`${at}: on another screen the sheet is out of sight, and its writing returns with it`, vis === "hidden" && s.shown && s.fits && (await px()) > 20, [vis, s]);
-    await page.click(act("wheel", "back")); await page.waitForTimeout(200); await page.click(`${SHEET} [data-ws="close-anyway"]`); await page.waitForTimeout(400); s = await see(SHEET);
+    await page.click(act((await see(SHEET)).frame, "back")); await page.waitForTimeout(200); await page.click(`${SHEET} [data-ws="close-anyway"]`); await page.waitForTimeout(400); s = await see(SHEET);
     check(`${at}: ← asks about the writing, then gives the wheel back`, !s.shown && s.wheelSeen, s);
     // the Notes pane under the Writing sheet, a language switch with both open, and paper
     await press("#readNotesBtn"); await page.waitForSelector(`${PANE}:not([hidden])`); await page.waitForTimeout(700); s = await see(PANE); await shot("pane");
@@ -571,9 +576,9 @@ async function actions(edits = null, check = record) {
     check(`${at}: a language switch reaches the title, the ← and the open sheet`, s.shown && s.fits && [s.title, s.back, tool, unitName].every((x) => isBn(x) === (other === "bn")), [s.title, s.back, tool, unitName]);
     await pick(lang); await page.waitForTimeout(1500);
     await press("#readNotesBtn"); await page.waitForTimeout(500); s = await see(PANE);
-    check(`${at}: Notes pressed while the pane lies under the sheet brings it to the front`, s.shown && s.front, s);
-    await back(); s = await see(SHEET); check(`${at}: and its ← gives the sheet back`, s.shown && s.front, s);
-    await back(); s = await see(SHEET); check(`${at}: then the wheel`, !s.shown && s.wheelSeen && s.back === "", s);
+    check(`${at}: Notes pressed with the sheet in front brings the pane to the front`, s.shown && s.front, s);
+    await back(s); s = await see(SHEET); check(`${at}: and closing it leaves the sheet in front`, s.shown && s.front, s);
+    await back(s); s = await see(SHEET); check(`${at}: then the wheel`, !s.shown && s.wheelSeen && s.back === "" && s.wins === 0, s);
     // narrower: the Note is its own window again
     await press("#tabNoteBtn"); await page.waitForSelector(`${NOTE}:not([hidden])`); await page.waitForTimeout(700); await page.evaluate(() => { document.querySelector("#noteOpener iframe").contentWindow.__mark = 9; });
     await page.setViewportSize({ width: 1060, height: h }); await page.waitForTimeout(500);
