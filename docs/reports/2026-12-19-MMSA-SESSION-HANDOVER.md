@@ -16,8 +16,8 @@ Update this file at the end of each job and before you stop.
 
 ## Where things stand (1 Jan 2027, morning Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** merged (#2282, 1188d05ea; the Asmaul Husna posters, #2280). **v18.24** merged (#2284, a101f28ec; the Approach Card marks, #2283). **v18.25** is the release PR of branch `release-v18.25` (the Approach Card in the Owner's order, #2286); read `main` for whether it is merged. **Next free version: 18.26** (re-read `main`).
-- **Architect:** `session_01PL2xbNNzAUuiJc6jRNNWQR` (its link is in the PMS, `meta/sessions`, row `mmsa`).
+- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** merged (#2282, 1188d05ea; the Asmaul Husna posters, #2280). **v18.24** merged (#2284, a101f28ec; the Approach Card marks, #2283). **v18.25** merged (#2285, b0eac7973; the Approach Card in the Owner's order, #2286). **Next free version: 18.26** (re-read `main`).
+- **Architect:** Master Architect 157 is `session_01PL2xbNNzAUuiJc6jRNNWQR` (its link is in the PMS, `meta/sessions`, row `mmsa`).
 - **Leads:** QR Lead 43 is `session_01PL2xbMBeVkhLR7dxSLCvUE` (from 1 Jan 2027; Lead 42 has handed over). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
 - **Session depth:** the Owner starts the next Architect or Lead by hand.
 - **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
@@ -89,6 +89,10 @@ Also (Owner, 26 Dec): decide successors, handovers and ways of working by effici
 - Whether older Hadith books change "the Prophet" / "Messenger of Allah" to the Rasulullah form.
 
 ## The Owner's rules to keep
+
+- **Numbered Architect sessions (the Owner, 1 Jan 2027: "give your sessions numbering too so i know which one is latest"):** the title is
+  "📌 MMSA · Master Architect N", N one higher than the session before (157 on 1 Jan 2027). On handing over, take off the 📌 and add
+  "(handed over)"; the number stays. Copy this rule into every successor's brief.
 
 - **Merging needs no permission (28 Dec 2026):** "No permission required for merging. RULE". Details and limits in `CLAUDE.md`.
 - **Merge then check live (26 Dec 2026):** merge a measured-clean change as its own release, tell the Owner what to check on the
