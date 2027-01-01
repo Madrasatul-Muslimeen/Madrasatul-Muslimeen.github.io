@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.25",
+    "version": "18.28",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10283,8 +10283,44 @@
     {
       "version": "18.25",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "The Approach Card in the Owner's order (demo 4), with a whole-Quran chart under Status (#2286).",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.26",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "The Owner's report of 1 Jan 2027: on a computer, with Read in block 2, the Mastery Wheel block shook without stopping. The wheel is fitted to its window's width and the window's scroll bar took 15px of it, so at some window heights the two switched each other on and off. The scroll bar's room is now always kept.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.27",
+      "owner": "quran",
+      "status": "RELEASED",
+      "note": "QR Lead 43's #2288 (J199), the Owner's ask of 1 Jan 2027: on a computer, a reading view chosen on the Approach Card folds the Approaches list to a bar, puts the card in the middle and opens the reading on its right.",
+      "integration": {
+        "authorizedOn": "2027-01-01",
+        "integratedOn": "2027-01-01",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.28",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "The Owner's report of 1 Jan 2027: a Note took ages to open from the ONE AYAH View. Each press loaded a whole page, signed in again and read every Note beside the new one. A page is now kept ready and the other Notes are read after the new one is open.",
       "integration": {
         "authorizedOn": "2027-01-01",
         "integratedOn": "2027-01-01",
@@ -10293,8 +10329,11 @@
       }
     }
   ],
-  "nextUnallocated": "18.26",
+  "nextUnallocated": "18.29",
   "nextUnallocatedNote": [
+    "v18.28 was allocated to a new Note opens at once, 2027-01-01.",
+    "v18.27 was allocated to the Approach Card beside the reading on a computer, 2027-01-01.",
+    "v18.26 was allocated to The wheel block no longer shakes on a computer, 2027-01-01.",
     "v18.25 was allocated to the Approach Card in the Owner's order, 2027-01-01.",
     "v18.24 was allocated to the Approach Card's section line, unit label and closed question, 2027-01-01.",
     "v18.23 was allocated to our own Asmaul Husna posters, 2027-01-01.",

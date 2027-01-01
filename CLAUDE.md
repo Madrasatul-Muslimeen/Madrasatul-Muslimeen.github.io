@@ -337,7 +337,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.25 on `main`** (1 Jan 2027, Sydney; #2285). The Approach Card in the Owner's order (QR Lead 42's #2286, demo 4): About, unit, person, Status / Attempts / Action, Record Your Progress, Assess Your Difficulty Level; under Status a chart of the whole Quran by Surah, Juz or Hizb; Mushaf and Printed View under Action, longer units too. No Rules change. Next: the computer layout for the card (the PC blocks; QR Lead 43 sends a plan first); J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
+**Current milestone: v18.28 on `main`** (1 Jan 2027, Sydney). A new Note opens at once (the Owner: "It takes ages to open the note"): one Note page is kept ready out of sight (`warmNewNote()`, got ready in Read on a PC and when an āyah's menu or card opens elsewhere), the Note opens for writing while it is being made, and the other Notes are read after it. No Rules change. Next: the tidier Note block with a range or whole sūrah in Attach, and ONE AYAH View in the middle of the bar (QR Lead 44); then the windows on a PC, W1 to W4, after the Owner approves the drawing; J195 stage 4 once the Owner has looked at the cards (ticks j198n3, j198n4).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

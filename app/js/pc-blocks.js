@@ -28,11 +28,15 @@ import { inPageWindow } from "./home-window.js";
 import { collapseWindow, restoreWindow } from "./minimise.js";
 
 const KEY = "mmsa-pc-blocks-v1";
+const SPLIT_KEY = "mmsa-pc-blocks-split-v1"; // the widths while a reading is open beside the card: their own, so the usual ones are not touched
 export const PC_BLOCKS_QUERY = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
 const IDS = ["surah", "approaches", "wheel"];
 const DEFAULT_COLS = { surah: 0.25, approaches: 0.25, wheel: 0.5 };
 const PAGE_COLS = { surah: 0.2, approaches: 0.47, wheel: 0.33 }; // while block 2 holds a page or a card, which needs the room
 const MAP_COLS = { surah: 0.2, approaches: 0.35, wheel: 0.45 }; // stage 2d: the folder tree in block 2, and the Note being written in block 3
+const SPLIT_COLS = { surah: 0.2, approaches: 0.48, wheel: 0.32 }; // a reading view chosen on the Approach Card: the card in place 2, the reading in place 3
+const SPLIT_MIN = { surah: 260, approaches: 420, wheel: 340 }; // the card is a column of text; the page beside it needs more
+const SPLIT_ORDER = ["surah", "wheel", "approaches"];
 const MIN_W = { surah: 260, approaches: 240, wheel: 420 };
 const MIN_H = 180, BAR = 44, GAP = 8;
 const CLICK_SLOP = 5; // px: a press that moves less than this is a click (collapse), more is a drag (pop out and move)
@@ -52,6 +56,9 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-strip { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-height: 2.75rem; }
 .pcb-tool { min-height: 40px; padding: 0 0.9rem; border: 1px solid #C9A24B; border-radius: 0.55rem; background: #fff; color: #1F3A6E; font: 600 0.85rem 'Inter', system-ui, sans-serif; cursor: pointer; }
 .pcb-tool:hover { background: #fdf6e3; }
+.pcb-list { margin-inline-end: auto; background: #1F3A6E; color: #fff; border-color: #C9A24B; }
+.pcb-list:hover { background: #2a4a86; }
+.pcb-list[hidden] { display: none; }
 .pcb-block { position: fixed; box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--card-bg); color: var(--card-text); border: 1px solid #C9A24B; border-radius: 0.6rem; box-shadow: var(--card-shadow); }
 .pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; align-items: center; gap: 0.1rem; padding: 0 0.5rem 0 0.65rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .pcb-bar:active { cursor: grabbing; }
@@ -168,6 +175,12 @@ export function readLayout(raw) {
   return s;
 }
 
+/** The kept widths beside the card, or the opening ones when missing or damaged. */
+export function readSplitCols(raw) {
+  let k; try { k = JSON.parse(raw || "null"); } catch { k = null; }
+  return IDS.every((id) => Number.isFinite(k?.[id]) && k[id] > 0) ? Object.fromEntries(IDS.map((id) => [id, k[id]])) : { ...SPLIT_COLS };
+}
+
 /** Widths of the blocks in their places: `room` shared by their fractions, none below its minimum while there is room. */
 export function shareRoom(ids, cols, room, min = MIN_W) {
   const out = {}; let left = [...ids], space = room;
@@ -186,25 +199,33 @@ export function shareRoom(ids, cols, room, min = MIN_W) {
  * els: { surah, approaches, wheel } the live elements; stageEl: where the blocks live; dockEl: the bottom tabs, which stay
  * clear; onLanding(): is a screen showing that belongs in the blocks; onEnter() / onLeave(): the caller fills what it must;
  * titles: { id: () => text }; lent: { id: [elements] }, more live elements of that block, first at the back; view(): "" while
- * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; onChange(): a
+ * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; toList(): puts the Approaches list back; onChange(): a
  * lent element was shown, hidden or redrawn; acts: [{ sel, title(el), titleEl, close, when(el), park, block, onPlace(el, on) }], the
  * windows that open in block 3 (or in `block`); `onPlace` hears when one is laid over a block and when it is its own window again: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
- * Returns { sync, active, show, cover, uncover, front, isUnder, holds, relayout, state }.
+ * Returns { sync, active, split, show, cover, uncover, front, isUnder, holds, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, onChange = () => {}, acts = [], centre = () => "" }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, toList = () => {}, onChange = () => {}, acts = [], centre = () => "" }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
+  let splitOn = false; // the Owner, 1 Jan 2027: the card takes block 2's place and the reading opens on its right. Places move; no element does.
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
   let seenView = "", listAt = null; // where the reader left block 2's own list (its elements are redrawn, so kept by class)
   els.approaches.addEventListener("scroll", (e) => { if (on && !view() && !seenView && e.target.className) listAt = { cls: e.target.className, y: e.target.scrollTop }; }, true);
-  const colsKey = () => (top("approaches") ? "mapCols" : view() ? "pageCols" : "cols");
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* not remembered */ } };
+  const places = () => (splitOn && view() && !top("approaches") ? SPLIT_ORDER : IDS);
+  const colsKey = () => (top("approaches") ? "mapCols" : places() === SPLIT_ORDER ? "splitCols" : view() ? "pageCols" : "cols");
+  const mins = () => (places() === SPLIT_ORDER ? SPLIT_MIN : MIN_W);
+  const save = () => {
+    try { const { splitCols, ...rest } = state; localStorage.setItem(KEY, JSON.stringify(rest)); localStorage.setItem(SPLIT_KEY, JSON.stringify(splitCols)); } catch { /* not remembered */ }
+  };
+  const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  /** The keyboard lands on the card again once the places go back. */
+  const focusCard = () => parts.wheel.body.querySelector(".pcb-cover [data-ac-select]")?.focus({ preventScroll: true });
 
   function build() {
     const style = document.createElement("style"); style.textContent = CSS; document.head.appendChild(style);
     host = document.createElement("div"); host.id = "pcBlocks";
     strip = document.createElement("div"); strip.className = "pcb-strip";
-    strip.innerHTML = `<button type="button" class="pcb-tool" data-pcb-screen></button><button type="button" class="pcb-tool" data-pcb-reset></button>`;
+    strip.innerHTML = `<button type="button" class="pcb-tool pcb-list" data-pcb-list aria-expanded="false" hidden></button><button type="button" class="pcb-tool" data-pcb-screen></button><button type="button" class="pcb-tool" data-pcb-reset></button>`;
     host.appendChild(strip);
     IDS.forEach((id, i) => {
       const el = document.createElement("section");
@@ -225,6 +246,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       host.appendChild(el);
     });
     strip.querySelector("[data-pcb-reset]").addEventListener("click", reset);
+    strip.querySelector("[data-pcb-list]").addEventListener("click", () => { splitOn = false; toList(); label(); layout(); focusCard(); });
     strip.querySelector("[data-pcb-screen]").addEventListener("click", () => {
       // A page may not fill the screen without a press, so this button does it (the blocks already fill the window).
       const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
@@ -261,7 +283,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
 
   function enter() {
     if (!host) build();
-    state ??= readLayout((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
+    state ??= { ...readLayout(load(KEY)), splitCols: readSplitCols(load(SPLIT_KEY)) };
     on = true;
     for (const id of IDS) {
       homes[id] ??= document.createComment(`pc-blocks: ${id}`);
@@ -283,7 +305,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   }
   function leave() {
     dropActs();
-    on = false; full = null;
+    on = false; full = null; splitOn = false;
     IDS.forEach(holdScroll);
     for (const id of IDS) homes[id].replaceWith(els[id]);
     for (const [el, home] of lentHomes) home.replaceWith(el);
@@ -318,7 +340,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     raise(id); setMode(id, "float"); save();
   }
   function toggleFull(id) { full = full === id ? null : id; label(); layout(); }
-  function reset() { state = freshState(); full = null; order = [...IDS]; label(); layout(); save(); }
+  function reset() { state = { ...freshState(), splitCols: { ...SPLIT_COLS } }; full = null; order = [...IDS]; label(); layout(); save(); }
 
   /** A press on the title bar: moved = pop out and move; not moved = collapse, or back to where it was. */
   function pressBar(e, id) {
@@ -347,7 +369,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   }
   /** A side shared by two blocks in their places moves the line between them; any other side or corner pops the block out at its size. */
   function pressHandle(e, id, h) {
-    const docked = IDS.filter((x) => state.blocks[x].mode === "dock"), i = docked.indexOf(id);
+    const docked = places().filter((x) => state.blocks[x].mode === "dock"), i = docked.indexOf(id);
     const other = i < 0 ? null : h === "e" ? docked[i + 1] : h === "w" ? docked[i - 1] : null;
     if (!other) { startDrag(e, h, ctxFor(id, { onEnd: save })); return; }
     if (e.button > 0) return;
@@ -357,7 +379,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     const widths = Object.fromEntries(docked.map((x) => [x, parts[x].el.offsetWidth]));
     try { el.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
     const move = (ev) => {
-      const na = Math.min(Math.max(wa + ev.clientX - sx, Math.min(MIN_W[a], wa)), wa + wb - Math.min(MIN_W[b], wb));
+      const na = Math.min(Math.max(wa + ev.clientX - sx, Math.min(mins()[a], wa)), wa + wb - Math.min(mins()[b], wb));
       widths[a] = na; widths[b] = wa + wb - na;
       for (const x of docked) cols[x] = (share * widths[x]) / sum;
       layout();
@@ -477,10 +499,13 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function stack() { for (const id of IDS) parts[id].el.style.zIndex = full === id ? "880" : state.blocks[id].mode === "float" ? String(61 + order.indexOf(id)) /* above the bottom tabs (60): its lower edge must stay in reach */ : "55"; }
   function layout() {
     if (!on) return;
-    const area = room(), docked = IDS.filter((id) => state.blocks[id].mode === "dock");
-    const w = shareRoom(docked, state[colsKey()], area.right - area.left - GAP * Math.max(0, docked.length - 1));
-    let x = area.left, park = area.left;
-    for (const id of IDS) {
+    if (splitOn && !view()) splitOn = false; // back on the Approaches list: the normal places
+    const ids = places(), area = room(), docked = ids.filter((id) => state.blocks[id].mode === "dock");
+    strip.querySelector("[data-pcb-list]").hidden = ids !== SPLIT_ORDER;
+    ids.forEach((id, i) => { parts[id].el.querySelector(".pcb-num").textContent = num(i + 1); });
+    const w = shareRoom(docked, state[colsKey()], area.right - area.left - GAP * Math.max(0, docked.length - 1), mins());
+    let x = area.left, park = area.left + (ids === SPLIT_ORDER ? strip.querySelector("[data-pcb-list]").offsetWidth + 6 : 0);
+    for (const id of ids) {
       const { el } = parts[id], b = state.blocks[id];
       el.dataset.mode = b.mode; el.toggleAttribute("data-full", full === id);
       if (full === id) { put(el, 0, 0, innerWidth, floor()); }
@@ -522,6 +547,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     actBack.hidden = !topAct("wheel");
     if (!actBack.hidden) set(actBack, "←", !under ? t("Back to the wheel") : under === CARD ? t("Back to the Approach Card") : t("Back to {unit}", { unit: actTitle(under) }));
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
+    strip.querySelector("[data-pcb-list]").textContent = `☰ ${t("Approaches")}`;
     strip.querySelector("[data-pcb-reset]").textContent = `↺ ${t("Reset layout")}`;
     strip.querySelector("[data-pcb-screen]").textContent = `⛶ ${document.fullscreenElement ? t("Exit full screen") : t("Full screen")}`;
   }
@@ -542,12 +568,19 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   function uncover(id) {
     const c = parts[id]?.body.querySelector(":scope > .pcb-cover");
     if (!c) return false;
-    c.remove(); if (id === "wheel") piles.wheel = piles.wheel.filter((x) => x !== CARD);
+    c.remove(); if (id === "wheel") splitOn = false; if (id === "wheel") piles.wheel = piles.wheel.filter((x) => x !== CARD);
     if (on) { label(); layout(); giveScroll(id); }
     return true;
   }
 
+  /** The places while a reading view chosen on the card is open; only over a lent card in block 3. */
+  function split(want = true) {
+    const was = splitOn;
+    splitOn = !!want && on && !!parts.wheel.body.querySelector(":scope > .pcb-cover");
+    if (on) { label(); layout(); if (was && !splitOn) focusCard(); }
+  }
+
   mq.addEventListener("change", sync);
   window.addEventListener("resize", () => { if (on) layout(); });
-  return { sync, active: () => on, show, cover, uncover, front, isUnder, holds, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
+  return { sync, active: () => on, split, show, cover, uncover, front, isUnder, holds, relayout: () => { if (on) { label(); layout(); } }, state: () => clone(state) };
 }

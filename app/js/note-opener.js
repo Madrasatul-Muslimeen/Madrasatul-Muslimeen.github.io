@@ -62,6 +62,21 @@ let win = null, frame = null, titleEl = null, countEl = null, msgEl = null, atta
 let cur = null; // the opening on screen: { refs, unitKey, unitLabel, title, backLabel, onClosed, onOpenExisting, noteId, count }
 let closing = null, pair = ""; // J199 2d: `pair` names the channel on which this window's page and the folder tree beside it keep in step
 export function setNotePair(p) { pair = p; }
+// The Owner, 1 Jan 2027 ("It takes ages to open the note"): one page kept ready behind the closed window. It has signed in and waits; it has read no Note
+// and made nothing. { pair, ready: it said so, begin: what to tell it once it does, cold: the address to load instead if it no longer fits }
+let warm = null, keepWarm = false;
+/** Gets that page ready, if none is and the window is closed. Not on a line the reader asked to spare, and not offline. */
+export function warmNewNote() {
+  if (navigator.onLine === false || navigator.connection?.saveData) return;
+  keepWarm = true;
+  if (!win) build();
+  if (cur || !win.hidden || (warm && warm.pair === pair)) return;
+  warm = { pair, ready: false, begin: null, cold: "" };
+  const q = new URLSearchParams({ embed: "1", new: "1", lazy: "1", warm: "1" });
+  if (pair) q.set("pair", pair);
+  frame.setAttribute("src", `journey-map.html?${q.toString()}`);
+}
+function useWarm() { if (!warm?.ready || !warm.begin) return; toFrame(warm.begin); warm.begin = null; }
 let heldInert = []; // audit 143 D1: the page's own elements made inert while the window holds it (only ones that were not already)
 
 /** Audit 143 D1/D2. FULL SCREEN (below WINDOW_FROM) the window covers the whole page, so it is modal: aria-modal="true" and
@@ -252,14 +267,20 @@ function paintCount() {
 function say(text) { msgEl.textContent = text || ""; msgEl.hidden = !text; }
 
 function onMessage(ev) {
-  if (!frame || ev.origin !== location.origin || ev.source !== frame.contentWindow || !cur) return;
+  if (!frame || ev.origin !== location.origin || ev.source !== frame.contentWindow) return;
   const m = ev.data || {};
+  if (warm && m.type === "mmsa-new-note-warm") { warm.ready = true; useWarm(); return; }
+  if (!cur) return;
+  if (warm && m.type === "mmsa-new-note-hello") return; // the kept page is told by "-begin"
+  if (warm && m.type === "mmsa-new-note-cold") { const url = warm.cold; warm = null; frame.setAttribute("src", url); return; }
+  if (warm && (m.type === "mmsa-new-note-ready" || m.type === "mmsa-new-note-started")) warm = null; // it is this Note's page now
   if (m.type === "mmsa-new-note-hello") {
     toFrame({ type: "mmsa-new-note-refs", refs: cur.refs, noteId: cur.opening ? null : cur.noteId ?? null, backLabel: cur.backLabel || "" });
     if (cur.opening) toFrame({ ...cur.opening, type: "mmsa-new-note-open" }); // J199 2d: a Note that exists already
     toFrame({ type: "mmsa-new-note-hosted", on: hosted });
   } else if (m.type === "mmsa-new-note-ready") {
     if (m.ok) { cur.noteId = m.noteId; cur.blank = false; if (cur.opening) { cur = { ...cur, refs: [], unitKey: null, unitLabel: "", count: 0, opening: null, shownTitle: m.title ?? "" }; paint(); } say(""); }
+    else if (m.open) say(t("Not saved yet — will try again")); // it is open and can be written in
     else say(cur.opening ? t("That Note could not be opened just now. Please try again.") : t("A new Note could not be made just now. Please try again."));
     toFrame({ type: "mmsa-new-note-hosted", on: hosted }); // again once the Note is there (a page loaded before its window opened)
     paintTools();
@@ -309,14 +330,17 @@ export async function openNewNote({ ref = null, unitKey = null, unitLabel = "", 
   if (title) q.set("noteTitle", title);
   if (typeof approachId === "string" && /^approach_\d{1,2}$/.test(approachId)) q.set("approach", approachId);
   q.set("refs", "1"); // wait for the opener's answer (its refs, and the way back's name) before making the Note
-  show(q);
+  show(q, { type: "mmsa-new-note-begin", unit: cur.unitKey, noteTitle: title, approach: q.get("approach"), refs: cur.refs, backLabel, blank });
 }
 
-function show(q) {
+/** `begin`: the same opening as a message, for the page kept ready; the address `q` is for a page loaded afresh. */
+function show(q, begin) {
   say("");
   closeAttach();
   paint();
-  frame.setAttribute("src", `journey-map.html?${q.toString()}`);
+  const url = `journey-map.html?${q.toString()}`;
+  if (warm && warm.pair === pair) { warm.begin = { ...begin, address: url }; warm.cold = url; useWarm(); }
+  else { warm = null; frame.setAttribute("src", url); }
   win.hidden = false;
   restoreWindow(win);
   rect = null;
@@ -339,7 +363,7 @@ export async function openExistingNote(note, { backLabel = "", onClosed = null }
   cur = { refs: [], unitKey: null, unitLabel: "", title: "", backLabel, onClosed, onOpenExisting: null, noteId: null, count: 0, opening: note, shownTitle: note.snap?.title ?? "" };
   const q = new URLSearchParams({ embed: "1", new: "1", lazy: "1", open: "1" });
   if (pair) q.set("pair", pair);
-  show(q);
+  show(q, { ...note, type: "mmsa-new-note-open" });
 }
 /** The blank sheet, not written on yet. */
 export function isBlankSheet() { return !!win && !win.hidden && !!cur?.blank; }
@@ -379,7 +403,8 @@ function finishClose(runOnClosed = true, thenRun = null) {
   closeAttach();
   frame.removeAttribute("src"); // fresh every time: a new Note each opening
   const fn = cur?.onClosed;
-  cur = null;
+  cur = null; warm = null;
+  if (keepWarm) setTimeout(() => { if (!cur) warmNewNote(); }, 1500); // the next one
   if (thenRun) thenRun();
   else if (runOnClosed) fn?.();
 }

@@ -652,7 +652,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     import { getAppLang, mountCardLookControl } from "./js/prefs.js";
     import { adoptAppLangFromUserIndex, mountSyncedAppLangControl } from "./js/lang-sync.js";
     import { safeWrite, reportWriteFailure, settleWrite, plainMessageFor } from "./js/errors.js";
-    import { getMyMembershipRoles, hydrateMemberships, pickContext, setActiveContext, getSelectedPersonId, setSelectedPersonId } from "./js/session-context.js";
+    import { getMyMembershipRoles, hydrateMemberships, pickContext, getActiveContext, setActiveContext, getSelectedPersonId, setSelectedPersonId } from "./js/session-context.js";
     import { renderNavBar, renderHomeExtras, noAccountMessageHtml } from "./js/nav.js";
     import { translateStatic, t } from "./js/i18n.js";
     import { showReadLoading, clearReadStatus, showReadFailure } from "./js/read-failure.js";
@@ -1020,6 +1020,9 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     let newApproachId = null;
     // J199 stage 2d (the PC blocks): `lazy` -- a blank sheet: nothing is read or made until the reader presses or types in it, or the folder tree beside it
     // sends a Note to open (`open`: one is on its way). `side` -- this page IS that folder tree: a Note tapped opens in block 3, not here.
+    // The Owner, 1 Jan 2027 ("It takes ages to open the note"): `warm` -- the opener keeps one page like this ready, out of sight: signed in, no Note read,
+    // nothing made. "-begin" then tells it which Note to make, so a press waits for the Note alone and not for a whole page to start.
+    let newWarm = false;
     let newLazy = false, newOpening = false, sideMode = false, sidePair = "";
     try { const q = new URLSearchParams(location.search); if (q.get("embed") === "1") { sidePair = q.get("pair") || ""; sideMode = q.get("side") === "1" && q.get("new") !== "1" && !unitMode; } } catch { /* the ordinary page */ }
     try {
@@ -1030,7 +1033,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
         if (typeof u === "string" && NEW_UNIT_SHAPES.some((re) => re.test(u))) newUnitKey = u;
         newTitleParam = q.get("noteTitle") || "";
         newWaitRefs = q.get("refs") === "1";
-        newLazy = q.get("lazy") === "1"; newOpening = q.get("open") === "1"; // J199 2d
+        newLazy = q.get("lazy") === "1"; newOpening = q.get("open") === "1"; newWarm = newLazy && q.get("warm") === "1"; // J199 2d
         const a = q.get("approach");
         if (typeof a === "string" && /^approach_\d{1,2}$/.test(a)) newApproachId = a;
       }
@@ -1038,9 +1041,10 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // The question card's table (js/critical-reasoning-guides.js) is loaded ONLY for a new Note that names its Approach, and
     // before the Note can be opened for writing (startNewNote waits on it): a Map opened any other way loads nothing new (I9).
     let questionGuides = null;
-    const questionGuidesReady = newApproachId
-      ? import("./js/critical-reasoning-guides.js").then((m) => { questionGuides = m; }).catch((error) => { console.error("[question card]", error); /* the Note is written without it */ })
-      : Promise.resolve();
+    let questionGuidesReady = !newApproachId ? Promise.resolve() : readyQuestionGuides();
+    function readyQuestionGuides() {
+      return import("./js/critical-reasoning-guides.js").then((m) => { questionGuides = m; }).catch((error) => { console.error("[question card]", error); /* the Note is written without it */ });
+    }
     /** J05 j05n6: the question table, loaded on first need only (a Note with a picked Approach, or the Approach… choice). */
     function loadQuestionGuides() {
       return questionGuides ? Promise.resolve(questionGuides) : import("./js/critical-reasoning-guides.js").then((m) => (questionGuides = m));
@@ -1277,7 +1281,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // "resolve stale nodes" the way the old drill-down path once did.
     // -------------------------------------------------------------------
     async function refreshAll() {
-      if (newLazy) { if (!newOpening) showBlankSheet(); return; }
+      if (newLazy) { if (newWarm) toOpener({ type: "mmsa-new-note-warm" }); else if (!newOpening) showBlankSheet(); return; }
       renderReadOnlyBanner();
       const myRefresh = ++refreshToken;
       if (!activeTenantId || !selectedPersonId) {
@@ -1290,7 +1294,12 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       }
       notesAndPlacementsLoaded = false;
       // The Owner, 27 Dec 2026: the opener's new Note opens before anything is read (startNewNote files it once the tree is in).
-      if (newMode && !newStarted) startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
+      // ...and, online, the other Notes, folders and tags are asked for only once it is open (1 Jan 2027): asked for together, hundreds of Notes came
+      // down the same line ahead of the one being made. 8 s at most, so a save that hangs never keeps the folders away. Offline it waits for the tree itself.
+      if (newMode && !newStarted) {
+        const making = startNewNote().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
+        if (!offlineNow()) { await Promise.race([making, new Promise((r) => setTimeout(r, 8000))]); if (myRefresh !== refreshToken) return; }
+      }
       // Cleared, not left stale: a person/tenant switch must never show the
       // PREVIOUS person's Note counts under the new person's folder names
       // while the new load is still in flight. Kept: what this page itself just made for this person (the opener's new Note and
@@ -1405,8 +1414,8 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
      * (I15); once the Note itself is saved, the thrown sentence says so (`filedFail`).
      * Returns { created: { noteId, revisionId }, placementIds, kept }.
      */
-    async function createNoteKeepingOffline({ ownerArgs, unitKey = null, approachId = null, title, bodyHtml, filings, filedFail }) {
-      const ids = { noteId: newNoteEntityId(), revisionId: newNoteEntityId(), sourceLinkId: unitKey ? newNoteEntityId() : null };
+    async function createNoteKeepingOffline({ ownerArgs, unitKey = null, approachId = null, title, bodyHtml, filings, filedFail, ids = null }) {
+      ids ??= { noteId: newNoteEntityId(), revisionId: newNoteEntityId(), sourceLinkId: unitKey ? newNoteEntityId() : null };
       const placements = filings.map((f) => ({ folderId: f.folderId, order: f.order ?? 0, placementId: newNoteEntityId() }));
       const answer = (kept) => ({ created: { noteId: ids.noteId, revisionId: ids.revisionId }, placementIds: placements.map((p) => p.placementId), kept });
       const done = { placed: {} };
@@ -1927,9 +1936,12 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       isRetired: (n) => n.status === NOTE_STATUS.RETIRED,
       when, dateLocale,
       // J120 O3: online this is updatePermanentNoteContent() exactly as before; offline the save is kept on the device.
-      revise: ({ note, expectedRevisionId, title, bodyHtml }) => reviseKeepingOffline(db, {
+      revise: async ({ note, expectedRevisionId, title, bodyHtml }) => {
+        await newNoteThere(note.noteId);
+        return reviseKeepingOffline(db, {
         tenantId: activeTenantId, ownerPersonId: selectedPersonId, noteId: note.noteId, expectedRevisionId, title, bodyHtml, actorUid: auth.currentUser.uid,
-      }),
+        });
+      },
       keptOnDevice: (noteId, revisionId) => keptOnDevice(noteId, revisionId),
       afterRevise: (n) => { renderCurrentView(); scheduleSyncScan(); tellBeside(n); },
       status: showPageStatus,
@@ -4928,7 +4940,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     // An Āyah / Hadith the opener hands over (note-ref-block.js) is in its text from the first write: the Note's own
     // `bodyHtml`, no new field. The toolbar is ONE line: ← 🗂 📎 🔍 ✏️ ⋯ (words beside the icons from 640px).
     // Messages, all same-origin: to the opener "mmsa-new-note-hello" / "-ready" / "-count" / "-back" / "-attach" /
-    // "-closed" / "-ref-added"; from it "mmsa-new-note-refs" {refs, noteId, backLabel}, "-add-ref" {ref}, "-close".
+    // "-closed" / "-ref-added" / "-warm" / "-cold"; from it "-begin" (the kept page, see newWarm), "mmsa-new-note-refs" {refs, noteId, backLabel}, "-add-ref" {ref}, "-close".
     let newStarted = false, newNoteId = null, newRefs = null, newRefsWaiters = [], newBackLabel = "";
     const toOpener = (m) => { try { window.parent?.postMessage(m, location.origin); } catch { /* not embedded */ } };
     function newRefsArrived() { return new Promise((resolve) => { if (newRefs !== null || !newWaitRefs) { resolve(); return; } newRefsWaiters.push(resolve); setTimeout(resolve, 8000); }); }
@@ -5000,7 +5012,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     /** The Note window: turns to a Note that exists already. What is being written is saved first; if that fails, nothing changes. */
     async function openGivenNote(m) {
       if (paneView.noteId !== null && !(await closeNewNote())) { showPageStatus(t("Not saved yet — will try again")); toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
-      const first = newLazy; newLazy = false; newOpening = false; newStarted = true; newApproachId = null; newUnitKey = null;
+      const first = newLazy; newLazy = false; newWarm = false; newOpening = false; newStarted = true; newApproachId = null; newUnitKey = null;
       hideBlankSheet();
       while (!activeTenantId || !selectedPersonId) await new Promise((r) => setTimeout(r, 60)); // still signing in
       const n = m.snap ? takeNote(m) : allNotes.find((x) => x.noteId === m.noteId);
@@ -5013,6 +5025,33 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       } else { pendingOpenNoteId = m.noteId; refreshAll().catch((error) => { console.error("[open Note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); }); }
     }
     function noteOpened(noteId) { paintNewTools(); const n = allNotes.find((x) => x.noteId === noteId); toOpener({ type: "mmsa-new-note-ready", ok: true, noteId, title: n?.title ?? "" }); }
+    /** The kept page still belongs to the person, madrasah and language on screen. */
+    function warmStillRight() {
+      const ctx = getActiveContext(), chosen = ctx?.selectedPersonId;
+      return !!activeTenantId && !!selectedPersonId && ctx?.tenantId === activeTenantId && getAppLang() === warmLang
+        && (!chosen || chosen === selectedPersonId || !roster.some((p) => p.id === chosen));
+    }
+    const warmLang = getAppLang();
+    /** The kept page is used: what a fresh page reads from its address comes in the message, held to the same shapes. */
+    function beginWarm(m) {
+      newWarm = false;
+      if (typeof m.address === "string" && m.address.startsWith("journey-map.html?")) history.replaceState(null, "", m.address); // its address names its Note, as a fresh page's does
+      try { document.documentElement.setAttribute("data-card-look", localStorage.getItem("mm_card_look") === "light" ? "light" : "night"); } catch { /* as it was */ }
+      try { selectedFolderKey = localStorage.getItem(SELECTED_FOLDER_KEY) || selectedFolderKey; } catch { /* private browsing */ }
+      newRefs = Array.isArray(m.refs) ? m.refs.slice(0, 20) : [];
+      newBackLabel = typeof m.backLabel === "string" ? m.backLabel.slice(0, 80) : "";
+      newUnitKey = typeof m.unit === "string" && NEW_UNIT_SHAPES.some((re) => re.test(m.unit)) ? m.unit : null;
+      newTitleParam = typeof m.noteTitle === "string" ? m.noteTitle : "";
+      newApproachId = typeof m.approach === "string" && /^approach_\d{1,2}$/.test(m.approach) ? m.approach : null;
+      if (newApproachId) questionGuidesReady = readyQuestionGuides();
+      paintNewTools();
+      showBlankSheet();
+      if (m.blank) return; // the blank sheet beside the folder tree: its Note is made at the first press or letter
+      newLazy = false;
+      const b = document.getElementById("blankSheet"); // what is typed meanwhile is kept and put into the Note (typedEarly)
+      if (b) { b.disabled = true; b.querySelector(".bs-hint").textContent = t("Making your Note…"); }
+      refreshAll().catch((error) => { console.error("[new note]", error); toOpener({ type: "mmsa-new-note-ready", ok: false }); });
+    }
     async function startNewNote() {
       if (newStarted) return;
       newStarted = true;
@@ -5038,26 +5077,45 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
       const approachOk = /^approach_\d{2}$/.test(newApproachId ?? "") ? newApproachId : null;
       // J120 O3/O3b: createStudyNote() (or createPermanentNote()) then createNotePlacement(); offline, or refused for want
       // of the server, kept on the device under the same ids and saved when online.
-      const outcome = await safeWrite(async () => {
-        const made = await createNoteKeepingOffline({ ownerArgs, unitKey: newUnitKey || null, approachId: approachOk, title, bodyHtml: body, filings: folderId ? [{ folderId, order }] : [], filedFail: "The Note was saved, but filing it in this folder failed" });
-        return { created: made.created, placementId: made.placementIds[0] ?? null };
-      }, { collection: TENANT.NOTE_PLACEMENTS, action: newUnitKey ? "createStudyNote+createNotePlacement" : "createPermanentNote+createNotePlacement" });
-      if (!outcome.ok) { toOpener({ type: "mmsa-new-note-ready", ok: false }); return; }
-      const { created, placementId } = outcome.result;
-      // The page's own copy of what was just written, until a full load reads it back (the stub never mutates its DATA).
-      const made = { noteId: created.noteId, tenantId: activeTenantId, ownerPersonId: selectedPersonId, ownerUid: auth.currentUser.uid,
-        title, bodyHtml: body, status: NOTE_STATUS.ACTIVE, currentRevisionId: created.revisionId, unitKey: newUnitKey,
+      const ids = { noteId: newNoteEntityId(), revisionId: newNoteEntityId(), sourceLinkId: newUnitKey ? newNoteEntityId() : null };
+      // The page's own copy of what is being written, until a full load reads it back (the stub never mutates its DATA).
+      const made = { noteId: ids.noteId, tenantId: activeTenantId, ownerPersonId: selectedPersonId, ownerUid: auth.currentUser.uid,
+        title, bodyHtml: body, status: NOTE_STATUS.ACTIVE, currentRevisionId: ids.revisionId, unitKey: newUnitKey,
         createdAt: { toDate: () => new Date(), toMillis: () => Date.now() }, updatedAt: { toDate: () => new Date(), toMillis: () => Date.now() } };
-      allNotes.push(made);
-      unitMadeHere.push(made); // a full load in this page keeps it (refreshAll)
-      newNoteId = made.noteId;
-      if (placementId) keepNewPlacement({ placementId, noteId: made.noteId, folderId, order });
-      // A system folder made real just now is still the page's virtual one: read the tree again, so 🗂 Folders shows the Note in it.
-      if (wasVirtual) refreshAll().catch(() => { /* the Note is made; the tick shows on the next load */ });
-      openNewNoteForWriting(made.noteId);
-      toOpener({ type: "mmsa-new-note-ready", ok: true, noteId: made.noteId, folder: node ? folderDisplayName(node) : "" });
-      if (!placementId) newFilingP = fileNewNoteWhenTreeIn(made, ownerArgs).catch((error) => { console.error("[new note: filing]", error); return false; });
-      if (newUnitKey) countEarlierNotes();
+      // The Owner, 1 Jan 2027 ("It takes ages to open the note"): online the Note opens for writing NOW and is made meanwhile. What is typed is
+      // kept on the device first, as always, and goes up only once the Note is there (newNoteThere, awaited by every save of its text).
+      const show = () => {
+        allNotes.push(made);
+        unitMadeHere.push(made); // a full load in this page keeps it (refreshAll)
+        newNoteId = made.noteId;
+        openNewNoteForWriting(made.noteId);
+      };
+      const make = async () => {
+        const outcome = await safeWrite(async () => {
+          const r = await createNoteKeepingOffline({ ownerArgs, unitKey: newUnitKey || null, approachId: approachOk, title, bodyHtml: body, filings: folderId ? [{ folderId, order }] : [], filedFail: "The Note was saved, but filing it in this folder failed", ids });
+          return { placementId: r.placementIds[0] ?? null };
+        }, { collection: TENANT.NOTE_PLACEMENTS, action: newUnitKey ? "createStudyNote+createNotePlacement" : "createPermanentNote+createNotePlacement" });
+        if (!outcome.ok) { toOpener({ type: "mmsa-new-note-ready", ok: false, open: !fileNow }); return false; }
+        const { placementId } = outcome.result;
+        if (fileNow) show(); else noteViews.renderView(paneView, { keepScroll: true }); // its versions line, now that there is one
+        if (placementId) keepNewPlacement({ placementId, noteId: made.noteId, folderId, order });
+        // A system folder made real just now is still the page's virtual one: read the tree again, so 🗂 Folders shows the Note in it.
+        if (wasVirtual) refreshAll().catch(() => { /* the Note is made; the tick shows on the next load */ });
+        toOpener({ type: "mmsa-new-note-ready", ok: true, noteId: made.noteId, folder: node ? folderDisplayName(node) : "" });
+        if (!placementId) newFilingP = fileNewNoteWhenTreeIn(made, ownerArgs).catch((error) => { console.error("[new note: filing]", error); return false; });
+        if (newUnitKey) countEarlierNotes();
+        return true;
+      };
+      if (!fileNow) show();
+      newMade = make();
+      if (await newMade || fileNow) return;
+      (async () => { do { await new Promise((r) => setTimeout(r, 10000)); newMade = make(); } while (!(await newMade)); })(); // refused: tried again by itself
+    }
+    let backAnyway = false;
+    let newMade = null; // the new Note being made: a promise of true once it is there
+    /** Every save of the new Note's text waits for the Note itself; while it cannot be made the editor says "Not saved yet" and tries again. */
+    async function newNoteThere(noteId) {
+      if (newMade && noteId === newNoteId && !(await newMade)) throw new Error("The new Note could not be made.");
     }
     function keepNewPlacement({ placementId, noteId, folderId, order }) {
       const p = { placementId, noteId, folderId, order, status: NOTE_STATUS.ACTIVE, tenantId: activeTenantId, ownerPersonId: selectedPersonId };
@@ -5172,7 +5230,11 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     }
     async function onNewTool(key, btn) {
       const note = paneView.noteId ? allNotes.find((n) => n.noteId === paneView.noteId) : null;
-      if (key === "back") { await closeNewNote(); toOpener({ type: "mmsa-new-note-back" }); return; }
+      if (key === "back") {
+        // As ✕: what is not saved is not closed without a word; a second press closes it, the words kept on this device.
+        if (!(await closeNewNote()) && !backAnyway) { backAnyway = true; showPageStatus(t("Not saved yet — will try again")); writeOn(); return; }
+        toOpener({ type: "mmsa-new-note-back" }); return;
+      }
       if (key === "edit") { notePaneEl.querySelector("[data-pane-edit-toggle]")?.click(); paintNewTools(); return; }
       if (key === "search") { notePaneEl.querySelector("[data-pane-find-toggle]")?.click(); return; }
       if (!note) { showPageStatus(t("Loading your folders…")); return; }
@@ -5183,20 +5245,31 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
     async function closeNewNote() {
       // The Note's filing first, on every way out: the opener's ✕ and the Note's own ← Back (ABR on #2216: Back straight after
       // it opened left it unfiled). 4s at most; the opener waits 6s.
+      const there = newMade ? await Promise.race([newMade, new Promise((r) => setTimeout(r, 4000))]) : true;
       if (newFilingP) await Promise.race([newFilingP, new Promise((r) => setTimeout(r, 4000))]);
       let ok = true;
       try {
         const e = await endEdit(paneView);
         if (e && (e.failed || e.conflict)) ok = false;
       } catch { ok = false; }
-      return ok;
+      return ok && there !== false; // a Note that could not be made is not closed without a word
+    }
+    /** Not closed because it is not saved: the Note is open for writing again, with the unsaved words in it (from the device's draft). */
+    function writeOn() {
+      if (!paneView.noteId || paneView.ed) return;
+      noteViews.renderView(paneView, { keepScroll: true });
+      (notePaneEl.querySelector("[data-draft-offer]:not([hidden]) [data-draft-restore]") ?? notePaneEl.querySelector("[data-pane-edit-toggle]"))?.click();
     }
     if (newMode) {
       buildNewTools();
       window.addEventListener("message", async (ev) => {
         if (ev.origin !== location.origin || ev.source !== window.parent) return;
         const m = ev.data || {};
-        if (m.type === "mmsa-new-note-refs") {
+        if (newWarm && (m.type === "mmsa-new-note-begin" || m.type === "mmsa-new-note-open") && !warmStillRight()) {
+          toOpener({ type: "mmsa-new-note-cold" }); // another person, madrasah or language since: the opener loads the page afresh
+        } else if (m.type === "mmsa-new-note-begin") {
+          if (newWarm) beginWarm(m);
+        } else if (m.type === "mmsa-new-note-refs") {
           newRefs = Array.isArray(m.refs) ? m.refs.slice(0, 20) : [];
           if (typeof m.noteId === "string" && m.noteId) newNoteId = m.noteId;
           newBackLabel = typeof m.backLabel === "string" ? m.backLabel.slice(0, 80) : "";
@@ -5223,7 +5296,7 @@ if(localStorage.getItem('mm_app_lang')==='bn'){add('js/i18n/bn.js');add('js/i18n
           notePaneEl.querySelector(`[data-nn-tool="${CSS.escape(m.tool)}"]`)?.focus();
         } else if (m.type === "mmsa-new-note-close") {
           const ok = await closeNewNote(); // waits for the Note's filing first
-          if (!ok) { showPageStatus(t("Not saved yet — will try again")); if (paneView.noteId && !paneView.ed) notePaneEl.querySelector("[data-pane-edit-toggle]")?.click(); }
+          if (!ok) { showPageStatus(t("Not saved yet — will try again")); writeOn(); }
           toOpener({ type: "mmsa-new-note-closed", ok });
         }
       });

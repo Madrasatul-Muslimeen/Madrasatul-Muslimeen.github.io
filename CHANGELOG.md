@@ -25824,3 +25824,23 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **In review:** coming back from the Mushaf on a Page or other longer unit left the card on one āyah (the ONE Ayah lock ran while the reading was still on screen); the chart read all 114 records again for every tab and Approach, now once in five minutes; a chart that could not load said "That save did not go through", now it says so and offers Try again; a stage just recorded shows in the chart; an Approach that counts whole units only says so.
 - **The wheel on a computer** came back 5 to 14px smaller after a page was closed (since v18.22): its fit was measured with the centring already applied. It is now sized first and centred after (`fitApproachWheelToWindow()`).
 - Tests: new `approach-card-order-browser` (`--mutate=stale`); `approach-walk-choice`, `approach-wbw-page` and `approach-tools` updated in place (the tools are under Action).
+
+## v18.26 — 1 Jan 2027 (Sydney) — the wheel block no longer shakes on a computer (#2287)
+
+- **The Owner's report** (Surah list, Read, Mastery Wheel side by side): the wheel block shook without stopping. The wheel is fitted to its window's width; the window's scroll bar took 15px of that width, so at some heights (955 to 965px at 1908 wide, 835 to 845px at 1526 wide) the bar and the wheel's size switched each other on and off on every frame. The bar's room is now always kept. QuranRevival scrolls the wheel one box further in (`apps/qr/edits.json`), so it needed the same there.
+- Tests: new `wheel-steady-browser` (`--mutate`), with real scroll bars, which Playwright hides by default and which every earlier wheel check therefore never saw.
+- The handover names the numbered Architect sessions ("Master Architect 157").
+
+## v18.27 — 1 Jan 2027 (Sydney) — the Approach Card beside the reading on a computer (#2288)
+
+- **On a computer (three blocks)**, choosing Ayah View, Mushaf or Printed View under Action folds the Approaches list to a button at the top left, moves the card to the middle and opens the reading on its right. Back to the Approach Card, the reading's ←, the Approaches button, closing the card or a narrow window gives the usual places back; a longer unit stays chosen.
+- Only the blocks' places change (`js/pc-blocks.js`, `split()`); no element is moved, and the widths beside the card are kept apart (`mmsa-pc-blocks-split-v1`).
+- Tests: `pc-blocks-browser --reading`.
+
+## v18.28 — 1 Jan 2027 (Sydney) — a new Note opens at once
+
+- **The Owner's report** ("It takes ages to open the note when clicking from the ONE AYAH View"): each press loaded the whole Mapping My Journey page, signed in again, and read every Note and folder beside the new Note. Measured in the test app with each answer 250 ms: 1,513 ms from the press to writing, now 110 ms.
+- **A page kept ready** (`js/note-opener.js` `warmNewNote()`, `journey-map.html?…&warm=1`): signed in, no Note read, nothing made. Got ready 3 s after Read opens on a PC, and when an āyah's ⋮ menu or card opens on any device; never at start-up, offline or with data saving on. Another person, madrasah or language since: a fresh page is loaded.
+- **The Note opens while it is being made.** What is typed is kept on the device first, and goes up only once the Note is there. A Note the server refuses is tried again by itself every 10 s, and neither ✕ nor ← Back closes it without a word.
+- **The other Notes, folders and tags are read after it** (8 s at most).
+- Tests: new `new-note-ready-browser` (`--time`, `--mutate=nowarm|stale|greedy`); `new-note-fast`, `notes-offline` and `ayah-notes-open-latest` updated in place.
