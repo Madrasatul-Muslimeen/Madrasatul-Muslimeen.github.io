@@ -578,7 +578,9 @@ export function measure(root) {
     facts: {
       mainSha,
       mainVersion: versionOf(ledger.main?.ref || "origin/main"),
-      briefText: fs.readFileSync(path.join(root, "CLAUDE.md"), "utf8"),
+      // 2 Jan 2027: parts of the brief moved to docs/governance/; guards C and D still read them.
+      briefText: ["CLAUDE.md", ...["standing-lessons", "repository-files", "recorded-decisions"].map((n) => `docs/governance/${n}.md`)]
+        .map((p) => fs.readFileSync(path.join(root, p), "utf8")).join("\n\n"),
       // The v08.31 readiness declaration, read as TEXT. Guard G asks what the
       // file says, not what it evaluates to -- importing it would run it.
       readinessSource: (() => {

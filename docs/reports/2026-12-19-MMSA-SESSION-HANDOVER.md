@@ -27,7 +27,7 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | `CLAUDE.md` is about 97,000 characters, read by every session | move the long history-like sections to `docs/governance/`, keep the rules |
+| Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | done: `CLAUDE.md` 97,500 to 40,400 characters; lessons, file table and decisions moved to `docs/governance/` | tell the Owner, then the row leaves |
 | QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 161 | switched on again 1 Jan 19:00 UTC; QR reached v18.31 | add a keep-alive step to its workflow (ask the Owner: it is a push to the QR repository) |
 | **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 46 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260); the Owner's order v18.25 (#2286); the computer layout v18.27 (#2288) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
 | **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
