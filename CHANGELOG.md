@@ -25873,3 +25873,9 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - **Writing Sheet:** one floating bar, Home · Unit · Menu · Writing Sheet · Tools · Edit · Close; drag the title to move it, tap it to fold (`js/writing-sheet.js`).
 - **Note tabs:** a tab is never narrower than its longest word; five take a second row where they must (`css/note-window.css`). New `note-tab-words-browser`.
 - No Rules change.
+
+## v18.33 — 2 Jan 2027 (Sydney) — Mapping My Journey's folders sooner on a phone (#2305)
+
+- `journey-map.html`: the folder tree is read beside the roster for the person the picker is about to choose, and dropped if the guess is wrong. Same read count.
+- Measured (slow phone line): English tree 3,540 to 3,380 ms (limit 3,400); Bangla 4,225 to 4,075 ms (limit 3,700, still over: the Bangla catalogue and `note-window.js` are the remaining weight).
+- No Rules change.

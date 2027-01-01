@@ -36,7 +36,7 @@ Update this file at the end of each job and before you stop.
 | Writing Sheet: a one-line floating bar | Architect 161 | released v18.32 (#2302) | leaves once the Owner has seen it |
 | The Note's tab words on a phone | Architect 161 | released v18.32 (#2303) | send the PCA its change notice, then the row leaves |
 | The slow Note and the shaking wheel (Owner, 1 Jan 2027) | Architect | released: v18.28 (a page kept ready, `warmNewNote()`), v18.26 (`scrollbar-gutter`) | leaves once the Owner has seen them |
-| Mapping My Journey's first open on a slow phone is over its limit (`heavy-account-speed` 2: 2 Jan, en phone tree 3,566 ms, limit 3,400; bn about 4,200, limit 3,700) | Architect 161 | measured 2 Jan: the tree waits on a serial chain userIndex, then roster (`tenantPeople`), then folders (150 ms each), plus download weight | first try: start the folder read beside the roster read in `journey-map.html` (`loadContextData`/`refreshAll`), about 150 ms; then the bytes (`bn.js`, `note-window.js`); never raise the limit |
+| Mapping My Journey's first open on a slow phone (`heavy-account-speed` 2) | Architect 161 | v18.33: folder tree read beside the roster; English passes (3,380 ms), Bangla 4,075 ms against 3,700 | what is left is weight: Bangla catalogue 158 KB gzipped, `note-window.js` and friends 86 KB (would need to load after the tree); never raise the limit |
 | Mastery Wheel blocks | QR Lead 46 | released v18.13 (#2266); the Owner's own screenshots of 1 Jan 2027 show 15 to 28 and 31 to 46 marked, as asked; centred in v18.22 | leaves once the Owner has seen v18.22 |
 | Read on: end buttons; a chosen longer unit turns Read on on | Owner | released v18.19 (#2276); the wheel's Read and Play follow the same rule in v18.20 | the Owner looks at it, then this row leaves |
 | J196 attempt counting | QR Lead 46 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
@@ -253,3 +253,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.30** (2027-01-01): a folded card never leaves block 2 blank on a PC.
 - **v18.31** (2027-01-01): windows on a PC: close, several at once, arrange, fold.
 - **v18.32** (2027-01-01): Writing Sheet one-line bar; Note tab words.
+- **v18.33** (2027-01-01): Mapping My Journey folder tree read sooner.
