@@ -25880,7 +25880,7 @@ Added in the Architect's review (#2276): on a phone the gold unit chip shows its
 - Measured (slow phone line): English tree 3,540 to 3,380 ms (limit 3,400); Bangla 4,225 to 4,075 ms (limit 3,700, still over: the Bangla catalogue and `note-window.js` are the remaining weight).
 - No Rules change.
 
-## v18.34 — 2 Jan 2027 (Sydney) — Hadith: the full title in more places (#0)
+## v18.34 — 2 Jan 2027 (Sydney) — Hadith: the full title in more places (#2310)
 
 The Owner, 2 Jan 2027: older books change "the Prophet" / "Messenger of Allah" to "Rasulullah Sallallahu A'laihi Wa Sallam" ("change, yes").
 - `hadith-terms.js`: the display-time fold no longer needs the Arabic where the English says whom it means (a salutation such as (ﷺ) or [SAW], "the Holy Prophet", "Messenger of Allah"); "Allaah" too. Data files are unchanged; "As sourced" still shows the book's words.
