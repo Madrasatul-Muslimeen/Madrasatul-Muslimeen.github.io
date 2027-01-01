@@ -29,9 +29,10 @@ const PEACE = "(?:\\s*\\((?=[^)]{0,100}peace)[^)]{0,100}\\)|\\s*\\(\\s*[\u200e\u
 // Every form of the title (13 Dec 2026), with any salutation after it and a possessive kept.
 const SAL_IN = String.raw`(?:[‎‏️]*ﷺ|[Ss]\.?\s?[Aa]\.?\s?[Ww]\.?\s?[Ss]?\.?|[Ss]\.?[Ww]\.?[Aa]\.?[Ss]\.?|[Ss]awa|[Ss]aas|[Ss]|[Pp]\.?\s?[Bb]\.?\s?[Uu]\.?\s?[Hh]\.?|[^()\[\]]{0,40}(?:[Pp]ea[cs]e|upon him)[^()\[\]]{0,50})`; // (ﷺ), [SAW], (s.a.w), (SWAS), (pbuh), (may peace be upon him) and its typos
 const SAL = String.raw`(?:\s*[(\[]\s*${SAL_IN}\s*[)\]]|\s*\(\s*\ufdfa\s*0?(?=\s)|\s*\ufdfa|\s*,\s*may Allah bless him and grant him peace(?:,(?=\s))?|,\s*may Allah['’]s peace and blessings? be upon him)`;
-const PROPHET_RE = new RegExp(`(?<![Aa] )(?<!\\bO )\\b(?:[Tt]he )?(?:Prophet)(?![a-z])(?!\\s+(?:[A-Z][a-z]+))(?!\\s+of\\s+Allah)${PEACE}(?:${SAL})?`, "g"); // and any other salutation form (13 Dec 2026)
-const TITLE_CORE = String.raw`(?:allah['’]s\s+(?:apostle|messenger|prophet)|(?:apostle|messenger|prophet)\s+of\s+allah)(?![a-z])(?!\s+(?:Moses|Musa|Jesus|Isa|Abraham|Ibrahim|Noah|Nuh|Salih|Hud|Lot|Lut|David|Dawud|Solomon|Sulaiman|Jonah|Yunus|Joseph|Yusuf|Adam|Idris|Job|Ayyub)\b)`;
+const PROPHET_RE = new RegExp(`(?<![Aa] )(?<!\\bO )\\b(?:[Tt]he )?(?:Holy )?(?:Prophet)(?![a-z])(?!\\s+(?:[A-Z][a-z]+))(?!\\s+of\\s+Allah)${PEACE}(?:${SAL})?`, "g"); // and any other salutation form (13 Dec 2026)
+const TITLE_CORE = String.raw`(?:alla{1,2}h['’]s\s+(?:apostle|messenger|prophet)|(?:apostle|messenger|prophet)\s+of\s+alla{1,2}h)(?![a-z])(?!\s+(?:Moses|Musa|Jesus|Isa|Abraham|Ibrahim|Noah|Nuh|Salih|Hud|Lot|Lut|David|Dawud|Solomon|Sulaiman|Jonah|Yunus|Joseph|Yusuf|Adam|Idris|Job|Ayyub)\b)`;
 const TITLE_RE = new RegExp(String.raw`(\b(?:the|a|an)\s+)?\b${TITLE_CORE}(['’]s\b)?(${SAL})?(['’]s\b)?`, "gi");
+const BARE_RE = new RegExp(String.raw`(?<![Aa] )\b[Tt]he (?:[Hh]oly )?(?:Apostle|Messenger|[Pp]rophet)(?:${SAL})`, "g");
 const OTHER_PROPHET_CALL = /\bO (?:Moses|Musa|Jesus|['‘’]?Isa|Abraham|Ibrahim|Noah|Nuh)\b|came to (?:Moses|Musa)\b/;
 // A "lord" that is a person, checked by hand over the eight books on 13 Dec 2026: sayyid, a slave's master (the hadith
 // that forbid calling a master "my lord"), a man's mistaken "I am Thine Lord", and "Jesus is her Lord" (not Allah).
@@ -39,6 +40,11 @@ const HUMAN_LORD_NEAR = /\(sayyid\)|\(Rabbaka\)|rabbi or rabbati|instead of lord
 const HUMAN_LORD_BEFORE = /(?:should not say|not say to his chief|none of you should say)\s*:?\s*My\s$|I am Thine\s$|Jesus is her\s$/i;
 const isHumanLord = (L, off, s) => (L === "l" && HUMAN_LORD_NEAR.test(s.slice(Math.max(0, off - 140), off + 124)))
   || HUMAN_LORD_BEFORE.test(s.slice(Math.max(0, off - 40), off));
+
+// 2 Jan 2027 (the Owner: older books use the full title): where the English itself says whom it means, no Arabic is needed:
+// a salutation after the title ((ﷺ), [SAW], "may peace be upon him"), or "the Holy Prophet". Another prophet named or
+// addressed is still left (the checks in TITLE_RE, PROPHET_RE and OTHER_PROPHET_CALL).
+const SELF_EVIDENT = new RegExp(String.raw`Holy Prophet|\ufdfa|(?:${SAL})$|(?:${PEACE.slice(0, -1)})$`); // PEACE without its final "?": an empty match would pass every title
 
 /** What the hadith's Arabic permits. */
 export function arabicFacts(arabic) {
@@ -64,10 +70,18 @@ export function foldTerms(english, arabic) {
   });
   // Every form of the title, a call to him included ("O Rasulullah Sallallahu A'laihi Wa Sallam", the Owner 13 Dec 2026: "All forms").
   out = out.replace(TITLE_RE, (m, art, pos1, sal, pos2, off, whole) => {
-    if (!f.prophet || (art && /^an?\s/i.test(art)) || OTHER_PROPHET_CALL.test(whole.slice(Math.max(0, off - 60), off))) return m;
+    if ((!f.prophet && !sal && !/(?:Apostle|Messenger|Prophet)/.test(m)) || (art && /^an?\s/i.test(art)) || OTHER_PROPHET_CALL.test(whole.slice(Math.max(0, off - 60), off))) return m;
     did.rasulullah++; return RASULULLAH + (pos1 || pos2 ? "'s" : "");
   });
-  out = out.replace(PROPHET_RE, (m) => { if (f.prophet) { did.rasulullah++; return RASULULLAH; } return m; });
+  out = out.replace(PROPHET_RE, (m, off, whole) => {
+    if (!f.prophet && (!SELF_EVIDENT.test(m) || OTHER_PROPHET_CALL.test(whole.slice(Math.max(0, off - 60), off)))) return m;
+    did.rasulullah++; return RASULULLAH;
+  });
+  // "the Apostle (ﷺ)" / "the Messenger [SAW]": the bare title, only with its salutation.
+  out = out.replace(BARE_RE, (m, off, whole) => {
+    if (OTHER_PROPHET_CALL.test(whole.slice(Math.max(0, off - 60), off))) return m;
+    did.rasulullah++; return RASULULLAH;
+  });
   return { text: out, did, left };
 }
 

@@ -21,6 +21,8 @@ const MUT = {
   namedprophet: ["js/hadith-terms.js", "(?!\\\\s+(?:[A-Z][a-z]+))", ""],
   keeppeace: ["js/hadith-terms.js", "(?=[^)]{0,100}peace)", "(?=[^)]{0,100}NEVERPEACE)"],
   nosign: ["js/hadith-terms.js", "\\\\s*\\\\(\\\\s*[\\u200e\\u200f\\ufe0f]*\\ufdfa\\\\s*\\\\)|\\\\s*\\ufdfa|", ""],
+  selfsays: ["js/hadith-terms.js", "!SELF_EVIDENT.test(m)", "true"],
+  barewithsign: ["js/hadith-terms.js", "out = out.replace(BARE_RE, ", "out = out.replace(/(?!)/g, "],
   noswitch: ["js/hadith-terms-ui.js", "      if (!changed) return null;\n", "      return null;\n"],
   switchnoop: ["js/hadith-terms-ui.js", "for (const [node, sourced, folded] of items) node.textContent = asSourced ? sourced : folded;", ""],
   alwaysfold: ["js/hadith-terms.js", "return { rabb: /رب/.test(a), prophet: /النبي|نبي|رسول الله|رسول/.test(a) };", "return { rabb: true, prophet: true };"],
@@ -75,6 +77,11 @@ check('"lord" in small letters meaning Allah becomes Rabb; plural "lords" stays'
 check("a lord that is a person stays (sayyid, a slave's master), and is counted apart", f("You are our lord (sayyid). He replied: The lord is Allah").text === "You are our lord (sayyid). He replied: The lord is Allah" && f("Feed your lord (Rabbaka), help your lord").text === "Feed your lord (Rabbaka), help your lord" && f("the servant should not say: My Lord, but").text === "the servant should not say: My Lord, but" && f("the servant should not say: My Lord, but").left.lordPerson === 1);
 check("with no Prophet word in the Arabic nothing is guessed", f("the Prophet said", "قال زيد").text === "the Prophet said");
 check("no doubled formula, and folding twice changes nothing more", !f("the Messenger of Allah (may Allah's peace and blessings be upon him) said").text.includes("(may") && f(f("the Prophet (may Allah's peace and blessings be upon him) said").text).text === f("the Prophet (may Allah's peace and blessings be upon him) said").text);
+
+// 2 Jan 2027: where the English itself says whom it means, no word in the Arabic is needed.
+const NOAR = "قال زيد";
+check("a salutation or «Holy Prophet» says itself: folded with no Prophet word in the Arabic", ["the Prophet (\ufdfa) said", "the Prophet [SAW] said", "the Holy Prophet said", "the Apostle (\ufdfa) said", "the prophet (\ufdfa) said", "the Messenger of Allah said", "the Apostle of Allaah(\ufdfa) said"].every((x) => f(x, NOAR).text === `${RASULULLAH} said`), ["the Apostle (\ufdfa) said", "the Apostle of Allaah(\ufdfa) said"].map((x) => f(x, NOAR).text).join(" | "));
+check("… but never another prophet, «a Prophet», or a call to Moses", f("the Prophet David (\ufdfa) fasted", NOAR).text === "the Prophet David (\ufdfa) fasted" && f("a Prophet (\ufdfa) came", NOAR).text === "a Prophet (\ufdfa) came" && f("O Moses! the Prophet (\ufdfa)", NOAR).text === "O Moses! the Prophet (\ufdfa)" && f("Allah and His Apostle know best", NOAR).text === "Allah and His Apostle know best");
 
 console.log("\n===== all 2,328 HadeethEnc English hadith =====");
 {

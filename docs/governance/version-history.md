@@ -1411,3 +1411,4 @@ total). Allocated by the MMSA Architect.
 18.31: windows on a PC: close, several at once, arrange, fold. Allocated by the MMSA Architect.
 18.32: Writing Sheet one-line bar; Note tab words. Allocated by the MMSA Architect.
 18.33: Mapping My Journey folder tree read sooner. Allocated by the MMSA Architect.
+18.34: Hadith full title in more places. Allocated by the MMSA Architect.
