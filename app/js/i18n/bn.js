@@ -5782,6 +5782,13 @@ export const BN = {
   "The app's own words are now “{now}” (they were “{was}” when you wrote yours). Yours stay until you change them.": "অ্যাপের নিজের শব্দ এখন “{now}” (আপনি লেখার সময় ছিল “{was}”)। আপনি না বদলালে আপনারটিই থাকবে।", // J195
   "No change.": "কোনো পরিবর্তন নেই।", // J195
   "Reset layout": "বিন্যাস আগের মতো করুন", // J199
+  "Windows": "উইন্ডো", // J199 W1
+  "Tile": "টালির মতো সাজান", // J199 W3
+  "Side by side": "পাশাপাশি", // J199 W3
+  "Stacked": "উপর-নিচে", // J199 W3
+  "Cascade": "ধাপে ধাপে", // J199 W3
+  "Standard size": "স্বাভাবিক আকার", // J199 W3
+  "Every block is closed. Press Windows to bring one back.": "সব ব্লক বন্ধ। কোনোটি ফিরিয়ে আনতে উইন্ডো চাপুন।", // J199 W1
   "This wheel has no list.": "এই চাকার কোনো তালিকা নেই।", // J199
   "Not saved: this account is not allowed to save titles for everyone.": "সংরক্ষণ হয়নি: এই অ্যাকাউন্টের সবার জন্য শিরোনাম সংরক্ষণের অনুমতি নেই।", // J195
   "This sign-in cannot save titles for everyone: the saving rule asks for the older app's Admin account. Sign in with that account, or tell the Architect.": "এই সাইন-ইন সবার জন্য শিরোনাম সংরক্ষণ করতে পারবে না: সংরক্ষণের নিয়মে পুরনো অ্যাপের Admin অ্যাকাউন্ট লাগে। সেই অ্যাকাউন্টে সাইন ইন করুন, অথবা Architect-কে জানান।", // J195

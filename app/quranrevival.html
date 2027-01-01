@@ -14306,6 +14306,7 @@
     }
     tabApproachBtn.addEventListener("click", () => {
       if (pcBlocks?.holds("approaches")) trayMod?.closeJourneyTray(); // J199 2d: Approach shows the Approaches in block 2 again
+      pcBlocks?.show("approaches"); // a block 2 closed by its ✕ comes back
       if (stageView === "wheel") return; // already showing -- nothing to toggle back to
       openApproachWheel();
     });
@@ -16410,7 +16411,7 @@
     document.getElementById("readNavBackBtn")?.addEventListener("click", () => {
       const chip = document.querySelector("#ayahCardBackPill:not([hidden]) [data-ayah-card-back]");
       if (chip) { chip.click(); return; }
-      if (pcBlocks?.active()) { openApproachWheel(); return; } // J199: the list is already on the page, as block 1
+      if (pcBlocks?.active()) { openApproachWheel(); pcBlocks.show("approaches"); return; } // J199: the list is already on the page, as block 1
       const list = document.getElementById("readListBtn");
       if (document.body.classList.contains("read-from-contents") && list && !list.hidden) { list.click(); return; }
       if (readNavPrevStage === "explore") { document.getElementById("tabExploreBtn")?.click(); return; }
@@ -18281,6 +18282,7 @@
       ],
       // The Owner, 1 Jan 2027: "Move the ONE AYAH view title to the middle of the Bar" (the words leave the page, CSS below).
       centre: (id) => (id === "approaches" && pcBlockView() === "page" && document.body.classList.contains("one-ayah-plain") ? document.getElementById("oneAyahLabel").textContent : ""),
+      coverClose: '[data-ac-act="leave"]', // block 3's ✕ over the Approach Card is the card's own ← Back
       view: pcBlockView, back: pcBlockBack, toList: openApproachWheel, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },

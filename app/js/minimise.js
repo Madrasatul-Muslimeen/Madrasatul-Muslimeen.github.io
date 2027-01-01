@@ -59,6 +59,11 @@ const WINDOWS = [
 // J140: a collapsed pop-up is a bar at the top left, as wide as the left pane of Mapping My Journey's three-pane layout
 // (journey-map.html SPLIT_DEFAULT.three[0] = 4/13 of the width); on a phone (<= 640px) the full width.
 export const COLLAPSED_PANE_FRACTION = 4 / 13;
+// J199 W4 (the Owner, 1 Jan 2027: "Enable a click on the top bar of the window to collapse it on the top of the screen"): on a
+// computer one press on a pop-up's title bar collapses it, the collapsed bars lie in one row, and a press on a bar brings it back.
+// The same screens as the three blocks (js/pc-blocks.js PC_BLOCKS_QUERY, which imports this module). Elsewhere: a double-click, a column.
+const PC = "(min-width: 1100px) and (hover: hover) and (pointer: fine)";
+const NOT_BAR = "button, a, input, select, textarea, summary, label, [role='button'], [role='tab'], [contenteditable='true'], .mm-h";
 const CONTROLS = "#topNav summary, #topNav a, #topNav button, #tabRow button, #tabRow a, #hadithCorpusRoot [role='tablist'] button, #hadithCorpusRoot nav button, #wheelBar button, #duaRoot [role='tablist'] button, #duaRoot nav button, [data-collapse-popups]";
 const ATTR = "data-mm-min";
 const CSS = `
@@ -91,6 +96,7 @@ body.zab-bar-on #mmMinDock { right: 12px; bottom: 4px; }
    below an open pop-up (1400) or menu (1450). */
 #mmColStack { position: fixed; top: 0; left: 0; z-index: 900; display: flex; flex-direction: column; gap: 2px; width: calc(100vw * ${COLLAPSED_PANE_FRACTION}); pointer-events: none; }
 @media (max-width: 640px) { #mmColStack { width: 100vw; } }
+@media ${PC} { #mmColStack { flex-direction: row; width: 100vw; } .mm-col-bar { flex: 0 1 calc(100vw * ${COLLAPSED_PANE_FRACTION}); min-width: 0; cursor: pointer; } }
 #mmColStack:empty { display: none; }
 .mm-col-bar { pointer-events: auto; display: flex; align-items: center; gap: 0.3rem; min-height: 44px; box-sizing: border-box; padding: 0 0.3rem 0 0.7rem; background: #1F3A6E; color: #fff; border: 1px solid #c9a24b; box-shadow: 0 4px 14px rgba(10, 20, 45, 0.35); font-size: 0.9rem; font-weight: 600; }
 .mm-col-bar [data-mm-title] { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -151,6 +157,7 @@ export function collapseWindow(root, spec = WINDOWS.find((s) => root.matches(s.r
   bar.querySelector("[data-mm-close]").setAttribute("aria-label", t("Close"));
   bar.title = name;
   bar.addEventListener("dblclick", (e) => { if (!e.target.closest("button")) restoreWindow(target); });
+  bar.addEventListener("click", (e) => { if (window.matchMedia(PC).matches && !e.target.closest("button")) restoreWindow(target); });
   bar.querySelector("[data-mm-open]").addEventListener("click", () => restoreWindow(target));
   bar.querySelector("[data-mm-close]").addEventListener("click", () => {
     const close = [...root.querySelectorAll(spec.close)].find((b) => !b.classList.contains("mm-min-btn"));
@@ -361,18 +368,30 @@ function start() {
     collapseAll({ except: keep, inside: b });
     if (keep) for (const [target, { spec }] of [...minimised]) if (spec.id === keep) restoreWindow(target);
   }, true);
-  // J140: a double-click on a pop-up's top bar (outside its buttons) collapses it to the top left.
-  document.addEventListener("dblclick", (e) => {
-    const el = e.target instanceof Element ? e.target : null;
-    if (!el || el.closest("button, a, input, select, textarea, summary, label")) return;
-    for (const spec of WINDOWS) {
-      for (const root of document.querySelectorAll(spec.root)) {
-        if (!shown(root) || !root.contains(el)) continue;
-        const bar = spec.bar ? root.querySelector(spec.bar) : [...root.querySelectorAll(spec.close)].find(shown)?.parentElement;
-        if (bar && bar.contains(el)) { e.preventDefault(); collapseWindow(root, spec); return; }
-      }
-    }
+  // J140: a double-click on a pop-up's top bar (outside its buttons) collapses it to the top left. W4: on a computer, one press
+  // that does not drag it.
+  document.addEventListener("dblclick", (e) => { if (collapseByBar(e.target)) e.preventDefault(); });
+  let press = null; // where the press began: a drag can end elsewhere, or be handed to the whole window
+  document.addEventListener("pointerdown", (e) => { press = e.button === 0 ? { el: e.target, x: e.clientX, y: e.clientY } : null; }, true);
+  document.addEventListener("click", (e) => {
+    const at = press; press = null;
+    if (!at || e.detail !== 1 || Math.hypot(e.clientX - at.x, e.clientY - at.y) >= 5 || !window.matchMedia(PC).matches) return;
+    collapseByBar(at.el);
   });
+}
+
+/** Collapses the pop-up whose title bar `el` is on (not a control in it). A card lent to a PC block folds with its block instead. */
+function collapseByBar(el) {
+  if (!(el instanceof Element) || !el.isConnected || el.closest(NOT_BAR)) return false;
+  for (const spec of WINDOWS) {
+    for (const root of document.querySelectorAll(spec.root)) {
+      if (!shown(root) || !root.contains(el) || root.closest(".pcb-act, .pcb-block")) continue;
+      const bar = spec.bar ? root.querySelector(spec.bar) : [...root.querySelectorAll(spec.close)].find(shown)?.parentElement;
+      // (a ✕ placed straight on the window would make the whole window its "bar")
+      if (bar && bar !== root && bar.offsetHeight <= 140 && bar.contains(el)) { collapseWindow(root, spec); return true; }
+    }
+  }
+  return false;
 }
 
 if (typeof document !== "undefined" && !window.__mmMinimise) {

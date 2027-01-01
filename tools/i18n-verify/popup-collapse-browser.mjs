@@ -18,7 +18,7 @@ const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice
 const MIN = "app/js/minimise.js", QR = "app/quranrevival.html", CSS = "app/css/shell.css";
 const MUT = {
   noclose: [[QR, [['class="ln-close" data-ln-back', 'class="ln-closex" data-ln-back']]]],
-  nodbl: [[MIN, [["if (bar && bar.contains(el)) {", "if (false) {"]]]],
+  nodbl: [[MIN, [["{ collapseWindow(root, spec); return true; }", "{ return false; }"]]]],
   badwidth: [[MIN, [["export const COLLAPSED_PANE_FRACTION = 4 / 13;", "export const COLLAPSED_PANE_FRACTION = 1 / 2;"]]]],
   norestore: [[MIN, [['bar.addEventListener("dblclick", (e) => { if (!e.target.closest("button")) restoreWindow(target); });', ""]]]],
   nostack: [[MIN, [["flex-direction: column; gap: 2px; width: calc", "flex-direction: row; gap: 2px; width: calc"]]]],
@@ -143,7 +143,9 @@ for (const [lang, width, height] of [["en", 1280, 900], ["bn", 1280, 900], ["en"
   await dbl(page, "#j140Probe h3");
   await page.waitForTimeout(100);
   const b0 = await barInfo(page, 0), b1 = await barInfo(page, 1);
-  check(`${tag} two collapsed pop-ups stack down from the top left, in the order collapsed`, !!b0 && !!b1 && near(b1.x, 0) && b1.y >= b0.bottom - 0.5, JSON.stringify({ b0, b1 }));
+  // J199 W4 (the Owner, 1 Jan 2027): on a computer-wide screen the bars lie in one row; elsewhere they stack down.
+  const row = width >= 1100;
+  check(`${tag} two collapsed pop-ups stack ${row ? "in one row" : "down"} from the top left, in the order collapsed`, !!b0 && !!b1 && (row ? near(b1.y, b0.y) && b1.x >= b0.x + b0.w - 0.5 : near(b1.x, 0) && b1.y >= b0.bottom - 0.5), JSON.stringify({ b0, b1 }));
 
   // 4. restore: the second double-click gives back the same rect and scroll
   await dbl(page, '#mmColStack [data-mm-col-bar="learnnext"] [data-mm-title]').catch(() => {});
