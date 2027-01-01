@@ -18100,6 +18100,7 @@
       const section = document.getElementById("wheelSection");
       const limit = section.getBoundingClientRect().bottom - 8;
       if (!(limit > 0)) return;
+      wheelStageWrapEl.style.removeProperty("--wheel-even"); // sized where the layout puts it, then centred: a wheel already moved down was fitted smaller each time (v18.22)
       const fits = () => [...wheelColEl.querySelectorAll("button, .wheel-resize-wrap")].every((el) => {
         const b = el.getBoundingClientRect();
         return b.width === 0 || b.bottom <= limit;
@@ -18111,6 +18112,7 @@
         if (fits()) { best = mid; lo = mid; } else hi = mid;
       }
       applyWheelSize(wheelResizeWrapEl, best);
+      evenWheel();
       layoutWheelHub();
     }
     {

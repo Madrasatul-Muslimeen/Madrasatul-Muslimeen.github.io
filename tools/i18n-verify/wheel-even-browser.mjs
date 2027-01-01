@@ -42,6 +42,11 @@ async function worker() {
       check(`${tag}: nothing drawn touches the edge`, g.above >= 4 && g.below >= 4, JSON.stringify(g));
       check(`${tag}: no sideways scroll`, g.overflow <= 0, JSON.stringify(g));
     }
+    if (!MEASURE && width >= 900) { // v18.25: the PC's fit is taken with the wheel where the layout puts it, so fitting again never shrinks it
+      const w = () => page.evaluate(() => Math.round(document.querySelector("#wheelContainer svg").getBoundingClientRect().width)), w0 = await w();
+      for (const h of [height - 120, height]) { await page.setViewportSize({ width, height: h }); await page.waitForTimeout(600); }
+      const w1 = await w(); check(`${lang}/${width}: the wheel comes back to its size after the window changes`, Math.abs(w1 - w0) <= 2, `${w0} ${w1}`);
+    }
     if (!MEASURE) check(`${lang}/${width}: no page errors`, errors.filter((e) => !/ERR_|Failed to load/.test(e)).length === 0, errors.join(" | ").slice(0, 200));
     await ctx.close();
   }
