@@ -27,7 +27,7 @@ const MUT = {
   "no-shrink": ["js", "const scale = Math.min(1, Math.max(0.7, ordinary / px, room / widest));", "const scale = 1;"],
   "no-floor": ["js", "Math.max(0.7, ordinary / px, room / widest)", "Math.max(0.4, room / widest)"],
   "no-ro": ["js", "  new ResizeObserver(() => { const w = Math.round(row.getBoundingClientRect().width); if (w !== lastW) { lastW = w; fitAyahActionRow(row); } }).observe(row);", "  void lastW;"],
-  "no-back": ["html", "min-width: 40px; min-height: 40px; padding: 0.15rem 0.35rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c9a24b;", "width: 40px; height: 40px; border: 1px solid #c9a24b;"],
+  "no-back": ["html", ".ayah-sheet-homeback { order: 0; flex: 0 0 auto; min-width: 40px; min-height: 40px; padding: 0.15rem 0.35rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c9a24b;", ".ayah-sheet-homeback { order: 0; flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid #c9a24b;"],
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 // Rows of tiles at ordinary text, measured on main v13.11 before this round and written by hand.
