@@ -14816,7 +14816,7 @@
         card.hide();
         setAppReturn(t("Back to the Approach Card"), "", () => { closeAllPanels(); setStageView(was); if (was === "wheel") renderWheel(); card.show(); });
         await openExploreOnQuranLevel();
-        if (name === "exploresurah") { exploreSurahNum = currentSurahNum; exploreRukuIndex = null; exploreLevel = "surah"; exploreSurahMode = "one"; renderExplore(); }
+        if (name === "exploresurah" && stageView === "explore") { exploreSurahNum = currentSurahNum; exploreRukuIndex = null; exploreLevel = "surah"; exploreSurahMode = "one"; renderExplore(); }
         return;
       }
       const go = name === "studypage" ? "page" : name.startsWith("go:") ? name.slice(3) : null;
