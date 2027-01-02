@@ -25932,3 +25932,11 @@ The Owner, 31 Dec 2026, on a phone screenshot of 10. Dua Memorising: "This shoul
 ## v18.40 — 2 Jan 2027 (Sydney) — J200 Quick Task
 
 The Owner: "Build Quick Task", as the demo. A Quick button after Bookmark in the top menu opens the Zab panel on a new Quick Task tab (the pockets are the second tab). The floating 🧰 is hidden on phone pages that have that button; it stays on pages without the top menu, in the Quran page's wheel row, and as the bar on wider screens. Add to Quick Task: āyah card ⋮ menu, du'ā cards, HadeethEnc hadith card. Each person's own list, userPrefs/{uid}.quickTask (no Rules change); Done keeps the item and hides it (I4). Play repeats one āyah; hadith and non-Quran du'ās have no recording. Also: the phone panel now opens at full height, which the window tool keeps.
+
+## v18.41 — 2 Jan 2027 (Sydney) — J195 stage 4: editable titles everywhere; Owner-only Home link (#2315)
+
+✎ Edit titles now also renames the top bar (Home, Modules, Operation, Bookmark), the module menu items and each module page heading, in English and Bangla. Every signed-in page with a top bar reads `appSettings/wording` once, 1.5 s after first paint, never awaited (the Owner approved the extra read, 2 Jan 2027).
+
+The Platform Owner (`userIndex.platformAdmin`) sees Home > Feature discussions, which opens the private feature discussions file; one `userIndex` read per browser tab, after first paint. Nobody else sees it. No Rules change.
+
+Checks: titles-shell-browser 30/0 (4 mutations fail), titles-editor-browser 80/0, word-card-level-titles 36/0, title-home-version 53/0, title-lines 390/0, titles-bound 0 hand-typed, owner-links-browser 16/0 (mutation fails), apps-build-check 63/0.

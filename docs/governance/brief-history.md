@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.40 on `main`** (J200 Quick Task: a Quick button after Bookmark opens a personal list of the āyāt, du'ās and hadith being memorised, with Play, Read and Done; the Zab pockets are its second tab; stored in userPrefs, no Rules change).
+
 **Previous milestone: v18.39 on `main`** (2 Jan 2027, Sydney). The Owner's 10. Dua Memorising list (31 Dec 2026: "a list of Dua that are clear to identify and user can select to memorise and track"; 2 Jan 2027: "All 64"), built in the qr-building channel: `app/js/quran-duas.js` (64 du'ās in muṣḥaf order, each an āyah or a Range) and a "Choose a du'ā of the Qur'an" list on the Approach Card for approach_09 only, under Choose a Unit; a choice becomes the Study Unit through the page's `pickdua` action (the sūrah loads; a Range is a reader's pick, so the ONE Ayah view turns Read on on, v18.19). No Rules change.
 
 **Previous milestone: v18.38 on `main`** (2 Jan 2027, Sydney). Every Approach Card has "Why this approach?" with the Owner's Qur'an and Hadith references (the Admin can add, edit, delete them; `appSettings/approachWhy`, read when the section is first opened) and its headings start closed (#2321). v18.37: Word card stage colours, ring and meaning count (#2320). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; editable titles (#2315); Quick Task design; Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
