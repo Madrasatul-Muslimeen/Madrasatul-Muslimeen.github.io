@@ -84,7 +84,13 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-block { position: fixed; box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--card-bg); color: var(--card-text); border: 1px solid #C9A24B; border-radius: 0.6rem; box-shadow: var(--card-shadow); }
 .pcb-bar { flex: 0 0 auto; min-height: ${BAR}px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem; padding: 0 0.2rem 0 0.35rem; background: #1F3A6E; color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .pcb-bar:active { cursor: grabbing; }
-.pcb-tools { display: contents; }
+.pcb-tools, .pcb-headtools { display: contents; }
+.pcb-headtools button { flex: 0 0 auto; min-height: 40px; min-width: 40px; padding: 0 0.45rem; border: 1px solid rgba(236,212,154,0.5); border-radius: 8px; background: transparent; color: inherit; font: 600 0.78rem 'Inter', system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.pcb-headtools button:focus-visible { outline: 2px solid #ecd49a; outline-offset: -3px; }
+/* A narrow block: the buttons show their icons and the number steps aside; every button keeps its 40px. Narrower still, the name takes its own
+   line (the same in both languages, so the list under it does not move when the language changes). */
+@container pcbhead (max-width: 25rem) { .pcb-headtools .pcb-hw { display: none; } .pcb-headtools button { padding: 0 0.2rem; } .pcb-bar:has(.pcb-headtools) .pcb-num { display: none; } .pcb-bar:has(.pcb-headtools) > .pcb-title { padding: 0; font-size: 0.82rem; } }
+@container pcbhead (max-width: 19rem) { .pcb-bar:has(.pcb-headtools) > .pcb-title { flex: 1 0 100%; min-height: 24px; } }
 .pcb-centre { flex: 1 1 0; min-width: 0; text-align: center; font: 700 0.82rem 'Inter', system-ui, sans-serif; line-height: 1.15; color: #ecd49a; overflow-wrap: anywhere; }
 .pcb-centre:empty { display: none; }
 .pcb-bar:has(.pcb-centre:not(:empty)) .pcb-title { flex: 0 0 auto; min-width: 3.5rem; } /* the words stand near the middle: the four buttons on the right are balanced on the left */
@@ -258,7 +264,7 @@ export function arrangeRects(kind, minW, area) {
  * windows that open in block 3 (or in `block`); `onPlace` hears when one is laid over a block and when it is its own window again: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
  * Returns { sync, active, split, show, cover, uncover, front, isUnder, holds, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, toList = () => {}, onChange = () => {}, acts = [], centre = () => "", coverClose = "" }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, toList = () => {}, onChange = () => {}, acts = [], centre = () => "", coverClose = "", headTools = () => null }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
   let winIds = [], winSeq = 0;
@@ -719,7 +725,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       el.querySelector(".pcb-centre").textContent = b.mode === "min" ? "" : centre(id); // words standing in the middle of the bar
       // An act may bring its own buttons into its block's title bar (spec.tools); they leave with it.
       const slot = el.querySelector(".pcb-tools"), tools = (topAct(id) && specOf.get(topAct(id)).tools?.(topAct(id))) || null;
-      if (slot.firstChild !== tools) slot.replaceChildren(...(tools ? [tools] : []));
+      const head = !topAct(id) && b.mode !== "min" ? headTools(id) : null; // a block's own buttons (the Owner, 2 Jan 2027)
+      const want = tools ?? head;
+      if (slot.firstChild !== want) slot.replaceChildren(...(want ? [want] : []));
       parts[id].bar.toggleAttribute("data-pcb-tools", !!tools);
       title.setAttribute("aria-expanded", String(b.mode !== "min")); el.setAttribute("aria-label", name);
       set(el.querySelector('[data-pcb-do="pop"]'), b.mode === "float" ? "⊡" : "⧉", b.mode === "float" ? t("Put back in the page") : t("Pop out"), b.mode === "float");

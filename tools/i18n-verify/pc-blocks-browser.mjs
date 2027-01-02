@@ -210,7 +210,7 @@ async function approachCard(edits = null, check = record) {
       const c = document.querySelector('[data-pcb="wheel"] .ac'), b = document.querySelector('[data-pcb="wheel"] .pcb-body')?.getBoundingClientRect(), r = c?.getBoundingClientRect(), f = c?.querySelector(".ac-foot button:last-child")?.getBoundingClientRect();
       const seen = (e) => { const q = e?.getBoundingClientRect(); return !!q && q.width > 0 && !!document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)?.closest(".ac"); };
       return { on: document.body.classList.contains("pc-blocks"), open: !!c && r.height > 200, over: !!document.querySelector('[data-approach-card="over"]'), chosen: c?.querySelector("[data-ac-select]")?.value, fills: !!r && Math.abs(r.width - b.width) <= 2 && Math.abs(r.height - b.height) <= 2,
-        foot: !!f && f.bottom <= b.bottom + 1, back: seen(c?.querySelector('[data-ac-act="leave"]')), out: [...(c?.querySelectorAll("button, select, p, h2, h3, label") ?? [])].filter((e) => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > r.right + 1).map((e) => e.textContent.trim().slice(0, 25)),
+        foot: !!f && f.bottom <= b.bottom + 1, back: (() => { const e = document.querySelector('[data-pcb="wheel"] .pcb-headtools button[aria-label]'), q = e?.getBoundingClientRect(); return !!q && q.width > 0 && e.contains(document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)); })(), out: [...(c?.querySelectorAll("button, select, p, h2, h3, label") ?? [])].filter((e) => e.getBoundingClientRect().width > 0 && e.getBoundingClientRect().right > r.right + 1).map((e) => e.textContent.trim().slice(0, 25)),
         scroll: c ? c.querySelector(".ac-body").scrollHeight > c.querySelector(".ac-body").clientHeight : false, wheel: (document.querySelector("#wheelContainer svg")?.getBoundingClientRect().width ?? 0) | 0, title: document.querySelector('[data-pcb="wheel"] .pcb-title')?.textContent, sideways: document.documentElement.scrollWidth - innerWidth };
     });
     const slice = (n) => page.evaluate((k) => { const e = document.querySelectorAll("#wheelContainer .wheel-seg[data-key]")[k]; e.dispatchEvent(new MouseEvent("click", { bubbles: true })); return e.dataset.key; }, n);
@@ -248,7 +248,9 @@ async function approachCard(edits = null, check = record) {
     await page.evaluate(() => document.querySelector("#ayahCardBackPill [data-ayah-card-back]")?.click()); await page.waitForTimeout(900); c = await card();
     check(`${at}: Read opens the page in block 2, and its way back leaves the card in block 3`, away && c.on && c.open && c.fills && c.chosen === other, [away, c]);
     check(`${at}: the card's Back can be pressed`, c.back, c);
-    await page.evaluate(() => document.querySelector('.ac [data-ac-act="leave"]')?.click()); await page.waitForTimeout(500); c = await card();
+    const head = await page.evaluate(() => ({ bars: ["surah", "approaches", "wheel"].map((i) => document.querySelectorAll(`[data-pcb="${i}"] .pcb-headtools button`).length), own: ['#readContentsCard > header', '[data-pcb="wheel"] .ac-top', '[data-pcb="approaches"] .ways-toggle-all'].filter((q) => document.querySelector(q)?.getClientRects().length) }));
+    check(`${at}: each block's buttons stand in its title bar, and the rows under them are gone`, head.bars.join() === "2,1,2" && head.own.length === 0, head);
+    await page.evaluate(() => document.querySelector('[data-pcb="wheel"] .pcb-headtools button[aria-label]')?.click()); await page.waitForTimeout(500); c = await card();
     check(`${at}: Back gives the wheel back as it was`, !c.open && Math.abs(c.wheel - start0.wheel) <= 2 && c.title === start0.title, [start0, c]);
     // narrower than the blocks: the card opens over the page as before
     await page.setViewportSize({ width: 1000, height: h }); await page.waitForTimeout(300); await slice(1); await page.waitForTimeout(400); c = await card();
