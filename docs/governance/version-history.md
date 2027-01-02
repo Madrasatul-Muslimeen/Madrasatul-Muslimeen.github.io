@@ -1416,3 +1416,4 @@ total). Allocated by the MMSA Architect.
 18.36: Asmaul Husna descriptions, drafts and publishing; Names 133-135. Allocated by the MMSA Architect.
 18.37: Word card stage colours, ring and meaning count. Allocated by the MMSA Architect.
 18.38: Approach Card: Why this approach. Allocated by the MMSA Architect.
+18.39: the Qur'an's 64 du'ās on the Dua Memorising card. Allocated by the MMSA Architect.

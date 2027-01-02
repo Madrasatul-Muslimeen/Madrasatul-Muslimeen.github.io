@@ -25919,3 +25919,12 @@ The Owner, 2 Jan 2027 (`docs/reports/2027-01-02-ac-why-this-approach-owner-brief
 - The Admin can add, edit and delete references. Saved to `appSettings/approachWhy`, read once when the section is first opened; nothing at startup. No Rules change.
 - Every card heading starts closed and shows a switch.
 - The card's Arabic now uses the reader's Qur'an font (alif wasla showed as a gap). The new Bangla strings are drafts, marked `//?`.
+
+## v18.39 — 2 Jan 2027 (Sydney) — the Qur'an's 64 du'ās on the Dua Memorising card
+
+The Owner, 31 Dec 2026, on a phone screenshot of 10. Dua Memorising: "This should show a list of Dua that are clear to identify and user can select to memorise and track". The list drafted from the Qur'an's own wording (each āyah opens as a supplication or is introduced as one; every reference checked against the app's text) went to the Owner, who answered on 2 Jan 2027: "All 64".
+
+- `app/js/quran-duas.js` (new, pure): the 64 du'ās in muṣḥaf order, from 1:5–7 to 114:1–6 (9:129, Sūrahs 113 and 114 included), each with its opening words in Latin letters, and its Study Unit (an Ayah, or a Range of its āyāt).
+- The Approach Card (`approach-card.js`), on Dua Memorising only (approach_09) and only where the card can change its unit: a "Choose a du'ā of the Qur'an" list under Choose a Unit, showing the du'ā that is the unit now. A choice asks the page (`approachCardAct` "pickdua"), which loads the sūrah and sets the unit as the Writing sheet's choice does; a Range is sent as a reader's own pick, so in the ONE Ayah view it turns Read on on (v18.19) instead of being locked to one āyah. The stage, attempts and difficulty are then saved on that unit, as for any unit. Bangla for the label; `offline-files.json` carries the new file.
+- `quran-duas` (9, five mutations).
+- QR: no RELEASES line. QR opens only Arabic Writing (`OPEN_APPROACHES`), so Dua Memorising shows "Coming soon" there (ABR on #2324); the list comes with the card once QR opens it.
