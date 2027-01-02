@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.41 on `main`** (J195 stage 4: editable titles now cover the top bar, the module menus and module headings; and a Platform-Owner-only Home link to the feature discussions file; one extra `appSettings/wording` read per signed-in page, approved by the Owner; no Rules change).
+**Current milestone: v18.42 on `main`** (QR Lead 50, #2329: on a computer each of the three blocks has its buttons in its title bar; phone and tablet unchanged; no Rules change).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

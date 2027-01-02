@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.42", "date": "2 Jan 2027", "lines": ["On a computer, each block's buttons now sit in its title bar, so the list and the Approach Card have more room."]},
   {"v": "18.41", "date": "2 Jan 2027", "lines": ["✎ Edit titles now also renames the top bar, the module menus and each module page's heading, in English and Bangla."]},
   {"v": "18.40", "date": "2 Jan 2027", "lines": ["A new Quick button (🧰) after Bookmark opens Quick Task: your own list of what you are memorising now, to play on repeat, read, and mark Done.", "Add to Quick Task is on the āyah card (in its ⋮ menu), the du'ā cards and the hadith card. Your family pockets are on the second tab."]},
   {"v": "18.39", "date": "2 Jan 2027", "lines": ["On the Dua Memorising Approach Card, a new list holds the Qur'an's 64 clearly recognisable du'ās, in muṣḥaf order. Choose one to memorise it, and your stage, attempts and difficulty are saved on it."]},

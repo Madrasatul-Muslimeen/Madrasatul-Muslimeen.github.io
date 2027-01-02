@@ -25940,3 +25940,9 @@ The Owner: "Build Quick Task", as the demo. A Quick button after Bookmark in the
 The Platform Owner (`userIndex.platformAdmin`) sees Home > Feature discussions, which opens the private feature discussions file; one `userIndex` read per browser tab, after first paint. Nobody else sees it. No Rules change.
 
 Checks: titles-shell-browser 30/0 (4 mutations fail), titles-editor-browser 80/0, word-card-level-titles 36/0, title-home-version 53/0, title-lines 390/0, titles-bound 0 hand-typed, owner-links-browser 16/0 (mutation fails), apps-build-check 63/0.
+
+## v18.42 — 2 Jan 2027 (Sydney) — PC blocks: buttons into the title bars (#2329)
+
+The Owner (PC screenshot, "FineTune in PC"): bookmark and Last read (block 1), Open all (block 2), Back and Wheel (block 3) stand in each block title bar; the row under it and the card own "Approach Card" title are gone. Phone and tablet unchanged.
+
+Checks: pc-blocks 227/0 (a broken click fails 2), approach-card 321/0, global 109/0, approach-why 48/0, read-quick-buttons 177/0, apps-build-check 63/0, QR build OK.
