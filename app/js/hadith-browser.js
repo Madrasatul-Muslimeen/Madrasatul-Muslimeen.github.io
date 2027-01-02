@@ -1464,7 +1464,7 @@ function openitiCrumbs(oi, index, localRefresh) {
   return bar;
 }
 
-function renderOpenitiBookList(body, oi, localRefresh) {
+export function renderOpenitiBookList(body, oi, localRefresh) {
   const list = el("div", "hadith-list");
   for (const [versionUri, index] of oi.books) {
     const row = el("button", "hadith-row");

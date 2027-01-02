@@ -4940,6 +4940,8 @@ export const BN = {
   "Built-in Bangla restored.": "অন্তর্নির্মিত বাংলা ফিরিয়ে আনা হয়েছে।", // ? (J106 Know Your Status words)
   "These are the Bangla words on Know Your Status. Change one and everyone in the madrasah reads it. Keep every {…} as it is.": "এগুলো “আপনার অবস্থা জানুন”-এর বাংলা শব্দ। একটি বদলালে মাদ্রাসার সবাই তা পড়বেন। প্রতিটি {…} যেমন আছে তেমন রাখুন।", // ? (J106 Know Your Status words)
   "Subjects|Hadith Study menu": "পাঠ্য বিষয়", // ? (distinct from Topics, বিষয়সমূহ, on the same bar)
+  "Choose a book in block 1.": "১ নম্বর ব্লকে একটি কিতাব বেছে নিন।", // Hadith in three blocks
+  "Your intention today": "আজকের আপনার নিয়ত",
   "Status of this Approach across the whole Quran": "পুরো কুরআনজুড়ে এই পদ্ধতির অবস্থা",
   "Status of this āyah in all Approaches": "সব পদ্ধতিতে এই আয়াতের অবস্থা",
   "Status of this unit in all Approaches": "সব পদ্ধতিতে এই অংশের অবস্থা",

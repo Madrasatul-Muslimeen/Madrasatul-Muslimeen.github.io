@@ -102,7 +102,7 @@ export function buildDuaGroups(data) {
   return { groups, duaRow, titles: data.titles ?? {}, credits: data.credits ?? [] };
 }
 
-const partName = (p) => (getAppLang() === "bn" && p.bn) || p.en;
+export const partName = (p) => (getAppLang() === "bn" && p.bn) || p.en;
 
 /**
  * Pure (D05): a list entry's title in the reader's language -- { text, ar } -- or null. Bangla falls back to English;
@@ -126,7 +126,7 @@ export function listOf(data, where) {
 }
 // A group's count counts each dua once: one dua narrated in three books is one dua of "Dua by Hadith Books".
 const keyOf = (e) => (e.kind === "dua" ? `d${e.n}` : e.kind === "hisn" ? `h${e.h}` : `q${e.ref}`);
-const countOf = (g) => (g.parts ? new Set(g.parts.flatMap((p) => p.items.map(keyOf))).size : g.items.length);
+export const countOf = (g) => (g.parts ? new Set(g.parts.flatMap((p) => p.items.map(keyOf))).size : g.items.length);
 
 /** Where the reader is, read from and written to this page's address. */
 export function readPlace(search) {
@@ -288,6 +288,7 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
     return b;
   }
   function go(next) { groupNote = false; Object.assign(where, { part: null, lp: 1, open: null, tie: null, books: false, book: null }, next); render(); root.scrollIntoView({ block: "start" }); }
+  function openBooks() { closePull(); Object.assign(where, { part: null, lp: 1, open: null, tie: null, books: true, book: null }); render(); root.scrollIntoView({ block: "start" }); }
   function pdButton(small, big, kind) {
     const b = el("button", "dua-pd");
     b.type = "button";
@@ -327,7 +328,7 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
     bk.dataset.duaPd = "books";
     bk.append(el("small", null, t("Hadith Books")), el("b", null, t("Dua chapters")));
     if (where.books) bk.setAttribute("aria-current", "true");
-    bk.addEventListener("click", () => { closePull(); Object.assign(where, { part: null, lp: 1, open: null, tie: null, books: true, book: null }); render(); root.scrollIntoView({ block: "start" }); });
+    bk.addEventListener("click", openBooks);
     const bkw = el("div", "dua-pd-wrap");
     bkw.appendChild(bk);
     menu.appendChild(bkw);
@@ -692,7 +693,8 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
     closePop();
     const box = el("div", "dua-pop");
     box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
+    const inBlocks = document.body.classList.contains("pc-blocks");
+    if (!inBlocks) box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", label);
     box.dataset.duaPop = from.dataset.duaMenu;
     const card = el("section", "dua-popcard");
@@ -713,11 +715,11 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
     });
     const esc = (ev) => { if (ev.key === "Escape" && pop?.box === box) { ev.stopPropagation(); closePop(); } };
     document.addEventListener("keydown", esc, true);
-    root.appendChild(box);
-    if (key === "poster") placeDialogAtHome(card); // the Asma way: at the home window's size on a computer
+    (inBlocks ? document.body : root).appendChild(box);
+    if (key === "poster" && !inBlocks) placeDialogAtHome(card); // the Asma way: at the home window's size on a computer
     // Audit part 156 (3, 4): the pop-up is aria-modal, so Tab and Shift+Tab wrap inside it (the shared trapModal) instead
     // of walking out to the page behind; closing it still returns focus to the menu button that opened it.
-    pop = { box, nodes, stash, from, esc, release: trapModal(box) };
+    pop = { box, nodes, stash, from, esc, release: inBlocks ? () => {} : trapModal(box) };
     if (openFirst) { const d = card.querySelector("details"); if (d) d.open = true; }
     close.focus();
   }
@@ -1131,5 +1133,6 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
   }
 
   render();
-  return { render, where };
+  // The computer's block 1 (dua-pc-blocks.js) lists the same groups and opens them through these.
+  return { render, where, go, openBooks, data: () => data };
 }

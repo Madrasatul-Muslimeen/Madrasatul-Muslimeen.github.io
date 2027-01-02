@@ -56,7 +56,7 @@
     </label>
   </div>
 
-  <div id="intentionHost"></div><!-- the intention reminder (PCF MSA J05), above the duas -->
+  <div id="duaLanding"><div id="intentionHost"></div></div><!-- the intention reminder (PCF MSA J05), above the duas; on a computer it is block 3 -->
   <main id="duaRoot"></main>
 
   <script type="module">
@@ -179,6 +179,8 @@
     mountIntentionReminder(document.getElementById("intentionHost"));
     try {
       window.__duaStudy = mountDuaStudy(document.getElementById("duaRoot"));
+      // The computer's three blocks (js/dua-pc-blocks.js); a failure there leaves the ordinary page.
+      import("./js/dua-pc-blocks.js").then((m) => { window.__duaBlocks = m.mountDuaPcBlocks(window.__duaStudy, document.getElementById("duaRoot")); }).catch((err) => console.error(err));
     } catch (err) {
       // I15: a failure reaches the reader rather than only the console.
       document.getElementById("duaRoot").textContent = String(err && err.message ? err.message : err);
