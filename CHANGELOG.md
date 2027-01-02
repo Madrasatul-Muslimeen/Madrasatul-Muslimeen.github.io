@@ -25958,3 +25958,11 @@ Every app page but the invite and privacy pages shows an invitation screen unles
 ## v18.45 — 2 Jan 2027 (Sydney) — Approach words and āyah rosette (#2337)
 
 Reading with Tajweed carries the Owner's why and how; āyah number rosette; Choose a Unit bar; collapsed window strip fixed.
+
+## v18.46 — 2 Jan 2027 (Sydney) — View names, card search, Stumble saving (#2339, #2340)
+
+PC reading views are named; the Āyah card can choose or search another āyah; Stumble unlocks are saved in the account (Rules published 2 Jan).
+
+## v18.47 — 2 Jan 2027 (Sydney) — Spelling: Rahimahullah (#2337)
+
+The Owner's spelling in "Why this approach?". It was the last commit of #2337 and was left out of v18.46, although the v18.46 notes say it was in it.

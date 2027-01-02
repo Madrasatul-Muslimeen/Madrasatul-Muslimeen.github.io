@@ -3209,6 +3209,8 @@
   #readMeaningBtn:has(.rmw-line + .rmw-line) > [aria-hidden="true"] { font-size: 14px; }
   #readMeaningBtn .read-meaning-word:has(.rmw-line + .rmw-line) { font-size: 10px; line-height: 1; }
   #readMeaningBtn[aria-pressed="true"] { border-color: #1F3A6E; }
+  #readMeaningBtn.rm-one > [aria-hidden="true"] { font-size: 12px; font-weight: 800; letter-spacing: 0; }
+  #readBar #readMeaningBtn.rm-one .read-meaning-word { display: none; }
   #readMeaningBtn:focus-visible, #readMushafBtn:focus-visible { outline: 3px solid #B8862F; outline-offset: 2px; }
   /* Measured at 320px with Mushaf's page reference on the bar: the worded button took a line of its own and moved the
      page down 42px. Below 360px it is 📖 alone (its spoken name stays the words), the same rule ☰ Surah list follows. */
@@ -5709,6 +5711,13 @@
      to the previous / next āyah, then 📖 Note view. One tidy cluster beside the reference, 40px targets. */
   .ayah-sheet-header { gap: 0.4rem; }
   .ayah-sheet-ref { flex: 1 1 auto; min-width: 0; }
+  /* The Owner, 3 Jan 2027: 🔍 after the reference (choose or search another āyah), in the space to its right. */
+  .ayah-sheet-pick { flex: 0 0 auto; order: 1; min-width: 40px; min-height: 40px; padding: 0.15rem 0.35rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #c9a24b; border-radius: 0.6rem; background: transparent; color: var(--card-heading); font-size: 1rem; line-height: 1; cursor: pointer; }
+  .ayah-sheet-header:has(> .ayah-sheet-pick) .ayah-sheet-ref { flex-basis: 6rem; } /* the reference wraps rather than × dropping a line (a phone, large text) */
+  .ayah-pick-choose { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.6rem; }
+  .ayah-pick-choose select { flex: 1 1 10rem; min-width: 0; min-height: 40px; font: inherit; }
+  .ayah-pick-choose input { flex: 0 0 5rem; width: 5rem; min-height: 40px; font: inherit; box-sizing: border-box; }
+  .ayah-pick-or { margin: 0.4rem 0; font-size: 0.85rem; font-weight: 700; }
   /* Audit part 1 (PCF J29 fix 7): "Quran 2:255 — Surah Al-Baqara" wrapped onto 3 lines and split "Al-/Baqara" at 390px and
      in the 376px desktop card, squeezed by the ‹ › + Full text cluster (186px) and the close button. A name is kept whole
      (no hyphen split, no mid-word break), and where the card is narrow (a phone, or the 376px desktop card) the heading
@@ -12130,6 +12139,76 @@
       input.focus();
     }
 
+    /** The Owner, 3 Jan 2027 (a PC screenshot of the Āyah card: "Enable Ayah card to choose another Ayah and search for another Ayah"):
+        a small window over the card -- pick a sūrah and āyah, or search -- whose answer opens the card on that āyah. The same search as 🔍. */
+    function openAyahPickDialog(fromKey) {
+      document.getElementById("ayahPickDlg")?.remove();
+      const { surah: fromSurah, ayah: fromAyah } = parseAyahUnitKey(fromKey);
+      const dlg = document.createElement("div");
+      dlg.id = "ayahPickDlg"; dlg.className = "ayah-copy-dlg read-search-dlg";
+      dlg.innerHTML = `<div class="ayah-copy-box" role="dialog" aria-modal="true" aria-labelledby="ayahPickTitle">
+        <div class="ayah-copy-head"><h3 id="ayahPickTitle">${escapeHtml(t("Choose an āyah"))}</h3><button type="button" class="ayah-copy-x" data-ap-close aria-label="${escapeHtml(t("Close"))}">✕</button></div>
+        <div class="ayah-copy-body">
+          <form class="ayah-pick-choose" data-ap-choose><select data-ap-surah aria-label="${escapeHtml(t("Sūrah"))}">${surahIndex.map((x) => `<option value="${x.surahNumber}"${x.surahNumber === fromSurah ? " selected" : ""}>${escapeHtml(`${num(x.surahNumber)}. ${surahName(x.surahNumber, x.nameEnglish)}`)}</option>`).join("")}</select>
+            <input type="text" inputmode="numeric" data-ap-ayah aria-label="${escapeHtml(t("Āyah number"))}" value="${escapeHtml(num(Number.isInteger(fromAyah) ? fromAyah : 1))}" autocomplete="off"><button type="submit" class="ayah-copy-go">${escapeHtml(t("Open"))}</button></form>
+          <p class="ayah-pick-or">${escapeHtml(t("or search"))}</p>
+          <form class="read-search-row" data-ap-form><input type="search" data-ap-input placeholder="${escapeHtml(t("2:255 or a word"))}" aria-label="${escapeHtml(t("Search"))}" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="submit" class="ayah-copy-go">${escapeHtml(t("Search"))}</button></form>
+          <p class="ayah-copy-status" role="status" aria-live="polite" data-ap-status></p>
+          <div class="read-search-results search-results" data-ap-results></div>
+        </div></div>`;
+      const surahEl = dlg.querySelector("[data-ap-surah]"), ayahEl = dlg.querySelector("[data-ap-ayah]"), input = dlg.querySelector("[data-ap-input]");
+      const status = dlg.querySelector("[data-ap-status]"), results = dlg.querySelector("[data-ap-results]");
+      const close = () => { dlg.remove(); window.removeEventListener("keydown", onKey, true); };
+      const onKey = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); close(); ayahActionSheetMountEl.querySelector("[data-ayah-sheet-pick]")?.focus({ preventScroll: true }); } };
+      const warn = (text) => { status.textContent = text; status.classList.add("is-warn"); };
+      const go = async (surah, ayah, half = null) => {
+        close();
+        await goToReference(surah, ayah, null, half); // the page under the card moves too, as a search result does
+        openAyahActionSheet(`${surah}:${ayah}`, half);
+      };
+      const typedGo = (parsed) => {
+        const target = resolveJumpTarget(parsed);
+        if (target.error) warn(target.error); else go(target.surah, target.from, target.half);
+      };
+      surahEl.addEventListener("change", () => { ayahEl.value = num(1); });
+      dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-ap-close]")) close(); });
+      dlg.querySelector("[data-ap-choose]").addEventListener("submit", (e) => {
+        e.preventDefault(); status.classList.remove("is-warn");
+        const n = Number(parseNum(ayahEl.value.trim()));
+        if (!Number.isInteger(n) || n < 1) { warn(t("Type the āyah number.")); return; }
+        typedGo({ surah: Number(surahEl.value), from: n, to: null });
+      });
+      let runId = 0;
+      dlg.querySelector("[data-ap-form]").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const typed = input.value.trim();
+        results.replaceChildren(); status.classList.remove("is-warn");
+        if (!typed) { status.textContent = t("Type a word or phrase in the box above, then press Search."); return; }
+        const parsed = parseJumpText(parseNum(typed));
+        if (parsed) { typedGo(parsed); return; }
+        if (REFERENCE_SHAPED.test(typed)) { warn(t("Couldn't read \"{text}\". Try 2:255 for one ayah, or 2:255-260 for a range.", { text: typed })); return; }
+        const id = ++runId;
+        status.textContent = t("Searching for \"{query}\"…", { query: typed });
+        let found, bySound = null;
+        try { [found, bySound] = await Promise.all([searchQuran(typed, { limit: 50 }), searchTransliteration(typed, { limit: 50 })]); }
+        catch { if (id === runId) status.textContent = t("Couldn't load the search index. Check your connection and try again."); return; }
+        if (id !== runId || !dlg.isConnected) return;
+        const hits = [...found.results, ...(bySound?.results ?? [])];
+        if (!hits.length) { status.textContent = t("Nothing found for \"{query}\".", { query: typed }); return; }
+        const seen = new Set();
+        const rows = hits.filter((h) => !seen.has(`${h.surah}:${h.ayah}`) && seen.add(`${h.surah}:${h.ayah}`)).map((hit) => {
+          const row = searchHitButton(hit).cloneNode(true); // its look, without its own "go to the reading page" click
+          row.addEventListener("click", () => go(hit.surah, hit.ayah));
+          return row;
+        });
+        status.textContent = t(rows.length === 1 ? "1 ayah found." : "{total} ayahs found.", { total: num(rows.length) });
+        results.replaceChildren(...rows);
+      });
+      window.addEventListener("keydown", onKey, true);
+      document.body.appendChild(dlg);
+      surahEl.focus();
+    }
+
     /** The Owner, 14 Dec 2026 (QR, ONE_AYAH_VIEW): ⓘ Info on the ONE Ayah view's bar -- a note about the view, then a few facts about
         the āyah on screen (more text comes later). ✕, Esc, a tap elsewhere or ⓘ again closes it. */
     function closeOneAyahInfo() { document.getElementById("oneAyahNote")?.remove(); }
@@ -18399,7 +18478,14 @@
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
       // The Owner, 1 Jan 2027: "Move the ONE AYAH view title to the middle of the Bar" (the words leave the page, CSS below).
-      centre: (id) => (id === "approaches" && pcBlockView() === "page" && document.body.classList.contains("one-ayah-plain") ? document.getElementById("oneAyahLabel").textContent : ""),
+      // 3 Jan 2027 (the Owner named the other three too): the Mushaf's two pages and Read on.
+      centre: (id) => {
+        if (id !== "approaches" || pcBlockView() !== "page") return "";
+        const v = readViewNow();
+        if (v === "mushaf") return printedNow() ? t("Mushaf-Printed View") : t("Mushaf-Hifz View");
+        if (v === "meaning") return t("Mushaf-Digital View");
+        return document.body.classList.contains("one-ayah-plain") ? document.getElementById("oneAyahLabel").textContent : "";
+      },
       coverClose: '[data-ac-act="leave"]', // block 3's ✕ over the Approach Card is the card's own ← Back
       view: pcBlockView, back: pcBlockBack, toList: openApproachWheel, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
@@ -24666,7 +24752,7 @@
       // The Owner, 9 Nov 2026 (Demo 1): the Reading View is now "Read on" inside the ONE Ayah view, so this one button moves
       // between the ONE Ayah view (with or without Read on) and the Mushaf.
       const [icon, word, tip] = view !== "mushaf" ? ["📜", t("Mushaf"), t("Mushaf view")]
-        : (printedNow() ? ["↩", t("ONE Ayah View"), t("ONE Ayah View: one āyah to study")]
+        : (printedNow() ? ["ONE", t("ONE Ayah View"), t("ONE Ayah View: one āyah to study")]
           : ["📄", t("Printed page"), t("Printed page: the Madinah Mushaf as printed")]);
       readMeaningBtn.querySelector('[aria-hidden="true"]').textContent = icon;
       // J110 B: the name's last word on a line of its own (see the .rmw-line CSS); the text read out stays the whole name.
@@ -24674,6 +24760,9 @@
       readMeaningBtn.querySelector(".read-meaning-word").innerHTML = tail
         ? `<span class="rmw-line">${escapeHtml(parts.join(" "))}</span> <span class="rmw-line">${escapeHtml(tail)}</span>` : escapeHtml(word);
       readMeaningBtn.dataset.readNext = view === "mushaf" ? (printedNow() ? "plain" : "printed") : "mushaf";
+      // The Owner, 3 Jan 2027 ("What the back arrow button indicates? Better write ONE as a icon"): the word ONE is the button, alone.
+      readMeaningBtn.classList.toggle("rm-one", view === "mushaf" && printedNow());
+      requestAnimationFrame(() => pcBlocks?.relayout()); // the view's name in block 2's title bar follows
       paintReadOnSwitch();
       { const h = document.getElementById("readBarHomeBtn"); if (h) h.hidden = view !== "meaning"; }
       { const i = document.getElementById("readInfoBtn"); if (i) { i.hidden = !(ONE_AYAH_VIEW && view === "plain"); if (i.hidden) closeOneAyahInfo(); } } // ⓘ, the ONE Ayah view only
@@ -28195,6 +28284,7 @@
       wireMarksRow(ayahActionSheetMountEl, onMarkToggle);
       attachAyahActionSheetHandlers(ayahActionSheetMountEl, {
         onStep: (unitKey, dir) => { const n = ayahCardNeighbour(unitKey, dir); if (n) openAyahActionSheet(n.key, n.half); },
+        onPick: (unitKey) => openAyahPickDialog(unitKey),
         onNoteView: (unitKey) => (ONE_AYAH_VIEW ? openAyahInOneAyahView(unitKey) : openAyahNoteViewPopup(unitKey)),
         // MSA · QR phone layout part 2: the ⋮ menu's Writing sheet, for this āyah -- the same choice the sheet's own "Show" applies to the Study Unit.
         onWriting: (unitKey) => { const p = parseAyahUnitKey(unitKey); if (p) { if (!pcBlocks?.active()) rememberAyahCardReturn(unitKey); applyWritingSheetChoice({ type: "ayah", surah: p.surah, from: p.ayah, to: p.ayah }); } }, // the way-back law: "Back to Āyah card" (100L/101L review)

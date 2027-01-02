@@ -17,14 +17,17 @@ Update this file at the end of each job and before you stop.
 ## Where things stand (2 Jan 2027, about 7:40 pm Sydney)
 
 - **v18.42** on `main` and live on MSA (#2330). QR still showed 18.41 at 09:37 UTC (rebuilds hourly, often late). **Next free version: 18.43.**
-- **Architect:** 167 (brief: `docs/reports/2027-01-02-ARCHITECT-167-BRIEF.md`). **Lead:** QR Lead 50 (`session_01PL2xbM8AQbnNbmMxDQtvJq`).
+- **Architect:** 168 (brief: `docs/reports/2027-01-02-ARCHITECT-168-BRIEF.md`). **Lead:** QR Lead 51 (`session_01PL2xbKyxGMLtRrcA6AH97U`).
 
 ## Job register (every open job; updated 2 Jan 2027)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| **Make MMSA and QR private** (Owner, 2 Jan) | Architect | impact studied; repo still public; nothing moved | Owner's answer: prepare private hosting? See the 167 brief |
-| J201 access only for the Owner (and family?) | Owner | Owner disabled selected accounts | new sign-ups still possible: console switch or Rules allow-list (Owner's yes) |
+| **QR stuck on v18.41** (no invitation screen) | Architect | its hourly build is not running; connecting the repo was denied | the Owner allows it or presses Run workflow |
+| J201 / J202 invite only, hidden from search | Owner | released v18.43, v18.44; Rules published | the Owner confirms MMSA and QR let them in |
+| J07 Google Cloud Upgrade | Owner | due about 6 Jan 2027 | the Owner clicks |
+| J203 Stumble saves to the account | QR Lead 51 | released v18.46 | the Owner's look |
+| Three checks red on main (card panes, window, row) | QR Lead 51 | tracing | their PR |
 | J200 Quick Task | Owner | released v18.40 | the Owner tries it |
 | J195 editable titles | Owner | stage 4 released v18.41 (#2328) | the Owner looks; Stumble, Notes, Map headings are not editable yet |
 | Feature discussions Home link | Owner | released v18.41 (shows only for `platformAdmin`) | the Owner says whether it shows |
@@ -239,3 +242,5 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.43** (2027-01-02): Hidden from search engines.
 - **v18.44** (2027-01-02): Invite only.
 - **v18.45** (2027-01-02): Approach words, ayah rosette.
+- **v18.46** (2027-01-02): View names, card search, Stumble saving.
+- **v18.47** (2027-01-02): a spelling fix in Why this approach.
