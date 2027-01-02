@@ -4,6 +4,7 @@
 // reader understands }. QR shows its own list instead: apps/qr/site/app/js/version-history-data.js (its RELEASES).
 // Release notes no longer go to the PMS (CLAUDE.md, the 🆕 Version History rule).
 export const VERSIONS = [
+  {"v": "18.45", "date": "2 Jan 2027", "lines": ["Reading with Tajweed now explains why and how. Neater āyah numbers and a new Choose a Unit bar."]},
   {"v": "18.44", "date": "2 Jan 2027", "lines": ["The app now opens only for invited people. Anyone else sees a sign-in screen."]},
   {"v": "18.43", "date": "2 Jan 2027", "lines": ["Search engines are now asked not to list this app."]},
   {"v": "18.42", "date": "2 Jan 2027", "lines": ["On a computer, each block's buttons now sit in its title bar, so the list and the Approach Card have more room."]},

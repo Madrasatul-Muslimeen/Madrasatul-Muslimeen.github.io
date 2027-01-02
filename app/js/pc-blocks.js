@@ -94,7 +94,10 @@ body.pc-blocks .popup-win-frame[data-popup-win-frame="wheel"] { display: none !i
 .pcb-centre { flex: 1 1 0; min-width: 0; text-align: center; font: 700 0.82rem 'Inter', system-ui, sans-serif; line-height: 1.15; color: #ecd49a; overflow-wrap: anywhere; }
 .pcb-centre:empty { display: none; }
 .pcb-bar:has(.pcb-centre:not(:empty)) .pcb-title { flex: 0 0 auto; min-width: 3.5rem; } /* the words stand near the middle: the four buttons on the right are balanced on the left */
-.pcb-bar[data-pcb-tools] { container: pcbbar / inline-size; }
+/* Only while open (the Owner, 3 Jan 2027: a collapsed window became a thin strip): a query container adds nothing to its block's width, and a
+   collapsed block takes its width from its bar. The act's own buttons are put away with it. */
+.pcb-block:not([data-mode="min"]) .pcb-bar[data-pcb-tools] { container: pcbbar / inline-size; }
+.pcb-block[data-mode="min"] .pcb-tools > * { display: none; }
 .pcb-bar[data-pcb-tools] .pcb-title { flex: 1 1 0; min-width: 3.2em; }
 .pcb-num { flex: 0 0 auto; width: 1.45rem; height: 1.45rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #C9A24B; color: #241a06; font: 700 0.75rem 'Inter', system-ui, sans-serif; }
 .pcb-title { flex: 1 1 0; min-width: min-content; min-height: 40px; padding: 0 0.3rem 0 0.4rem; border: 0; background: transparent; color: inherit; font: 700 0.88rem 'Inter', system-ui, sans-serif; line-height: 1.15; text-align: start; overflow-wrap: break-word; cursor: inherit; }

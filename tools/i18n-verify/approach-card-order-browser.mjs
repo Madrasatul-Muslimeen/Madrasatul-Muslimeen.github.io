@@ -18,7 +18,7 @@ async function one([lang, width, height, each = true]) { // each: marks on singl
   await page.evaluate(() => { const a = document.getElementById("ayahSelect"); a.value = "2"; a.dispatchEvent(new Event("change", { bubbles: true })); }); await page.waitForTimeout(400);
   await open();
   const order = await page.evaluate((c) => [...document.querySelector(`${c} .ac-body`).children].map((e) => e.dataset.acFold ?? (e.matches(".ac-unitrow") ? "unit" : e.matches("[data-ac-who]") ? "who" : e.matches(".ac-glance") ? "boxes" : e.className)), C);
-  check(`${tag} the order: why, about, unit, person, boxes, progress, difficulty`, order.join() === "why,about,unit,who,boxes,record,difficulty", order.join());
+  check(`${tag} the order: why, about, unit (the person in its bar), boxes, progress, difficulty`, order.join() === "why,about,unit,boxes,record,difficulty", order.join());
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/order-${lang}-${width}-a.png` });
   await press('[data-ac-panel="status"]'); const t0 = Date.now();
   await page.waitForSelector(`${C} [data-ac-bars] [data-ac-bar]`, { state: "attached", timeout: 15000 }).catch(() => {}); const took = Date.now() - t0;

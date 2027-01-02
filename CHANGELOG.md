@@ -25954,3 +25954,7 @@ Every live page carries `noindex, nofollow`; `robots.txt` disallows the frozen l
 ## v18.44 — 2 Jan 2027 (Sydney) — Invite only (#2334)
 
 Every app page but the invite and privacy pages shows an invitation screen unless the signed-in account is a member. The matching Rules candidate is not live until the Owner publishes it.
+
+## v18.45 — 2 Jan 2027 (Sydney) — Approach words and āyah rosette (#2337)
+
+Reading with Tajweed carries the Owner's why and how; āyah number rosette; Choose a Unit bar; collapsed window strip fixed.

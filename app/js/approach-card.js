@@ -63,7 +63,11 @@ const CSS = `
 .ac-fold > div { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
 .ac-fold > div [data-ac-record] { display: grid; gap: 10px; }
 .ac-fold:not([open]) { padding-block: 4px; }
-.ac-unitrow { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
+.ac-unitrow { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding-block: 8px; }
+.ac-unitrow .ac-sec { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac-unitrow .ac-sec h3 { margin-inline-end: auto; }
+.ac-unitrow [data-ac-who] { display: flex; justify-content: flex-end; margin-inline-start: auto; }
+.ac-unitrow [data-ac-who] * { margin-block: 0; }
 .ac-dua { display: grid; gap: 4px; font-size: 13px; color: var(--card-text-muted, #666); }
 .ac-dua select { width: 100%; min-height: 44px; font-size: 15px; }
 [data-ac-who]:not(:has([data-claim-for])) { display: none; }
@@ -211,7 +215,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, why: false, about: false, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    s = { id: approachId, why: false, how: false, about: false, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     resetTools();
     host.chosen(approachId);
     render();
@@ -560,7 +564,9 @@ export function createApproachCard(host) {
     }
     const options = optgroups.map((g) => `<optgroup label="${escapeHtml(g.name)}">${g.items.map((x) => `<option value="${escapeHtml(x.id)}"${x.id === s.id ? " selected" : ""}>${x.locked ? "🔒 " : ""}${escapeHtml(`${num(x.no)}. ${x.name}`)}</option>`).join("")}</optgroup>`).join("");
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
-    const unitRow = `<div class="ac-unitrow"><div class="ac-sec">${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<span>${escapeHtml(t("Choose a Unit"))}</span><button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}</div>
+    // The Owner, 3 Jan 2027: "Choose a Unit" is a title like the others, in one bar with the unit (its pickers open inside the same bar)
+    // and the person at the right end.
+    const unitRow = `<div class="ac-unitrow ac-panel"><div class="ac-sec"><h3>${escapeHtml(s.unit ? t("Unit") : t("Choose a Unit"))}</h3>${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}<div data-ac-who><span data-ac-who-anchor></span></div></div>
         ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>`;
     // The Owner, 31 Dec 2026 (10. Dua Memorising): "This should show a list of Dua that are clear to identify and user can select to
     // memorise and track"; 2 Jan 2027: "All 64". Choosing one makes it the card's Study Unit (its āyah, or the Range of its āyāt), so
@@ -568,14 +574,17 @@ export function createApproachCard(host) {
     const duaNow = duaForUnitKey(i.unitKey);
     const duaRow = a.templateId !== "approach_09" || s.unit ? "" : `<label class="ac-dua">${escapeHtml(t("Choose a du'ā of the Qur'an"))}<select data-ac-dua>
         <option value="">${escapeHtml(t("Choose…"))}</option>${QURAN_DUAS.map((d) => `<option value="${d.n}"${duaNow?.n === d.n ? " selected" : ""}>${escapeHtml(`${num(d.n)}. ${num(d.surah)}:${num(d.from)}${d.to !== d.from ? `–${num(d.to)}` : ""} · ${d.opening}`)}</option>`).join("")}</select></label>`;
-    const about = fold("about", s.about, t("What is this Approach about?"), `${host.guideHtml(s.id)}<h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
+    const about = fold("about", s.about, t("What is this Approach about?"), `${host.why?.aboutHtml(a.templateId) || host.guideHtml(s.id)}<h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
         <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol>`);
     let panelHtml = "";
     if (s.panel === "status") panelHtml = `${chartPanel(a)}${panel(i, chunk)}${allPanel(i, chunk, items)}`;
     else if (s.panel === "attempts") panelHtml = panel(i, chunk);
     else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
     const why = !host.why ? "" : fold("why", s.why, t("Why this approach?"), s.why ? host.why.html(a.templateId) : "");
-    const bodyHtml = `${why}${about}${unitRow}${duaRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
+    // The Owner, 3 Jan 2027: "How do we do it?" under About, for an Approach that has words for it.
+    const howWords = host.why?.howHtml(a.templateId) ?? "";
+    const how = howWords ? fold("how", s.how, t("How do we do it?"), howWords) : "";
+    const bodyHtml = `${why}${about}${how}${unitRow}${duaRow}${glance(i, chunk)}${panelHtml}
         ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
         ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
@@ -588,7 +597,7 @@ export function createApproachCard(host) {
     const liveFocus = holder.contains(document.activeElement) && !focusKey ? document.activeElement : null; // a live listening control keeps the focus
     host.releaseListening(); // the live controls go home before this redraw, or it would destroy them
     holder.innerHTML = s.mounted ? card : `<div class="ac-veil">${card}</div>`;
-    if (s.why) host.why?.load(a.templateId, () => { if (s && s.id === a.id) render(); });
+    if (s.why || s.about || s.how) host.why?.load(a.templateId, () => { if (s && s.id === a.id) render(); });
     const slot = holder.querySelector("[data-ac-listen-slot]");
     if (slot) host.mountListening(slot);
     const studyBox = holder.querySelector("[data-ac-studynext]");
@@ -756,8 +765,8 @@ export function createApproachCard(host) {
       if (!s) return;
       if (e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open;
       const f = e.target.dataset?.acFold;
-      if (f === "why") { if (s.why !== e.target.open) { s.why = e.target.open; render(); } return; } // the text loads when the section is first opened
-      if (f === "about") s.about = e.target.open; else if (f === "record") s.rec = e.target.open; else if (f === "difficulty") s.dif = e.target.open;
+      if (f === "why" || f === "how" || f === "about") { if (s[f] !== e.target.open) { s[f] = e.target.open; render(); } return; } // the text loads when the section is first opened
+      if (f === "record") s.rec = e.target.open; else if (f === "difficulty") s.dif = e.target.open;
     }, true);
     root.addEventListener("input", (e) => { host.why?.input(e); });
     root.addEventListener("change", (e) => { if (host.why?.input(e) && e.target.dataset.whyF === "t") render(); });
