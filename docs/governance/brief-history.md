@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.43 on `main`** (Architect 167: every page asks search engines not to list it, on the Owner's word of 2 Jan 2027; no Rules change).
+
 **Previous milestone: v18.42 on `main`** (QR Lead 50, #2329: on a computer each of the three blocks has its buttons in its title bar; phone and tablet unchanged; no Rules change).
 
 **Previous milestone: v18.41 on `main`** (J195 stage 4: editable titles now cover the top bar, the module menus and module headings; and a Platform-Owner-only Home link to the feature discussions file; one extra `appSettings/wording` read per signed-in page, approved by the Owner; no Rules change).

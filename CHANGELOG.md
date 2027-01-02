@@ -25950,3 +25950,7 @@ Checks: pc-blocks 227/0 (a broken click fails 2), approach-card 321/0, global 10
 ## v18.43 — 2 Jan 2027 (Sydney) — Hidden from search engines
 
 Every live page carries `noindex, nofollow`; `robots.txt` disallows the frozen legacy copies. No Rules change.
+
+## v18.44 — 2 Jan 2027 (Sydney) — Invite only (#2334)
+
+Every app page but the invite and privacy pages shows an invitation screen unless the signed-in account is a member. The matching Rules candidate is not live until the Owner publishes it.
