@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  {"v": "18.44", "date": "2 Jan 2027", "lines": ["The app now opens only for invited people. Anyone else sees a sign-in screen."]},
   {"v": "18.43", "date": "2 Jan 2027", "lines": ["Search engines are now asked not to list this app."]},
   { v: "18.42", date: "2 Jan 2027", lines: ["On a computer, each block's buttons now sit in its title bar, so the list and the Approach Card have more room."] },
   { v: "18.41", date: "2 Jan 2027", lines: ["✎ Edit titles now also renames the top bar and its menus, in English and Bangla."] },
