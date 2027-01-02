@@ -46,7 +46,7 @@ for (const [lang, width, height] of [["bn", 390, 844], ["en", 1280, 800]]) {
     await page.evaluate(() => document.querySelectorAll('[id*="splash"], .app-splash-overlay, .mm-splash-overlay').forEach((e) => e.remove()));
     return { ctx, page, errors };
   };
-  const onCard = (page) => page.waitForSelector('[data-approach-card]:not(.ac-flow) .ac-q', { timeout: 8000 }).then(() => true, () => false);
+  const onCard = (page) => page.waitForSelector('[data-approach-card]:not(.ac-flow) .ac-q', { state: "attached", timeout: 8000 }).then(() => true, () => false);
   const ev = (page, f, a) => page.evaluate(f, a);
 
   // ---- from the landing wheel's slice ----

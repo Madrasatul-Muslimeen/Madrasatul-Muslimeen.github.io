@@ -5935,4 +5935,17 @@ export const BN = {
   "Keep this one": "এটিই রাখুন",
   "Account holders": "অ্যাকাউন্টের সদস্যরা",
   "This sheet": "এই পাতা",
+  // the Owner, 2 Jan 2027: "Why this approach?" on the Approach Card (Claude's draft Bangla, for the Owner to check) //?
+  "Why this approach?": "কেন এই পদ্ধতি?",
+  "Edit references": "সূত্র সম্পাদনা",
+  "Add a reference": "সূত্র যোগ করুন",
+  "Your own text": "নিজের লেখা",
+  "Surah number": "সূরা নম্বর",
+  "Book": "গ্রন্থ",
+  "Hadith number": "হাদীস নম্বর",
+  "Delete this reference?": "এই সূত্রটি মুছবেন?",
+  "Put back the app's references": "অ্যাপের সূত্রগুলো ফিরিয়ে আনুন",
+  "This text could not be loaded.": "এই লেখাটি আনা যায়নি।",
+  "No reference has been chosen for this Approach yet.": "এই পদ্ধতির জন্য এখনো কোনো সূত্র বেছে নেওয়া হয়নি।",
+  "That reference was not found. Check the numbers.": "সূত্রটি পাওয়া যায়নি। নম্বরগুলো মিলিয়ে দেখুন।",
 };

@@ -132,8 +132,9 @@ for (const lang of ["en", "bn"]) {
       check(`${tag} the section line is above the Approach picker`, L.section.length > 1 && L.above, JSON.stringify(L));
       check(`${tag} "Choose a Unit" is on the left of the unit's own row`, L.label === (lang === "bn" ? "একটি একক বাছুন" : "Choose a Unit") && L.left === 0 && L.sameRow, JSON.stringify(L));
       check(`${tag} the order: About, unit, person, Status/Attempts/Action, record, difficulty`, L.order.every((v, k) => v >= 0 && (!k || v > L.order[k - 1])) && L.who, JSON.stringify(L));
-      check(`${tag} About is open, record and difficulty are closed, and only Next is at the foot`, L.open[0] && !L.open[1] && !L.open[2] && L.foot === "nx", JSON.stringify(L));
+      check(`${tag} About, record and difficulty are closed (the Owner, 2 Jan 2027), and only Next is at the foot`, !L.open[0] && !L.open[1] && !L.open[2] && L.foot === "nx", JSON.stringify(L));
       check(`${tag} Status draws a bar for each of the 114 Surahs`, L.bars === 114, String(L.bars));
+      await openFold(page, "about");
       await page.locator(`${card} [data-ac-tick="0"]`).click();
       await openFold(page, "difficulty");
       check(`${tag} a section stays open, and a tick stays, when the card redraws`, await page.locator(`${card} [data-ac-tick="0"]`).isChecked() && await page.evaluate((c) => document.querySelector(`${c} [data-ac-fold="difficulty"]`).open, card));
