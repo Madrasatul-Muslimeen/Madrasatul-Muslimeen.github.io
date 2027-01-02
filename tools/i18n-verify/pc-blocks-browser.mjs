@@ -250,6 +250,24 @@ async function approachCard(edits = null, check = record) {
     check(`${at}: the card's Back can be pressed`, c.back, c);
     const head = await page.evaluate(() => ({ bars: ["surah", "approaches", "wheel"].map((i) => document.querySelectorAll(`[data-pcb="${i}"] .pcb-headtools button`).length), own: ['#readContentsCard > header', '[data-pcb="wheel"] .ac-top', '[data-pcb="approaches"] .ways-toggle-all'].filter((q) => document.querySelector(q)?.getClientRects().length) }));
     check(`${at}: each block's buttons stand in its title bar, and the rows under them are gone`, head.bars.join() === "2,1,2" && head.own.length === 0, head);
+    // Architect 166's gap on #2329: the stand-ins are pressed, each must do what the button it stands for did.
+    const headBtn = (b, n) => page.locator(`[data-pcb="${b}"] .pcb-headtools button`).nth(n);
+    await headBtn("surah", 1).click(); await page.waitForTimeout(400);
+    check(`${at}: the title bar's Last read opens the list of last reads`, await page.evaluate(() => !document.getElementById("readContentsRecent").hidden));
+    await headBtn("surah", 1).click(); await page.waitForTimeout(300);
+    check(`${at}: and pressing it again closes it`, await page.evaluate(() => document.getElementById("readContentsRecent").hidden));
+    const openWays = () => page.evaluate(() => document.querySelectorAll('[data-pcb="approaches"] .ways-group-btn[aria-expanded="true"]').length);
+    const waysAll = await page.evaluate(() => document.querySelectorAll('[data-pcb="approaches"] .ways-group-btn').length), label0 = (await headBtn("approaches", 0).textContent()).trim();
+    await headBtn("approaches", 0).click(); await page.waitForTimeout(400);
+    const opened = await openWays(), label1 = (await headBtn("approaches", 0).textContent()).trim();
+    check(`${at}: the title bar's Open all opens every section, and its words change`, waysAll > 1 && opened === waysAll && label1 !== label0, [waysAll, opened, label0, label1]);
+    await headBtn("approaches", 0).click(); await page.waitForTimeout(400);
+    check(`${at}: pressed again it closes them`, await openWays() === 0, await openWays());
+    await headBtn("surah", 0).click(); await page.waitForTimeout(900);
+    const marks = await page.evaluate(() => !!document.querySelector("#topNav .nav-cat-bookmark")?.open);
+    check(`${at}: the title bar's 🔖 opens the Bookmarks menu`, marks);
+    await page.evaluate(() => { const d = document.querySelector("#topNav .nav-cat-bookmark"); if (d) d.open = false; });
+
     await page.evaluate(() => document.querySelector('[data-pcb="wheel"] .pcb-headtools button[aria-label]')?.click()); await page.waitForTimeout(500); c = await card();
     check(`${at}: Back gives the wheel back as it was`, !c.open && Math.abs(c.wheel - start0.wheel) <= 2 && c.title === start0.title, [start0, c]);
     // narrower than the blocks: the card opens over the page as before
