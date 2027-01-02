@@ -176,7 +176,7 @@
        shared topic surface (topic-study.js, used by eight pages) stays below, untouched. One component, two routes:
        hadith-collections.html mounts the same browser. -->
   <section id="hadithCorpusSection" aria-label="Hadith Study">
-    <div id="intentionHost"></div><!-- the intention reminder (PCF MSA J05), above the hadith -->
+    <div id="hadithLanding"><div id="intentionHost"></div></div><!-- the intention reminder (PCF MSA J05), above the hadith; on a computer it is block 3 -->
     <div id="hadithCorpusRoot"></div>
   </section>
 
@@ -262,6 +262,8 @@
       const duaTo = duaRedirectTarget(location.search);
       if (duaTo) location.replace(duaTo);
       const corpus = duaTo ? null : mountHadithBrowser(document.getElementById("hadithCorpusRoot"), { mount: "hadith-module", initialHadeethEncId, initialDua, initialOpenitiPassage });
+      // The computer's three blocks (js/hadith-pc-blocks.js); a failure there leaves the ordinary page.
+      if (corpus) import("./js/hadith-pc-blocks.js").then((m) => { window.__hadithBlocks = m.mountHadithPcBlocks(corpus, document.getElementById("hadithCorpusRoot")); }).catch((err) => console.error(err));
       window.__hadithCorpus = corpus; // the same handle hadith-collections.html exposes (tests reach views through it)
       // The corpus's own study actions (Note/bookmark/Studied, issue #311)
       // read the signed-in session fresh on every render, but nothing tells

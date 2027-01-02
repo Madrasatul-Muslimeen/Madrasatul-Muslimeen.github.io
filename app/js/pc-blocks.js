@@ -194,11 +194,11 @@ ${handleCss("pcb-h")}
 `;
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const freshState = () => ({ cols: { ...DEFAULT_COLS }, pageCols: { ...PAGE_COLS }, mapCols: { ...MAP_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
+const freshState = (cols = DEFAULT_COLS) => ({ cols: { ...cols }, pageCols: { ...PAGE_COLS }, mapCols: { ...MAP_COLS }, blocks: Object.fromEntries(IDS.map((id) => [id, { mode: "dock", back: "dock", rect: null }])) });
 
 /** The kept layout, checked field by field: anything missing or damaged falls back to the opening layout. */
-export function readLayout(raw) {
-  const s = freshState();
+export function readLayout(raw, openingCols) {
+  const s = freshState(openingCols);
   let k; try { k = JSON.parse(raw || "null"); } catch { return s; }
   if (!k || typeof k !== "object") return s;
   for (const c of ["cols", "pageCols", "mapCols"]) if (IDS.every((id) => Number.isFinite(k[c]?.[id]) && k[c][id] > 0)) for (const id of IDS) s[c][id] = k[c][id];
@@ -265,13 +265,15 @@ export function arrangeRects(kind, minW, area) {
  * block 2 shows its list, else the name of what lies over it; back(): { label, go } for block 2's ← or null; toList(): puts the Approaches list back; onChange(): a
  * lent element was shown, hidden or redrawn; acts: [{ sel, title(el), titleEl, close, when(el), park, block, onPlace(el, on) }], the
  * windows that open in block 3 (or in `block`); `onPlace` hears when one is laid over a block and when it is its own window again: `close` is the selector of its own close button, `park` keeps it out of sight on another screen instead of collapsing it.
+ * storeKey / cols: another module (Hadith, Dua) keeps its own saved places and its own opening widths; landingBack: what ← over block 3's own content says.
  * Returns { sync, active, split, show, cover, uncover, front, isUnder, holds, relayout, state }.
  */
-export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, toList = () => {}, onChange = () => {}, acts = [], centre = () => "", coverClose = "", headTools = () => null }) {
+export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => {}, onLeave = () => {}, titles, lent = {}, view = () => "", back = () => null, toList = () => {}, onChange = () => {}, acts = [], centre = () => "", coverClose = "", headTools = () => null, storeKey = KEY, cols: openingCols, landingBack = () => t("Back to the wheel") }) {
   const mq = window.matchMedia(PC_BLOCKS_QUERY);
   let state = null, on = false, full = null, order = [...IDS], host = null, strip = null;
   let winIds = [], winSeq = 0;
   const winOf = new Map(); // an act in a window of its own -> the window
+  let surahAttrs = [null, null];
   let splitOn = false; // the Owner, 1 Jan 2027: the card takes block 2's place and the reading opens on its right. Places move; no element does.
   const parts = {}, homes = {}, scrolls = {}, lentHomes = new Map();
   let seenView = "", listAt = null; // where the reader left block 2's own list (its elements are redrawn, so kept by class)
@@ -279,8 +281,9 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   const places = () => (splitOn && view() && !top("approaches") ? SPLIT_ORDER : IDS);
   const colsKey = () => (top("approaches") ? "mapCols" : places() === SPLIT_ORDER ? "splitCols" : view() ? "pageCols" : "cols");
   const mins = () => (places() === SPLIT_ORDER ? SPLIT_MIN : MIN_W);
+  const splitKey = storeKey === KEY ? SPLIT_KEY : `${storeKey}-split`;
   const save = () => {
-    try { const { splitCols, blocks, ...rest } = state; localStorage.setItem(KEY, JSON.stringify({ ...rest, blocks: Object.fromEntries(IDS.map((id) => [id, blocks[id]])) })); localStorage.setItem(SPLIT_KEY, JSON.stringify(splitCols)); } catch { /* not remembered */ }
+    try { const { splitCols, blocks, ...rest } = state; localStorage.setItem(storeKey, JSON.stringify({ ...rest, blocks: Object.fromEntries(IDS.map((id) => [id, blocks[id]])) })); localStorage.setItem(splitKey, JSON.stringify(splitCols)); } catch { /* not remembered */ }
   };
   const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   /** The keyboard lands on the card again once the places go back. */
@@ -378,7 +381,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
 
   function enter() {
     if (!host) build();
-    state ??= { ...readLayout(load(KEY)), splitCols: readSplitCols(load(SPLIT_KEY)) };
+    state ??= { ...readLayout(load(storeKey), openingCols), splitCols: readSplitCols(load(splitKey)) };
     on = true;
     for (const id of IDS) {
       homes[id] ??= document.createComment(`pc-blocks: ${id}`);
@@ -391,6 +394,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
       }
     }
     // The list is a pop-up elsewhere (role=dialog, aria-modal); inside a block it is part of the page.
+    surahAttrs = [els.surah.getAttribute("role"), els.surah.getAttribute("aria-modal")];
     els.surah.setAttribute("role", "region"); els.surah.removeAttribute("aria-modal");
     document.body.classList.add("pc-blocks");
     label(); layout(); onEnter();
@@ -404,7 +408,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     IDS.forEach(holdScroll);
     for (const id of IDS) homes[id].replaceWith(els[id]);
     for (const [el, home] of lentHomes) home.replaceWith(el);
-    els.surah.setAttribute("role", "dialog"); els.surah.setAttribute("aria-modal", "true");
+    for (const [i, name] of ["role", "aria-modal"].entries()) if (surahAttrs[i] === null) els.surah.removeAttribute(name); else els.surah.setAttribute(name, surahAttrs[i]);
     document.body.classList.remove("pc-blocks");
     IDS.forEach(giveScroll); onLeave();
   }
@@ -462,7 +466,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     label(); layout(); save();
   }
   function standard() {
-    const fresh = freshState(), folded = IDS.filter((id) => state.blocks[id].mode === "min");
+    const fresh = freshState(openingCols), folded = IDS.filter((id) => state.blocks[id].mode === "min");
     Object.assign(state, { cols: fresh.cols, pageCols: fresh.pageCols, mapCols: fresh.mapCols, splitCols: { ...SPLIT_COLS } });
     for (const id of IDS) Object.assign(state.blocks[id], { mode: state.blocks[id].mode === "closed" ? "closed" : "dock", back: "dock", rect: null });
     winIds.forEach((id, i) => Object.assign(state.blocks[id], { mode: "float", back: "float", rect: winRect(i) }));
@@ -512,7 +516,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
   }
   function toggleFull(id) { full = full === id ? null : id; label(); layout(); }
   function reset() {
-    const fresh = freshState();
+    const fresh = freshState(openingCols);
     winIds.forEach((id, i) => { fresh.blocks[id] = { mode: "float", back: "float", rect: winRect(i) }; });
     state = { ...fresh, splitCols: { ...SPLIT_COLS } }; full = null; order = allIds(); label(); layout(); save();
   }
@@ -745,7 +749,7 @@ export function initPcBlocks({ els, stageEl, dockEl, onLanding, onEnter = () => 
     backBtn.hidden = !way; if (way) set(backBtn, "←", under2 && view() === "page" ? t("Back to {unit}", { unit: actTitle(under2) }) : way.label);
     const under = piles.wheel[piles.wheel.length - 2], actBack = parts.wheel.el.querySelector('[data-pcb-do="back"]');
     actBack.hidden = !topAct("wheel");
-    if (!actBack.hidden) set(actBack, "←", !under ? t("Back to the wheel") : under === CARD ? t("Back to the Approach Card") : t("Back to {unit}", { unit: actTitle(under) }));
+    if (!actBack.hidden) set(actBack, "←", !under ? landingBack() : under === CARD ? t("Back to the Approach Card") : t("Back to {unit}", { unit: actTitle(under) }));
     parts.approaches.body.querySelector(".pcb-empty").textContent = t("This wheel has no list.");
     strip.querySelector("[data-pcb-list]").textContent = `☰ ${t("Approaches")}`;
     strip.querySelector("[data-pcb-windows]").textContent = `${t("Windows")} ▾`;
