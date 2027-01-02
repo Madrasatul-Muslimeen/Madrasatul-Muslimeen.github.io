@@ -129,7 +129,7 @@ export function restoreState(raw) {
   }
   for (const [id, r] of Object.entries(raw.prompts ?? {})) {
     if (!PROMPT_ID_PATTERN.test(id) || !r) continue;
-    st.prompts[id] = { guess: typeof r.guess === "string" ? r.guess : null, right: r.right === true ? true : r.right === false ? false : null };
+    st.prompts[id] = { guess: typeof r.guess === "string" ? r.guess : null, right: r.right === true ? true : r.right === false ? false : null, ...(r.at ? { at: r.at } : {}) };
   }
   return st;
 }
@@ -156,7 +156,7 @@ export function resolvePrompt(state, prompt, guess = null) {
     if (!had) unlocked[id] = { state: "taught", since: state.clock };
     else if (mode === "recognition") unlocked[id] = { state: right === true ? "recognised" : "fading", since: state.clock };
   }
-  return { state: { ...state, unlocked, prompts: { ...state.prompts, [prompt.id]: { guess: guess ?? null, right } } }, right, mode };
+  return { state: { ...state, unlocked, prompts: { ...state.prompts, [prompt.id]: { guess: guess ?? null, right, ...(state.clock ? { at: state.clock } : {}) } } }, right, mode };
 }
 
 /** Time passes: every term that is not already fading starts to fade, and comes back as a recall check. */
@@ -270,3 +270,71 @@ export function validateData(surah, registry, { quranAyahs = null } = {}) {
   }
   return problems;
 }
+
+// ---------------------------------------------------------------------------
+// The saved form, and merging two copies of it (this device's and the account's).
+// docs/governance/2026-12-05-stumble-unlocks-in-the-account.md section 7 step 3: merge by `since`, the later wins.
+// "Start again" deletes nothing (I4): what was forgotten stays in the saved form as `state: "forgotten"` (a prompt as `forgotten: true`),
+// stamped with the moment it was forgotten, so the other device's older copy does not bring it back.
+// ---------------------------------------------------------------------------
+
+const FORGOTTEN = "forgotten";
+const RANK = Object.freeze({ [FORGOTTEN]: 0, taught: 1, fading: 2, recognised: 3 }); // only for two entries stamped the same moment
+const num0 = (x) => (Number.isFinite(x) ? x : 0);
+
+/** A saved copy (anything: this device's, or the account's documents) made safe: unknown ids, states and shapes are dropped. */
+export function restoreSaved(raw) {
+  const out = { clock: 0, unlocked: {}, prompts: {} };
+  if (!raw || typeof raw !== "object") return out;
+  out.clock = Math.max(0, num0(raw.clock));
+  for (const [id, u] of Object.entries(raw.unlocked ?? {})) {
+    if (TERM_ID_PATTERN.test(id) && u && RANK[u.state] !== undefined) out.unlocked[id] = { state: u.state, since: num0(u.since) };
+  }
+  for (const [id, r] of Object.entries(raw.prompts ?? {})) {
+    if (!PROMPT_ID_PATTERN.test(id) || !r) continue;
+    out.prompts[id] = r.forgotten === true ? { forgotten: true, at: num0(r.at) }
+      : { guess: typeof r.guess === "string" ? r.guess : null, right: r.right === true ? true : r.right === false ? false : null, at: num0(r.at) };
+  }
+  return out;
+}
+
+/** Two saved copies as one: nothing either knows is lost; for the same term or prompt the later stamp wins (`a` on a dead tie of two answers). */
+export function mergeSaved(a, b) {
+  const x = restoreSaved(a), y = restoreSaved(b);
+  const unlocked = { ...x.unlocked }, prompts = { ...x.prompts };
+  for (const [id, u] of Object.entries(y.unlocked)) {
+    const had = unlocked[id];
+    if (!had || u.since > had.since || (u.since === had.since && RANK[u.state] > RANK[had.state])) unlocked[id] = u;
+  }
+  for (const [id, r] of Object.entries(y.prompts)) {
+    const had = prompts[id];
+    if (!had || r.at > had.at || (r.at === had.at && had.forgotten && !r.forgotten)) prompts[id] = r;
+  }
+  return { clock: Math.max(x.clock, y.clock), unlocked, prompts };
+}
+
+/** The page's state: the saved copy without what was forgotten. */
+export function liveState(saved) {
+  const s = restoreSaved(saved);
+  return restoreState({
+    clock: s.clock,
+    unlocked: s.unlocked,
+    prompts: Object.fromEntries(Object.entries(s.prompts).filter(([, r]) => !r.forgotten)),
+  });
+}
+
+/** "Start again": every term and prompt kept, marked forgotten at this moment. */
+export function forgetAll(saved, now) {
+  const s = restoreSaved(saved);
+  return {
+    clock: Math.max(s.clock, now),
+    unlocked: Object.fromEntries(Object.keys(s.unlocked).map((id) => [id, { state: FORGOTTEN, since: now }])),
+    prompts: Object.fromEntries(Object.keys(s.prompts).map((id) => [id, { forgotten: true, at: now }])),
+  };
+}
+
+/** The sūrah a prompt id belongs to (its account document). */
+export const promptSurah = (promptId) => +/^s(\d+)-/.exec(promptId)?.[1] || 0;
+
+/** The next stamp: the time now, and always later than the last one, so "the later wins" holds across devices. */
+export const stamp = (state, now = Date.now()) => ({ ...state, clock: Math.max(state.clock + 1, now) });

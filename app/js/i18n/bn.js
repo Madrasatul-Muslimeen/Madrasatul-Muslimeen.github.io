@@ -5981,4 +5981,7 @@ export const BN = {
   "Āyah number": "আয়াত নম্বর", //?
   "or search": "অথবা খুঁজুন", //?
   "Type the āyah number.": "আয়াত নম্বরটি লিখুন।", //?
+  // The Stumble page saves to the account (drafts).
+  "Your progress is saved in your account, and in this browser for when you are offline.": "আপনার অগ্রগতি আপনার অ্যাকাউন্টে সংরক্ষিত, আর ইন্টারনেট না থাকলে ব্যবহারের জন্য এই ব্রাউজারেও আছে।", //?
+  "Your progress is kept in this browser. It will be saved to your account when you are connected.": "আপনার অগ্রগতি এই ব্রাউজারে রাখা আছে। সংযোগ পেলে তা আপনার অ্যাকাউন্টে সংরক্ষিত হবে।", //?
 };
