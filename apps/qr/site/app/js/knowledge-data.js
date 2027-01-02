@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  {"v": "18.48", "date": "2 Jan 2027", "lines": ["On a computer, the Ayah card menu shows its ten buttons in two lines of five."]},
   {"v": "18.47", "date": "2 Jan 2027", "lines": ["A spelling correction in \"Why this approach?\": Rahimahullah."]},
   {"v": "18.46", "date": "2 Jan 2027", "lines": ["On a computer each reading view is named, the Āyah card can search for another āyah, and Stumble saves your unlocked words to your account."]},
   {"v": "18.45", "date": "2 Jan 2027", "lines": ["Reading with Tajweed now explains why and how. Neater āyah numbers and a new Choose a Unit bar."]},
