@@ -114,9 +114,9 @@ try {
       const tiles = [...s.querySelectorAll(".ayah-sheet-act")].filter((e) => e.getClientRects().length).map((e) => [...e.attributes].map((a) => a.name).find((n) => n.startsWith("data-ayah-sheet-")).replace("data-ayah-sheet-", ""));
       const rects = [...s.querySelectorAll(".ayah-sheet-act")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect()); const sr = s.getBoundingClientRect();
       const cols = new Set(rects.map((r) => Math.round(r.left))).size;
-      return { tiles, inside: rects.every((r) => r.left >= sr.left - 1 && r.right <= sr.right + 1), cols, minH: Math.min(...rects.map((r) => r.height)), expanded: s.querySelector("[data-ayah-sheet-more]").getAttribute("aria-expanded") }; });
+      return { up: s.hasAttribute("data-tools-up"), tiles, inside: rects.every((r) => r.left >= sr.left - 1 && r.right <= sr.right + 1), cols, minH: Math.min(...rects.map((r) => r.height)), expanded: s.querySelector("[data-ayah-sheet-more]").getAttribute("aria-expanded") }; });
     check(`${tag} MUTATION TARGET (nowriting): ⋮ shows the ten tiles in order Note, Writing sheet, QCR, Bookmark, Quick Task (J200), Poster, Asma, Folder, Copy, Share`, JSON.stringify(menu.tiles.map((x) => x.replace(/^note-new$/, "note"))) === JSON.stringify(TILES), JSON.stringify(menu.tiles));
-    check(`${tag} the tiles are three to a line, all inside the card, ⋮ says it is open`, menu.cols === 3 && menu.inside && menu.expanded === "true", JSON.stringify(menu));
+    check(`${tag} the tiles are ${menu.up ? "five (a computer card)" : "three"} to a line, all inside the card, ⋮ says it is open`, menu.cols === (menu.up ? 5 : 3) && menu.inside && menu.expanded === "true", JSON.stringify(menu));
     check(`${tag} MUTATION TARGET (playtile): there is no Play tile`, !menu.tiles.includes("play"));
     if (width === 390 && lang === "en") await page.screenshot({ path: `${process.env.SHOTS || "/tmp"}/ayah-card-row-menu-${lang}-${width}.png` });
 
