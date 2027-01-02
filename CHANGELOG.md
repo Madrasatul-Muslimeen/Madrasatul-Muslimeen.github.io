@@ -25966,3 +25966,7 @@ PC reading views are named; the Āyah card can choose or search another āyah; S
 ## v18.47 — 2 Jan 2027 (Sydney) — Spelling: Rahimahullah (#2337)
 
 The Owner's spelling in "Why this approach?". It was the last commit of #2337 and was left out of v18.46, although the v18.46 notes say it was in it.
+
+## v18.48 — 2 Jan 2027 (Sydney) — Āyah card menu in two lines of five (#2345)
+
+On a computer card the ⋮ menu's ten buttons sit five to a line. Phones and tablets are unchanged. Card checks updated to the ten tiles (J200).
