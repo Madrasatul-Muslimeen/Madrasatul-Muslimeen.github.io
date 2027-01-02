@@ -80,7 +80,8 @@ check("the ONLY modules importing zab-data.js are zab-bar.js and its Z5 helper z
   assert.deepEqual(staticImportersOf("zab-to-note.js"), ["zab-bar.js"]);
 });
 check("POSITIVE CONTROL: the dynamic-import finder really does find the gated hop", () => {
-  assert.deepEqual(dynamicImportersOf("zab-bar.js"), ["sw-register.js"]);
+  // J200 (2 Jan 2027): nav.js loads it too, on a press of the Quick button only.
+  assert.deepEqual(dynamicImportersOf("zab-bar.js").sort(), ["nav.js", "sw-register.js"]);
 });
 check("no module STATICALLY imports zab-bar.js, and no page names it", () => {
   assert.deepEqual(staticImportersOf("zab-bar.js"), []);

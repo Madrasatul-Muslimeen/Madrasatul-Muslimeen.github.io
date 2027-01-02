@@ -20,6 +20,7 @@ import { t, num } from "./i18n.js";
 import { getAppLang, quranFontStack } from "./prefs.js";
 import { loadDuaCardsSummary, loadDuaCardsPage, loadDuaWordLinks, loadDuaVowels, loadDuaWordGrammar, loadDuaIndex, loadOpenitiBookIndex } from "./openiti-corpus.js";
 import { duaCard, duaLoadFailed, fillDuaProgress, loadDuaCheckEnv } from "./dua-browser.js";
+import { quickTaskButton } from "./quick-task.js";
 import { el, openitiDisplayTitle, openitiArabicRowName } from "./hadith-shared-ui.js";
 import { duaWords, duaNarration, duaWordsFingerprint } from "./dua-words.js";
 import { placeDialogAtHome } from "./home-window.js";
@@ -1048,6 +1049,7 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
         meaning.appendChild(el("p", "dua-proposed", t("draft, to be checked")));
       }).catch(() => {});
     });
+    card.appendChild(quickTaskButton(() => ({ kind: "dua", key: `dua_h_${String(e.h).replace(/\W+/g, "_")}`, title: `${t("Hisn al-Muslim {ref}", { ref: num(e.h) })}`, ar: e.ar, en: draft.en ?? "", bn: draft.bn ?? "" }), "hadeethenc-study-btn dua-quick-add"));
     dressCard(card, [
       { key: "meaning", label: t("Meaning"), nodes: [meaning] },
       { key: "source", label: t("Source"), nodes: kids(card, ".dua-hisn-ref, .dua-also, .dua-words-note") },
@@ -1075,6 +1077,8 @@ export function mountDuaStudy(root, { search = location.search } = {}) {
       sa.href = stumbleLessonHref(+sm[1], +sm[2]);
       card.appendChild(sa);
     }
+    const one = /^(\d+):(\d+)$/.exec(String(e.ref)); // J200: only a single āyah has a recording to repeat
+    card.appendChild(quickTaskButton(() => ({ kind: "dua", key: `dua_q_${String(e.ref).replace(/\D+/g, "_")}`, title: `${e.who[L]} · ${t("Qur'an {ref}", { ref: num(e.ref) })}`, ar: e.ar, en: e.en, bn: e.bn, ...(one ? { surah: Number(one[1]), ayah: Number(one[2]) } : {}) }), "hadeethenc-study-btn dua-quick-add"));
     const quranKeep = dressCard(card, [
       { key: "meaning", label: t("Meaning"), nodes: kids(card, ".dua-quran-meaning") },
       { key: "source", label: t("Source"), nodes: kids(card, ".dua-quran-open, .dua-quran-stumble") },

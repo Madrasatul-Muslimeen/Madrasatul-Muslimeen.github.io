@@ -9,6 +9,7 @@
 //   no-lift   the card reaches under the Zab bar again  -> "the card ends above the Zab bar" FAILS (768-899px)
 //   pad-all   the room is given at every width          -> "a computer's window is unchanged" FAILS
 import { chromium, newContext, openPage } from "./harness.mjs";
+import { noQuickButton } from "./no-quick-button.mjs";
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => {
@@ -28,6 +29,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 
 async function open(w, h, lang, size, level) {
   const ctx = await newContext(browser, { appLang: lang, banner: false, viewport: { width: w, height: h } });
+  await noQuickButton(ctx);
   await ctx.route("**/archive.org/**", (r) => r.abort());
   if (MUTATE) await ctx.route("**/app/quranrevival.html*", async (r) => {
     const res = await r.fetch(); let body = await res.text();

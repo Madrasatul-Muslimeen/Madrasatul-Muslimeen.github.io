@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, newContext, openPage } from "./harness.mjs";
+import { noQuickButton } from "./no-quick-button.mjs";
 let pass = 0, fail = 0;
 function check(name, ok, detail = "") {
   if (ok && typeof ok.then === "function") throw new Error(`check "${name}" was handed a promise`);
@@ -38,6 +39,7 @@ const browser = await chromium.launch();
 async function open(lang, width) {
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 844 } });
   await ctx.route("**/archive.org/**", (r) => r.abort());
+  await noQuickButton(ctx);
   if (MUTATE) {
     const [file, glob, from, to] = MUTATIONS[MUTATE];
     const body = fs.readFileSync(path.join(ROOT, file), "utf8");

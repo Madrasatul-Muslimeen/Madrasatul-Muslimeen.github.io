@@ -268,3 +268,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.37** (2027-01-01): Word card stage colours, ring and meaning count.
 - **v18.38** (2027-01-02): Approach Card: Why this approach.
 - **v18.39** (2027-01-02): the Qur'an's 64 du'ās on the Dua Memorising card.
+- **v18.40** (2027-01-02): J200 Quick Task.

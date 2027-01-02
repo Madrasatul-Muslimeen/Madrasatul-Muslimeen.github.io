@@ -11,6 +11,7 @@
 //   --mutate=nospace   spacer height 0 and no scroll-padding: (c) must FAIL
 import fs from "node:fs";
 import { chromium, newContext, openPage } from "./harness.mjs";
+import { noQuickButton } from "./no-quick-button.mjs";
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail = "") => {
@@ -193,6 +194,7 @@ const setRoot = (P, pct) => P.evaluate((p) => { document.documentElement.style.f
 // ---- positive control: a button injected at the page foot is found under the bar once the spacer is gone, and is clear with it ----
 {
   const ctx = await newContext(browser, { banner: false, viewport: { width: 768, height: 1024 }, extraSeedJs: SEED });
+  await noQuickButton(ctx);
   const { page: P } = await openPage(ctx, "/app/about.html");
   await P.waitForTimeout(1000);
   const put = () => P.evaluate(() => {
@@ -220,6 +222,7 @@ for (const pg of PAGES) {
   const pgKey = pg.replace(/\.html.*$/, "");
   for (const [w, h] of WIDTHS) for (const lang of LANGS) {
     const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, banner: false, viewport: { width: w, height: h }, extraSeedJs: SEED });
+    await noQuickButton(ctx);
     await ctx.route("**/archive.org/**", (r) => r.abort());
     const url = pg === "notes.html" ? "/app/notes.html?unit=ayah:2:255&label=Ayat%20al-Kursi%20with%20tajweed%20practice%20(morning)" : "/app/" + pg;
     const { page: P } = await openPage(ctx, url);

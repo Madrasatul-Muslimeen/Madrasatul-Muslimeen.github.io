@@ -28171,6 +28171,19 @@
           if (rungType === "ayah") return; // already the Ayah Card, tapping its own rung does nothing
           openUnitCard(rungUnitKey, { surah, ayah: ayahNum });
         },
+        // J200 (the Owner, 2 Jan 2027): "Add to Quick Task". The card stays; the button says what happened.
+        onQuickTask: async (unitKey, btn) => {
+          const p = parseAyahUnitKey(unitKey);
+          if (!p || btn.getAttribute("aria-busy") === "true") return;
+          btn.setAttribute("aria-busy", "true");
+          const say = (text) => { const s = btn.querySelector("span:last-child") ?? btn; s.textContent = text; };
+          try {
+            const qt = await import("./js/quick-task.js");
+            const res = await qt.addQuickTask(await qt.ayahItem(p.surah, p.ayah, ayahRefLabel(p.surah, p.ayah)));
+            say(qt.addMessage(res));
+          } catch (err) { console.warn("Quick Task add failed:", err.message); say(t("Could not save. Please try again.")); }
+          btn.removeAttribute("aria-busy");
+        },
         // PCF MSA J82 part 2: the card closes before the Bookmark window opens, so EVERY exit of that window (✕, Cancel,
         // Esc, Save, Remove) brings the same Āyah card back -- the way-back law.
         onBookmark: async (unitKey) => {

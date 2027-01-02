@@ -319,6 +319,7 @@ function actionRowDefs({ isBookmarked, isSelf, noteWhy, hasPosterNote = null }) 
     { attr: "data-ayah-sheet-writing", icon: "✍", short: titleText("menu.writing", t("Writing sheet"), getAppLang()), label: titleText("menu.writing", t("Writing sheet"), getAppLang()) },
     { attr: "data-ayah-sheet-qcr", icon: "📚", short: t("QCR"), label: t("QCR collection(s)…") },
     { attr: "data-ayah-sheet-bookmark", icon: isBookmarked ? "★" : "🔖", short: isBookmarked ? t("Bookmarked") : t("Bookmark"), label: isBookmarked ? t("Remove bookmark") : t("Bookmark this āyah") },
+    { attr: "data-ayah-sheet-quick", icon: "⚡", short: t("Quick Task"), label: t("Add to Quick Task") },
     { attr: "data-ayah-sheet-poster", icon: "🖨", short: t("Poster"), label: t("Make a poster") },
     { attr: "data-ayah-sheet-asma", icon: "✦", short: t("Asma"), label: t("Asma ul Husna Name(s)…") },
     { attr: "data-ayah-sheet-file-folder", icon: "🗂", short: t("Folder"), label: t("File in folder(s)…"), disabled: !isSelf, hint: isSelf ? "" : noteWhy, title: t("Files your Note on this āyah (creates one if you have none).") },
@@ -720,7 +721,7 @@ export function renderAyahActionSheetHtml({
 }
 
 /**
- * `callbacks`: onBookmark(unitKey), onNote(unitKey), onAsma(unitKey),
+ * `callbacks`: onQuickTask(unitKey, button), onBookmark(unitKey), onNote(unitKey), onAsma(unitKey),
  * onQcr(unitKey), onFileInFolder(unitKey), onPlay(unitKey), onCopy(unitKey),
  * onShare(unitKey), onApproachPicked(unitKey, approachId),
  * onStageChoice(unitKey, approachId, statusId), onPoster(unitKey),
@@ -888,6 +889,9 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
     btn.addEventListener("click", () => callbacks.onHadithOpen?.(Number(btn.dataset.ayahHadithOpen)));
   });
   sheet.querySelector("[data-ayah-sheet-bookmark]")?.addEventListener("click", () => fire(callbacks.onBookmark));
+  // J200: adds without closing the card; the button itself says what happened.
+  const quickBtn = sheet.querySelector("[data-ayah-sheet-quick]");
+  quickBtn?.addEventListener("click", () => callbacks.onQuickTask?.(unitKey, quickBtn));
   // Decision 94: one 📝 Note; with no Note yet it opens the Note view ready to write.
   const noteBtn = sheet.querySelector("[data-ayah-sheet-note]");
   fireUnlessDisabled(noteBtn, noteBtn?.getAttribute("data-ayah-sheet-note-new") != null ? (callbacks.onTakeNote ?? callbacks.onNote) : callbacks.onNote, true);

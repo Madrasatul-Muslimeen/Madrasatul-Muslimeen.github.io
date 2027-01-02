@@ -20,6 +20,7 @@
 // Run from the repository root with `node serve.js` running.
 import fs from "node:fs";
 import { chromium, newContext } from "./harness.mjs";
+import { noQuickButton } from "./no-quick-button.mjs";
 import { BASE } from "./harness.mjs";
 
 // Progress is also appended to ZAB_LOG (default /tmp/zab-bar.log) as it happens, so a long run can be watched.
@@ -93,6 +94,7 @@ async function open(ctx, path) {
 }
 async function mk(browser, { gate, lang = "en", width = 1280 }) {
   const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width, height: 800 }, extraSeedJs: SEED });
+  await noQuickButton(ctx);
   // Outside hosts are unreachable here and make a page wait on a timeout; fail them at once (fonts, audio, CDNs).
   await ctx.route((u) => !["localhost", "www.gstatic.com", "cdn.jsdelivr.net"].includes(u.hostname), (r) => r.abort());
   if (gate) await ctx.route("**/js/zab-readiness.js", (route) => route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: READY_OPEN }));

@@ -19,6 +19,7 @@
 // Run from the repository root with `node serve.js` running.
 import fs from "node:fs";
 import { chromium, newContext, BASE } from "./harness.mjs";
+import { noQuickButton } from "./no-quick-button.mjs";
 
 let pass = 0, fail = 0;
 function check(name, ok, detail = "") {
@@ -95,6 +96,7 @@ for (const lang of ["en", "bn"]) {
     const tag = `${lang} ${w}px`;
     console.log(`\n== ${tag} ==`);
     const ctx = await newContext(browser, { appLang: lang === "bn" ? "bn" : null, viewport: { width: w, height: 800 }, extraSeedJs: SEED });
+    await noQuickButton(ctx);
     await ctx.route((u) => !["localhost", "www.gstatic.com", "cdn.jsdelivr.net"].includes(u.hostname), (r) => r.abort());
     await ctx.route("**/js/zab-readiness.js", (route) => route.fulfill({ status: 200, contentType: "text/javascript; charset=utf-8", body: READY_OPEN }));
     await routeMutation(ctx);
