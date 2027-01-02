@@ -91,7 +91,7 @@ const keep = (s) => { try { localStorage.setItem(CACHE_KEY, JSON.stringify(s)); 
 const CSS = `
 .ac-why-item { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; border-bottom: 1px solid var(--card-line, #ddd); padding-bottom: 10px; }
 .ac-why-item p { margin: 0; overflow-wrap: anywhere; }
-.ac-why-item .ac-why-ar { font: 26px/2 'Amiri Quran', 'Amiri', serif; direction: rtl; text-align: center; }
+.ac-why-item .ac-why-ar { font: 26px/2 var(--quran-font, 'Amiri', serif); direction: rtl; text-align: center; }
 .ac-why-ref { font-size: 13px; color: var(--card-text-muted, #666); }
 .ac-why-form { display: grid; gap: 8px; }
 .ac-why-form label { display: grid; gap: 2px; font-size: 12px; color: var(--card-text-muted, #666); }

@@ -80,7 +80,7 @@ const CSS = `
 .ac-panel p { margin: 0; overflow-wrap: anywhere; }
 .ac-panel .ac button, .ac-panel button { background: var(--card-bg, #fff); }
 .ac-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ac-ar { font: 30px/2 'Amiri Quran', 'Amiri', serif; direction: rtl; text-align: center; margin: 0; overflow-wrap: anywhere; }
+.ac-ar { font: 30px/2 var(--quran-font, 'Amiri', serif); direction: rtl; text-align: center; margin: 0; overflow-wrap: anywhere; }
 .ac-pad { display: block; width: 100%; aspect-ratio: 600 / 260; touch-action: none; cursor: crosshair; border: 1px solid var(--card-line, #c9a24b); border-radius: 10px; background: #fbf6ea; }
 .ac-ar.ac-covered { filter: blur(9px); cursor: pointer; user-select: none; }
 .ac-tr { text-align: center; color: var(--card-text-muted, #666); margin: 0; }
@@ -123,7 +123,7 @@ const CSS = `
 .ac .ac-listen .opt-bar-listen > .opt-cell-num { flex: 0 0 5.5rem !important; }
 .ac-words { direction: rtl; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .ac .ac-words button { display: grid; justify-items: center; padding: 4px 10px 8px; background: var(--card-bg, #fff); }
-.ac-words i { font: normal 26px/1.8 'Amiri Quran', 'Amiri', serif; }
+.ac-words i { font: normal 26px/1.8 var(--quran-font, 'Amiri', serif); }
 .ac-words small { direction: ltr; font-size: 13px; color: var(--card-text-muted, #666); }
 .ac-words button[data-hidden="1"] small { visibility: hidden; }
 .ac-ar span.ac-blur { filter: blur(9px); }
