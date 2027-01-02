@@ -53,6 +53,7 @@ import { TENANT } from "./collections.js";
 import { createDocument, updateDocument } from "./envelope.js";
 import { safeWrite } from "./errors.js";
 import { adoptAppLang, mountAppLangControl, reloadOnAppLangChange } from "./prefs.js";
+import "./titles-refresh.js"; // J195: the Owner's titles on every page with a top bar
 
 /**
  * Adopt the account's language, given the userIndex snapshot the calling

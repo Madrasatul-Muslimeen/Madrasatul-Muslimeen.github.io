@@ -2,7 +2,7 @@
 // Scans Quran Study's page and scripts for t("<title>") and for static markup carrying the title's words.
 // Run from the repo root. --mutate=handtyped adds one hand-typed copy and must FAIL.
 import fs from "node:fs";
-import { TITLES } from "../../app/js/titles.js";
+import { TITLES, NAV_TITLE_IDS, PAGE_HEADINGS } from "../../app/js/titles.js";
 
 const FILES = ["app/quranrevival.html", "app/js/unit-card.js", "app/js/ayah-action-sheet.js", "app/js/read-note-pane.js", "app/js/marks-ui.js", "app/js/quran-word-card.js", "app/js/bangla-words-ui.js"];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -28,6 +28,8 @@ for (const f of FILES) {
 }
 const all = FILES.map((f) => fs.readFileSync(f, "utf8")).join("\n");
 for (const [id, d] of Object.entries(TITLES)) {
+  if (id.startsWith("bar.")) continue; // top bar: nav.js and applyTitles carry them (titles-shell-browser.mjs)
+  if (Object.values(NAV_TITLE_IDS).includes(id) || Object.values(PAGE_HEADINGS).includes(id)) continue;
   if (d.alsoWord && !all.includes(`data-title-id="${id}"`) && !all.includes(`titleT("${id}"`)) bad.push(`${id} is on no tab or menu`);
 }
 // The positive control: the scan must really be finding titles.

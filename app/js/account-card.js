@@ -21,6 +21,7 @@ import { t } from "./i18n.js";
 import { auth } from "./firebase-init.js";
 // Installs the delegated Mapping My Journey tray opener on every page that has the account card.
 import "./journey-tray.js";
+import "./titles-refresh.js"; // J195: the Owner's titles on every page
 
 const STYLE_ID = "accountCardStyle";
 const CSS = `

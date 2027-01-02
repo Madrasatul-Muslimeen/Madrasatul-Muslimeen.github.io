@@ -9114,7 +9114,7 @@
     import { banglaBlockHtml, wireBanglaBlock, banglaMarkRowHtml, knownMarksRowHtml, wireBanglaMarkRow, banglaWheelSwitchesHtml, wireBanglaWheelSwitches, BANGLA_CSS } from "./js/bangla-words-ui.js";
     import { TITLE_LINE_CSS } from "./js/title-line.js";
     import { TITLES, titleText, titleOverride, applyTitles } from "./js/titles.js";
-    import { loadCachedTitles, refreshTitles, saveTitles } from "./js/titles-store.js";
+    import { loadCachedTitles, refreshTitlesOnce, saveTitles } from "./js/titles-store.js";
     import { openTitlesEditor } from "./js/titles-editor.js";
     import { marksRowHtml, wireMarksRow, wheelPieces, countMarks, countKnew, marksWheelHtml, wireMarksWheel, marksLegendHtml, MARKS_CSS, MARKS_WHEEL_VIEWS } from "./js/marks-ui.js";
     import { loadAyahHadithHits, describeHit, pickHits, hadithHitHref } from "./js/ayah-hadith.js";
@@ -18360,7 +18360,7 @@
         { sel: "#noteOpener", titleEl: ".no-title", title: (el) => el.querySelector(".no-title").textContent, close: ".no-close", tools: (el) => el.noteTools, onPlace: (el, on) => el.setNoteHosted?.(on) },
         { sel: "#readNotePane", titleEl: ".rnp-title", title: (el) => el.querySelector(".rnp-title").textContent, close: ".rnp-close" },
         { sel: "#journeyTray", block: "approaches", title: () => titleT("tab.map", t("The Map")), close: ".jt-close", onPlace: (el, on) => trayMod?.setJourneySide(on) }, // stage 2d: the folder tree in block 2; its Notes open in block 3
-        { sel: "#writingSheet", title: () => t("Writing sheet"), close: '[data-ws="close"]', park: true },
+        { sel: "#writingSheet", title: () => titleT("menu.writing", t("Writing sheet")), close: '[data-ws="close"]', park: true },
         { sel: "#pcPoster", title: () => t("Āyah poster"), close: "[data-poster-close]", park: true },
       ],
       // The Owner, 1 Jan 2027: "Move the ONE AYAH view title to the middle of the Bar" (the words leave the page, CSS below).
@@ -18369,7 +18369,7 @@
       view: pcBlockView, back: pcBlockBack, toList: openApproachWheel, onChange: followPcWheel, onLeave: () => { pcReadStage(); followPcWheel(); readWindowCtl?.sync(); },
       onLanding: () => stageView === "wheel" || (stageView === "read" && readChromeState === 0),
       onEnter: () => { pcReadStage(); readWindowCtl?.sync(); if (surahIndex.length) renderReadContents(); requestAnimationFrame(() => { fitApproachWheelToWindow(); layoutWheelHub(); }); },
-      titles: { surah: () => t("Surah list"), approaches: () => ({ page: t("Read"), word: t("Word Card"), ayah: t("Ayah Card") })[pcBlockView()] ?? t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
+      titles: { surah: () => t("Surah list"), approaches: () => ({ page: titleT("menu.read", t("Read")), word: t("Word Card"), ayah: t("Ayah Card") })[pcBlockView()] ?? t("Approaches"), wheel: () => t(document.querySelector(".pcb-cover") ? "Approach Card" : "Mastery Wheel") },
     });
     // J199 stage 2d (the Owner, 28 Dec 2026: "When the notebook is opened ... The Folder tree on the left and the Blank note block on the right"; the same day:
     // "1st block Surah list."): The Map is the folder tree in block 2 and a blank sheet in block 3, unless something is open there already.
@@ -23460,7 +23460,7 @@
       const knownTotal = rows.reduce((n, r) => n + (lnIsKnown(r) ? 1 : 0), 0);
       const range = learnNextStep ? stepRange(learnNextStep, learnNextOnlyNew) : null;
       const view = visibleRows(rows, lnIsKnown, { hideKnown: learnNextHide, shown: learnNextShown, range });
-      const levelNames = { wbw: t("WbW"), intermediate: titleT("level.root", rootTabName()), basic: titleT("level.family", t("Family")), tasrif: titleT("level.tasrif", t("Taṣrīf")), depth: t("Depth") };
+      const levelNames = { wbw: t("WbW"), intermediate: titleT("level.root", rootTabName()), basic: titleT("level.family", t("Family")), tasrif: titleT("level.tasrif", t("Taṣrīf")), depth: titleT("level.depth", t("Depth")) };
       const levelSwitch = learnNextLevelsAvailable().length > 1
         ? `<div class="ln-levels" role="group" aria-label="${escapeHtml(t("Arabic learning level"))}" data-ln-levels>${learnNextLevelsAvailable().map((l) => `<button type="button" class="ln-level" data-ln-level="${l}" aria-pressed="${l === level}">${escapeHtml(levelNames[l])}</button>`).join("")}</div>`
         : "";
@@ -32639,7 +32639,7 @@
       signInBtn.style.display = "none";
       signOutBtn.style.display = "inline-block";
       // J195: one read of the Owner's titles, after first paint and never awaited (I9).
-      setTimeout(() => { refreshTitles(db).then((changed) => { if (changed) redrawTitles(); }).catch((error) => console.warn("Titles not read; the app's own words stay", error)); }, 1500);
+      setTimeout(() => { refreshTitlesOnce(db).then((changed) => { if (changed) redrawTitles(); }).catch((error) => console.warn("Titles not read; the app's own words stay", error)); }, 1500);
 
       async function step(name, fn) {
         try { return await fn(); } catch (err) { err.stepName = err.stepName ?? name; throw err; }
