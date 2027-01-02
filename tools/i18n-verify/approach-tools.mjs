@@ -34,7 +34,8 @@ check("Word by Word asks which āyah on a bigger unit, and not on one āyah", ne
 // the Owner, 1 Jan 2027 (demo 4): the question and its steps open the card, inside "What is this Approach about?" (this replaced the
 // "last on every card" rule of v18.24, so that check is updated in place). What the reader sees is measured in approach-card-browser.mjs.
 const card = fs.readFileSync("app/js/approach-card.js", "utf8");
-check("the question and steps are in the card's first section, above the unit, the three boxes and the two records",
-  /const about = fold\("about",[^\n]*family\.question[^\n]*\n[^\n]*family\.steps/.test(card) && /const bodyHtml = `\$\{about\}\$\{unitRow\}[\s\S]{0,200}\$\{fold\("record"[\s\S]{0,200}\$\{fold\("difficulty"/.test(card));
+// 2 Jan 2027: "Why this approach?" now stands before it.
+check("the question and steps are in the card's About section, above the unit, the three boxes and the two records",
+  /const about = fold\("about",[^\n]*family\.question[^\n]*\n[^\n]*family\.steps/.test(card) && /const bodyHtml = `\$\{why\}\$\{about\}\$\{unitRow\}[\s\S]{0,200}\$\{fold\("record"[\s\S]{0,200}\$\{fold\("difficulty"/.test(card));
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

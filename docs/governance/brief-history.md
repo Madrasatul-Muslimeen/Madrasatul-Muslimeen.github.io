@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.37 on `main`** (2 Jan 2027, Sydney). Word card: the four progress buttons have their own colour and sign, the word wears a ring in its stage's colour, and each word can be marked as having one, two or many meanings (the Owner, #2318). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; say whether to release the editable top-bar titles (#2315); Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
+
 **Previous milestone: v18.36 on `main`** (2 Jan 2027, Sydney). Asmaul Husna: a researched draft description for every Name; the Admin saves drafts and publishes when ready, readers see today's description until then, QR gets the published ones copied in at each release; Al-Akram, Ash-Shafi and Ash-Shakir (133-135) back in our frame (the Owner, #2313). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; pick a word-mark look; Stumble: automatic drafts or hand-written; read and publish the Asmaul Husna drafts.
 
 **Previous milestone: v18.35 on `main`** (2 Jan 2027, Sydney). The āyah header's 🔖 and ★ open their own page, ⋮ has Edit bookmark, a new āyah number, the tablet wheel, and the false "bookmark could not be found" (the Owner, #2311). No Rules change. Waiting on the Owner: publish `docs/proposals/2027-01-02-publish.DEPLOYMENT-candidate.rules`; pick a word-mark look; Stumble: automatic drafts or hand-written.

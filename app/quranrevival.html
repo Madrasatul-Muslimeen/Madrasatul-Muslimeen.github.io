@@ -9097,6 +9097,7 @@
     // Note on the āyah into Mapping My Journey folder(s).
     import { renderAyahActionSheetHtml, attachAyahActionSheetHandlers, approachStageIdsFor, stageColourStyle } from "./js/ayah-action-sheet.js";
     import { createApproachCard } from "./js/approach-card.js";
+    import { createApproachWhy } from "./js/approach-why.js";
     import { createListenTally, recordListens, listenSummary } from "./js/listen-count.js";
     import { isStumblePublic } from "./js/stumble-gate.js";
     // The intention reminder (the Owner, 4 Nov 2026, PCF MSA J05): one line above the āyāt, a different one of four each day.
@@ -14365,6 +14366,13 @@
     // It replaces the Approach Walk sheet and the "Track this unit" card: every way into either opens it. This page only hands it what it
     // reads and writes (`approachCardHost`) -- every record goes through the same calls the cards always used.
     // -----------------------------------------------------------------------
+    // "Why this approach?" (the Owner, 2 Jan 2027): one instance for both places the card is drawn; nothing is read until the section is opened.
+    const approachWhy = createApproachWhy({
+      db: () => db,
+      uid: () => auth.currentUser?.uid ?? null,
+      // The saving rule is the legacy users-doc role "admin" (firestore.rules isAdmin(), appSettings).
+      isAdmin: async () => { const u = auth.currentUser?.uid; if (!u) return false; const snap = await getDoc(doc(db, LEGACY.USERS, u)); return snap.exists() && snap.data().role === "admin"; },
+    });
     const approachCardOverlay = createApproachCard(approachCardHost());
     // J198 1b: a card mounted in the PC's third block holds the live listening controls, moved out of Study options. Study options opening takes them
     // back; closing puts them in the card again (its repaint).
@@ -14438,6 +14446,7 @@
         return true;
       };
       return {
+        why: approachWhy,
         approaches: () => groupApproachesBySection(quranTrackables, sectionsFromTenantDoc(currentTenantDoc)).flatMap((sec) => sec.items.map((tr) => {
           const name = langText(sec.name, getAppLang(), "");
           return {
