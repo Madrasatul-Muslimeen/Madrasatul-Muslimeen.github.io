@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.39 on `main`** (2 Jan 2027, Sydney). The Owner's 10. Dua Memorising list (31 Dec 2026: "a list of Dua that are clear to identify and user can select to memorise and track"; 2 Jan 2027: "All 64"), built in the qr-building channel: `app/js/quran-duas.js` (64 du'ās in muṣḥaf order, each an āyah or a Range) and a "Choose a du'ā of the Qur'an" list on the Approach Card for approach_09 only, under Choose a Unit; a choice becomes the Study Unit through the page's `pickdua` action (the sūrah loads; a Range is a reader's pick, so the ONE Ayah view turns Read on on, v18.19). No Rules change.
+**Current milestone: v18.40 on `main`** (J200 Quick Task: a Quick button after Bookmark opens a personal list of the āyāt, du'ās and hadith being memorised, with Play, Read and Done; the Zab pockets are its second tab; stored in userPrefs, no Rules change).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration
