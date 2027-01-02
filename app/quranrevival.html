@@ -14647,6 +14647,21 @@
         return;
       }
       if (name === "nextayah") { setAyahNum(currentAyahNum + 1); renderStudyScreen(); renderWheel(); return; }
+      // The Owner, 31 Dec 2026 / 2 Jan 2027 ("All 64"): a du'ā chosen on 10. Dua Memorising becomes the Study Unit, as the Writing
+      // sheet's own choice does (applyWritingSheetChoice). A du'ā of several āyāt is a Range, the reader's own pick, so in the ONE Ayah
+      // view it turns Read on on (v18.19) rather than being locked back to one āyah.
+      if (name === "pickdua" && value && surahIndex.some((x) => x.surahNumber === value.surah)) {
+        stopDrill();
+        if (value.surah !== currentSurahNum) { currentSurahNum = value.surah; surahSelect.value = String(value.surah); await loadSurah(); }
+        const ev = new Event("change"); ev.byReader = true;
+        unitTypeSelect.value = value.type; unitTypeSelect.dispatchEvent(ev);
+        if (value.type === "ayah") { ayahSelect.value = String(value.from); ayahSelect.dispatchEvent(new Event("change")); }
+        else {
+          rangeFromSelect.value = String(value.from); rangeFromSelect.dispatchEvent(new Event("change"));
+          rangeToSelect.value = String(value.to); rangeToSelect.dispatchEvent(new Event("change"));
+        }
+        return;
+      }
       if (name === "reading") {
         card.close();
         approachCardPane?.close();

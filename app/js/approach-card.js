@@ -17,6 +17,7 @@ import { STATUS_COLORS } from "./mastery-wheel.js";
 import { LEVEL_IDS, keyName } from "./ayah-keys.js";
 import { familyIdFor, FAMILIES, needsAyahChoice } from "./approach-tools.js";
 import { dayAfter } from "./attempts.js";
+import { QURAN_DUAS, duaUnit, duaForUnitKey } from "./quran-duas.js";
 
 const DIFF_COLOURS = Object.freeze({
   easy: "#1b6f45", "little-hard": "#7d6c0e", hard: "#b3541e", practice: "#8a4b6b", "not-understood": "#6b2fa0",
@@ -63,6 +64,8 @@ const CSS = `
 .ac-fold > div [data-ac-record] { display: grid; gap: 10px; }
 .ac-fold:not([open]) { padding-block: 4px; }
 .ac-unitrow { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
+.ac-dua { display: grid; gap: 4px; font-size: 13px; color: var(--card-text-muted, #666); }
+.ac-dua select { width: 100%; min-height: 44px; font-size: 15px; }
 [data-ac-who]:not(:has([data-claim-for])) { display: none; }
 .ac-bars { display: flex; align-items: stretch; gap: 1px; height: 110px; width: 100%; direction: ltr; }
 .ac-bars span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column-reverse; cursor: pointer; }
@@ -559,6 +562,12 @@ export function createApproachCard(host) {
     const ticked = ticks.get(`${i.unitKey}|${s.id}`);
     const unitRow = `<div class="ac-unitrow"><div class="ac-sec">${s.unit ? `<span data-ac-unit>${escapeHtml(i.label)}</span>` : `<span>${escapeHtml(t("Choose a Unit"))}</span><button type="button" data-ac-act="units" data-ac-unit aria-expanded="${s.units}">${escapeHtml(i.label)} ▾</button>`}</div>
         ${s.units && !s.unit ? `<div class="ac-units" data-ac-units>${host.pickersHtml()}</div>` : ""}</div>`;
+    // The Owner, 31 Dec 2026 (10. Dua Memorising): "This should show a list of Dua that are clear to identify and user can select to
+    // memorise and track"; 2 Jan 2027: "All 64". Choosing one makes it the card's Study Unit (its āyah, or the Range of its āyāt), so
+    // the memorising tools work on it and its stage, attempts and difficulty are saved on it, as for any unit.
+    const duaNow = duaForUnitKey(i.unitKey);
+    const duaRow = a.templateId !== "approach_09" || s.unit ? "" : `<label class="ac-dua">${escapeHtml(t("Choose a du'ā of the Qur'an"))}<select data-ac-dua>
+        <option value="">${escapeHtml(t("Choose…"))}</option>${QURAN_DUAS.map((d) => `<option value="${d.n}"${duaNow?.n === d.n ? " selected" : ""}>${escapeHtml(`${num(d.n)}. ${num(d.surah)}:${num(d.from)}${d.to !== d.from ? `–${num(d.to)}` : ""} · ${d.opening}`)}</option>`).join("")}</select></label>`;
     const about = fold("about", s.about, t("What is this Approach about?"), `${host.guideHtml(s.id)}<h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
         <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol>`);
     let panelHtml = "";
@@ -566,7 +575,7 @@ export function createApproachCard(host) {
     else if (s.panel === "attempts") panelHtml = panel(i, chunk);
     else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
     const why = !host.why ? "" : fold("why", s.why, t("Why this approach?"), s.why ? host.why.html(a.templateId) : "");
-    const bodyHtml = `${why}${about}${unitRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
+    const bodyHtml = `${why}${about}${unitRow}${duaRow}<div data-ac-who><span data-ac-who-anchor></span></div>${glance(i, chunk)}${panelHtml}
         ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
         ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
@@ -594,7 +603,7 @@ export function createApproachCard(host) {
 
   /** A selector that finds the same control again after a redraw. */
   function keyOf(el) {
-    for (const name of ["data-ac-act", "data-ac-level", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-select", "data-ac-ayah", "data-ac-revise"]) {
+    for (const name of ["data-ac-act", "data-ac-level", "data-ac-panel", "data-ac-stage", "data-ac-diff", "data-ac-mode", "data-ac-sub", "data-ac-go", "data-ac-tick", "data-ac-src", "data-ac-dua", "data-ac-select", "data-ac-ayah", "data-ac-revise"]) {
       if (el?.hasAttribute?.(name)) { const v = el.getAttribute(name); return v === "" ? `[${name}]` : `[${name}="${CSS_ESC(v)}"]`; }
     }
     return null;
@@ -856,6 +865,17 @@ export function createApproachCard(host) {
         const n = Number(e.target.dataset.acTick);
         if (e.target.checked) set.add(n); else set.delete(n);
         ticks.set(key, set);
+        return;
+      }
+      if (e.target.matches("[data-ac-dua]")) {
+        const d = QURAN_DUAS.find((x) => String(x.n) === e.target.value);
+        if (!d) return;
+        const want = s;
+        await host.act("pickdua", { info: info(), approachId: s.id, value: duaUnit(d) });
+        if (s !== want) return;
+        s.saved = null; resetTools(); s.result = "";
+        render();
+        holder.querySelector("[data-ac-dua]")?.focus();
         return;
       }
       if (e.target.matches("[data-ac-src]")) {

@@ -55,7 +55,7 @@ Update this file at the end of each job and before you stop.
 | Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
 | Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
 | Word card: word-progress and meaning marks | QR Lead 49 | the Owner, 2 Jan: "Progress A, Meaning C, Title B" and "Title, with ring" | build; Architect reviews |
-| Dua Memorising: pull-down of the Qur'an's du'ās to pick, memorise and track (Owner, 31 Dec 2026) | Owner | draft list of 64 du'ās (muṣḥaf order, refs checked against the app's text) in the qr-building channel | build the pull-down once the Owner has checked the list |
+| Dua Memorising: pull-down of the Qur'an's du'ās (Owner, 31 Dec 2026; "All 64", 2 Jan 2027) | qr-building builder | built in v18.39 (app/js/quran-duas.js, the card's "Choose a du'ā of the Qur'an") | ABR review, merge, then the Owner looks |
 | v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
 | Stumble lessons for all sūrahs, āyah by āyah (Owner, 2 Jan) | Architect 163 | asked: automatic drafts or hand-written Juz 30 | wait for the answer |
 | Old red checks QR Lead 47 reports on main too (not re-checked by 160): `writing-sheet` 2, `writing-sheet-popout` 8, `ayah-card-row` 2, Bangla sweep v09146 8 (the version-and-date label stays English) | Architect 161 | reported 1 Jan | trace each before calling it old; the date label may be a real Bangla fault |
@@ -266,3 +266,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.36** (2027-01-01): Asmaul Husna descriptions, drafts and publishing; Names 133-135.
 - **v18.37** (2027-01-01): Word card stage colours, ring and meaning count.
 - **v18.38** (2027-01-02): Approach Card: Why this approach.
+- **v18.39** (2027-01-02): the Qur'an's 64 du'ās on the Dua Memorising card.

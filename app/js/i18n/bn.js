@@ -5948,4 +5948,6 @@ export const BN = {
   "This text could not be loaded.": "এই লেখাটি আনা যায়নি।",
   "No reference has been chosen for this Approach yet.": "এই পদ্ধতির জন্য এখনো কোনো সূত্র বেছে নেওয়া হয়নি।",
   "That reference was not found. Check the numbers.": "সূত্রটি পাওয়া যায়নি। নম্বরগুলো মিলিয়ে দেখুন।",
+  // the Owner, 2 Jan 2027: 10. Dua Memorising's list of the Qur'an's du'ās
+  "Choose a du'ā of the Qur'an": "কুরআনের একটি দোয়া বেছে নিন",
 };
