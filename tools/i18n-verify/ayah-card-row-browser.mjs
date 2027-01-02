@@ -88,13 +88,15 @@ try {
       const vals = Object.values(boxes);
       const all = vals.every(Boolean);
       const centres = all ? vals.map((b) => b.top + b.height / 2) : [];
-      return { all, oneLine: all && Math.max(...centres) - Math.min(...centres) < 4, inside: all && vals.every((b) => b.left >= sr.left - 1 && b.right <= sr.right + 1),
+      // A computer card's narrow Full text half (under 40rem) draws these 36px, by design (ayah-card-window.js, ABR 26 Dec 2026).
+      const head = sheet.querySelector(".ayah-sheet-pane-head"), compact = sheet.hasAttribute("data-tools-up") && !!head && head.getBoundingClientRect().width < 40 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      return { compact, all, oneLine: all && Math.max(...centres) - Math.min(...centres) < 4, inside: all && vals.every((b) => b.left >= sr.left - 1 && b.right <= sr.right + 1),
         minH: all ? Math.min(...vals.map((b) => b.height)) : 0, ayahText: parts.ayah?.textContent.trim() ?? "", locW: boxes.loc?.width ?? 0, ayahW: boxes.ayah?.width ?? 0,
         locText: parts.loc?.textContent ?? "", locCut: parts.loc ? parts.loc.scrollWidth > parts.loc.clientWidth + 1 : true, ayahCut: parts.ayah ? parts.ayah.scrollWidth > parts.ayah.clientWidth + 1 : true,
         playInPair: !!parts.play?.closest(".ayah-sheet-nav-pair"), ref: pick(".ayah-sheet-ref")?.textContent ?? "", pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
     check(`${tag} MUTATION TARGET (wrap): Location, Ayah, ‹ ▶ › and ⋮ are all on screen on ONE line, inside the card`, row.all && row.oneLine && row.inside, JSON.stringify(row).slice(0, 300));
-    check(`${tag} every button in the row is 40px or more tall`, row.minH >= 39.5, String(row.minH));
+    check(`${tag} every button in the row is ${row.compact ? "36px (a computer card's narrow half)" : "40px"} or more tall`, row.minH >= (row.compact ? 35.5 : 39.5), String(row.minH));
     check(`${tag} MUTATION TARGET (oldlabel): the 📖 button says "${lang === "bn" ? "আয়াত" : "Ayah"}", not "Full text"`, row.ayahText.includes(lang === "bn" ? "আয়াত" : "Ayah") && !/Full text|পূর্ণ পাঠ/.test(row.ayahText), row.ayahText);
     check(`${tag} MUTATION TARGET (playtile): ▶ sits in the ‹ ▶ › group of the row`, row.playInPair);
     check(`${tag} neither Location nor Ayah is cut${width < 360 ? " (Location may keep only 📍 ▾ on a very narrow phone)" : ""}`, !row.locCut && !row.ayahCut, JSON.stringify({ locCut: row.locCut, ayahCut: row.ayahCut, locW: row.locW, ayahW: row.ayahW }));
@@ -112,9 +114,9 @@ try {
       const tiles = [...s.querySelectorAll(".ayah-sheet-act")].filter((e) => e.getClientRects().length).map((e) => [...e.attributes].map((a) => a.name).find((n) => n.startsWith("data-ayah-sheet-")).replace("data-ayah-sheet-", ""));
       const rects = [...s.querySelectorAll(".ayah-sheet-act")].filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect()); const sr = s.getBoundingClientRect();
       const cols = new Set(rects.map((r) => Math.round(r.left))).size;
-      return { tiles, inside: rects.every((r) => r.left >= sr.left - 1 && r.right <= sr.right + 1), cols, minH: Math.min(...rects.map((r) => r.height)), expanded: s.querySelector("[data-ayah-sheet-more]").getAttribute("aria-expanded") }; });
+      return { up: s.hasAttribute("data-tools-up"), tiles, inside: rects.every((r) => r.left >= sr.left - 1 && r.right <= sr.right + 1), cols, minH: Math.min(...rects.map((r) => r.height)), expanded: s.querySelector("[data-ayah-sheet-more]").getAttribute("aria-expanded") }; });
     check(`${tag} MUTATION TARGET (nowriting): ⋮ shows the ten tiles in order Note, Writing sheet, QCR, Bookmark, Quick Task (J200), Poster, Asma, Folder, Copy, Share`, JSON.stringify(menu.tiles.map((x) => x.replace(/^note-new$/, "note"))) === JSON.stringify(TILES), JSON.stringify(menu.tiles));
-    check(`${tag} the tiles are three to a line, all inside the card, ⋮ says it is open`, menu.cols === 3 && menu.inside && menu.expanded === "true", JSON.stringify(menu));
+    check(`${tag} the tiles are ${menu.up ? "five (a computer card)" : "three"} to a line, all inside the card, ⋮ says it is open`, menu.cols === (menu.up ? 5 : 3) && menu.inside && menu.expanded === "true", JSON.stringify(menu));
     check(`${tag} MUTATION TARGET (playtile): there is no Play tile`, !menu.tiles.includes("play"));
     if (width === 390 && lang === "en") await page.screenshot({ path: `${process.env.SHOTS || "/tmp"}/ayah-card-row-menu-${lang}-${width}.png` });
 

@@ -91,7 +91,8 @@ body.ayah-win-dragging { user-select: none; }
   .ayah-sheet[data-ayah-win] .ayah-sheet-splitter::after { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 44px; margin-top: -22px; border-radius: 3px; background: var(--card-line); }
   .ayah-sheet[data-ayah-win] .ayah-sheet-splitter:hover::after, .ayah-sheet[data-ayah-win] .ayah-sheet-splitter:focus-visible::after { background: #c9a24a; }
   .ayah-sheet[data-ayah-win] .ayah-sheet-tilebar .ayah-sheet-actrow { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
-  .ayah-sheet[data-ayah-win] .ayah-sheet-tilebar[data-ayah-sheet-menu] .ayah-sheet-actrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* the ⋮ menu: nine tiles, three to a line, as on a phone */
+  .ayah-sheet[data-ayah-win] .ayah-sheet-tilebar[data-ayah-sheet-menu] .ayah-sheet-actrow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; } /* the ⋮ menu: ten tiles since Quick Task (J200), two full lines of five */
+  .ayah-sheet[data-ayah-win] .ayah-sheet-tilebar[data-ayah-sheet-menu] .ayah-sheet-act { padding-inline: 0; } /* so "Bookmark" fits a fifth of a narrow half */
   /* one pane across the whole card: the other is a slim bar above it */
   .ayah-sheet[data-ayah-win] .ayah-sheet-panes[data-pane-mode="text"], .ayah-sheet[data-ayah-win] .ayah-sheet-panes[data-pane-mode="info"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
   .ayah-sheet[data-ayah-win] .ayah-sheet-panes[data-pane-mode="text"] .ayah-sheet-splitter, .ayah-sheet[data-ayah-win] .ayah-sheet-panes[data-pane-mode="info"] .ayah-sheet-splitter { display: none; }

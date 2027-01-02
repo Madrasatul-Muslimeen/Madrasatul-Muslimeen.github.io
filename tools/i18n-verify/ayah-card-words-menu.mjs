@@ -40,7 +40,7 @@ check("4 across the whole Qur'an the Full text is exactly the stored text, and n
 check("4 where the pieces do not line up, the stored text is drawn plain (no tap on the wrong word)", M.tapWordsHtml("أ ب ج", [{ arabic: "أ", occurrenceId: "a" }]) === null);
 check("5 ⤢ keeps its glyph inside its 36px box at larger text (a capped glyph, centred, no padding)", /\.ayah-sheet-pane-max \{ box-sizing: border-box; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-size: min\(1\.15rem, 20px\); \}/.test(fs.readFileSync("app/js/ayah-card-window.js", "utf8")));
 const tiles = (h.match(/<button type="button" class="ayah-sheet-act/g) || []).length;
-check("2 the ⋮ keeps main's nine tiles, nothing added", tiles === 9 && !h.includes("data-ayah-sheet-tool"), String(tiles));
+check("2 the ⋮ keeps main's ten tiles (⚡ Quick Task joined them in J200), nothing added", tiles === 10 && !h.includes("data-ayah-sheet-tool"), String(tiles));
 const W = fs.readFileSync("app/js/ayah-card-window.js", "utf8");
 const body = W.slice(W.indexOf("function placeTools("), W.indexOf("function placeTools(") + 2400);
 check("3 the controls go up only while windowed, two columns, the text showing and not squeezed", /const up = active\(\) && sheet\.hasAttribute\("data-wide"\) && !text\.hidden && panes\.mode !== "info";/.test(body));

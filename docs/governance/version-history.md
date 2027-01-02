@@ -1425,3 +1425,4 @@ total). Allocated by the MMSA Architect.
 18.45: Approach words, ayah rosette. Allocated by the MMSA Architect.
 18.46: View names, card search, Stumble saving. Allocated by the MMSA Architect.
 18.47: a spelling fix in Why this approach. Allocated by the MMSA Architect.
+18.48: the computer Ayah card menu in two lines of five. Allocated by the MMSA Architect.
