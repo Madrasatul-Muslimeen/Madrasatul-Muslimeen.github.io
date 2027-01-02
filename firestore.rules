@@ -282,7 +282,7 @@ service cloud.firestore {
     // appSettings/{docId} — app-wide settings, currently the global banner
     // at appSettings/global. Every signed-in user reads it; Admin writes it.
     match /appSettings/{docId} {
-      allow read: if signedIn();
+      allow read: if signedIn() || docId == 'userGuide';
       allow write: if isAdmin();
     }
 
@@ -411,7 +411,9 @@ service cloud.firestore {
 
       // Self-serve creation: createdByUid is checked directly, not
       // canAdminIdentity() — no membership exists yet at this instant.
-      allow create: if signedIn() && request.resource.data.createdByUid == myUid();
+      // INVITE ONLY (the Owner, 2 Jan 2027): only the platform admin opens a new
+      // account. Everyone else joins an existing one through an invite.
+      allow create: if isPlatformAdmin() && request.resource.data.createdByUid == myUid();
       allow update: if canAdminIdentity(tenantId);
       // D6/I4: no client delete, ever.
     }
@@ -450,9 +452,13 @@ service cloud.firestore {
       // Self-registration (Stage 3 bootstrap, Stage 6 invite acceptance):
       // an adult may create their own record. Managed (child) accounts
       // never self-register.
+      // INVITE ONLY: only with a pending invite to that same account.
       allow create: if signedIn()
                     && request.resource.data.authUid == myUid()
-                    && request.resource.data.isMinor == false;
+                    && request.resource.data.isMinor == false
+                    && hasEmail()
+                    && exists(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower()))
+                    && get(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower())).data.status == 'pending';
 
       allow update: if canAdminIdentity(resource.data.tenantId);
       allow update: if isGuardianOf(resource.data.tenantId, personId)
@@ -560,14 +566,23 @@ service cloud.firestore {
       // Bootstrap: creating your own brand-new tenant (Stage 3) writes
       // your own first owner row before any membership exists to check
       // against.
+      // INVITE ONLY: the row must be your own, under its own id, for an account
+      // you yourself opened.
       allow create: if signedIn()
                     && request.resource.data.uid == myUid()
-                    && 'owner' in request.resource.data.roles;
+                    && tenantUidKey == request.resource.data.tenantId + '__' + myUid()
+                    && 'owner' in request.resource.data.roles
+                    && get(/databases/$(database)/documents/tenants/$(request.resource.data.tenantId)).data.createdByUid == myUid();
       // Invite acceptance (Stage 6): same shape as the membership create rule.
       allow create: if signedIn() && request.resource.data.uid == myUid()
                     && hasEmail()
                     && exists(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower()))
-                    && get(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower())).data.status == 'pending';
+                    && get(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower())).data.status == 'pending'
+                    // INVITE ONLY: exactly the invited role, your own person, your own row.
+                    && tenantUidKey == request.resource.data.tenantId + '__' + myUid()
+                    && request.resource.data.roles == [get(/databases/$(database)/documents/tenantInvites/$(request.resource.data.tenantId + '__' + myEmailLower())).data.role]
+                    && get(/databases/$(database)/documents/tenantPeople/$(request.resource.data.personId)).data.authUid == myUid()
+                    && get(/databases/$(database)/documents/tenantPeople/$(request.resource.data.personId)).data.tenantId == request.resource.data.tenantId;
 
       allow update: if canAdminIdentity(resource.data.tenantId);
       allow update: if isPlatformAdmin();
@@ -3812,6 +3827,94 @@ service cloud.firestore {
                            && request.resource.data.bn is string && request.resource.data.bn.size() <= 20000 )
                        );
       // No delete (I4/D6): withdraw a translation by un-ticking it.
+    }
+
+    // =====================================================================
+    // STUMBLE TO UNLOCK -- a student's unlocks saved in their account
+    // (the Owner, 5 Dec 2026). docs/governance/2026-12-05-stumble-unlocks-in-the-account.md
+    // =====================================================================
+
+    match /stumbleTerms/{docKey} {
+
+      function stumbleTermsShapeOk() {
+        return d().keys().hasOnly([
+                 'tenantId', 'personId', 'clock', 'unlocked',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().keys().hasAll([
+                 'tenantId', 'personId', 'clock', 'unlocked',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().tenantId is string && d().tenantId.size() > 0
+            && d().personId is string && d().personId.size() > 0
+            && docKey == d().tenantId + '__' + d().personId
+            && d().clock is number && d().clock >= 0
+            && d().unlocked is map && d().unlocked.size() <= 500
+            && d().schemaVersion is number
+            && d().createdAt is timestamp && d().updatedAt is timestamp
+            && d().createdBy is string && d().createdBy.size() > 0;
+      }
+
+      function stumbleTermsMayAct(tenantId, personId) {
+        return personInTenant(tenantId, personId) && canRecordFor(tenantId, personId);
+      }
+
+      // The read-before-create probe: a nonexistent document has no data to expose.
+      allow get: if signedIn() && !exists(/databases/$(database)/documents/stumbleTerms/$(docKey));
+      allow get: if stumbleTermsMayAct(resource.data.tenantId, resource.data.personId);
+
+      allow create: if stumbleTermsShapeOk()
+                    && stumbleTermsMayAct(d().tenantId, d().personId)
+                    && d().createdBy == myUid();
+
+      allow update: if resource != null
+                    && stumbleTermsShapeOk()
+                    && stumbleTermsMayAct(resource.data.tenantId, resource.data.personId)
+                    && d().createdBy == resource.data.createdBy
+                    && d().createdAt == resource.data.createdAt;
+
+      allow delete: if false; // I4/D6 -- an unlock is kept; "forgotten" is a state, not a deletion.
+    }
+
+    match /stumblePrompts/{docKey} {
+
+      function stumblePromptsShapeOk() {
+        return d().keys().hasOnly([
+                 'tenantId', 'personId', 'surah', 'prompts',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().keys().hasAll([
+                 'tenantId', 'personId', 'surah', 'prompts',
+                 'schemaVersion', 'createdAt', 'updatedAt', 'createdBy'
+               ])
+            && d().tenantId is string && d().tenantId.size() > 0
+            && d().personId is string && d().personId.size() > 0
+            && d().surah is int && d().surah >= 1 && d().surah <= 114
+            && docKey == d().tenantId + '__' + d().personId + '__s' + string(d().surah)
+            && d().prompts is map && d().prompts.size() <= 2000
+            && d().schemaVersion is number
+            && d().createdAt is timestamp && d().updatedAt is timestamp
+            && d().createdBy is string && d().createdBy.size() > 0;
+      }
+
+      function stumblePromptsMayAct(tenantId, personId) {
+        return personInTenant(tenantId, personId) && canRecordFor(tenantId, personId);
+      }
+
+      allow get: if signedIn() && !exists(/databases/$(database)/documents/stumblePrompts/$(docKey));
+      allow get: if stumblePromptsMayAct(resource.data.tenantId, resource.data.personId);
+
+      allow create: if stumblePromptsShapeOk()
+                    && stumblePromptsMayAct(d().tenantId, d().personId)
+                    && d().createdBy == myUid();
+
+      allow update: if resource != null
+                    && stumblePromptsShapeOk()
+                    && stumblePromptsMayAct(resource.data.tenantId, resource.data.personId)
+                    && d().createdBy == resource.data.createdBy
+                    && d().createdAt == resource.data.createdAt;
+
+      allow delete: if false; // I4/D6
     }
   }
 }
