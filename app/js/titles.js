@@ -60,6 +60,72 @@ export const TITLES = Object.freeze({
   "level.family": { en: "Family", alsoWord: true, where: [`${CARD}: the third level tab`, "Learn next: the level buttons"] },
   "level.tasrif": { en: "Taṣrīf", alsoWord: true, where: [`${CARD}: the fourth level tab`, "Learn next: the level buttons"] },
   "level.depth": { en: "Depth", alsoWord: true, where: [`${CARD}: the fifth level tab`, "Learn next: the level buttons"] },
+  // Stage 4: the top bar, its module menus and each module page's heading. alsoWord: only the button, menu item or
+  // heading carries the name; sentences that mention a module keep the app's words.
+  "bar.home": { en: "Home", alsoWord: true, where: ["Every page: the Home button in the top bar"] },
+  "bar.modules": { en: "Modules", alsoWord: true, where: ["Every page: the Modules button in the top bar"] },
+  "bar.operation": { en: "Operation", alsoWord: true, where: ["Every page: the Operation button in the top bar"] },
+  "bar.bookmark": { en: "Bookmark", alsoWord: true, where: ["Every page: the Bookmark button in the top bar"] },
+  "module.quran": { en: "Quran Study", alsoWord: true, where: ["Modules menu, top bar"] },
+  "module.deen": { en: "Deen Study", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.arabic": { en: "Arabic", alsoWord: true, where: ["Modules menu, top bar"] },
+  "module.hadith": { en: "Hadith", alsoWord: true, where: ["Modules menu, top bar"] },
+  "module.dua": { en: "Dua Study", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.general": { en: "General Study", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.naturelife": { en: "Nature-Life", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.lifeskill": { en: "Life Skill", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.health": { en: "Health", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.ldog": { en: "Learn Deen On-the-Go", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.asma": { en: "Asma ul Husna", alsoWord: true, where: ["Modules menu, top bar", "That page's heading"] },
+  "module.classes": { en: "Classes", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "module.curriculum": { en: "Curriculum", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "module.courses": { en: "Course Offers", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "module.homework": { en: "Homework", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "module.records": { en: "Records", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "module.monitor": { en: "Monitor", alsoWord: true, where: ["Operation menu, top bar", "That page's heading"] },
+  "heading.arabic": { en: "Arabic Language", alsoWord: true, where: ["The Arabic page's heading"] },
+  "heading.hadith": { en: "Hadith Study", alsoWord: true, where: ["The Hadith page's heading"] },
+});
+
+/** Top bar menu links (nav.js), by page. */
+export const NAV_TITLE_IDS = Object.freeze({
+  "quranrevival.html": "module.quran",
+  "deen-study.html": "module.deen",
+  "arabic-study.html": "module.arabic",
+  "hadith-study.html": "module.hadith",
+  "dua-study.html": "module.dua",
+  "general-study.html": "module.general",
+  "naturelife-study.html": "module.naturelife",
+  "life-skill.html": "module.lifeskill",
+  "health-study.html": "module.health",
+  "ldog-study.html": "module.ldog",
+  "asma-study.html": "module.asma",
+  "classes.html": "module.classes",
+  "curriculum.html": "module.curriculum",
+  "course-offers.html": "module.courses",
+  "homework.html": "module.homework",
+  "records.html": "module.records",
+  "monitor.html": "module.monitor",
+});
+
+/** Module page headings, by page: applyTitles marks them, so no module's own page needs editing. */
+export const PAGE_HEADINGS = Object.freeze({
+  "deen-study.html": "module.deen",
+  "dua-study.html": "module.dua",
+  "general-study.html": "module.general",
+  "naturelife-study.html": "module.naturelife",
+  "life-skill.html": "module.lifeskill",
+  "health-study.html": "module.health",
+  "ldog-study.html": "module.ldog",
+  "asma-study.html": "module.asma",
+  "classes.html": "module.classes",
+  "curriculum.html": "module.curriculum",
+  "course-offers.html": "module.courses",
+  "homework.html": "module.homework",
+  "records.html": "module.records",
+  "monitor.html": "module.monitor",
+  "arabic-study.html": "heading.arabic",
+  "hadith-study.html": "heading.hadith",
 });
 
 export const TITLE_IDS = Object.freeze(Object.keys(TITLES));
@@ -124,9 +190,35 @@ export function appWordingChanged(id, lang, appWording, settings = current) {
   return !!(e && !e.off && e.was && cleanTitle(appWording) && e.was !== cleanTitle(appWording));
 }
 
+/** The Home button is each page's own static markup, and so are the headings: they are marked here, once. */
+function markShared(root) {
+  if (!root?.querySelector) return;
+  const mark = (el, id) => { if (el && !el.hasAttribute("data-title-id")) el.setAttribute("data-title-id", id); };
+  mark(root.querySelector(".nav-cat-home > summary"), "bar.home");
+  const page = globalThis.location?.pathname.split("/").pop();
+  if (PAGE_HEADINGS[page]) mark(root.querySelector("h1 > a.app-title-home") ?? root.querySelector("h1"), PAGE_HEADINGS[page]);
+}
+
+/** Puts every element's own words back, so a language switch translates from them and not from the Owner's. */
+export function restoreTitles(root) {
+  root?.querySelectorAll?.("[data-title-shown]").forEach((el) => {
+    const node = el.firstChild;
+    if (node?.nodeType === 3 && node.nodeValue === el.dataset.titleShown) node.nodeValue = el.dataset.titleOriginal;
+    delete el.dataset.titleShown;
+  });
+}
+
+/** For markup a pure renderer builds (nav.js): the words to show and the attributes applyTitles needs later. */
+export function titleMarkup(id, original, lang, settings = current) {
+  const shown = titleText(id, original, lang, settings);
+  const a = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return { attrs: ` data-title-id="${id}" data-title-original="${a(original)}" data-title-shown="${a(shown)}"`, text: shown.replace(/&/g, "&amp;") };
+}
+
 /** Static markup: every element carrying data-title-id takes its words from the id. The element's own first words are kept
  *  (data-title-original) so putting the original back is exact. Elements that are not there are simply not there. */
 export function applyTitles(root, lang, settings = current) {
+  markShared(root);
   root?.querySelectorAll?.("[data-title-id]").forEach((el) => {
     const id = el.getAttribute("data-title-id");
     if (!TITLES[id]) return;

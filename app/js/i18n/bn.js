@@ -3850,6 +3850,7 @@ export const BN = {
   "Loading the writing sheet…": "লিখন অনুশীলনের পাতা লোড হচ্ছে…",
   "Couldn't open the writing sheet.": "লিখন অনুশীলনের পাতা খোলা যায়নি।",
   "My account": "আমার অ্যাকাউন্ট",
+  "Feature discussions": "ফিচার আলোচনা",
   "More account details will appear here later.": "অ্যাকাউন্টের আরও তথ্য পরে এখানে আসবে।",
   "Go back": "ফিরে যান",
   // Siyagah port round 3 -- Copy to…, Move to…, Delete (to Trash) and the Trash view.

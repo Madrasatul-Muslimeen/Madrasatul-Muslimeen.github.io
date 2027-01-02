@@ -24,6 +24,10 @@ export async function refreshTitles(db) {
   return JSON.stringify(next) !== before;
 }
 
+let once = null;
+/** One read per page, however many ask (quranrevival.html and titles-refresh.js). */
+export function refreshTitlesOnce(db) { return (once ??= refreshTitles(db)); }
+
 /** Writes the whole titles map (never deletes: titles.js switches an entry off). Throws when the rules refuse (I15). */
 export async function saveTitles(db, settings, uid) {
   const clean = cleanSettings(settings);

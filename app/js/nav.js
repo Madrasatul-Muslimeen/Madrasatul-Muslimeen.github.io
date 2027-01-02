@@ -52,7 +52,8 @@
 // The one import below is a constant list of languages, not state -- see
 // renderSettings() for why that keeps this file's purity intact.
 
-import { APP_LANGS, mountAppLangControl, mountCardLookControl, onAppLangChange } from "./prefs.js";
+import { NAV_TITLE_IDS, titleMarkup } from "./titles.js";
+import { APP_LANGS, getAppLang, mountAppLangControl, mountCardLookControl, onAppLangChange } from "./prefs.js";
 import { t, ensureCatalogueReady } from "./i18n.js";
 import { roleLabel } from "./labels.js";
 import { isHiddenFromQr } from "./hidden-modules.js";
@@ -187,7 +188,8 @@ function renderLinks(links, currentFile, canAdmin) {
       // exactly the page it was opened from (bookmark-nav.js mountNavBack). Its own marker, not back=1: several pages give
       // back=1 a meaning of their own, and answering it from the shared menu drew a second ← Back there once.
       const href = isCurrent ? l.href : `${l.href}${l.href.includes("?") ? "&" : "?"}navBack=1`;
-      return `<a href="${href}" class="nav-link${isCurrent ? " nav-current" : ""}"${isCurrent ? ' aria-current="page"' : ""}>${t(l.label)}</a>`;
+      const id = NAV_TITLE_IDS[l.href], title = id ? titleMarkup(id, t(l.label), getAppLang()) : { attrs: "", text: t(l.label) };
+      return `<a href="${href}" class="nav-link${isCurrent ? " nav-current" : ""}"${isCurrent ? ' aria-current="page"' : ""}${title.attrs}>${title.text}</a>`;
     })
     .join("");
 }
@@ -205,7 +207,8 @@ function renderPlaceholders(labels) {
 // current-page link itself still gets highlighted via renderLinks()'s own
 // `nav-current` class, so you can still tell where you are once you open one.
 function renderCategory(name, linksHtml, extraClass = "") {
-  return `<details class="nav-cat${extraClass ? " " + extraClass : ""}"><summary>${t(name)}</summary><div class="nav-cat-links">${linksHtml}</div></details>`;
+  const title = titleMarkup(`bar.${name.toLowerCase()}`, t(name), getAppLang());
+  return `<details class="nav-cat${extraClass ? " " + extraClass : ""}"><summary${title.attrs}>${title.text}</summary><div class="nav-cat-links">${linksHtml}</div></details>`;
 }
 
 // Fixes round (23 Aug 2026), items 2/3 -- the Bookmark category's own
@@ -216,7 +219,8 @@ function renderCategory(name, linksHtml, extraClass = "") {
 // opening the category and the fetch resolving; it is replaced outright, not
 // left behind, once real content renders.
 function renderBookmarkCategory(currentFile, canAdmin) {
-  return `<details class="nav-cat nav-cat-end nav-cat-bookmark"><summary>${t("Bookmark")}</summary><div class="nav-cat-links">
+  const title = titleMarkup("bar.bookmark", t("Bookmark"), getAppLang());
+  return `<details class="nav-cat nav-cat-end nav-cat-bookmark"><summary${title.attrs}>${title.text}</summary><div class="nav-cat-links">
     <div class="nav-bm-sheet-head"><span class="nav-bm-sheet-title">${t("Bookmarks")}</span><button type="button" class="nav-bm-close" data-nav-bm-close>✕ ${t("Close")}</button></div>
     <div id="navBookmarkList" class="nav-bm-list">${t("Loading…")}</div>
     ${renderLinks(BOOKMARK_LINKS, currentFile, canAdmin)}
