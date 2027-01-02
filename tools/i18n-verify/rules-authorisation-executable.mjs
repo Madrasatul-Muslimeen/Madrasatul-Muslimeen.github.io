@@ -117,7 +117,12 @@ function stripTranslations(text) {
   assert.ok(text.slice(i).includes("match /hadithTranslations/{docId}"), "stripTranslations: the block does not hold the match");
   return text.slice(0, i + 1) + text.slice(text.lastIndexOf("  }\n}"));
 }
-const FR = () => stripTranslations(read("firestore.rules"));
+// UPDATED 2 Jan 2027 (Architect 167): the Owner published the invite-only file (user guide read + Stumble save + invite
+// only). firestore.rules is that file byte for byte; peeled, it is the 26 Dec file the checks below start from.
+const INVITE_DEPLOYMENT = () => read("docs/proposals/2027-01-02-invite-only.DEPLOYMENT-candidate.rules");
+const stripInvite = (rules) => (rules === INVITE_DEPLOYMENT() ? TRANSLATIONS_DEPLOYMENT() : rules);
+const PUBLISHED_RULES = () => stripInvite(read("firestore.rules"));
+const FR = () => stripTranslations(PUBLISHED_RULES());
 
 let passed = 0, failed = 0;
 function check(name, fn) {
@@ -801,9 +806,23 @@ check("Phase 4 evidence is frozen after create, in the Rules and in the writer",
   // UPDATED IN PLACE again 9 Nov 2026 (Architect 89L): the Owner then PUBLISHED the Hisn/Qur'anic dua-key change (PCF MSA
   // J104 line 24, n104pub2, "Rule Published.", 22:05Z), so production now carries the dua-keys file, which is the 8 Nov
   // file with the duaKey pattern widened in duaEdits and duaShares. The DUA KEYS checks below pin that difference exactly.
+  check("INVITE ONLY PUBLISHED: firestore.rules IS the 2 Jan 2027 file, and it changes only the blocks it says it changes", () => {
+    const now = read("firestore.rules"), before = TRANSLATIONS_DEPLOYMENT();
+    assert.equal(now, INVITE_DEPLOYMENT(), "firestore.rules is not the published invite-only file");
+    const names = (t) => [...new Set([...t.matchAll(/^    match \/([A-Za-z0-9]+\/)/gm)].map((m) => m[1]))];
+    // Each top-level block from its match line to its closing brace, comments aside (some are too small for matchBlock()).
+    const block = (t, n) => (t.match(new RegExp(`^    match \\/${n.slice(0, -1)}\\/[^\\n]*\\{[\\s\\S]*?^    \\}`, "m"))?.[0] || "").replace(/^\s*\/\/.*$/gm, "").replace(/\s+/g, " ");
+    const added = names(now).filter((n) => !names(before).includes(n));
+    assert.deepEqual(added.sort(), ["stumblePrompts/", "stumbleTerms/"]);
+    assert.deepEqual(names(before).filter((n) => !names(now).includes(n)), []);
+    for (const n of names(before)) assert.ok(block(before, n).length > 20, `${n}: block not found`);
+    const changed = names(before).filter((n) => block(now, n) !== block(before, n));
+    assert.deepEqual(changed.sort(), ["appSettings/", "tenantMemberUids/", "tenantPeople/", "tenants/"]);
+    assert.ok(/allow create: if isPlatformAdmin\(\) && request\.resource\.data\.createdByUid == myUid\(\);/.test(block(now, "tenants/")), "anyone can open an account again");
+  });
   check("DUA SAVING: firestore.rules IS the published deployment file (now the dua-keys file), and carries the candidate's three blocks, the duaKey pattern widened", () => {
     const dep = read("docs/proposals/dua-keys-hisn-quran.DEPLOYMENT-candidate.rules");
-    assert.equal(read("firestore.rules"), TRANSLATIONS_DEPLOYMENT(), "firestore.rules differs from docs/proposals/hadith-translations.DEPLOYMENT-candidate.rules, which production carries since 26 Dec 2026");
+    assert.equal(PUBLISHED_RULES(), TRANSLATIONS_DEPLOYMENT(), "firestore.rules differs from docs/proposals/hadith-translations.DEPLOYMENT-candidate.rules, which production carries since 26 Dec 2026");
     assert.equal(FR(), STUDY_DEPLOYMENT(), "firestore.rules, with the hadithTranslations block taken out, differs from docs/proposals/study-time.DEPLOYMENT-candidate.rules");
     assert.equal(stripStudy(FR()), BANGLA_DEPLOYMENT(), "firestore.rules, with the study time block taken out, differs from docs/proposals/bangla-words.DEPLOYMENT-candidate.rules, which is what production carries since 16 Nov 2026");
     assert.equal(stripBangla(stripStudy(FR())), NAMES_DEPLOYMENT(), "firestore.rules, with the banglaWords block taken out, differs from docs/proposals/hadith-names.DEPLOYMENT-candidate.rules");
