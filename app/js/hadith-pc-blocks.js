@@ -26,6 +26,9 @@ body.pc-blocks.hadith-pc.zab-bar-on #pcDock { height: 2.75rem; }
 .pcb-block #hadithCorpusRoot .openiti-body > .hadith-list { display: none; }
 .pcb-block #hadithCorpusRoot:has(.openiti-body > .hadith-list) #hadithPcHint { display: block; padding: 2rem 1rem; text-align: center; color: #555; }
 .pcb-block #hadithLanding { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0.6rem; background: #fff; color: #222; }
+/* the Note's tools wrap to a second line, so its title, – and ✕ are never cut off */
+.pcb-block .pcb-bar[data-pcb-tools] { flex-wrap: wrap; }
+.pcb-block .pcb-bar[data-pcb-tools] .pcb-title { flex: 1 1 11em; }
 .pcb-block .hadith-reader { --reader-w: 100%; width: 100%; margin: 0.4rem 0 0; }
 .pcb-block .hadith-reader-grid { grid-template-columns: minmax(12rem, var(--c1, 26%)) 8px var(--c2, 30%) 8px minmax(0, 1fr); height: calc(100cqh - 10.5rem); min-height: 18rem; }
 .pcb-block .hadith-reader-grid[data-max] { grid-template-columns: minmax(0, 1fr); }
@@ -72,7 +75,7 @@ export function mountHadithPcBlocks(corpus, root) {
     stageEl: section,
     dockEl: dock,
     storeKey: "mmsa-pc-blocks-hadith-v1",
-    cols: { surah: 0.19, approaches: 0.51, wheel: 0.3 },
+    cols: { surah: 0.23, approaches: 0.47, wheel: 0.3 },
     onLanding: () => true,
     onEnter: fill,
     landingBack: () => t("Back"),

@@ -26,6 +26,8 @@ body.pc-blocks.dua-pc.zab-bar-on #pcDock { height: 2.75rem; }
 .pcb-block #duaShelf [aria-current] { border-color: var(--hadith-gold); box-shadow: inset 3px 0 0 var(--hadith-gold); }
 .pcb-block #duaRoot { flex: 1 1 auto; min-height: 0; min-width: 0; overflow: auto; padding: 0.5rem 0.6rem; background: #fff; color: #222; }
 .pcb-block #duaLanding { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0.6rem; background: #fff; color: #222; }
+.pcb-block .pcb-bar[data-pcb-tools] { flex-wrap: wrap; }
+.pcb-block .pcb-bar[data-pcb-tools] .pcb-title { flex: 1 1 11em; }
 @media screen {
   .dua-pop.pcb-act { display: block !important; overflow: auto !important; background: var(--card-bg) !important; }
   .dua-pop.pcb-act > .dua-popcard { width: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; border: 0; box-shadow: none; }
@@ -75,7 +77,7 @@ export function mountDuaPcBlocks(study, root) {
     stageEl: stage,
     dockEl: dock,
     storeKey: "mmsa-pc-blocks-dua-v1",
-    cols: { surah: 0.22, approaches: 0.46, wheel: 0.32 },
+    cols: { surah: 0.23, approaches: 0.45, wheel: 0.32 },
     onLanding: () => true,
     onEnter: () => { loadDuaGroups().then(draw).catch(() => {}); queueMicrotask(draw); },
     landingBack: () => t("Back"),
