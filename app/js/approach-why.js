@@ -11,9 +11,10 @@ import { getSurah } from "./quran-data.js";
 import { t } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
 import { escapeHtml } from "./html-escape.js";
-import { DEFAULT_WHY } from "./approach-why-data.js";
+import { DEFAULT_WHY, DEFAULT_TEXTS } from "./approach-why-data.js";
 
-export { DEFAULT_WHY };
+export { DEFAULT_WHY, DEFAULT_TEXTS };
+export const TEXT_KEYS = Object.freeze(["basis", "says", "about", "how"]);
 
 const DOC_ID = "approachWhy";
 const CACHE_KEY = "qr.approachWhy";
@@ -50,8 +51,17 @@ export function cleanSettings(raw) {
   for (const id of Object.keys(src)) {
     if (/^[\w-]{1,60}$/.test(id) && Array.isArray(src[id])) byApproach[id] = src[id].map(cleanEntry).filter(Boolean).slice(0, 20);
   }
-  return { byApproach };
+  const textsByApproach = {};
+  const own = raw && typeof raw === "object" && raw.textsByApproach && typeof raw.textsByApproach === "object" ? raw.textsByApproach : {};
+  for (const id of Object.keys(own)) {
+    if (!/^[\w-]{1,60}$/.test(id) || !own[id] || typeof own[id] !== "object") continue;
+    textsByApproach[id] = Object.fromEntries(TEXT_KEYS.map((k) => [k, { en: str(own[id][k]?.en), bn: str(own[id][k]?.bn) }]));
+  }
+  return { byApproach, textsByApproach };
 }
+
+/** The Admin's saved words for this Approach, else the app's own, else none. */
+export const textsFor = (settings, templateId) => settings?.textsByApproach?.[templateId] ?? DEFAULT_TEXTS[templateId] ?? null;
 
 /** The Admin's saved list for this Approach, else the app's own. */
 export function listFor(settings, templateId) {
@@ -92,6 +102,7 @@ const CSS = `
 .ac-why-item { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; border-bottom: 1px solid var(--card-line, #ddd); padding-bottom: 10px; }
 .ac-why-item p { margin: 0; overflow-wrap: anywhere; }
 .ac-why-item .ac-why-ar { font: 26px/2 var(--quran-font, 'Amiri', serif); direction: rtl; text-align: center; }
+.ac-why-item ~ h4, [data-why-box] h4 { margin: 4px 0 0; font-size: 14px; color: var(--card-heading, #1F3A6E); }
 .ac-why-ref { font-size: 13px; color: var(--card-text-muted, #666); }
 .ac-why-form { display: grid; gap: 8px; }
 .ac-why-form label { display: grid; gap: 2px; font-size: 12px; color: var(--card-text-muted, #666); }
@@ -111,7 +122,7 @@ function style() {
  */
 export function createApproachWhy(host) {
   let settings = loadCache();
-  let fetched = false, admin = false, editing = false, form = null, error = "";
+  let fetched = false, admin = false, editing = false, form = null, tform = null, error = "";
   const texts = new Map(); // JSON of entry -> { ar, en, bn, ref } | "error"
 
   const key = (e) => JSON.stringify(e);
@@ -165,26 +176,46 @@ export function createApproachWhy(host) {
       <div class="ac-row"><button type="button" class="ac-go" data-why="save">${escapeHtml(t("Save"))}</button><button type="button" data-why="cancel">${escapeHtml(t("Cancel"))}</button></div></div>`;
   }
 
+  /** Plain text as paragraphs, a line each; the Bangla where there is some and the app is in Bangla. */
+  function para(value, cls = "") {
+    const bn = getAppLang() === "bn" && value?.bn;
+    const text = bn ? value.bn : value?.en ?? "";
+    return text.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => `<p${cls ? ` class="${cls}"` : ""} lang="${bn ? "bn" : "en"}" data-i18n-skip>${escapeHtml(x)}</p>`).join("");
+  }
+  const aboutHtml = (templateId) => { style(); return para(textsFor(settings, templateId)?.about); };
+  const howHtml = (templateId) => { style(); return para(textsFor(settings, templateId)?.how); };
+  const TEXT_LABELS = () => ({ basis: t("The basis"), says: t("What does it say?"), about: t("What is this Approach about?"), how: t("How do we do it?") });
+
+  function textFormHtml() {
+    const area = (k, l, lang, label) => `<label>${escapeHtml(label)}<textarea data-why-t="${k}_${l}" rows="4" lang="${lang}">${escapeHtml(tform[`${k}_${l}`])}</textarea></label>`;
+    return `<div class="ac-why-form" data-why-textform>${TEXT_KEYS.map((k) => area(k, "en", "en", `${TEXT_LABELS()[k]} (English)`) + area(k, "bn", "bn", `${TEXT_LABELS()[k]} (বাংলা)`)).join("")}
+      <div class="ac-row"><button type="button" class="ac-go" data-why="savetexts">${escapeHtml(t("Save"))}</button><button type="button" data-why="cancel">${escapeHtml(t("Cancel"))}</button></div></div>`;
+  }
+
   function html(templateId) {
     style();
     const list = listFor(settings, templateId);
     const own = settings.byApproach[templateId] !== undefined;
     const body = list.length ? list.map(itemHtml).join("") : `<p class="ac-note">${escapeHtml(t("No reference has been chosen for this Approach yet."))}</p>`;
-    const tools = !admin ? "" : form ? formHtml()
-      : `<div class="ac-row ac-small"><button type="button" data-why="toggle" aria-pressed="${editing}">${escapeHtml(t("Edit references"))}</button>${editing ? `<button type="button" data-why="add">${escapeHtml(t("Add a reference"))}</button>${own && DEFAULT_WHY[templateId] ? `<button type="button" data-why="reset">${escapeHtml(t("Put back the app's references"))}</button>` : ""}` : ""}</div>`;
-    return `<div data-why-box>${body}${tools}<p class="ac-result" role="alert">${escapeHtml(error)}</p></div>`;
+    const words = textsFor(settings, templateId);
+    const says = para(words?.says);
+    const tools = !admin ? "" : form ? formHtml() : tform ? textFormHtml()
+      : `<div class="ac-row ac-small"><button type="button" data-why="texts">${escapeHtml(t("Edit texts"))}</button><button type="button" data-why="toggle" aria-pressed="${editing}">${escapeHtml(t("Edit references"))}</button>${editing ? `<button type="button" data-why="add">${escapeHtml(t("Add a reference"))}</button>${own && DEFAULT_WHY[templateId] ? `<button type="button" data-why="reset">${escapeHtml(t("Put back the app's references"))}</button>` : ""}` : ""}</div>`;
+    return `<div data-why-box>${para(words?.basis)}${body}${says ? `<h4>${escapeHtml(t("What does it say?"))}</h4>${says}` : ""}${tools}<p class="ac-result" role="alert">${escapeHtml(error)}</p></div>`;
   }
 
   /** Writes this Approach's list (null: back to the app's own). Throws when the rules refuse (I15). */
-  async function save(templateId, list) {
+  async function save(templateId, list, words) {
     const db = host.db(), uid = host.uid();
     await refresh(); // another device's change to another Approach is kept
-    const byApproach = { ...settings.byApproach };
-    if (list) byApproach[templateId] = list; else delete byApproach[templateId];
+    const byApproach = { ...settings.byApproach }, textsByApproach = { ...settings.textsByApproach };
+    if (words) textsByApproach[templateId] = words;
+    else if (list) byApproach[templateId] = list;
+    else delete byApproach[templateId];
     const ref = doc(db, LEGACY.APP_SETTINGS, DOC_ID);
-    if ((await getDoc(ref)).exists()) await updateDocument(db, LEGACY.APP_SETTINGS, DOC_ID, { byApproach });
-    else await createDocument(db, LEGACY.APP_SETTINGS, DOC_ID, { byApproach }, uid);
-    settings = { byApproach };
+    if ((await getDoc(ref)).exists()) await updateDocument(db, LEGACY.APP_SETTINGS, DOC_ID, { byApproach, textsByApproach });
+    else await createDocument(db, LEGACY.APP_SETTINGS, DOC_ID, { byApproach, textsByApproach }, uid);
+    settings = { byApproach, textsByApproach };
     keep(settings);
   }
 
@@ -192,6 +223,8 @@ export function createApproachWhy(host) {
     : f.t === "h" ? { t: "h", book: f.book, n: Number(f.n) } : f);
 
   function input(e) {
+    const words = e.target.closest?.("[data-why-t]");
+    if (words && tform) { tform[words.dataset.whyT] = words.value; return true; }
     const el = e.target.closest?.("[data-why-f]");
     if (!el || !form) return false;
     form[el.dataset.whyF] = el.value;
@@ -211,7 +244,17 @@ export function createApproachWhy(host) {
     if (act === "toggle") { editing = !editing; redraw(); }
     else if (act === "add") { form = { t: "q", at: -1, book: "bukhari" }; redraw(); }
     else if (act === "edit") { form = { book: "bukhari", ...list[i], at: i }; redraw(); }
-    else if (act === "cancel") { form = null; redraw(); }
+    else if (act === "cancel") { form = null; tform = null; redraw(); }
+    else if (act === "texts") {
+      const words = textsFor(settings, templateId);
+      tform = Object.fromEntries(TEXT_KEYS.flatMap((k) => [[`${k}_en`, words?.[k]?.en ?? ""], [`${k}_bn`, words?.[k]?.bn ?? ""]]));
+      redraw();
+    }
+    else if (act === "savetexts") {
+      const words = Object.fromEntries(TEXT_KEYS.map((k) => [k, { en: str(tform[`${k}_en`]), bn: str(tform[`${k}_bn`]) }]));
+      try { await save(templateId, null, words); tform = null; } catch (err) { console.warn("Texts not saved", err); error = t("That save did not go through."); }
+      redraw();
+    }
     else if (act === "del") { if (globalThis.confirm(t("Delete this reference?"))) { list.splice(i, 1); await put(list); } }
     else if (act === "reset") await put(null);
     else if (act === "save") {
@@ -225,7 +268,7 @@ export function createApproachWhy(host) {
   }
 
   /** The card moved to another Approach: an unfinished form is dropped. */
-  const reset = () => { form = null; editing = false; error = ""; };
+  const reset = () => { form = null; tform = null; editing = false; error = ""; };
 
-  return { html, load, click, input, reset };
+  return { html, aboutHtml, howHtml, load, click, input, reset };
 }

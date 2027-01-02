@@ -54,6 +54,9 @@ async function behaviour(code, check = record) {
   await page.evaluate(() => { document.getElementById("readContentsBody").scrollTop = 900; });
   await page.click(bar("surah")); await page.waitForTimeout(120);
   let c = await look(page);
+  // The Owner, 3 Jan 2027: a collapsed window whose bar carries an act's own buttons became a thin upright strip.
+  const slim = await page.evaluate(() => { const bar = document.querySelector('[data-pcb="surah"] .pcb-bar'); bar.setAttribute("data-pcb-tools", ""); const r = bar.parentElement.getBoundingClientRect(); bar.removeAttribute("data-pcb-tools"); return { w: Math.round(r.width), h: Math.round(r.height) }; });
+  check("collapse: a bar that carries an act's buttons still collapses to its title, not a thin strip", slim.w > 60 && slim.h <= 48, slim);
   check("bar click: block 1 collapses to its title at the top left", c.surah.mode === "min" && c.surah.h <= 44 && c.surah.x <= 16 && c.surah.y >= 0 && c.surah.b <= c.wheel.y && c.surah.body.h === 0, c.surah);
   check("collapse: the other two take its room", c.approaches.x <= 16 && c.wheel.r >= c.vw - 16 && c.approaches.w + c.wheel.w > n.approaches.w + n.wheel.w + 200, c);
   await page.click(bar("surah")); await page.waitForTimeout(120);

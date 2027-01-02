@@ -4,7 +4,7 @@
 //   --mutate=nosave   the Admin's save writes nothing           -> the write checks fail
 import { chromium, newContext, openPage } from "./harness.mjs";
 import fs from "node:fs";
-import { DEFAULT_WHY } from "../../app/js/approach-why-data.js";
+import { DEFAULT_WHY, DEFAULT_TEXTS } from "../../app/js/approach-why-data.js";
 
 const MUTATE = (process.argv.find((a) => a.startsWith("--mutate=")) || "").slice(9);
 const SHOT = process.env.SHOT_DIR || "";
@@ -22,7 +22,7 @@ const all = [...new Map(Object.values(DEFAULT_WHY).flat().map((e) => [JSON.strin
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 async function open(lang, width, admin) {
-  const seed = `\nDATA.appSettings = [{ _id: "approachWhy", byApproach: { memorise: ${JSON.stringify(all)} } }];\n${admin ? 'DATA.users = [{ _id: "test-uid", role: "admin" }];\n' : ""}`;
+  const seed = `\nDATA.appSettings = [{ _id: "approachWhy", byApproach: { memorise: ${JSON.stringify(all)} }, textsByApproach: { memorise: ${JSON.stringify(DEFAULT_TEXTS.approach_01)} } }];\n${admin ? 'DATA.users = [{ _id: "test-uid", role: "admin" }];\n' : ""}`;
   const ctx = await newContext(browser, { pcBlocks: false, banner: false, appLang: lang, viewport: { width, height: width < 600 ? 844 : 900 }, extraSeedJs: seed });
   await ctx.route("**/archive.org/**", (r) => r.abort());
   const m = MUTATE ? MUT[MUTATE] : null;
@@ -54,12 +54,23 @@ for (const [lang, width, admin] of [["en", 390, true], ["bn", 390, false], ["en"
   check(`${tag} only the Owner's own hadith has no Bangla`, noBn === 1, String(noBn));
   check(`${tag} no "your Lord" in the English`, !items.some((i) => /your Lord|Lord says/i.test(i.en)), "");
   check(`${tag} the Muslim passage is the study-circle one`, items.some((i) => i.ref === "Sahih Muslim 2699" && i.ar.includes("يتلون كتاب الله")), "");
+  // The Owner, 3 Jan 2027: their own words -- the basis and "What does it say?" in Why, their About, and "How do we do it?".
+  const words = await page.evaluate((c) => document.querySelector(`${c} [data-why-box]`)?.textContent ?? "", C);
+  check(`${tag} the basis and what it says stand in "Why this approach?"`, words.includes("Wahee") && words.includes("Recite at Fajr."), words.slice(0, 120));
+  for (const f of ["about", "how"]) await press(page, `[data-ac-fold="${f}"] > summary`);
+  const more = await page.evaluate((c) => ({ about: document.querySelector(`${c} [data-ac-fold="about"]`)?.textContent ?? "", how: document.querySelector(`${c} [data-ac-fold="how"]`)?.textContent ?? "" }), C);
+  check(`${tag} their About text and "How do we do it?" are drawn`, more.about.includes("before sunrise") && more.how.includes("ONE PAGE at Fajr"), JSON.stringify(more).slice(0, 200));
   const over = await page.evaluate((c) => document.documentElement.scrollWidth - innerWidth, C);
   check(`${tag} no sideways overflow`, over <= 1, String(over));
   if (SHOT) await page.screenshot({ path: `${SHOT}/why-${lang}-${width}.png` });
   const tools = await page.evaluate((c) => !!document.querySelector(`${c} [data-why="toggle"]`), C);
   check(`${tag} Edit references ${admin ? "is offered to the Admin" : "is not offered to a reader"}`, tools === admin);
   if (admin) {
+    await press(page, '[data-why="texts"]');
+    await page.fill(`${C} [data-why-t="how_en"]`, "Read one page each day.");
+    await press(page, '[data-why="savetexts"]'); await page.waitForTimeout(800);
+    const tw = (await writes(page)).at(-1);
+    check(`${tag} saving the words writes textsByApproach and keeps the rest`, tw?.data?.textsByApproach?.memorise?.how?.en === "Read one page each day." && tw.data.textsByApproach.memorise.about.en.includes("sunrise") && tw.data.byApproach.memorise.length === all.length, JSON.stringify(tw)?.slice(0, 200));
     await press(page, '[data-why="toggle"]');
     await press(page, '[data-why="add"]');
     for (const [f, v] of [["s", "2"], ["a", "255"]]) await page.fill(`${C} [data-why-f="${f}"]`, v);

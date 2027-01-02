@@ -120,18 +120,21 @@ for (const lang of ["en", "bn"]) {
       check(`${tag} the picker numbers are in ${lang === "bn" ? "Bangla" : "English"} digits`, picks.length === 10 && picks.every((n) => (lang === "bn" ? /^[০-৯]+$/ : /^[0-9]+$/).test(n)), JSON.stringify(picks));
       const L = await page.evaluate((card) => {
         const h = document.querySelector(card), q = (x) => h.querySelector(x), r = (x) => q(x).getBoundingClientRect();
-        const body = q(".ac-body"), sec = q(".ac-sec"), label = sec.querySelector(":scope > span:not([data-ac-unit])"), kids = [...body.children];
+        const body = q(".ac-body"), sec = q(".ac-sec"), label = sec.querySelector(":scope > h3"), kids = [...body.children];
         const at = (sel) => kids.findIndex((k) => k.matches(sel) || k.querySelector(sel));
         return { section: q(".ac-secname")?.textContent.trim() ?? "", above: r(".ac-secname").bottom <= r("[data-ac-select]").top + 1,
           label: label?.textContent ?? "", left: label ? Math.round(label.getBoundingClientRect().left - sec.getBoundingClientRect().left) : -1,
           sameRow: !!label && Math.abs((label.getBoundingClientRect().top + label.getBoundingClientRect().height / 2) - (r(".ac-sec [data-ac-unit]").top + r(".ac-sec [data-ac-unit]").height / 2)) < 4,
-          order: [at('[data-ac-fold="about"]'), at(".ac-unitrow"), at("[data-ac-who]"), at(".ac-glance"), at('[data-ac-fold="record"]'), at('[data-ac-fold="difficulty"]')],
+          order: [at('[data-ac-fold="about"]'), at(".ac-unitrow"), at(".ac-glance"), at('[data-ac-fold="record"]'), at('[data-ac-fold="difficulty"]')],
           open: [q('[data-ac-fold="about"]').open, q('[data-ac-fold="record"]').open, q('[data-ac-fold="difficulty"]').open],
           who: !!q("[data-ac-who] [data-claim-for]"), foot: [...h.querySelectorAll(".ac-foot button")].map((b) => b.dataset.acAct).join(","), bars: h.querySelectorAll("[data-ac-bar]").length };
       }, card);
       check(`${tag} the section line is above the Approach picker`, L.section.length > 1 && L.above, JSON.stringify(L));
       check(`${tag} "Choose a Unit" is on the left of the unit's own row`, L.label === (lang === "bn" ? "একটি একক বাছুন" : "Choose a Unit") && L.left === 0 && L.sameRow, JSON.stringify(L));
-      check(`${tag} the order: About, unit, person, Status/Attempts/Action, record, difficulty`, L.order.every((v, k) => v >= 0 && (!k || v > L.order[k - 1])) && L.who, JSON.stringify(L));
+      check(`${tag} the order: About, unit (with the person), Status/Attempts/Action, record, difficulty`, L.order.every((v, k) => v >= 0 && (!k || v > L.order[k - 1])) && L.who, JSON.stringify(L));
+      // The Owner, 3 Jan 2027: the person stands in the "Choose a Unit" bar, at its right end.
+      const P = await page.evaluate((c) => { const row = document.querySelector(`${c} .ac-unitrow`), w = row?.querySelector("[data-ac-who]"), r = row?.getBoundingClientRect(), b = w?.getBoundingClientRect(); return { inside: !!w, fromRight: b && r ? Math.round(r.right - b.right) : -1, title: row?.querySelector("h3")?.textContent ?? "" }; }, card);
+      check(`${tag} the person stands at the right end of the "Choose a Unit" bar`, P.inside && P.fromRight >= 0 && P.fromRight <= 16 && P.title.length > 0, JSON.stringify(P));
       check(`${tag} About, record and difficulty are closed (the Owner, 2 Jan 2027), and only Next is at the foot`, !L.open[0] && !L.open[1] && !L.open[2] && L.foot === "nx", JSON.stringify(L));
       check(`${tag} Status draws a bar for each of the 114 Surahs`, L.bars === 114, String(L.bars));
       await openFold(page, "about");

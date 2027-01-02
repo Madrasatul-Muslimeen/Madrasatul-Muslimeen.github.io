@@ -5968,4 +5968,9 @@ export const BN = {
   "Repeating": "বারবার চলছে",
   "Could not load Quick Task. Please try again.": "কুইক টাস্ক লোড করা যায়নি। আবার চেষ্টা করুন।",
   "Du‘a": "দু‘আ",
+  // the Owner, 3 Jan 2027: the Approach Card's words (Claude's draft Bangla) //?
+  "Edit texts": "লেখা সম্পাদনা",
+  "The basis": "ভিত্তি",
+  "What does it say?": "এটি কী বলে?",
+  "How do we do it?": "আমরা কীভাবে করি?",
 };

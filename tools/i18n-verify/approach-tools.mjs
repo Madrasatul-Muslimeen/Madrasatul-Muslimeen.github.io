@@ -36,6 +36,6 @@ check("Word by Word asks which āyah on a bigger unit, and not on one āyah", ne
 const card = fs.readFileSync("app/js/approach-card.js", "utf8");
 // 2 Jan 2027: "Why this approach?" now stands before it.
 check("the question and steps are in the card's About section, above the unit, the three boxes and the two records",
-  /const about = fold\("about",[^\n]*family\.question[^\n]*\n[^\n]*family\.steps/.test(card) && /const bodyHtml = `\$\{why\}\$\{about\}\$\{unitRow\}[\s\S]{0,200}\$\{fold\("record"[\s\S]{0,200}\$\{fold\("difficulty"/.test(card));
+  /const about = fold\("about",[^\n]*family\.question[^\n]*\n[^\n]*family\.steps/.test(card) && /const bodyHtml = `\$\{why\}\$\{about\}\$\{how\}\$\{unitRow\}[\s\S]{0,200}\$\{fold\("record"[\s\S]{0,200}\$\{fold\("difficulty"/.test(card));
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
