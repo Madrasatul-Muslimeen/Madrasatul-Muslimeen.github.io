@@ -236,3 +236,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.40** (2027-01-02): J200 Quick Task.
 - **v18.41** (2027-01-02): J195 stage 4 titles; Owner link.
 - **v18.42** (2027-01-02): PC block title-bar buttons.
+- **v18.43** (2027-01-02): Hidden from search engines.
