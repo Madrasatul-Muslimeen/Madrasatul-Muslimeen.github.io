@@ -1422,3 +1422,4 @@ total). Allocated by the MMSA Architect.
 18.42: PC block title-bar buttons. Allocated by the MMSA Architect.
 18.43: Hidden from search engines. Allocated by the MMSA Architect.
 18.44: Invite only. Allocated by the MMSA Architect.
+18.45: Approach words, ayah rosette. Allocated by the MMSA Architect.

@@ -238,3 +238,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.42** (2027-01-02): PC block title-bar buttons.
 - **v18.43** (2027-01-02): Hidden from search engines.
 - **v18.44** (2027-01-02): Invite only.
+- **v18.45** (2027-01-02): Approach words, ayah rosette.

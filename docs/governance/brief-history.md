@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.44 on `main`** (Architect 167: only invited people can open the app, on the Owner's word of 2 Jan 2027). Waiting on the Owner: publish `docs/proposals/2027-01-02-invite-only.DEPLOYMENT-candidate.rules`.
+
 **Previous milestone: v18.43 on `main`** (Architect 167: every page asks search engines not to list it, on the Owner's word of 2 Jan 2027; no Rules change).
 
 **Previous milestone: v18.42 on `main`** (QR Lead 50, #2329: on a computer each of the three blocks has its buttons in its title bar; phone and tablet unchanged; no Rules change).
