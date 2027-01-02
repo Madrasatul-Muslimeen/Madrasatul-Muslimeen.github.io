@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.46 on `main`** (QR Lead 51, #2339, #2340: PC view names, āyah search on the Āyah card, Stumble saves unlocks to the account; no Rules change).
+
 **Previous milestone: v18.45 on `main`** (QR Lead 50, #2337: Reading with Tajweed says why and how, the Admin can write this for any Approach; a new āyah number rosette and Choose a Unit bar; no Rules change).
 
 **Previous milestone: v18.44 on `main`** (Architect 167: only invited people can open the app, on the Owner's word of 2 Jan 2027). Waiting on the Owner: publish `docs/proposals/2027-01-02-invite-only.DEPLOYMENT-candidate.rules`.

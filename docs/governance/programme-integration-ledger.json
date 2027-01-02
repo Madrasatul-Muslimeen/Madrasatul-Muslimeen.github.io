@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.46",
+    "version": "18.47",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10535,8 +10535,20 @@
     {
       "version": "18.46",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR Lead 51's #2339 and #2340 with #2337's spelling fix; no Rules change.",
+      "integration": {
+        "authorizedOn": "2027-01-02",
+        "integratedOn": "2027-01-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.47",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Spelling Rahimahullah in the Why this approach texts (the last commit of #2337, left out of v18.46).",
       "integration": {
         "authorizedOn": "2027-01-02",
         "integratedOn": "2027-01-02",
@@ -10545,8 +10557,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.47",
+  "nextUnallocated": "18.48",
   "nextUnallocatedNote": [
+    "v18.47 was allocated to a spelling fix in Why this approach, 2027-01-02.",
     "v18.46 was allocated to View names, card search, Stumble saving, 2027-01-02.",
     "v18.45 was allocated to Approach words, ayah rosette, 2027-01-02.",
     "v18.44 was allocated to Invite only, 2027-01-02.",
