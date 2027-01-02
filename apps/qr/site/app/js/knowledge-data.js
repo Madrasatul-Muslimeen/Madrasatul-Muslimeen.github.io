@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  {"v": "18.46", "date": "2 Jan 2027", "lines": ["On a computer each reading view is named, the Āyah card can search for another āyah, and Stumble saves your unlocked words to your account."]},
   {"v": "18.45", "date": "2 Jan 2027", "lines": ["Reading with Tajweed now explains why and how. Neater āyah numbers and a new Choose a Unit bar."]},
   {"v": "18.44", "date": "2 Jan 2027", "lines": ["The app now opens only for invited people. Anyone else sees a sign-in screen."]},
   {"v": "18.43", "date": "2 Jan 2027", "lines": ["Search engines are now asked not to list this app."]},

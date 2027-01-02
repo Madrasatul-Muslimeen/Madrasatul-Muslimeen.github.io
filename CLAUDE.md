@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.45 on `main`** (QR Lead 50, #2337: Reading with Tajweed says why and how, the Admin can write this for any Approach; a new āyah number rosette and Choose a Unit bar; no Rules change).
+**Current milestone: v18.46 on `main`** (QR Lead 51, #2339, #2340: PC view names, āyah search on the Āyah card, Stumble saves unlocks to the account; no Rules change).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

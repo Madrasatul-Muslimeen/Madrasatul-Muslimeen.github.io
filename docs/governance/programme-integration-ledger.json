@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.45",
+    "version": "18.46",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10523,8 +10523,20 @@
     {
       "version": "18.45",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "QR Lead's #2337; no Rules change.",
+      "integration": {
+        "authorizedOn": "2027-01-02",
+        "integratedOn": "2027-01-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.46",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "QR Lead 51's #2339 and #2340 with #2337's spelling fix; no Rules change.",
       "integration": {
         "authorizedOn": "2027-01-02",
         "integratedOn": "2027-01-02",
@@ -10533,8 +10545,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.46",
+  "nextUnallocated": "18.47",
   "nextUnallocatedNote": [
+    "v18.46 was allocated to View names, card search, Stumble saving, 2027-01-02.",
     "v18.45 was allocated to Approach words, ayah rosette, 2027-01-02.",
     "v18.44 was allocated to Invite only, 2027-01-02.",
     "v18.43 was allocated to Hidden from search engines, 2027-01-02.",
