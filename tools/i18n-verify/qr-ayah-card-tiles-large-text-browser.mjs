@@ -32,7 +32,7 @@ const MUT = {
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 // Rows of tiles at ordinary text, measured on main v13.11 before this round and written by hand.
 // J200 (2 Jan 2027): "Add to Quick Task" is a tenth tile, so ten tiles take four rows of three.
-const PLAIN_ROWS = { "320x640": 4, "390x844": 4, "768x1024": 4, "1280x800": 4, "844x390": 4 }; /* UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): the ⋮ menu is nine tiles, THREE to a line at every width (the Owner, demo v3), so three rows everywhere; */ // UPDATED IN PLACE (J131, 9 Nov 2026): eight tiles (the Note moved to the bar), so 320px takes two rows, not three
+const PLAIN_ROWS = { "320x640": 4, "390x844": 4, "768x1024": 4, "1280x800": 2, "844x390": 4 }; /* 1280: a computer card shows the ten tiles (J200) five to a line, two lines */ /* UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): the ⋮ menu is nine tiles, THREE to a line at every width (the Owner, demo v3), so three rows everywhere; */ // UPDATED IN PLACE (J131, 9 Nov 2026): eight tiles (the Note moved to the bar), so 320px takes two rows, not three
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const setSelect = (page, id, v) => page.evaluate(([i, x]) => { const s = document.getElementById(i); s.value = String(x); s.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
 
