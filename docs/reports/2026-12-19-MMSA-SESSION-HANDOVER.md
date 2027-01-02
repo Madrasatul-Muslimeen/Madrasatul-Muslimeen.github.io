@@ -14,68 +14,33 @@ job needs it. Find code with `rg -n`, then open only those lines. Never read a w
 `docs/governance/brief-history.md` 1 MB, the ledger JSON 490 KB). One fresh session per job.
 Update this file at the end of each job and before you stop.
 
-## Where things stand (2 Jan 2027, morning Sydney; v18.32 is the newest release)
+## Where things stand (2 Jan 2027, about 7:40 pm Sydney)
 
-- **v18.08** merged 28 Dec 2026 (#2257, d9090bea9). **v18.09** merged (#2258, 4d98e7eb5). **v18.10** merged (#2260, bf46e8c32). **v18.11** merged (#2262, c67316689). **v18.12** merged (#2265, cd9fe2558). **v18.13** merged (#2266, bedd71342). **v18.14** merged (#2268, e4d56b07f). **v18.15** merged (#2269, 18895f339). **v18.16** merged (#2270, 51d5b61a1). **v18.17** merged (#2272, 42f2db7ec; QR Lead 40's #2271). **v18.18** merged (#2274, 15563d9). **v18.19** merged (#2276, e3ec89f32). **v18.20** merged (#2277, 40cb469d2). **v18.21** merged (#2279, e9993eb5e). **v18.22** merged (#2281, fc4bdeec5; the Owner's eight marked screenshots). **v18.23** merged (#2282, 1188d05ea; the Asmaul Husna posters, #2280). **v18.24** merged (#2284, a101f28ec; the Approach Card marks, #2283). **v18.25** merged (#2285, b0eac7973; the Approach Card in the Owner's order, #2286). **v18.26** merged (#2287, b74c494cf; the wheel block shaking on a PC: its scroll bar's room is kept; `wheel-steady-browser`, which shows real scroll bars). **v18.27** merged (#2289, 71eb89c3d): the Approach Card beside the reading on a PC (#2288). **v18.28** merged (#2290, ac05c8de2): a new Note opens at once (a page kept ready). **v18.29** merged (#2291, 73e288178; the tidier Note block, #2293, and the red suites, #2292). **Next free version: 18.30**, for W1 of the windows asks (#2294, QR Lead 45). The Owner approved the drawing ("Build the windows", 1 Jan 2027, 09:55 UTC, in Lead 45's chat). Still red on `main`: only `heavy-account-speed` 2 (its own row below).
-- **v18.32** merged (#2301, 84ce9788a; Writing Sheet one-line bar #2302, Note tab words #2303). Next free version: 18.33, on branch `release-v18.33`.
-- **Architect:** Master Architect 166 (brief: `docs/reports/2027-01-02-ARCHITECT-166-BRIEF.md`; the current link is in the PMS, `meta/sessions`, row `mmsa`).
-- **Leads:** QR Lead 49 is `session_01PL2xbKXMMwJAZdAgY4h7gP` (Lead 48 handed over 2 Jan 2027; 49 is at the session depth limit, so the Architect opens QR Lead 50). Its brief also carries: the 📌 title, one PCF write per session, its own row `qr` in `meta/sessions`, never merge or allocate versions. 📌 Hadith Lead 26L (`session_01PL2xbMYtgbeg8pPc1Mwjc9`).
-- **Successors:** a session opens its own successor with `create_session` (the Owner, 2 Jan 2027); never ask the Owner.
-- **QR rebuilds itself hourly**, often hours late. Check `quranrevival.github.io/app/js/qr-version.js`.
+- **v18.42** on `main` and live on MSA (#2330). QR still showed 18.41 at 09:37 UTC (rebuilds hourly, often late). **Next free version: 18.43.**
+- **Architect:** 167 (brief: `docs/reports/2027-01-02-ARCHITECT-167-BRIEF.md`). **Lead:** QR Lead 50 (`session_01PL2xbM8AQbnNbmMxDQtvJq`).
 
-## Job register (every open job; updated 1 Jan 2027, morning Sydney)
+## Job register (every open job; updated 2 Jan 2027)
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| Word card marks (#2318) | Architect 164 | released v18.37 (#2320) on the Owner's yes | leaves once the Owner has seen it |
-| "Why this approach?" (#2321) | Architect 164 (QR Lead 50 built) | released v18.38 | the Owner checks the doubtful references and Bangla wording |
-| Asmaul Husna description drafts | Owner | released v18.36 (#2316), live on MSA and QR | leaves once seen; ABR: members can read the raw draft text (a Rules choice); Owner's draft questions are in #2313's ABR comment |
-| J195 stage 4 (#2315) | Architect 164 | measured clean on v18.36 | release as v18.37 once the Owner agrees to the one extra settings read on each signed-in page |
-| `behaviour.mjs` red on main (9 lines and a timeout at line 1627), seen 2 Jan | Architect | not traced | trace before calling it old |
-| Context fills too fast (Owner, 2 Jan 2027) | Architect 161 | done (#2304): `CLAUDE.md` 97,500 to 40,400 characters | leaves once the Owner has seen the answer |
-| QuranRevival's hourly rebuild (GitHub switched it off, repository quiet 60 days) | Architect 161 | keep-alive added 2 Jan (the Owner: "Add the keep-alive"; QR PR 2); QR serves v18.33 | check once that a scheduled run shows `keep-alive` green, then the row leaves |
-| **J198 BIG 1: ONE Approach Card (AC)**, v18 | QR Lead 46 builds; Architect reviews | 1a v18.01, 1b v18.06, 1c v18.08 (#2257), "Revise again" v18.09, 1d v18.10 (#2260); the Owner's order v18.25 (#2286); the computer layout v18.27 (#2288) | the Owner looks at the cards (the check that the writing sheet and "Notes on this āyah" open over the card in block 3 is in: `approach-card-study-tools-browser --over`, v18.15) |
-| **J199 BIG 2: the PC in three blocks**, v18 | Architect | 2a v18.01, 2b v18.02, 2c v18.04, 2d v18.05 (#2253: The Map = folder tree in block 2, blank note in block 3) | the Owner looks at it; 2e is asked first |
-| **The tidier Note block on a PC**, Attach takes a range or whole sūrah, "ONE AYAH View" in the middle of block 2's bar | QR Lead 46 | released v18.29 (#2293) | leaves once the Owner has seen it |
-| **Windows that stay on the screen, PC** (Owner, 1 Jan 2027) | Architect | W1 to W4 released v18.31 (blank block 2 fix v18.30) | leaves once the Owner has seen them |
-| Writing Sheet: a one-line floating bar | Architect 161 | released v18.32 (#2302) | leaves once the Owner has seen it |
-| The Note's tab words on a phone | Architect 161 | released v18.32 (#2303); PCA change notice sent | leaves once the Owner has seen it |
-| The slow Note and the shaking wheel (Owner, 1 Jan 2027) | Architect | released: v18.28 (a page kept ready, `warmNewNote()`), v18.26 (`scrollbar-gutter`) | leaves once the Owner has seen them |
-| Mapping My Journey's first open on a slow phone (`heavy-account-speed` 2) | Architect 161 | v18.33: folder tree read beside the roster; English passes (3,380 ms), Bangla 4,075 ms against 3,700 | what is left is weight: Bangla catalogue 158 KB gzipped, `note-window.js` and friends 86 KB (would need to load after the tree); never raise the limit |
-| Mastery Wheel blocks | QR Lead 46 | released v18.13 (#2266); the Owner's own screenshots of 1 Jan 2027 show 15 to 28 and 31 to 46 marked, as asked; centred in v18.22 | leaves once the Owner has seen v18.22 |
-| Read on: end buttons; a chosen longer unit turns Read on on | Owner | released v18.19 (#2276); the wheel's Read and Play follow the same rule in v18.20 | the Owner looks at it, then this row leaves |
-| J196 attempt counting | QR Lead 46 | stage 3 v17.66; listening count v18.07 (#2255); Related and Connected on Unit cards v18.11 (#2262); weekly and monthly report v18.14 (#2268) | the Owner looks at it, then close |
-| J195 editable titles | QR Lead 49 | stages 1 to 3 released and ticked; stage 4 GO given 2 Jan | build stage 4 (top bar, other modules); `levelNames` depth becomes `titleT("level.depth")` |
-| Owner, 2 Jan 2027: five asks (chips, Edit bookmark, āyah number, notice, tablet wheel) | Architect 162 | released v18.35 (#2311); at 800px the wheel still has space around it | leaves once the Owner has seen them |
-| Bangla version date shows an English month ("1.Jan.2027"); `bangla-sweep-v09146` fails on it | Architect 161 | reported by QR Lead 47 | `js/version.js` builds the label with English months on the Owner's rule (J141): check before changing it |
-| Rules: user guide read + Stumble unlock save | Owner, then Architect 163 | tested file and guide sent 2 Jan (#2309) | Owner publishes; Architect syncs `firestore.rules` and wires the Stumble page |
-| J106 Hadith Study page | Hadith Lead | 26L idle | open a fresh Lead only when there is work |
-| Older Hadith books to the Rasulullah form | Architect 162 | released v18.34 (display-time fold) | leaves once the Owner has seen it |
-| Dua module (J104) | Dua Lead | idle | nothing is built until the Owner ticks it |
-| Health: watch feature | Owner | Health Lead waits for the X post text and what "watch" means | none until answered |
-| Red on main, all older than v18 | Architect | both lists traced and cleared (v18.15, v18.16); eight real app faults were behind them | keep: trace a red suite before calling it old; choose a longer unit only with Read on or the Mushaf on (`goReadOn`); a suite with `legacyTools` measures buttons no reader has |
-| Word card: word-progress and meaning marks | QR Lead 49 | the Owner, 2 Jan: "Progress A, Meaning C, Title B" and "Title, with ring" | build; Architect reviews |
-| Dua Memorising: pull-down of the Qur'an's du'ās (Owner, 31 Dec 2026; "All 64", 2 Jan 2027) | qr-building builder | built in v18.39 (app/js/quran-duas.js, the card's "Choose a du'ā of the Qur'an") | ABR review, merge, then the Owner looks |
-| v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
-| Stumble lessons for all sūrahs, āyah by āyah (Owner, 2 Jan) | Architect 163 | asked: automatic drafts or hand-written Juz 30 | wait for the answer |
-| Old red checks QR Lead 47 reports on main too (not re-checked by 160): `writing-sheet` 2, `writing-sheet-popout` 8, `ayah-card-row` 2, Bangla sweep v09146 8 (the version-and-date label stays English) | Architect 161 | reported 1 Jan | trace each before calling it old; the date label may be a real Bangla fault |
-| J200 Quick Task button / Zab | Architect 166 | released v18.40 (#2326), live on MSA | the Owner tries it; check QR serves v18.40; then the row leaves |
-| J201 Stop existing users' access (Owner, 2 Jan) | Owner, then Architect 166 | Owner: keep all data, only them, their wife and children; told to Disable the other accounts in Firebase console | ask if done; a family-only sign-up lock would need a Rules change the Owner publishes |
-| Home menu link (Owner only) to the feature discussions file, its PLANS section (recitation AI added as plan 2) | Architect 164 | file to be confirmed | build on the Owner's yes |
-| #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
+| **Make MMSA and QR private** (Owner, 2 Jan) | Architect | impact studied; repo still public; nothing moved | Owner's answer: prepare private hosting? See the 167 brief |
+| J201 access only for the Owner (and family?) | Owner | Owner disabled selected accounts | new sign-ups still possible: console switch or Rules allow-list (Owner's yes) |
+| J200 Quick Task | Owner | released v18.40 | the Owner tries it |
+| J195 editable titles | Owner | stage 4 released v18.41 (#2328) | the Owner looks; Stumble, Notes, Map headings are not editable yet |
+| Feature discussions Home link | Owner | released v18.41 (shows only for `platformAdmin`) | the Owner says whether it shows |
+| PC title-bar buttons | QR Lead 50 | released v18.42 | their tests PR (branch `claude/pc-titlebar-button-tests`): review and merge, no version |
+| Calligraphic āyah number (QR) | QR Lead 50 | asked the Owner to point at it | none until answered |
+| J198 Approach Card, J199 PC blocks, Mastery Wheel, Read on, J196, J179 | Owner | released | the Owner's looks |
+| "Why this approach?" (v18.38) | Owner | released | the Owner checks Bangla drafts and three references |
+| J106 Hadith page, Dua (J104), Health watch feature, Word-card mark look, Du'a pull-down list, Deriving Dua "?" | Leads/Owner | waiting on the Owner | none until answered |
+| Red on main (`zab-*`, `behaviour.mjs`, audit parts) | Architect | Zab red is mostly window handles overflowing (`minimise.js`) | trace |
+| #1454 K2 marks (draft), #2275 | nobody | leave | Owner's word |
 
-## Open pull requests and the queue, in order
+## Open pull requests and the queue
 
-1. Only #1454 (leave it) and #2275 (its own author closes it). Auto mode may block a merge command: finish other work, then make the exact merge
-   command the last call, so the Owner gets a permission question. Merge pinned to the newest head.
-2. **J195 rule (until stage 4 is done):** every Architect and Lead handover carries J195 and adds one plan line in its
-   one PCF write. Stages 1 to 3 released and ticked; stage 4 after J198.
-3. Small nit for a later QR PR: `levelNames` near quranrevival.html:22912 still has `depth: t("Depth")`.
-4. Never run the pipeline's publish. Leave #1454.
-
-5. Testing notes: `student-device` and `lang-switch` start their own server: give each side-by-side copy its own `PORT=`. QR's checks use port 8082 (never serve another copy there). A suite can finish only if its time limit allows:
-   run student-tools, student-device and lang-switch with `--width=`. A new always-visible part must be redrawn in
-   `applyAppLangChange()`. The PC blocks need a mouse and 1100px; the harness gives the single-window layout unless a suite passes `pcBlocks: true` (or QR_PC_BLOCKS=1).
+1. QR Lead 50's title-bar tests PR (when opened). #2327 (166's brief) is history. Leave #1454.
+2. Testing notes: `student-device` and `lang-switch` start their own server (own `PORT=`). QR's checks use port 8082. A new always-visible part must be redrawn in
+   `applyAppLangChange()`. PC blocks need a mouse and 1100px (`pcBlocks: true` or QR_PC_BLOCKS=1).
 
 ## J199, how the blocks hold windows (28 Dec 2026)
 
