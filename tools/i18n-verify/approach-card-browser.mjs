@@ -169,11 +169,10 @@ for (const [lang, width] of [["en", 390], ["bn", 390], ["en", 1366]]) {
     // status / attempts / difficulty
     await press(page, '[data-ac-panel="status"]');
     await press(page, '[data-ac-sub="guide"]'); s = await state(page);
-    check(`${tag} Status opens the Approach's guide, breakdown and coverage`, (await page.evaluate(() => !!document.querySelector('[data-ac-open="status"] .way-guide'))) , "");
-    await press(page, '[data-ac-sub="coverage"]');
+    check(`${tag} Status opens the Approach's guide, breakdown and coverage`, (await page.evaluate(() => !!document.querySelector('.ac-guiderow .way-guide'))) , "");
     check(`${tag} coverage draws a chip per āyah`, (await page.evaluate(() => document.querySelectorAll('[data-ac-open="status"] .coverage-chip').length)) >= 7);
     await press(page, '[data-ac-sub="breakdown"]');
-    check(`${tag} breakdown is drawn`, (await page.evaluate(() => !!document.querySelector('[data-ac-open="status"] .way-breakdown'))));
+    check(`${tag} breakdown is drawn`, (await page.evaluate(() => !!document.querySelector('.ac-guiderow .way-breakdown'))));
 
     // record a stage
     await openFold(page, "record");

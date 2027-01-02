@@ -14,6 +14,8 @@ decision. The standing rules that still bind are kept in `CLAUDE.md` itself
 
 ---
 
+**Previous milestone: v18.48 on `main`** (QR Lead 51, #2345: the computer Āyah card's ⋮ menu is two lines of five; three card checks green again; no Rules change).
+
 **Previous milestone: v18.47 on `main`** (#2337 last commit 89568292: spelling Rahimahullah in Why this approach; it had been left out of v18.46; no Rules change).
 
 **Previous milestone: v18.46 on `main`** (QR Lead 51, #2339, #2340: PC view names, āyah search on the Āyah card, Stumble saves unlocks to the account; no Rules change).
