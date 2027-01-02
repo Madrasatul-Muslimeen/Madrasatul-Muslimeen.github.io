@@ -27,9 +27,8 @@ Update this file at the end of each job and before you stop.
 
 | Job | Held by | State | Next step |
 |---|---|---|---|
-| Word card marks (#2318) released as v18.37 in #2320 | Architect 164 | measured clean; auto mode denied the merge, Owner asked | merge only on the Owner's yes; then QR rebuild |
-| "Why this approach?" (#2321) | Architect 164 (QR Lead 50 built) | in review | review, release after v18.37 |
-| Approach Card "Why this approach?" (Owner, 2 Jan; verbatim in `docs/reports/2027-01-02-ac-why-this-approach-owner-brief.md`) | QR Lead 49 | relayed by Architect 163 | build; Architect reviews and releases; stop if saving the Admin's edits needs a Rules change |
+| Word card marks (#2318) | Architect 164 | released v18.37 (#2320) on the Owner's yes | leaves once the Owner has seen it |
+| "Why this approach?" (#2321) | Architect 164 (QR Lead 50 built) | released v18.38 | the Owner checks the doubtful references and Bangla wording |
 | Asmaul Husna description drafts | Owner | released v18.36 (#2316), live on MSA and QR | leaves once seen; ABR: members can read the raw draft text (a Rules choice); Owner's draft questions are in #2313's ABR comment |
 | J195 stage 4 (#2315) | Architect 164 | measured clean on v18.36 | release as v18.37 once the Owner agrees to the one extra settings read on each signed-in page |
 | `behaviour.mjs` red on main (9 lines and a timeout at line 1627), seen 2 Jan | Architect | not traced | trace before calling it old |
@@ -60,6 +59,8 @@ Update this file at the end of each job and before you stop.
 | v18.22, the Owner's eight marked asks (1 Jan 2027) | Architect | built and released in v18.22 | the Owner looks at them, then this row leaves |
 | Stumble lessons for all sūrahs, āyah by āyah (Owner, 2 Jan) | Architect 163 | asked: automatic drafts or hand-written Juz 30 | wait for the answer |
 | Old red checks QR Lead 47 reports on main too (not re-checked by 160): `writing-sheet` 2, `writing-sheet-popout` 8, `ayah-card-row` 2, Bangla sweep v09146 8 (the version-and-date label stays English) | Architect 161 | reported 1 Jan | trace each before calling it old; the date label may be a real Bangla fault |
+| Quick Task button / Zab (Owner, 2 Jan): memorising list of āyah, du'ā, hadith with play and read | Architect 164 | demo https://claude.ai/artifact/PJJ55r6hxprcwS1X2BWRmL | Owner chooses: menu or floating, own or family list; check Rules before building |
+| Home menu link (Owner only) to the feature discussions file, its PLANS section (recitation AI added as plan 2) | Architect 164 | file to be confirmed | build on the Owner's yes |
 | #1454 K2 marks (draft) | nobody | leave it | Owner's word needed |
 
 ## Open pull requests and the queue, in order
@@ -264,3 +265,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.35** (2027-01-01): Ayah chips, Edit bookmark, ayah number, wheel.
 - **v18.36** (2027-01-01): Asmaul Husna descriptions, drafts and publishing; Names 133-135.
 - **v18.37** (2027-01-01): Word card stage colours, ring and meaning count.
+- **v18.38** (2027-01-02): Approach Card: Why this approach.

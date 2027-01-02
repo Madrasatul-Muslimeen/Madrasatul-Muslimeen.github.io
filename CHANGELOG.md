@@ -25911,3 +25911,11 @@ The Owner, 2 Jan 2027: "Progress A, Meaning C, Title B", then "Title, with ring"
 - "Meanings of this word": Single, Dual or Multiple. Saved as three new permanent ids (`sense-one`, `sense-two`, `sense-many`) in the word's own `ayahKeyMarks.entries` list; one at a time; no new field.
 - The Arabic word wears a ring in its stage's colour, with its meaning count as a small tag.
 - No Rules change. The new Bangla words are marked `// ?` for the Owner's check.
+
+## v18.38 — 2 Jan 2027 (Sydney) — Approach Card: "Why this approach?" (#2321)
+
+The Owner, 2 Jan 2027 (`docs/reports/2027-01-02-ac-why-this-approach-owner-brief.md`). Built by QR Lead 50.
+- Every Approach Card's first section is "Why this approach?": the Owner's references for 16 Approaches, drawn from the app's own Qur'an and Hadith text. One narration not in the library shows the Owner's own Arabic and English (no Bangla).
+- The Admin can add, edit and delete references. Saved to `appSettings/approachWhy`, read once when the section is first opened; nothing at startup. No Rules change.
+- Every card heading starts closed and shows a switch.
+- The card's Arabic now uses the reader's Qur'an font (alif wasla showed as a gap). The new Bangla strings are drafts, marked `//?`.
