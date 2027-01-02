@@ -31,7 +31,7 @@
     "ref": "origin/main",
     "baselineSha": "6d3c1d47b3b467a4bc25e44442497bde6c81402c",
     "baselineRecordedOn": "2026-09-23",
-    "version": "18.42",
+    "version": "18.43",
     "$comment": [
       "baselineSha is the tip `main` stood at when this record was last written.",
       "`main` moves forward constantly and that is not drift, so the guard asserts",
@@ -10487,8 +10487,20 @@
     {
       "version": "18.42",
       "owner": "quran",
-      "status": "LIVE",
+      "status": "RELEASED",
       "note": "PC blocks: buttons into the title bars.",
+      "integration": {
+        "authorizedOn": "2027-01-02",
+        "integratedOn": "2027-01-02",
+        "method": "MERGE_PR",
+        "reference": "CHANGELOG.md"
+      }
+    },
+    {
+      "version": "18.43",
+      "owner": "quran",
+      "status": "LIVE",
+      "note": "Both sites carry noindex; no Rules change.",
       "integration": {
         "authorizedOn": "2027-01-02",
         "integratedOn": "2027-01-02",
@@ -10497,8 +10509,9 @@
       }
     }
   ],
-  "nextUnallocated": "18.43",
+  "nextUnallocated": "18.44",
   "nextUnallocatedNote": [
+    "v18.43 was allocated to Hidden from search engines, 2027-01-02.",
     "v18.42 was allocated to PC block title-bar buttons, 2027-01-02.",
     "v18.41 was allocated to J195 stage 4 titles; Owner link, 2027-01-02.",
     "v18.40 was allocated to J200 Quick Task, 2027-01-02.",
