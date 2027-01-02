@@ -266,7 +266,7 @@ Read this first, every session. It is the standing brief.
 > `docs/governance/brief-history.md` on 19 Dec 2026, unchanged, with
 > `docs/reports/2026-10-12-MMSA-SESSION-HANDOVER.md` now history only.
 
-**Current milestone: v18.42 on `main`** (QR Lead 50, #2329: on a computer each of the three blocks has its buttons in its title bar; phone and tablet unchanged; no Rules change).
+**Current milestone: v18.43 on `main`** (Architect 167: every page asks search engines not to list it, on the Owner's word of 2 Jan 2027; no Rules change).
 
 **Earlier milestones, v08.111 back to v07.139, and the long notes around them**
 (the held Phase 4 wiring, the four deployment states, the Programme Integration

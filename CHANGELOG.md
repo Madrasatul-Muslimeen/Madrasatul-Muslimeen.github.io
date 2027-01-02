@@ -25946,3 +25946,7 @@ Checks: titles-shell-browser 30/0 (4 mutations fail), titles-editor-browser 80/0
 The Owner (PC screenshot, "FineTune in PC"): bookmark and Last read (block 1), Open all (block 2), Back and Wheel (block 3) stand in each block title bar; the row under it and the card own "Approach Card" title are gone. Phone and tablet unchanged.
 
 Checks: pc-blocks 227/0 (a broken click fails 2), approach-card 321/0, global 109/0, approach-why 48/0, read-quick-buttons 177/0, apps-build-check 63/0, QR build OK.
+
+## v18.43 — 2 Jan 2027 (Sydney) — Hidden from search engines
+
+Every live page carries `noindex, nofollow`; `robots.txt` disallows the frozen legacy copies. No Rules change.

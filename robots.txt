@@ -1,0 +1,14 @@
+# The old copies are kept for reference and must not appear in search.
+User-agent: *
+Disallow: /legacy/
+Disallow: /legacy-v07/
+Disallow: /legacy-v08/
+Disallow: /legacy-v09/
+Disallow: /legacy-v10/
+Disallow: /legacy-v11/
+Disallow: /legacy-v12/
+Disallow: /legacy-v13/
+Disallow: /legacy-v14/
+Disallow: /legacy-v15/
+Disallow: /legacy-v16/
+Disallow: /legacy-v17/

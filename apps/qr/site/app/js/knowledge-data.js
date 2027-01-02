@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  {"v": "18.43", "date": "2 Jan 2027", "lines": ["Search engines are now asked not to list this app."]},
   { v: "18.42", date: "2 Jan 2027", lines: ["On a computer, each block's buttons now sit in its title bar, so the list and the Approach Card have more room."] },
   { v: "18.41", date: "2 Jan 2027", lines: ["✎ Edit titles now also renames the top bar and its menus, in English and Bangla."] },
   { v: "18.40", date: "2 Jan 2027", lines: ["A new Quick button (🧰) after Bookmark opens Quick Task: your own list of what you are memorising now, to play on repeat, read, and mark Done.", "Add to Quick Task is on the āyah card (in its ⋮ menu), the du'ā cards and the hadith card. Your family pockets are on the second tab."] },
