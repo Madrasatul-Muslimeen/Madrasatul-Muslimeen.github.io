@@ -1,6 +1,6 @@
 # Stumble to Unlock: saving a student's unlocks in their account
 
-**Status:** PROPOSAL. Nothing is wired. `firestore.rules` is untouched. The Stumble page still saves on the device only.
+**Status:** Rules published by the Owner (2 Jan 2027). Section 7 step 3 (the Stumble page saves to the account) is built: `app/js/stumble-account.js`, checked by `tools/i18n-verify/stumble-account-browser.mjs`.
 **Written by:** the QR Lead, 5 Dec 2026, for the Architect's review and the Owner's publishing step.
 **The Owner's decision (5 Dec 2026):** unlocks are saved *in the student's account*.
 
