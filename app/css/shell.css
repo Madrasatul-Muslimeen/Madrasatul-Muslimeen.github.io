@@ -127,6 +127,14 @@ html[lang="bn"] body { line-height: 1.3; }
 .nav-cat > summary::-webkit-details-marker { display: none; }
 .nav-cat > summary::after { content: " \25BE"; font-size: 0.7em; color: #888; }
 .nav-cat[open] > summary::after { content: " \25B4"; }
+/* J200: the Quick button after Bookmark (the floating 🧰's place). A fifth item on a row that was full at 320px, so on a
+   phone the ▾ carets make room for it: measured, the four words stay whole. */
+.nav-quick {
+  flex: 0 0 40px; width: 40px; min-height: 40px; align-self: stretch; margin: 0; padding: 0; border: 0; border-radius: 0.5rem; box-sizing: border-box;
+  background: #1F3A6E; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 600 0.625rem/1.15 system-ui, sans-serif; overflow: hidden;
+}
+@media (max-width: 480px) { .nav-cat > summary::after { content: none; } }
 /* PC/tablet/phone layout fix: these used to be a plain block, in normal
    document flow -- opening one pushed every category's own links AND
    everything on the page below the nav bar (banner, wheel, etc.) further

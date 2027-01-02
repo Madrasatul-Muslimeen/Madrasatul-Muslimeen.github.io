@@ -247,6 +247,9 @@ export function renderNavBar(roles = [], viewAsRole = null) {
   // off-screen.
   cats.push(renderCategory("Operation", renderLinks(OPERATION_LINKS, currentFile, canAdmin), "nav-cat-end"));
   cats.push(renderBookmarkCategory(currentFile, canAdmin));
+  // J200 (the Owner, 2 Jan 2027: "Add a 'Quick Task' Menu button after Bookmark menu ... adding the floating Zab button
+  // there"): what I am memorising now, and the Zab pockets. Its panel is zab-bar.js, loaded on the press.
+  cats.push(`<button type="button" class="nav-quick" data-quick-open aria-label="${t("Quick Task (Zab)")}" title="${t("Quick Task (Zab)")}"><span aria-hidden="true">🧰</span><span class="nav-quick-word" aria-hidden="true">${t("Quick")}</span></button>`);
 
   // Phase 10: real per-student teacher assignment now exists (classes.html
   // + teacherStudentLinks) -- a teacher preview is scoped to whoever
@@ -487,6 +490,15 @@ function setHomeFull(cat, on) {
   cat.classList.toggle("nav-home-full", on);
   cat.querySelector("[data-nav-home-full]")?.setAttribute("aria-pressed", String(on));
 }
+// J200: one listener for the Quick button, on every page that draws this menu (QR included).
+if (typeof document !== "undefined") {
+  document.addEventListener("click", (e) => {
+    if (!(e.target instanceof Element) || !e.target.closest("[data-quick-open]")) return;
+    e.preventDefault();
+    import("./zab-bar.js").then((m) => m.openQuickTask()).catch((err) => console.warn("Quick Task could not open:", err.message));
+  });
+}
+
 if (typeof document !== "undefined") {
   // ABR (27 Dec 2026): the size is set BEFORE the first paint of the open menu. `toggle` fires a task later (after a paint, so the
   // menu showed full length, then shrank); a MutationObserver on `open` runs as a microtask, before the browser paints.

@@ -27,10 +27,12 @@ import { db, auth } from "./firebase-init.js";
 import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { TENANT } from "./collections.js";
 import { getActiveContext, getMyMembershipRoles, pickContext } from "./session-context.js";
-import { t, ensureCatalogueReady } from "./i18n.js";
+import { t, num, ensureCatalogueReady } from "./i18n.js";
 import { langText } from "./lang.js";
 import { getAppLang, onAppLangChange } from "./prefs.js";
 import * as zab from "./zab-data.js";
+import { loadQuickTasks, setLearnt } from "./quick-task.js";
+import { canPlay } from "./quick-task-model.js";
 import * as zabNote from "./zab-to-note.js";
 
 // Audit part 133: the bar, the corner and the spacer are sized in rem (16px = 1rem, so the same size at 100%) and grow with the reader's text.
@@ -48,6 +50,7 @@ const S = {
   view: "closed", pocketId: null, editingPocket: null, editingItem: null,
   opener: null, scrollY: 0, msg: "", openSteps: new Set(), openTopics: new Set(), ideaSort: "order",
   notePick: null, toast: null, openNodes: new Set(),
+  quick: null, quickRead: null, quickPlaying: null, player: null, loopWas: false, showLearnt: false,
 };
 let root = null, ro = null;
 
@@ -80,7 +83,7 @@ body.zab-docked #zabCorner { display: none; } /* audit-zab dock-hides-corner */
 .zab-dock-btn { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; min-width: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: #1f3a6e; color: #fff; font-size: 1.1875rem; line-height: 1; box-shadow: 0 1px 5px rgba(0,0,0,.3); cursor: pointer; }
 .zab-dock-btn[aria-pressed="true"] { background: #fff; color: #1f3a6e; }
 #zabBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 940; }
-#zabPanel { position: fixed; z-index: 950; background: #fff; color: #1b2a41; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -2px 18px rgba(0,0,0,.28); left: 0; right: 0; bottom: 0; max-height: 78vh; border-radius: 16px 16px 0 0; }
+#zabPanel { position: fixed; z-index: 950; background: #fff; color: #1b2a41; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -2px 18px rgba(0,0,0,.28); left: 0; right: 0; bottom: 0; height: 78vh; max-height: 78vh; border-radius: 16px 16px 0 0; } /* the window tool (minimise.js) keeps the size the panel has when it opens, before its list has arrived */
 #zabPanel[hidden], #zabBackdrop[hidden] { display: none; }
 .zab-head { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid #dde3ee; min-width: 0; }
 .zab-head h2 { flex: 1 1 auto; margin: 0; font-size: 1rem; min-width: 0; overflow-wrap: anywhere; }
@@ -157,6 +160,22 @@ body.zab-docked #zabCorner { display: none; } /* audit-zab dock-hides-corner */
 .zab-drawer-row .zab-twisty-gap { display: inline-block; width: 40px; height: 40px; }
 .zab-edit select[data-zab-f="parent"] { flex: 1 1 100%; }
 .zab-foot { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+/* J200: a page with the top menu's Quick button needs no floating 🧰 (the Owner, 2 Jan 2027). */
+@media (max-width: 767.98px) { body:has(.nav-quick) #zabCorner, body:has(.nav-quick) #zabSpacer { display: none; } }
+.zab-tabs { display: flex; gap: 6px; flex: 1 1 auto; min-width: 0; }
+#zabPanel .zab-tabs button { flex: 1 1 0; min-width: 0; font-weight: 600; color: #1f3a6e; padding: 0 4px; }
+#zabPanel .zab-tabs button[aria-pressed="true"] { background: #1f3a6e; color: #fff; border-color: #1f3a6e; }
+.zab-q { border: 1px solid #dde3ee; border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.zab-q-name { font-weight: 600; overflow-wrap: anywhere; }
+.zab-q-kind { display: inline-block; background: #eef1f7; border-radius: 6px; padding: 1px 6px; margin-inline-end: 6px; font-size: .82rem; }
+.zab-q-ar { font-family: "Amiri", "Scheherazade New", serif; font-size: 1.375rem; line-height: 1.9; color: #111; text-align: right; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.zab-q-btns { display: flex; gap: 8px; }
+#zabPanel .zab-q-btns button { flex: 1 1 0; min-width: 0; min-height: 44px; font-weight: 600; color: #1f3a6e; }
+#zabPanel .zab-q-btns button[data-zab-qplay] { background: #1f3a6e; color: #fff; border-color: #1f3a6e; }
+.zab-q-read .zab-q-ar { display: block; font-size: 2rem; line-height: 2.1; text-align: center; }
+.zab-q-tr { font-size: 1.0625rem; line-height: 1.6; margin: 8px 0 0; overflow-wrap: anywhere; }
+.zab-q-strip { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #1f3a6e; color: #fff; }
+.zab-q-strip span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 @media (min-width: 768px) {
   #zabBar { display: flex; }
   #zabSpacer { display: block; height: ${BAR}; }
@@ -164,7 +183,7 @@ body.zab-docked #zabCorner { display: none; } /* audit-zab dock-hides-corner */
   .zab-dock-btn { display: none; }
   #zabBackdrop { display: none; }
   #zabToast { left: auto; right: 12px; width: 380px; max-width: calc(100vw - 24px); bottom: calc(${BAR} + .75rem); }
-  #zabPanel { left: auto; right: 0; top: 0; bottom: ${BAR}; width: 380px; max-width: 100vw; max-height: none; border-radius: 0; box-shadow: -2px 0 18px rgba(0,0,0,.22); }
+  #zabPanel { height: auto; left: auto; right: 0; top: 0; bottom: ${BAR}; width: 380px; max-width: 100vw; max-height: none; border-radius: 0; box-shadow: -2px 0 18px rgba(0,0,0,.22); }
   body.zab-bar-on .nw-switch { bottom: ${BAR}; }
   body.zab-bar-on #swUpdateNotice { bottom: calc(1rem + ${BAR}) !important; }
   body.zab-bar-on .aa-toast { bottom: calc(24px + ${BAR}); }
@@ -174,6 +193,14 @@ body.zab-docked #zabCorner { display: none; } /* audit-zab dock-hides-corner */
 `;
 
 // ---------- mount -----------------------------------------------------------
+
+/** J200: the top menu's Quick button (nav.js). */
+export function openQuickTask() {
+  mountZabBar();
+  if (!root) return;
+  if (S.view !== "closed") { if (S.view === "quick") closePanel(); else openQuick(); return; }
+  openPanel("quick");
+}
 
 export function mountZabBar() {
   if (root || typeof document === "undefined") return;
@@ -326,15 +353,18 @@ async function loadItems(pocketId) {
 async function openPanel(view = "list", pocketId = null) {
   const wasClosed = S.view === "closed";
   if (wasClosed) { S.opener = document.activeElement; S.scrollY = window.scrollY; }
-  S.view = "list";
+  S.view = view === "quick" ? "quick" : "list";
   S.msg = "";
   panel().hidden = false;
   root.querySelector("#zabBackdrop").hidden = false;
   render();
-  await ensureLoaded();
-  if (S.loaded && pocketId) await openPocket(pocketId);
-  else if (S.loaded && view === "trash") await openTrash();
-  else render();
+  if (view === "quick") await openQuick();
+  else {
+    await ensureLoaded();
+    if (S.loaded && pocketId) await openPocket(pocketId);
+    else if (S.loaded && view === "trash") await openTrash();
+    else render();
+  }
   // Audit part 156 (#1422): focus moves INTO the panel when it opens, so a keyboard reader is not left on the 🧰 with the
   // panel at the end of the page. The first visible button or link, never a text field (that would raise a phone's keyboard).
   if (wasClosed && S.view !== "closed") {
@@ -344,6 +374,7 @@ async function openPanel(view = "list", pocketId = null) {
 }
 
 function closePanel() {
+  quickStop();
   S.view = "closed"; S.editingPocket = null; S.editingItem = null; S.msg = "";
   panel().hidden = true;
   root.querySelector("#zabBackdrop").hidden = true;
@@ -370,6 +401,92 @@ async function openTrash() {
     await ensurePeople();
   } catch { S.msg = t("Could not load Zab. Please try again."); }
   render();
+}
+
+// ---------- J200 Quick Task ----------------------------------------------------
+// What I am memorising now (quick-task.js, per person). Read only when the tab is opened (I9).
+
+async function openQuick() {
+  S.view = "quick"; S.quickRead = null; S.msg = "";
+  render();
+  try {
+    S.quick = await loadQuickTasks();
+    if (!S.quick) S.msg = t("Sign in to use Quick Task.");
+    // Loaded now, so that the press on Play can start the sound at once (a phone allows it only inside the press).
+    else if (S.quick.live.some(canPlay)) S.player = await import("./audio-player.js");
+  } catch (err) {
+    S.msg = t("Could not load Quick Task. Please try again.");
+    console.warn("Quick Task load failed:", err && err.message);
+  }
+  render();
+}
+
+const quickItem = (key) => [...(S.quick?.live ?? []), ...(S.quick?.learnt ?? [])].find((i) => i.key === key);
+const quickTr = (it) => (lang() === "bn" ? it.bn || it.en : it.en || it.bn);
+const KIND_WORDS = { ayah: "Ayah", dua: "Du‘a", hadith: "Hadith" };
+
+function quickPlay(key) {
+  const it = quickItem(key), p = S.player;
+  if (!it || !p || !canPlay(it)) return;
+  if (!S.quickPlaying) S.loopWas = p.getLoop();
+  S.quickPlaying = key; S.msg = "";
+  const failed = () => { if (S.quickPlaying === key) { quickStop(); S.msg = t("The recitation could not be played. Check your internet connection and try again."); render(); } };
+  try {
+    p.unlockAudio();
+    p.setLoop(true);
+    Promise.resolve(p.playAyahRange(it.surah, it.ayah, it.ayah, "ar")).catch(failed);
+  } catch { failed(); return; }
+  render();
+}
+
+function quickStop() {
+  if (!S.quickPlaying) return;
+  S.quickPlaying = null;
+  S.player?.stop();
+  S.player?.setLoop(S.loopWas);
+}
+
+async function quickLearnt(key, learnt) {
+  const it = quickItem(key);
+  if (!it) return;
+  if (S.quickPlaying === key) quickStop();
+  try {
+    await setLearnt(it, learnt);
+    S.quick = await loadQuickTasks();
+  } catch (err) {
+    S.msg = t("Could not save. Please try again.");
+    console.warn("Quick Task save failed:", err && err.message);
+  }
+  render();
+}
+
+const tabs = (on) => `<div class="zab-head"><div class="zab-tabs"><button type="button" data-zab-quick aria-pressed="${on === "quick"}">⚡ ${esc(t("Quick Task"))}</button><button type="button" data-zab-nav="list" aria-pressed="${on === "list"}">🧰 ${esc(t("Pockets"))}</button></div><button type="button" data-zab-close aria-label="${esc(t("Close"))}">✕</button></div>`;
+
+function quickName(it) {
+  return `<div class="zab-q-name"><span class="zab-q-kind">${esc(t(KIND_WORDS[it.kind]))}</span>${esc(it.title)}</div>`;
+}
+
+function renderQuick() {
+  if (S.quickRead) {
+    const it = quickItem(S.quickRead);
+    if (it) {
+      const tr = quickTr(it);
+      return `${tabs("quick")}<div class="zab-body zab-q-read">${msgBox()}<p><button type="button" data-zab-quick>← ${esc(t("Back to Quick Task"))}</button></p>${quickName(it)}
+        <div class="zab-q-ar" lang="ar" dir="rtl">${esc(it.ar)}</div>${tr ? `<p class="zab-q-tr">${esc(tr)}</p>` : ""}</div>${quickStrip()}`;
+    }
+  }
+  const card = (it) => `<div class="zab-q" data-zab-qitem="${esc(it.key)}">${quickName(it)}<div class="zab-q-ar" lang="ar" dir="rtl">${esc(it.ar)}</div><div class="zab-q-btns">${canPlay(it) ? `<button type="button" data-zab-qplay="${esc(it.key)}">▶ ${esc(t("Play"))}</button>` : ""}<button type="button" data-zab-qread="${esc(it.key)}">📖 ${esc(t("Read"))}</button><button type="button" data-zab-qdone="${esc(it.key)}">✓ ${esc(t("Done"))}</button></div></div>`;
+  const learnt = S.quick?.learnt ?? [];
+  const learntRows = S.showLearnt ? learnt.map((it) => `<div class="zab-q">${quickName(it)}<div class="zab-q-btns"><button type="button" data-zab-qback="${esc(it.key)}">↩ ${esc(t("Put back"))}</button></div></div>`).join("") : "";
+  const list = !S.quick ? (S.msg ? "" : `<p class="zab-muted">${esc(t("Loading…"))}</p>`)
+    : S.quick.live.map(card).join("") || `<p class="zab-muted">${esc(t("Nothing here yet. Open an āyah, du‘ā or hadith and press Add to Quick Task."))}</p>`;
+  return `${tabs("quick")}<div class="zab-body">${msgBox()}<p class="zab-muted">${esc(t("What I am memorising now"))}</p>${list}
+    ${learnt.length ? `<p><button type="button" data-zab-qlearnt aria-expanded="${S.showLearnt}">${esc(t("Learnt ({n})", { n: num(learnt.length) }))}</button></p>${learntRows}` : ""}</div>${quickStrip()}`;
+}
+
+function quickStrip() {
+  const it = S.quickPlaying ? quickItem(S.quickPlaying) : null;
+  return it ? `<div class="zab-q-strip" role="status"><span>🔁 ${esc(t("Repeating"))}: ${esc(it.title)}</span><button type="button" data-zab-qstop>■ ${esc(t("Stop"))}</button></div>` : "";
 }
 
 // ---------- rendering --------------------------------------------------------
@@ -433,7 +550,7 @@ function renderList() {
         <button type="button" data-zab-pedit="${esc(p.pocketId)}" aria-label="${esc(t("Rename"))}">✎</button>
         <button type="button" data-zab-ptrash="${esc(p.pocketId)}" aria-label="${esc(t("Trash"))}">🗑</button></div></div>`;
   }).join("");
-  return `${head(t("Zab"))}<div class="zab-body">${msgBox()}
+  return `${tabs("list")}<div class="zab-body">${msgBox()}
     <div class="zab-add"><input type="text" data-zab-new-pocket placeholder="${esc(t("New pocket name"))}" aria-label="${esc(t("New pocket name"))}"><button type="button" data-zab-add-pocket>${esc(t("Add pocket"))}</button></div>
     ${S.loading ? `<p class="zab-muted">${esc(t("Loading…"))}</p>` : rows || `<p class="zab-muted">${esc(t("Nothing here yet."))}</p>`}
     <div class="zab-foot"><button type="button" data-zab-nav="trash">🗑 ${esc(t("Trash"))}</button></div></div>`;
@@ -586,7 +703,7 @@ function render() {
   const keep = p.querySelector("input[data-zab-new-pocket],input[data-zab-new-item]");
   const typed = keep ? keep.value : "";
   const hadFocus = keep && document.activeElement === keep;
-  p.innerHTML = S.view === "pocket" ? renderPocket() : S.view === "trash" ? renderTrash() : renderList();
+  p.innerHTML = S.view === "quick" ? renderQuick() : S.view === "pocket" ? renderPocket() : S.view === "trash" ? renderTrash() : renderList();
   if (typed) { const k = p.querySelector("input[data-zab-new-pocket],input[data-zab-new-item]"); if (k) { k.value = typed; if (hadFocus) k.focus(); } }
   p.dataset.w = p.clientWidth && p.clientWidth < NARROW_BELOW ? "narrow" : "wide";
 }
@@ -645,11 +762,19 @@ async function onClick(e) {
   const c = S.ctx;
   let h;
   if (q("[data-zab-close]")) return closePanel();
+  if (q("[data-zab-quick]")) return openQuick();
+  if ((h = q("[data-zab-qplay]"))) return quickPlay(h.dataset.zabQplay);
+  if (q("[data-zab-qstop]")) { quickStop(); return render(); }
+  if ((h = q("[data-zab-qread]"))) { S.quickRead = h.dataset.zabQread; return render(); }
+  if ((h = q("[data-zab-qdone]"))) return quickLearnt(h.dataset.zabQdone, true);
+  if ((h = q("[data-zab-qback]"))) return quickLearnt(h.dataset.zabQback, false);
+  if (q("[data-zab-qlearnt]")) { S.showLearnt = !S.showLearnt; return render(); }
   if ((h = q("[data-zab-open]"))) return S.view === "closed" ? openPanel("list") : closePanel();
   if ((h = q("[data-zab-pocket]"))) {
     if (S.view === "closed") return openPanel("list", h.dataset.zabPocket);
     return openPocket(h.dataset.zabPocket);
   }
+  if ((h = q("[data-zab-nav]")) && h.dataset.zabNav === "list") { quickStop(); S.view = "list"; S.msg = ""; S.editingPocket = null; render(); await ensureLoaded(); return render(); }
   if (!c) return;
   if ((h = q("[data-zab-nav]"))) { return h.dataset.zabNav === "trash" ? openTrash() : (S.view = "list", S.msg = "", S.editingPocket = null, render()); }
   if (q("[data-zab-cancel-edit]")) { S.editingPocket = null; S.editingItem = null; return render(); }

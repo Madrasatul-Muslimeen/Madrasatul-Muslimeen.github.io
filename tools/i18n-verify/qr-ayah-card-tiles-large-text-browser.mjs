@@ -31,7 +31,8 @@ const MUT = {
 };
 if (MUTATE && !MUT[MUTATE]) throw new Error(`unknown mutation ${MUTATE}`);
 // Rows of tiles at ordinary text, measured on main v13.11 before this round and written by hand.
-const PLAIN_ROWS = { "320x640": 3, "390x844": 3, "768x1024": 3, "1280x800": 3, "844x390": 3 }; /* UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): the ⋮ menu is nine tiles, THREE to a line at every width (the Owner, demo v3), so three rows everywhere; */ // UPDATED IN PLACE (J131, 9 Nov 2026): eight tiles (the Note moved to the bar), so 320px takes two rows, not three
+// J200 (2 Jan 2027): "Add to Quick Task" is a tenth tile, so ten tiles take four rows of three.
+const PLAIN_ROWS = { "320x640": 4, "390x844": 4, "768x1024": 4, "1280x800": 4, "844x390": 4 }; /* UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): the ⋮ menu is nine tiles, THREE to a line at every width (the Owner, demo v3), so three rows everywhere; */ // UPDATED IN PLACE (J131, 9 Nov 2026): eight tiles (the Note moved to the bar), so 320px takes two rows, not three
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const setSelect = (page, id, v) => page.evaluate(([i, x]) => { const s = document.getElementById(i); s.value = String(x); s.dispatchEvent(new Event("change", { bubbles: true })); }, [id, v]);
 
@@ -86,10 +87,10 @@ const measure = (page) => page.evaluate(() => {
 const CASES = [[320, 640, "en"], [320, 640, "bn"], [390, 844, "en"], [390, 844, "bn"], [768, 1024, "en"], [768, 1024, "bn"], [1280, 800, "en"], [1280, 800, "bn"], [844, 390, "en"]];
 for (const [w, h, lang] of CASES) for (const size of ["100%", "150%", "200%"]) {
   const t = `${lang} ${w}x${h} ${size}`, { ctx, page } = await boot(lang, w, h, size), m = await measure(page);
-  check(`${t}: positive control, the nine tiles of the ⋮ menu are there`, m.n === 9, String(m.n)); // UPDATED IN PLACE (phone layout part 2, 11 Nov 2026): Note and the Writing sheet join the menu, Play leaves it for the ‹ ▶ › group: nine tiles
+  check(`${t}: positive control, the ten tiles of the ⋮ menu are there`, m.n === 10, String(m.n)); // J200: ten, with Quick Task. Before: Note and the Writing sheet join the menu, Play leaves it for the ‹ ▶ › group: nine tiles
   check(`${t}: no tile's word is cut`, m.cut.length === 0, m.cut.join(", "));
   check(`${t}: tile words keep at least 7/10 of their size and never go below ordinary (${Math.min(...m.sizes).toFixed(1)}px of ${m.intended.toFixed(1)})`, m.sizes.every((s) => s >= Math.max(0.68 * 16, 0.7 * m.intended) - 0.1));
-  check(`${t}: the tiles take at most 3 rows`, m.rows <= 3, String(m.rows));
+  check(`${t}: the tiles take at most 4 rows`, m.rows <= 4, String(m.rows));
   check(`${t}: every tile is inside the row and a finger high`, m.outside.length === 0, m.outside.join(", "));
   if (m.backOk !== null) check(`${t}: the ← Back arrow sits inside its box (${m.backBox})`, m.backOk);
   if (m.backOk !== null && size === "100%") check(`${t}: at ordinary text the ← Back box is still 40x40`, m.backBox[0] === 40 && m.backBox[1] === 40, String(m.backBox));

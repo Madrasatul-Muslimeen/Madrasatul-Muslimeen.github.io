@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  { v: "18.40", date: "2 Jan 2027", lines: ["A new Quick button (🧰) after Bookmark opens Quick Task: your own list of what you are memorising now, to play on repeat, read, and mark Done.", "Add to Quick Task is on the āyah card (in its ⋮ menu), the du'ā cards and the hadith card. Your family pockets are on the second tab."] },
   { v: "18.38", date: "2 Jan 2027", lines: ["Every Approach Card now has \"Why this approach?\" with Quran and Hadith references, and its headings start closed.", "The Admin can add, edit and delete the references."] },
   { v: "18.37", date: "2 Jan 2027", lines: ["Word card: each progress button has its own colour and sign, and the word wears a ring in its stage's colour.", "A word can be marked as having one meaning, two, or many."] },
   { v: "18.36", date: "2 Jan 2027", lines: ["Al-Akram, Ash-Shafi and Ash-Shakir have their Asmaul Husna posters back, in our own frame.", "When the Admin publishes a Name's new description in MSA, QR shows it from the next release."] },

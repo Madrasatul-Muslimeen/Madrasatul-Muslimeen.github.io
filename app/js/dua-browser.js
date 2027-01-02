@@ -2,6 +2,7 @@
 // hadith-browser.js (PCF MSA J106, at the MSA Architect's request), so the Dua module's own page can mount the
 // same code later; hadith-browser.js imports renderDua from here, and behaves exactly as before.
 import { t, num } from "./i18n.js";
+import { quickTaskButton } from "./quick-task.js";
 import { getAppLang, quranFontStack } from "./prefs.js";
 import { duaWords, duaNarration, duaWordTokens, duaWordsFingerprint, duaGrammarPosLabel } from "./dua-words.js";
 import { TRANSLATED_BOOKS } from "./hadith-translations.js";
@@ -808,6 +809,8 @@ export function duaNoteBookmarkRow(actions, session, dua, page, isBookmarked) {
     paint();
   });
   markItem.append(mark, msg);
-  box.append(noteItem, markItem);
+  const quickItem = el("div", "hadeethenc-study-item");
+  quickItem.appendChild(quickTaskButton(() => ({ kind: "dua", key: `dua_${dua}`, title: name, ar: document.querySelector(`[data-dua-card="${dua}"] [data-dua-words]`)?.textContent?.trim() ?? "" }), "hadeethenc-study-btn"));
+  box.append(noteItem, markItem, quickItem);
   return box;
 }

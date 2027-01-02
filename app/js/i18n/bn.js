@@ -5950,4 +5950,21 @@ export const BN = {
   "That reference was not found. Check the numbers.": "সূত্রটি পাওয়া যায়নি। নম্বরগুলো মিলিয়ে দেখুন।",
   // the Owner, 2 Jan 2027: 10. Dua Memorising's list of the Qur'an's du'ās
   "Choose a du'ā of the Qur'an": "কুরআনের একটি দোয়া বেছে নিন",
+  // J200 Quick Task
+  "Quick Task": "কুইক টাস্ক",
+  "Quick": "কুইক",
+  "Quick Task (Zab)": "কুইক টাস্ক (জ়াব)",
+  "Pockets": "পকেট",
+  "Add to Quick Task": "কুইক টাস্কে যোগ করুন",
+  "In Quick Task": "কুইক টাস্কে আছে",
+  "Sign in to use Quick Task.": "কুইক টাস্ক ব্যবহার করতে সাইন ইন করুন।",
+  "Quick Task is full. Mark some as learnt first.": "কুইক টাস্ক ভর্তি। আগে কিছু শেখা হয়েছে বলে চিহ্নিত করুন।",
+  "Back to Quick Task": "কুইক টাস্কে ফিরুন",
+  "What I am memorising now": "এখন যা মুখস্থ করছি",
+  "Nothing here yet. Open an āyah, du‘ā or hadith and press Add to Quick Task.": "এখনও কিছু নেই। কোনো আয়াত, দু‘আ বা হাদীস খুলে ‘কুইক টাস্কে যোগ করুন’ চাপুন।",
+  "Learnt ({n})": "শেখা হয়েছে ({n})",
+  "Put back": "আবার তালিকায় নিন",
+  "Repeating": "বারবার চলছে",
+  "Could not load Quick Task. Please try again.": "কুইক টাস্ক লোড করা যায়নি। আবার চেষ্টা করুন।",
+  "Du‘a": "দু‘আ",
 };

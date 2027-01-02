@@ -690,6 +690,8 @@ export function setAyahFinishedHandler(fn) { onAyahFinished = fn; }
 export function setLoop(enabled) {
   loopEnabled = enabled;
 }
+/** J200: Quick Task repeats one āyah and then puts the reader's own repeat choice back. */
+export const getLoop = () => loopEnabled;
 
 /** Play a single ayah (direct reciters with a perAyahUrl -- Arabic, English Ibraheem Walk). Standalone -- not part of a range, just finishes and stops. */
 export function playAyah(surahNum, ayahNum, reciterId) {

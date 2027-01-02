@@ -13,6 +13,7 @@
 // every time.
 
 import { t, num } from "./i18n.js";
+import { quickTaskButton } from "./quick-task.js";
 import { isStumblePublic, hasStumbleLesson, stumbleLessonHref } from "./stumble-gate.js";
 import { loadHadithAyat } from "./ayah-hadith.js";
 import { renderReadNext } from "./read-next-ui.js";
@@ -837,6 +838,9 @@ function hadeethEncCard(id, resolvedRecord, state, localRefresh) {
   studyBox.dataset.hadeethencStudyActions = String(id);
   card.appendChild(studyBox);
   renderHadeethEncStudyActions(studyBox, id, record.title ?? "");
+  // The words as the card shows them (the Owner's translation-terms fold included).
+  const shownText = (sel) => card.querySelector(sel)?.textContent ?? "";
+  card.appendChild(quickTaskButton(() => ({ kind: "hadith", key: `hadith_${id}`, title: shownText(".hadith-row-name") || `${id}`, ar: arabicText ?? "", [lang === "bn" ? "bn" : "en"]: lang === "ar" ? "" : shownText(".hadith-translation-text") }), "hadeethenc-study-btn hadith-quick-add"));
 
   return card;
 }
