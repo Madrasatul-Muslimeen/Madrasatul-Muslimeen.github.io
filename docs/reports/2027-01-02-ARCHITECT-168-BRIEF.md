@@ -26,8 +26,10 @@ The Owner is not a coder: very plain, short words.
   `docs/proposals/2027-01-02-invite-only.DEPLOYMENT-candidate.rules` (= `firestore.rules`): only the platform admin opens
   an account; others join by invite. `legacy*/` copies have no invitation screen.
 - The Owner does NOT want private hosting ("not worried about someone will still the code").
-- v18.45 (#2337) and v18.46 (#2339, #2340; J203 Stumble saving built). #2337 may still show open on GitHub: its
-  commits are in main.
+- v18.45 (#2337 at `3072fc73`) and v18.46 (#2339, #2340; J203 Stumble saving built).
+- **FIRST JOB: release #2337's last commit `89568292`** (the Owner's spelling "Rahimahullah" in
+  `app/js/approach-why-data.js`). It is NOT in v18.46, although the v18.46 notes, ledger and PR say it is (167's slip:
+  the fetch picked up main instead of the PR head). Merge `pull/2337/head` into a v18.47 release.
 
 ## Next
 - QR Lead 51 is tracing three checks red on main (card panes, window, row). Release their next PRs after review.
