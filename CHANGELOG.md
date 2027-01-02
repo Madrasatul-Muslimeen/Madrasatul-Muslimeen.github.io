@@ -25903,3 +25903,11 @@ The Owner, 1-2 Jan 2027: "replace frame only, keep the description which set in 
 - Editor: Save draft (`nameDescriptionDrafts.<n>`), Publish for everyone (`nameDescriptions.<n>`), the poster marks a draft; a published description shows on every poster and in the screensaver. QR: `asma-published-descriptions.js`, filled at each release from the editor's copy button.
 - Names 133-135 (Al-Akram, Ash-Shafi, Ash-Shakir) added with the outside posters' text; a stored Names list gains seed Names it lacks. Bukhari 5675 linked in the Hadith library.
 - No Rules change.
+
+## v18.37 — 2 Jan 2027 (Sydney) — Word card: stage colours, a ring, and how many meanings (#2318)
+
+The Owner, 2 Jan 2027: "Progress A, Meaning C, Title B", then "Title, with ring".
+- Each of the four Word Progress buttons has its own colour and sign.
+- "Meanings of this word": Single, Dual or Multiple. Saved as three new permanent ids (`sense-one`, `sense-two`, `sense-many`) in the word's own `ayahKeyMarks.entries` list; one at a time; no new field.
+- The Arabic word wears a ring in its stage's colour, with its meaning count as a small tag.
+- No Rules change. The new Bangla words are marked `// ?` for the Owner's check.
