@@ -74,14 +74,17 @@ const measure = (page) => page.evaluate(() => {
   const rr = row.getBoundingClientRect();
   const outside = acts.filter((a) => { const r = a.getBoundingClientRect(); return r.left < rr.left - 1 || r.right > rr.right + 1 || r.height < 40; }).map((a) => a.textContent.trim());
   const back = [...document.querySelectorAll("[data-ayah-sheet-homeback]")].find((b) => b.getClientRects().length);
+  // A computer card's narrow Full text half (under 40rem) draws its bar buttons 36px, by design (ayah-card-window.js, ABR 26 Dec 2026).
+  const sheet = document.querySelector("[data-ayah-sheet]"), head = sheet?.querySelector(".ayah-sheet-pane-head");
+  const side = sheet?.hasAttribute("data-tools-up") && head && head.getBoundingClientRect().width < 40 * rootPx ? 36 : 40;
   let backOk = null, backBox = null;
   if (back) {
     const br = back.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(back);
     const gr = rg.getBoundingClientRect();
     backBox = [Math.round(br.width), Math.round(br.height), Math.round(gr.left - br.left), Math.round(br.right - gr.right), Math.round(gr.top - br.top), Math.round(br.bottom - gr.bottom)];
-    backOk = br.width >= 40 && br.height >= 40 && gr.left >= br.left && gr.right <= br.right && gr.top >= br.top - 1 && gr.bottom <= br.bottom + 1;
+    backOk = br.width >= side - 0.5 && br.height >= side - 0.5 && gr.left >= br.left && gr.right <= br.right && gr.top >= br.top - 1 && gr.bottom <= br.bottom + 1;
   }
-  return { win: !!row.closest("[data-ayah-win]"), n: acts.length, cut, sizes, intended: 0.68 * rootPx, rows, outside, styled: !!row.getAttribute("style") || labels.some((l) => l.getAttribute("style")), backOk, backBox };
+  return { win: !!row.closest("[data-ayah-win]"), n: acts.length, cut, sizes, intended: 0.68 * rootPx, rows, outside, styled: !!row.getAttribute("style") || labels.some((l) => l.getAttribute("style")), backOk, backBox, side };
 });
 
 const CASES = [[320, 640, "en"], [320, 640, "bn"], [390, 844, "en"], [390, 844, "bn"], [768, 1024, "en"], [768, 1024, "bn"], [1280, 800, "en"], [1280, 800, "bn"], [844, 390, "en"]];
@@ -93,7 +96,7 @@ for (const [w, h, lang] of CASES) for (const size of ["100%", "150%", "200%"]) {
   check(`${t}: the tiles take at most 4 rows`, m.rows <= 4, String(m.rows));
   check(`${t}: every tile is inside the row and a finger high`, m.outside.length === 0, m.outside.join(", "));
   if (m.backOk !== null) check(`${t}: the ← Back arrow sits inside its box (${m.backBox})`, m.backOk);
-  if (m.backOk !== null && size === "100%") check(`${t}: at ordinary text the ← Back box is still 40x40`, m.backBox[0] === 40 && m.backBox[1] === 40, String(m.backBox));
+  if (m.backOk !== null && size === "100%") check(`${t}: at ordinary text the ← Back box is still ${m.side}x${m.side}`, m.backBox[0] === m.side && m.backBox[1] === m.side, String(m.backBox));
   if (size === "100%") check(`${t}: at ordinary text nothing changes (no fitted sizes; ${m.rows} rows, was ${PLAIN_ROWS[`${w}x${h}`]})`, !m.styled && m.rows === PLAIN_ROWS[`${w}x${h}`]);
   if (size === "100%" && w < 900 && lang === "en") {
     // A± while the card is open: the words grow, the row's width does not.
