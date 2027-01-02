@@ -117,6 +117,7 @@ export const SOON = [
 ];
 
 export const RELEASES = [
+  {"v": "18.49", "date": "3 Jan 2027", "lines": ["On the Approach Card, Status now opens three sections, each with a wheel button; \"What this Approach is\" and \"Breakdown\" are under the Approach name."]},
   {"v": "18.48", "date": "2 Jan 2027", "lines": ["On a computer, the Ayah card menu shows its ten buttons in two lines of five."]},
   {"v": "18.47", "date": "2 Jan 2027", "lines": ["A spelling correction in \"Why this approach?\": Rahimahullah."]},
   {"v": "18.46", "date": "2 Jan 2027", "lines": ["On a computer each reading view is named, the Āyah card can search for another āyah, and Stumble saves your unlocked words to your account."]},

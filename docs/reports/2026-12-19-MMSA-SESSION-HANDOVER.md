@@ -245,3 +245,4 @@ to the head SHA. Known failures that also fail on clean main: item 6 of that pro
 - **v18.46** (2027-01-02): View names, card search, Stumble saving.
 - **v18.47** (2027-01-02): a spelling fix in Why this approach.
 - **v18.48** (2027-01-02): the computer Ayah card menu in two lines of five.
+- **v18.49** (2027-01-03): the Approach Card Status in three sections.
