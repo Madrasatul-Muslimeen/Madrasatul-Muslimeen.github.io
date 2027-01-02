@@ -14810,12 +14810,13 @@
         setAppReturn(t("Back to the Approach Card"), "", () => { quranWordCardState = closeWordCard(quranWordCardState); clearWordCardMounts(); card.show(); });
         return;
       }
-      if (name === "explore") {
+      if (name === "explore" || name === "exploresurah") {
         const was = stageView;
         currentTrackableId = approachId; trackableSelect.value = approachId;
         card.hide();
         setAppReturn(t("Back to the Approach Card"), "", () => { closeAllPanels(); setStageView(was); if (was === "wheel") renderWheel(); card.show(); });
         await openExploreOnQuranLevel();
+        if (name === "exploresurah") { exploreSurahNum = currentSurahNum; exploreRukuIndex = null; exploreLevel = "surah"; exploreSurahMode = "one"; renderExplore(); }
         return;
       }
       const go = name === "studypage" ? "page" : name.startsWith("go:") ? name.slice(3) : null;

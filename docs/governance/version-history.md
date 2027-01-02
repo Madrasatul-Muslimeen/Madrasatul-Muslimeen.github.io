@@ -1426,3 +1426,4 @@ total). Allocated by the MMSA Architect.
 18.46: View names, card search, Stumble saving. Allocated by the MMSA Architect.
 18.47: a spelling fix in Why this approach. Allocated by the MMSA Architect.
 18.48: the computer Ayah card menu in two lines of five. Allocated by the MMSA Architect.
+18.49: the Approach Card Status in three sections. Allocated by the MMSA Architect.

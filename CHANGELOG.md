@@ -25970,3 +25970,7 @@ The Owner's spelling in "Why this approach?". It was the last commit of #2337 an
 ## v18.48 — 2 Jan 2027 (Sydney) — Āyah card menu in two lines of five (#2345)
 
 On a computer card the ⋮ menu's ten buttons sit five to a line. Phones and tablets are unchanged. Card checks updated to the ten tiles (J200).
+
+## v18.49 — 3 Jan 2027 (Sydney) — Approach Card: Status in three sections (#2350)
+
+The Owner's request. Status opens three sections (whole Quran; this āyah or unit in all Approaches; this Approach in the entire Surah), each with a wheel button. What this Approach is and Breakdown moved under the Approach's name.
