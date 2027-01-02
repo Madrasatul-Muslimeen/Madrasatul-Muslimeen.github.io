@@ -35,6 +35,35 @@ const bar = (id) => `[data-pcb="${id}"] .pcb-title`;
 const act = (id, d) => `[data-pcb="${id}"] [data-pcb-do="${d}"]`;
 async function drag(page, x, y, dx, dy) { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx / 2, y + dy / 2, { steps: 4 }); await page.mouse.move(x + dx, y + dy, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(80); }
 
+// The Owner, 3 Jan 2027: every reading view is named in block 2's title bar; the printed page's switch is the word ONE;
+// the Ayah Card has its own chooser and search. Expected words are the Owner's own.
+async function viewNames(check = record) {
+  const { ctx, page } = await start();
+  await page.goto(page.url().split("?")[0] + "?ayahCard=110:1");
+  await page.waitForSelector("[data-ayah-sheet-pick]", { timeout: 25000 });
+  await page.click("[data-ayah-sheet-pick]");
+  await page.selectOption("[data-ap-surah]", "2"); await page.fill("[data-ap-ayah]", "255"); await page.click("[data-ap-choose] button");
+  await page.waitForFunction(() => /2:255/.test(document.querySelector(".ayah-sheet-ref")?.textContent ?? ""), null, { timeout: 15000 }).catch(() => {});
+  check("card chooser: 2:255 chosen, the card shows it and the chooser has gone", /2:255/.test(await page.textContent(".ayah-sheet-ref")) && await page.locator("#ayahPickDlg").count() === 0, await page.textContent(".ayah-sheet-ref"));
+  await page.click("[data-ayah-sheet-pick]"); await page.fill("[data-ap-input]", "mercy"); await page.click("[data-ap-form] button");
+  await page.waitForSelector("[data-ap-results] .search-hit", { timeout: 15000 });
+  const wanted = await page.locator("[data-ap-results] .search-hit .ref").nth(1).textContent();
+  await page.locator("[data-ap-results] .search-hit").nth(1).click(); await page.waitForTimeout(2000);
+  const ref = await page.textContent(".ayah-sheet-ref");
+  check("card search: a result opens the card on that āyah", await page.locator("#ayahPickDlg").count() === 0 && ref.includes(wanted.split(/[—:]/).pop().trim()), [wanted, ref]);
+  await page.click("[data-ayah-sheet-pick]"); await page.keyboard.press("Escape");
+  check("card chooser: Escape closes the chooser and keeps the card", await page.locator("#ayahPickDlg").count() === 0 && await page.locator("[data-ayah-sheet]").isVisible());
+  await page.evaluate(() => document.querySelector(".ayah-sheet-close").click()); await page.waitForTimeout(800);
+  const now = () => page.evaluate(() => [document.querySelector('[data-pcb="approaches"] .pcb-centre').textContent, document.querySelector("#readMeaningBtn > [aria-hidden]").textContent]);
+  const press = async (sel) => { await page.click(sel); await page.waitForTimeout(2500); return now(); };
+  const one = await now(), digital = await press("#readOnSwitch"), hifz = await press("#readMeaningBtn"), printed = await press("#readMeaningBtn"), back = await press("#readMeaningBtn");
+  check("names: ONE AYAH View", one[0] === "ONE AYAH View", one);
+  check("names: Read on is Mushaf-Digital View", digital[0] === "Mushaf-Digital View", digital);
+  check("names: the text page is Mushaf-Hifz View", hifz[0] === "Mushaf-Hifz View", hifz);
+  check("names: the printed page is Mushaf-Printed View and its switch reads ONE", printed[0] === "Mushaf-Printed View" && printed[1] === "ONE", printed);
+  check("names: ONE goes back to the ONE AYAH View", back[0] === "ONE AYAH View", back);
+  await ctx.close();
+}
 async function behaviour(code, check = record) {
   const { ctx, page, requests } = await start({ code });
   page.setDefaultTimeout(6000);
@@ -847,6 +876,7 @@ if (process.argv.includes("--prove")) {
   await Promise.all([0, 1, 2].map(async (k) => { for (let i = k; i < M.length; i += 3) await run(M[i]); })); // three at a time
   await browser.close(); process.exit(bad ? 1 : 0);
 }
+await viewNames().catch((e) => record("the view names ran to their end", false, String(e).split("\n")[0]));
 await Promise.all([behaviour(null).catch((e) => record("behaviour ran to its end", false, String(e).split("\n")[0])), sizes(), approachCard().catch((e) => record("the card ran to its end", false, String(e).split("\n")[0])), pages().catch((e) => record("the pages ran to their end", false, String(e).split("\n")[0]))]);
 await reading().catch((e) => record("the reading places ran to their end", false, String(e).split("\n")[0]));
 await browser.close();

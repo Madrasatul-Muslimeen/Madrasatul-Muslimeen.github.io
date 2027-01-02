@@ -46,8 +46,8 @@ const NEXT = {
   // PCF MSA J110 B (the Owner ticked B, 2 Nov 2026): the views are named "Reading View" (was "Meaning") and "ONE Ayah View"
   // (was "Āyah", or "Reading" for a longer unit; one name now for every unit). Updated in place, reason recorded: the
   // cycle and every tap's destination are unchanged.
-  en: { meaning: ["📖", "Reading View", "Reading View: translations and word by word"], mushaf: ["📜", "Mushaf", "Mushaf view"], printed: ["📄", "Printed page", "Printed page: the Madinah Mushaf as printed"], ayah: ["↩", "ONE Ayah View", "ONE Ayah View: one āyah to study"], reading: ["↩", "ONE Ayah View", "ONE Ayah View: one āyah to study"] },
-  bn: { meaning: ["📖", "পড়ার দৃশ্য", "পড়ার দৃশ্য: অনুবাদ ও শব্দে শব্দে"], mushaf: ["📜", "মুসহাফ", "মুসহাফ দৃশ্য"], printed: ["📄", "ছাপা পৃষ্ঠা", "ছাপা পৃষ্ঠা: মদিনা মুসহাফ যেভাবে ছাপা হয়েছে"], ayah: ["↩", "এক আয়াত দৃশ্য", "এক আয়াত দৃশ্য: অধ্যয়নের জন্য এক আয়াত"], reading: ["↩", "এক আয়াত দৃশ্য", "এক আয়াত দৃশ্য: অধ্যয়নের জন্য এক আয়াত"] },
+  en: { meaning: ["📖", "Reading View", "Reading View: translations and word by word"], mushaf: ["📜", "Mushaf", "Mushaf view"], printed: ["📄", "Printed page", "Printed page: the Madinah Mushaf as printed"], ayah: ["ONE", "ONE Ayah View", "ONE Ayah View: one āyah to study"], reading: ["ONE", "ONE Ayah View", "ONE Ayah View: one āyah to study"] },
+  bn: { meaning: ["📖", "পড়ার দৃশ্য", "পড়ার দৃশ্য: অনুবাদ ও শব্দে শব্দে"], mushaf: ["📜", "মুসহাফ", "মুসহাফ দৃশ্য"], printed: ["📄", "ছাপা পৃষ্ঠা", "ছাপা পৃষ্ঠা: মদিনা মুসহাফ যেভাবে ছাপা হয়েছে"], ayah: ["ONE", "এক আয়াত দৃশ্য", "এক আয়াত দৃশ্য: অধ্যয়নের জন্য এক আয়াত"], reading: ["ONE", "এক আয়াত দৃশ্য", "এক আয়াত দৃশ্য: অধ্যয়নের জন্য এক আয়াত"] },
 };
 
 async function start(lang, width) {

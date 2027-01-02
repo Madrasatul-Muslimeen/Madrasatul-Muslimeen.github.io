@@ -1,6 +1,7 @@
 // Stumble to Unlock -- the page controller (app/stumble.html). Draws the pure model (stumble-model.js) over the Qur'an data files.
 // The Qur'an text, transliteration and translation come from getSurah() (the Qur'an files); the module's own data (data/stumble/) holds grammar only.
-// Phase 1 state lives in THIS BROWSER ONLY (localStorage, always inside try/catch); nothing is written to Firestore. Drafts show only behind the Owner-review switch.
+// The unlocks are kept in this browser (localStorage, always inside try/catch) and, for a signed-in student, in their account (stumble-account.js,
+// loaded after the first paint). Drafts show only behind the Owner-review switch.
 // The data loads when this page opens: nothing here is on the startup path of any other page.
 import { t, num, surahName } from "./i18n.js";
 import { getAppLang } from "./prefs.js";
@@ -11,6 +12,7 @@ import { listsViewHtml } from "./stumble-lists-view.js";
 import { FORM_NAMES } from "./word-grammar-tables.js";
 
 const STATE_KEY = "stumble.state.v1";
+const OWNER_KEY = "stumble.owner.v1"; // whose account the device copy belongs to (a shared device must not pass one student's unlocks to the next)
 const REVIEW_KEY = "stumble.review.v1";
 const LISTS_KEY = "stumble.lists.v1";
 const CONTEXT_KEY = "qr.sessionContext"; // written by sign-in on the other pages: { roles, viewAsRole, ... }
@@ -66,8 +68,61 @@ export async function initStumblePage(root) {
   } catch { /* a bad query is ignored */ }
   const saveLists = () => write(LISTS_KEY, JSON.stringify(S.listPrefs));
   const listsNow = () => Lm.visibleLists(listsData, { includeDraft: S.review });
-  try { const raw = read(STATE_KEY); if (raw) S.state = M.restoreState(JSON.parse(raw)); } catch { /* a bad save is ignored */ }
-  const save = () => write(STATE_KEY, JSON.stringify(S.state));
+  // The device copy holds the saved form (with what "Start again" forgot), one per account once this device has seen a sign-in.
+  const stateKey = (owner) => (owner ? `${STATE_KEY}:${owner}` : STATE_KEY);
+  const readSaved = (owner) => { try { return M.restoreSaved(JSON.parse(read(stateKey(owner)) ?? "null")); } catch { return M.restoreSaved(null); } };
+  let deviceOwner = read(OWNER_KEY) || null;
+  let saved = readSaved(deviceOwner);
+  S.state = M.liveState(saved);
+  let account = null, syncing = null, syncAgain = false;
+  S.where = "device"; // "device" | "account" | "waiting" (signed in, the account copy not reached yet)
+  const keep = () => { saved = M.mergeSaved(M.restoreSaved(S.state), saved); write(stateKey(deviceOwner), JSON.stringify(saved)); };
+  // `S.state` was just changed by the reader: it is the newest word on every entry it holds (each change is stamped with the time).
+  const save = () => { keep(); sync(); };
+  async function sync() {
+    if (!account) return;
+    if (syncing) { syncAgain = true; return; }
+    if (navigator.onLine === false) { S.where = "waiting"; paintWhere(); return; }
+    syncing = (async () => {
+      do {
+        syncAgain = false;
+        const { ok, merged } = await account.mod.syncStumble(account.who, saved);
+        if (!ok) { S.where = "waiting"; paintWhere(); return; }
+        const before = JSON.stringify(M.liveState(saved));
+        saved = M.mergeSaved(saved, merged); write(stateKey(deviceOwner), JSON.stringify(saved));
+        S.state = M.liveState(saved); S.where = "account";
+        if (JSON.stringify(S.state) !== before) render(); else paintWhere();
+      } while (syncAgain);
+    })().catch(() => { S.where = "waiting"; paintWhere(); }).finally(() => { syncing = null; });
+    await syncing;
+  }
+  async function connectAccount() {
+    try {
+      const mod = await import("./stumble-account.js");
+      const who = await mod.whoAmI();
+      if (!who) {
+        // Signed out: what is done now belongs to nobody yet, so it must not go into the last student's copy.
+        if (deviceOwner) { deviceOwner = null; write(OWNER_KEY, ""); saved = readSaved(null); S.state = M.liveState(saved); S.recall = null; render(); }
+        return;
+      }
+      if (deviceOwner !== who.key) {
+        // The first account on a device takes what was studied here before; another student's copy is never carried across.
+        const carried = deviceOwner ? null : saved;
+        saved = M.mergeSaved(readSaved(who.key), carried);
+        deviceOwner = who.key; write(OWNER_KEY, who.key); write(stateKey(who.key), JSON.stringify(saved));
+        if (carried) write(STATE_KEY, "null");
+        S.state = M.liveState(saved); S.recall = null; render();
+      }
+      account = { mod, who }; S.where = "waiting";
+      window.addEventListener("online", sync);
+      await sync();
+    } catch { /* offline or not signed in: the device copy is what there is */ }
+  }
+  const whereText = () => (S.where === "account" ? t("Your progress is saved in your account, and in this browser for when you are offline.")
+    : S.where === "waiting" ? t("Your progress is kept in this browser. It will be saved to your account when you are connected.")
+      : t("Your progress is kept in this browser only. Nothing is sent anywhere."));
+  function paintWhere() { const el = root.querySelector("[data-where]"); if (el) el.textContent = whereText(); }
+  const stamped = () => (S.state = M.stamp(S.state)); // before every change, so "the later wins" holds
   const lesson = () => M.visibleLesson(surahData, registry, { includeDraft: S.review });
   const quranWord = (ayah, pos) => quran.ayahs.find((a) => a.ayah === ayah)?.words.find((w) => w.position === pos);
 
@@ -162,7 +217,7 @@ export async function initStumblePage(root) {
           <div class="bar" style="margin-top:10px"><button class="btn" id="tm" ${active.length ? "" : "disabled"}>⏳ ${esc(t("Let some time pass"))}</button>${fading.length ? `<button class="btn primary" id="rc">${esc(t("Quick recall"))} (${num(fading.length)})</button>` : ""}</div>${recallHtml()}</section>
       </div>
     </div>`}
-    <p class="note">${esc(t("Your progress is kept in this browser only. Nothing is sent anywhere."))}</p>`;
+    <p class="note" data-where>${esc(whereText())}</p>`;
     if (S.scrollTo) { const el = document.getElementById(S.scrollTo); S.scrollTo = null; if (el) el.scrollIntoView({ block: "start" }); }
   }
 
@@ -228,7 +283,7 @@ export async function initStumblePage(root) {
     const ayah = () => L.ayat.find((a) => a.ayah === S.ayahN);
     const prompt = () => { const w = ayah()?.words.find((x) => x.position === S.word); return w ? w.prompts[Math.min(S.prompt, w.prompts.length - 1)] : null; };
     if (q("#tf")) { S.tryFirst = S.tryFirst === false; render(); return; }
-    if (q("#rs")) { S.state = M.createState(); S.word = null; S.prompt = 0; S.recall = null; save(); render(); return; }
+    if (q("#rs")) { stamped(); saved = M.forgetAll(M.mergeSaved(saved, S.state), S.state.clock); S.state = M.liveState(saved); S.word = null; S.prompt = 0; S.recall = null; save(); render(); return; }
     // An open entry's links out (the Word Card, the Grammar approach card): this page's own address is first set to reopen THIS entry (the way-back law, decision 86).
     if (q("[data-leave]")) {
       if (new URLSearchParams(location.search).get("inWindow") === "1") q("[data-leave]").target = "_top"; // a page of the app never opens inside the window
@@ -285,10 +340,10 @@ export async function initStumblePage(root) {
     const ay = q("[data-ayah]"); if (ay) { S.other = null; S.ayahN = +ay.dataset.ayah; S.word = null; S.prompt = 0; render(); return; }
     const wd = q("[data-word]"); if (wd) { S.word = +wd.dataset.word; const w = ayah().words.find((x) => x.position === S.word); const next = w.prompts.findIndex((p) => !S.state.prompts[p.id]); S.prompt = Math.max(0, next); render(); return; }
     const pr = q("[data-prompt]"); if (pr) { S.prompt = +pr.dataset.prompt; render(); return; }
-    const g = q("[data-guess]"); if (g && prompt()) { S.state = M.resolvePrompt(S.state, prompt(), g.dataset.guess).state; save(); render(); return; }
-    if (q("[data-show]") && prompt()) { S.state = M.resolvePrompt(S.state, prompt(), null).state; save(); render(); return; }
+    const g = q("[data-guess]"); if (g && prompt()) { S.state = M.resolvePrompt(stamped(), prompt(), g.dataset.guess).state; save(); render(); return; }
+    if (q("[data-show]") && prompt()) { S.state = M.resolvePrompt(stamped(), prompt(), null).state; save(); render(); return; }
     if (q("[data-next]")) { S.prompt += 1; render(); return; }
-    if (q("#tm")) { S.state = M.passTime(S.state); save(); render(); return; }
+    if (q("#tm")) { S.state = M.passTime(stamped()); save(); render(); return; }
     if (q("#rc")) {
       const id = M.fadingTerms(S.state).find((x) => L.byId.has(x)); if (!id) return;
       const term = L.byId.get(id);
@@ -298,7 +353,7 @@ export async function initStumblePage(root) {
       const opts = [id, pool[seed % pool.length], pool[(seed + 1) % pool.length]].filter((x, i, a) => a.indexOf(x) === i);
       const rot = seed % opts.length; S.recall = { id, opts: opts.map((_, i) => opts[(i + rot) % opts.length]), result: null }; render(); return;
     }
-    const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(S.state, S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
+    const rc = q("[data-rc]"); if (rc && S.recall) { const ok = S.recall.opts[+rc.dataset.rc] === S.recall.id; const r = M.recall(stamped(), S.recall.id, ok ? S.recall.id : S.recall.opts[+rc.dataset.rc]); S.state = r.state; S.recall.result = ok ? "ok" : "no"; save(); render(); return; }
     if (q("[data-recall-close]")) { S.recall = null; render(); }
   });
   root.addEventListener("change", (e) => { if (e.target.id === "pickAyah") { chooseAyah(S.other?.surah ?? SURAH, +e.target.value); return; } if (e.target.id === "pickSurah") { const n = +e.target.value; chooseAyah(n, n === SURAH ? (lesson().ayat[0]?.ayah ?? 1) : 1); return; } if (e.target.id === "rv") { S.review = e.target.checked; write(REVIEW_KEY, S.review ? "1" : "0"); S.word = null; S.prompt = 0;
@@ -307,5 +362,6 @@ export async function initStumblePage(root) {
       if (S.other) { chooseAyah(S.other.surah, S.other.ayah); return; }
       render(); } });
   render();
+  connectAccount();
   getSurahIndex().then((idx) => { surahIdx = idx; render(); }).catch(() => { /* the pull-down keeps Al-Fātiḥah only */ });
 }
