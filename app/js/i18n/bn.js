@@ -5968,4 +5968,12 @@ export const BN = {
   "Repeating": "বারবার চলছে",
   "Could not load Quick Task. Please try again.": "কুইক টাস্ক লোড করা যায়নি। আবার চেষ্টা করুন।",
   "Du‘a": "দু‘আ",
+  // The Owner, 3 Jan 2027: the views' names and the Āyah card's chooser (drafts).
+  "Mushaf-Hifz View": "মুসহাফ-হিফজ দৃশ্য", //?
+  "Mushaf-Digital View": "মুসহাফ-ডিজিটাল দৃশ্য", //?
+  "Mushaf-Printed View": "মুসহাফ-ছাপা দৃশ্য", //?
+  "Choose an āyah or search": "একটি আয়াত বেছে নিন বা খুঁজুন", //?
+  "Āyah number": "আয়াত নম্বর", //?
+  "or search": "অথবা খুঁজুন", //?
+  "Type the āyah number.": "আয়াত নম্বরটি লিখুন।", //?
 };
