@@ -665,6 +665,7 @@ export function renderAyahActionSheetHtml({
       <div class="ayah-sheet-handle" aria-hidden="true"></div>
       <div class="ayah-sheet-header">
         <span class="ayah-sheet-ref">${escapeHtml(ref)}</span>
+        ${intro?.opening ? "" : `<button type="button" class="ayah-sheet-pick" data-ayah-sheet-pick aria-haspopup="dialog" aria-label="${escapeHtml(t("Choose an āyah or search"))}" title="${escapeHtml(t("Choose an āyah or search"))}"><span aria-hidden="true">🔍</span></button>`}<!-- the Owner, 3 Jan 2027: choose or search another āyah from the card -->
         <span class="ayah-sheet-head-tools"${intro?.opening ? " hidden" : ""}>
           <button type="button" class="ayah-sheet-loc" data-ayah-sheet-location-btn aria-expanded="${uiOpen.loc ? "true" : "false"}" aria-controls="ayahSheetLocation" aria-label="${escapeHtml(t("Location"))}" title="${escapeHtml(t("Location"))}"><span aria-hidden="true">📍</span><span class="ayah-sheet-loc-label"> ${escapeHtml(t("Location"))}</span><span aria-hidden="true"> ▾</span></button>
           <button type="button" class="ayah-sheet-noteview" data-ayah-sheet-noteview aria-label="${escapeHtml(t("See this āyah's full text"))}" title="${escapeHtml(t("See this āyah's full text"))}"><span aria-hidden="true">📖</span> ${escapeHtml(t("Ayah"))}</button>
@@ -872,6 +873,7 @@ export function attachAyahActionSheetHandlers(container, callbacks = {}) {
     btn.addEventListener("click", () => { if (!btn.disabled) callbacks.onStep?.(unitKey, Number(btn.dataset.ayahSheetStep)); });
   });
   sheet.querySelector("[data-ayah-sheet-noteview]")?.addEventListener("click", () => callbacks.onNoteView?.(unitKey));
+  sheet.querySelector("[data-ayah-sheet-pick]")?.addEventListener("click", () => callbacks.onPick?.(unitKey));
   // Issue #348 -- the ladder at the card's own top (present only when the
   // caller passed a ladderHtml; wireUnitLadder() itself is a no-op when
   // there is no ".unit-ladder" in the markup). Does not close the sheet --
