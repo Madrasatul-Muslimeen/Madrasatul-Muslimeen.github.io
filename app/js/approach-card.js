@@ -215,7 +215,7 @@ export function createApproachCard(host) {
       (mount ?? document.body).appendChild(holder);
       wire(holder);
     }
-    s = { id: approachId, why: false, how: false, about: false, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
+    s = { id: approachId, why: false, how: false, about: false, rec: false, dif: false, level: "surah", bar: null, bars: new Map(), unit: opts.unit ?? null, mounted: !!mount, canLeave: !mount || !!opts.canLeave, onClose: opts.onClose ?? null, backLabel: opts.backLabel ?? t("Back"), back: opts.back ?? null, panel: opts.panel ?? null, sub: opts.sub ?? null, fq: true, fa: true, fs: true, mode: "status", full: false, saved: null, covered: false, coverN: 0, showText: false, hidden: new Set(), hideAll: false, playSet: "unit", listenOpen: false, flow: !!(mount && opts.flow), units: false, pageStudy: null, result: "" };
     resetTools();
     host.chosen(approachId);
     render();
@@ -259,19 +259,8 @@ export function createApproachCard(host) {
   }
 
   function panel(i, chunk) {
-    if (!s.panel || s.panel === "action") return "";
-    if (chunk === undefined && (s.panel !== "status" || s.sub !== "guide")) return ""; // the guide needs no records
-    if (s.panel === "status") {
-      const entry = chunk === undefined ? null : host.entry(i, chunk, s.id);
-      const confirm = chunk === undefined ? "" : entry
-        ? `<p class="ac-track-state">${escapeHtml(t("Confirmed:"))} <strong>${escapeHtml(entry.confirmedStatus ? host.statusLabel(entry.confirmedStatus) : "—")}</strong> · <span class="pill pill-${escapeHtml(entry.confirmState ?? "")}">${escapeHtml(entry.confirmState ? t(entry.confirmState) : "")}</span></p>`
-        : `<p class="ac-track-state">${escapeHtml(t("Not claimed yet."))}</p>`;
-      const sub = s.sub;
-      return `<div class="ac-panel" data-ac-open="status"><h3>${escapeHtml(t("Status of this Approach"))}</h3>${confirm}
-        <div class="ac-row"><button type="button" data-ac-sub="guide" aria-pressed="${sub === "guide"}">${escapeHtml(t("What this Approach is"))}</button><button type="button" data-ac-sub="breakdown" aria-pressed="${sub === "breakdown"}">${escapeHtml(t("Breakdown"))}</button><button type="button" data-ac-sub="coverage" aria-pressed="${sub === "coverage"}">${escapeHtml(t("Āyah by āyah coverage"))}</button></div>
-        ${sub === "guide" ? host.guideHtml(s.id) : sub === "breakdown" ? host.breakdownHtml(i, chunk, s.id) : sub === "coverage" ? host.coverageHtml(i, chunk, s.id) : ""}</div>`;
-    }
-    if (s.panel === "attempts") {
+    if (s.panel !== "attempts" || chunk === undefined) return "";
+    {
       const at = host.attempts(i, chunk, s.id);
       return `<div class="ac-panel" data-ac-open="attempts"><h3>${escapeHtml(t("Attempts"))}</h3>
         <p>${at.length ? at.slice().reverse().map((d) => escapeHtml(host.dateLabel(d))).join(", ") : escapeHtml(t("None yet. Recording a stage counts as the first."))}</p>
@@ -279,6 +268,23 @@ export function createApproachCard(host) {
         <p class="ac-note">${escapeHtml(t("Many attempts never change your stage by themselves."))}</p></div>`;
     }
     return "";
+  }
+
+  /** Status 3 (the Owner, 2 Jan 2027): this Approach in the entire Surah, āyah by āyah, with the way to the wheel. */
+  function surahPanel(i, chunk) {
+    const entry = chunk === undefined ? null : host.entry(i, chunk, s.id);
+    const confirm = chunk === undefined ? "" : entry
+      ? `<p class="ac-track-state">${escapeHtml(t("Confirmed:"))} <strong>${escapeHtml(entry.confirmedStatus ? host.statusLabel(entry.confirmedStatus) : "—")}</strong> · <span class="pill pill-${escapeHtml(entry.confirmState ?? "")}">${escapeHtml(entry.confirmState ? t(entry.confirmState) : "")}</span></p>`
+      : `<p class="ac-track-state">${escapeHtml(t("Not claimed yet."))}</p>`;
+    const body = chunk === undefined ? `<p class="ac-note">${escapeHtml(t("Loading…"))}</p>` : host.coverageHtml(i, chunk, s.id);
+    return fold("fs", s.fs, t("Status of this Approach in the entire Surah"), `<div data-ac-open="status">${confirm}${body}</div>${s.flow ? "" : `<div class="ac-row"><button type="button" data-ac-act="exploresurah">${escapeHtml(t("View it in the wheel"))} ›</button></div>`}`);
+  }
+
+  /** "What this Approach is" and "Breakdown" stand under the Approach's name, not in Status (the Owner, 2 Jan 2027). */
+  function guideRow(i, chunk) {
+    const btn = (k, l) => `<button type="button" data-ac-sub="${k}" aria-pressed="${s.sub === k}">${escapeHtml(l)}</button>`;
+    const open = s.sub === "guide" ? host.guideHtml(s.id) : s.sub === "breakdown" && chunk !== undefined ? host.breakdownHtml(i, chunk, s.id) : "";
+    return `<div class="ac-guiderow"><div class="ac-row">${btn("guide", t("What this Approach is"))}${btn("breakdown", t("Breakdown"))}</div>${open ? `<div class="ac-panel">${open}</div>` : ""}</div>`;
   }
 
   /** What a tool hid or showed starts afresh on another Approach, unit or āyah. */
@@ -496,8 +502,8 @@ export function createApproachCard(host) {
       : !rows.length ? `<p class="ac-note">${escapeHtml(t("Nothing to show here yet."))}</p>`
         : `<div class="ac-bars" data-ac-bars>${rows.map((r, k) => `<span title="${escapeHtml(describe(r))}" data-ac-bar="${k}"${s.bar === k ? ' data-on="1"' : ""}>${r.parts.map(([id, share]) => `<i style="height:${(share * 100).toFixed(2)}%;background:${colour(id)}"></i>`).join("")}</span>`).join("")}</div>
           <p class="ac-note" data-ac-barnote>${escapeHtml(rows[s.bar] ? describe(rows[s.bar]) : t("Tap a bar to see that one."))}</p>${host.wholeUnitsOnly?.(s.id) ? `<p class="ac-note" data-ac-wholeonly>${escapeHtml(t("This Approach counts whole units only: a bar fills when you record that Surah, Juz or Hizb as a whole."))}</p>` : ""}`;
-    return `<section class="ac-panel" data-ac-chart><h3>${escapeHtml(t("{name} across the whole Quran", { name: a.name }))}</h3><div class="ac-row">${tabs}</div>${chart}
-      <div class="ac-row"><button type="button" data-ac-act="explore">${escapeHtml(t("Explore it in the wheel"))} ›</button></div></section>`;
+    return fold("fq", s.fq, t("Status of this Approach across the whole Quran"), `<div data-ac-chart><div class="ac-row">${tabs}</div>${chart}
+      <div class="ac-row"><button type="button" data-ac-act="explore">${escapeHtml(t("Explore it in the wheel"))} ›</button></div></div>`);
   }
 
   function recordPanel(i, chunk, family) {
@@ -534,10 +540,9 @@ export function createApproachCard(host) {
         ? [[null, t("Not marked")], ...LEVEL_IDS.map((k) => [k, keyName(k, getAppLang())])].map(([k, l]) => `<span><i class="ac-dot" style="background:${DIFF_COLOURS[k] ?? NONE_COLOUR}"></i>${escapeHtml(l)}</span>`).join("")
         : host.stages().map((x) => `<span><i class="ac-dot" style="background:${STATUS_COLORS[x.id] === "url(#naHatch)" ? "#5a6685" : STATUS_COLORS[x.id]}"></i>${escapeHtml(x.label)}</span>`).join("");
     const full = !s.full ? "" : `<div class="ac-all">${sections.map((sec) => `<h4>${escapeHtml(sec.name)}</h4><ul>${sec.items.map((a) => `<li><button type="button" data-ac-go="${escapeHtml(a.id)}"><b>${escapeHtml(num(a.no))}</b><span>${a.locked ? "🔒 " : ""}${escapeHtml(a.name)}</span><span>${loading || a.locked ? "" : `<i class="ac-dot" style="background:${colourFor("status", chunk, i, a.id)}"></i>${escapeHtml(valueFor("status", chunk, i, a.id))}<br>${escapeHtml(`${valueFor("attempts", chunk, i, a.id)}, ${valueFor("difficulty", chunk, i, a.id)}`)}`}</span></button></li>`).join("")}</ul>`).join("")}</div>`;
-    return `<section class="ac-panel"><div class="ac-row" style="justify-content:space-between"><h3>${escapeHtml(i.unitType === "ayah" ? t("All {n} Approaches on this āyah", { n: num(items.length) }) : t("All {n} Approaches on this unit", { n: num(items.length) }))}</h3><button type="button" data-ac-act="wheel">${escapeHtml(t("Open the wheel"))}</button></div>
-      <div class="ac-row">${modeButtons()}</div>
+    return fold("fa", s.fa, i.unitType === "ayah" ? t("Status of this āyah in all Approaches") : t("Status of this unit in all Approaches"), `<div class="ac-row" style="justify-content:space-between">${modeButtons()}<button type="button" data-ac-act="wheel">${escapeHtml(t("Open the wheel"))}</button></div>
       <div class="ac-sq">${squares}</div><div class="ac-key">${legend}</div>
-      <button type="button" data-ac-act="full" aria-expanded="${s.full}">${escapeHtml(s.full ? t("Hide the list") : t("Show names and details"))}</button>${full}</section>`;
+      <button type="button" data-ac-act="full" aria-expanded="${s.full}">${escapeHtml(s.full ? t("Hide the list") : t("Show names and details"))}</button>${full}`);
   }
 
   function render() {
@@ -577,14 +582,14 @@ export function createApproachCard(host) {
     const about = fold("about", s.about, t("What is this Approach about?"), `${host.why?.aboutHtml(a.templateId) || host.guideHtml(s.id)}<h2 class="ac-q">${escapeHtml(pick(family.question))}</h2>
         <ol class="ac-steps">${family.steps.map((st, n) => `<li><label><input type="checkbox" data-ac-tick="${n}"${ticked?.has(n) ? " checked" : ""}>${escapeHtml(pick(st))}</label></li>`).join("")}</ol>`);
     let panelHtml = "";
-    if (s.panel === "status") panelHtml = `${chartPanel(a)}${panel(i, chunk)}${allPanel(i, chunk, items)}`;
+    if (s.panel === "status") panelHtml = `${chartPanel(a)}${allPanel(i, chunk, items)}${surahPanel(i, chunk)}`;
     else if (s.panel === "attempts") panelHtml = panel(i, chunk);
     else if (s.panel === "action") panelHtml = toolPanel(i, a, family) || `<p class="ac-note">${escapeHtml(t("No tools for this Approach yet."))}</p>`;
     const why = !host.why ? "" : fold("why", s.why, t("Why this approach?"), s.why ? host.why.html(a.templateId) : "");
     // The Owner, 3 Jan 2027: "How do we do it?" under About, for an Approach that has words for it.
     const howWords = host.why?.howHtml(a.templateId) ?? "";
     const how = howWords ? fold("how", s.how, t("How do we do it?"), howWords) : "";
-    const bodyHtml = `${why}${about}${how}${unitRow}${duaRow}${glance(i, chunk)}${panelHtml}
+    const bodyHtml = `${guideRow(i, chunk)}${why}${about}${how}${unitRow}${duaRow}${glance(i, chunk)}${panelHtml}
         ${fold("record", s.rec || !!s.saved, t("Record Your Progress"), recordPanel(i, chunk, family))}
         ${fold("difficulty", s.dif, t("Assess Your Difficulty Level"), `${difficultyButtons(i, chunk)}<p class="ac-result" role="alert">${escapeHtml(s.difResult ?? "")}</p>`)}`;
     const card = `<article class="ac" role="${s.mounted ? "region" : "dialog"}"${s.mounted ? "" : ' aria-modal="true"'} aria-label="${escapeHtml(t("Approach Card"))}">
@@ -766,6 +771,7 @@ export function createApproachCard(host) {
       if (e.target.matches?.("[data-ac-listenopts]")) s.listenOpen = e.target.open;
       const f = e.target.dataset?.acFold;
       if (f === "why" || f === "how" || f === "about") { if (s[f] !== e.target.open) { s[f] = e.target.open; render(); } return; } // the text loads when the section is first opened
+      if (f === "fq" || f === "fa" || f === "fs") { s[f] = e.target.open; return; }
       if (f === "record") s.rec = e.target.open; else if (f === "difficulty") s.dif = e.target.open;
     }, true);
     root.addEventListener("input", (e) => { host.why?.input(e); });
@@ -804,7 +810,7 @@ export function createApproachCard(host) {
         render();
         return;
       }
-      if (d.acPanel) { s.panel = s.panel === d.acPanel ? null : d.acPanel; s.sub = null; render(); return; }
+      if (d.acPanel) { s.panel = s.panel === d.acPanel ? null : d.acPanel; s.fq = s.fa = s.fs = true; render(); return; }
       if (d.acLevel) { s.level = d.acLevel; s.bar = null; render(); return; }
       if (d.acBar !== undefined) { s.bar = Number(d.acBar); render(); return; }
       if (d.acSub) { s.sub = s.sub === d.acSub ? null : d.acSub; render(); return; }

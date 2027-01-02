@@ -5137,7 +5137,7 @@ console.log("\n=== 43. The wheel's one-time intro + in-hub Surah/Ayah pickers, a
         clicked.card && !clicked.noteShown && !clicked.modalOpen, JSON.stringify(clicked));
   await page.click('[data-approach-card="over"] [data-ac-panel="status"]');
   const panel = await page.evaluate(() => [...document.querySelectorAll('[data-approach-card="over"] [data-ac-sub]')].map((b) => b.dataset.acSub).join());
-  check("43f the card's Status holds the guide, breakdown and coverage", panel === "guide,breakdown,coverage", panel);
+  check("43f the card holds What this Approach is and Breakdown under the Approach's name", panel === "guide,breakdown", panel);
   check("43g the Notes pane does not open for a wheel slice", !clicked.paneOpen, JSON.stringify(clicked));
   const trackState = await page.evaluate(() => document.querySelector('[data-approach-card="over"] .ac-track-state')?.textContent.trim() ?? "");
   check("43h the card shows the real claim state for this āyah/Approach",
