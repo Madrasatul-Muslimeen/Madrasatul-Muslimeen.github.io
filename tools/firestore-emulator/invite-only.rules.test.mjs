@@ -9,7 +9,7 @@ import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebas
 import { doc, getDoc, setDoc, writeBatch } from "firebase/firestore";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const FILE = process.env.RULES_FILE || "docs/proposals/2027-01-03-invite-only.DEPLOYMENT-candidate.rules";
+const FILE = process.env.RULES_FILE || "docs/proposals/2027-01-02-invite-only.DEPLOYMENT-candidate.rules";
 const rules = fs.readFileSync(path.resolve(here, "../..", FILE), "utf8");
 const PROJECT = "demo-quranrevival-invite-only";
 assert.match(PROJECT, /^demo-/);
